@@ -29,7 +29,7 @@
               }
             ],
             "styles": [
-              "src/styles.scss" 
+              "src/styles.scss"
             ],
             "scripts": [
               "node_modules/jquery/dist/jquery.js",
@@ -128,5 +128,8 @@
       }
     }
   },
-  "defaultProject": "enlink"
+  "defaultProject": "enlink",
+  "cli": {
+    "analytics": "641c539a-949e-4ffb-a804-8962f42b363d"
+  }
 }
