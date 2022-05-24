@@ -66,24 +66,56 @@ export const ROUTES: SideNavInterface[] = [
         submenu: []
     },
     {
-        path: '',
+        path: 'lms',
         title: 'LMS',
         iconType: 'nzIcon',
         iconTheme: 'outline',
         icon: 'file-text',
         submenu: [
             { 
-                path: '',
-                title: 'Level 1', 
+                path: 'lms/loans',
+                title: 'Loans', 
                 iconType: '', 
                 icon: '',
                 iconTheme: '',
                 submenu: [] 
-            }
+            },
+            { 
+                path: 'lms/repayments',
+                title: 'Repayments', 
+                iconType: '', 
+                icon: '',
+                iconTheme: '',
+                submenu: [] 
+            },
+            { 
+                path: 'lms/authorization-policy',
+                title: 'Authorization Policy', 
+                iconType: '', 
+                icon: '',
+                iconTheme: '',
+                submenu: [] 
+            },
+            { 
+                path: 'lms/disbursement',
+                title: 'Disbursement', 
+                iconType: '', 
+                icon: '',
+                iconTheme: '',
+                submenu: [] 
+            },
+            { 
+                path: 'lms/escrow-statement',
+                title: 'Escrow Statement', 
+                iconType: '', 
+                icon: '',
+                iconTheme: '',
+                submenu: [] 
+            },
         ]
     },
     {
-        path: '',
+        path: 'lenders',
         title: 'Lenders',
         iconType: 'nzIcon',
         iconTheme: 'outline',
@@ -117,7 +149,7 @@ export const ROUTES: SideNavInterface[] = [
         ]
     },
     {
-        path: '',
+        path: 'barcodes',
         title: 'Barcode',
         iconType: 'nzIcon',
         iconTheme: 'outline',
@@ -125,7 +157,7 @@ export const ROUTES: SideNavInterface[] = [
         submenu: []
     },
     {
-        path: '',
+        path: 'collaterals',
         title: 'Collaterals',
         iconType: 'nzIcon',
         iconTheme: 'outline',
@@ -133,33 +165,32 @@ export const ROUTES: SideNavInterface[] = [
         submenu: []
     },
     {
-        path: '',
+        path: 'delivery',
         title: 'Delivery',
         iconType: 'nzIcon',
         iconTheme: 'outline',
         icon: 'file-text',
         submenu: [
             { 
-                path: '',
-                title: 'Level 1', 
+                path: 'delivery/pick-up',
+                title: 'Pick up', 
                 iconType: '', 
                 icon: '',
                 iconTheme: '',
-                submenu: [
-                    {
-                        path: '',
-                        title: 'Level 2',
-                        iconType: 'nzIcon',
-                        iconTheme: 'outline',
-                        icon: '',
-                        submenu: []
-                    }    
-                ] 
+                submenu: [] 
+            },
+            { 
+                path: 'delivery/drop',
+                title: 'Drop', 
+                iconType: '', 
+                icon: '',
+                iconTheme: '',
+                submenu: [] 
             }
         ]
     },
     {
-        path: '',
+        path: 'report',
         title: 'Reports',
         iconType: 'nzIcon',
         iconTheme: 'outline',

@@ -17,4 +17,28 @@ export const CommonLayout_ROUTES: Routes = [
         path: 'customer',
         loadChildren: () => import('../../customers/customers.module').then(m => m.CustomersModule),
     },
+    {
+        path: 'lms',
+        loadChildren: () => import('../../lms/lms.module').then(m => m.LmsModule),
+    },
+    {
+        path: 'lenders',
+        loadChildren: () => import('../../lenders/lenders.module').then(m => m.LendersModule),
+    },
+    {
+        path: 'collaterals',
+        loadChildren: () => import('../../collaterals/collaterals.module').then(m => m.CollateralsModule),
+    },
+    {
+        path: 'delivery',
+        loadChildren: () => import('../../delivery/delivery.module').then(m => m.DeliveryModule),
+    },
+    {
+        path: 'report',
+        loadChildren: () => import('../../report/report.module').then(m => m.ReportModule),
+    },
+    {
+        path: 'barcodes',
+        loadChildren: () => import('../../barcodes/barcodes.module').then(m => m.BarcodesModule),
+    },
 ];
