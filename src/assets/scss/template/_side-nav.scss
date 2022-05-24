@@ -6,7 +6,7 @@
     border-right: 1px solid $border-color;
     height: 100%;
     z-index: $zindex-navbar;
-    overflow-y: auto;
+    overflow-y: hidden;
     @include transition(all 0.2s ease); 
 
     @include screen-tablet {

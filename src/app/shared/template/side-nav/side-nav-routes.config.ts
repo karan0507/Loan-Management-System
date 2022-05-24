@@ -1,7 +1,7 @@
 import { SideNavInterface } from '../../interfaces/side-nav.type';
 export const ROUTES: SideNavInterface[] = [
     {
-        path: '',
+        path: '/dashboard/home',
         title: 'Dashboard',
         iconType: 'nzIcon',
         iconTheme: 'outline',
@@ -9,33 +9,48 @@ export const ROUTES: SideNavInterface[] = [
         submenu: []
     },
     {
-        path: '',
+        path: 'masters',
         title: 'Masters',
         iconType: 'nzIcon',
         iconTheme: 'outline',
         icon: 'unordered-list',
         submenu: [
             { 
-                path: '',
-                title: 'Level 1', 
+                path: 'masters/employee',
+                title: 'Employees', 
                 iconType: '', 
                 icon: '',
                 iconTheme: '',
-                submenu: [
-                    {
-                        path: '',
-                        title: 'Level 2',
-                        iconType: 'nzIcon',
-                        iconTheme: 'outline',
-                        icon: '',
-                        submenu: []
-                    }    
-                ] 
-            }
+                submenu: [] 
+            },
+            { 
+                path: 'masters/delivery-person',
+                title: 'Delivery person', 
+                iconType: '', 
+                icon: '',
+                iconTheme: '',
+                submenu: [] 
+            },
+            { 
+                path: 'masters/branches',
+                title: 'Branches', 
+                iconType: '', 
+                icon: '',
+                iconTheme: '',
+                submenu: [] 
+            },
+            { 
+                path: 'masters/vaults',
+                title: 'Vaults', 
+                iconType: '', 
+                icon: '',
+                iconTheme: '',
+                submenu: [] 
+            },
         ]
     },
     {
-        path: '',
+        path: 'distributors',
         title: 'Distributors',
         iconType: 'nzIcon',
         iconTheme: 'outline',
@@ -55,16 +70,7 @@ export const ROUTES: SideNavInterface[] = [
                 iconType: '', 
                 icon: '',
                 iconTheme: '',
-                submenu: [
-                    {
-                        path: '',
-                        title: 'Level 2',
-                        iconType: 'nzIcon',
-                        iconTheme: 'outline',
-                        icon: '',
-                        submenu: []
-                    }    
-                ] 
+                submenu: [] 
             }
         ]
     },

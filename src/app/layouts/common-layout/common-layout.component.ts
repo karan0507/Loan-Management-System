@@ -60,9 +60,9 @@ export class CommonLayoutComponent  {
                 label = route.routeConfig.data['title'];
                 path += route.routeConfig.path;
             }
-        } else {
-            label = 'Dashboard';
-            path += 'dashboard';
+        // } else {
+        //     label = 'Dashboard';
+        //     path += 'dashboard';
         }
 
         const nextUrl = path && path !== '/dashboard' ? `${url}${path}` : url;
