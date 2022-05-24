@@ -58,6 +58,14 @@ export const ROUTES: SideNavInterface[] = [
         submenu: []
     },
     {
+        path: 'customer',
+        title: 'Customer',
+        iconType: 'nzIcon',
+        iconTheme: 'outline',
+        icon: 'file-text',
+        submenu: []
+    },
+    {
         path: '',
         title: 'LMS',
         iconType: 'nzIcon',

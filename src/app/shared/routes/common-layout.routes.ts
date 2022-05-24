@@ -13,4 +13,8 @@ export const CommonLayout_ROUTES: Routes = [
         path: 'distributors',
         loadChildren: () => import('../../distributors/distributors.module').then(m => m.DistributorsModule),
     },
+    {
+        path: 'customer',
+        loadChildren: () => import('../../customers/customers.module').then(m => m.CustomersModule),
+    },
 ];
