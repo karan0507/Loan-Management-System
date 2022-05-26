@@ -1,4 +1,44 @@
 @import url('./assets/lib/hljs/styles/atom-one-light.css');
 @import url('../node_modules/ng-zorro-antd/src/ng-zorro-antd.min.css');
 @import url('../node_modules/@fortawesome/fontawesome-free/css/all.min.css');
-@import './assets/scss/app.scss'
+@import './assets/scss/app.scss';
+
+// textbox css
+.txtbox{
+    border: 1px solid #eaebec;
+    padding: 8px 8px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 4px;
+    width:100%;
+}
+.noOutlineTxtbox{
+outline: none;
+border: none;
+}
+
+.invalidInput{
+border: 1px solid red !important;
+outline: red !important;
+// box-shadow: inset 0px 0px 20px -13px red;
+}
+
+// table css
+.table{
+    .t-head{
+    background-color: #EAEAEA !important;
+    }
+
+    .t-row:hover{
+    background-color: #ecedee;
+    }
+}
+
+//bootstrap override
+.text-secondary{
+    color: #EAEAEA !important
+}
+
+.bg-secondary{
+    background-color: #EAEAEA !important;
+}
