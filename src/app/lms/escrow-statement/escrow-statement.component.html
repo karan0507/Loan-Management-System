@@ -1,1 +1,88 @@
-<p>escrow-statement works!</p>
+<section>
+    <nz-card>
+        <div class="row">
+            <div class="col-md-4 mb-3 d-flex">
+                <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                    <input type="text"nz-input placeholder="Search text"/>
+                </nz-input-group>
+                <ng-template #suffixIconButton>
+                    <button nz-button nzType="secondary" nzSearch><i nz-icon nzType="search"></i></button>
+                </ng-template>
+                <button nz-button nzType="default" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"  class="ml-2">
+                    <i nz-icon nzType="undo"></i>
+                </button>
+            </div>
+            <div class="col-md-8 mb-3 d-flex justify-content-md-end flex-wrap">
+                <nz-range-picker style="min-width: 10rem;" ></nz-range-picker>
+                <nz-select class="mx-1 mb-2" style="min-width: 10rem;" nzAllowClear
+                    nzPlaceHolder="Filter By ">
+                    <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
+                    <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
+                </nz-select>
+            </div>
+        </div>
+
+        <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
+        [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
+        <nz-table #basicTable [nzFrontPagination]="false" [nzData]="tableData" [nzShowSizeChanger]="true" [nzPageIndex]="1" [nzTotal]="1">
+            <thead>
+                <tr>
+                    <th nzWidth="3rem">#</th>
+                    <th>User Details</th>
+                    <th>Transaction Type</th>
+                    <th>Payment Method</th>
+                    <th>Date & Time</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th nzWidth="5rem" nzRight>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let data of tableData; index as i">
+                    <td>{{i+1}}</td>
+                    <!-- <td *ngIf="page === 1">{{i+1}}</td>
+                    <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
+                    <td>{{ data.name ? data.name : '-' }}</td>
+                    <td>{{ data.product_master ? data.product_master.name : '-' }}</td>
+                    <td>{{ data.fees_type >= 0 ? data.fees_type : '-' }}</td>
+                    <td>{{ data.is_active ? 'Active' : 'Inactive'  }}</td>
+                    <td>{{ data.is_draft ? 'Draft' : 'Complete'  }}</td>
+                    <td>{{ data.activation_date | date: "mediumDate" }}</td>
+                    <td nzRight>
+                        <div>
+                            <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
+                                [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown">
+                                <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                            </a>
+                            <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                <ul nz-menu>    
+                                    <li nz-menu-item>
+                                        <span class="m-l-5">View</span>
+                                    </li>
+                                    <li nz-menu-item>
+                                        <span class="m-l-5">Edit</span>
+                                    </li>
+                                    <li nz-menu-item>
+                                        <span class="m-l-5">Active</span>
+                                    </li>
+                                    <li nz-menu-item>
+                                        <span class="m-l-5">Inactive</span>
+                                    </li>
+                                    <li nz-menu-item>
+                                        <span class="m-l-5">Approve/ Reject Loan</span>
+                                    </li>
+                                    <li nz-menu-item>
+                                        <span class="m-l-5">Change Loan Details</span>
+                                    </li>
+                                </ul>
+                            </nz-dropdown-menu>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </nz-table>
+        <!-- <div class="total_count_text" *ngIf="total_count">
+            <b>Total Count : </b>{{total_count}}
+        </div> -->
+    </nz-card>
+</section>
