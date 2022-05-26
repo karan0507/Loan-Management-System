@@ -35,10 +35,17 @@ outline: red !important;
 }
 
 //bootstrap override
-.text-secondary{
-    color: #EAEAEA !important
-}
-
 .bg-secondary{
     background-color: #EAEAEA !important;
+}
+
+.header_breadcrumb_section {
+    padding-bottom: 2em;
+    margin-top: -5em;
+    display: flex;
+}
+
+.total_count_text {
+    width: fit-content;
+    margin-top: -3em;
 }
