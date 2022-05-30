@@ -3,13 +3,19 @@ import { CommonModule } from '@angular/common';
 
 import { CustomersRoutingModule } from './customers-routing.module';
 import { CustomersComponent } from './customers/customers.component';
-
+import {DemoNgZorroAntdModule} from './../ng-zorro-antd.module';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { CommonActionsComponent } from './common-actions/common-actions.component';
+import { AddEditCustomerComponent } from './add-edit-customer/add-edit-customer.component';
 
 @NgModule({
-  declarations: [CustomersComponent],
+  declarations: [CustomersComponent, CommonActionsComponent, AddEditCustomerComponent],
   imports: [
     CommonModule,
-    CustomersRoutingModule
+    CustomersRoutingModule,
+    FormsModule,
+    ReactiveFormsModule,
+    DemoNgZorroAntdModule
   ]
 })
 export class CustomersModule { }

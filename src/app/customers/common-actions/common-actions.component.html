@@ -1,0 +1,28 @@
+<section>
+    <nz-modal [(nzVisible)]="isModalOpen" nzTitle="Update Status" (nzOnCancel)="handleCancel()"
+        [nzFooter]="footerModal">
+
+        <section *ngIf="action == 'delete'">
+            <div class="row">
+                <div class="col-md-12 text-cnter">
+                    <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" alt="">
+                </div>
+                <h4>You are about to delete Customer details
+                    with UID as CUS-00001</h4>
+                <label class="font-size-14">
+                    This action will delete the details permanently.
+                    Are You Sure?
+                </label>
+                <div class="col-md-12 d-flex justify-content-center">
+                    <button nz-button class="mr-3" >Cancel</button>
+                    <button nz-button>Ok</button>
+
+                </div>
+            </div>
+        </section>
+    </nz-modal>
+
+    <ng-template #footerModal>
+
+    </ng-template>
+</section>

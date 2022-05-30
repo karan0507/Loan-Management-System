@@ -8,8 +8,31 @@ const routes: Routes = [
     component: CustomersComponent,
     data: {
       title: 'Customer',
-      parent: 'Customer'
     }
+  },
+  {
+    path: '',
+    data: {
+      title: 'Customer',
+    },
+    children: [
+      {
+        path: 'add-customer',
+        data: {
+          title:'Add Customer',
+          parent:'Customer',
+          custom_url: ''
+        }
+      },
+      {
+        path: 'edit-customer',
+        data: {
+          title:'Edit Customer',
+          parent:'Customer',
+          custom_url: ''
+        }
+      }
+    ]
   }
 ];
 
