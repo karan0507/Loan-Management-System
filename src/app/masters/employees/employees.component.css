@@ -1,0 +1,20 @@
+
+
+
+@media (max-width:991px) {
+    .search-bar{
+        flex-wrap: wrap;
+    }
+
+    .input-group{
+        margin-bottom: 1rem;
+        margin-right: 0% !important;
+    }
+    .selectfilter{
+        width: 50% !important;
+    }
+    .datefilter{
+        height: auto !important;
+    }
+
+}
