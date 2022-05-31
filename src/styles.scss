@@ -56,7 +56,14 @@
         display: flex;
     }
 
+    .breadcrumbutton{
+        position: absolute;
+        top: 5.2rem;
+        right: 2.5rem;
+    }
+    
     .total_count_text {
         width: fit-content;
         margin-top: -3em;
     }
+}

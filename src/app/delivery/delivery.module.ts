@@ -4,13 +4,19 @@ import { CommonModule } from '@angular/common';
 import { DeliveryRoutingModule } from './delivery-routing.module';
 import { PickUpComponent } from './pick-up/pick-up.component';
 import { DropComponent } from './drop/drop.component';
+import { DemoNgZorroAntdModule } from '../ng-zorro-antd.module';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ViewDeliveryStatusComponent } from './view-delivery-status/view-delivery-status.component';
 
 
 @NgModule({
-  declarations: [PickUpComponent, DropComponent],
+  declarations: [PickUpComponent, DropComponent, ViewDeliveryStatusComponent],
   imports: [
     CommonModule,
-    DeliveryRoutingModule
+    DeliveryRoutingModule,
+    DemoNgZorroAntdModule,
+    FormsModule,
+    ReactiveFormsModule
   ]
 })
 export class DeliveryModule { }
