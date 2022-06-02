@@ -39,7 +39,7 @@ const routes: Routes = [
         path: 'add-auth-user',
         component: AddEditAuthUserComponent,
         data: {
-          title: 'Add Distributors',
+          title: 'Add Autherized User',
           parent: 'Distributors'
         }
       },

@@ -23,14 +23,14 @@ export const ROUTES: SideNavInterface[] = [
                 iconTheme: '',
                 submenu: [] 
             },
-            { 
-                path: 'masters/delivery-person',
-                title: 'Delivery person', 
-                iconType: '', 
-                icon: '',
-                iconTheme: '',
-                submenu: [] 
-            },
+            // { 
+            //     path: 'masters/delivery-person',
+            //     title: 'Delivery person', 
+            //     iconType: '', 
+            //     icon: '',
+            //     iconTheme: '',
+            //     submenu: [] 
+            // },
             { 
                 path: 'masters/branches',
                 title: 'Branches', 
