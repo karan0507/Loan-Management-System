@@ -19,8 +19,8 @@
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please input your firm name!">
                             <!-- (nzFocus)="" (keyup)="" -->
-                            <nz-select class="w-100" nzPlaceHolder="Select candidate"
-                            formControlName="candidate" nzShowSearch nzAllowClear>
+                            <nz-select class="w-100" nzPlaceHolder="Select Firm Type"
+                            formControlName="firm_type" nzShowSearch nzAllowClear>
                             <nz-option *ngFor="let item of firmType" [nzValue]="item?.id"
                                 [nzLabel]="item?.first_name + item?.last_name"></nz-option>
                         </nz-select>

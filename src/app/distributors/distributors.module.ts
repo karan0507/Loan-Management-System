@@ -7,10 +7,11 @@ import { AuthorizeUserComponent } from './authorize-user/authorize-user.componen
 import { DemoNgZorroAntdModule } from '../ng-zorro-antd.module';
 import { AddEditDistributorComponent } from './add-edit-distributor/add-edit-distributor.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { AddEditAuthUserComponent } from './add-edit-auth-user/add-edit-auth-user.component';
 
 
 @NgModule({
-  declarations: [DistributorsComponent, AuthorizeUserComponent, AddEditDistributorComponent],
+  declarations: [DistributorsComponent, AuthorizeUserComponent, AddEditDistributorComponent, AddEditAuthUserComponent],
   imports: [
     CommonModule,
     DistributorsRoutingModule,

@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { AddEditCustomerComponent } from './add-edit-customer/add-edit-customer.component';
 import { CustomersComponent } from './customers/customers.component';
 
 const routes: Routes = [
@@ -18,6 +19,7 @@ const routes: Routes = [
     children: [
       {
         path: 'add-customer',
+        component:AddEditCustomerComponent,
         data: {
           title:'Add Customer',
           parent:'Customer',
@@ -26,6 +28,7 @@ const routes: Routes = [
       },
       {
         path: 'edit-customer',
+        component:AddEditCustomerComponent,
         data: {
           title:'Edit Customer',
           parent:'Customer',

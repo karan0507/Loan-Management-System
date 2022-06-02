@@ -1,0 +1,137 @@
+<main>
+    <nz-card class="m-b-8">
+        <h5 class="font-weight-bold">Personal Details</h5>
+        <form nz-form [formGroup]="authUserForm">
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired nzFor="name">Full Name
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please input your firm name!">
+                            <input type="text" nz-input formControlName="firmname" placeholder="Enter Firm Name" />
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-center" nzRequired>Phone no
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your phone no!">
+                            <nz-input-group>
+                                <input type="text" nz-input formControlName="phone_no" placeholder="Enter Phone no" />
+                            </nz-input-group>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" nzRequired>Address Line 1
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please enter your  Address Line 1!">
+                            <nz-input-group>
+                                <input type="text" nz-input formControlName="adddr_1"
+                                    placeholder="Enter Address Line 1" />
+                            </nz-input-group>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-center" nzRequired>Address Line 2
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please enter your  Address Line 2!">
+                            <nz-input-group>
+                                <input type="text" nz-input formControlName="addr_2"
+                                    placeholder="Enter Address Line 2" />
+                            </nz-input-group>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>City
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please enter your city!">
+                            <input type="text" nz-input formControlName="city" placeholder="Enter City" />
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-center" nzRequired>State
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please select your state!">
+                            <nz-input-group>
+                                <input type="text" nz-input formControlName="state" placeholder="Enter State" />
+                            </nz-input-group>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Pincode
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please enter your pincode!">
+                            <nz-input-group>
+                                <input type="text" nz-input formControlName="pincode" placeholder="Enter pincode" />
+                            </nz-input-group>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+            </div>
+            <nz-divider></nz-divider>
+            <h5 class="font-weight-bold">KYC Details</h5>
+            <div class="row">
+                <div class="col-md-6">
+
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Address Proof
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please enter your pincode!">
+                            <div class="d-flex">
+                                <nz-select class="w-100" nzPlaceHolder="Select candidate" formControlName="candidate"
+                                    nzShowSearch nzAllowClear>
+                                    <nz-option *ngFor="let item of addr_proof" [nzValue]="item?.id"
+                                        [nzLabel]="item?.first_name + item?.last_name"></nz-option>
+                                </nz-select>
+                                <i nz-icon nzType="upload" class="ml-3 align-self-center" nzTheme="outline"></i>
+                            </div>
+                        </nz-form-control>
+                    </nz-form-item>
+
+
+                </div>
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Identity Proof
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please enter your pincode!">
+                            <div class="d-flex">
+                                <nz-select class="w-100" nzPlaceHolder="Select candidate" formControlName="candidate"
+                                    nzShowSearch nzAllowClear>
+                                    <nz-option *ngFor="let item of id_proof" [nzValue]="item?.id"
+                                        [nzLabel]="item?.first_name + item?.last_name"></nz-option>
+                                </nz-select>
+                                <i nz-icon nzType="upload" class="ml-3 align-self-center" nzTheme="outline"></i>
+                            </div>
+                        </nz-form-control>
+                    </nz-form-item>
+
+                </div>
+            </div>
+        </form>
+        <!-- <div class="d-flex justify-content-md-end">
+           
+        </div> -->
+    </nz-card>
+    <div class="total-section text-center">
+        <div class="d-flex justify-content-end m-3">
+            <button nz-button class="text-black border-dark px-5" nzType="default" nzGhost>Reset</button>
+            <button nz-button nzType="primary" class="ml-3 bg-dark px-5 text-white border-0">Save</button>
+        </div>
+    </div>
+</main>
