@@ -7,15 +7,20 @@ import { DeliveryPersonComponent } from './delivery-person/delivery-person.compo
 import { BranchesComponent } from './branches/branches.component';
 import { VaultsComponent } from './vaults/vaults.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { DemoNgZorroAntdModule } from '../ng-zorro-antd.module';
+import { AddEmployeComponent } from './employees/add-employe/add-employe.component';
+import { PasswordComponent } from './employees/password/password.component';
+import { AddBranchComponent } from './branches/add-branch/add-branch.component';
 
 
 @NgModule({
-  declarations: [EmployeesComponent, DeliveryPersonComponent, BranchesComponent, VaultsComponent],
+  declarations: [EmployeesComponent, DeliveryPersonComponent, BranchesComponent, VaultsComponent, AddEmployeComponent, PasswordComponent, AddBranchComponent],
   imports: [
     CommonModule,
     MastersRoutingModule,
     ReactiveFormsModule,
     FormsModule,
+    DemoNgZorroAntdModule
   ]
 })
 export class MastersModule { }
