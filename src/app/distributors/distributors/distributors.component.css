@@ -1,0 +1,9 @@
+::ng-deep .ant-modal-header .ant-modal-footer {
+    border-bottom: 2px solid transparent;
+    /* position: relative; */
+}
+
+::ng-deep  .ant-modal-footer {
+    border-bottom: 2px solid transparent;
+    /* position: relative; */
+}
