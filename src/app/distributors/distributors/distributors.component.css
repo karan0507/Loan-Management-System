@@ -1,9 +1,7 @@
-::ng-deep .ant-modal-header .ant-modal-footer {
+/* ::ng-deep .ant-modal-header {
     border-bottom: 2px solid transparent;
-    /* position: relative; */
-}
+} */
 
-::ng-deep  .ant-modal-footer {
+::ng-deep  .titleContent .ant-modal-header .ant-modal-title {
     border-bottom: 2px solid transparent;
-    /* position: relative; */
 }

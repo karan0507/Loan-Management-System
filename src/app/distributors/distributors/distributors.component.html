@@ -100,9 +100,9 @@
     </nz-card>
 </section>
 
-<section>
-    <nz-modal [(nzVisible)]="isModalOpen" [nzWidth]="isAuthorizeUser ? '1000px' : '600px'" nzClassName="titleContent" [nzTitle]="isDeleteDistibutor ? modalTitles : 'border-0'"
-        [nzClosable]="isDeleteDistibutor ? false : true " (nzOnCancel)="handleCancel()" [nzFooter]="footerModal">
+<section class="wrapper">
+    <nz-modal [(nzVisible)]="isModalOpen" [nzWidth]="isAuthorizeUser ? '1000px' : '600px'" nzClassName="titleContent" [nzTitle]="isDeleteDistibutor ? null : modalTitles"
+        [nzClosable]="isDeleteDistibutor ? false : true " (nzOnCancel)="handleCancel()" [nzFooter]="isDeleteDistibutor ? null : footerModal">
 
         <section *ngIf="isAuthorizeUser">
             <ng-container>

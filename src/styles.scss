@@ -56,14 +56,27 @@
         display: flex;
     }
 
-    .breadcrumbutton{
+    .breadcrumbutton {
         position: absolute;
         top: 5.2rem;
         right: 2.5rem;
     }
-    
+
     .total_count_text {
         width: fit-content;
         margin-top: -3em;
     }
+}
+
+.wrapper {
+    .ant-modal-header {
+        border-bottom: 1px solid transparent
+    }
+    .ant-modal-header ::after{
+        border-bottom: 1px solid transparent
+    }
+    .ant-modal-header ::before{
+        border-bottom: 1px solid transparent
+    }
+
 }
