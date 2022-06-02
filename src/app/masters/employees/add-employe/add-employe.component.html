@@ -1,0 +1,168 @@
+
+<nz-modal
+[(nzVisible)]="isVisible"
+[nzTitle]="modalTitle"
+[nzContent]="modalContent"
+[nzFooter]="modalFooter"
+(nzOnCancel)="handleCancel()"
+[nzWidth]="1000"
+>
+    <ng-template #modalTitle>Change Password</ng-template>
+
+    <ng-template #modalContent>
+      <form nz-form [formGroup]="addEmployeeForm" class="row">
+        <!-- userName -->
+          <nz-form-item class="col-lg-6">
+              <nz-form-label [nzSpan]="9" nzRequired>Employee First Name</nz-form-label>
+              <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="firstNameErrorTpl">
+                <input nz-input formControlName="firstName"/>
+                <ng-template #firstNameErrorTpl let-control>
+                  <ng-container *ngIf="control.hasError('required')">Please input your first name!</ng-container>
+                </ng-template>
+              </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item class="col-lg-6">
+              <nz-form-label [nzSpan]="9" nzRequired>Employee Last Name</nz-form-label>
+              <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="lastNameErrorTpl">
+                <input nz-input formControlName="lastName"/>
+                <ng-template #lastNameErrorTpl let-control>
+                  <ng-container *ngIf="control.hasError('required')">Please input your last name!</ng-container>
+                </ng-template>
+              </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item class="col-lg-6">
+              <nz-form-label [nzSpan]="9" nzRequired>Employee Code</nz-form-label>
+              <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="employeeCodeErrorTpl">
+                <input nz-input formControlName="employeeCode"/>
+                <ng-template #employeeCodeErrorTpl let-control>
+                  <ng-container *ngIf="control.hasError('required')">Please input your employee code!</ng-container>
+                </ng-template>
+              </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item class="col-lg-6">
+              <nz-form-label [nzSpan]="9" nzRequired>Associated Team</nz-form-label>
+              <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="associatedTeamErrorTpl">
+                <nz-select formControlName="associatedTeam" nzPlaceHolder="Please Select Associated Team">
+                  <nz-option nzValue="male" nzLabel="male"></nz-option>
+                  <nz-option nzValue="female" nzLabel="female"></nz-option>
+                </nz-select>
+                <ng-template #associatedTeamErrorTpl let-control>
+                  <ng-container *ngIf="control.hasError('required')">Please input your employee code!</ng-container>
+                </ng-template>
+              </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item class="col-lg-6">
+              <nz-form-label [nzSpan]="9" nzRequired>Designation</nz-form-label>
+              <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="designationErrorTpl">
+                <nz-select formControlName="designation" nzPlaceHolder="Please Select Designation">
+                  <nz-option nzValue="male" nzLabel="male"></nz-option>
+                  <nz-option nzValue="female" nzLabel="female"></nz-option>
+                </nz-select>
+                <ng-template #designationErrorTpl let-control>
+                  <ng-container *ngIf="control.hasError('required')">Please input your employee code!</ng-container>
+                </ng-template>
+              </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item class="col-lg-6">
+              <nz-form-label [nzSpan]="9" nzRequired>Work Role</nz-form-label>
+              <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="roleErrorTpl">
+                <nz-select formControlName="role" nzPlaceHolder="Please Select Work Role">
+                  <nz-option nzValue="male" nzLabel="male"></nz-option>
+                  <nz-option nzValue="female" nzLabel="female"></nz-option>
+                </nz-select>
+                <ng-template #roleErrorTpl let-control>
+                  <ng-container *ngIf="control.hasError('required')">Please input your employee code!</ng-container>
+                </ng-template>
+              </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item class="col-lg-6">
+              <nz-form-label [nzSpan]="9" nzRequired>Reporting Manager</nz-form-label>
+              <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="reportingManagerErrorTpl">
+                <nz-select formControlName="reportingManager" nzPlaceHolder="Please Select Reporting Manager">
+                  <nz-option nzValue="male" nzLabel="male"></nz-option>
+                  <nz-option nzValue="female" nzLabel="female"></nz-option>
+                </nz-select>
+                <ng-template #reportingManagerErrorTpl let-control>
+                  <ng-container *ngIf="control.hasError('required')">Please input your employee code!</ng-container>
+                </ng-template>
+              </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item class="col-lg-6">
+              <nz-form-label [nzSpan]="9" nzRequired>Assign Branch</nz-form-label>
+              <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="branchErrorTpl">
+                <nz-select formControlName="branch" nzPlaceHolder="Select Branch">
+                  <nz-option nzValue="male" nzLabel="male"></nz-option>
+                  <nz-option nzValue="female" nzLabel="female"></nz-option>
+                </nz-select>
+                <ng-template #branchErrorTpl let-control>
+                  <ng-container *ngIf="control.hasError('required')">Please input your employee code!</ng-container>
+                </ng-template>
+              </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item class="col-lg-6">
+            <nz-form-label [nzSpan]="9" nzRequired>Mobile no</nz-form-label>
+            <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="mobileNumErrorTpl">
+              <input nz-input formControlName="mobileNum"/>
+              <ng-template #mobileNumErrorTpl let-control>
+                <ng-container *ngIf="control.hasError('required')">Please input your last name!</ng-container>
+              </ng-template>
+            </nz-form-control>
+        </nz-form-item>
+    
+          <nz-form-item class="col-lg-6">
+            <nz-form-label [nzSpan]="9" nzRequired>Email ID</nz-form-label>
+            <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="emailErrorTpl">
+              <input nz-input formControlName="email" placeholder="xyz@gmail.com" type="email" />
+              <ng-template #emailErrorTpl let-control>
+                <ng-container *ngIf="control.hasError('email')">The input is not valid E-mail!</ng-container>
+                <ng-container *ngIf="control.hasError('required')">Please input your E-mail!</ng-container>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+
+          <nz-form-item class="col-lg-6">
+            <nz-form-label [nzSpan]="9" nzRequired>Password</nz-form-label>
+            <nz-form-control [nzSpan]="14" nzHasFeedback nzErrorTip="Please input your password!">
+              <input nz-input type="password" formControlName="password" (ngModelChange)="validateConfirmPassword()" />
+            </nz-form-control>
+          </nz-form-item>
+    
+          <nz-form-item class="col-lg-6">
+            <nz-form-label [nzSpan]="9" nzRequired>Confirm Password</nz-form-label>
+            <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="passwordErrorTpl">
+              <input nz-input type="password" formControlName="confirm" placeholder="confirm your password" />
+              <ng-template #passwordErrorTpl let-control>
+                <ng-container *ngIf="control.hasError('required')">Please confirm your password!</ng-container>
+                <ng-container *ngIf="control.hasError('confirm')">Password is inconsistent!</ng-container>
+              </ng-template>
+            </nz-form-control>
+          </nz-form-item>
+    
+          <nz-form-item class="col-lg-6">
+            <nz-form-label [nzSpan]="9" nzRequired>Status</nz-form-label>
+            <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="statusErrorTpl">
+              <nz-select formControlName="status" nzPlaceHolder="Select Status">
+                <nz-option nzValue="male" nzLabel="male"></nz-option>
+                <nz-option nzValue="female" nzLabel="female"></nz-option>
+              </nz-select>
+              <ng-template #statusErrorTpl let-control>
+                <ng-container *ngIf="control.hasError('required')">Please input your employee code!</ng-container>
+              </ng-template>
+            </nz-form-control>
+        </nz-form-item>
+      </form>
+    </ng-template>
+
+    <ng-template #modalFooter>
+        <button nz-button nzType="default" (click)="resetForm($event)">Cancel</button>
+        <button nz-button nzType="primary" (click)="handleOk()" [nzLoading]="isConfirmLoading" [disabled]="!addEmployeeForm.valid">Update</button>
+    </ng-template>
+</nz-modal>

@@ -7,37 +7,46 @@ import { VaultsComponent } from './vaults/vaults.component';
 
 const routes: Routes = [
   {
-    path: 'employee',
-    component: EmployeesComponent,
+    path: '',
     data: {
-      title: 'Employees',
-      parent: 'Masters'
-    }
-  },
-  {
-    path: 'delivery-person',
-    component: DeliveryPersonComponent,
-    data: {
-      title: 'Delivery person',
-      parent: 'Masters'
-    }
-  },
-  {
-    path: 'branches',
-    component: BranchesComponent,
-    data: {
-      title: 'Branches',
-      parent: 'Masters'
-    }
-  },
-  {
-    path: 'vaults',
-    component: VaultsComponent,
-    data: {
-      title: 'Vaults',
-      parent: 'Masters'
-    }
-  },
+      title: 'Masters'
+    },
+    children: [
+      {
+        path: 'employee',
+        component: EmployeesComponent,
+        data: {
+          title: 'Employees',
+          parent: 'Masters'
+        }
+      },
+      {
+        path: 'delivery-person',
+        component: DeliveryPersonComponent,
+        data: {
+          title: 'Delivery person',
+          parent: 'Masters'
+        }
+      },
+      {
+        path: 'branches',
+        component: BranchesComponent,
+        data: {
+          title: 'Branches',
+          parent: 'Masters'
+        }
+      },
+      {
+        path: 'vaults',
+        component: VaultsComponent,
+        data: {
+          title: 'Vaults',
+          parent: 'Masters'
+        }
+      }
+    ]
+  }
+  
 ];
 
 @NgModule({
