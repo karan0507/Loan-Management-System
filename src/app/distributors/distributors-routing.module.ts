@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { AddEditDistributorComponent } from './add-edit-distributor/add-edit-distributor.component';
 import { DistributorsComponent } from './distributors/distributors.component';
 
 const routes: Routes = [
@@ -10,6 +11,30 @@ const routes: Routes = [
       title: 'Distributors',
       parent: 'Distributors'
     }
+  },
+  {
+    path: '',
+    data: {
+      title: 'Distributors',
+    },
+    children:[
+      {
+        path: 'add-distributor',
+        component: AddEditDistributorComponent,
+        data: {
+          title: 'Add Distributors',
+          parent: 'Distributors'
+        }
+      },
+      {
+        path: 'edit-distributor',
+        component: AddEditDistributorComponent,
+        data: {
+          title: 'Edit Distributors',
+          parent: 'Distributors'
+        }
+      }
+    ]
   }
 ];
 
