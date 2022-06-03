@@ -1,25 +1,25 @@
-
 <div class="header_breadcrumb_section">
-    <button nz-button nzType="primary" class="ml-auto" (click)="addEmployeeModel?addEmployeeModel=false:addEmployeeModel=true">+ Add Employee</button>
+    <button nz-button nzType="primary" class="ml-auto" routerLink="/masters/employee/add-employee">+ Add
+        Employee</button>
 </div>
 <section>
     <nz-card>
         <div class="row">
             <div class="col-md-4 mb-3 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                    <input type="text"nz-input placeholder="Search by name, mobile"/>
+                    <input type="text" nz-input placeholder="Search by name, mobile" />
                 </nz-input-group>
                 <ng-template #suffixIconButton>
                     <button nz-button nzType="secondary" nzSearch><i nz-icon nzType="search"></i></button>
                 </ng-template>
-                <button nz-button nzType="default" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"  class="ml-2">
+                <button nz-button nzType="default" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                    class="ml-2">
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
             <div class="col-md-8 mb-3 d-flex justify-content-md-end flex-wrap">
-                <nz-range-picker style="min-width: 10rem;" ></nz-range-picker>
-                <nz-select class="mx-1 mb-2" style="min-width: 10rem;" nzAllowClear
-                    nzPlaceHolder="Filter By ">
+                <nz-range-picker style="min-width: 10rem;"></nz-range-picker>
+                <nz-select class="mx-1 mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By ">
                     <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
                     <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
                 </nz-select>
@@ -28,7 +28,8 @@
 
         <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
         [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
-        <nz-table #basicTable [nzFrontPagination]="true" [nzData]="1" [nzShowSizeChanger]="true" [nzPageIndex]="1" [nzTotal]="1">
+        <nz-table #basicTable [nzFrontPagination]="true" [nzData]="1" [nzShowSizeChanger]="true" [nzPageIndex]="1"
+            [nzTotal]="1">
             <thead>
                 <tr>
                     <th nzWidth="3rem">#</th>
@@ -63,15 +64,16 @@
                                 <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
                             </a>
                             <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                <ul nz-menu>    
-                                    <li nz-menu-item>
-                                        <span class="m-l-5" (click)="passwordModel?passwordModel=false:passwordModel=true">Change Password</span>
+                                <ul nz-menu>
+                                    <li nz-menu-item (click)="passwordModel?passwordModel=false:passwordModel=true">
+                                        <span class="m-l-5">Change
+                                            Password</span>
                                     </li>
-                                    <li nz-menu-item>
-                                        <span class="m-l-5" (click)="addEmployeeModel?addEmployeeModel=false:addEmployeeModel=true">Edit</span>
+                                    <li nz-menu-item routerLink="/masters/employee/edit-employee">
+                                        <span class="m-l-5">Edit</span>
                                     </li>
-                                    <li nz-menu-item>
-                                        <span class="m-l-5" (click)="showDeleteConfirm()">Delete</span>
+                                    <li nz-menu-item (click)="deleteModalOpen=true">
+                                        <span class="m-l-5">Delete</span>
                                     </li>
                                     <li nz-menu-item>
                                         <span class="m-l-5">Inactive</span>
@@ -91,4 +93,18 @@
 
 <app-password [isVisible]="passwordModel"></app-password>
 
-<app-add-employe [isVisible]="addEmployeeModel"></app-add-employe>
+<nz-modal [(nzVisible)]="deleteModalOpen" [nzWidth]="'600px'" nzClassName="titleContent" [nzTitle]="null"
+    [nzClosable]="false" (nzOnCancel)="deleteModalOpen = false" [nzFooter]="null">
+
+    <div class="d-flex flex-column justify-content-center">
+        <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
+        <h3 class="text-center my-3">You are about to delete an employee detail with Employee code Emp-023</h3>
+        <p class="text-center">This action will delete the details permanently.
+            Are You Sure? </p>
+        <div class="d-flex justify-content-center">
+            <button nz-button class="text-black border-dark" nzType="default" nzGhost>Cancel</button>
+            <button nz-button nzType="primary" class="ml-3 bg-dark text-white border-0">Ok</button>
+
+        </div>
+    </div>
+</nz-modal>

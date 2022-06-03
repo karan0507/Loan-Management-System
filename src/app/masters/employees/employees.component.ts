@@ -15,19 +15,6 @@ export class EmployeesComponent implements OnInit {
     
   }
 
-  showDeleteConfirm(): void {
-    this.modal.confirm({
-      nzContent: 'This action will delete the details permanently. Are You Sure? ',
-      nzTitle: '<b style="color: red;">You are about to delete an employee detail with Employee code Emp-023</b>',
-      nzOkText: 'Yes',
-      nzOkType: 'primary',
-      nzOkDanger: true,
-      nzOnOk: () => console.log('OK'),
-      nzCancelText: 'No',
-      nzOnCancel: () => console.log('Cancel')
-    });
-  }
-
   public noWhitespaceValidator(control: FormControl) {
     const isWhitespace = (control.value || '').trim().length === 0;
     const isValid = !isWhitespace;
@@ -35,5 +22,5 @@ export class EmployeesComponent implements OnInit {
 }
 
   passwordModel:boolean;
-  addEmployeeModel:boolean;
+  deleteModalOpen: boolean = false;
 }

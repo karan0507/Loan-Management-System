@@ -35,5 +35,5 @@ export class VaultsComponent implements OnInit {
 }
 
   addBranchModel:boolean;
-
+  deleteModalOpen: boolean = false;
 }
