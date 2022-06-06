@@ -14,20 +14,7 @@ export class BranchesComponent implements OnInit {
   ngOnInit(): void {
     
   }
-
-  showDeleteConfirm(): void {
-    this.modal.confirm({
-      nzContent: 'This action will delete the details permanently. Are You Sure? ',
-      nzTitle: '<b style="color: red;">You are about to delete Branch details with UID as D-00001</b>',
-      nzOkText: 'Yes',
-      nzOkType: 'primary',
-      nzOkDanger: true,
-      nzOnOk: () => console.log('OK'),
-      nzCancelText: 'No',
-      nzOnCancel: () => console.log('Cancel')
-    });
-  }
-
+  
   public noWhitespaceValidator(control: FormControl) {
     const isWhitespace = (control.value || '').trim().length === 0;
     const isValid = !isWhitespace;
@@ -35,4 +22,5 @@ export class BranchesComponent implements OnInit {
 }
 
   addBranchModel:boolean;
+  deleteModalOpen: boolean = false;
 }

@@ -1,6 +1,6 @@
 
 <div class="header_breadcrumb_section">
-    <button nz-button nzType="primary" class="ml-auto" (click)="addBranchModel?addBranchModel=false:addBranchModel=true">+ Add Vault</button>
+    <button nz-button nzType="primary" class="ml-auto" routerLink="/masters/vaults/add-vault">+ Add Vault</button>
 </div>
 <section>
     <nz-card>
@@ -32,12 +32,13 @@
             <thead>
                 <tr>
                     <th nzWidth="3rem">#</th>
-                    <th>Vault Name</th>
+                    <th>Name</th>
                     <th>UID</th>
-                    <th>Address</th>
-                    <th>Regd. On </th>
-                    <th>Branch name</th>
+                    <th>No. Pieces</th>
+                    <th>Net weight </th>
+                    <th>Serial number</th>
                     <th>Status</th>
+                    <th>Collaterals</th>
                     <th nzWidth="5rem" nzRight>Action</th>
                 </tr>
             </thead>
@@ -46,12 +47,13 @@
                     <td>1</td>
                     <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                    <td>Branch1</td>
+                    <td>Rohan</td>
                     <td>B-00001</td>
-                    <td>Parel</td>
-                    <td>Mar 20, 2022 6:05 PM</td>
+                    <td>2</td>
                     <td>20</td>
+                    <td>4234231</td>
                     <td>Active</td>
+                    <td>View</td>
                     <td nzRight>
                         <div>
                             <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
@@ -60,16 +62,16 @@
                             </a>
                             <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                 <ul nz-menu>    
-                                    <li nz-menu-item>
-                                        <span class="m-l-5" (click)="addBranchModel?addBranchModel=false:addBranchModel=true">Edit</span>
+                                    <li nz-menu-item routerLink="/masters/vaults/edit-vault">
+                                        <span class="m-l-5">Edit</span>
                                     </li>
-                                    <li nz-menu-item>
-                                        <span class="m-l-5" (click)="showDeleteConfirm()">Delete</span>
+                                    <li nz-menu-item (click)="deleteModalOpen=true">
+                                        <span class="m-l-5" >Delete</span>
                                     </li>
                                     <li nz-menu-item>
                                         <span class="m-l-5">Inactive</span>
                                     </li>
-                                    <li nz-menu-item>
+                                    <li nz-menu-item routerLink="/masters/vaults/view-collaterals">
                                         <span class="m-l-5">View Collaterals</span>
                                     </li>
                                 </ul>
@@ -80,6 +82,19 @@
             </tbody>
         </nz-table>
     </nz-card>
-</section>
 
-<app-add-branch [isVisible]="addBranchModel"></app-add-branch>
+    <nz-modal [(nzVisible)]="deleteModalOpen" [nzWidth]="'600px'" nzClassName="titleContent" [nzTitle]="null"
+    [nzClosable]="false" (nzOnCancel)="deleteModalOpen = false" [nzFooter]="null">
+
+    <div class="d-flex flex-column justify-content-center">
+        <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
+        <h3 class="text-center my-3">You are about to delete Branch details with UID as D-00001</h3>
+        <p class="text-center">This action will delete the details permanently.
+            Are You Sure? </p>
+        <div class="d-flex justify-content-center">
+            <button nz-button class="text-black border-dark" nzType="default" nzGhost>Cancel</button>
+            <button nz-button nzType="primary" class="ml-3 bg-dark text-white border-0">Ok</button>
+        </div>
+    </div>
+    </nz-modal>
+</section>
