@@ -1,0 +1,119 @@
+<nz-card>
+    <nz-tabset [nzTabBarExtraContent]="extraTemplate">
+        <nz-tab class="text-gray" *ngFor="let tab of viewDistTabs" [nzTitle]="tab?.name">
+
+            <section *ngIf="tab?.name == 'Dashboard'">
+                <div class="row my-3">
+                    <div class="col-md-3" *ngFor="let item of dashboardCardData; let i = index">
+                        <nz-card class="bg-light-gray h-100">
+
+                            <div class="d-flex">
+                                <label class="text-muted font-size-14">
+                                    {{item?.name}}</label> <i nz-icon class="align-self-center ml-3"
+                                    nzType="info-circle" nzTheme="outline"></i>
+                            </div>
+                            <h3 class="font-weight-semibold font-size-30 my-3"><span *ngIf="i == 0 || i == 1">₹</span>{{item?.value}}
+                            </h3>
+                            <div class="w-100" *ngIf="i == 0">
+                                <nz-progress [nzStrokeColor]="'black'" nzStrokeLinecap="square"
+                                    [nzPercent]="item?.value / 1000"></nz-progress>
+                            </div>
+                            <!-- <div class="my-3 w-100" style="position: absolute; bottom:0">
+                                   
+                                </div> -->
+
+                        </nz-card>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <nz-card class="h-100 bg-light-gray">
+                            <div class="d-flex justify-content-between">
+                                <h5 class="font-weight-bold">Payment Analytics</h5>
+                                <nz-radio-group [(ngModel)]="paymentOpt">
+                                    <label nz-radio-button nzValue="today"><span>Today</span></label>
+                                    <label nz-radio-button nzValue="this_month"><span>This Month</span></label>
+                                    <label nz-radio-button nzValue="over_all"><span>Overall</span></label>
+                                </nz-radio-group>
+                            </div>
+                            <div class="d-flex flex-column">
+                                <label class="text-muted">Cash Collected Today</label>
+                                <h5 class="font-size-24">8,00,000</h5>
+                            </div>
+                            <canvas ngChartjs [datasets]="stackedAreaChartData" [labels]="stackedAreaChartLabels"
+                                [options]="stackedAreaChartOptions" [colors]="stackedAreaChartColors"
+                                [legend]="stackedAreaChartLegend" [chartType]="stackedAreaChartType">
+                            </canvas>
+                        </nz-card>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="d-flex my-3">
+                            <div class="col-md-6  d-flex">
+                                <nz-badge nzStatus="default" [nzColor]="'gray'" class="h-100 dashboard-badge">
+                                </nz-badge>
+                                <div class="ml-3 d-flex flex-column">
+                                    <label class="text-muted font-size-14">Loan Requests</label>
+                                    <h3>20</h3>
+                                </div>
+                            </div>
+                            <div class="col-md-6  d-flex">
+                                <nz-badge nzStatus="default" [nzColor]="'gray'" class="h-100 dashboard-badge">
+                                </nz-badge>
+                                <div class="ml-3 d-flex flex-column">
+                                    <label class="text-muted font-size-14">Verified Users</label>
+                                    <h3>19/30</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <nz-card class="h-100 bg-light-gray">
+                            <h5 class="font-weight-bold mb-3">Recent Transactions</h5>
+                            <nz-table #basicTable [nzData]="recenTransactionData" [nzShowPagination]="'false'">
+                                <thead>
+                                    <tr>
+                                        <th>Date & Time</th>
+                                        <th>Customer Name</th>
+                                        <th>Payment Type</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let data of recenTransactionData; index as i">
+                                        <!-- | date: "mediumDate" -->
+                                        <td>{{ data.date_time}}</td>
+                                        <td>{{ data.cust_name ? data?.cust_name : '-' }}</td>
+                                        <td>{{ data.payment_type ? data.payment_type : '-' }}</td>
+                                        <td>{{ data.amount ? data.amount : '-' }}</td>
+                                    </tr>
+                                </tbody>
+                            </nz-table>
+                        </nz-card>
+                    </div>
+                </div>
+            </section>
+            <section *ngIf="tab?.name == 'Firm Details' || tab?.name == 'Dashboard'">
+                <nz-page-header class="site-page-header acc-bg-light"
+                [nzTitle]="firmDetails">
+                <ng-template #firmDetails>
+                    <div class="d-flex">
+                       <label class="font-size-14 font-weight-normal"> Firm Details</label>
+                    </div>
+                </ng-template>
+          </nz-page-header>
+            </section>
+            <section *ngIf="tab?.name == 'Authorized Users' || tab?.name == 'Dashboard'">auth user</section>
+            <section *ngIf="tab?.name == 'Customers' || tab?.name == 'Dashboard'">cust</section>
+            <section *ngIf="tab?.name == 'Loans' || tab?.name == 'Dashboard'">loans</section>
+            <section *ngIf="tab?.name == 'Collaterals' || tab?.name == 'Dashboard'">collat</section>
+            <section *ngIf="tab?.name == 'Bar Codes' || tab?.name == 'Dashboard'">bar</section>
+            <section *ngIf="tab?.name == 'Payout' || tab?.name == 'Dashboard'">pays</section>
+
+
+
+        </nz-tab>
+    </nz-tabset>
+    <ng-template #extraTemplate>
+        <button class="bg-gray text-white" nz-button>Edit</button>
+    </ng-template>
+</nz-card>

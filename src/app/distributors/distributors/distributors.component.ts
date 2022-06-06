@@ -46,8 +46,8 @@ export class DistributorsComponent implements OnInit {
 
   handleCancel() {
     this.isAuthorizeUser = false
-    this.isModalOpen = false
     this.isDeleteDistibutor = false
+     this.isModalOpen = false
   }
 
 }
