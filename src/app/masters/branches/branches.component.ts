@@ -9,7 +9,7 @@ import { NzModalService } from 'ng-zorro-antd/modal';
 })
 export class BranchesComponent implements OnInit {
 
-  constructor(private modal: NzModalService) { }
+  constructor() { }
 
   ngOnInit(): void {
     

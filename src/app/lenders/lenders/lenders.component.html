@@ -1,1 +1,84 @@
-<p>lenders works!</p>
+<div class="header_breadcrumb_section">
+    <button nz-button nzType="primary" class="ml-auto" routerLink="/lenders/add-lender">+ Add Lender</button>
+</div>
+<section>
+    <nz-card>
+        <div class="row">
+            <div class="col-md-4 mb-3 d-flex">
+                <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                    <input type="text" nz-input placeholder="Search by name, mobile" />
+                </nz-input-group>
+                <ng-template #suffixIconButton>
+                    <button nz-button nzType="secondary" nzSearch><i nz-icon nzType="search"></i></button>
+                </ng-template>
+                <button nz-button nzType="default" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                    class="ml-2">
+                    <i nz-icon nzType="undo"></i>
+                </button>
+            </div>
+            <div class="col-md-8 mb-3 d-flex justify-content-md-end flex-wrap">
+                <nz-range-picker style="min-width: 10rem;"></nz-range-picker>
+                <nz-select class="mx-1 mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By ">
+                    <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
+                    <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
+                </nz-select>
+            </div>
+        </div>
+
+        <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
+        [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
+        <nz-table #basicTable [nzFrontPagination]="true" [nzData]="1" [nzShowSizeChanger]="true" [nzPageIndex]="1"
+            [nzTotal]="1">
+            <thead>
+                <tr>
+                    <th nzWidth="3rem">#</th>
+                    <th>Lender Detail</th>
+                    <th>Regd. On </th>
+                    <th>NBFC Line Given</th>
+                    <th>Amt. Received in Escrow A/C</th>
+                    <th>Verified(KYC)</th>
+                    <th>Status</th>
+                    <th nzWidth="5rem" nzRight>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <!-- <td *ngIf="page === 1">{{i+1}}</td>
+                    <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
+                    <td>NBFC</td>
+                    <td>Mar 20, 2022 </td>
+                    <td>0</td>
+                    <td>100000</td>
+                    <td>Pending</td>
+                    <td>Active</td>
+                    <td nzRight>
+                        <div>
+                            <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
+                                [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown">
+                                <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                            </a>
+                            <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                <ul nz-menu>
+                                    <li nz-menu-item routerLink="/lenders/edit-lender">
+                                        <span class="m-l-5">Edit</span>
+                                    </li>
+                                    <li nz-menu-item>
+                                        <span class="m-l-5">Inactive</span>
+                                    </li>
+                                    <li nz-menu-item>
+                                        <span class="m-l-5">Upload Agreement</span>
+                                    </li>
+                                    <li nz-menu-item>
+                                        <span class="m-l-5">Show Agreement</span>
+                                    </li>
+                                </ul>
+                            </nz-dropdown-menu>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </nz-table>
+    </nz-card>
+
+</section>

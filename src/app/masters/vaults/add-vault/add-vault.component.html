@@ -2,7 +2,7 @@
     <form nz-form [formGroup]="addVaultForm" class="row">
       <!-- Branch Name -->
         <nz-form-item class="col-lg-6">
-            <nz-form-label [nzSpan]="9" nzRequired>Branch Name</nz-form-label>
+            <nz-form-label [nzSpan]="9" nzRequired class="text-left">Branch Name</nz-form-label>
             <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="branchNameErrorTpl">
               <input nz-input formControlName="branchName"/>
               <ng-template #branchNameErrorTpl let-control>
@@ -12,7 +12,7 @@
         </nz-form-item>
   
         <nz-form-item class="col-lg-6">
-            <nz-form-label [nzSpan]="9" nzRequired>Address Line 1</nz-form-label>
+            <nz-form-label [nzSpan]="9" nzRequired class="text-left">Address Line 1</nz-form-label>
             <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="addressLine1ErrorTpl">
               <input nz-input formControlName="addressLine1"/>
               <ng-template #addressLine1ErrorTpl let-control>
@@ -22,7 +22,7 @@
         </nz-form-item>
   
         <nz-form-item class="col-lg-6">
-            <nz-form-label [nzSpan]="9" nzRequired>Address Line 2</nz-form-label>
+            <nz-form-label [nzSpan]="9" nzRequired class="text-left">Address Line 2</nz-form-label>
             <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="addressLine2ErrorTpl">
               <input nz-input formControlName="addressLine2"/>
               <ng-template #addressLine2ErrorTpl let-control>
@@ -32,7 +32,7 @@
         </nz-form-item>
   
         <nz-form-item class="col-lg-6">
-          <nz-form-label [nzSpan]="9" nzRequired>City</nz-form-label>
+          <nz-form-label [nzSpan]="9" nzRequired class="text-left">City</nz-form-label>
           <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="cityErrorTpl">
             <input nz-input formControlName="city"/>
             <ng-template #cityErrorTpl let-control>
@@ -42,7 +42,7 @@
       </nz-form-item>
   
         <nz-form-item class="col-lg-6">
-          <nz-form-label [nzSpan]="9" nzRequired>State</nz-form-label>
+          <nz-form-label [nzSpan]="9" nzRequired class="text-left">State</nz-form-label>
           <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="stateErrorTpl">
             <input nz-input formControlName="state"/>
             <ng-template #stateErrorTpl let-control>
@@ -52,7 +52,7 @@
       </nz-form-item>
   
         <nz-form-item class="col-lg-6">
-          <nz-form-label [nzSpan]="9" nzRequired>Pin Code</nz-form-label>
+          <nz-form-label [nzSpan]="9" nzRequired class="text-left">Pin Code</nz-form-label>
           <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="pinCodeErrorTpl">
             <input nz-input formControlName="pinCode"/>
             <ng-template #pinCodeErrorTpl let-control>
@@ -62,7 +62,7 @@
       </nz-form-item>
   
         <nz-form-item class="col-lg-6">
-          <nz-form-label [nzSpan]="9" nzRequired>Contact no</nz-form-label>
+          <nz-form-label [nzSpan]="9" nzRequired class="text-left">Contact no</nz-form-label>
           <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="mobileNumErrorTpl">
             <input nz-input formControlName="contactNum"/>
             <ng-template #mobileNumErrorTpl let-control>
@@ -72,7 +72,7 @@
       </nz-form-item>
   
         <nz-form-item class="col-lg-6">
-          <nz-form-label [nzSpan]="9" nzRequired>Branch Code</nz-form-label>
+          <nz-form-label [nzSpan]="9" nzRequired class="text-left">Branch Code</nz-form-label>
           <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="branchCodeErrorTpl">
             <input nz-input formControlName="branchCode"/>
             <ng-template #branchCodeErrorTpl let-control>
@@ -82,7 +82,7 @@
       </nz-form-item>
   
         <nz-form-item class="col-lg-6">
-          <nz-form-label [nzSpan]="9" nzRequired>Status</nz-form-label>
+          <nz-form-label [nzSpan]="9" nzRequired class="text-left">Status</nz-form-label>
           <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="statusErrorTpl">
             <nz-select formControlName="status" nzPlaceHolder="Select Status">
               <nz-option nzValue="male" nzLabel="male"></nz-option>

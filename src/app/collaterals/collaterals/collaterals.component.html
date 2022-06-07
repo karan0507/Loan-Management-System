@@ -1,1 +1,120 @@
-<p>collaterals works!</p>
+<div class="header_breadcrumb_section">
+    <div class="ml-auto">
+        <nz-select class="me-3 mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Branch">
+            <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
+            <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
+        </nz-select>
+        <button nz-button nzType="primary" routerLink="/lenders/add-lender">Export</button>
+    </div>
+    
+</div>
+<section>
+    <nz-card>
+        <div class="row">
+            <div class="col-md-3 mb-3 d-flex">
+                <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                    <input type="text" nz-input placeholder="Search by name, mobile" />
+                </nz-input-group>
+                <ng-template #suffixIconButton>
+                    <button nz-button nzType="secondary" nzSearch><i nz-icon nzType="search"></i></button>
+                </ng-template>
+                <button nz-button nzType="default" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                    class="ml-2">
+                    <i nz-icon nzType="undo"></i>
+                </button>
+            </div>
+            <div class="col-md-9 mb-3 d-flex justify-content-md-end flex-wrap">
+                <nz-range-picker style="min-width: 10rem;"></nz-range-picker>
+                <nz-select class="mx-1 mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Vault ">
+                    <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
+                    <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
+                </nz-select>
+                <nz-select class="mx-1 mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Distributor">
+                    <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
+                    <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
+                </nz-select>
+                <nz-select class="mx-1 mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Status">
+                    <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
+                    <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
+                </nz-select>
+            </div>
+        </div>
+
+        <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
+        [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
+        <nz-table #basicTable [nzFrontPagination]="true" [nzData]="1" [nzShowSizeChanger]="true" [nzPageIndex]="1"
+            [nzTotal]="1">
+            <thead>
+                <tr>
+                    <th nzWidth="3rem">#</th>
+                    <th>Customer
+                        Name</th>
+                    <th>Firm Name </th>
+                    <th>UID</th>
+                    <th>No. Pieces</th>
+                    <th>Net weight</th>
+                    <th>Serial number</th>
+                    <th>Gold Price</th>
+                    <th>Collateral Status</th>
+                    <th>Vault</th>
+                    <th>Collaterals</th>
+                    <th nzWidth="5rem" nzRight>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <!-- <td *ngIf="page === 1">{{i+1}}</td>
+                    <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
+                    <td>Rohit</td>
+                    <td>Tanishq </td>
+                    <td>C-00001</td>
+                    <td>2</td>
+                    <td>10</td>
+                    <td>4234234</td>
+                    <td>₹ 53,000</td>
+                    <td>Kvix</td>
+                    <td>Vault 1</td>
+                    <td><a (click)="showModal()" class=" text-decoration-underline text-dark">View</a></td>
+                    <td nzRight>
+                        <div>
+                            <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
+                                [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown">
+                                <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                            </a>
+                            <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                <ul nz-menu>
+                                    <li nz-menu-item routerLink="/lenders/edit-lender">
+                                        <span class="m-l-5">Edit</span>
+                                    </li>
+                                    <li nz-menu-item>
+                                        <span class="m-l-5">Inactive</span>
+                                    </li>
+                                    <li nz-menu-item>
+                                        <span class="m-l-5">Upload Agreement</span>
+                                    </li>
+                                    <li nz-menu-item>
+                                        <span class="m-l-5">Show Agreement</span>
+                                    </li>
+                                </ul>
+                            </nz-dropdown-menu>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </nz-table>
+    </nz-card>
+
+    <nz-modal [(nzVisible)]="isVisible" nzTitle="Invoice" [nzWidth]="800" [nzOkDisabled]="true" (nzOnCancel)="handleCancel()" (nzOnOk)="handleOk()">
+      <ng-container *nzModalContent>
+        <div class="row">
+            <div class="col-lg-3">
+                <img src="assets/images/others/Rectangle 3501.png" class="img-fluid" alt="">
+            </div>
+            <div class="col-lg-3">
+                <img src="assets/images/others/Rectangle 3502.png" class="img-fluid" alt="">
+            </div>
+        </div>
+      </ng-container>
+    </nz-modal>
+</section>

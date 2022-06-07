@@ -1,5 +1,5 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-add-branch',
@@ -27,19 +27,13 @@ export class AddBranchComponent implements OnInit {
     });
   }
 
-  @Input() isVisible;
   isConfirmLoading = false;
 
   handleOk(): void {
     this.isConfirmLoading = true;
     setTimeout(() => {
-      this.isVisible = false;
       this.isConfirmLoading = false;
     }, 1000);
-  }
-
-  handleCancel(): void {
-    this.isVisible = false;
   }
 
   submitForm(): void {
