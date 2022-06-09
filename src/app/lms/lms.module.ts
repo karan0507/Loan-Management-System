@@ -8,13 +8,17 @@ import { AuthorizationPolicyComponent } from './authorization-policy/authorizati
 import { DisbursementComponent } from './disbursement/disbursement.component';
 import { EscrowStatementComponent } from './escrow-statement/escrow-statement.component';
 import { DemoNgZorroAntdModule } from '../ng-zorro-antd.module';
+import { AddLoanComponent } from './loans/add-loan/add-loan.component';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 
 @NgModule({
-  declarations: [LoansComponent, RepaymentsComponent, AuthorizationPolicyComponent, DisbursementComponent, EscrowStatementComponent],
+  declarations: [LoansComponent, RepaymentsComponent, AuthorizationPolicyComponent, DisbursementComponent, EscrowStatementComponent, AddLoanComponent],
   imports: [
     CommonModule,
     LmsRoutingModule,
+    ReactiveFormsModule,
+    FormsModule,
     DemoNgZorroAntdModule
   ]
 })

@@ -1,0 +1,62 @@
+import { Component, OnInit } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+
+@Component({
+  selector: 'app-add-loan',
+  templateUrl: './add-loan.component.html',
+  styleUrls: ['./add-loan.component.css']
+})
+export class AddLoanComponent implements OnInit {
+
+  addLoanForm: FormGroup;
+
+  constructor(private fb: FormBuilder) { 
+  }
+
+  ngOnInit(): void {
+    this.addLoanForm = this.fb.group({
+      collateral: this.fb.group({
+        grossWeight: ['', [Validators.required]],
+        netWeight: ['', [Validators.required]],
+        purityPercent: ['', [Validators.required]],
+        pureGold: ['', [Validators.required]],
+        goldRate: ['', [Validators.required]],
+        noOfpieces: ['', [Validators.required]],
+      }),
+      documents: this.fb.group({
+        picturesFile: ['', [Validators.required]],
+        invoiceFile: ['', [Validators.required]],
+      }),
+      scheme: this.fb.group({
+        tenor: ['', [Validators.required]],
+        interestScheme: ['', [Validators.required]],
+      })
+    });
+  }
+
+  isConfirmLoading = false;
+
+  handleOk(): void {
+    this.isConfirmLoading = true;
+    setTimeout(() => {
+      this.isConfirmLoading = false;
+    }, 1000);
+  }
+
+  submitForm(): void {
+    console.log('submit', this.addLoanForm.value);
+  }
+
+  resetForm(e: MouseEvent): void {
+    e.preventDefault();
+    this.addLoanForm.reset();
+    for (const key in this.addLoanForm.controls) {
+      if (this.addLoanForm.controls.hasOwnProperty(key)) {
+        this.addLoanForm.controls[key].markAsPristine();
+        this.addLoanForm.controls[key].updateValueAndValidity();
+      }
+    }
+  }
+
+
+}

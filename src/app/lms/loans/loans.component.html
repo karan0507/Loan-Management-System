@@ -1,5 +1,12 @@
 <div class="header_breadcrumb_section">
-    <button nz-button nzType="primary" class="ml-auto">+ Add Loan</button>
+    <div class="ml-auto">
+        <nz-select class="me-3 mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Branch">
+            <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
+            <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
+        </nz-select>
+        <button nz-button nzType="primary" class="ml-auto" routerLink="/lms/loans/add-loan/">+ Add Loan</button>   
+    </div>
+    
 </div>
 <section>
     <nz-card>
@@ -69,7 +76,7 @@
                                         <span class="m-l-5">View</span>
                                     </li>
                                     <li nz-menu-item>
-                                        <span class="m-l-5">Edit</span>
+                                        <span class="m-l-5" routerLink="/lms/loans/edit-loan/">Edit</span>
                                     </li>
                                     <li nz-menu-item>
                                         <span class="m-l-5">Active</span>

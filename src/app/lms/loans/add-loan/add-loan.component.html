@@ -1,0 +1,136 @@
+<nz-card>
+    <form nz-form [formGroup]="addLoanForm" class="row">
+
+        <h5 class="mb-3">Collateral Details</h5>
+        <div formGroupName="collateral" class="row">
+            <!-- Branch Name -->
+            <nz-form-item class="col-lg-6">
+                <nz-form-label [nzSpan]="9" nzRequired class="text-left">Gross Weight(grams)</nz-form-label>
+                <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="grossWeightErrorTpl">
+                    <input nz-input formControlName="grossWeight" />
+                    <ng-template #grossWeightErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please input Gross Weight!</ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item class="col-lg-6">
+                <nz-form-label [nzSpan]="9" nzRequired class="text-left">Net Weight(grams)</nz-form-label>
+                <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="netWeightErrorTpl">
+                    <input nz-input formControlName="netWeight" />
+                    <ng-template #netWeightErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please input Net Weight!</ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item class="col-lg-6">
+                <nz-form-label [nzSpan]="9" nzRequired class="text-left">Purity Percentage(%)</nz-form-label>
+                <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="purityPercentErrorTpl">
+                    <input nz-input formControlName="purityPercent" />
+                    <ng-template #purityPercentErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please input Purity Percentage!
+                        </ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item class="col-lg-6">
+                <nz-form-label [nzSpan]="9" nzRequired class="text-left">Pure Gold(grams)</nz-form-label>
+                <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="pureGoldErrorTpl">
+                    <input nz-input formControlName="pureGold" />
+                    <ng-template #pureGoldErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please input Pure Gold!</ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item class="col-lg-6">
+                <nz-form-label [nzSpan]="9" nzRequired class="text-left">Gold rate/10gms</nz-form-label>
+                <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="goldRateErrorTpl">
+                    <input nz-input formControlName="goldRate" />
+                    <ng-template #goldRateErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please input Gold rate!</ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item class="col-lg-6">
+                <nz-form-label [nzSpan]="9" nzRequired class="text-left">Number of pieces</nz-form-label>
+                <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="piecesErrorTpl">
+                    <input nz-input formControlName="noOfpieces" />
+                    <ng-template #piecesErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please input Number of pieces!</ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+            <div>
+                <button nz-button nzType="primary" class="bg-dark px-3 text-white border-0">Estimate Loan</button>
+            </div>
+        </div>
+
+        <h5 class="my-4">Collateral Documents</h5>
+        <div formGroupName="documents" class="row">
+            <nz-form-item class="col-lg-6">
+                <nz-form-label [nzSpan]="9" nzRequired class="text-left">Collateral Invoice</nz-form-label>
+                <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="invoiceFileErrorTpl" class=" d-none">
+                    <input type="file" nz-input formControlName="invoiceFile" class=" d-none" id="invoice"/>
+                    <ng-template #invoiceFileErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please upload Collateral Invoice!</ng-container>
+                    </ng-template>
+                </nz-form-control>
+
+                <button nz-button nzType="primary" class="bg-dark px-3 text-white border-0"><label for="invoice">Upload</label></button>
+            </nz-form-item>
+
+            <nz-form-item class="col-lg-6">
+                <nz-form-label [nzSpan]="9" nzRequired class="text-left">Collateral Pictures</nz-form-label>
+                <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="picturesFileErrorTpl" class=" d-none">
+                    <input type="file" nz-input formControlName="picturesFile" class=" d-none" id="pictures"/>
+                    <ng-template #picturesFileErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please upload Collateral Pictures!</ng-container>
+                    </ng-template>
+                </nz-form-control>
+
+                <button nz-button nzType="primary" class="bg-dark px-3 text-white border-0"><label for="pictures">Upload</label></button>
+            </nz-form-item>
+        </div>
+
+        <h5 class="my-4">Scheme Details</h5>
+        <div formGroupName="scheme" class="row">
+            <nz-form-item class="col-lg-6">
+                <nz-form-label [nzSpan]="9" nzRequired class="text-left">Tenor(Months)</nz-form-label>
+                <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="tenorErrorTpl">
+                    <input nz-input formControlName="tenor" />
+                    <ng-template #tenorErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please input your Tenor!</ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item class="col-lg-6">
+                <nz-form-label [nzSpan]="9" nzRequired class="text-left">Interest Scheme</nz-form-label>
+                <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="interestSchemeErrorTpl">
+                    <nz-select formControlName="interestScheme" nzPlaceHolder="Select Scheme">
+                        <nz-option nzValue="male" nzLabel="male"></nz-option>
+                        <nz-option nzValue="female" nzLabel="female"></nz-option>
+                    </nz-select>
+                    <ng-template #interestSchemeErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please Select Interest Scheme!</ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+
+
+
+    </form>
+</nz-card>
+
+<div class="total-section text-center">
+    <div class="d-flex justify-content-end m-3">
+        <button nz-button nzType="default" class="text-black border-dark" (click)="resetForm($event)">Cancel</button>
+        <button nz-button nzType="primary" class="ml-3 bg-dark px-5 text-white border-0" (click)="handleOk()"
+            [nzLoading]="isConfirmLoading" [disabled]="!addLoanForm.valid">Save</button>
+    </div>
+</div>
