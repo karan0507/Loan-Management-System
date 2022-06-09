@@ -21,6 +21,9 @@ export class AddEditAuthUserComponent implements OnInit {
       state: [null, [Validators.required]],
       pincode: [null, [Validators.required]],
       phone_no: [null, [Validators.required]],
+      aadr_proof:[null, [Validators.required]],
+      identity_proof:[null, [Validators.required]]
+
     })
   }
 

@@ -8,16 +8,19 @@ import { DemoNgZorroAntdModule } from '../ng-zorro-antd.module';
 import { AddEditDistributorComponent } from './add-edit-distributor/add-edit-distributor.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AddEditAuthUserComponent } from './add-edit-auth-user/add-edit-auth-user.component';
+import { ViewDistributorComponent } from './view-distributor/view-distributor.component';
+import { NgChartjsModule } from 'ng-chartjs';
 
 
 @NgModule({
-  declarations: [DistributorsComponent, AuthorizeUserComponent, AddEditDistributorComponent, AddEditAuthUserComponent],
+  declarations: [DistributorsComponent, AuthorizeUserComponent, AddEditDistributorComponent, AddEditAuthUserComponent, ViewDistributorComponent],
   imports: [
     CommonModule,
     DistributorsRoutingModule,
     FormsModule,
     ReactiveFormsModule,
-    DemoNgZorroAntdModule
+    DemoNgZorroAntdModule,
+    NgChartjsModule
   ]
 })
 export class DistributorsModule { }

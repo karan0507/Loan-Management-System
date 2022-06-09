@@ -8,7 +8,7 @@
                         <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired nzFor="name">Full Name
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please input your firm name!">
-                            <input type="text" nz-input formControlName="firmname" placeholder="Enter Firm Name" />
+                            <input type="text" nz-input formControlName="full_name" placeholder="Enter Firm Name" />
                         </nz-form-control>
                     </nz-form-item>
                 </div>
@@ -29,7 +29,7 @@
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please enter your  Address Line 1!">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="adddr_1"
+                                <input type="text" nz-input formControlName="addr_1"
                                     placeholder="Enter Address Line 1" />
                             </nz-input-group>
                         </nz-form-control>
@@ -93,7 +93,7 @@
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please enter your pincode!">
                             <div class="d-flex">
-                                <nz-select class="w-100" nzPlaceHolder="Select candidate" formControlName="candidate"
+                                <nz-select class="w-100" nzPlaceHolder="Select address proof" formControlName="aadr_proof"
                                     nzShowSearch nzAllowClear>
                                     <nz-option *ngFor="let item of addr_proof" [nzValue]="item?.id"
                                         [nzLabel]="item?.first_name + item?.last_name"></nz-option>
@@ -111,7 +111,7 @@
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please enter your pincode!">
                             <div class="d-flex">
-                                <nz-select class="w-100" nzPlaceHolder="Select candidate" formControlName="candidate"
+                                <nz-select class="w-100" nzPlaceHolder="Select identity proof" formControlName="identity_proof"
                                     nzShowSearch nzAllowClear>
                                     <nz-option *ngFor="let item of id_proof" [nzValue]="item?.id"
                                         [nzLabel]="item?.first_name + item?.last_name"></nz-option>

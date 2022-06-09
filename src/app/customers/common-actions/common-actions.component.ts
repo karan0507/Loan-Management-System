@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 
 @Component({
   selector: 'app-common-actions',
@@ -6,16 +6,20 @@ import { Component, Input, OnInit } from '@angular/core';
   styleUrls: ['./common-actions.component.css']
 })
 export class CommonActionsComponent implements OnInit {
-  isModalOpen: boolean = false;
+  @Input() isModalOpen: boolean = false;
   @Input() action: any;
   @Input() customerData: any;
-
+  @Output() close = new EventEmitter<any>();
   constructor() { }
 
   ngOnInit(): void {
+console.log(this.isModalOpen, this.action);
+
   }
 
   handleCancel() {
+    this.isModalOpen = false; 
+    this.close.emit(false)
 
   }
 }

@@ -10,12 +10,15 @@ import { differenceInCalendarDays } from 'date-fns/esm';
 export class CustomersComponent implements OnInit {
   // Card Variables:
   api_call_loader = {
-    'listLoader': false
+    'listLoader': false,
+    'accordian':false
   }
   searchValue: any
   filterByStatus: any
   stageStatusList: any = []
-  customersDataset: any = []
+  customersDataset: any = [
+    {name:'Shyam Zavar',uid:'MSN92823',mobile:'90021200453',loan:'OS9201',total_loan_amount:'12,000', outstanding_amt:'9,200',regd_date:'2022-06-01',created_by:'Jamin',status:'Pending' }
+  ]
   date: any
   currentCustomerData : any;
   disabledDate = (current: Date): boolean =>
@@ -52,6 +55,7 @@ export class CustomersComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
+    this.page = 1
     this.getCustomersData()
   }
 
