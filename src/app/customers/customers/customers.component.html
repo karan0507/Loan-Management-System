@@ -1,5 +1,9 @@
+<div class="header_breadcrumb_section justify-content-md-end">
+    <button nz-button nzType="primary" [routerLink]="['add-customer']" class="bg-dark text-white border-0">+ Add
+        Customer</button>
+</div>
 <nz-card>
-    <div class="row">
+    <div class="row mb-3">
         <div class="col-md-4">
             <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                 <input type="text" [(ngModel)]="searchValue" (keyup.enter)="getCustomersData()" nz-input
@@ -32,7 +36,7 @@
             [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
             (nzCurrentPageDataChange)="onCurrentPageDataChange($event)"
             (nzQueryParams)="customersDataset[0] ? getCustomersData($event) : null"
-            [nzScroll]="{ x: '1500px', y: '60vh' }" [nzLoading]="api_call_loader['listLoader']">
+            [nzLoading]="api_call_loader['listLoader']">
             <thead>
                 <tr>
                     <th nzWidth="2rem"></th>
@@ -65,31 +69,21 @@
                         <td *ngIf="page > 1">{{( (page-1) * globalPageSize) + (i+1)}}</td>
                         <td>{{ data?.name }}</td>
                         <td>
-                            <!-- <div class="d-flex flex-column">
-                                <div>{{ data?.user?.first_name ? data?.user?.first_name + ' ' +
-                                    (data?.user?.last_name ? data?.user?.last_name : '') : '' }}
-                                </div>
-                                <div *ngIf="data?.user?.mobile" class="d-flex font-size-12">
-                                    Contact No:
-                                    {{data?.user?.mobile}}</div>
-                            </div> -->
+                          {{data?.uid}}
                         </td>
                         <td>
-                            <div class="d-flex flex-column">
+                            {{data?.mobile}}
+                            <!-- <div class="d-flex flex-column">
                                 <div>{{ data?.created_at | date:'shortDate' }}</div>
                                 <div>{{ data?.created_at | date:'shortTime' }}</div>
-                            </div>
+                            </div> -->
                         </td>
-                        <td>{{data?.master_partner ? data?.master_partner?.name : '--'}}</td>
-                        <td>{{data?.source_id ? data?.source_id : '--'}}</td>
-                        <td>{{ data?.partner?.name ? data?.partner?.name : '--' }}</td>
-                        <td>{{ data?.reference_id ? data?.reference_id : '--' }}</td>
-                        <td></td>
+                        <td>{{data?.loan ? data?.loan : '--'}}</td>
+                        <td>{{data?.total_loan_amount ? data?.total_loan_amount : '--'}}</td>
+                        <td>{{ data?.outstanding_amt ? data?.outstanding_amt : '--' }}</td>
+                        <td>{{ data?.regd_date ? data?.regd_date : '--' }}</td>
+                        <td>{{data?.created_by}}</td>
                         <td>{{data?.status ? data?.status : '--'}}</td>
-                        <td><span nz-tooltip nzTooltipTitle="{{data?.remarks}}">
-                                {{data?.remarks?.length >=18 ? (data?.remarks | slice : 0:18) :
-                                (data?.remarks ? data?.remarks : '--')}}
-                            </span></td>
                         <td nzRight [nzWidth]="'5rem'">
                             <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
                                 [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown">
@@ -99,7 +93,10 @@
                                 <ul nz-menu>
                                     <!-- [routerLink]="['edit-form']" [queryParams]="{id: data?.id}" -->
                                     <!-- *ngxPermissionsOnly="['edit_application']" -->
-                                    <li nz-menu-item>
+                                    <li nz-menu-item [routerLink]="['view-customer']">
+                                        <span class="m-l-5">View Customer</span>
+                                    </li>
+                                    <li nz-menu-item [routerLink]="['edit-customer']">
                                         <span class="m-l-5">Edit</span>
                                     </li>
                                     <!-- nz-popconfirm
@@ -107,7 +104,7 @@
                                             nzPopconfirmPlacement="topLeft"
                                             (nzOnConfirm)="deleteCorrespondingSection(data.id)" -->
                                     <!-- /applications/form-filling/track-status -->
-                                    <li (click)="customerActions('delete', data)">
+                                    <li  nz-menu-item (click)="customerActions('delete', data)">
                                         <span class="m-l-5">Delete</span>
                                     </li>
                                     <li nz-menu-item>
@@ -125,7 +122,7 @@
                             <nz-page-header class="site-page-header acc-bg-light" [nzTitle]="personalDetail">
                             </nz-page-header>
                             <nz-card class="mb-md-0 border"
-                                [nzLoading]="_currentId == data.id ? api_calling_loader['accordian'] : null">
+                                [nzLoading]="_currentId == data.id ? api_call_loader['accordian'] : null">
                                 <div class="row">
                                     <div class="col-md-4">
                                         <div class="d-flex flex-column">
@@ -177,7 +174,7 @@
                             <nz-page-header class="site-page-header acc-bg-light" [nzTitle]="empHeader">
                             </nz-page-header>
                             <nz-card class="mb-md-0 border"
-                                [nzLoading]="_currentId == data.id ? api_calling_loader['accordian'] : null">
+                                [nzLoading]="_currentId == data.id ? api_call_loader['accordian'] : null">
                                 <div class="row">
                                     <div class="col-md-4">
                                         <div class="d-flex flex-column">
@@ -218,7 +215,7 @@
                             <nz-page-header class="site-page-header acc-bg-light" [nzTitle]="kycDetails">
                             </nz-page-header>
                             <nz-card class="mb-md-0 border"
-                                [nzLoading]="_currentId == data.id ? api_calling_loader['accordian'] : null">
+                                [nzLoading]="_currentId == data.id ? api_call_loader['accordian'] : null">
                                 <div class="row">
                                     <div class="col-md-4">
                                         <div class="d-flex flex-column">
@@ -259,7 +256,7 @@
                             <nz-page-header class="site-page-header acc-bg-light" [nzTitle]="aadharAddress">
                             </nz-page-header>
                             <nz-card class="mb-md-0 border"
-                                [nzLoading]="_currentId == data.id ? api_calling_loader['accordian'] : null">
+                                [nzLoading]="_currentId == data.id ? api_call_loader['accordian'] : null">
                                 <div class="row">
                                     <div class="col-md-4">
                                         <div class="d-flex flex-column">
@@ -357,7 +354,7 @@
                             <nz-page-header class="site-page-header acc-bg-light" [nzTitle]="response">
                             </nz-page-header>
                             <nz-card class="mb-md-0 border"
-                                [nzLoading]="_currentId == data.id ? api_calling_loader['accordian'] : null">
+                                [nzLoading]="_currentId == data.id ? api_call_loader['accordian'] : null">
                                 <nz-table #colSpanTable [nzFrontPagination]="false" [nzShowSizeChanger]="false"
                                     [nzData]="data?.expanddata?.api_calls_response" nzBordered>
                                     <thead>
@@ -404,5 +401,5 @@
 </nz-card>
 
 <section>
-    <app-common-actions *ngIf="isDeleteOpen"></app-common-actions>
+    <app-common-actions [isModalOpen]="isDeleteOpen" (close)="isDeleteOpen = false" [action] ="'delete'" *ngIf="isDeleteOpen"></app-common-actions>
 </section>

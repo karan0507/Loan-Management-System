@@ -40,7 +40,7 @@ const routes: Routes = [
         path: 'view-distributor',
         component: ViewDistributorComponent,
         data: {
-          title: 'Edit Distributors',
+          title: 'View Distributors',
           parent: 'Distributors'
         }
       },

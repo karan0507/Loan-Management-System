@@ -7,9 +7,10 @@ import {DemoNgZorroAntdModule} from './../ng-zorro-antd.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonActionsComponent } from './common-actions/common-actions.component';
 import { AddEditCustomerComponent } from './add-edit-customer/add-edit-customer.component';
+import { ViewCustomerComponent } from './view-customer/view-customer.component';
 
 @NgModule({
-  declarations: [CustomersComponent, CommonActionsComponent, AddEditCustomerComponent],
+  declarations: [CustomersComponent, CommonActionsComponent, AddEditCustomerComponent, ViewCustomerComponent],
   imports: [
     CommonModule,
     CustomersRoutingModule,

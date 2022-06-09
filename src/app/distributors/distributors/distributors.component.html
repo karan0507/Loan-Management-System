@@ -1,5 +1,6 @@
 <div class="header_breadcrumb_section justify-content-md-end">
-    <button nz-button nzType="primary" [routerLink]="['add-distributor']" class="bg-dark text-white border-0">+ Add Distributor</button>
+    <button nz-button nzType="primary" [routerLink]="['add-distributor']" class="bg-dark text-white border-0">+ Add
+        Distributor</button>
 </div>
 <section>
     <nz-card>
@@ -69,21 +70,21 @@
                                     <li nz-menu-item [routerLink]="['view-distributor']">
                                         <span class="m-l-5">View</span>
                                     </li>
-                                    <li nz-menu-item (click)="isDeleteDistibutor = true; isModalOpen = true;">
+                                    <li nz-menu-item (click)="isModalOpen = true; isDeleteDistibutor = true;">
                                         <span class="m-l-5">Delete</span>
                                     </li>
-                                    <li nz-menu-item>
+                                    <!-- <li nz-menu-item>
                                         <span class="m-l-5">Active</span>
-                                    </li>
-                                    <li nz-menu-item>
+                                    </li> -->
+                                    <li nz-menu-item  (click)="isModalOpen = true; isAuthorizeUser = true">
                                         <span class="m-l-5">Inactive</span>
                                     </li>
-                                    <li nz-menu-item>
+                                    <!-- <li nz-menu-item>
                                         <span class="m-l-5">Firm Verification</span>
                                     </li>
                                     <li nz-menu-item (click)="isModalOpen = true; isAuthorizeUser = true">
                                         <span class="m-l-5">Authorize User</span>
-                                    </li>
+                                    </li> -->
                                     <li nz-menu-item>
                                         <span class="m-l-5">Assign Bar Code - List</span>
                                     </li>
@@ -101,76 +102,38 @@
 </section>
 
 <section class="wrapper">
-    <nz-modal [(nzVisible)]="isModalOpen" [nzWidth]="isAuthorizeUser ? '1000px' : '600px'" nzClassName="titleContent" [nzTitle]="isDeleteDistibutor ? null : modalTitles"
-        [nzClosable]="isDeleteDistibutor ? false : true " (nzOnCancel)="handleCancel()" [nzFooter]="isDeleteDistibutor ? null : footerModal">
+    <!-- [nzWidth]="isAuthorizeUser ? '1000px' : '600px'" -->
+    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent"
+        [nzTitle]="isDeleteDistibutor ? null : null" [nzClosable]="isDeleteDistibutor ? false : true "
+        (nzOnCancel)="handleCancel()" [nzFooter]="null">
 
         <section *ngIf="isAuthorizeUser">
-            <ng-container>
-                <nz-table #basicTable [nzFrontPagination]="false" [nzData]="authorizedUserData"
-                    [nzShowSizeChanger]="true" [nzPageIndex]="1" [nzTotal]="1">
-                    <thead>
-                        <tr>
-                            <th nzWidth="3rem">#</th>
-                            <th>Name</th>
-                            <th>UID</th>
-                            <th>Regd. On </th>
-                            <th>Authorization Status</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr *ngFor="let data of authorizedUserData; index as i">
-                            <td>{{i+1}}</td>
-                            <!-- <td *ngIf="page === 1">{{i+1}}</td>
-       <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                            <td>{{ data.name ? data.name : '-' }}</td>
-                            <td>{{ data.fees_type >= 0 ? data.fees_type : '-' }}</td>
-                            <td>{{ data.is_active ? 'Active' : 'Inactive' }}</td>
-                            <td>{{ data.is_draft ? 'Draft' : 'Complete' }}</td>
-                            <td>{{ data.activation_date | date: "mediumDate" }}</td>
-                            <td>
-                                <div>
-                                    <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
-                                        [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
-                                        [nzDropdownMenu]="latestUploadDropDown">
-                                        <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                                    </a>
-                                    <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                        <ul nz-menu>
-                                            <li nz-menu-item>
-                                                <span class="m-l-5">Edit</span>
-                                            </li>
-                                            <li nz-menu-item>
-                                                <span class="m-l-5">Delete</span>
-                                            </li>
-                                            <li nz-menu-item>
-                                                <span class="m-l-5">Inactive</span>
-                                            </li>
-                                            <li nz-menu-item (click)="isModalOpen = true; isAuthorizeUser = true">
-                                                <span class="m-l-5">Authorize User</span>
-                                            </li>
-                                        </ul>
-                                    </nz-dropdown-menu>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                </nz-table>
-            </ng-container>
+            <div class="d-flex flex-column justify-content-center">
+                <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
+                <h3 class="text-center my-3">This action will deactivate this account</h3>
+                <p class="text-center">If required, you can activate this account after 15 days</p>
+                <h6 class="text-center my-3">Are you sure?</h6>
+                <div class="d-flex justify-content-center">
+                    <button nz-button class="text-black border-dark" (click)="handleCancel()" nzType="default"
+                        nzGhost>Cancel</button>
+                    <button nz-button nzType="primary" class="ml-3 bg-dark text-white border-0">Ok</button>
+
+                </div>
+            </div>
         </section>
         <section *ngIf="isDeleteDistibutor">
             <div class="d-flex flex-column justify-content-center">
                 <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
                 <h3 class="text-center my-3">You are about to delete Distributor details
                     with UID as DIS-00001</h3>
-                    <p class="text-center">This action will delete the details permanently.
-                        Are You Sure? </p>
-           <div class="d-flex justify-content-center">
-            <button nz-button class="text-black border-dark" (click)="handleCancel()" nzType="default" nzGhost>Cancel</button>
-            <button nz-button nzType="primary" class="ml-3 bg-dark text-white border-0">Ok</button>
+                <p class="text-center">This action will delete the details permanently.
+                    Are You Sure? </p>
+                <div class="d-flex justify-content-center">
+                    <button nz-button class="text-black border-dark" (click)="handleCancel()" nzType="default"
+                        nzGhost>Cancel</button>
+                    <button nz-button nzType="primary" class="ml-3 bg-dark text-white border-0">Ok</button>
 
-           </div>
+                </div>
             </div>
         </section>
     </nz-modal>
@@ -182,7 +145,8 @@
         <div class="border-none"></div>
         <div *ngIf="isAuthorizeUser" class="d-flex mt-5 justify-content-between">
             <h4 class="mb-0 align-self-center">Authorized Users</h4>
-            <button nz-button nzType="primary" [routerLink]="['add-auth-user']" class="bg-dark text-white border-0">+ Add User</button>
+            <button nz-button nzType="primary" [routerLink]="['add-auth-user']" class="bg-dark text-white border-0">+
+                Add User</button>
 
         </div>
     </ng-template>
