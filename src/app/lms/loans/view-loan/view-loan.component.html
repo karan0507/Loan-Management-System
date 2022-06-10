@@ -1,0 +1,453 @@
+<nz-card>
+    <nz-tabset [nzTabBarExtraContent]="extraTemplate" [nzTabPosition]="'top'">
+        <nz-tab class="text-gray" *ngFor="let tab of viewDistTabs" [nzTitle]="tab?.name" [nzForceRender]="'true'">
+
+            <section *ngIf="tab?.name == 'Dashboard'">
+                <nz-card class="bg-light-gray">
+                    <div class="row">
+                        <div class="col-md-3 d-flex flex-nowrap">
+                            <i nz-icon nzType="user" nzTheme="outline" class="me-2 font-size-20"></i>
+                            <h5 class=" text-decoration-underline">Rohit Thakur</h5>
+                        </div>
+                        <div class="col-md-3 d-flex flex-nowrap">
+                            <i nz-icon nzType="file-text" nzTheme="outline" class="me-2 font-size-20"></i>
+                            <h5>Loan ID - <span class="text-gray">KV-00001</span></h5>
+                        </div>
+                        <div class="col-md-3 d-flex flex-nowrap">
+                            <i nz-icon nzType="file-text" nzTheme="outline" class="me-2 font-size-20"></i>
+                            <h5>Collateral Status - <span class="text-gray">with Kvix</span></h5>
+                        </div>
+                        <div class="col-md-3 d-flex flex-nowrap">
+                            <i nz-icon nzType="user" nzTheme="outline" class="me-2 font-size-20"></i>
+                            <h5>Distributor - <span class="text-decoration-underline">Tanishq</span></h5>
+                        </div>
+                    </div>
+                </nz-card>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <nz-card class="bg-light-gray">
+                            <div class="d-flex">
+                                <div class="d-flex flex-nowrap justify-content-between">
+                                    <i nz-icon nzType="user" nzTheme="outline" class="me-2 font-size-20"></i>
+                                    <h5>Total Amount</h5>
+                                </div>
+
+                                <h6 class="text-gray ml-auto">Disbursed Date - <span class=" fw-bold">20th June
+                                        2022</span></h6>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-6 row">
+                                    <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                                        <nz-badge nzStatus="default" [nzColor]="'#36CBCB'"
+                                            class="h-100 rounded dashboard-badge">
+                                        </nz-badge>
+                                        <div class="ml-3 d-flex flex-column">
+                                            <label class="text-muted font-size-14">Disbursed Amount</label>
+                                            <h3>₹ 2,00,000</h3>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                                        <nz-badge nzStatus="default" [nzColor]="'#3AA0FF'"
+                                            class="h-100 dashboard-badge">
+                                        </nz-badge>
+                                        <div class="ml-3 d-flex flex-column">
+                                            <label class="text-muted font-size-14">Interest</label>
+                                            <h3>₹ 5,000</h3>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                                        <nz-badge nzStatus="default" [nzColor]="'#FAD337'"
+                                            class="h-100 dashboard-badge">
+                                        </nz-badge>
+                                        <div class="ml-3 d-flex flex-column">
+                                            <label class="text-muted font-size-14">Penalty</label>
+                                            <h3>₹ 1,000</h3>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                                        <nz-badge nzStatus="default" [nzColor]="'#F2637B'"
+                                            class="h-100 dashboard-badge">
+                                        </nz-badge>
+                                        <div class="ml-3 d-flex flex-column">
+                                            <label class="text-muted font-size-14">Fees</label>
+                                            <h3>₹ 500</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6"></div>
+                            </div>
+                        </nz-card>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="row mb-3">
+                            <div class="col-md-4" *ngFor="let item of dashboardCardData; let i = index">
+                                <nz-card class="bg-light-gray h-100">
+
+                                    <div class="d-flex">
+                                        <label class="text-muted font-size-14">
+                                            {{item?.name}}</label> <i nz-icon class="align-self-center ml-3"
+                                            nzType="info-circle" nzTheme="outline"></i>
+                                    </div>
+                                    <h4 class="font-weight-semibold my-3">
+                                        {{item?.value}}
+                                    </h4>
+                                </nz-card>
+                            </div>
+                        </div>
+
+                        <nz-card class="bg-light-gray">
+
+                            <div class="d-flex">
+                                <h3 class="text-muted font-size-20">
+                                    Outstanding Amount</h3> <i nz-icon class="align-self-center ml-3 mt-2 mb-auto"
+                                    nzType="info-circle" nzTheme="outline"></i>
+
+                                <button class="bg-gray text-white ml-auto" nz-button>Repay Today</button>
+                            </div>
+                            <h3 class="font-weight-semibold font-size-30 my-3">
+                                ₹ 1,00,000
+                            </h3>
+                            <div class="w-100">
+                                <nz-progress [nzStrokeColor]="'light-blue'" nzStrokeLinecap="square" [nzPercent]="50">
+                                </nz-progress>
+                            </div>
+                        </nz-card>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Transactions Section -->
+            <section *ngIf="tab?.name == 'Customers' || tab?.name == 'Dashboard'">
+                <nz-page-header class="w-100 acc-bg-light" [nzTitle]="custDetails">
+                    <ng-template #custDetails>
+                        <div class="d-flex justify-content-between px-3">
+                            <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
+                            <h6 class="mb-0 align-self-center font-weight-semmibold">
+                                Transactions Details
+                            </h6>
+                        </div>
+                    </ng-template>
+                </nz-page-header>
+                <nz-card class="card-bg-light">
+                    <div class="row">
+                        <div class="col-md-4 mb-3 d-flex">
+                            <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                                <input type="text" nz-input [(ngModel)]="custSearchValue" placeholder="Search text" />
+                            </nz-input-group>
+                            <ng-template #suffixIconButton>
+                                <button nz-button nzType="secondary" nzSearch><i nz-icon nzType="search"></i></button>
+                            </ng-template>
+                            <button nz-button nzType="default" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                                class="ml-2">
+                                <i nz-icon nzType="undo"></i>
+                            </button>
+                        </div>
+                        <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
+                            <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="custDateValue">
+                            </nz-range-picker>
+                            <nz-select class="mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By "
+                                [(ngModel)]="custFilterValue">
+                                <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
+                                <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
+                            </nz-select>
+                        </div>
+                    </div>
+                    <nz-table #basicTable [nzFrontPagination]="false" [nzData]="customerDataList">
+                        <thead>
+                            <tr>
+                                <th nzWidth="3rem">#</th>
+                                <th>Name</th>
+                                <th>UID</th>
+                                <th>#Loans </th>
+                                <th>Total Disbursed Amt</th>
+                                <th>Outstanding Amt</th>
+                                <th>Regd. On</th>
+                                <th>Verification Status</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let data of customerDataList; index as i">
+                                <td>{{i+1}}</td>
+                                <td>{{ data.name ? data.name : '-' }}</td>
+                                <td>{{ data.uid ? data.uid : '-' }}</td>
+                                <td>{{ data.loans }}</td>
+                                <td>{{ data.total_disb_amt }}</td>
+                                <td>{{ data.outstanding_amt }}</td>
+                                <td>{{ data.regd_on }}</td>
+                                <td>{{data?.autherization_status}}</td>
+                                <td>{{ data.status }}</td>
+                                <td>
+                                    <div>
+                                        <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
+                                            [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
+                                            [nzDropdownMenu]="latestUploadDropDown">
+                                            <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                                        </a>
+                                        <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                            <ul nz-menu>
+                                                <li nz-menu-item>
+                                                    <span class="m-l-5">Edit</span>
+                                                </li>
+                                                <li nz-menu-item (click)="isModalOpen = true; isDeleteUser = true">
+                                                    <span class="m-l-5">Delete</span>
+                                                </li>
+                                                <li nz-menu-item (click)="isModalOpen = true; isInActiveUser = true">
+                                                    <span class="m-l-5">Inactive</span>
+                                                </li>
+                                                <!-- <li nz-menu-item (click)="isModalOpen = true; isAuthorizeUser = true">
+                                                    <span class="m-l-5">Authorize User</span>
+                                                </li> -->
+                                            </ul>
+                                        </nz-dropdown-menu>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </nz-table>
+                </nz-card>
+            </section>
+
+            <!-- Collaterals Section -->
+            <section *ngIf="tab?.name == 'Collaterals' || tab?.name == 'Dashboard'">
+                <nz-page-header class="w-100 acc-bg-light" [nzTitle]="collateralDetails">
+                    <ng-template #collateralDetails>
+                        <div class="d-flex justify-content-between px-3">
+                            <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
+                            <h6 class="mb-0 align-self-center font-weight-semmibold">
+                                Collaterals
+                            </h6>
+                        </div>
+                    </ng-template>
+                </nz-page-header>
+                <nz-card class="card-bg-light">
+                    <div class="row">
+                        <div class="col-md-4 mb-3 d-flex">
+                            <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                                <input type="text" nz-input [(ngModel)]="collateralSearchValue"
+                                    placeholder="Search text" />
+                            </nz-input-group>
+                            <ng-template #suffixIconButton>
+                                <button nz-button nzType="secondary" nzSearch><i nz-icon nzType="search"></i></button>
+                            </ng-template>
+                            <button nz-button nzType="default" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                                class="ml-2">
+                                <i nz-icon nzType="undo"></i>
+                            </button>
+                        </div>
+                        <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
+                            <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="collateralDateValue">
+                            </nz-range-picker>
+                            <nz-select class="mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By "
+                                [(ngModel)]="collateralFilterValue">
+                                <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
+                                <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
+                            </nz-select>
+                        </div>
+                    </div>
+                    <nz-table #basicTable [nzFrontPagination]="false" [nzData]="collateralDataList">
+                        <thead>
+                            <tr>
+                                <th nzWidth="3rem">#</th>
+                                <th>Name</th>
+                                <th>UID</th>
+                                <th>No. Pieces </th>
+                                <th>Net weight</th>
+                                <th>Serial number</th>
+                                <th>Collateral Status</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let data of loanDataList; index as i">
+                                <td>{{i+1}}</td>
+                                <td>{{ data.name ? data.name : '-' }}</td>
+                                <td>{{ data.uid ? data.uid : '-' }}</td>
+                                <td>{{ data.no_of_pieces }}</td>
+                                <td>{{ data.net_weight }}</td>
+                                <td>{{ data.serial_no }}</td>
+                                <td>{{data?.colat_status}}</td>
+                                <td>{{ data.status }}</td>
+                                <td>
+                                    <div>
+                                        <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
+                                            [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
+                                            [nzDropdownMenu]="latestUploadDropDown">
+                                            <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                                        </a>
+                                        <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                            <ul nz-menu>
+                                                <li nz-menu-item>
+                                                    <span class="m-l-5">Edit</span>
+                                                </li>
+                                                <li nz-menu-item (click)="isModalOpen = true; isDeleteUser = true">
+                                                    <span class="m-l-5">Delete</span>
+                                                </li>
+                                                <li nz-menu-item (click)="isModalOpen = true; isInActiveUser = true">
+                                                    <span class="m-l-5">Inactive</span>
+                                                </li>
+                                                <!-- <li nz-menu-item (click)="isModalOpen = true; isAuthorizeUser = true">
+                                                    <span class="m-l-5">Authorize User</span>
+                                                </li> -->
+                                            </ul>
+                                        </nz-dropdown-menu>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </nz-table>
+                </nz-card>
+
+
+            </section>
+            <section *ngIf="tab?.name == 'Bar Codes' || tab?.name == 'Dashboard'"></section>
+            <section *ngIf="tab?.name == 'Payout' || tab?.name == 'Dashboard'"></section>
+
+            <!-- Packages Section -->
+            <section *ngIf="tab?.name == 'Loans' || tab?.name == 'Dashboard'">
+                <nz-page-header class="w-100 acc-bg-light" [nzTitle]="loanDetails">
+                    <ng-template #loanDetails>
+                        <div class="d-flex justify-content-between px-3">
+                            <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
+                            <h6 class="mb-0 align-self-center font-weight-semmibold">
+                                Packages
+                            </h6>
+                        </div>
+                    </ng-template>
+                </nz-page-header>
+                <nz-card class="card-bg-light">
+                    <div class="row">
+                        <div class="col-md-4 mb-3 d-flex">
+                            <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                                <input type="text" nz-input [(ngModel)]="loanSearchValue" placeholder="Search text" />
+                            </nz-input-group>
+                            <ng-template #suffixIconButton>
+                                <button nz-button nzType="secondary" nzSearch><i nz-icon nzType="search"></i></button>
+                            </ng-template>
+                            <button nz-button nzType="default" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                                class="ml-2">
+                                <i nz-icon nzType="undo"></i>
+                            </button>
+                        </div>
+                        <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
+                            <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="loanDateValue">
+                            </nz-range-picker>
+                            <nz-select class="mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By "
+                                [(ngModel)]="loanFilterValue">
+                                <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
+                                <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
+                            </nz-select>
+                        </div>
+                    </div>
+                    <nz-table #basicTable [nzFrontPagination]="false" [nzData]="loanDataList">
+                        <thead>
+                            <tr>
+                                <th nzWidth="3rem">#</th>
+                                <th>Name</th>
+                                <th>UID</th>
+                                <th>#Collaterals </th>
+                                <th>Disbursed Amt</th>
+                                <th>Outstanding Amt</th>
+                                <th>Loan Date</th>
+                                <th>Tenor(Months)</th>
+                                <th>Loan Status</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let data of loanDataList; index as i">
+                                <td>{{i+1}}</td>
+                                <td>{{ data.name ? data.name : '-' }}</td>
+                                <td>{{ data.uid ? data.uid : '-' }}</td>
+                                <td>{{ data.loans }}</td>
+                                <td>{{ data.total_disb_amt }}</td>
+                                <td>{{ data.outstanding_amt }}</td>
+                                <td>{{ data.regd_on }}</td>
+                                <td>{{data?.tenor_month}}</td>
+                                <td>{{data?.autherization_status}}</td>
+                                <td>{{ data.status }}</td>
+                                <td>
+                                    <div>
+                                        <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
+                                            [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
+                                            [nzDropdownMenu]="latestUploadDropDown">
+                                            <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                                        </a>
+                                        <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                            <ul nz-menu>
+                                                <li nz-menu-item>
+                                                    <span class="m-l-5">Edit</span>
+                                                </li>
+                                                <li nz-menu-item (click)="isModalOpen = true; isDeleteUser = true">
+                                                    <span class="m-l-5">Delete</span>
+                                                </li>
+                                                <li nz-menu-item (click)="isModalOpen = true; isInActiveUser = true">
+                                                    <span class="m-l-5">Inactive</span>
+                                                </li>
+                                                <!-- <li nz-menu-item (click)="isModalOpen = true; isAuthorizeUser = true">
+                                        <span class="m-l-5">Authorize User</span>
+                                    </li> -->
+                                            </ul>
+                                        </nz-dropdown-menu>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </nz-table>
+                </nz-card>
+            </section>
+
+        </nz-tab>
+    </nz-tabset>
+    <ng-template #extraTemplate>
+        <div class="d-flex py-2 align-items-center">
+            <h5 class="me-3">Loan Status - <span class="text-gray">Approved</span></h5>
+            <button class="bg-gray text-white me-3" nz-button>View Agreement</button>
+            <button class="bg-gray text-white" nz-button>Edit</button>
+        </div>
+
+    </ng-template>
+</nz-card>
+
+
+<section>
+    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="null"
+        [nzClosable]="isDeleteUser ? false : true " (nzOnCancel)="handleCancel()" [nzFooter]="null">
+
+        <section *ngIf="isInActiveUser">
+            <div class="d-flex flex-column justify-content-center">
+                <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
+                <h3 class="text-center my-3">This action will deactivate this account</h3>
+                <p class="text-center">If required, you can activate this account after 15 days</p>
+                <h6 class="text-center my-3">Are you sure?</h6>
+                <div class="d-flex justify-content-center">
+                    <button nz-button class="text-black border-dark" (click)="handleCancel()" nzType="default"
+                        nzGhost>Cancel</button>
+                    <button nz-button nzType="primary" class="ml-3 bg-dark text-white border-0">Ok</button>
+
+                </div>
+            </div>
+        </section>
+        <section *ngIf="isDeleteUser">
+            <div class="d-flex flex-column justify-content-center">
+                <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
+                <h3 class="text-center my-3">You are about to delete Distributor details
+                    with UID as DIS-00001</h3>
+                <p class="text-center">This action will delete the details permanently.
+                    Are You Sure? </p>
+                <div class="d-flex justify-content-center">
+                    <button nz-button class="text-black border-dark" (click)="handleCancel()" nzType="default"
+                        nzGhost>Cancel</button>
+                    <button nz-button nzType="primary" class="ml-3 bg-dark text-white border-0">Ok</button>
+
+                </div>
+            </div>
+        </section>
+    </nz-modal>
+</section>
