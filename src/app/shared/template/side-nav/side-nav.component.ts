@@ -20,15 +20,16 @@ export class SideNavComponent{
         this.menuItems = ROUTES.filter(menuItem => menuItem);
         this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);
         this.themeService.isExpandChanges.subscribe(isExpand => this.isExpand = isExpand);
-        this.themeService.isSideNavDarkChanges.subscribe(isDark => this.isSideNavDark = isDark);
-    }
+        this.themeService.isSideNavDarkChanges.subscribe(isDark => this.isSideNavDark = isDark);       
+  }
 
-    closeMobileMenu(): void {
-        if (window.innerWidth < 992) {
-            this.isFolded = false;
-            this.isExpand = !this.isExpand;
-            this.themeService.toggleExpand(this.isExpand);
-            this.themeService.toggleFold(this.isFolded);
-        }
+  closeMobileMenu(): void {
+    if (window.innerWidth < 992) {
+          this.isFolded = false;
+          this.isExpand = !this.isExpand;
+          this.themeService.toggleExpand(this.isExpand);
+          this.themeService.toggleFold(this.isFolded);
     }
+}
+
 }

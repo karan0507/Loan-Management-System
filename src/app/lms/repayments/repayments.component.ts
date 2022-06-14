@@ -6,7 +6,9 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./repayments.component.css']
 })
 export class RepaymentsComponent implements OnInit {
-
+isModalOpen : boolean = false;
+isDeleteRepayment : boolean = false;
+isAddRepayment : boolean = false;
   tableData = [
     {
     "userId":"rirani",
@@ -23,6 +25,12 @@ export class RepaymentsComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
+  }
+
+  handleCancel(){
+    this.isModalOpen = false
+    this.isDeleteRepayment = false;
+    this.isAddRepayment = false;
   }
 
 }

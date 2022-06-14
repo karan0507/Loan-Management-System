@@ -18,7 +18,8 @@ export class CommonLayoutComponent  {
     isSideNavDark : boolean;
     isExpand: boolean;
     selectedHeaderColor: string;
-
+    showBreadCrumb: any;
+    isSlash : boolean = false
     constructor(private router: Router,  private activatedRoute: ActivatedRoute, private themeService: ThemeConstantService) {
         this.router.events.pipe(
             filter(event => event instanceof NavigationEnd),
@@ -53,21 +54,33 @@ export class CommonLayoutComponent  {
     }
 
     private buildBreadCrumb(route: ActivatedRoute, url: string = '', breadcrumbs: IBreadcrumb[] = []): IBreadcrumb[] {
-        let label = '', path = '/', display = null;
+        let label = '', path = '/', display = null, title, params = '';
 
         if (route.routeConfig) {
             if (route.routeConfig.data) {
+                // console.log(route.routeConfig.path)
                 label = route.routeConfig.data['title'];
-                path += route.routeConfig.path;
+                if (route.routeConfig.data['custom_url']) {
+                    path += route.routeConfig.data['custom_url'];
+                } else {
+                    path += route.routeConfig.path;
+                }
+                if (route.routeConfig.data['parent'] && route.routeConfig.data['title']) {
+                    this.isSlash = true
+                }else if(route.routeConfig.data['parent'] && !route.routeConfig.data['title']){
+                    this.isSlash = false
+                }
+                this.showBreadCrumb = route.routeConfig.data['parent'];
             }
-        // } else {
+        }
+        // else {
         //     label = 'Dashboard';
         //     path += 'dashboard';
-        }
+        // }
 
         const nextUrl = path && path !== '/dashboard' ? `${url}${path}` : url;
         const breadcrumb = <IBreadcrumb>{
-            label: label, url: nextUrl
+            label: label, url: nextUrl, title: title
         };
 
         const newBreadcrumbs = label ? [...breadcrumbs, breadcrumb] : [...breadcrumbs];

@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { DropComponent } from './drop/drop.component';
 import { PickUpComponent } from './pick-up/pick-up.component';
+import { SchedulePickupComponent } from './pick-up/schedule-pickup/schedule-pickup.component';
 import { ViewDeliveryStatusComponent } from './view-delivery-status/view-delivery-status.component';
 
 const routes: Routes = [
@@ -53,7 +54,17 @@ const routes: Routes = [
               custom_url:''
             },
             children:[]
-          }
+          },
+          {
+            path:'schedule-pickup',
+            component:SchedulePickupComponent,
+            data:{
+              title:'Schedule Pickup',
+              parent:'Delivery',
+              custom_url:''
+            },
+            children:[]
+          },
         ]
       },
       {
