@@ -10,10 +10,11 @@ import { EscrowStatementComponent } from './escrow-statement/escrow-statement.co
 import { DemoNgZorroAntdModule } from '../ng-zorro-antd.module';
 import { AddLoanComponent } from './loans/add-loan/add-loan.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ViewLoanComponent } from './loans/view-loan/view-loan.component';
 
 
 @NgModule({
-  declarations: [LoansComponent, RepaymentsComponent, AuthorizationPolicyComponent, DisbursementComponent, EscrowStatementComponent, AddLoanComponent],
+  declarations: [LoansComponent, RepaymentsComponent, AuthorizationPolicyComponent, DisbursementComponent, EscrowStatementComponent, AddLoanComponent, ViewLoanComponent],
   imports: [
     CommonModule,
     LmsRoutingModule,

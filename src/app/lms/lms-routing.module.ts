@@ -5,13 +5,14 @@ import { DisbursementComponent } from './disbursement/disbursement.component';
 import { EscrowStatementComponent } from './escrow-statement/escrow-statement.component';
 import { AddLoanComponent } from './loans/add-loan/add-loan.component';
 import { LoansComponent } from './loans/loans.component';
+import { ViewLoanComponent } from './loans/view-loan/view-loan.component';
 import { RepaymentsComponent } from './repayments/repayments.component';
 
 const routes: Routes = [
   {
     path: '',
     data: {
-      title: 'lms'
+      title: 'LMS'
     },
     children: [
       {
@@ -60,7 +61,7 @@ const routes: Routes = [
   {
     path: '',
     data: {
-      title: 'lms'
+      title: 'LMS'
     },
     children: [
       {
@@ -75,7 +76,7 @@ const routes: Routes = [
             component: AddLoanComponent,
             data: {
               title: 'Add Loan',
-              parent: 'lms'
+              parent: 'loans'
             }
           },
           {
@@ -83,7 +84,15 @@ const routes: Routes = [
             component: AddLoanComponent,
             data: {
               title: 'Edit Loan',
-              parent: 'lms'
+              parent: 'loans'
+            }
+          },
+          {
+            path: 'view-loan',
+            component: ViewLoanComponent,
+            data: {
+              title: 'View Loan',
+              parent: 'loans'
             }
           },
         ]
