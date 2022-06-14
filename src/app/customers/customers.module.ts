@@ -8,6 +8,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { CommonActionsComponent } from './common-actions/common-actions.component';
 import { AddEditCustomerComponent } from './add-edit-customer/add-edit-customer.component';
 import { ViewCustomerComponent } from './view-customer/view-customer.component';
+import { NgChartjsModule } from 'ng-chartjs';
 
 @NgModule({
   declarations: [CustomersComponent, CommonActionsComponent, AddEditCustomerComponent, ViewCustomerComponent],
@@ -16,7 +17,8 @@ import { ViewCustomerComponent } from './view-customer/view-customer.component';
     CustomersRoutingModule,
     FormsModule,
     ReactiveFormsModule,
-    DemoNgZorroAntdModule
+    DemoNgZorroAntdModule,
+    NgChartjsModule
   ]
 })
 export class CustomersModule { }

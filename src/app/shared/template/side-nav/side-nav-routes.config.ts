@@ -128,25 +128,7 @@ export const ROUTES: SideNavInterface[] = [
         iconType: 'nzIcon',
         iconTheme: 'outline',
         icon: 'picture',
-        submenu: [
-            { 
-                path: '',
-                title: 'Level 1', 
-                iconType: '', 
-                icon: '',
-                iconTheme: '',
-                submenu: [
-                    {
-                        path: '',
-                        title: 'Level 2',
-                        iconType: 'nzIcon',
-                        iconTheme: 'outline',
-                        icon: '',
-                        submenu: []
-                    }    
-                ] 
-            }
-        ]
+        submenu: [ ]
     },
     {
         path: 'barcodes',

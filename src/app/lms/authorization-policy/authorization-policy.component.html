@@ -1,1 +1,22 @@
-<p>authorization-policy works!</p>
+<nz-page-header class="w-100 acc-bg-light" [nzTitle]="authPolicy">
+    <ng-template #authPolicy>
+        <div class="d-flex justify-content-between px-3">
+            <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
+            <h5 class="mb-0 align-self-center font-weight-semmibold">
+                Rules Defined
+            </h5>
+        </div>
+    </ng-template>
+</nz-page-header>
+<nz-card class="bg-light-gray mb-0">
+    <div class="d-flex justify-content-between">
+        <h6 class="my-2">Maximum Auto Approved Loan Amount</h6>
+        <h6 class="my-2">200000.00</h6>
+    </div>
+</nz-card>
+<nz-card class="bg-light-gray">
+    <div class="d-flex justify-content-between">
+        <h6 class="my-2">Maximum number of loans per Customer</h6>
+        <h6 class="my-2">6</h6>
+    </div>
+</nz-card>

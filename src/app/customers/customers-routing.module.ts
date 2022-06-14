@@ -2,19 +2,20 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { AddEditCustomerComponent } from './add-edit-customer/add-edit-customer.component';
 import { CustomersComponent } from './customers/customers.component';
+import { ViewCustomerComponent } from './view-customer/view-customer.component';
 
 const routes: Routes = [
   {
     path: '',
     component: CustomersComponent,
     data: {
-      title: 'Customer',
+      parent: 'Customer',
     }
   },
   {
     path: '',
     data: {
-      title: 'Customer',
+      parent: 'Customer',
     },
     children: [
       {
@@ -31,6 +32,15 @@ const routes: Routes = [
         component:AddEditCustomerComponent,
         data: {
           title:'Edit Customer',
+          parent:'Customer',
+          custom_url: ''
+        }
+      },
+      {
+        path: 'view-customer',
+        component:ViewCustomerComponent,
+        data: {
+          title:'View Customer',
           parent:'Customer',
           custom_url: ''
         }

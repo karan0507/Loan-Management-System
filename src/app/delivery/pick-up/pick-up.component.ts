@@ -10,12 +10,16 @@ import differenceInCalendarDays from 'date-fns/differenceInCalendarDays';
 export class PickUpComponent implements OnInit {
  // Card Variables:
  api_call_loader = {
-  'listLoader': false
+  'listLoader': false,
+  'accordian': false
 }
+isModalOpen: boolean = false
 searchValue: any
 filterByStatus: any
 stageStatusList: any = []
-customersDataset: any = []
+pickupDataset: any = [
+  {region: 'Mumbai',pickup_id: 'XW901', no_distributor:'3',  loans: '7',  schedule_date:'2022-06-20' , pickup_status: 'Pending', rpickup_person:'Ruchit Shah'}
+]
 date: any
 currentCustomerData : any;
 disabledDate = (current: Date): boolean =>
@@ -39,7 +43,7 @@ isDeleteOpen: boolean = false
 
 // Pagination
 total_count: any
-page: any
+page: any = 1
 globalPageSize: any
 
 
@@ -51,11 +55,15 @@ setOfCheckedId = new Set<number>();
 
 constructor() { }
 
-ngOnInit(): void {
-  this.getCustomersData()
+handleCancel(){
+this.isModalOpen = false
 }
 
-getCustomersData(tableFilter?) {
+ngOnInit(): void {
+  this.getPickupData()
+}
+
+getPickupData(tableFilter?) {
 
 }
 

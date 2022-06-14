@@ -10,7 +10,6 @@ const routes: Routes = [
     path: '',
     component: DistributorsComponent,
     data: {
-      title: 'Distributors',
       parent: 'Distributors'
     }
   },
