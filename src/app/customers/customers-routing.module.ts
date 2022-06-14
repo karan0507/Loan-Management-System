@@ -10,12 +10,16 @@ const routes: Routes = [
     component: CustomersComponent,
     data: {
       parent: 'Customer',
+      title: 'Customers List',
+      custom_url: 'customer'
     }
   },
   {
     path: '',
     data: {
       parent: 'Customer',
+      title: 'Customers List',
+      custom_url: 'customer'
     },
     children: [
       {
@@ -24,7 +28,7 @@ const routes: Routes = [
         data: {
           title:'Add Customer',
           parent:'Customer',
-          custom_url: ''
+          custom_url: 'add-customer'
         }
       },
       {
@@ -33,7 +37,7 @@ const routes: Routes = [
         data: {
           title:'Edit Customer',
           parent:'Customer',
-          custom_url: ''
+          custom_url: 'edit-customer'
         }
       },
       {
@@ -42,7 +46,7 @@ const routes: Routes = [
         data: {
           title:'View Customer',
           parent:'Customer',
-          custom_url: ''
+          custom_url: 'view-customer'
         }
       }
     ]

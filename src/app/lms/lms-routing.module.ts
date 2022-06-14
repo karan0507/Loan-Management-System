@@ -12,15 +12,15 @@ const routes: Routes = [
   {
     path: '',
     data: {
-      title: 'LMS'
+      parent: 'LMS'
     },
     children: [
       {
         path: 'loans',
         component: LoansComponent,
         data: {
+          parent: 'LMS',
           title: 'Loans',
-          parent: 'lms'
         }
       },
       {
@@ -28,7 +28,7 @@ const routes: Routes = [
         component: RepaymentsComponent,
         data: {
           title: 'Repayments',
-          parent: 'lms'
+          parent: 'LMS'
         }
       },
       {
@@ -36,7 +36,7 @@ const routes: Routes = [
         component: AuthorizationPolicyComponent,
         data: {
           title: 'Authorization Policy',
-          parent: 'lms'
+          parent: 'LMS'
         }
       },
       {
@@ -44,7 +44,7 @@ const routes: Routes = [
         component: DisbursementComponent,
         data: {
           title: 'Disbursement',
-          parent: 'lms'
+          parent: 'LMS'
         }
       },
       {
@@ -52,7 +52,7 @@ const routes: Routes = [
         component: EscrowStatementComponent,
         data: {
           title: 'Escrow Statement',
-          parent: 'lms'
+          parent: 'LMS'
         }
       },
     ]
@@ -61,14 +61,15 @@ const routes: Routes = [
   {
     path: '',
     data: {
-      title: 'LMS'
+      parent: 'LMS',
     },
     children: [
       {
         path: 'loans',
         data: {
           title: 'Loans',
-          parent: 'lms'
+          parent: 'LMS',
+          custom_url: 'lms/loans'
         },
         children: [
           {
@@ -76,7 +77,8 @@ const routes: Routes = [
             component: AddLoanComponent,
             data: {
               title: 'Add Loan',
-              parent: 'loans'
+              parent: 'LMS',
+              custom_url: 'add-loan'
             }
           },
           {
@@ -84,7 +86,8 @@ const routes: Routes = [
             component: AddLoanComponent,
             data: {
               title: 'Edit Loan',
-              parent: 'loans'
+              parent: 'LMS',
+              custom_url: 'edit-loan'
             }
           },
           {
@@ -92,7 +95,7 @@ const routes: Routes = [
             component: ViewLoanComponent,
             data: {
               title: 'View Loan',
-              parent: 'loans'
+              parent: 'LMS'
             }
           },
         ]

@@ -7,8 +7,9 @@ const routes: Routes = [
     path: '',
     component: CollateralsComponent,
     data: {
-      title: 'Collaterals',
-      parent: 'Collaterals'
+      title: 'Collaterals list',
+      parent: 'Collaterals',
+      custom_url: 'collaterals'
     }
   }
 ];
