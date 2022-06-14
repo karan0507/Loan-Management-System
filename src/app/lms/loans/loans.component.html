@@ -72,16 +72,16 @@
                             </a>
                             <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                 <ul nz-menu>    
-                                    <li nz-menu-item>
-                                        <span class="m-l-5" routerLink="/lms/loans/view-loan/">View</span>
+                                    <li nz-menu-item routerLink="/lms/loans/view-loan/">
+                                        <span class="m-l-5" >View</span>
                                     </li>
-                                    <li nz-menu-item>
-                                        <span class="m-l-5" routerLink="/lms/loans/edit-loan/">Edit</span>
+                                    <li nz-menu-item routerLink="/lms/loans/edit-loan/">
+                                        <span class="m-l-5" >Edit</span>
                                     </li>
                                     <li nz-menu-item>
                                         <span class="m-l-5">Active/Inactive</span>
                                     </li>
-                                    <li nz-menu-item>
+                                    <li nz-menu-item (click)="deleteModalOpen=true">
                                         <span class="m-l-5">Delete</span>
                                     </li>
                                     <li nz-menu-item>
@@ -108,3 +108,20 @@
         </div> -->
     </nz-card>
 </section>
+
+<nz-modal [(nzVisible)]="deleteModalOpen" [nzWidth]="'600px'" nzClassName="titleContent" [nzTitle]="null"
+    [nzClosable]="false" (nzOnCancel)="deleteModalOpen = false" [nzFooter]="null">
+
+    <div class="d-flex flex-column justify-content-center">
+        <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
+        <h3 class="text-center my-3">You are about to delete Loan details
+            with UID as L-00001</h3>
+        <p class="text-center">This action will delete the details permanently.
+            Are You Sure? </p>
+        <div class="d-flex justify-content-center">
+            <button nz-button class="text-black border-dark" nzType="default" nzGhost>Cancel</button>
+            <button nz-button nzType="primary" class="ml-3 bg-dark text-white border-0">Ok</button>
+
+        </div>
+    </div>
+</nz-modal>
