@@ -1,5 +1,6 @@
 <div class="breadcrumbutton">
-    <button nz-button nzType="primary " [routerLink]="['schedule-pickup']" class="ml-auto bg-dark text-white">+ Schedule Pickup</button>
+    <button nz-button nzType="primary " [routerLink]="['schedule-pickup']" class="ml-auto bg-dark text-white">+ Schedule
+        Pickup</button>
 </div>
 <nz-card>
     <div class="row mb-3">
@@ -92,7 +93,7 @@
                                     <li nz-menu-item [routerLink]="['view-pickup']">
                                         <span class="m-l-5">View</span>
                                     </li>
-                                    <li nz-menu-item>
+                                    <li nz-menu-item (click)="isModalOpen = true; isCheckPakage = true">
                                         <span class="m-l-5">Check Package</span>
                                     </li>
                                 </ul>
@@ -160,21 +161,61 @@
 </nz-card>
 
 <section>
-    <nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="null"
-    [nzClosable]="false"   [nzFooter]="null">
+    <nz-modal [(nzVisible)]="isModalOpen"  [nzWidth]="isCheckPakage ? '1000px' : '600px'" [nzTitle]="null" [nzFooter]="null">
 
-        <section>
+        <section *ngIf="isDeletePickUp">
             <div class="d-flex flex-column justify-content-center">
                 <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
                 <h3 class="text-center my-3">You are about to delete Distributor details
                     with UID as DIS-00001</h3>
-                    <p class="text-center">This action will delete the details permanently.
-                        Are You Sure? </p>
-           <div class="d-flex justify-content-center">
-            <button nz-button class="text-black border-dark" (click)="handleCancel()" nzType="default" nzGhost>Cancel</button>
-            <button nz-button nzType="primary" class="ml-3 bg-dark text-white border-0">Ok</button>
-           </div>
+                <p class="text-center">This action will delete the details permanently.
+                    Are You Sure? </p>
+                <div class="d-flex justify-content-center">
+                    <button nz-button class="text-black border-dark" (click)="handleCancel()" nzType="default"
+                        nzGhost>Cancel</button>
+                    <button nz-button nzType="primary" class="ml-3 bg-dark text-white border-0">Ok</button>
+                </div>
             </div>
+        </section>
+
+        <section *ngIf="isCheckPakage">
+            <d-flex><h4 class="font-weight-semibold mb-3">
+                Collateral Check-in
+            </h4></d-flex>
+            <nz-page-header class="site-page-header acc-bg-light w-100" [nzTitle]="chekPage">
+            </nz-page-header>
+            <ng-template #chekPage>
+                <h5>Received Collaterals</h5>
+            </ng-template>
+            <nz-table #rowSelectionTable [nzData]="checkPageDataList" [nzFrontPagination]="false">
+                <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
+                <thead>
+                    <tr>
+                        <th nzWidth="100px">#</th>
+                        <th>Collateral ID</th>
+                        <th>Firm Name</th>
+                        <th>No. Pieces</th>
+                        <th>Net weight</th>
+                        <th>Serial number</th>
+                        <th>Loan ID</th>
+                        <th>Checked</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-container *ngFor="let data of pickupDataset; index as i">
+                        <tr>
+                           <td>{{i + 1}}</td>
+                            <td>{{ data?.collateral_id }}</td>
+                            <td> {{data?.firm_name}} </td>
+                            <td> {{data?.no_peices}}  </td>
+                            <td>{{data?.net_weight ? data?.net_weight : '--'}}</td>
+                            <td>{{data?.serial_no ? data?.serial_no : '--'}}</td>
+                            <td>{{ data?.loan_id ? data?.loan_id : '--' }}</td>
+                            <td>{{ data?.checked ? data?.checked : '--' }}</td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </nz-table>
         </section>
     </nz-modal>
 </section>

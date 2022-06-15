@@ -14,9 +14,12 @@ export class PickUpComponent implements OnInit {
   'accordian': false
 }
 isModalOpen: boolean = false
+isCheckPakage : boolean = false
+isDeletePickUp : boolean = false
 searchValue: any
 filterByStatus: any
 stageStatusList: any = []
+checkPageDataList: any = []
 pickupDataset: any = [
   {region: 'Mumbai',pickup_id: 'XW901', no_distributor:'3',  loans: '7',  schedule_date:'2022-06-20' , pickup_status: 'Pending', rpickup_person:'Ruchit Shah'}
 ]
@@ -57,6 +60,8 @@ constructor() { }
 
 handleCancel(){
 this.isModalOpen = false
+this.isCheckPakage = false
+this.isDeletePickUp = false
 }
 
 ngOnInit(): void {

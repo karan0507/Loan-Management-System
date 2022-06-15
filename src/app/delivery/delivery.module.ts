@@ -8,10 +8,11 @@ import { DemoNgZorroAntdModule } from '../ng-zorro-antd.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ViewDeliveryStatusComponent } from './view-delivery-status/view-delivery-status.component';
 import { SchedulePickupComponent } from './pick-up/schedule-pickup/schedule-pickup.component';
+import { ScheduleDropComponent } from './drop/schedule-drop/schedule-drop.component';
 
 
 @NgModule({
-  declarations: [PickUpComponent, DropComponent, ViewDeliveryStatusComponent, SchedulePickupComponent],
+  declarations: [PickUpComponent, DropComponent, ViewDeliveryStatusComponent, SchedulePickupComponent, ScheduleDropComponent],
   imports: [
     CommonModule,
     DeliveryRoutingModule,

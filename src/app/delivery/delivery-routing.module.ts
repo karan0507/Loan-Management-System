@@ -68,6 +68,7 @@ const routes: Routes = [
           },
         ]
       },
+
       {
         path: 'drop',
         component: DropComponent,
@@ -77,6 +78,36 @@ const routes: Routes = [
           custom_url: 'delivery/drop'
         },
         children: []
+      },
+      {
+        path: 'drop',
+        data: {
+          title: 'Drop',
+          parent: 'Delivery',
+          custom_url: 'delivery/drop'
+        },
+        children: [
+          {
+            path:'view-drop',
+            component:ViewDeliveryStatusComponent,
+            data:{
+              title:'View Drop',
+              parent:'Delivery',
+              custom_url:'view-drop'
+            },
+            children:[]
+          },
+          {
+            path:'schedule-drop',
+            component:SchedulePickupComponent,
+            data:{
+              title:'Schedule Drop',
+              parent:'Delivery',
+              custom_url:'schedule-drop'
+            },
+            children:[]
+          },
+        ]
       }
     ]
   }
