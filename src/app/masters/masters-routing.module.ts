@@ -13,7 +13,7 @@ const routes: Routes = [
   {
     path: '',
     data: {
-      title: 'Masters'
+      parent: 'Masters'
     },
     children: [
       {
@@ -55,14 +55,15 @@ const routes: Routes = [
   {
     path: '',
     data: {
-      title: 'Masters'
+      parent: 'Masters'
     },
     children: [
       {
         path: 'employee',
         data: {
           title: 'Employees',
-          parent: 'Masters'
+          parent: 'Masters',
+          custom_url: 'masters/employee'
         },
         children:[
           {
@@ -70,7 +71,8 @@ const routes: Routes = [
             component: AddEmployeComponent,
             data: {
               title: 'Add Employee',
-              parent: 'Employees'
+              parent: 'Masters',
+              custom_url: 'add-employee'
             }
           },
           {
@@ -78,7 +80,8 @@ const routes: Routes = [
             component: AddEmployeComponent,
             data: {
               title: 'Edit Employee',
-              parent: 'Employees'
+              parent: 'Masters',
+              custom_url: 'edit-employee'
             }
           },
         ]
@@ -87,7 +90,8 @@ const routes: Routes = [
         path: 'branches',
         data: {
           title: 'Branches',
-          parent: 'Masters'
+          parent: 'Masters',
+          custom_url: 'masters/branches'
         },
         children:[
           {
@@ -95,7 +99,8 @@ const routes: Routes = [
             component: AddBranchComponent,
             data: {
               title: 'Add Branch',
-              parent: 'Branches'
+              parent: 'Masters',
+              custom_url: 'add-branch'
             }
           },
           {
@@ -103,7 +108,8 @@ const routes: Routes = [
             component: AddBranchComponent,
             data: {
               title: 'Edit Branch',
-              parent: 'Branches'
+              parent: 'Masters',
+              custom_url: 'edit-branch'
             }
           },
         ]
@@ -112,7 +118,8 @@ const routes: Routes = [
         path: 'vaults',
         data: {
           title: 'Vaults',
-          parent: 'Masters'
+          parent: 'Masters',
+          custom_url: 'masters/vaults'
         },
         children:[
           {
@@ -120,7 +127,8 @@ const routes: Routes = [
             component: AddVaultComponent,
             data: {
               title: 'Add Vault',
-              parent: 'Vaults'
+              parent: 'Masters',
+              custom_url: 'add-vault'
             }
           },
           {
@@ -128,7 +136,8 @@ const routes: Routes = [
             component: AddVaultComponent,
             data: {
               title: 'Edit Vault',
-              parent: 'Vaults'
+              parent: 'Masters',
+              custom_url: 'edit-vault'
             }
           },
           {
@@ -136,7 +145,8 @@ const routes: Routes = [
             component: ViewCollateralsComponent,
             data: {
               title: 'View Collaterals',
-              parent: 'Vaults'
+              parent: 'Masters',
+              custom_url: 'view-collaterals'
             }
           },
         ]

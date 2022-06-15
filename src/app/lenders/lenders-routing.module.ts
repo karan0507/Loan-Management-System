@@ -8,8 +8,9 @@ const routes: Routes = [
     path: '',
     component: LendersComponent,
     data: {
-      title: 'Lenders',
-      parent: 'Lenders'
+      title: 'Lenders List',
+      parent: 'Lenders',
+      custom_url: 'lenders'
     }
   },
 
@@ -17,7 +18,9 @@ const routes: Routes = [
   {
     path: '',
     data: {
-      title: 'Lenders'
+      title: 'Lenders List',
+      parent: 'Lenders',
+      custom_url: 'lenders'
     },
     children: [
       {
@@ -25,7 +28,8 @@ const routes: Routes = [
         component: AddLenderComponent,
         data: {
           title: 'Add Lender',
-          parent: 'Lenders'
+          parent: 'Lenders',
+          custom_url: 'add-lender'
         }
       },
       {
@@ -33,7 +37,8 @@ const routes: Routes = [
         component: AddLenderComponent,
         data: {
           title: 'Edit Lender',
-          parent: 'Lenders'
+          parent: 'Lenders',
+          custom_url: 'edit-lender'
         }
       }
     ]

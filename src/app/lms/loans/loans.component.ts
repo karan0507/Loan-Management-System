@@ -25,4 +25,5 @@ export class LoansComponent implements OnInit {
   ngOnInit(): void {
   }
 
+  deleteModalOpen: boolean = false;
 }

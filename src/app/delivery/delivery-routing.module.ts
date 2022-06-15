@@ -42,7 +42,8 @@ const routes: Routes = [
         path: 'pick-up',
         data: {
           title: 'Pick Up',
-          parent: 'Delivery'
+          parent: 'Delivery',
+          custom_url: 'delivery/pick-up'
         },
         children: [
           {
@@ -51,7 +52,7 @@ const routes: Routes = [
             data:{
               title:'View Pickup',
               parent:'Delivery',
-              custom_url:''
+              custom_url:'view-pickup'
             },
             children:[]
           },
@@ -61,7 +62,7 @@ const routes: Routes = [
             data:{
               title:'Schedule Pickup',
               parent:'Delivery',
-              custom_url:''
+              custom_url:'schedule-pickup'
             },
             children:[]
           },
@@ -72,7 +73,8 @@ const routes: Routes = [
         component: DropComponent,
         data: {
           title: 'Drop',
-          parent: 'Delivery'
+          parent: 'Delivery',
+          custom_url: 'delivery/drop'
         },
         children: []
       }

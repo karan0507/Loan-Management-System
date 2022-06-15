@@ -10,13 +10,17 @@ const routes: Routes = [
     path: '',
     component: DistributorsComponent,
     data: {
-      parent: 'Distributors'
+      parent: 'Distributors',
+      title: 'Distributors List',
+      custom_url: 'distributors'
     }
   },
   {
     path: '',
     data: {
-      title: 'Distributors',
+      parent: 'Distributors',
+      title: 'Distributors List',
+      custom_url: 'distributors'
     },
     children:[
       {
@@ -24,7 +28,8 @@ const routes: Routes = [
         component: AddEditDistributorComponent,
         data: {
           title: 'Add Distributors',
-          parent: 'Distributors'
+          parent: 'Distributors',
+          custom_url: 'add-distributor'
         }
       },
       {
@@ -32,7 +37,8 @@ const routes: Routes = [
         component: AddEditDistributorComponent,
         data: {
           title: 'Edit Distributors',
-          parent: 'Distributors'
+          parent: 'Distributors',
+          custom_url: 'edit-distributor'
         }
       },
       {
