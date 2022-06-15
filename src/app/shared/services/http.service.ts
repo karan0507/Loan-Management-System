@@ -9,13 +9,14 @@ export class HttpService {
 
   valueFunction(){
   var dynamic_url;
-  console.log(location.origin);
+//   devadminkvix.dixitsir.com
+// devapikvix.dixitsir.com
 
-  if (location.origin == 'https://apifront.chatiyc.com') {
-        dynamic_url = 'https://api.chatiyc.com/admin/'
-  } else if(location.origin == 'http://iycfront.dixitsir.com/'){
-        dynamic_url = 'https://iycapi.dixitsir.com/'
-  }
+  // if (location.origin == '') {
+  //       dynamic_url = 'https://api.chatiyc.com/admin/'
+  // } else if(location.origin == ''){
+  //       dynamic_url = 'https://iycapi.dixitsir.com/'
+  // }
   return dynamic_url
   }
   constructor(private http: HttpClient) { }
