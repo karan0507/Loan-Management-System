@@ -9,11 +9,18 @@ import { HttpService } from 'src/app/shared/services/http.service';
 })
 export class DistributorsComponent implements OnInit {
   //  Modal Actions
+  api_call_loader = {
+    'listLoader': false,
+    'button': false
+  }
+  // Modal 
   isModalOpen: boolean = false;
   isAuthorizeUser: boolean = false
   isDeleteDistibutor: boolean = false;
+  //  Table attributes
   page: any
   globalPageSize: any;
+  total_count: any
   searchValue: any
   distributorsList = [
     {
@@ -58,6 +65,7 @@ export class DistributorsComponent implements OnInit {
   }
 
   getDistributorsList(tableFilter?) {
+    this.api_call_loader['listLoader'] = true
     let data = {}
     if (tableFilter) {
       this.page = tableFilter?.page
@@ -68,16 +76,18 @@ export class DistributorsComponent implements OnInit {
       data['page'] = this.page
       data['size'] = this.globalPageSize
     }
-   if(this.searchValue){
-    data['page'] = 1
-    data['search'] = this.searchValue
-   }
+    if (this.searchValue) {
+      data['page'] = 1
+      data['search'] = this.searchValue
+    }
 
     this.http.getDistributorsList().subscribe((res: any) => {
       if (res?.success) {
         this.distributorsList = res?.data
+        this.api_call_loader['listLoader'] = false
       } else {
         this.message.error(res?.message)
+        this.api_call_loader['listLoader'] = false
       }
     })
   }
