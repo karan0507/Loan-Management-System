@@ -7,12 +7,12 @@
         <div class="row">
             <div class="col-md-4 mb-3 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                    <input type="text" nz-input placeholder="Search text" />
+                    <input type="text" [(ngModel)]="searchValue" nz-input placeholder="Search text" />
                 </nz-input-group>
                 <ng-template #suffixIconButton>
                     <button nz-button nzType="secondary" nzSearch><i nz-icon nzType="search"></i></button>
                 </ng-template>
-                <button nz-button nzType="default" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                <button nz-button nzType="default" nzShape="circle" (click)="resetFilters()" nz-tooltip nzTooltipTitle="Reset Filter"
                     class="ml-2">
                     <i nz-icon nzType="undo"></i>
                 </button>
@@ -28,7 +28,7 @@
 
         <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
         [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
-        <nz-table #basicTable [nzFrontPagination]="false" [nzData]="tableData" [nzShowSizeChanger]="true"
+        <nz-table #basicTable [nzFrontPagination]="false" [nzData]="distributorsList" [nzShowSizeChanger]="true"
             [nzPageIndex]="1" [nzTotal]="1">
             <thead>
                 <tr>
@@ -46,7 +46,7 @@
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let data of tableData; index as i">
+                <tr *ngFor="let data of distributorsList; index as i">
                     <td>{{i+1}}</td>
                     <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
