@@ -23,6 +23,6 @@ import { ViewCollateralsComponent } from './vaults/view-collaterals/view-collate
     ReactiveFormsModule,
     FormsModule,
     DemoNgZorroAntdModule
-  ]
+  ] 
 })
 export class MastersModule { }

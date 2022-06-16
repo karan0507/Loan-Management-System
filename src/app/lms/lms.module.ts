@@ -16,7 +16,7 @@ import { ViewLoanComponent } from './loans/view-loan/view-loan.component';
 @NgModule({
   declarations: [LoansComponent, RepaymentsComponent, AuthorizationPolicyComponent, DisbursementComponent, EscrowStatementComponent, AddLoanComponent, ViewLoanComponent],
   imports: [
-    CommonModule,
+    CommonModule, 
     LmsRoutingModule,
     ReactiveFormsModule,
     FormsModule,
