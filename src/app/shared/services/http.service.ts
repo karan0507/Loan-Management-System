@@ -1,5 +1,9 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { NzMessageService } from 'ng-zorro-antd/message';
+// import { fromEvent, merge, Observable, Observer, ReplaySubject } from 'rxjs';
+// import { map } from 'rxjs/operators';
+
 
 @Injectable({
   providedIn: 'root'
@@ -9,17 +13,45 @@ export class HttpService {
 
   valueFunction() {
     var dynamic_url;
-    //   devadminkvix.dixitsir.com
+    // devadminkvix.dixitsir.com
     // devapikvix.dixitsir.com
 
-    // if (location.origin == '') {
-    //       dynamic_url = 'https://api.chatiyc.com/admin/'
-    // } else if(location.origin == ''){
-    //       dynamic_url = 'https://iycapi.dixitsir.com/'
-    // }
+    if (location.origin == 'https://devadminkvix.dixitsir.com/') {
+      dynamic_url = '   devadminkvix.dixitsir.com'
+    } else if (location.origin == '') {
+      dynamic_url = 'devapikvix.dixitsir.com'
+    }else{
+      dynamic_url = 'https://devadminkvix.dixitsir.com'
+    }
     return dynamic_url
   }
+
   constructor(private http: HttpClient) { }
+
+  public UserLogin(data): any {
+    return this.http.post((this.url + `/internal-admin/internal-login/`), data);
+  }
+
+  // public setPermissionValue(data): any {
+  //   this.globalUserPermissionsData.next(data);
+  // }
+
+
+  /// Verify API 
+  public VerifyUser(): any {
+    let data;
+    return this.http.post((this.url + `/user/verify-admin-user/`), data);
+  }
+
+//   public createOnline$() {
+//     return merge<boolean>(
+//           fromEvent(window, 'offline').pipe(map(() => false)),
+//           fromEvent(window, 'online').pipe(map(() => true)),
+//           new Observable((sub: Observer<boolean>) => {
+//                 sub.next(navigator.onLine);
+//                 sub.complete();
+//           }));
+// }
 
   public getDistributorsList(data?) {
     return this.http.get(this.url + '', data)
@@ -150,5 +182,17 @@ export class HttpService {
   public viewCollateralInvoice() {
     return this.http.get(this.url + '')
   }
+}
+
+function merge<T>(arg0: any, arg1: any, arg2: any) {
+  throw new Error('Function not implemented.');
+}
+
+function fromEvent(window: Window & typeof globalThis, arg1: string) {
+  throw new Error('Function not implemented.');
+}
+
+function map(arg0: () => boolean): any {
+  throw new Error('Function not implemented.');
 }
 
