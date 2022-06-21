@@ -26,13 +26,31 @@
         </ul>
         <ul class="nav-right">
             <li>
+                <a nz-dropdown [nzDropdownMenu]="profileDropDown" [nzTrigger]="'click'" class="text-dark font-size-15 d-flex align-items-center">
+                    <i class="fad fa-user-circle me-1 ms-0 fa-2x"></i>
+                    <span class="mt-2">Hozefa Siyam</span>
+                  </a>
+                <nz-dropdown-menu #profileDropDown="nzDropdownMenu">
+                    <ul nz-menu>
+                        <li nz-menu-item>
+                            <span class="m-l-5">Settings</span>
+                        </li>
+                        <li nz-menu-divider></li>
+                        <li nz-menu-item>
+                            <span class="m-l-5">Logout</span>
+                        </li>
+                    </ul>
+                </nz-dropdown-menu>
+            </li>
+            <li>
                 <a (click)="quickViewToggle()">
                     <i nz-icon nzType="appstore" theme="outline"></i>
                 </a>
-                <nz-drawer [nzWidth]="280" nzTitle="Quick View" [nzClosable]="false" [nzVisible]="quickViewVisible" nzPlacement="right" (nzOnClose)="quickViewToggle()">
+                <nz-drawer [nzWidth]="280" nzTitle="Quick View" [nzClosable]="false" [nzVisible]="quickViewVisible"
+                    nzPlacement="right" (nzOnClose)="quickViewToggle()">
                     <app-quick-view></app-quick-view>
                 </nz-drawer>
             </li>
         </ul>
     </div>
-</div>    
+</div>
