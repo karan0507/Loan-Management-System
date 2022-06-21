@@ -27,7 +27,7 @@ export class CollateralsComponent implements OnInit {
     this.page = 1;
     this.globalPageSize = '30';
     this.getCollatralsList()
-  }
+  } 
 
   getCollatralsList(tableFilter?) {
     this.api_call_loader['listLoader'] = true
