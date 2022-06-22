@@ -1,4 +1,9 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { NzModalService } from 'ng-zorro-antd/modal';
+import { GlobalServicesService } from '../../services/global-services.service';
+import { HttpService } from '../../services/http.service';
 import { ThemeConstantService } from '../../services/theme-constant.service';
 
 @Component({
@@ -12,10 +17,18 @@ export class HeaderComponent{
     quickViewVisible : boolean = false;
     isFolded : boolean;
     isExpand : boolean;
+    userDetails : any
+    _apiCallLoader : boolean = false
 
-    constructor( private themeService: ThemeConstantService) {}
+    constructor( private themeService: ThemeConstantService, private globalFunction : GlobalServicesService, private http:HttpService, private message: NzMessageService,
+        private router : Router, private modal: NzModalService) {}
 
     ngOnInit(): void {
+
+        this.globalFunction.globalUserData.subscribe(res => {
+            console.log(res);
+            this.userDetails = res?.user_details;
+        })
         this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);
         this.themeService.isExpandChanges.subscribe(isExpand => this.isExpand = isExpand);
     }
@@ -66,4 +79,34 @@ export class HeaderComponent{
             color: 'ant-avatar-' + 'gold'
         }
     ];
+
+     // logout modal
+    showLogoutModalConfirm(): void {
+        this.modal.confirm({
+            nzTitle: 'Are you sure ',  /*+ this.party_name + '?'*/
+            nzContent: 'You want to logout',
+            nzOkText: 'Yes, Logout',
+            nzOkType: 'primary',
+            nzOkDanger: true,
+            nzOnOk: () => this.logoutUserFunction(),
+            nzCancelText: 'No',
+            nzOnCancel: () => console.log('Cancel')
+        });
+    }
+
+    logoutUserFunction() {
+        this._apiCallLoader = true
+        this.modal.closeAll()
+        this.http.logoutUserAPI().subscribe((res) => {
+            // this.globalFunction.sendUserData(null);
+                this.router.navigate(['/authentication/login']);
+            this._apiCallLoader = false
+            this.message.success(res?.message)
+        }, (err) => {
+            if (JSON.parse(localStorage.getItem('kvix_user_data'))) {
+                this.router.navigate(['/authentication/login']);
+            } 
+            this._apiCallLoader = false
+        })
+    }
 }

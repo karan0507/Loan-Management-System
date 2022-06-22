@@ -86,15 +86,15 @@ export class Login1Component {
                 }
                 else {
                       let data = new FormData();
-                      data.append('mobile', form.value.mobile)
+                      data.append('email', form.value.mobile)
                       data.append('password', form.value.password)
                       this.api_calling_loader = true
                   this.http.UserLogin(data).subscribe((res) => {
                             this.api_calling_loader = false
                             if (res.success) {
                                   localStorage.setItem('kvix_user_data', JSON.stringify(res.data));
-                              //     if(localStorage.getItem('fatakpay_user_data')){
-                              //           var check_token_exists = JSON.parse(localStorage.getItem('fatakpay_user_data')).permissions;
+                              //     if(localStorage.getItem('kvix_user_data')){
+                              //           var check_token_exists = JSON.parse(localStorage.getItem('kvix_user_data')).permissions;
                               //           check_token_exists.push('')
                               //         }
                                     //   this.UserPermissionDataSubscription = this.http.globalUserPermissionsData.subscribe((value) => {

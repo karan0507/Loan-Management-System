@@ -24,12 +24,23 @@
                 </a>
             </li>
         </ul>
-        <ul class="nav-right">
-            <li>
-                <a nz-dropdown [nzDropdownMenu]="profileDropDown" [nzTrigger]="'click'" class="text-dark font-size-15 d-flex align-items-center">
+        <ul class="nav-right" nz-menu>
+            <div class="align-self-center d-none d-md-block mr-md-3 px-md-0">
+               
+                <li nz-menu-item class="align-self-center">
+                    <div class="m-l-10 d-flex align-self-center">
+                        <i nz-icon nzType="bell" nzTheme="outline"></i>
+                        <p class="m-b-0 text-dark font-weight-semibold">{{userDetails?.first_name + userDetails?.last_name}}</p>
+                        <!-- <p class="m-b-0 opacity-07 font-size-12">{{userDetails?.userId}} </p> -->
+                    </div>
+                </li>
+            </div>
+            <!-- <li>
+                <a nz-dropdown [nzDropdownMenu]="profileDropDown" [nzTrigger]="'click'"
+                    class="text-dark font-size-15 d-flex align-items-center">
                     <i class="fad fa-user-circle me-1 ms-0 fa-2x"></i>
                     <span class="mt-2">Hozefa Siyam</span>
-                  </a>
+                </a>
                 <nz-dropdown-menu #profileDropDown="nzDropdownMenu">
                     <ul nz-menu>
                         <li nz-menu-item>
@@ -41,8 +52,25 @@
                         </li>
                     </ul>
                 </nz-dropdown-menu>
+            </li> -->
+            <li nz-menu-item>
+                <span class="p-h-10 pointer" nz-dropdown [nzDropdownMenu]="profile" [nzTrigger]="'click'"
+                    [nzPlacement]="'bottomRight'">
+                    <nz-avatar [nzIcon]="'user'"></nz-avatar>
+                </span>
+                <nz-dropdown-menu #profile="nzDropdownMenu">
+                    <ul nz-menu>
+                        <li nz-menu-item>
+                            <span class="m-l-5">Settings</span>
+                        </li>
+                        <li nz-menu-divider></li>
+                        <li nz-menu-item (click)="showLogoutModalConfirm()">
+                            <span class="m-l-5">Logout</span>
+                        </li>
+                    </ul>
+                </nz-dropdown-menu>
             </li>
-            <li>
+            <!-- <li>
                 <a (click)="quickViewToggle()">
                     <i nz-icon nzType="appstore" theme="outline"></i>
                 </a>
@@ -50,7 +78,7 @@
                     nzPlacement="right" (nzOnClose)="quickViewToggle()">
                     <app-quick-view></app-quick-view>
                 </nz-drawer>
-            </li>
+            </li> -->
         </ul>
     </div>
 </div>

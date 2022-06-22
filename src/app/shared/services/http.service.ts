@@ -1,6 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { NzMessageService } from 'ng-zorro-antd/message';
+import { ReplaySubject } from 'rxjs';
 // import { fromEvent, merge, Observable, Observer, ReplaySubject } from 'rxjs';
 // import { map } from 'rxjs/operators';
 
@@ -21,28 +22,33 @@ export class HttpService {
     } else if (location.origin == '') {
       dynamic_url = 'devapikvix.dixitsir.com'
     }else{
-      dynamic_url = 'https://devadminkvix.dixitsir.com'
+      dynamic_url = 'https://devapikvix.dixitsir.com'
     }
     return dynamic_url
   }
-
+  globalUserPermissionsData = new ReplaySubject<any>();
   constructor(private http: HttpClient) { }
 
   public UserLogin(data): any {
     return this.http.post((this.url + `/internal-admin/internal-login/`), data);
   }
 
-  // public setPermissionValue(data): any {
-  //   this.globalUserPermissionsData.next(data);
-  // }
+  public setPermissionValue(data): any {
+    this.globalUserPermissionsData.next(data);
+  }
 
 
   /// Verify API 
   public VerifyUser(): any {
     let data;
-    return this.http.post((this.url + `/user/verify-admin-user/`), data);
+    return this.http.post((this.url + `/internal-admin/internal-verify-user/`), data);
   }
 
+  public logoutUserAPI() : any{
+    let data
+    return this.http.post((this.url + `internal-admin/internal-logout/`), data);
+  }
+  
 //   public createOnline$() {
 //     return merge<boolean>(
 //           fromEvent(window, 'offline').pipe(map(() => false)),
