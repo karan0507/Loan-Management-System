@@ -6,6 +6,10 @@ export const CommonLayout_ROUTES: Routes = [
         loadChildren: () => import('../../dashboard/dashboard.module').then(m => m.DashboardModule),
     },
     {
+        path: 'profile',
+        loadChildren: () => import('../../profile/profile.module').then(m => m.ProfileModule),
+    },
+    {
         path: 'masters',
         loadChildren: () => import('../../masters/masters.module').then(m => m.MastersModule),
     },
