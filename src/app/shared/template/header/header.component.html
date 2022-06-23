@@ -28,8 +28,8 @@
             <div class="align-self-center d-none d-md-block mr-md-3 px-md-0">
                
                 <li nz-menu-item class="align-self-center">
-                    <div class="m-l-10 d-flex align-self-center">
-                        <i nz-icon nzType="bell" nzTheme="outline"></i>
+                    <div class="m-l-10 my-2 d-flex align-self-center">
+                        <i nz-icon nzType="bell" class="align-self-center" nzTheme="outline"></i>
                         <p class="m-b-0 text-dark font-weight-semibold">{{userDetails?.first_name + userDetails?.last_name}}</p>
                         <!-- <p class="m-b-0 opacity-07 font-size-12">{{userDetails?.userId}} </p> -->
                     </div>
@@ -56,7 +56,7 @@
             <li nz-menu-item>
                 <span class="p-h-10 pointer" nz-dropdown [nzDropdownMenu]="profile" [nzTrigger]="'click'"
                     [nzPlacement]="'bottomRight'">
-                    <nz-avatar [nzIcon]="'user'"></nz-avatar>
+                    <!-- <nz-avatar [nzIcon]="'user'"></nz-avatar> -->
                 </span>
                 <nz-dropdown-menu #profile="nzDropdownMenu">
                     <ul nz-menu>
@@ -70,15 +70,15 @@
                     </ul>
                 </nz-dropdown-menu>
             </li>
-            <!-- <li>
+            <li>
                 <a (click)="quickViewToggle()">
-                    <i nz-icon nzType="appstore" theme="outline"></i>
+                    <nz-avatar [nzIcon]="'user'"></nz-avatar>
                 </a>
-                <nz-drawer [nzWidth]="280" nzTitle="Quick View" [nzClosable]="false" [nzVisible]="quickViewVisible"
+                <nz-drawer [nzWidth]="280" [nzTitle]="null" [nzClosable]="false" [nzVisible]="quickViewVisible"
                     nzPlacement="right" (nzOnClose)="quickViewToggle()">
                     <app-quick-view></app-quick-view>
                 </nz-drawer>
-            </li> -->
+            </li>
         </ul>
     </div>
 </div>

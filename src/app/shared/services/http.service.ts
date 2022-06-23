@@ -17,12 +17,12 @@ export class HttpService {
     // devadminkvix.dixitsir.com
     // devapikvix.dixitsir.com
 
-    if (location.origin == 'https://devadminkvix.dixitsir.com/') {
-      dynamic_url = '   devadminkvix.dixitsir.com'
+    if (location.origin == 'https://devadmin.kvix.in/') {
+      dynamic_url = 'https://devapi.kvix.in'
     } else if (location.origin == '') {
       dynamic_url = 'devapikvix.dixitsir.com'
     }else{
-      dynamic_url = 'https://devapikvix.dixitsir.com'
+      dynamic_url = 'https://devapi.kvix.in'
     }
     return dynamic_url
   }
