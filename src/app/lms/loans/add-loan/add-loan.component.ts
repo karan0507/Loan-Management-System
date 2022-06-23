@@ -49,7 +49,7 @@ export class AddLoanComponent implements OnInit {
 
   resetForm(e: MouseEvent): void {
     e.preventDefault();
-    this.addLoanForm.reset();
+    this.addLoanForm.reset(); 
     for (const key in this.addLoanForm.controls) {
       if (this.addLoanForm.controls.hasOwnProperty(key)) {
         this.addLoanForm.controls[key].markAsPristine();

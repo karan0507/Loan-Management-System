@@ -1,0 +1,126 @@
+<nz-page-header class="w-100 acc-bg-light" [nzTitle]="personal">
+    <ng-template #personal>
+        <div class="d-flex justify-content-between px-3">
+            <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
+            <h5 class="mb-0 align-self-center font-weight-semmibold">
+                Personal Details
+            </h5>
+        </div>
+    </ng-template>
+</nz-page-header>
+<nz-card class="bg-light-gray mb-0">
+    <div class="row">
+        <div class="col-3">
+            <div class="d-flex">
+                <h5>First Name</h5><i nz-icon nzType="edit" nzTheme="outline" class="ms-4 font-size-18" (click)="editfirstName= !editfirstName"></i>
+            </div>
+
+            <p *ngIf="!editfirstName">Hozefa</p>
+            <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="firstNameErrorTpl" *ngIf="editfirstName">
+                <nz-input-group [nzSuffix]="suffixTemplate">
+                    <input nz-input [value]="'Hozefa'"/>                  
+                </nz-input-group>
+               
+                <ng-template #suffixTemplate>
+                    <i nz-icon nzType="save" class="text-success" nzTheme="outline" (click)="editfirstName= !editfirstName"></i>
+                  </ng-template>
+                <ng-template #firstNameErrorTpl let-control>
+                    <ng-container *ngIf="control.hasError('required')">Please input your first name!</ng-container>
+                </ng-template>
+            </nz-form-control>
+        </div>
+        <div class="col-3">
+            <div class="d-flex">
+                <h5>Last Name</h5><i nz-icon nzType="edit" nzTheme="outline" class="ms-4 font-size-18"></i>
+            </div>
+
+            <p>Siyamwala</p>
+        </div>
+        <div class="col-3">
+            <div class="d-flex">
+                <h5>Username</h5><i nz-icon nzType="edit" nzTheme="outline" class="ms-4 font-size-18"></i>
+            </div>
+
+            <p>Huzaifa1338</p>
+        </div>
+        <div class="col-3">
+            <div class="d-flex">
+                <h5>Employe-ID</h5><i nz-icon nzType="edit" nzTheme="outline" class="ms-4 font-size-18"></i>
+            </div>
+
+            <p>H-1890Codezen</p>
+        </div>
+    </div>
+</nz-card>
+
+<nz-page-header class="w-100 acc-bg-light" [nzTitle]="contact">
+    <ng-template #contact>
+        <div class="d-flex justify-content-between px-3">
+            <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
+            <h5 class="mb-0 align-self-center font-weight-semmibold">
+                Contact Details
+            </h5>
+        </div>
+    </ng-template>
+</nz-page-header>
+<nz-card class="bg-light-gray mb-0">
+    <div class="row">
+        <div class="col-4">
+            <div class="d-flex">
+                <h5>Contact Number</h5><i nz-icon nzType="edit" nzTheme="outline" class="ms-4 font-size-18"></i>
+            </div>
+
+            <p>+919999099009</p>
+        </div>
+        <div class="col-4">
+            <div class="d-flex">
+                <h5>Email-ID</h5><i nz-icon nzType="edit" nzTheme="outline" class="ms-4 font-size-18"></i>
+            </div>
+
+            <p>Hozefa.si@codezen.in</p>
+        </div>
+    </div>
+</nz-card>
+
+<nz-page-header class="w-100 acc-bg-light" [nzTitle]="address">
+    <ng-template #address>
+        <div class="d-flex justify-content-between px-3">
+            <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
+            <h5 class="mb-0 align-self-center font-weight-semmibold">
+                Address Details
+            </h5>
+        </div>
+    </ng-template>
+</nz-page-header>
+<nz-card class="bg-light-gray mb-0">
+    <div class="row">
+        <div class="col-3">
+            <div class="d-flex">
+                <h5>State</h5><i nz-icon nzType="edit" nzTheme="outline" class="ms-4 font-size-18"></i>
+            </div>
+
+            <p>Gujarat</p>
+        </div>
+        <div class="col-3">
+            <div class="d-flex">
+                <h5>City</h5><i nz-icon nzType="edit" nzTheme="outline" class="ms-4 font-size-18"></i>
+            </div>
+
+            <p>-</p>
+        </div>
+        <div class="col-3">
+            <div class="d-flex">
+                <h5>Pincode</h5><i nz-icon nzType="edit" nzTheme="outline" class="ms-4 font-size-18"></i>
+            </div>
+
+            <p>-</p>
+        </div>
+        <div class="col-3">
+            <div class="d-flex">
+                <h5>Address Line</h5><i nz-icon nzType="edit" nzTheme="outline" class="ms-4 font-size-18"></i>
+            </div>
+
+            <p>-</p>
+        </div>
+    </div>
+</nz-card>
