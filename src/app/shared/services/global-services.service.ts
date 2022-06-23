@@ -1,10 +1,11 @@
 import { Injectable } from '@angular/core';
+import { ReplaySubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class GlobalServicesService {
-
+      public globalUserData = new ReplaySubject<any>();
 
   constructor() { }
 
@@ -24,5 +25,9 @@ export class GlobalServicesService {
     }
     return val;
 }
+
+sendUserData(data:any){
+      this.globalUserData.next(data);
+    }
 
 }

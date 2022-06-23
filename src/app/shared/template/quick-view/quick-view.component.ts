@@ -13,7 +13,7 @@ export class QuickViewComponent {
     selectedHeaderColor: string;
     isSideNavDark : boolean;
     isFolded : boolean;
-
+    isChangePassword : boolean = false;
     constructor( private themeService: ThemeConstantService) {}
 
     ngOnInit(): void {
@@ -32,6 +32,10 @@ export class QuickViewComponent {
 
     toggleFold() {
         this.themeService.toggleFold(this.isFolded);
+    }
+
+    logout(){
+        
     }
 }
 

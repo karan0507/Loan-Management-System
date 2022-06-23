@@ -1,5 +1,10 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { ReplaySubject } from 'rxjs';
+// import { fromEvent, merge, Observable, Observer, ReplaySubject } from 'rxjs';
+// import { map } from 'rxjs/operators';
+
 
 @Injectable({
   providedIn: 'root'
@@ -7,17 +12,193 @@ import { Injectable } from '@angular/core';
 export class HttpService {
   url = this.valueFunction()
 
-  valueFunction(){
-  var dynamic_url;
-//   devadminkvix.dixitsir.com
-// devapikvix.dixitsir.com
+  valueFunction() {
+    var dynamic_url;
+    // devadminkvix.dixitsir.com
+    // devapikvix.dixitsir.com
 
-  // if (location.origin == '') {
-  //       dynamic_url = 'https://api.chatiyc.com/admin/'
-  // } else if(location.origin == ''){
-  //       dynamic_url = 'https://iycapi.dixitsir.com/'
-  // }
-  return dynamic_url
+    if (location.origin == 'https://devadmin.kvix.in/') {
+      dynamic_url = 'https://devapi.kvix.in'
+    } else if (location.origin == '') {
+      dynamic_url = 'devapikvix.dixitsir.com'
+    }else{
+      dynamic_url = 'https://devapi.kvix.in'
+    }
+    return dynamic_url
   }
+  globalUserPermissionsData = new ReplaySubject<any>();
   constructor(private http: HttpClient) { }
+
+  public UserLogin(data): any {
+    return this.http.post((this.url + `/internal-admin/internal-login/`), data);
+  }
+
+  public setPermissionValue(data): any {
+    this.globalUserPermissionsData.next(data);
+  }
+
+
+  /// Verify API 
+  public VerifyUser(): any {
+    let data;
+    return this.http.post((this.url + `/internal-admin/internal-verify-user/`), data);
+  }
+
+  public logoutUserAPI() : any{
+    let data
+    return this.http.post((this.url + `internal-admin/internal-logout/`), data);
+  }
+  
+//   public createOnline$() {
+//     return merge<boolean>(
+//           fromEvent(window, 'offline').pipe(map(() => false)),
+//           fromEvent(window, 'online').pipe(map(() => true)),
+//           new Observable((sub: Observer<boolean>) => {
+//                 sub.next(navigator.onLine);
+//                 sub.complete();
+//           }));
+// }
+
+  public getDistributorsList(data?) {
+    return this.http.get(this.url + '', data)
+  }
+
+  public getEmployeeList(data?) {
+    return this.http.get(this.url + '', data)
+  }
+
+  public addNewEmployee() {
+    return this.http.get(this.url + '')
+  }
+  public editEmployee() {
+    return this.http.get(this.url + '')
+  }
+
+  public changeEmployeePassword() {
+    return this.http.get(this.url + '')
+  }
+  public deleteEmployee() {
+    return this.http.get(this.url + '')
+  }
+  public makeEmployeeActiveInactive() {
+    return this.http.get(this.url + '')
+  }
+  public getEmployeePassword() {
+    return this.http.get(this.url + '')
+  }
+
+
+
+
+  public getBranchList() {
+    return this.http.get(this.url + '')
+  }
+  public addNewBranch() {
+    return this.http.get(this.url + '')
+  }
+  public editBranch() {
+    return this.http.get(this.url + '')
+  }
+  public deleteBranch() {
+    return this.http.get(this.url + '')
+  }
+  public makeBranchActiveInactive() {
+    return this.http.get(this.url + '')
+  }
+
+
+  public getVaultList() {
+    return this.http.get(this.url + '')
+
+  }
+  public addNewVault() {
+    return this.http.get(this.url + '')
+
+  }
+  public editVault() {
+    return this.http.get(this.url + '')
+
+  }
+  public deleteVault() {
+    return this.http.get(this.url + '')
+
+  }
+  public makeVaultAcitiveInactive() {
+    return this.http.get(this.url + '')
+
+  }
+  public viewVaultsWiseCollateral() {
+    return this.http.get(this.url + '')
+
+  }
+
+  public getLMSLoansList() {
+    return this.http.get(this.url + '')
+  }
+  public addLMSLona() {
+    return this.http.get(this.url + '')
+  }
+  public editLMSLoan() {
+    return this.http.get(this.url + '')
+  }
+  public viewLMSLoan() {
+    return this.http.get(this.url + '')
+  }
+  public makeLoanActiveInactive() {
+    return this.http.get(this.url + '')
+  }
+  public approveRejectLoan() {
+    return this.http.get(this.url + '')
+  }
+  public changeLoanDetails() {
+    return this.http.get(this.url + '')
+  }
+
+  public getLendersList() {
+    return this.http.get(this.url + '')
+  }
+  public addNewLender() {
+    return this.http.get(this.url + '')
+  }
+  public editLender() {
+    return this.http.get(this.url + '')
+  }
+  public viewLenderDetails() {
+    return this.http.get(this.url + '')
+  }
+  public makeLenderActiveInactive() {
+    return this.http.get(this.url + '')
+  }
+  public uploadLenderAgreement() {
+    return this.http.get(this.url + '')
+  }
+  public showLenderAgreement() {
+    return this.http.get(this.url + '')
+  }
+
+
+  public getCollateralsList() {
+    return this.http.get(this.url + '')
+  }
+
+  public viewCollateralStatus() {
+    return this.http.get(this.url + '')
+  }
+
+  public viewCollateralInvoice() {
+    return this.http.get(this.url + '')
+  }
 }
+
+function merge<T>(arg0: any, arg1: any, arg2: any) {
+  throw new Error('Function not implemented.');
+}
+
+function fromEvent(window: Window & typeof globalThis, arg1: string) {
+  throw new Error('Function not implemented.');
+}
+
+function map(arg0: () => boolean): any {
+  throw new Error('Function not implemented.');
+}
+

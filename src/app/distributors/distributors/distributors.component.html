@@ -7,13 +7,13 @@
         <div class="row">
             <div class="col-md-4 mb-3 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                    <input type="text" nz-input placeholder="Search text" />
+                    <input type="text" [(ngModel)]="searchValue" nz-input placeholder="Search text" />
                 </nz-input-group>
                 <ng-template #suffixIconButton>
                     <button nz-button nzType="secondary" nzSearch><i nz-icon nzType="search"></i></button>
                 </ng-template>
-                <button nz-button nzType="default" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
-                    class="ml-2">
+                <button nz-button nzType="default" nzShape="circle" (click)="resetFilters()" nz-tooltip
+                    nzTooltipTitle="Reset Filter" class="ml-2">
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
@@ -25,11 +25,11 @@
                 </nz-select>
             </div>
         </div>
-
-        <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
-        [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
-        <nz-table #basicTable [nzFrontPagination]="false" [nzData]="tableData" [nzShowSizeChanger]="true"
-            [nzPageIndex]="1" [nzTotal]="1">
+        <!-- [nzScroll]="{ x: '2200px', y: '45vh' }"  -->
+        <nz-table #basicTable [nzFrontPagination]="false" [nzData]="distributorsList" [nzShowSizeChanger]="true"
+            [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
+            [nzLoading]="api_call_loader['listLoader']"
+            (nzQueryParams)="distributorsList ? getDistributorsList($event) : ''">
             <thead>
                 <tr>
                     <th nzWidth="3rem">#</th>
@@ -46,7 +46,7 @@
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let data of tableData; index as i">
+                <tr *ngFor="let data of distributorsList; index as i">
                     <td>{{i+1}}</td>
                     <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
@@ -76,7 +76,7 @@
                                     <!-- <li nz-menu-item>
                                         <span class="m-l-5">Active</span>
                                     </li> -->
-                                    <li nz-menu-item  (click)="isModalOpen = true; isAuthorizeUser = true">
+                                    <li nz-menu-item (click)="isModalOpen = true; isAuthorizeUser = true">
                                         <span class="m-l-5">Inactive</span>
                                     </li>
                                     <!-- <li nz-menu-item>
@@ -103,9 +103,8 @@
 
 <section class="wrapper">
     <!-- [nzWidth]="isAuthorizeUser ? '1000px' : '600px'" -->
-    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent"
-        [nzTitle]="isDeleteDistibutor ? null : null" [nzClosable]="isDeleteDistibutor ? false : true "
-        (nzOnCancel)="handleCancel()" [nzFooter]="null">
+    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="isDeleteDistibutor ? null : null"
+        [nzClosable]="isDeleteDistibutor ? false : true " (nzOnCancel)="handleCancel()" [nzFooter]="null">
 
         <section *ngIf="isAuthorizeUser">
             <div class="d-flex flex-column justify-content-center">

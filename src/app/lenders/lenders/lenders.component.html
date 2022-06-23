@@ -12,7 +12,7 @@
                     <button nz-button nzType="secondary" nzSearch><i nz-icon nzType="search"></i></button>
                 </ng-template>
                 <button nz-button nzType="default" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
-                    class="ml-2">
+                    class="ml-2" (click)="resetFilters()">
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
@@ -27,8 +27,10 @@
 
         <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
         [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
-        <nz-table #basicTable [nzFrontPagination]="true" [nzData]="1" [nzShowSizeChanger]="true" [nzPageIndex]="1"
-            [nzTotal]="1">
+        <nz-table #basicTable [nzFrontPagination]="false" [nzData]="lendersList"
+        [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
+        [nzLoading]="api_call_loader['listLoader']"
+        (nzQueryParams)="lendersList ? getLendersList($event) : ''">
             <thead>
                 <tr>
                     <th nzWidth="3rem">#</th>
