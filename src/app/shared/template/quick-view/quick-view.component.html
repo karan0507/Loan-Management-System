@@ -7,15 +7,15 @@
     <h3>Profile Details</h3>
     <nz-divider class="mt-0"></nz-divider>
     <div class="row">
-       <nz-divider></nz-divider>
+       <!-- <nz-divider></nz-divider> -->
         <div class="col-md-12 mb-md-3">
-            <a class="h5" style="color: #0b5edc;" (click)="isChangePassword = true">
+            <a class="h5" (click)="isChangePassword = true">
                 <i nz-icon nzType="lock" nzTheme="outline"></i>
                 Change Password
             </a>
         </div>
         <div class="col-md-12">
-            <a class="h5" style="color: #0b5edc;" (click)="logout()">
+            <a class="h5" (click)="logout()">
                 <i nz-icon nzType="logout" nzTheme="outline"></i>
                 Logout
             </a>
