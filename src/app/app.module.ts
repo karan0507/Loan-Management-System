@@ -21,6 +21,7 @@ import { DemoNgZorroAntdModule } from './ng-zorro-antd.module';
 import { NgxPermissionsModule } from 'ngx-permissions';
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { CutomHttpInterceptor } from './shared/services/cutom-http.interceptor';
+import { AgmCoreModule } from '@agm/core';
 
 registerLocaleData(en);
 
@@ -39,7 +40,11 @@ registerLocaleData(en);
         SharedModule,
         NgChartjsModule,
         DemoNgZorroAntdModule,
-        NgxPermissionsModule.forRoot()
+        NgxPermissionsModule.forRoot(),
+        AgmCoreModule.forRoot({
+            apiKey: '',
+            libraries: ['drawing']
+        })
     ],
     providers: [
         { 
