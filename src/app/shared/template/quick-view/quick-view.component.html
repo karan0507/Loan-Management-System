@@ -7,7 +7,21 @@
     <h3>Profile Details</h3>
     <nz-divider class="mt-0"></nz-divider>
     <div class="row">
-       <!-- <nz-divider></nz-divider> -->
+        <div class="col-md-12" *ngFor="let item of profileDetails">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                   <h6> {{item?.label}}</h6>
+                </div>
+                <div class="col-md-6">
+                    <h6> {{item?.data}}</h6>
+                </div>
+            </div>
+
+        </div>
+        <nz-divider class="mt-0"></nz-divider>
+    </div>
+    <div class="row">
+        <!-- <nz-divider></nz-divider> -->
         <div class="col-md-12 mb-md-3">
             <a class="h5" (click)="isChangePassword = true">
                 <i nz-icon nzType="lock" nzTheme="outline"></i>
@@ -15,7 +29,7 @@
             </a>
         </div>
         <div class="col-md-12">
-            <a class="h5" (click)="logout()">
+            <a class="h5" (click)="showLogoutModalConfirm()">
                 <i nz-icon nzType="logout" nzTheme="outline"></i>
                 Logout
             </a>

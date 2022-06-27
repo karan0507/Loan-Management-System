@@ -15,7 +15,8 @@ deliveryDataList : any[] = []
 total_count : any
 globalPageSize : any
 page : any
-
+lat = 18.5160342;
+lng : 73.854265;
 // Checked:
 checked: boolean = false;
 indeterminate: boolean = false;

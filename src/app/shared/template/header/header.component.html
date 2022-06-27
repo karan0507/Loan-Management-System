@@ -1,8 +1,8 @@
 <div class="header">
     <div class="logo logo-dark">
-        <a href="" class="w-100 h-100 m-auto">
-            <img class="w-100 h-100"  src="./assets/images/logo/KVIX Final Logo-01.jpg" alt="Logo">
-            <img class="logo-fold w-100"  src="./assets/images/logo/KVIX Final Logo-01.jpg" alt="Logo">
+        <a href="">
+            <img class="m-3" style="width: 180px;" src="./assets/images/logo/KVIX-text-beside.svg" alt="Logo">
+            <img class="m-3 pb-3 logo-fold"  src="./assets/images/logo/KVIX- No text Logo.svg" alt="Logo">
         </a>
     </div>
     <div class="logo logo-white">
@@ -24,6 +24,14 @@
                 </a>
             </li>
         </ul>
+        <span style="align-self: center;min-width: 26%;">
+            <nz-input-group [nzPrefix]="prefixTemplateUser">
+                <input type="text" nz-input placeholder="Search Text" />
+              </nz-input-group>
+              <ng-template #prefixTemplateUser>
+                <i nz-icon class="text-muted" nzType="search"></i>
+              </ng-template>
+        </span>
         <ul class="nav-right" nz-menu>
             <div class="align-self-center d-none d-md-block mr-md-3 px-md-0">
                
@@ -53,10 +61,10 @@
                     </ul>
                 </nz-dropdown-menu>
             </li> -->
-            <li nz-menu-item>
+            <!-- <li nz-menu-item>
                 <span class="p-h-10 pointer" nz-dropdown [nzDropdownMenu]="profile" [nzTrigger]="'click'"
                     [nzPlacement]="'bottomRight'">
-                    <!-- <nz-avatar [nzIcon]="'user'"></nz-avatar> -->
+                    <nz-avatar [nzIcon]="'user'"></nz-avatar>
                 </span>
                 <nz-dropdown-menu #profile="nzDropdownMenu">
                     <ul nz-menu>
@@ -69,12 +77,12 @@
                         </li>
                     </ul>
                 </nz-dropdown-menu>
-            </li>
+            </li> -->
             <li>
                 <a (click)="quickViewToggle()">
                     <nz-avatar [nzIcon]="'user'"></nz-avatar>
                 </a>
-                <nz-drawer [nzWidth]="280" [nzTitle]="null" [nzClosable]="false" [nzVisible]="quickViewVisible"
+                <nz-drawer [nzWidth]="350" [nzTitle]="null" [nzClosable]="false" [nzVisible]="quickViewVisible"
                     nzPlacement="right" (nzOnClose)="quickViewToggle()">
                     <app-quick-view></app-quick-view>
                 </nz-drawer>

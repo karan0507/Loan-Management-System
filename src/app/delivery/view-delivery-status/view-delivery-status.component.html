@@ -21,7 +21,9 @@
 <section>
     <div class="row my-3">
         <div class="col-md-6">
-
+            <agm-map [latitude]="lat" [longitude]="lng">
+                <agm-marker [latitude]="lat" [longitude]="lng"></agm-marker>
+              </agm-map>
         </div>
         <div class="col-md-6">
             <nz-card>

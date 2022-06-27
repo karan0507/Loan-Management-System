@@ -9,6 +9,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ViewDeliveryStatusComponent } from './view-delivery-status/view-delivery-status.component';
 import { SchedulePickupComponent } from './pick-up/schedule-pickup/schedule-pickup.component';
 import { ScheduleDropComponent } from './drop/schedule-drop/schedule-drop.component';
+import { SharedModule } from '../shared/shared.module';
+import { AgmCoreModule } from '@agm/core';
 
 
 @NgModule({
@@ -18,7 +20,9 @@ import { ScheduleDropComponent } from './drop/schedule-drop/schedule-drop.compon
     DeliveryRoutingModule,
     DemoNgZorroAntdModule,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    SharedModule,
+    AgmCoreModule
   ]
 })
 export class DeliveryModule { }
