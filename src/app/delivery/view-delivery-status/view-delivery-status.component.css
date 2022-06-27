@@ -1,0 +1,10 @@
+agm-map {
+    height: 400px;
+  }
+  .agm-map-container { height: 5vh; }
+  .gm-style .gm-style-iw-c {
+    max-height: unset;
+    height: 200px;
+    max-width: unset;
+    width: 400px;
+  }

@@ -14,9 +14,9 @@ export class Login1Component {
     forgetForm: FormGroup;
     api_calling_loader: boolean;
     carousel_data = [
-          "assets/images/image (3).png",
-          "assets/images/image (4).png",
-          "assets/images/image (2).png",
+          "assets/images/others/Frame.svg",
+          "assets/images/others/Frame-1.svg",
+          "assets/images/others/Frame-2.svg",
     ]
     is_forget: boolean = false;
     is_link_send: boolean;

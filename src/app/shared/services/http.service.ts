@@ -46,7 +46,7 @@ export class HttpService {
 
   public logoutUserAPI() : any{
     let data
-    return this.http.post((this.url + `internal-admin/internal-logout/`), data);
+    return this.http.post((this.url + `/internal-admin/internal-logout/`), data);
   }
   
 //   public createOnline$() {

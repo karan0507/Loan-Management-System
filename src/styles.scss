@@ -124,3 +124,31 @@
 button[ nzType="primary"]{
     background-color: black !important;
 }
+
+.ant-carousel .slick-dots-bottom {
+    bottom:150px;
+}
+.slick-dots {
+    li {
+        background-color: #B9B9B9;
+        border-radius: 50%;
+        width: 0.5rem !important;
+        height: 0.5rem !important;
+        button {
+            background-color: #B9B9B9;
+            border-radius: 50%;
+            width: 0.5rem !important;
+            height: 0.5rem !important;
+        }
+    }
+    .slick-active {
+        background-color: #0E0E0E !important;
+        border-radius: 35% !important;
+        width: 1.5rem !important;
+        button {
+            background-color: #0E0E0E !important;
+            border-radius: 35% !important;
+            width: 1.5rem !important;
+        }
+    }
+}
