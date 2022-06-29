@@ -33,9 +33,8 @@ export class BranchesComponent implements OnInit {
     this.api_call_loader['listLoader'] = true;
     let data = {}
     if (tableFilter) {
-      console.log('tablefilter in')
-      this.page = tableFilter?.page
-      this.globalPageSize = tableFilter?.globalPageSize
+      this.page = tabelFilter?.pageIndex;
+      this.globalPageSize = tabelFilter?.pageSize;
       data['page'] = this.page
       data['limit'] = this.globalPageSize
     } 
