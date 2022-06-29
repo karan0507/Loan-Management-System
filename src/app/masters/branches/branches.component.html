@@ -14,7 +14,7 @@
                 <button nz-button nzType="default" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
                     class="ml-2" (click)="resetFilters()">
                     <i nz-icon nzType="undo"></i>
-                </button> 
+                </button>
             </div>
             <div class="col-md-8 mb-3 d-flex justify-content-md-end flex-wrap">
                 <nz-range-picker style="min-width: 10rem;"></nz-range-picker>
@@ -25,12 +25,11 @@
             </div>
         </div>
 
-        <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
+        <!-- [nzPageIndex]="page" 
         [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
-        <nz-table #basicTable [nzFrontPagination]="false" [nzData]="branchList"
-        [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
-        [nzLoading]="api_call_loader['listLoader']"
-        (nzQueryParams)="branchList ? getBranchList($event) : null">
+        <nz-table #columnTable [nzLoading]="api_call_loader['listLoader']" [nzData]="branchList" [nzTotal]="total_count"
+        (nzQueryParams)="branchList[0] ? getBranchList($event) : null" 
+        [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="page" [nzPageSize]="globalPageSize">
             <thead>
                 <tr>
                     <th nzWidth="3rem">#</th>
@@ -44,7 +43,7 @@
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let branch of branchList.results let i=index">
+                <tr *ngFor="let branch of branchList; index as i">
                     <td>{{i+1}}</td>
                     <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->

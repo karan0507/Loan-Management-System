@@ -20,7 +20,7 @@ export class BranchesComponent implements OnInit {
   globalPageSize: any='30';
   total_count: any
   searchValue: any
-  branchList: any;
+  branchList: any = [];
 
 
   ngOnInit(): void {
@@ -38,7 +38,8 @@ export class BranchesComponent implements OnInit {
       this.globalPageSize = tableFilter?.globalPageSize
       data['page'] = this.page
       data['limit'] = this.globalPageSize
-    } else {
+    } 
+    else {
       data['page'] = this.page
       data['limit'] = this.globalPageSize
     }
@@ -49,7 +50,8 @@ export class BranchesComponent implements OnInit {
     console.log(data)
     this.http.getBranchList(data).subscribe((res: any) => {
       if (res?.success) {
-        this.branchList = res?.data
+        this.branchList = res?.data?.results
+        this.total_count = res?.data?.total_count
         this.api_call_loader['listLoader'] = false
       } else {
         this.message.error(res?.message)
