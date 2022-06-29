@@ -1,12 +1,12 @@
 <nz-card>
   <form nz-form [formGroup]="addBranchForm" class="row">
-    <!-- userName -->
+    <!-- branchName -->
       <nz-form-item class="col-lg-6">
           <nz-form-label [nzSpan]="9" nzRequired class="text-left">Branch Name</nz-form-label>
           <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="branchNameErrorTpl">
             <input nz-input formControlName="branchName"/>
             <ng-template #branchNameErrorTpl let-control>
-              <ng-container *ngIf="control.hasError('required')">Please input your first name!</ng-container>
+              <ng-container *ngIf="control.hasError('required')">Please input your Branch Name!</ng-container>
             </ng-template>
           </nz-form-control>
       </nz-form-item>
@@ -16,7 +16,7 @@
           <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="addressLine1ErrorTpl">
             <input nz-input formControlName="addressLine1"/>
             <ng-template #addressLine1ErrorTpl let-control>
-              <ng-container *ngIf="control.hasError('required')">Please input your last name!</ng-container>
+              <ng-container *ngIf="control.hasError('required')">Please input Address Line 1!</ng-container>
             </ng-template>
           </nz-form-control>
       </nz-form-item>
@@ -26,7 +26,7 @@
           <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="addressLine2ErrorTpl">
             <input nz-input formControlName="addressLine2"/>
             <ng-template #addressLine2ErrorTpl let-control>
-              <ng-container *ngIf="control.hasError('required')">Please input your employee code!</ng-container>
+              <ng-container *ngIf="control.hasError('required')">Please input Address Line 2!</ng-container>
             </ng-template>
           </nz-form-control>
       </nz-form-item>
@@ -36,7 +36,7 @@
         <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="cityErrorTpl">
           <input nz-input formControlName="city"/>
           <ng-template #cityErrorTpl let-control>
-            <ng-container *ngIf="control.hasError('required')">Please input your last name!</ng-container>
+            <ng-container *ngIf="control.hasError('required')">Please input your City!</ng-container>
           </ng-template>
         </nz-form-control>
     </nz-form-item>
@@ -46,7 +46,7 @@
         <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="stateErrorTpl">
           <input nz-input formControlName="state"/>
           <ng-template #stateErrorTpl let-control>
-            <ng-container *ngIf="control.hasError('required')">Please input your last name!</ng-container>
+            <ng-container *ngIf="control.hasError('required')">Please input your State!</ng-container>
           </ng-template>
         </nz-form-control>
     </nz-form-item>
@@ -56,7 +56,7 @@
         <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="pinCodeErrorTpl">
           <input nz-input formControlName="pinCode"/>
           <ng-template #pinCodeErrorTpl let-control>
-            <ng-container *ngIf="control.hasError('required')">Please input your last name!</ng-container>
+            <ng-container *ngIf="control.hasError('required')">Please input your Pin Code!</ng-container>
           </ng-template>
         </nz-form-control>
     </nz-form-item>
@@ -66,7 +66,7 @@
         <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="mobileNumErrorTpl">
           <input nz-input formControlName="contactNum"/>
           <ng-template #mobileNumErrorTpl let-control>
-            <ng-container *ngIf="control.hasError('required')">Please input your last name!</ng-container>
+            <ng-container *ngIf="control.hasError('required')">Please input your Contact no!</ng-container>
           </ng-template>
         </nz-form-control>
     </nz-form-item>
@@ -76,7 +76,7 @@
         <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="branchCodeErrorTpl">
           <input nz-input formControlName="branchCode"/>
           <ng-template #branchCodeErrorTpl let-control>
-            <ng-container *ngIf="control.hasError('required')">Please input your last name!</ng-container>
+            <ng-container *ngIf="control.hasError('required')">Please input your Branch Code!</ng-container>
           </ng-template>
         </nz-form-control>
     </nz-form-item>
@@ -89,7 +89,7 @@
             <nz-option nzValue="female" nzLabel="female"></nz-option>
           </nz-select>
           <ng-template #statusErrorTpl let-control>
-            <ng-container *ngIf="control.hasError('required')">Please input your employee code!</ng-container>
+            <ng-container *ngIf="control.hasError('required')">Please input your Status!</ng-container>
           </ng-template>
         </nz-form-control>
     </nz-form-item>

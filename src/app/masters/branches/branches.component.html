@@ -30,7 +30,7 @@
         <nz-table #basicTable [nzFrontPagination]="false" [nzData]="branchList"
         [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
         [nzLoading]="api_call_loader['listLoader']"
-        (nzQueryParams)="branchList ? getBranchList($event) : ''">
+        (nzQueryParams)="branchList ? getBranchList($event) : null">
             <thead>
                 <tr>
                     <th nzWidth="3rem">#</th>
@@ -44,16 +44,16 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>1</td>
+                <tr *ngFor="let branch of branchList.results let i=index">
+                    <td>{{i+1}}</td>
                     <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                    <td>Branch1</td>
-                    <td>B-00001</td>
-                    <td>Parel</td>
-                    <td>Mar 20, 2022 6:05 PM</td>
-                    <td>20</td>
-                    <td>Active</td>
+                    <td>{{branch.branch_name}}</td>
+                    <td>{{branch.branch_code}}</td>
+                    <td>{{branch.address}}</td>
+                    <td>{{branch.created_at | date: short}}</td>
+                    <td>{{branch.active_users}}</td>
+                    <td>{{branch.status}}</td>
                     <td nzRight>
                         <div>
                             <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"

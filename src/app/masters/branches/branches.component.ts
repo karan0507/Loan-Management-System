@@ -16,8 +16,8 @@ export class BranchesComponent implements OnInit {
     'button': false
   }
   //  Table attributes
-  page: any
-  globalPageSize: any;
+  page: any=1;
+  globalPageSize: any='30';
   total_count: any
   searchValue: any
   branchList: any;
@@ -30,23 +30,24 @@ export class BranchesComponent implements OnInit {
   }
 
   getBranchList(tableFilter?) {
-    this.api_call_loader['listLoader'] = true
+    this.api_call_loader['listLoader'] = true;
     let data = {}
     if (tableFilter) {
+      console.log('tablefilter in')
       this.page = tableFilter?.page
       this.globalPageSize = tableFilter?.globalPageSize
       data['page'] = this.page
-      data['size'] = this.globalPageSize
+      data['limit'] = this.globalPageSize
     } else {
       data['page'] = this.page
-      data['size'] = this.globalPageSize
+      data['limit'] = this.globalPageSize
     }
     if (this.searchValue) {
       data['page'] = 1
-      data['search'] = this.searchValue
+      data['keyword'] = this.searchValue
     }
-
-    this.http.getBranchList().subscribe((res: any) => {
+    console.log(data)
+    this.http.getBranchList(data).subscribe((res: any) => {
       if (res?.success) {
         this.branchList = res?.data
         this.api_call_loader['listLoader'] = false

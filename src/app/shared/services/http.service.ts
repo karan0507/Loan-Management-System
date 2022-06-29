@@ -18,11 +18,11 @@ export class HttpService {
     // devapikvix.dixitsir.com
 
     if (location.origin == 'https://devadmin.kvix.in/') {
-      dynamic_url = 'https://devapi.kvix.in'
+      dynamic_url = 'https://devapi.kvix.in/'
     } else if (location.origin == '') {
       dynamic_url = 'devapikvix.dixitsir.com'
     }else{
-      dynamic_url = 'https://devapi.kvix.in'
+      dynamic_url = 'https://devapi.kvix.in/'
     }
     return dynamic_url
   }
@@ -30,7 +30,7 @@ export class HttpService {
   constructor(private http: HttpClient) { }
 
   public UserLogin(data): any {
-    return this.http.post((this.url + `/internal-admin/internal-login/`), data);
+    return this.http.post((this.url + `internal-admin/internal-login/`), data);
   }
 
   public setPermissionValue(data): any {
@@ -41,12 +41,12 @@ export class HttpService {
   /// Verify API 
   public VerifyUser(): any {
     let data;
-    return this.http.post((this.url + `/internal-admin/internal-verify-user/`), data);
+    return this.http.post((this.url + `internal-admin/internal-verify-user/`), data);
   }
 
   public logoutUserAPI() : any{
     let data
-    return this.http.post((this.url + `/internal-admin/internal-logout/`), data);
+    return this.http.post((this.url + `internal-admin/internal-logout/`), data);
   }
   
 //   public createOnline$() {
@@ -90,8 +90,9 @@ export class HttpService {
 
 
 
-  public getBranchList() {
-    return this.http.get(this.url + '')
+  public getBranchList(data) {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-master-branch/',{params: data})
+    // return this.http.get(`${this.url}internal-admin/get-internal-admin-master-branch/?keyword=${keyword}`)
   }
   public addNewBranch() {
     return this.http.get(this.url + '')
