@@ -45,16 +45,16 @@ export class LendersComponent implements OnInit {
       data['page'] = 1
       data['search'] = this.searchValue
     }
-
-    this.http.getLendersList().subscribe((res: any) => {
-      if (res?.success) {
-        this.lendersList = res?.data
-        this.api_call_loader['listLoader'] = false
-      } else {
-        this.message.error(res?.message)
-        this.api_call_loader['listLoader'] = false
-      }
-    })
+    this.api_call_loader['listLoader'] = false
+    // this.http.getLendersList().subscribe((res: any) => {
+    //   if (res?.success) {
+    //     this.lendersList = res?.data
+    //     this.api_call_loader['listLoader'] = false
+    //   } else {
+    //     this.message.error(res?.message)
+    //     this.api_call_loader['listLoader'] = false
+    //   }
+    // })
   }
 
   resetFilters() {

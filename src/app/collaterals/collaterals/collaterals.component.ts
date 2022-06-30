@@ -45,16 +45,16 @@ export class CollateralsComponent implements OnInit {
       data['page'] = 1
       data['search'] = this.searchValue
     }
-
-    this.http.getCollateralsList().subscribe((res: any) => {
-      if (res?.success) {
-        this.collatralsList = res?.data
-        this.api_call_loader['listLoader'] = false
-      } else {
-        this.message.error(res?.message)
-        this.api_call_loader['listLoader'] = false
-      }
-    })
+    this.api_call_loader['listLoader'] = false
+    // this.http.getCollateralsList().subscribe((res: any) => {
+    //   if (res?.success) {
+    //     this.collatralsList = res?.data
+    //     this.api_call_loader['listLoader'] = false
+    //   } else {
+    //     this.message.error(res?.message)
+    //     this.api_call_loader['listLoader'] = false
+    //   }
+    // })
   }
 
   resetFilters() {
