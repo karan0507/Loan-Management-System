@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { NzMessageService } from 'ng-zorro-antd/message';
-import { ReplaySubject } from 'rxjs';
+import { Observable, ReplaySubject } from 'rxjs';
 // import { fromEvent, merge, Observable, Observer, ReplaySubject } from 'rxjs';
 // import { map } from 'rxjs/operators';
 
@@ -59,6 +59,11 @@ export class HttpService {
 //           }));
 // }
 
+  public getStates():Observable<any> {
+    return this.http.get(this.url + 'platform_central/fetch-states/')
+  }
+
+
   public getDistributorsList(data?) {
     return this.http.get(this.url + '', data)
   }
@@ -90,21 +95,21 @@ export class HttpService {
 
 
 
-  public getBranchList(data) {
+  public getBranchList(data): Observable<any> {
     return this.http.get(this.url + 'internal-admin/get-internal-admin-master-branch/',{params: data})
     // return this.http.get(`${this.url}internal-admin/get-internal-admin-master-branch/?keyword=${keyword}`)
   }
-  public addNewBranch() {
-    return this.http.get(this.url + '')
+  public addNewBranch(formData): Observable<any> {
+    return this.http.post(this.url + 'internal-admin/post-internal-admin-master-branch/', formData)
   }
-  public editBranch() {
-    return this.http.get(this.url + '')
+  public editBranch(formData, id): Observable<any> {
+    return this.http.put(this.url + 'internal-admin/post-internal-admin-master-branch/'+ id, formData)
   }
-  public deleteBranch() {
-    return this.http.get(this.url + '')
+  public deleteBranch(id) {
+    return this.http.delete(this.url + 'internal-admin/del-internal-admin-master-branch/'+ id)
   }
-  public makeBranchActiveInactive() {
-    return this.http.get(this.url + '')
+  public makeBranchActiveInactive(id): Observable<any> {
+    return this.http.put(this.url + 'internal-admin/internal-admin-master-branch-activate-deactivate/'+ id,{})
   }
 
 

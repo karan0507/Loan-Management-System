@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl} from '@angular/forms';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { HttpService } from 'src/app/shared/services/http.service';
 
@@ -11,10 +10,17 @@ import { HttpService } from 'src/app/shared/services/http.service';
 export class BranchesComponent implements OnInit {
 
   constructor(private http: HttpService, private message: NzMessageService) { }
+  // modal
+  addBranchModel:boolean=false;
+  isDeleteModalOpen: boolean = false;
+  isOkLoading:boolean=false;
+
+  // loader
   api_call_loader = {
     'listLoader': false,
     'button': false
   }
+
   //  Table attributes
   page: any=1;
   globalPageSize: any='30';
@@ -46,7 +52,7 @@ export class BranchesComponent implements OnInit {
       data['page'] = 1
       data['keyword'] = this.searchValue
     }
-    console.log(data)
+
     this.http.getBranchList(data).subscribe((res: any) => {
       if (res?.success) {
         this.branchList = res?.data?.results
@@ -64,13 +70,43 @@ export class BranchesComponent implements OnInit {
     this.page = 1;
   }
   
-  
-  public noWhitespaceValidator(control: FormControl) {
-    const isWhitespace = (control.value || '').trim().length === 0;
-    const isValid = !isWhitespace;
-    return isValid ? null : { 'whitespace': true };
-}
+  branchId:number;
+  branch_code:string;
+  openDeleteModal(id:number, branch_code:string){
+    this.branchId=id;
+    this.isDeleteModalOpen=true;
+    this.branch_code=branch_code;
+  }
+  closeDeleteModal(id:number){
+    this.branchId= null;
+    this.isDeleteModalOpen=false;
+  }
 
-  addBranchModel:boolean;
-  deleteModalOpen: boolean = false;
+  onDelete(){
+    this.isOkLoading=true;
+    this.http.deleteBranch(this.branchId).subscribe((res:any)=>{
+      if(res?.success){
+        this.isOkLoading=false;
+        this.isDeleteModalOpen=false;
+        this.branchId= null;
+        this.message.success(res?.message);
+        this.getBranchList()
+      }else {
+        this.message.error(res?.message);
+        this.isOkLoading=false;
+      }
+    })
+  }
+
+ onMakeActiveInactive(id){
+  this.http.makeBranchActiveInactive(id).subscribe(res=>{
+    if(res?.success){
+      this.message.success(res?.message);
+      this.getBranchList();
+    }else {
+      this.message.error(res?.message);
+    }
+    
+  })
+ }
 }
