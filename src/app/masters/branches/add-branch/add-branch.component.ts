@@ -14,10 +14,10 @@ export class AddBranchComponent implements OnInit {
 
   addBranchForm: FormGroup;
 
-  constructor(private fb: FormBuilder,private http: HttpService, private message: NzMessageService, private route: Router) { 
+  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router) {
   }
 
-  statesList$: Observable<any>;
+  isEditMode: boolean;
   ngOnInit(): void {
     this.addBranchForm = this.fb.group({
       branchName: ['', [Validators.required]],
@@ -32,9 +32,12 @@ export class AddBranchComponent implements OnInit {
     });
 
     this.getStates();
+
+    this.route.url.includes('/edit-branch/') ? this.isEditMode = true : this.isEditMode = false;
+    this.setValuesForEdit();
   }
 
-  isOkLoading:boolean=false;
+  isOkLoading: boolean = false;
 
   handleOk(): void {
     this.isOkLoading = true;
@@ -46,17 +49,32 @@ export class AddBranchComponent implements OnInit {
     formData.append('state', this.addBranchForm.get('state').value);
     formData.append('pincode', this.addBranchForm.get('pinCode').value);
     formData.append('branch_contact_number', this.addBranchForm.get('contactNum').value);
-    formData.append('is_active', this.addBranchForm.get('status').value=="active"? 'true': 'false');
+    formData.append('is_active', this.addBranchForm.get('status').value == "Active" ? 'true' : 'false');
+
+    //create
+    if(!this.isEditMode)
     this.http.addNewBranch(formData).subscribe(res => {
-      if(res?.success){
-        this.isOkLoading=false;
+      if (res?.success) {
+        this.isOkLoading = false;
         this.message.success(res?.message);
         this.route.navigate(['/masters/branches'])
       } else {
         this.message.error(res?.message);
-        this.isOkLoading=false;
+        this.isOkLoading = false;
       }
-    })
+    });
+
+    //edit
+    else this.http.editBranch(formData, this.editId).subscribe(res => {
+      if (res?.success) {
+        this.isOkLoading = false;
+        this.message.success(res?.message);
+        this.route.navigate(['/masters/branches'])
+      } else {
+        this.message.error(res?.message);
+        this.isOkLoading = false;
+      }
+    });
   }
 
   onCancel(e: MouseEvent): void {
@@ -72,15 +90,34 @@ export class AddBranchComponent implements OnInit {
     this.route.navigate(['/masters/branches'])
   }
 
-  setValuesForEdit(){
-    
+  editId: any;
+  setValuesForEdit() {
+    if (!this.isEditMode) {
+      return;
+    }
+    this.editId = this.route.url.slice(this.route.url.lastIndexOf('/') + 1);
+    this.http.getSpecificBranch(this.editId).subscribe(res => {
+      if (res?.success) {
+        const data = res?.data;
+        this.addBranchForm.get('branchName').setValue(data.branch_name);
+        this.addBranchForm.get('addressLine1').setValue(data.address_line_1);
+        this.addBranchForm.get('addressLine2').setValue(data.address_line_2);
+        this.addBranchForm.get('city').setValue(data.city);
+        this.addBranchForm.get('state').setValue(data.state);
+        this.addBranchForm.get('pinCode').setValue(data.pincode);
+        this.addBranchForm.get('contactNum').setValue(data.branch_contact_number);
+        this.addBranchForm.get('status').setValue(data.status);
+      } else {
+        this.message.error(res?.message);
+      }
+    });
   }
 
-  statesList:any[];
-  getStates(){
-    this.http.getStates().subscribe(res=>{
-      if(res?.success){
-        this.statesList=res?.data;
+  statesList: any[];
+  getStates() {
+    this.http.getStates().subscribe(res => {
+      if (res?.success) {
+        this.statesList = res?.data;
       } else {
         this.message.error(res?.message);
       }

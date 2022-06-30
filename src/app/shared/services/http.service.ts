@@ -97,7 +97,9 @@ export class HttpService {
 
   public getBranchList(data): Observable<any> {
     return this.http.get(this.url + 'internal-admin/get-internal-admin-master-branch/',{params: data})
-    // return this.http.get(`${this.url}internal-admin/get-internal-admin-master-branch/?keyword=${keyword}`)
+  }
+  public getSpecificBranch(id): Observable<any> {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-master-branch-details/'+ id)
   }
   public addNewBranch(formData): Observable<any> {
     return this.http.post(this.url + 'internal-admin/post-internal-admin-master-branch/', formData)
@@ -111,6 +113,7 @@ export class HttpService {
   public makeBranchActiveInactive(id): Observable<any> {
     return this.http.put(this.url + 'internal-admin/internal-admin-master-branch-activate-deactivate/'+ id,{})
   }
+
 
 
   public getVaultList() {

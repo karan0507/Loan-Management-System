@@ -87,8 +87,8 @@
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Status</nz-form-label>
         <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="statusErrorTpl">
           <nz-select formControlName="status" nzPlaceHolder="Select Status">
-            <nz-option [nzValue]="'active'" nzLabel="Active"></nz-option>
-            <nz-option [nzValue]="'inactive'" nzLabel="Inactive"></nz-option>
+            <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
+            <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
           </nz-select>
           <ng-template #statusErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your Status!</ng-container>
