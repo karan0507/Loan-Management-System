@@ -67,7 +67,7 @@ export class BranchesComponent implements OnInit {
 
   resetFilters() {
     this.searchValue = null;
-    this.page = 1;
+    this.getBranchList();
   }
   
   branchId:number;

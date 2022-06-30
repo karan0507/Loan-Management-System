@@ -50,22 +50,10 @@ export class AddBranchComponent implements OnInit {
     formData.append('pincode', this.addBranchForm.get('pinCode').value);
     formData.append('branch_contact_number', this.addBranchForm.get('contactNum').value);
     formData.append('is_active', this.addBranchForm.get('status').value == "Active" ? 'true' : 'false');
+  
+    this.isEditMode?formData.append('id', this.editId): '';
 
-    //create
-    if(!this.isEditMode)
     this.http.addNewBranch(formData).subscribe(res => {
-      if (res?.success) {
-        this.isOkLoading = false;
-        this.message.success(res?.message);
-        this.route.navigate(['/masters/branches'])
-      } else {
-        this.message.error(res?.message);
-        this.isOkLoading = false;
-      }
-    });
-
-    //edit
-    else this.http.editBranch(formData, this.editId).subscribe(res => {
       if (res?.success) {
         this.isOkLoading = false;
         this.message.success(res?.message);
