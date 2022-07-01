@@ -45,16 +45,17 @@ export class VaultsComponent implements OnInit {
       data['page'] = 1
       data['search'] = this.searchValue
     }
+    this.api_call_loader['listLoader'] = false
 
-    this.http.getVaultList().subscribe((res: any) => {
-      if (res?.success) {
-        this.vaultsList = res?.data
-        this.api_call_loader['listLoader'] = false
-      } else {
-        this.message.error(res?.message)
-        this.api_call_loader['listLoader'] = false
-      }
-    })
+    // this.http.getVaultList().subscribe((res: any) => {
+    //   if (res?.success) {
+    //     this.vaultsList = res?.data
+    //     this.api_call_loader['listLoader'] = false
+    //   } else {
+    //     this.message.error(res?.message)
+    //     this.api_call_loader['listLoader'] = false
+    //   }
+    // })
   }
 
   resetFilters() {

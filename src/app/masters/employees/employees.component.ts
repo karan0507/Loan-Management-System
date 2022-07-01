@@ -45,16 +45,16 @@ export class EmployeesComponent implements OnInit {
       data['page'] = 1
       data['search'] = this.searchValue
     }
-
-    this.http.getEmployeeList().subscribe((res: any) => {
-      if (res?.success) {
-        this.employeesList = res?.data
-        this.api_call_loader['listLoader'] = false
-      } else {
-        this.message.error(res?.message)
-        this.api_call_loader['listLoader'] = false
-      }
-    })
+this.api_call_loader['listLoader'] = false;
+    // this.http.getEmployeeList().subscribe((res: any) => {
+    //   if (res?.success) {
+    //     this.employeesList = res?.data
+    //     this.api_call_loader['listLoader'] = false
+    //   } else {
+    //     this.message.error(res?.message)
+    //     this.api_call_loader['listLoader'] = false
+    //   }
+    // })
   }
 
   resetFilters() {
