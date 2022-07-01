@@ -104,7 +104,7 @@ const routes: Routes = [
             }
           },
           {
-            path: 'edit-branch/:id',
+            path: 'edit-branch',
             component: AddBranchComponent,
             data: {
               title: 'Edit Branch',

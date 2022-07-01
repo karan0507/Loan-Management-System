@@ -6,7 +6,7 @@
         <div class="row">
             <div class="col-md-4 mb-3 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                    <input type="text" nz-input placeholder="Search by name, mobile" (change)="searchValue.trim()? this.getBranchList(): ''" [(ngModel)]= "searchValue" />
+                    <input type="text" nz-input placeholder="Search by name, mobile" (change)="this.getBranchList()" [(ngModel)]= "searchValue" />
                 </nz-input-group>
                 <ng-template #suffixIconButton>
                     <button nz-button nzType="secondary" nzSearch (click)="searchValue.trim()? this.getBranchList(): ''"><i nz-icon nzType="search"></i></button>
@@ -61,7 +61,7 @@
                             </a>
                             <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                 <ul nz-menu>
-                                    <li nz-menu-item [routerLink]="['/masters/branches/edit-branch', branch.id]">
+                                    <li nz-menu-item [routerLink]="['/masters/branches/edit-branch']" [queryParams]="{id: branch.id}">
                                         <span class="m-l-5">Edit</span>
                                     </li>
                                     <li nz-menu-item (click)="openDeleteModal(branch.id, branch.branch_code)">

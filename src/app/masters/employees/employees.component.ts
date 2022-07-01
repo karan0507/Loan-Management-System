@@ -11,64 +11,103 @@ import { FormControl } from '@angular/forms';
 export class EmployeesComponent implements OnInit {
 
   constructor(private http: HttpService, private message: NzMessageService) { }
+  // modal
+  passwordModel: boolean;
+  isDeleteModalOpen: boolean = false;
+  isOkLoading: boolean = false;
+
+  // loader
   api_call_loader = {
     'listLoader': false,
     'button': false
   }
+
   //  Table attributes
-  page: any
-  globalPageSize: any;
+  page: any = 1;
+  globalPageSize: any = '30';
   total_count: any
   searchValue: any
-  employeesList: any;
+  employeesList: any = [];
 
 
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
-    this.getEmployeesList()
+    this.getEmployeeList()
   }
 
-  getEmployeesList(tableFilter?) {
-    this.api_call_loader['listLoader'] = true
+  getEmployeeList(tableFilter?) {
+    this.api_call_loader['listLoader'] = true;
     let data = {}
     if (tableFilter) {
-      this.page = tableFilter?.page
-      this.globalPageSize = tableFilter?.globalPageSize
+      this.page = tableFilter?.pageIndex;
+      this.globalPageSize = tableFilter?.pageSize;
       data['page'] = this.page
-      data['size'] = this.globalPageSize
-    } else {
+      data['limit'] = this.globalPageSize
+    }
+    else {
       data['page'] = this.page
-      data['size'] = this.globalPageSize
+      data['limit'] = this.globalPageSize
     }
     if (this.searchValue) {
       data['page'] = 1
-      data['search'] = this.searchValue
+      data['keyword'] = this.searchValue
     }
-this.api_call_loader['listLoader'] = false;
-    // this.http.getEmployeeList().subscribe((res: any) => {
-    //   if (res?.success) {
-    //     this.employeesList = res?.data
-    //     this.api_call_loader['listLoader'] = false
-    //   } else {
-    //     this.message.error(res?.message)
-    //     this.api_call_loader['listLoader'] = false
-    //   }
-    // })
+
+    this.http.getEmployeeList(data).subscribe((res: any) => {
+      if (res?.success) {
+        this.employeesList = res?.data?.results
+        this.total_count = res?.data?.total_count
+        this.api_call_loader['listLoader'] = false
+      } else {
+        this.message.error(res?.message)
+        this.api_call_loader['listLoader'] = false
+      }
+    })
   }
 
   resetFilters() {
     this.searchValue = null;
-    this.page = 1;
+    this.getEmployeeList();
   }
 
-  public noWhitespaceValidator(control: FormControl) {
-    const isWhitespace = (control.value || '').trim().length === 0;
-    const isValid = !isWhitespace;
-    return isValid ? null : { 'whitespace': true };
+  employeeId: number;
+  branch_code: string;
+  openDeleteModal(id: number, branch_code: string) {
+    this.employeeId = id;
+    this.isDeleteModalOpen = true;
+    this.branch_code = branch_code;
+  }
+  closeDeleteModal(id: number) {
+    this.employeeId = null;
+    this.isDeleteModalOpen = false;
   }
 
-  //modal
-  passwordModel: boolean;
-  deleteModalOpen: boolean = false;
+  onDelete() {
+    this.isOkLoading = true;
+    this.http.deleteBranch(this.employeeId).subscribe((res: any) => {
+      if (res?.success) {
+        this.isOkLoading = false;
+        this.isDeleteModalOpen = false;
+        this.employeeId = null;
+        this.message.success(res?.message);
+        this.getEmployeeList()
+      } else {
+        this.message.error(res?.message);
+        this.isOkLoading = false;
+      }
+    })
+  }
+
+  onMakeActiveInactive(id) {
+    this.http.makeBranchActiveInactive(id).subscribe(res => {
+      if (res?.success) {
+        this.message.success(res?.message);
+        this.getEmployeeList();
+      } else {
+        this.message.error(res?.message);
+      }
+
+    })
+  }  
 }

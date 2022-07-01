@@ -1,5 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { HttpService } from 'src/app/shared/services/http.service';
 
 @Component({
   selector: 'app-add-employe',
@@ -9,7 +12,7 @@ import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms'
 export class AddEmployeComponent implements OnInit {
   addEmployeeForm: FormGroup;
 
-  constructor(private fb: FormBuilder) { 
+  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router) { 
   }
 
   ngOnInit(): void {
@@ -28,25 +31,23 @@ export class AddEmployeComponent implements OnInit {
       confirm: ['', [this.confirmValidator]],
       status: ['', [Validators.required]]
     });
+
+    this.getTeamDepartments()
+    this.getRoles()
+    this.getDesignations()
+    this.getBranches()
   }
 
-  @Input() isVisible;
   isConfirmLoading = false;
 
   handleOk(): void {
     this.isConfirmLoading = true;
     setTimeout(() => {
-      this.isVisible = false;
       this.isConfirmLoading = false;
     }, 1000);
   }
 
   handleCancel(): void {
-    this.isVisible = false;
-  }
-
-  submitForm(): void {
-    console.log('submit', this.addEmployeeForm.value);
   }
 
   resetForm(e: MouseEvent): void {
@@ -72,4 +73,52 @@ export class AddEmployeComponent implements OnInit {
     }
     return {};
   };
+
+  //get team departments
+  teamDepartmentList:any[];
+  getTeamDepartments(){
+    this.http.getTeamDepartments().subscribe(res=>{
+      if (res?.success) {
+        this.teamDepartmentList = res?.data;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
+  }
+
+  //get designations
+  designationsList:any[];
+  getDesignations(){
+    this.http.getDesignations().subscribe(res=>{
+      if (res?.success) {
+        this.designationsList = res?.data;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
+  }
+
+  //get roles
+  roleList:any[];
+  getRoles(){
+    this.http.getRoles().subscribe(res=>{
+      if (res?.success) {
+        this.roleList = res?.data;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
+  }
+
+  //get branches
+  branchList:any[];
+  getBranches(){
+    this.http.getBranchList().subscribe(res=>{
+      if (res?.success) {
+        this.branchList = res?.data?.results;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
+  }
 }

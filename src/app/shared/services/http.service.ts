@@ -62,23 +62,38 @@ export class HttpService {
   public getStates():Observable<any> {
     return this.http.get(this.url + 'platform_central/fetch-states/')
   }
+  public getTeamDepartments():Observable<any> {
+    return this.http.get(this.url + 'platform_central/get-team-departments/')
+  }
+  public getDesignations():Observable<any> {
+    return this.http.get(this.url + 'platform_central/get-designations/')
+  }
+  public getRoles():Observable<any> {
+    return this.http.get(this.url + 'platform_central/get-roles/')
+  }
+  public getBranches():Observable<any> {
+    return this.http.get(this.url + 'platform_central/get-employees-branches/')
+  }
+  public getReportingManagers():Observable<any> {
+    return this.http.get(this.url + 'platform_central/get-employees-branches/')
+  }
 
 
   public getDistributorsList(data?) {
     return this.http.get(this.url + '', data)
   }
 
-  public getEmployeeList(data?) {
-    return this.http.get(this.url + '', data)
-  }
 
+  //master -> employees
+  public getEmployeeList(data): Observable<any> {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-master-employee/', {params: data})
+  }
   public addNewEmployee() {
     return this.http.get(this.url + '')
   }
   public editEmployee() {
     return this.http.get(this.url + '')
   }
-
   public changeEmployeePassword() {
     return this.http.get(this.url + '')
   }
@@ -93,9 +108,8 @@ export class HttpService {
   }
 
 
-
-
-  public getBranchList(data): Observable<any> {
+ //master -> branch
+  public getBranchList(data?): Observable<any> {
     return this.http.get(this.url + 'internal-admin/get-internal-admin-master-branch/',{params: data})
   }
   public getSpecificBranch(id): Observable<any> {

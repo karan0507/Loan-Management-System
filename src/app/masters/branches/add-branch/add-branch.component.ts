@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { Observable } from 'rxjs';
 import { HttpService } from 'src/app/shared/services/http.service';
@@ -14,7 +14,8 @@ export class AddBranchComponent implements OnInit {
 
   addBranchForm: FormGroup;
 
-  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router) {
+  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router,
+    private acRoute: ActivatedRoute) {
   }
 
   isEditMode: boolean;
@@ -33,7 +34,7 @@ export class AddBranchComponent implements OnInit {
 
     this.getStates();
 
-    this.route.url.includes('/edit-branch/') ? this.isEditMode = true : this.isEditMode = false;
+    this.route.url.includes('/edit-branch') ? this.isEditMode = true : this.isEditMode = false;
     this.setValuesForEdit();
   }
 
@@ -50,8 +51,8 @@ export class AddBranchComponent implements OnInit {
     formData.append('pincode', this.addBranchForm.get('pinCode').value);
     formData.append('branch_contact_number', this.addBranchForm.get('contactNum').value);
     formData.append('is_active', this.addBranchForm.get('status').value == "Active" ? 'true' : 'false');
-  
-    this.isEditMode?formData.append('id', this.editId): '';
+
+    this.isEditMode ? formData.append('id', this.editId) : '';
 
     this.http.addNewBranch(formData).subscribe(res => {
       if (res?.success) {
@@ -83,7 +84,9 @@ export class AddBranchComponent implements OnInit {
     if (!this.isEditMode) {
       return;
     }
-    this.editId = this.route.url.slice(this.route.url.lastIndexOf('/') + 1);
+    this.acRoute.queryParams.subscribe((res: any) => {
+      if (res?.id) this.editId = res.id;
+    });
     this.http.getSpecificBranch(this.editId).subscribe(res => {
       if (res?.success) {
         const data = res?.data;
