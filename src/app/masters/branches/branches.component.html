@@ -67,8 +67,8 @@
                                     <li nz-menu-item (click)="openDeleteModal(branch.id, branch.branch_code)">
                                         <span class="m-l-5">Delete</span>
                                     </li>
-                                    <li nz-menu-item>
-                                        <span class="m-l-5" (click)="onMakeActiveInactive(branch.id)">{{branch.status=='Active'?'Inactive': 'Active'}}</span>
+                                    <li nz-menu-item (click)="onMakeActiveInactive(branch.id)">
+                                        <span class="m-l-5" >{{branch.status=='Active'?'Inactive': 'Active'}}</span>
                                     </li>
                                 </ul>
                             </nz-dropdown-menu>

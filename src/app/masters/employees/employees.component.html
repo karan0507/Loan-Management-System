@@ -7,13 +7,16 @@
         <div class="row">
             <div class="col-md-4 mb-3 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                    <input type="text" nz-input placeholder="Search by name, mobile" (change)="this.getEmployeeList()" [(ngModel)]= "searchValue"/>
+                    <input type="text" nz-input placeholder="Search by name, mobile" (change)="this.getEmployeeList()"
+                        [(ngModel)]="searchValue" />
                 </nz-input-group>
                 <ng-template #suffixIconButton>
-                    <button nz-button nzType="secondary" nzSearch (click)="searchValue.trim()? this.getEmployeeList(): ''"><i nz-icon nzType="search"></i></button>
+                    <button nz-button nzType="secondary" nzSearch
+                        (click)="searchValue.trim()? this.getEmployeeList(): ''"><i nz-icon
+                            nzType="search"></i></button>
                 </ng-template>
                 <button nz-button nzType="default" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
-                    class="ml-2"  (click)="resetFilters()">
+                    class="ml-2" (click)="resetFilters()">
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
@@ -28,9 +31,9 @@
 
         <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
         [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
-        <nz-table #basicTable [nzLoading]="api_call_loader['listLoader']" [nzData]="employeesList" [nzTotal]="total_count"
-        (nzQueryParams)="employeesList[0] ? getEmployeeList($event) : null" 
-        [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="page" [nzPageSize]="globalPageSize">
+        <nz-table #basicTable [nzLoading]="api_call_loader['listLoader']" [nzData]="employeesList"
+            [nzTotal]="total_count" (nzQueryParams)="employeesList[0] ? getEmployeeList($event) : null"
+            [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="page" [nzPageSize]="globalPageSize">
             <thead>
                 <tr>
                     <th nzWidth="3rem">#</th>
@@ -66,20 +69,21 @@
                             </a>
                             <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                 <ul nz-menu>
-                                    <li nz-menu-item (click)="passwordModel?passwordModel=false:passwordModel=true">
+                                    <li nz-menu-item (click)="openChangePasswordModal(employee.first_name, employee.id, employee.employee_code)">
                                         <span class="m-l-5">Change
                                             Password</span>
                                     </li>
                                     <li nz-menu-item routerLink="/masters/employee/edit-employee">
                                         <span class="m-l-5">Edit</span>
                                     </li>
-                                     <li nz-menu-item (click)="isDeleteModalOpen=true">
+                                    <li nz-menu-item (click)="openDeleteModal(employee.id, employee.employee_code)">
                                         <span class="m-l-5">Delete</span>
                                     </li>
-                                    <li nz-menu-item>
-                                        <span class="m-l-5">Inactive</span>
+                                    <li nz-menu-item (click)="onMakeActiveInactive(employee.id)">
+                                        <span class="m-l-5">{{employee.status=='Active'?'Inactive': 'Active'}}</span>
                                     </li>
-                                    <li nz-menu-item>
+                                    <li nz-menu-item
+                                        (click)="openShowPasswordModal(employee.id, employee.employee_code)">
                                         <span class="m-l-5">Show Password</span>
                                     </li>
                                 </ul>
@@ -92,20 +96,36 @@
     </nz-card>
 </section>
 
-<app-password [isVisible]="passwordModel"></app-password>
+<app-password [isVisible]="passwordModel" [employeeDetail]="employeeDetail" (modalVisible)="passwordModel=$event" (passwordChanged)="getEmployeeList()"></app-password>
 
 <nz-modal [(nzVisible)]="isDeleteModalOpen" [nzWidth]="'600px'" nzClassName="titleContent" [nzTitle]="null"
-    [nzClosable]="false" (nzOnCancel)="isDeleteModalOpen = false" [nzFooter]="null">
+    [nzClosable]="false" [nzFooter]="null">
 
-    <div class="d-flex flex-column justify-content-center">
+    <div class="d-flex flex-column justify-content-center" *nzModalContent>
         <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-        <h3 class="text-center my-3">You are about to delete an employee detail with Employee code Emp-023</h3>
+        <h3 class="text-center my-3">You are about to delete an employee detail with Employee code {{employee_code}}
+        </h3>
         <p class="text-center">This action will delete the details permanently.
             Are You Sure? </p>
         <div class="d-flex justify-content-center">
-            <button nz-button class="text-black border-dark" nzType="default" nzGhost>Cancel</button>
-            <button nz-button nzType="primary" class="ml-3 bg-dark text-white border-0">Ok</button>
+            <button nz-button class="text-black border-dark" nzType="default" nzGhost
+                (click)="closeDeleteModal()">Cancel</button>
+            <button nz-button nzType="primary" class="ml-3 bg-dark text-white border-0" (click)="onDelete()"
+                [nzLoading]="isOkLoading">Ok</button>
+        </div>
+    </div>
+</nz-modal>
 
+<nz-modal [(nzVisible)]="isShowPasswordModalOpen" [nzWidth]="'600px'" nzClassName="titleContent" [nzTitle]="null"
+    [nzClosable]="false" [nzFooter]="null">
+
+    <div class="d-flex flex-column justify-content-center" *nzModalContent>
+        <i nz-icon nzType="key" nzTheme="outline" class=" font-size-50"></i>
+        <h3 class="text-center my-3">Password of employee with Employee code {{employee_code}}</h3>
+        <p class="text-center">{{employeePassword}}</p>
+        <div class="d-flex justify-content-center">
+            <button nz-button nzType="primary" class="ml-3 bg-dark text-white border-0"
+                (click)="closeShowPasswordModal()">Ok</button>
         </div>
     </div>
 </nz-modal>

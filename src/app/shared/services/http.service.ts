@@ -88,23 +88,23 @@ export class HttpService {
   public getEmployeeList(data): Observable<any> {
     return this.http.get(this.url + 'internal-admin/get-internal-admin-master-employee/', {params: data})
   }
-  public addNewEmployee() {
+  public addNewEmployee(): Observable<any> {
     return this.http.get(this.url + '')
   }
-  public editEmployee() {
+  public editEmployee(): Observable<any> {
     return this.http.get(this.url + '')
   }
-  public changeEmployeePassword() {
-    return this.http.get(this.url + '')
+  public changeEmployeePassword(data): Observable<any> {
+    return this.http.post(this.url + 'internal-admin/change-internal-admin-master-employee-password/', data)
   }
-  public deleteEmployee() {
-    return this.http.get(this.url + '')
+  public deleteEmployee(id): Observable<any> {
+    return this.http.delete(this.url + 'internal-admin/del-internal-admin-master-employee/'+ id)
   }
-  public makeEmployeeActiveInactive() {
-    return this.http.get(this.url + '')
+  public makeEmployeeActiveInactive(id): Observable<any> {
+    return this.http.put(this.url + 'internal-admin/internal-admin-master-employee-activate-deactivate/'+ id, {})
   }
-  public getEmployeePassword() {
-    return this.http.get(this.url + '')
+  public getEmployeePassword(id): Observable<any> {
+    return this.http.get(this.url + 'internal-admin/show-internal-admin-master-employee-password/'+ id)
   }
 
 

@@ -1,5 +1,7 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { HttpService } from 'src/app/shared/services/http.service';
 
 @Component({
   selector: 'app-password',
@@ -9,9 +11,17 @@ import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms'
 export class PasswordComponent implements OnInit {
 
   passwordForm: FormGroup;
-
-  constructor(private fb: FormBuilder) {
+  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService) {
   }
+
+  //properties
+  @Input() isVisible;
+  @Input() employeeDetail;
+  @Output() modalVisible = new EventEmitter<boolean>();
+  @Output() passwordChanged = new EventEmitter<any>();
+  isOkLoading = false;
+  passwordVisible: boolean = false;
+  confirmPasswordVisible: boolean = false;
 
   ngOnInit(): void {
     this.passwordForm = this.fb.group({
@@ -20,23 +30,27 @@ export class PasswordComponent implements OnInit {
     });
   }
 
-  @Input() isVisible;
-  isConfirmLoading = false;
+  handleOk(employeeId): void {
+    this.isOkLoading = true;
+    let formData = new FormData();
+    formData.append('employee_user_id', employeeId);
+    formData.append('new_password', this.passwordForm.get('password').value);
+    formData.append('confirm_password', this.passwordForm.get('confirm').value);
 
-  handleOk(): void {
-    this.isConfirmLoading = true;
-    setTimeout(() => {
-      this.isVisible = false;
-      this.isConfirmLoading = false;
-    }, 1000);
+    this.http.changeEmployeePassword(formData).subscribe(res=>{
+      if (res?.success) {
+        this.isOkLoading = false;
+        this.message.success(res?.message);
+        this.modalVisible.emit(false);
+        this.passwordChanged.emit();
+      } else {
+        this.message.error(res?.message);
+        this.isOkLoading = false;
+      }
+    })
   }
 
-  handleCancel(): void {
-    this.isVisible = false;
-  }
-
-
-  //custom validators
+  // Validators
   validateConfirmPassword(): void {
     setTimeout(() => this.passwordForm.controls.confirm.updateValueAndValidity());
   }
@@ -50,6 +64,5 @@ export class PasswordComponent implements OnInit {
     return {};
   };
 
-  passwordVisible:boolean=false;
-  confirmPasswordVisible:boolean=false;
+
 }

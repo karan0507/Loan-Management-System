@@ -12,8 +12,9 @@ export class EmployeesComponent implements OnInit {
 
   constructor(private http: HttpService, private message: NzMessageService) { }
   // modal
-  passwordModel: boolean;
+  passwordModel: boolean=false;
   isDeleteModalOpen: boolean = false;
+  isShowPasswordModalOpen:boolean=false;
   isOkLoading: boolean = false;
 
   // loader
@@ -72,20 +73,41 @@ export class EmployeesComponent implements OnInit {
   }
 
   employeeId: number;
-  branch_code: string;
+  employee_code: string;
   openDeleteModal(id: number, branch_code: string) {
     this.employeeId = id;
     this.isDeleteModalOpen = true;
-    this.branch_code = branch_code;
+    this.employee_code = branch_code;
   }
   closeDeleteModal(id: number) {
     this.employeeId = null;
     this.isDeleteModalOpen = false;
+    this.isShowPasswordModalOpen = false;
+  }
+
+  employeePassword:string= null;
+  openShowPasswordModal(id: number, branch_code: string) {
+    this.http.getEmployeePassword(id).subscribe(res => {
+      if (res?.success) {
+        this.message.success(res?.message);
+        this.employeePassword=res?.data?.password;
+      } else {
+        this.message.error(res?.message);
+      }
+
+    });
+    this.isShowPasswordModalOpen = true;
+    this.employee_code = branch_code;
+  }
+
+  closeShowPasswordModal(id: number) {
+    this.isShowPasswordModalOpen = null;
+    this.isShowPasswordModalOpen = false;
   }
 
   onDelete() {
     this.isOkLoading = true;
-    this.http.deleteBranch(this.employeeId).subscribe((res: any) => {
+    this.http.deleteEmployee(this.employeeId).subscribe((res: any) => {
       if (res?.success) {
         this.isOkLoading = false;
         this.isDeleteModalOpen = false;
@@ -100,7 +122,7 @@ export class EmployeesComponent implements OnInit {
   }
 
   onMakeActiveInactive(id) {
-    this.http.makeBranchActiveInactive(id).subscribe(res => {
+    this.http.makeEmployeeActiveInactive(id).subscribe(res => {
       if (res?.success) {
         this.message.success(res?.message);
         this.getEmployeeList();
@@ -110,4 +132,13 @@ export class EmployeesComponent implements OnInit {
 
     })
   }  
+
+  employeeDetail:any={};
+  openChangePasswordModal(employeeName, employeeId, employeeCode){
+    this.employeeDetail['employeeName']= employeeName;
+    this.employeeDetail['employeeId']= employeeId;
+    this.employeeDetail['employeeCode']= employeeCode;
+
+    this.passwordModel=true;
+  }
 }
