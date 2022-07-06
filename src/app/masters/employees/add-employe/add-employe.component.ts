@@ -14,12 +14,14 @@ export class AddEmployeComponent implements OnInit {
 
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router) { 
   }
-
+  isEditMode: boolean;
   ngOnInit(): void {
+    this.route.url.includes('/edit-branch') ? this.isEditMode = true : this.isEditMode = false;
+
     this.addEmployeeForm = this.fb.group({
       firstName: ['', [Validators.required]],
       lastName: ['', [Validators.required]],
-      employeeCode: ['', [Validators.required]],
+      // employeeCode: ['', [Validators.required]],
       associatedTeam: ['', [Validators.required]],
       designation: ['', [Validators.required]],
       role: ['', [Validators.required]],
@@ -36,21 +38,42 @@ export class AddEmployeComponent implements OnInit {
     this.getRoles()
     this.getDesignations()
     this.getBranches()
+    this.getReportingManagers()
   }
 
-  isConfirmLoading = false;
+  isOkLoading = false;
 
   handleOk(): void {
-    this.isConfirmLoading = true;
-    setTimeout(() => {
-      this.isConfirmLoading = false;
-    }, 1000);
+    this.isOkLoading = true;
+    let formData = new FormData();
+    formData.append('first_name', this.addEmployeeForm.get('firstName').value);
+    formData.append('last_name', this.addEmployeeForm.get('lastName').value);
+    formData.append('email', this.addEmployeeForm.get('email').value);
+    formData.append('mobile', this.addEmployeeForm.get('mobileNum').value);
+    formData.append('associated_team', this.addEmployeeForm.get('associatedTeam').value);
+    formData.append('designation', this.addEmployeeForm.get('designation').value);
+    formData.append('reporting_manager', this.addEmployeeForm.get('reportingManager').value);
+    formData.append('role', this.addEmployeeForm.get('role').value);
+    let branch:any[]=[this.addEmployeeForm.get('branch').value];
+    formData.append('branches_assigned', JSON.stringify(branch));
+    formData.append('password', this.addEmployeeForm.get('password').value);
+    formData.append('confirm_password', this.addEmployeeForm.get('confirm').value);
+    formData.append('is_active', this.addEmployeeForm.get('status').value == "Active" ? 'active' : 'inactive');
+
+    // this.isEditMode ? formData.append('id', this.editId) : '';
+
+    this.http.addNewEmployee(formData).subscribe(res => {
+      this.isOkLoading = false;
+      if (res?.success) {
+        this.message.success(res?.message);
+        this.route.navigate(['/masters/employee'])
+      } else {
+        this.message.error(res?.message);
+      }
+    });
   }
 
-  handleCancel(): void {
-  }
-
-  resetForm(e: MouseEvent): void {
+  handleCancel(e: MouseEvent): void {
     e.preventDefault();
     this.addEmployeeForm.reset();
     for (const key in this.addEmployeeForm.controls) {
@@ -59,6 +82,8 @@ export class AddEmployeComponent implements OnInit {
         this.addEmployeeForm.controls[key].updateValueAndValidity();
       }
     }
+
+    this.route.navigate(['/masters/employee']);
   }
 
   validateConfirmPassword(): void {
@@ -104,6 +129,18 @@ export class AddEmployeComponent implements OnInit {
     this.http.getRoles().subscribe(res=>{
       if (res?.success) {
         this.roleList = res?.data;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
+  }
+
+  //get reporting manager
+  reportingManagersList:any[];
+  getReportingManagers(){
+    this.http.getReportingManagers().subscribe(res=>{
+      if (res?.success) {
+        this.reportingManagersList = res?.data?.results;
       } else {
         this.message.error(res?.message);
       }

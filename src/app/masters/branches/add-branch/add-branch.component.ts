@@ -50,7 +50,7 @@ export class AddBranchComponent implements OnInit {
     formData.append('state', this.addBranchForm.get('state').value);
     formData.append('pincode', this.addBranchForm.get('pinCode').value);
     formData.append('branch_contact_number', this.addBranchForm.get('contactNum').value);
-    formData.append('is_active', this.addBranchForm.get('status').value == "Active" ? 'true' : 'false');
+    formData.append('is_active', this.addBranchForm.get('status').value == "Active" ? 'active' : 'inActive');
 
     this.isEditMode ? formData.append('id', this.editId) : '';
 

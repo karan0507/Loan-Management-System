@@ -75,7 +75,7 @@ export class HttpService {
     return this.http.get(this.url + 'platform_central/get-employees-branches/')
   }
   public getReportingManagers():Observable<any> {
-    return this.http.get(this.url + 'platform_central/get-employees-branches/')
+    return this.http.get(this.url + 'platform_central/get-reporting-manager/')
   }
 
 
@@ -88,8 +88,8 @@ export class HttpService {
   public getEmployeeList(data): Observable<any> {
     return this.http.get(this.url + 'internal-admin/get-internal-admin-master-employee/', {params: data})
   }
-  public addNewEmployee(): Observable<any> {
-    return this.http.get(this.url + '')
+  public addNewEmployee(formData): Observable<any> {
+    return this.http.post(this.url + 'internal-admin/post-internal-admin-master-employee/', formData)
   }
   public editEmployee(): Observable<any> {
     return this.http.get(this.url + '')

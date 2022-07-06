@@ -72,7 +72,7 @@
                                         <span class="m-l-5">Change
                                             Password</span>
                                     </li>
-                                    <li nz-menu-item routerLink="/masters/employee/edit-employee">
+                                    <li nz-menu-item routerLink="/masters/employee/edit-employee" [queryParams]="{id: employee.id}">
                                         <span class="m-l-5">Edit</span>
                                     </li>
                                     <li nz-menu-item (click)="openDeleteModal(employee.id, employee.employee_code)">
