@@ -94,7 +94,7 @@ export class AddBranchComponent implements OnInit {
         this.addBranchForm.get('addressLine1').setValue(data.address_line_1);
         this.addBranchForm.get('addressLine2').setValue(data.address_line_2);
         this.addBranchForm.get('city').setValue(data.city);
-        this.addBranchForm.get('state').setValue(data.state);
+        this.addBranchForm.get('state').setValue(data.state.id);
         this.addBranchForm.get('pinCode').setValue(data.pincode);
         this.addBranchForm.get('contactNum').setValue(data.branch_contact_number);
         this.addBranchForm.get('status').setValue(data.status);

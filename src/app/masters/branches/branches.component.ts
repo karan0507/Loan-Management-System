@@ -51,7 +51,20 @@ export class BranchesComponent implements OnInit {
     }
     if (this.searchValue) {
       data['page'] = 1
-      data['keyword'] = this.searchValue
+      data['keyword'] = this.searchValue;
+    }
+
+    if (this.dateFilterValues) {
+      let start_date = this.formatDate(this.dateFilterValues[0]);
+      let end_date = this.formatDate(this.dateFilterValues[1]);
+      data['page'] = 1
+      data['start_date'] = start_date;
+      data['end_date'] = end_date;
+    }
+
+    if (this.filterByValue) {
+      data['page'] = 1
+      data['status'] = this.filterByValue;
     }
 
     this.http.getBranchList(data).subscribe((res: any) => {
@@ -68,6 +81,8 @@ export class BranchesComponent implements OnInit {
 
   resetFilters() {
     this.searchValue = null;
+    this.dateFilterValues = null;
+    this.filterByValue = null;
     this.getBranchList();
   }
 
@@ -110,4 +125,24 @@ export class BranchesComponent implements OnInit {
 
     })
   }
+
+  //date filter
+  dateFilterValues: any;
+
+  formatDate(date) {
+    var d = new Date(date),
+      month = '' + (d.getMonth() + 1),
+      day = '' + d.getDate(),
+      year = d.getFullYear();
+
+    if (month.length < 2)
+      month = '0' + month;
+    if (day.length < 2)
+      day = '0' + day;
+
+    return [year, month, day].join('-');
+  }
+
+  //filter by
+  filterByValue:any;
 }

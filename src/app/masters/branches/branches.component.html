@@ -17,10 +17,10 @@
                 </button>
             </div>
             <div class="col-md-8 mb-3 d-flex justify-content-md-end flex-wrap">
-                <nz-range-picker style="min-width: 10rem;"></nz-range-picker>
-                <nz-select class="mx-1 mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By ">
-                    <nz-option [nzValue]="'active'" nzLabel="Active"></nz-option>
-                    <nz-option [nzValue]="'inactive'" nzLabel="Inactive"></nz-option>
+                <nz-range-picker style="min-width: 10rem;" [(ngModel)]="dateFilterValues" (ngModelChange)="getBranchList()"></nz-range-picker>
+                <nz-select class="mx-1 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByValue" (ngModelChange)="getBranchList()" nzAllowClear nzPlaceHolder="Filter By ">
+                    <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
+                    <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
                 </nz-select>
             </div>
         </div>
@@ -35,12 +35,14 @@
                     <th nzWidth="3rem">#</th>
                     <th>Branch Name</th>
                     <th>UID</th>
-                    <th>Address</th>
+                    <th>state</th>
+                    <th>city</th>
+                    <th>pincode</th>
                     <th>Regd. On </th>
                     <th>Active Users</th>
                     <th>Status</th>
                     <th nzWidth="5rem" nzRight>Action</th>
-                </tr>
+                </tr> 
             </thead>
             <tbody>
                 <tr *ngFor="let branch of branchList; index as i">
@@ -49,7 +51,9 @@
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
                     <td>{{branch.branch_name}}</td>
                     <td>{{branch.branch_code}}</td>
-                    <td>{{branch.address}}</td>
+                    <td>{{branch.state.state}}</td>
+                    <td>{{branch.city}}</td>
+                    <td>{{branch.pincode}}</td>
                     <td>{{branch.created_at | date: short}}</td>
                     <td>{{branch.active_users}}</td>
                     <td>{{branch.status}}</td>

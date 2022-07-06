@@ -64,7 +64,7 @@
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Work Role</nz-form-label>
       <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="roleErrorTpl">
         <nz-select formControlName="role" nzPlaceHolder="Please Select Work Role">
-          <nz-option *ngFor="let role of roleList" [nzValue]="role.id" [nzLabel]="role.name"></nz-option>
+          <nz-option *ngFor="let role of roleList" [nzValue]="role.id" [nzLabel]="role.role_names"></nz-option>
         </nz-select>
         <ng-template #roleErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your employee code!</ng-container>

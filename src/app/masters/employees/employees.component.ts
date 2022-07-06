@@ -12,9 +12,9 @@ export class EmployeesComponent implements OnInit {
 
   constructor(private http: HttpService, private message: NzMessageService) { }
   // modal
-  passwordModel: boolean=false;
+  passwordModel: boolean = false;
   isDeleteModalOpen: boolean = false;
-  isShowPasswordModalOpen:boolean=false;
+  isShowPasswordModalOpen: boolean = false;
   isOkLoading: boolean = false;
 
   // loader
@@ -35,6 +35,7 @@ export class EmployeesComponent implements OnInit {
     this.page = 1;
     this.globalPageSize = '30';
     this.getEmployeeList()
+    this.getRoles();
   }
 
   getEmployeeList(tableFilter?) {
@@ -55,6 +56,19 @@ export class EmployeesComponent implements OnInit {
       data['keyword'] = this.searchValue
     }
 
+    if (this.dateFilterValues) {
+      let start_date = this.formatDate(this.dateFilterValues[0]);
+      let end_date = this.formatDate(this.dateFilterValues[1]);
+      data['page'] = 1
+      data['start_date'] = start_date;
+      data['end_date'] = end_date;
+    }
+
+    if (this.filterByValue) {
+      data['page'] = 1
+      data['role'] = this.filterByValue;
+    }
+
     this.http.getEmployeeList(data).subscribe((res: any) => {
       if (res?.success) {
         this.employeesList = res?.data?.results
@@ -69,6 +83,8 @@ export class EmployeesComponent implements OnInit {
 
   resetFilters() {
     this.searchValue = null;
+    this.dateFilterValues = null;
+    this.filterByValue = null;
     this.getEmployeeList();
   }
 
@@ -85,12 +101,12 @@ export class EmployeesComponent implements OnInit {
     this.isShowPasswordModalOpen = false;
   }
 
-  employeePassword:string= null;
+  employeePassword: string = null;
   openShowPasswordModal(id: number, branch_code: string) {
     this.http.getEmployeePassword(id).subscribe(res => {
       if (res?.success) {
         this.message.success(res?.message);
-        this.employeePassword=res?.data?.password;
+        this.employeePassword = res?.data?.password;
       } else {
         this.message.error(res?.message);
       }
@@ -131,14 +147,47 @@ export class EmployeesComponent implements OnInit {
       }
 
     })
-  }  
+  }
 
-  employeeDetail:any={};
-  openChangePasswordModal(employeeName, employeeId, employeeCode){
-    this.employeeDetail['employeeName']= employeeName;
-    this.employeeDetail['employeeId']= employeeId;
-    this.employeeDetail['employeeCode']= employeeCode;
+  employeeDetail: any = {};
+  openChangePasswordModal(employeeName, employeeId, employeeCode) {
+    this.employeeDetail['employeeName'] = employeeName;
+    this.employeeDetail['employeeId'] = employeeId;
+    this.employeeDetail['employeeCode'] = employeeCode;
 
-    this.passwordModel=true;
+    this.passwordModel = true;
+  }
+
+
+  //date filter
+  dateFilterValues: any;
+
+  formatDate(date) {
+    var d = new Date(date),
+      month = '' + (d.getMonth() + 1),
+      day = '' + d.getDate(),
+      year = d.getFullYear();
+
+    if (month.length < 2)
+      month = '0' + month;
+    if (day.length < 2)
+      day = '0' + day;
+
+    return [year, month, day].join('-');
+  }
+
+  //filter by
+  filterByValue: any;
+
+  //get roles
+  roleList: any[];
+  getRoles() {
+    this.http.getRoles().subscribe(res => {
+      if (res?.success) {
+        this.roleList = res?.data;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
   }
 }
