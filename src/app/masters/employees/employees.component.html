@@ -1,5 +1,5 @@
 <div class="header_breadcrumb_section">
-    <button nz-button nzType="primary" class="ml-auto bg-dark" routerLink="/masters/employee/add-employee">+ Add
+    <button nz-button nzType="primary" class="ml-auto" routerLink="/masters/employee/add-employee">+ Add
         Employee</button>
 </div>
 <section>
@@ -15,7 +15,7 @@
                         (click)="searchValue.trim()? this.getEmployeeList(): ''"><i nz-icon
                             nzType="search"></i></button>
                 </ng-template>
-                <button nz-button nzType="default" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
                     class="ml-2" (click)="resetFilters()">
                     <i nz-icon nzType="undo"></i>
                 </button>
@@ -109,7 +109,7 @@
         <div class="d-flex justify-content-center">
             <button nz-button class="text-black border-dark" nzType="default" nzGhost
                 (click)="closeDeleteModal()">Cancel</button>
-            <button nz-button nzType="primary" class="ml-3 bg-dark text-white border-0" (click)="onDelete()"
+            <button nz-button nzType="primary" class="ml-3  text-white border-0" (click)="onDelete()"
                 [nzLoading]="isOkLoading">Ok</button>
         </div>
     </div>
@@ -123,7 +123,7 @@
         <h3 class="text-center my-3">Password of employee with Employee code {{employee_code}}</h3>
         <p class="text-center">{{employeePassword}}</p>
         <div class="d-flex justify-content-center">
-            <button nz-button nzType="primary" class="ml-3 bg-dark text-white border-0"
+            <button nz-button nzType="primary" class="ml-3  text-white border-0"
                 (click)="closeShowPasswordModal()">Ok</button>
         </div>
     </div>
