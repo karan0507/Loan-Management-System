@@ -133,27 +133,26 @@ export class HttpService {
 
 
 
-  public getVaultList() {
+  public getVaultList(data): Observable<any> {
+    return this.http.get(this.url + 'vault/vault-list/',{params: data})
+
+  }
+  public addNewVault(): Observable<any> {
     return this.http.get(this.url + '')
 
   }
-  public addNewVault() {
+  public editVault(): Observable<any> {
     return this.http.get(this.url + '')
 
   }
-  public editVault() {
-    return this.http.get(this.url + '')
+  public deleteVault(id): Observable<any> {
+    return this.http.delete(this.url + 'vault/vault-delete/'+ id)
 
   }
-  public deleteVault() {
-    return this.http.get(this.url + '')
-
+  public makeVaultAcitiveInactive(id): Observable<any> {
+    return this.http.put(this.url + 'vault/vault-toggle_status/'+ id,{})
   }
-  public makeVaultAcitiveInactive() {
-    return this.http.get(this.url + '')
-
-  }
-  public viewVaultsWiseCollateral() {
+  public viewVaultsWiseCollateral(): Observable<any> {
     return this.http.get(this.url + '')
 
   }
