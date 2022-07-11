@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { HttpService } from 'src/app/shared/services/http.service';
 
@@ -12,11 +12,12 @@ import { HttpService } from 'src/app/shared/services/http.service';
 export class AddEmployeComponent implements OnInit {
   addEmployeeForm: FormGroup;
 
-  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router) { 
+  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router,
+    private acRoute: ActivatedRoute) { 
   }
   isEditMode: boolean;
   ngOnInit(): void {
-    this.route.url.includes('/edit-branch') ? this.isEditMode = true : this.isEditMode = false;
+    this.route.url.includes('/edit-employee') ? this.isEditMode = true : this.isEditMode = false;
 
     this.addEmployeeForm = this.fb.group({
       firstName: ['', [Validators.required]],
@@ -29,8 +30,8 @@ export class AddEmployeComponent implements OnInit {
       branch: ['', [Validators.required]],
       mobileNum: ['', [Validators.required]],
       email: ['', [Validators.email, Validators.required]],
-      password: ['', [Validators.required]],
-      confirm: ['', [this.confirmValidator]],
+      password: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]],
+      confirm: ['', [!this.isEditMode? this.confirmValidator: Validators.nullValidator]],
       status: ['', [Validators.required]]
     });
 
@@ -39,6 +40,7 @@ export class AddEmployeComponent implements OnInit {
     this.getDesignations()
     this.getBranches()
     this.getReportingManagers()
+    this.setValuesForEdit();
   }
 
   isOkLoading = false;
@@ -56,11 +58,13 @@ export class AddEmployeComponent implements OnInit {
     formData.append('role', this.addEmployeeForm.get('role').value);
     let branch:any[]=[this.addEmployeeForm.get('branch').value];
     formData.append('branches_assigned', JSON.stringify(branch));
-    formData.append('password', this.addEmployeeForm.get('password').value);
-    formData.append('confirm_password', this.addEmployeeForm.get('confirm').value);
     formData.append('is_active', this.addEmployeeForm.get('status').value == "Active" ? 'active' : 'inactive');
+    if(!this.isEditMode){
+      formData.append('password', this.addEmployeeForm.get('password').value);
+      formData.append('confirm_password', this.addEmployeeForm.get('confirm').value);
+    }
 
-    // this.isEditMode ? formData.append('id', this.editId) : '';
+    this.isEditMode ? formData.append('id', this.editId) : '';
 
     this.http.addNewEmployee(formData).subscribe(res => {
       this.isOkLoading = false;
@@ -84,6 +88,33 @@ export class AddEmployeComponent implements OnInit {
     }
 
     this.route.navigate(['/masters/employee']);
+  }
+
+  editId: any;
+  setValuesForEdit() {
+    if (!this.isEditMode) {
+      return;
+    }
+    this.acRoute.queryParams.subscribe((res: any) => {
+      if (res?.id) this.editId = res.id;
+    });
+    this.http.getSpecificEmployee(this.editId).subscribe(res => {
+      if (res?.success) {
+        const data = res?.data;
+        this.addEmployeeForm.get('firstName').setValue(data.first_name);
+        this.addEmployeeForm.get('lastName').setValue(data.last_name);
+        this.addEmployeeForm.get('email').setValue(data.email);
+        this.addEmployeeForm.get('mobileNum').setValue(data.mobile);
+        this.addEmployeeForm.get('associatedTeam').setValue(data.associated_team);
+        this.addEmployeeForm.get('designation').setValue(data.designation);
+        this.addEmployeeForm.get('reportingManager').setValue(data.reporting_manager);
+        this.addEmployeeForm.get('role').setValue(data.role);
+        this.addEmployeeForm.get('branch').setValue(data.branches_assigned);
+        this.addEmployeeForm.get('status').setValue(data.status);
+      } else {
+        this.message.error(res?.message);
+      }
+    });
   }
 
   validateConfirmPassword(): void {

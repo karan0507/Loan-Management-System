@@ -29,7 +29,6 @@ export class BranchesComponent implements OnInit {
   branchList: any = [];
 
   //search
-  searchForm: FormGroup;
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
@@ -79,6 +78,7 @@ export class BranchesComponent implements OnInit {
     })
   }
 
+  // reset all filters
   resetFilters() {
     this.searchValue = null;
     this.dateFilterValues = null;
@@ -86,6 +86,7 @@ export class BranchesComponent implements OnInit {
     this.getBranchList();
   }
 
+  //delete modal
   branchId: number;
   branch_code: string;
   openDeleteModal(id: number, branch_code: string) {
@@ -98,6 +99,7 @@ export class BranchesComponent implements OnInit {
     this.isDeleteModalOpen = false;
   }
 
+  // delete 
   onDelete() {
     this.isOkLoading = true;
     this.http.deleteBranch(this.branchId).subscribe((res: any) => {
@@ -114,6 +116,7 @@ export class BranchesComponent implements OnInit {
     })
   }
 
+  //status toggle
   onMakeActiveInactive(id) {
     this.http.makeBranchActiveInactive(id).subscribe(res => {
       if (res?.success) {
