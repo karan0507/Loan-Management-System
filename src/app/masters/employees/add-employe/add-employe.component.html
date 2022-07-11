@@ -92,7 +92,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Assign Branch</nz-form-label>
       <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="branchErrorTpl">
-        <nz-select formControlName="branch" nzPlaceHolder="Select Branch">
+        <nz-select nzMode="multiple" formControlName="branch" nzPlaceHolder="Select Branch" >
           <nz-option *ngFor="let branch of branchList" [nzValue]="branch.id" [nzLabel]="branch.branch_name"></nz-option>
         </nz-select>
         <ng-template #branchErrorTpl let-control>
