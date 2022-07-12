@@ -78,9 +78,19 @@ export class HttpService {
     return this.http.get(this.url + 'platform_central/get-reporting-manager/')
   }
 
+// Distributors API's
+
+/* Masters API Get Firms typs */
+public getFirmType() {
+  return this.http.get(this.url + 'platform_central/get-firm-types/')
+}
+
+public addEditDistributor(data?) {
+  return this.http.post(this.url + 'internal-admin/add-edit-internal-admin-distributor/',  data)
+}
 
   public getDistributorsList(data?) {
-    return this.http.get(this.url + '', data)
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-list/', {params: data})
   }
 
 
