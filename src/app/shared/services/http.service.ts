@@ -21,7 +21,7 @@ export class HttpService {
       dynamic_url = 'https://devapi.kvix.in/'
     } else if (location.origin == '') {
       dynamic_url = 'devapikvix.dixitsir.com'
-    }else{
+    } else {
       dynamic_url = 'https://devapi.kvix.in/'
     }
     return dynamic_url
@@ -44,62 +44,62 @@ export class HttpService {
     return this.http.post((this.url + `internal-admin/internal-verify-user/`), data);
   }
 
-  public logoutUserAPI() : any{
+  public logoutUserAPI(): any {
     let data
     return this.http.post((this.url + `internal-admin/internal-logout/`), data);
   }
-  
-//   public createOnline$() {
-//     return merge<boolean>(
-//           fromEvent(window, 'offline').pipe(map(() => false)),
-//           fromEvent(window, 'online').pipe(map(() => true)),
-//           new Observable((sub: Observer<boolean>) => {
-//                 sub.next(navigator.onLine);
-//                 sub.complete();
-//           }));
-// }
 
-  public getStates():Observable<any> {
+  //   public createOnline$() {
+  //     return merge<boolean>(
+  //           fromEvent(window, 'offline').pipe(map(() => false)),
+  //           fromEvent(window, 'online').pipe(map(() => true)),
+  //           new Observable((sub: Observer<boolean>) => {
+  //                 sub.next(navigator.onLine);
+  //                 sub.complete();
+  //           }));
+  // }
+
+  public getStates(): Observable<any> {
     return this.http.get(this.url + 'platform_central/fetch-states/')
   }
-  public getTeamDepartments():Observable<any> {
+  public getTeamDepartments(): Observable<any> {
     return this.http.get(this.url + 'platform_central/get-team-departments/')
   }
-  public getDesignations():Observable<any> {
+  public getDesignations(): Observable<any> {
     return this.http.get(this.url + 'platform_central/get-designations/')
   }
-  public getRoles():Observable<any> {
+  public getRoles(): Observable<any> {
     return this.http.get(this.url + 'platform_central/get-roles/')
   }
-  public getBranches():Observable<any> {
+  public getBranches(): Observable<any> {
     return this.http.get(this.url + 'platform_central/get-employees-branches/')
   }
-  public getReportingManagers():Observable<any> {
+  public getReportingManagers(): Observable<any> {
     return this.http.get(this.url + 'platform_central/get-reporting-manager/')
   }
 
-// Distributors API's
+  // Distributors API's
 
-/* Masters API Get Firms typs */
-public getFirmType() {
-  return this.http.get(this.url + 'platform_central/get-firm-types/')
-}
+  /* Masters API Get Firms typs */
+  public getFirmType() {
+    return this.http.get(this.url + 'platform_central/get-firm-types/')
+  }
 
-public addEditDistributor(data?) {
-  return this.http.post(this.url + 'internal-admin/add-edit-internal-admin-distributor/',  data)
-}
+  public addEditDistributor(data?) {
+    return this.http.post(this.url + 'internal-admin/add-edit-internal-admin-distributor/', data)
+  }
 
   public getDistributorsList(data?) {
-    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-list/', {params: data})
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-list/', { params: data })
   }
 
 
   //master -> employees
   public getEmployeeList(data): Observable<any> {
-    return this.http.get(this.url + 'internal-admin/get-internal-admin-master-employee/', {params: data})
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-master-employee/', { params: data })
   }
   public getSpecificEmployee(id): Observable<any> {
-    return this.http.get(this.url + 'internal-admin/get-internal-admin-master-employee-details/'+ id)
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-master-employee-details/' + id)
   }
   public addNewEmployee(formData): Observable<any> {
     return this.http.post(this.url + 'internal-admin/post-internal-admin-master-employee/', formData)
@@ -111,56 +111,58 @@ public addEditDistributor(data?) {
     return this.http.post(this.url + 'internal-admin/change-internal-admin-master-employee-password/', data)
   }
   public deleteEmployee(id): Observable<any> {
-    return this.http.delete(this.url + 'internal-admin/del-internal-admin-master-employee/'+ id)
+    return this.http.delete(this.url + 'internal-admin/del-internal-admin-master-employee/' + id)
   }
   public makeEmployeeActiveInactive(id): Observable<any> {
-    return this.http.put(this.url + 'internal-admin/internal-admin-master-employee-activate-deactivate/'+ id, {})
+    return this.http.put(this.url + 'internal-admin/internal-admin-master-employee-activate-deactivate/' + id, {})
   }
   public getEmployeePassword(id): Observable<any> {
-    return this.http.get(this.url + 'internal-admin/show-internal-admin-master-employee-password/'+ id)
+    return this.http.get(this.url + 'internal-admin/show-internal-admin-master-employee-password/' + id)
   }
 
 
- //master -> branch
+  //master -> branch
   public getBranchList(data?): Observable<any> {
-    return this.http.get(this.url + 'internal-admin/get-internal-admin-master-branch/',{params: data})
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-master-branch/', { params: data })
   }
   public getSpecificBranch(id): Observable<any> {
-    return this.http.get(this.url + 'internal-admin/get-internal-admin-master-branch-details/'+ id)
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-master-branch-details/' + id)
   }
   public addNewBranch(formData): Observable<any> {
     return this.http.post(this.url + 'internal-admin/post-internal-admin-master-branch/', formData)
   }
   public editBranch(formData, id): Observable<any> {
-    return this.http.put(this.url + 'internal-admin/post-internal-admin-master-branch/'+ id, formData)
+    return this.http.put(this.url + 'internal-admin/post-internal-admin-master-branch/' + id, formData)
   }
   public deleteBranch(id) {
-    return this.http.delete(this.url + 'internal-admin/del-internal-admin-master-branch/'+ id)
+    return this.http.delete(this.url + 'internal-admin/del-internal-admin-master-branch/' + id)
   }
   public makeBranchActiveInactive(id): Observable<any> {
-    return this.http.put(this.url + 'internal-admin/internal-admin-master-branch-activate-deactivate/'+ id,{})
+    return this.http.put(this.url + 'internal-admin/internal-admin-master-branch-activate-deactivate/' + id, {})
   }
 
 
-
+  //master -> Vaults
   public getVaultList(data): Observable<any> {
-    return this.http.get(this.url + 'vault/vault-list/',{params: data})
+    return this.http.get(this.url + 'vault/vault-list/', { params: data })
+  }
+  public getSpecificVault(id): Observable<any> {
+    return this.http.get(this.url + 'vault/vault-details/' + id)
+  }
+  public addNewVault(formData): Observable<any> {
+    return this.http.post(this.url + 'vault/vault-post/', formData)
 
   }
-  public addNewVault(): Observable<any> {
-    return this.http.get(this.url + '')
-
-  }
-  public editVault(): Observable<any> {
-    return this.http.get(this.url + '')
+  public editVault(formData, id): Observable<any> {
+    return this.http.put(this.url + 'vault/vault-put/'+ id, formData)
 
   }
   public deleteVault(id): Observable<any> {
-    return this.http.delete(this.url + 'vault/vault-delete/'+ id)
+    return this.http.delete(this.url + 'vault/vault-delete/' + id)
 
   }
   public makeVaultAcitiveInactive(id): Observable<any> {
-    return this.http.put(this.url + 'vault/vault-toggle_status/'+ id,{})
+    return this.http.put(this.url + 'vault/vault-toggle_status/' + id, {})
   }
   public viewVaultsWiseCollateral(): Observable<any> {
     return this.http.get(this.url + '')

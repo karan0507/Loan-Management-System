@@ -1,5 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { HttpService } from 'src/app/shared/services/http.service';
 
 @Component({
   selector: 'app-add-vault',
@@ -11,40 +14,72 @@ export class AddVaultComponent implements OnInit {
   
   addVaultForm: FormGroup;
 
-  constructor(private fb: FormBuilder) { 
+  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router,
+    private acRoute: ActivatedRoute) { 
   }
+
+  isEditMode: boolean;
 
   ngOnInit(): void {
+    this.route.url.includes('/edit-vault') ? this.isEditMode = true : this.isEditMode = false;
+
     this.addVaultForm = this.fb.group({
-      branchName: ['', [Validators.required]],
-      addressLine1: ['', [Validators.required]],
-      addressLine2: ['', [Validators.required]],
-      city: ['', [Validators.required]],
-      state: ['', [Validators.required]],
-      pinCode: ['', [Validators.required]],
-      contactNum: ['', [Validators.required]],
-      branchCode: ['', [Validators.required]],
-      status: ['', [Validators.required]]
+      vaultName: ['', [Validators.required]],
+      addressLine1: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]],
+      addressLine2: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]],
+      city: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]],
+      state: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]],
+      pinCode: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]],
+      assignBranch: ['', [Validators.required]],
+      status: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]]
     });
+
+    this.getBranches();
+    this.setValuesForEdit();
   }
 
-  isConfirmLoading = false;
+ 
+  isOkLoading = false;
 
   handleOk(): void {
-    this.isConfirmLoading = true;
-    setTimeout(() => {
-      this.isConfirmLoading = false;
-    }, 1000);
+    this.isOkLoading = true;
+    let formData = new FormData();
+    formData.append('vault_name', this.addVaultForm.get('vaultName').value);
+    let branch:any[]=[this.addVaultForm.get('assignBranch').value];
+    formData.append('branches_assigned', JSON.stringify(branch));
+    if(!this.isEditMode){
+      formData.append('address_line_1', this.addVaultForm.get('addressLine1').value);
+      formData.append('address_line_2', this.addVaultForm.get('addressLine2').value);
+      formData.append('city', this.addVaultForm.get('city').value);
+      formData.append('state', this.addVaultForm.get('state').value);
+      formData.append('pincode', this.addVaultForm.get('pinCode').value);
+      formData.append('status', this.addVaultForm.get('status').value == "Active" ? 'active' : 'inactive');
+
+      this.http.addNewVault(formData).subscribe(res => {
+        this.isOkLoading = false;
+        if (res?.success) {
+          this.message.success(res?.message);
+          this.route.navigate(['/masters/vaults'])
+        } else {
+          this.message.error(res?.message);
+        }
+      });
+    }
+    else{
+      this.http.editVault(formData, this.editId).subscribe(res => {
+        this.isOkLoading = false;
+        if (res?.success) {
+          this.message.success(res?.message);
+          this.route.navigate(['/masters/vaults'])
+        } else {
+          this.message.error(res?.message);
+        }
+      });
+    }
+    
   }
 
-  handleCancel(): void {
-  }
-
-  submitForm(): void {
-    console.log('submit', this.addVaultForm.value);
-  }
-
-  resetForm(e: MouseEvent): void {
+  handleCancel(e: MouseEvent): void {
     e.preventDefault();
     this.addVaultForm.reset();
     for (const key in this.addVaultForm.controls) {
@@ -53,6 +88,45 @@ export class AddVaultComponent implements OnInit {
         this.addVaultForm.controls[key].updateValueAndValidity();
       }
     }
+
+    this.route.navigate(['/masters/vaults']);
   }
 
+  editId: any;
+  setValuesForEdit() {
+    if (!this.isEditMode) {
+      return;
+    }
+    this.acRoute.queryParams.subscribe((res: any) => {
+      if (res?.id) this.editId = res.id;
+    });
+    this.http.getSpecificVault(this.editId).subscribe(res => {
+      if (res?.success) {
+        const data = res?.data;
+        this.addVaultForm.get('vaultName').setValue(data.vault_name);
+        this.addVaultForm.get('addressLine1').setValue(data.address_line_1);
+        this.addVaultForm.get('addressLine2').setValue(data.address_line_2);
+        this.addVaultForm.get('city').setValue(data.city);
+        this.addVaultForm.get('state').setValue(data.state);
+        this.addVaultForm.get('pinCode').setValue(data.pincode);
+        this.addVaultForm.get('assignBranch').setValue(data.branches_assigned[0]);
+        this.addVaultForm.get('status').setValue(data.status);
+      } else {
+        this.message.error(res?.message);
+      }
+    });
+  }
+
+
+   //get branches
+   branchList:any[];
+   getBranches(){
+     this.http.getBranchList().subscribe(res=>{
+       if (res?.success) {
+         this.branchList = res?.data?.results;
+       } else {
+         this.message.error(res?.message);
+       }
+     })
+   }
 }

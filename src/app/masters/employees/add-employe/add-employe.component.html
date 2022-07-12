@@ -42,7 +42,7 @@
             [nzLabel]="teamDepartment.team_department_name"></nz-option>
         </nz-select>
         <ng-template #associatedTeamErrorTpl let-control>
-          <ng-container *ngIf="control.hasError('required')">Please input your employee code!</ng-container>
+          <ng-container *ngIf="control.hasError('required')">Please select your Associated Team!</ng-container>
         </ng-template>
       </nz-form-control>
     </nz-form-item>
@@ -56,7 +56,7 @@
             [nzLabel]="designation.designation_name"></nz-option>
         </nz-select>
         <ng-template #designationErrorTpl let-control>
-          <ng-container *ngIf="control.hasError('required')">Please input your employee code!</ng-container>
+          <ng-container *ngIf="control.hasError('required')">Please select your Designation!</ng-container>
         </ng-template>
       </nz-form-control>
     </nz-form-item>
@@ -69,7 +69,7 @@
           <nz-option *ngFor="let role of roleList" [nzValue]="role.id" [nzLabel]="role.role_name"></nz-option>
         </nz-select>
         <ng-template #roleErrorTpl let-control>
-          <ng-container *ngIf="control.hasError('required')">Please input your employee code!</ng-container>
+          <ng-container *ngIf="control.hasError('required')">Please select your Work Role!</ng-container>
         </ng-template>
       </nz-form-control>
     </nz-form-item>
@@ -83,7 +83,7 @@
             [nzLabel]="manager.first_name +' '+ manager.last_name"></nz-option>
         </nz-select>
         <ng-template #reportingManagerErrorTpl let-control>
-          <ng-container *ngIf="control.hasError('required')">Please input your employee code!</ng-container>
+          <ng-container *ngIf="control.hasError('required')">Please select your Reporting Manager!</ng-container>
         </ng-template>
       </nz-form-control>
     </nz-form-item>
@@ -96,7 +96,7 @@
           <nz-option *ngFor="let branch of branchList" [nzValue]="branch.id" [nzLabel]="branch.branch_name"></nz-option>
         </nz-select>
         <ng-template #branchErrorTpl let-control>
-          <ng-container *ngIf="control.hasError('required')">Please input your employee code!</ng-container>
+          <ng-container *ngIf="control.hasError('required')">Please select your Assign Branch!</ng-container>
         </ng-template>
       </nz-form-control>
     </nz-form-item>
@@ -107,7 +107,7 @@
       <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="mobileNumErrorTpl">
         <input nz-input formControlName="mobileNum" />
         <ng-template #mobileNumErrorTpl let-control>
-          <ng-container *ngIf="control.hasError('required')">Please input your last name!</ng-container>
+          <ng-container *ngIf="control.hasError('required')">Please input your Mobile number!</ng-container>
         </ng-template>
       </nz-form-control>
     </nz-form-item>
@@ -156,7 +156,7 @@
           <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
         </nz-select>
         <ng-template #statusErrorTpl let-control>
-          <ng-container *ngIf="control.hasError('required')">Please input your employee code!</ng-container>
+          <ng-container *ngIf="control.hasError('required')">Please select Status!</ng-container>
         </ng-template>
       </nz-form-control>
     </nz-form-item>
