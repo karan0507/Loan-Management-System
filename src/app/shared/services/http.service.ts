@@ -1,7 +1,7 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { NzMessageService } from 'ng-zorro-antd/message';
-import { ReplaySubject } from 'rxjs';
+import { Observable, ReplaySubject } from 'rxjs';
 // import { fromEvent, merge, Observable, Observer, ReplaySubject } from 'rxjs';
 // import { map } from 'rxjs/operators';
 
@@ -59,76 +59,110 @@ export class HttpService {
 //           }));
 // }
 
+  public getStates():Observable<any> {
+    return this.http.get(this.url + 'platform_central/fetch-states/')
+  }
+  public getTeamDepartments():Observable<any> {
+    return this.http.get(this.url + 'platform_central/get-team-departments/')
+  }
+  public getDesignations():Observable<any> {
+    return this.http.get(this.url + 'platform_central/get-designations/')
+  }
+  public getRoles():Observable<any> {
+    return this.http.get(this.url + 'platform_central/get-roles/')
+  }
+  public getBranches():Observable<any> {
+    return this.http.get(this.url + 'platform_central/get-employees-branches/')
+  }
+  public getReportingManagers():Observable<any> {
+    return this.http.get(this.url + 'platform_central/get-reporting-manager/')
+  }
+
+// Distributors API's
+
+/* Masters API Get Firms typs */
+public getFirmType() {
+  return this.http.get(this.url + 'platform_central/get-firm-types/')
+}
+
+public addEditDistributor(data?) {
+  return this.http.post(this.url + 'internal-admin/add-edit-internal-admin-distributor/',  data)
+}
+
   public getDistributorsList(data?) {
-    return this.http.get(this.url + '', data)
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-list/', {params: data})
   }
 
-  public getEmployeeList(data?) {
-    return this.http.get(this.url + '', data)
-  }
 
-  public addNewEmployee() {
+  //master -> employees
+  public getEmployeeList(data): Observable<any> {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-master-employee/', {params: data})
+  }
+  public getSpecificEmployee(id): Observable<any> {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-master-employee-details/'+ id)
+  }
+  public addNewEmployee(formData): Observable<any> {
+    return this.http.post(this.url + 'internal-admin/post-internal-admin-master-employee/', formData)
+  }
+  public editEmployee(): Observable<any> {
     return this.http.get(this.url + '')
   }
-  public editEmployee() {
-    return this.http.get(this.url + '')
+  public changeEmployeePassword(data): Observable<any> {
+    return this.http.post(this.url + 'internal-admin/change-internal-admin-master-employee-password/', data)
   }
-
-  public changeEmployeePassword() {
-    return this.http.get(this.url + '')
+  public deleteEmployee(id): Observable<any> {
+    return this.http.delete(this.url + 'internal-admin/del-internal-admin-master-employee/'+ id)
   }
-  public deleteEmployee() {
-    return this.http.get(this.url + '')
+  public makeEmployeeActiveInactive(id): Observable<any> {
+    return this.http.put(this.url + 'internal-admin/internal-admin-master-employee-activate-deactivate/'+ id, {})
   }
-  public makeEmployeeActiveInactive() {
-    return this.http.get(this.url + '')
-  }
-  public getEmployeePassword() {
-    return this.http.get(this.url + '')
+  public getEmployeePassword(id): Observable<any> {
+    return this.http.get(this.url + 'internal-admin/show-internal-admin-master-employee-password/'+ id)
   }
 
 
-
-
-  public getBranchList(data) {
+ //master -> branch
+  public getBranchList(data?): Observable<any> {
     return this.http.get(this.url + 'internal-admin/get-internal-admin-master-branch/',{params: data})
-    // return this.http.get(`${this.url}internal-admin/get-internal-admin-master-branch/?keyword=${keyword}`)
   }
-  public addNewBranch() {
-    return this.http.get(this.url + '')
+  public getSpecificBranch(id): Observable<any> {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-master-branch-details/'+ id)
   }
-  public editBranch() {
-    return this.http.get(this.url + '')
+  public addNewBranch(formData): Observable<any> {
+    return this.http.post(this.url + 'internal-admin/post-internal-admin-master-branch/', formData)
   }
-  public deleteBranch() {
-    return this.http.get(this.url + '')
+  public editBranch(formData, id): Observable<any> {
+    return this.http.put(this.url + 'internal-admin/post-internal-admin-master-branch/'+ id, formData)
   }
-  public makeBranchActiveInactive() {
-    return this.http.get(this.url + '')
+  public deleteBranch(id) {
+    return this.http.delete(this.url + 'internal-admin/del-internal-admin-master-branch/'+ id)
+  }
+  public makeBranchActiveInactive(id): Observable<any> {
+    return this.http.put(this.url + 'internal-admin/internal-admin-master-branch-activate-deactivate/'+ id,{})
   }
 
 
-  public getVaultList() {
+
+  public getVaultList(data): Observable<any> {
+    return this.http.get(this.url + 'vault/vault-list/',{params: data})
+
+  }
+  public addNewVault(): Observable<any> {
     return this.http.get(this.url + '')
 
   }
-  public addNewVault() {
+  public editVault(): Observable<any> {
     return this.http.get(this.url + '')
 
   }
-  public editVault() {
-    return this.http.get(this.url + '')
+  public deleteVault(id): Observable<any> {
+    return this.http.delete(this.url + 'vault/vault-delete/'+ id)
 
   }
-  public deleteVault() {
-    return this.http.get(this.url + '')
-
+  public makeVaultAcitiveInactive(id): Observable<any> {
+    return this.http.put(this.url + 'vault/vault-toggle_status/'+ id,{})
   }
-  public makeVaultAcitiveInactive() {
-    return this.http.get(this.url + '')
-
-  }
-  public viewVaultsWiseCollateral() {
+  public viewVaultsWiseCollateral(): Observable<any> {
     return this.http.get(this.url + '')
 
   }

@@ -1,5 +1,8 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { HttpService } from 'src/app/shared/services/http.service';
 
 @Component({
   selector: 'app-add-employe',
@@ -9,14 +12,17 @@ import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms'
 export class AddEmployeComponent implements OnInit {
   addEmployeeForm: FormGroup;
 
-  constructor(private fb: FormBuilder) { 
+  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router,
+    private acRoute: ActivatedRoute) { 
   }
-
+  isEditMode: boolean;
   ngOnInit(): void {
+    this.route.url.includes('/edit-employee') ? this.isEditMode = true : this.isEditMode = false;
+
     this.addEmployeeForm = this.fb.group({
       firstName: ['', [Validators.required]],
       lastName: ['', [Validators.required]],
-      employeeCode: ['', [Validators.required]],
+      // employeeCode: ['', [Validators.required]],
       associatedTeam: ['', [Validators.required]],
       designation: ['', [Validators.required]],
       role: ['', [Validators.required]],
@@ -24,32 +30,54 @@ export class AddEmployeComponent implements OnInit {
       branch: ['', [Validators.required]],
       mobileNum: ['', [Validators.required]],
       email: ['', [Validators.email, Validators.required]],
-      password: ['', [Validators.required]],
-      confirm: ['', [this.confirmValidator]],
+      password: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]],
+      confirm: ['', [!this.isEditMode? this.confirmValidator: Validators.nullValidator]],
       status: ['', [Validators.required]]
+    });
+
+    this.getTeamDepartments()
+    this.getRoles()
+    this.getDesignations()
+    this.getBranches()
+    this.getReportingManagers()
+    this.setValuesForEdit();
+  }
+
+  isOkLoading = false;
+
+  handleOk(): void {
+    this.isOkLoading = true;
+    let formData = new FormData();
+    formData.append('first_name', this.addEmployeeForm.get('firstName').value);
+    formData.append('last_name', this.addEmployeeForm.get('lastName').value);
+    formData.append('email', this.addEmployeeForm.get('email').value);
+    formData.append('mobile', this.addEmployeeForm.get('mobileNum').value);
+    formData.append('associated_team', this.addEmployeeForm.get('associatedTeam').value);
+    formData.append('designation', this.addEmployeeForm.get('designation').value);
+    formData.append('reporting_manager', this.addEmployeeForm.get('reportingManager').value);
+    formData.append('role', this.addEmployeeForm.get('role').value);
+    let branch:any[]=[this.addEmployeeForm.get('branch').value];
+    formData.append('branches_assigned', JSON.stringify(branch));
+    formData.append('is_active', this.addEmployeeForm.get('status').value == "Active" ? 'active' : 'inactive');
+    if(!this.isEditMode){
+      formData.append('password', this.addEmployeeForm.get('password').value);
+      formData.append('confirm_password', this.addEmployeeForm.get('confirm').value);
+    }
+
+    this.isEditMode ? formData.append('id', this.editId) : '';
+
+    this.http.addNewEmployee(formData).subscribe(res => {
+      this.isOkLoading = false;
+      if (res?.success) {
+        this.message.success(res?.message);
+        this.route.navigate(['/masters/employee'])
+      } else {
+        this.message.error(res?.message);
+      }
     });
   }
 
-  @Input() isVisible;
-  isConfirmLoading = false;
-
-  handleOk(): void {
-    this.isConfirmLoading = true;
-    setTimeout(() => {
-      this.isVisible = false;
-      this.isConfirmLoading = false;
-    }, 1000);
-  }
-
-  handleCancel(): void {
-    this.isVisible = false;
-  }
-
-  submitForm(): void {
-    console.log('submit', this.addEmployeeForm.value);
-  }
-
-  resetForm(e: MouseEvent): void {
+  handleCancel(e: MouseEvent): void {
     e.preventDefault();
     this.addEmployeeForm.reset();
     for (const key in this.addEmployeeForm.controls) {
@@ -58,6 +86,35 @@ export class AddEmployeComponent implements OnInit {
         this.addEmployeeForm.controls[key].updateValueAndValidity();
       }
     }
+
+    this.route.navigate(['/masters/employee']);
+  }
+
+  editId: any;
+  setValuesForEdit() {
+    if (!this.isEditMode) {
+      return;
+    }
+    this.acRoute.queryParams.subscribe((res: any) => {
+      if (res?.id) this.editId = res.id;
+    });
+    this.http.getSpecificEmployee(this.editId).subscribe(res => {
+      if (res?.success) {
+        const data = res?.data;
+        this.addEmployeeForm.get('firstName').setValue(data.first_name);
+        this.addEmployeeForm.get('lastName').setValue(data.last_name);
+        this.addEmployeeForm.get('email').setValue(data.email);
+        this.addEmployeeForm.get('mobileNum').setValue(data.mobile);
+        this.addEmployeeForm.get('associatedTeam').setValue(data.associated_team);
+        this.addEmployeeForm.get('designation').setValue(data.designation);
+        this.addEmployeeForm.get('reportingManager').setValue(data.reporting_manager);
+        this.addEmployeeForm.get('role').setValue(data.role);
+        this.addEmployeeForm.get('branch').setValue(data.branches_assigned);
+        this.addEmployeeForm.get('status').setValue(data.status);
+      } else {
+        this.message.error(res?.message);
+      }
+    });
   }
 
   validateConfirmPassword(): void {
@@ -72,4 +129,64 @@ export class AddEmployeComponent implements OnInit {
     }
     return {};
   };
+
+  //get team departments
+  teamDepartmentList:any[];
+  getTeamDepartments(){
+    this.http.getTeamDepartments().subscribe(res=>{
+      if (res?.success) {
+        this.teamDepartmentList = res?.data;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
+  }
+
+  //get designations
+  designationsList:any[];
+  getDesignations(){
+    this.http.getDesignations().subscribe(res=>{
+      if (res?.success) {
+        this.designationsList = res?.data;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
+  }
+
+  //get roles
+  roleList:any[];
+  getRoles(){
+    this.http.getRoles().subscribe(res=>{
+      if (res?.success) {
+        this.roleList = res?.data;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
+  }
+
+  //get reporting manager
+  reportingManagersList:any[];
+  getReportingManagers(){
+    this.http.getReportingManagers().subscribe(res=>{
+      if (res?.success) {
+        this.reportingManagersList = res?.data?.results;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
+  }
+
+  //get branches
+  branchList:any[];
+  getBranches(){
+    this.http.getBranchList().subscribe(res=>{
+      if (res?.success) {
+        this.branchList = res?.data?.results;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
+  }
 }

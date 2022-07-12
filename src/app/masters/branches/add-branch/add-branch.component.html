@@ -44,7 +44,9 @@
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">State</nz-form-label>
         <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="stateErrorTpl">
-          <input nz-input formControlName="state"/>
+          <nz-select formControlName="state" nzPlaceHolder="Select state" nzShowSearch nzAllowClear>
+            <nz-option *ngFor="let state of statesList" [nzValue]="state.id" [nzLabel]="state.name"></nz-option>
+          </nz-select>
           <ng-template #stateErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your State!</ng-container>
           </ng-template>
@@ -71,7 +73,7 @@
         </nz-form-control>
     </nz-form-item>
 
-      <nz-form-item class="col-lg-6">
+      <!-- <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Branch Code</nz-form-label>
         <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="branchCodeErrorTpl">
           <input nz-input formControlName="branchCode"/>
@@ -79,14 +81,14 @@
             <ng-container *ngIf="control.hasError('required')">Please input your Branch Code!</ng-container>
           </ng-template>
         </nz-form-control>
-    </nz-form-item>
+    </nz-form-item> -->
 
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Status</nz-form-label>
         <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="statusErrorTpl">
           <nz-select formControlName="status" nzPlaceHolder="Select Status">
-            <nz-option nzValue="male" nzLabel="male"></nz-option>
-            <nz-option nzValue="female" nzLabel="female"></nz-option>
+            <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
+            <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
           </nz-select>
           <ng-template #statusErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your Status!</ng-container>
@@ -98,7 +100,7 @@
 
 <div class="total-section text-center">
   <div class="d-flex justify-content-end m-3">
-    <button nz-button nzType="default" class="text-black border-dark" (click)="resetForm($event)">Cancel</button>
-    <button nz-button nzType="primary" class="ml-3 bg-dark px-5 text-white border-0" (click)="handleOk()" [nzLoading]="isConfirmLoading" [disabled]="!addBranchForm.valid">Save</button>
+    <button nz-button nzType="default" class="text-black border-dark" (click)="onCancel($event)">Cancel</button>
+    <button nz-button nzType="primary" class="ml-3  px-5 text-white border-0" (click)="handleOk()" [nzLoading]="isOkLoading" [disabled]="!addBranchForm.valid">Save</button>
   </div>
 </div>

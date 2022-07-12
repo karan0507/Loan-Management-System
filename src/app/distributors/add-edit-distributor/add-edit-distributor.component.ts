@@ -1,5 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { HttpService } from 'src/app/shared/services/http.service';
 
 @Component({
   selector: 'app-add-edit-distributor',
@@ -8,8 +11,10 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 })
 export class AddEditDistributorComponent implements OnInit {
   distributorForm: FormGroup
-  firmType:[]
-  constructor(private fb: FormBuilder) { }
+  firmType: []
+  loadBtn: boolean = false;
+  states: []
+  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router) { }
 
   ngOnInit(): void {
     this.distributorForm = this.fb.group({
@@ -20,8 +25,6 @@ export class AddEditDistributorComponent implements OnInit {
       city: [null, [Validators.required]],
       state: [null, [Validators.required]],
       pincode: [null, [Validators.required]],
-      phone_no: [null, [Validators.required]],
-      email: [null, [Validators.required]],
       bank_name: [null, [Validators.required]],
       ac_number: [null, [Validators.required]],
       ifsc_code: [null, [Validators.required]],
@@ -31,4 +34,49 @@ export class AddEditDistributorComponent implements OnInit {
     })
   }
 
+  submitDistributorDetails(value) {
+    console.log(this.distributorForm.value.firmname);
+    this.loadBtn = true;
+    let data = new FormData();
+    console.debug()
+    data.append('firm_name', this.distributorForm.get('firmname').value);
+    data.append('firm_type', this.distributorForm.get('firm_type').value);
+    data.append('address_line_1', this.distributorForm.get('adddr_1').value);
+    data.append('address_line_2', this.distributorForm.get('addr_2').value);
+    data.append('city', this.distributorForm.get('city').value);
+    data.append('state', this.distributorForm.get('state').value);
+    data.append('pincode', this.distributorForm.get('pincode').value);
+    data.append('bank_name', this.distributorForm.get('bank_name').value);
+    data.append('account_number', this.distributorForm.get('ac_number').value);
+    data.append('ifsc', this.distributorForm.get('ifsc_code').value);
+    data.append('branch', this.distributorForm.get('branch').value);
+
+    console.log(data);
+    
+    this.http.addEditDistributor(data).subscribe((res: any) => {
+      if (res?.success) {
+        this.message.success(res?.message)
+        this.router.navigateByUrl('/distributors')
+      } else {
+        this.message.error(res?.message)
+      }
+    })
+  }
+
+
+  getFirmType() {
+    this.http.getFirmType().subscribe((res: any) => {
+      this.firmType = res?.data
+    })
+  }
+
+  getStates() {
+    this.http.getStates().subscribe((res: any) => {
+      if (res?.success) {
+        this.states = res?.data
+      } else {
+        this.message.error(res?.message)
+      }
+    })
+  }
 }

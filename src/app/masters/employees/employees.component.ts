@@ -11,64 +11,183 @@ import { FormControl } from '@angular/forms';
 export class EmployeesComponent implements OnInit {
 
   constructor(private http: HttpService, private message: NzMessageService) { }
+  // modal
+  passwordModel: boolean = false;
+  isDeleteModalOpen: boolean = false;
+  isShowPasswordModalOpen: boolean = false;
+  isOkLoading: boolean = false;
+
+  // loader
   api_call_loader = {
     'listLoader': false,
     'button': false
   }
+
   //  Table attributes
-  page: any
-  globalPageSize: any;
+  page: any = 1;
+  globalPageSize: any = '30';
   total_count: any
   searchValue: any
-  employeesList: any;
+  employeesList: any = [];
 
 
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
-    this.getEmployeesList()
+    this.getEmployeeList()
+    this.getRoles();
   }
 
-  getEmployeesList(tableFilter?) {
-    this.api_call_loader['listLoader'] = true
+  getEmployeeList(tableFilter?) {
+    this.api_call_loader['listLoader'] = true;
     let data = {}
     if (tableFilter) {
-      this.page = tableFilter?.page
-      this.globalPageSize = tableFilter?.globalPageSize
+      this.page = tableFilter?.pageIndex;
+      this.globalPageSize = tableFilter?.pageSize;
       data['page'] = this.page
-      data['size'] = this.globalPageSize
-    } else {
+      data['limit'] = this.globalPageSize
+    }
+    else {
       data['page'] = this.page
-      data['size'] = this.globalPageSize
+      data['limit'] = this.globalPageSize
     }
     if (this.searchValue) {
       data['page'] = 1
-      data['search'] = this.searchValue
+      data['keyword'] = this.searchValue
     }
-this.api_call_loader['listLoader'] = false;
-    // this.http.getEmployeeList().subscribe((res: any) => {
-    //   if (res?.success) {
-    //     this.employeesList = res?.data
-    //     this.api_call_loader['listLoader'] = false
-    //   } else {
-    //     this.message.error(res?.message)
-    //     this.api_call_loader['listLoader'] = false
-    //   }
-    // })
+
+    if (this.dateFilterValues) {
+      let start_date = this.formatDate(this.dateFilterValues[0]);
+      let end_date = this.formatDate(this.dateFilterValues[1]);
+      data['page'] = 1
+      data['start_date'] = start_date;
+      data['end_date'] = end_date;
+    }
+
+    if (this.filterByValue) {
+      data['page'] = 1
+      data['role'] = this.filterByValue;
+    }
+
+    this.http.getEmployeeList(data).subscribe((res: any) => {
+      if (res?.success) {
+        this.employeesList = res?.data?.results
+        this.total_count = res?.data?.total_count
+        this.api_call_loader['listLoader'] = false
+      } else {
+        this.message.error(res?.message)
+        this.api_call_loader['listLoader'] = false
+      }
+    })
   }
 
   resetFilters() {
     this.searchValue = null;
-    this.page = 1;
+    this.dateFilterValues = null;
+    this.filterByValue = null;
+    this.getEmployeeList();
   }
 
-  public noWhitespaceValidator(control: FormControl) {
-    const isWhitespace = (control.value || '').trim().length === 0;
-    const isValid = !isWhitespace;
-    return isValid ? null : { 'whitespace': true };
+  employeeId: number;
+  employee_code: string;
+  openDeleteModal(id: number, branch_code: string) {
+    this.employeeId = id;
+    this.isDeleteModalOpen = true;
+    this.employee_code = branch_code;
+  }
+  closeDeleteModal(id: number) {
+    this.employeeId = null;
+    this.isDeleteModalOpen = false;
+    this.isShowPasswordModalOpen = false;
   }
 
-  //modal
-  passwordModel: boolean;
-  deleteModalOpen: boolean = false;
+  employeePassword: string = null;
+  openShowPasswordModal(id: number, branch_code: string) {
+    this.http.getEmployeePassword(id).subscribe(res => {
+      if (res?.success) {
+        this.message.success(res?.message);
+        this.employeePassword = res?.data?.password;
+      } else {
+        this.message.error(res?.message);
+      }
+
+    });
+    this.isShowPasswordModalOpen = true;
+    this.employee_code = branch_code;
+  }
+
+  closeShowPasswordModal(id: number) {
+    this.isShowPasswordModalOpen = null;
+    this.isShowPasswordModalOpen = false;
+  }
+
+  onDelete() {
+    this.isOkLoading = true;
+    this.http.deleteEmployee(this.employeeId).subscribe((res: any) => {
+      if (res?.success) {
+        this.isOkLoading = false;
+        this.isDeleteModalOpen = false;
+        this.employeeId = null;
+        this.message.success(res?.message);
+        this.getEmployeeList()
+      } else {
+        this.message.error(res?.message);
+        this.isOkLoading = false;
+      }
+    })
+  }
+
+  onMakeActiveInactive(id) {
+    this.http.makeEmployeeActiveInactive(id).subscribe(res => {
+      if (res?.success) {
+        this.message.success(res?.message);
+        this.getEmployeeList();
+      } else {
+        this.message.error(res?.message);
+      }
+
+    })
+  }
+
+  employeeDetail: any = {};
+  openChangePasswordModal(employeeName, employeeId, employeeCode) {
+    this.employeeDetail['employeeName'] = employeeName;
+    this.employeeDetail['employeeId'] = employeeId;
+    this.employeeDetail['employeeCode'] = employeeCode;
+
+    this.passwordModel = true;
+  }
+
+
+  //date filter
+  dateFilterValues: any;
+
+  formatDate(date) {
+    var d = new Date(date),
+      month = '' + (d.getMonth() + 1),
+      day = '' + d.getDate(),
+      year = d.getFullYear();
+
+    if (month.length < 2)
+      month = '0' + month;
+    if (day.length < 2)
+      day = '0' + day;
+
+    return [year, month, day].join('-');
+  }
+
+  //filter by
+  filterByValue: any;
+
+  //get roles
+  roleList: any[];
+  getRoles() {
+    this.http.getRoles().subscribe(res => {
+      if (res?.success) {
+        this.roleList = res?.data;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
+  }
 }

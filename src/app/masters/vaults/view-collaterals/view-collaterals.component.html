@@ -8,7 +8,7 @@
                 <ng-template #suffixIconButton>
                     <button nz-button nzType="secondary" nzSearch><i nz-icon nzType="search"></i></button>
                 </ng-template>
-                <button nz-button nzType="default" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"  class="ml-2">
+                <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"  class="ml-2">
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
@@ -28,12 +28,13 @@
             <thead>
                 <tr>
                     <th nzWidth="3rem">#</th>
-                    <th>Vault Name</th>
+                    <th>Name</th>
                     <th>UID</th>
-                    <th>Address</th>
-                    <th>Regd. On </th>
-                    <th>Branch name</th>
+                    <th>No. Pieces</th>
+                    <th>Net weight </th>
+                    <th>Serial number</th>
                     <th>Status</th>
+                    <th>Collaterals</th>
                     <th nzWidth="5rem" nzRight>Action</th>
                 </tr>
             </thead>
@@ -48,6 +49,7 @@
                     <td>Mar 20, 2022 6:05 PM</td>
                     <td>20</td>
                     <td>Active</td>
+                    <td>View</td>
                     <td nzRight>
                         <div>
                             <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
@@ -66,7 +68,7 @@
                                         <span class="m-l-5">Inactive</span>
                                     </li>
                                     <li nz-menu-item>
-                                        <span class="m-l-5">View Collaterals</span>
+                                        <span class="m-l-5">View Invoice</span>
                                     </li>
                                 </ul>
                             </nz-dropdown-menu>
@@ -87,7 +89,7 @@
             Are You Sure? </p>
         <div class="d-flex justify-content-center">
             <button nz-button class="text-black border-dark" nzType="default" nzGhost>Cancel</button>
-            <button nz-button nzType="primary" class="ml-3 bg-dark text-white border-0">Ok</button>
+            <button nz-button nzType="primary" class="ml-3  text-white border-0">Ok</button>
         </div>
     </div>
     </nz-modal>

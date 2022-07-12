@@ -22,19 +22,7 @@ export class DistributorsComponent implements OnInit {
   globalPageSize: any;
   total_count: any
   searchValue: any
-  distributorsList = [
-    {
-      "userId": "rirani",
-      "jobTitleName": "Developer",
-      "firstName": "Romin",
-      "lastName": "Irani",
-      "preferredFullName": "Romin Irani",
-      "employeeCode": "E1",
-      "region": "CA",
-      "phoneNumber": "408-1234567",
-      "emailAddress": "romin.k.irani@gmail.com"
-    },
-  ]
+  distributorsList :any = [ ]
 
   authorizedUserData: any = [
     {
@@ -67,23 +55,26 @@ export class DistributorsComponent implements OnInit {
   getDistributorsList(tableFilter?) {
     this.api_call_loader['listLoader'] = true
     let data = {}
+    if (this.searchValue) {
+      this.page = 1;
+      data['page'] = this.page
+      data['keyword'] = this.searchValue
+    }
     if (tableFilter) {
-      this.page = tableFilter?.page
-      this.globalPageSize = tableFilter?.globalPageSize
+      this.page = tableFilter?.pageIndex;
+      this.globalPageSize = tableFilter?.pageSize;
       data['page'] = this.page
       data['size'] = this.globalPageSize
     } else {
       data['page'] = this.page
       data['size'] = this.globalPageSize
     }
-    if (this.searchValue) {
-      data['page'] = 1
-      data['search'] = this.searchValue
-    }
-
-    this.http.getDistributorsList().subscribe((res: any) => {
+   
+    this.distributorsList = []
+    this.http.getDistributorsList(data).subscribe((res: any) => {
       if (res?.success) {
-        this.distributorsList = res?.data
+        this.distributorsList = res?.data?.results
+        this.total_count = res?.data?.total_count
         this.api_call_loader['listLoader'] = false
       } else {
         this.message.error(res?.message)
@@ -95,5 +86,6 @@ export class DistributorsComponent implements OnInit {
   resetFilters() {
     this.searchValue = null;
     this.page = 1;
+    this.getDistributorsList()
   }
 }

@@ -6,21 +6,21 @@
         <div class="row">
             <div class="col-md-4 mb-3 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                    <input type="text" nz-input placeholder="Search by name, mobile" />
+                    <input type="text" nz-input placeholder="Search by name, mobile" (change)="this.getBranchList()" [(ngModel)]= "searchValue" />
                 </nz-input-group>
                 <ng-template #suffixIconButton>
-                    <button nz-button nzType="secondary" nzSearch><i nz-icon nzType="search"></i></button>
+                    <button nz-button nzType="secondary" nzSearch (click)="searchValue.trim()? this.getBranchList(): ''"><i nz-icon nzType="search"></i></button>
                 </ng-template>
-                <button nz-button nzType="default" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
                     class="ml-2" (click)="resetFilters()">
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
             <div class="col-md-8 mb-3 d-flex justify-content-md-end flex-wrap">
-                <nz-range-picker style="min-width: 10rem;"></nz-range-picker>
-                <nz-select class="mx-1 mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By ">
-                    <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
-                    <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
+                <nz-range-picker style="min-width: 10rem;" [(ngModel)]="dateFilterValues" (ngModelChange)="getBranchList()"></nz-range-picker>
+                <nz-select class="mx-1 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByValue" (ngModelChange)="getBranchList()" nzAllowClear nzPlaceHolder="Filter By ">
+                    <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
+                    <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
                 </nz-select>
             </div>
         </div>
@@ -35,12 +35,14 @@
                     <th nzWidth="3rem">#</th>
                     <th>Branch Name</th>
                     <th>UID</th>
-                    <th>Address</th>
+                    <th>state</th>
+                    <th>city</th>
+                    <th>pincode</th>
                     <th>Regd. On </th>
                     <th>Active Users</th>
                     <th>Status</th>
                     <th nzWidth="5rem" nzRight>Action</th>
-                </tr>
+                </tr> 
             </thead>
             <tbody>
                 <tr *ngFor="let branch of branchList; index as i">
@@ -49,7 +51,9 @@
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
                     <td>{{branch.branch_name}}</td>
                     <td>{{branch.branch_code}}</td>
-                    <td>{{branch.address}}</td>
+                    <td>{{branch.state.state}}</td>
+                    <td>{{branch.city}}</td>
+                    <td>{{branch.pincode}}</td>
                     <td>{{branch.created_at | date: short}}</td>
                     <td>{{branch.active_users}}</td>
                     <td>{{branch.status}}</td>
@@ -61,14 +65,14 @@
                             </a>
                             <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                 <ul nz-menu>
-                                    <li nz-menu-item routerLink="/masters/branches/edit-branch">
+                                    <li nz-menu-item [routerLink]="['/masters/branches/edit-branch']" [queryParams]="{id: branch.id}">
                                         <span class="m-l-5">Edit</span>
                                     </li>
-                                    <li nz-menu-item (click)="deleteModalOpen=true">
+                                    <li nz-menu-item (click)="openDeleteModal(branch.id, branch.branch_code)">
                                         <span class="m-l-5">Delete</span>
                                     </li>
-                                    <li nz-menu-item>
-                                        <span class="m-l-5">Inactive</span>
+                                    <li nz-menu-item (click)="onMakeActiveInactive(branch.id)">
+                                        <span class="m-l-5" >{{branch.status=='Active'?'Inactive': 'Active'}}</span>
                                     </li>
                                 </ul>
                             </nz-dropdown-menu>
@@ -80,17 +84,17 @@
     </nz-card>
 
 
-    <nz-modal [(nzVisible)]="deleteModalOpen" [nzWidth]="'600px'" nzClassName="titleContent" [nzTitle]="null"
-        [nzClosable]="false" (nzOnCancel)="deleteModalOpen = false" [nzFooter]="null">
+    <nz-modal [(nzVisible)]="isDeleteModalOpen" [nzWidth]="'600px'" nzClassName="titleContent" [nzTitle]="null"
+        [nzClosable]="false" [nzFooter]="null">
 
-        <div class="d-flex flex-column justify-content-center">
+        <div class="d-flex flex-column justify-content-center" *nzModalContent>
             <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-            <h3 class="text-center my-3">You are about to delete Branch details with UID as D-00001</h3>
+            <h3 class="text-center my-3">You are about to delete Branch details with UID as {{branch_code}}</h3>
             <p class="text-center">This action will delete the details permanently.
                 Are You Sure? </p>
             <div class="d-flex justify-content-center">
-                <button nz-button class="text-black border-dark" nzType="default" nzGhost>Cancel</button>
-                <button nz-button nzType="primary" class="ml-3 bg-dark text-white border-0">Ok</button>
+                <button nz-button class="text-black border-dark" nzType="default" nzGhost (click)="closeDeleteModal()">Cancel</button>
+                <button nz-button nzType="primary" class="ml-3  text-white border-0" (click)="onDelete()" [nzLoading]="isOkLoading">Ok</button>
             </div>
         </div>
     </nz-modal>
