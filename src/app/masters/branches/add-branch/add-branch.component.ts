@@ -28,7 +28,7 @@ export class AddBranchComponent implements OnInit {
       state: ['', [Validators.required]],
       pinCode: ['', [Validators.required]],
       contactNum: ['', [Validators.required]],
-      // branchCode: ['', [Validators.required]],
+      branchCode: [{value: '', disabled: true}],
       status: ['', [Validators.required]]
     });
 
@@ -67,14 +67,7 @@ export class AddBranchComponent implements OnInit {
   }
 
   onCancel(e: MouseEvent): void {
-    e.preventDefault();
-    this.addBranchForm.reset();
-    for (const key in this.addBranchForm.controls) {
-      if (this.addBranchForm.controls.hasOwnProperty(key)) {
-        this.addBranchForm.controls[key].markAsPristine();
-        this.addBranchForm.controls[key].updateValueAndValidity();
-      }
-    }
+   this.onReset(e);
 
     this.route.navigate(['/masters/branches'])
   }
@@ -98,6 +91,7 @@ export class AddBranchComponent implements OnInit {
         this.addBranchForm.get('pinCode').setValue(data.pincode);
         this.addBranchForm.get('contactNum').setValue(data.branch_contact_number);
         this.addBranchForm.get('status').setValue(data.status);
+        this.addBranchForm.get('branchCode').setValue(data.branch_code);
       } else {
         this.message.error(res?.message);
       }
@@ -113,5 +107,16 @@ export class AddBranchComponent implements OnInit {
         this.message.error(res?.message);
       }
     })
+  }
+
+  onReset(e:MouseEvent){
+    e.preventDefault();
+    this.addBranchForm.reset();
+    for (const key in this.addBranchForm.controls) {
+      if (this.addBranchForm.controls.hasOwnProperty(key)) {
+        this.addBranchForm.controls[key].markAsPristine();
+        this.addBranchForm.controls[key].updateValueAndValidity();
+      }
+    }
   }
 }

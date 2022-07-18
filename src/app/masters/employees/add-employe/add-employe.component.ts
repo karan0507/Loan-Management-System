@@ -79,14 +79,7 @@ export class AddEmployeComponent implements OnInit {
   }
 
   handleCancel(e: MouseEvent): void {
-    e.preventDefault();
-    this.addEmployeeForm.reset();
-    for (const key in this.addEmployeeForm.controls) {
-      if (this.addEmployeeForm.controls.hasOwnProperty(key)) {
-        this.addEmployeeForm.controls[key].markAsPristine();
-        this.addEmployeeForm.controls[key].updateValueAndValidity();
-      }
-    }
+    this.onReset(e);
 
     this.route.navigate(['/masters/employee']);
   }
@@ -189,5 +182,16 @@ export class AddEmployeComponent implements OnInit {
         this.message.error(res?.message);
       }
     })
+  }
+
+  onReset(e:MouseEvent){
+    e.preventDefault();
+    this.addEmployeeForm.reset();
+    for (const key in this.addEmployeeForm.controls) {
+      if (this.addEmployeeForm.controls.hasOwnProperty(key)) {
+        this.addEmployeeForm.controls[key].markAsPristine();
+        this.addEmployeeForm.controls[key].updateValueAndValidity();
+      }
+    }
   }
 }

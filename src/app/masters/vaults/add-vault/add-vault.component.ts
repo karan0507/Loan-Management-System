@@ -31,6 +31,7 @@ export class AddVaultComponent implements OnInit {
       state: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]],
       pinCode: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]],
       assignBranch: ['', [Validators.required]],
+      vaultCode: [{value: '', disabled: true}],
       status: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]]
     });
 
@@ -80,14 +81,7 @@ export class AddVaultComponent implements OnInit {
   }
 
   handleCancel(e: MouseEvent): void {
-    e.preventDefault();
-    this.addVaultForm.reset();
-    for (const key in this.addVaultForm.controls) {
-      if (this.addVaultForm.controls.hasOwnProperty(key)) {
-        this.addVaultForm.controls[key].markAsPristine();
-        this.addVaultForm.controls[key].updateValueAndValidity();
-      }
-    }
+    this.onReset(e);
 
     this.route.navigate(['/masters/vaults']);
   }
@@ -111,6 +105,7 @@ export class AddVaultComponent implements OnInit {
         this.addVaultForm.get('pinCode').setValue(data.pincode);
         this.addVaultForm.get('assignBranch').setValue(data.branches_assigned[0]);
         this.addVaultForm.get('status').setValue(data.status);
+        this.addVaultForm.get('vaultCode').setValue(data.vault_code);
       } else {
         this.message.error(res?.message);
       }
@@ -128,5 +123,16 @@ export class AddVaultComponent implements OnInit {
          this.message.error(res?.message);
        }
      })
+   }
+
+   onReset(e:MouseEvent){
+    e.preventDefault();
+    this.addVaultForm.reset();
+    for (const key in this.addVaultForm.controls) {
+      if (this.addVaultForm.controls.hasOwnProperty(key)) {
+        this.addVaultForm.controls[key].markAsPristine();
+        this.addVaultForm.controls[key].updateValueAndValidity();
+      }
+    }
    }
 }
