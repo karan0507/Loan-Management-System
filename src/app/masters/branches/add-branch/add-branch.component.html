@@ -73,15 +73,13 @@
         </nz-form-control>
     </nz-form-item>
 
-      <!-- <nz-form-item class="col-lg-6">
+      <nz-form-item class="col-lg-6" *ngIf="isEditMode">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Branch Code</nz-form-label>
-        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="branchCodeErrorTpl">
+        <nz-form-control [nzSpan]="14" nzHasFeedback>
           <input nz-input formControlName="branchCode"/>
-          <ng-template #branchCodeErrorTpl let-control>
-            <ng-container *ngIf="control.hasError('required')">Please input your Branch Code!</ng-container>
-          </ng-template>
+         
         </nz-form-control>
-    </nz-form-item> -->
+    </nz-form-item>
 
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Status</nz-form-label>
@@ -99,8 +97,12 @@
 </nz-card>
 
 <div class="total-section text-center">
-  <div class="d-flex justify-content-end m-3">
-    <button nz-button nzType="default" class="text-black border-dark" (click)="onCancel($event)">Cancel</button>
-    <button nz-button nzType="primary" class="ml-3  px-5 text-white border-0" (click)="handleOk()" [nzLoading]="isOkLoading" [disabled]="!addBranchForm.valid">Save</button>
+  <div class="d-flex m-3">
+    <button nz-button nzType="default" class="text-black border-dark" (click)="onReset($event)">Reset</button>
+
+    <div class="d-flex ms-auto">
+      <button nz-button nzType="default" class="text-black border-dark" (click)="onCancel($event)">Cancel</button>
+      <button nz-button nzType="primary" class="ml-3  px-5 text-white border-0" (click)="handleOk()" [nzLoading]="isOkLoading" [disabled]="!addBranchForm.valid">Save</button>
+    </div>
   </div>
 </div>
