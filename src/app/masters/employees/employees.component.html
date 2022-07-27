@@ -54,8 +54,8 @@
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
                     <td>{{employee.first_name}}</td>
                     <td>{{employee.employee_code}}</td>
-                    <td>{{employee.role}}</td>
-                    <td>{{employee.designation}}</td>
+                    <td>{{employee.role?.role}}</td>
+                    <td>{{employee.designation?.designation}}</td>
                     <td>+91 {{employee.mobile}}</td>
                     <td>{{employee.email}}</td>
                     <td>{{employee.created_at | date: 'short'}}</td>

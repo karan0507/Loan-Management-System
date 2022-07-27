@@ -191,25 +191,26 @@ export class HttpService {
     return this.http.get(this.url + '')
   }
 
-  public getLendersList() {
+  // Lenders
+  public getLendersList(data): Observable<any> {
+    return this.http.get(this.url + 'lender/lender_admin-list/', { params: data })
+  }
+  public addNewLender(formData): Observable<any> {
+    return this.http.get(this.url + 'lender/lender_admin-post/', formData)
+  }
+  public editLender(): Observable<any> {
     return this.http.get(this.url + '')
   }
-  public addNewLender() {
+  public viewLenderDetails(): Observable<any> {
     return this.http.get(this.url + '')
   }
-  public editLender() {
+  public makeLenderActiveInactive(): Observable<any> {
     return this.http.get(this.url + '')
   }
-  public viewLenderDetails() {
+  public uploadLenderAgreement(): Observable<any> {
     return this.http.get(this.url + '')
   }
-  public makeLenderActiveInactive() {
-    return this.http.get(this.url + '')
-  }
-  public uploadLenderAgreement() {
-    return this.http.get(this.url + '')
-  }
-  public showLenderAgreement() {
+  public showLenderAgreement(): Observable<any> {
     return this.http.get(this.url + '')
   }
 
