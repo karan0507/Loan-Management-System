@@ -93,7 +93,10 @@ export class HttpService {
     return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-list/', { params: data })
   }
 
-
+  public getDistributorsDetails(id) {
+    console.log(id)
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-distributor-details/' + id)
+  }
   //master -> employees
   public getEmployeeList(data): Observable<any> {
     return this.http.get(this.url + 'internal-admin/get-internal-admin-master-employee/', { params: data })
