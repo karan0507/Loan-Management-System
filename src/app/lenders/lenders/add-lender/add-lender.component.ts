@@ -99,16 +99,16 @@ export class AddLenderComponent implements OnInit {
 
     this.isEditMode ? formData.append('id', this.editId) : '';
 
-    // this.http.addNewBranch(formData).subscribe(res => {
-    //   if (res?.success) {
-    //     this.isOkLoading = false;
-    //     this.message.success(res?.message);
-    //     this.route.navigate(['/masters/branches'])
-    //   } else {
-    //     this.message.error(res?.message);
-    //     this.isOkLoading = false;
-    //   }
-    // });
+    this.http.addNewLender(formData).subscribe(res => {
+      if (res?.success) {
+        this.isOkLoading = false;
+        this.message.success(res?.message);
+        this.route.navigate(['/masters/branches'])
+      } else {
+        this.message.error(res?.message);
+        this.isOkLoading = false;
+      }
+    });
   }
 
   onCancel(e: MouseEvent): void {
