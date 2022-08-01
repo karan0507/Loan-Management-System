@@ -15,9 +15,9 @@
             <div class="col-md-8 mb-3 d-flex justify-content-md-end flex-wrap">
                 <nz-range-picker style="min-width: 10rem;" ></nz-range-picker>
                 <nz-select class="mx-1 mb-2" style="min-width: 10rem;" nzAllowClear
-                    nzPlaceHolder="Filter By ">
-                    <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
-                    <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
+                    nzPlaceHolder="Filter By Payment Status">
+                    <nz-option [nzValue]="'approve'" nzLabel="Approved"></nz-option>
+                    <nz-option [nzValue]="'pending'" nzLabel="Pending"></nz-option>
                 </nz-select>
             </div>
         </div>

@@ -12,7 +12,8 @@ const routes: Routes = [
   {
     path: '',
     data: {
-      parent: 'LMS'
+      parent: 'LMS',
+      custom_url:'/lms/loans'
     },
     children: [
       {
@@ -21,6 +22,12 @@ const routes: Routes = [
         data: {
           parent: 'LMS',
           title: 'Loans',
+          globalCommonData:{
+            hideBranchFilter : true,
+            hidGlobalButton : false,
+            btn_name: '+ Add Loan',
+            btn_url:'/lms/loans/add-loan/'
+            },
         }
       },
       {
@@ -28,7 +35,11 @@ const routes: Routes = [
         component: RepaymentsComponent,
         data: {
           title: 'Repayments',
-          parent: 'LMS'
+          parent: 'LMS',
+          globalCommonData:{
+            hideBranchFilter : false,
+            hidGlobalButton : true,
+            },
         }
       },
       {
@@ -48,7 +59,11 @@ const routes: Routes = [
         component: DisbursementComponent,
         data: {
           title: 'Disbursement',
-          parent: 'LMS'
+          parent: 'LMS',
+          globalCommonData:{
+            hideBranchFilter : true,
+            hidGlobalButton : true,
+            },
         }
       },
       {
@@ -56,7 +71,11 @@ const routes: Routes = [
         component: EscrowStatementComponent,
         data: {
           title: 'Escrow Statement',
-          parent: 'LMS'
+          parent: 'LMS',
+          globalCommonData:{
+            hideBranchFilter : true,
+            hidGlobalButton : true,
+            },
         }
       },
     ]

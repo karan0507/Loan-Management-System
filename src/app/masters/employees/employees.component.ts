@@ -29,7 +29,7 @@ export class EmployeesComponent implements OnInit {
   total_count: any
   searchValue: any
   employeesList: any = [];
-
+  status : any;
 
   ngOnInit(): void {
     this.page = 1;
@@ -54,6 +54,9 @@ export class EmployeesComponent implements OnInit {
     if (this.searchValue) {
       data['page'] = 1
       data['keyword'] = this.searchValue
+    }
+    if(this.status){
+      data['status'] = this.status
     }
 
     if (this.dateFilterValues) {

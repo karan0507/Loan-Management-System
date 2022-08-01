@@ -10,7 +10,7 @@ export class GlobalServicesService {
 
       constructor() { }
 
-      amountFromatterFinction(value) {
+  public  amountFromatterFinction(value) {
             var val: any
             val = Math.abs(value)
             if (val >= 10000000) {

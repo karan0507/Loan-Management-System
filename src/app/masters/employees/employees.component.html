@@ -25,6 +25,11 @@
                 <nz-select class="mx-1 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByValue" (ngModelChange)="getEmployeeList()" nzAllowClear nzPlaceHolder="Filter By Role">
                     <nz-option *ngFor="let role of roleList" [nzValue]="role.id" [nzLabel]="role.role_name"></nz-option>
                 </nz-select>
+                <nz-select class="mb-2" style="min-width: 10rem;" [(ngModel)]="status" nzAllowClear
+                    (ngModelChange)="getEmployeeList()" nzPlaceHolder="Filter By Status">
+                    <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
+                    <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
+                </nz-select>
             </div>
         </div>
 

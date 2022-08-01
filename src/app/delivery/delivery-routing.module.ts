@@ -19,7 +19,7 @@ const routes: Routes = [
           title: 'Pick Up',
           parent: 'Delivery',
           globalCommonData:{
-            hideBranchFilter : true,
+            hideBranchFilter : false,
             hidGlobalButton : false,
             btn_name: '+ Schedule Pickup',
             btn_url:'/delivery/pick-up/schedule-pickup'

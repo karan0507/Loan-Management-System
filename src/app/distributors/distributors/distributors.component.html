@@ -7,7 +7,7 @@
         <div class="row">
             <div class="col-md-4 mb-3 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="searchButton">
-                    <input type="text" [(ngModel)]="searchValue" nz-input placeholder="Search text"
+                    <input type="text" [(ngModel)]="searchValue" nz-input placeholder="Search by firm name"
                         (keyup.enter)="getDistributorsList()" />
                 </nz-input-group>
                 <ng-template #searchButton>

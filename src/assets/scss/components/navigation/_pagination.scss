@@ -39,7 +39,7 @@
     min-width: $pagination-size;
     height: $pagination-size;
     border: 1px solid transparent;
-    border-radius: $border-radius-circle;
+    // border-radius: $border-radius-circle;
 
     a {
         color: $gray-light;
@@ -58,18 +58,11 @@
 .ant-pagination-item-active {
     border-color: $pagination-theme-color;
     font-weight: $font-weight-normal;
-    background-color: $pagination-theme-color;
-
-    a {
-        color: $white;
-    }
+    // background-color: $pagination-theme-color;
 
     &:hover,
     &:focus {
-
-        a {
-            color: $white; 
-        }
+        border-color: $pagination-theme-color;
     }
 }
 

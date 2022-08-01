@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NzMessageService } from 'ng-zorro-antd/message';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
 
 @Component({
@@ -9,27 +10,16 @@ import { HttpService } from 'src/app/shared/services/http.service';
 })
 export class LoansComponent implements OnInit {
 
-  loansList = [
-    {
-    "userId":"rirani",
-    "jobTitleName":"Developer",
-    "firstName":"Romin",
-    "lastName":"Irani",
-    "preferredFullName":"Romin Irani",
-    "employeeCode":"E1",
-    "region":"CA",
-    "phoneNumber":"408-1234567",
-    "emailAddress":"romin.k.irani@gmail.com"
-    },
-  ]
-  constructor(private http: HttpService, private message: NzMessageService) { }
+  loansList: any = []
+  status: any
+  constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
   api_call_loader = {
     'listLoader': false,
     'button': false
   }
   //  Table attributes
-  page: any
-  globalPageSize: any;
+  page: any = 1
+  globalPageSize: any = 30;
   total_count: any
   searchValue: any
 
@@ -44,8 +34,8 @@ export class LoansComponent implements OnInit {
     this.api_call_loader['listLoader'] = true
     let data = {}
     if (tableFilter) {
-      this.page = tableFilter?.page
-      this.globalPageSize = tableFilter?.globalPageSize
+      this.page = tableFilter?.pageIndex;
+      this.globalPageSize = tableFilter?.pageSize;
       data['page'] = this.page
       data['size'] = this.globalPageSize
     } else {
@@ -56,10 +46,13 @@ export class LoansComponent implements OnInit {
       data['page'] = 1
       data['search'] = this.searchValue
     }
+    if (this.status) {
+      data['status'] = this.status
+    }
 
-    this.http.getLMSLoansList().subscribe((res: any) => {
+    this.http.getLMSLoansList(data).subscribe((res: any) => {
       if (res?.success) {
-        this.loansList = res?.data
+        this.loansList = res?.data?.results
         this.api_call_loader['listLoader'] = false
       } else {
         this.message.error(res?.message)
@@ -70,9 +63,10 @@ export class LoansComponent implements OnInit {
 
   resetFilters() {
     this.searchValue = null;
+    this.status = null;
     this.page = 1;
   }
-  
+
   //modal
   deleteModalOpen: boolean = false;
 }

@@ -172,8 +172,8 @@ export class HttpService {
 
   }
 
-  public getLMSLoansList() {
-    return this.http.get(this.url + '')
+  public getLMSLoansList(data) {
+    return this.http.get(this.url + 'loan/loan-admin-get-list/', {params:data})
   }
   public addLMSLona() {
     return this.http.get(this.url + '')
