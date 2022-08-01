@@ -114,7 +114,7 @@ export class AddLenderComponent implements OnInit {
   onCancel(e: MouseEvent): void {
    this.onReset(e);
 
-    this.route.navigate(['/masters/branches'])
+    this.route.navigate(['/masters/lenders'])
   }
 
   editId: any;
