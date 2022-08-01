@@ -11,64 +11,142 @@ import { HttpService } from 'src/app/shared/services/http.service';
 export class LendersComponent implements OnInit {
 
   constructor(private http: HttpService, private message: NzMessageService) { }
+  // modal
+  isDeleteModalOpen: boolean = false;
+  isOkLoading: boolean = false;
+
+  // loader
   api_call_loader = {
     'listLoader': false,
     'button': false
   }
+
   //  Table attributes
-  page: any
-  globalPageSize: any;
+  page: any = 1;
+  globalPageSize: any = '30';
   total_count: any
   searchValue: any
-  lendersList: any;
+  lendersList: any = [];
 
-
+  //search
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
-    this.getLendersList()
+    this.getLendersList();
   }
 
   getLendersList(tableFilter?) {
-    this.api_call_loader['listLoader'] = true
+    this.api_call_loader['listLoader'] = true;
     let data = {}
     if (tableFilter) {
-      this.page = tableFilter?.page
-      this.globalPageSize = tableFilter?.globalPageSize
+      this.page = tableFilter?.pageIndex;
+      this.globalPageSize = tableFilter?.pageSize;
       data['page'] = this.page
-      data['size'] = this.globalPageSize
-    } else {
+      data['limit'] = this.globalPageSize
+    }
+    else {
       data['page'] = this.page
-      data['size'] = this.globalPageSize
+      data['limit'] = this.globalPageSize
     }
     if (this.searchValue) {
       data['page'] = 1
-      data['search'] = this.searchValue
+      data['keyword'] = this.searchValue;
     }
-    this.api_call_loader['listLoader'] = false
-    // this.http.getLendersList().subscribe((res: any) => {
-    //   if (res?.success) {
-    //     this.lendersList = res?.data
-    //     this.api_call_loader['listLoader'] = false
-    //   } else {
-    //     this.message.error(res?.message)
-    //     this.api_call_loader['listLoader'] = false
-    //   }
-    // })
+
+    if (this.dateFilterValues) {
+      let start_date = this.formatDate(this.dateFilterValues[0]);
+      let end_date = this.formatDate(this.dateFilterValues[1]);
+      data['page'] = 1
+      data['start_date'] = start_date;
+      data['end_date'] = end_date;
+    }
+
+    if (this.filterByValue) {
+      data['page'] = 1
+      data['status'] = this.filterByValue;
+    }
+
+    this.http.getLendersList(data).subscribe((res: any) => {
+      if (res?.success) {
+        this.lendersList = res?.data?.results
+        this.total_count = res?.data?.total_count
+        this.api_call_loader['listLoader'] = false
+      } else {
+        this.message.error(res?.message)
+        this.api_call_loader['listLoader'] = false
+      }
+    })
   }
 
+  // reset all filters
   resetFilters() {
     this.searchValue = null;
-    this.page = 1;
-  }
-  
-
-  public noWhitespaceValidator(control: FormControl) {
-    const isWhitespace = (control.value || '').trim().length === 0;
-    const isValid = !isWhitespace;
-    return isValid ? null : { 'whitespace': true };
+    this.dateFilterValues = null;
+    this.filterByValue = null;
+    this.getLendersList();
   }
 
-  deleteModalOpen: boolean = false;
+  //delete modal
+  branchId: number;
+  branch_code: string;
+  openDeleteModal(id: number, branch_code: string) {
+    this.branchId = id;
+    this.isDeleteModalOpen = true;
+    this.branch_code = branch_code;
+  }
+  closeDeleteModal(id: number) {
+    this.branchId = null;
+    this.isDeleteModalOpen = false;
+  }
+
+  // delete 
+  onDelete() {
+    this.isOkLoading = true;
+    this.http.deleteBranch(this.branchId).subscribe((res: any) => {
+      if (res?.success) {
+        this.isOkLoading = false;
+        this.isDeleteModalOpen = false;
+        this.branchId = null;
+        this.message.success(res?.message);
+        this.getLendersList();
+      } else {
+        this.message.error(res?.message);
+        this.isOkLoading = false;
+      }
+    })
+  }
+
+  //status toggle
+  onMakeActiveInactive(id) {
+    this.http.makeBranchActiveInactive(id).subscribe(res => {
+      if (res?.success) {
+        this.message.success(res?.message);
+        this.getLendersList();
+      } else {
+        this.message.error(res?.message);
+      }
+
+    })
+  }
+
+  //date filter
+  dateFilterValues: any;
+
+  formatDate(date) {
+    var d = new Date(date),
+      month = '' + (d.getMonth() + 1),
+      day = '' + d.getDate(),
+      year = d.getFullYear();
+
+    if (month.length < 2)
+      month = '0' + month;
+    if (day.length < 2)
+      day = '0' + day;
+
+    return [year, month, day].join('-');
+  }
+
+  //filter by
+  filterByValue: any;
 
 }
