@@ -23,7 +23,7 @@ const routes: Routes = [
       custom_url: 'lenders'
     },
     children: [
-      {
+      { 
         path: 'add-lender',
         component: AddLenderComponent,
         data: {
