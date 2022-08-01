@@ -103,7 +103,7 @@ export class AddLenderComponent implements OnInit {
       if (res?.success) {
         this.isOkLoading = false;
         this.message.success(res?.message);
-        this.route.navigate(['/masters/branches'])
+        this.route.navigate(['/masters/lenders'])
       } else {
         this.message.error(res?.message);
         this.isOkLoading = false;
