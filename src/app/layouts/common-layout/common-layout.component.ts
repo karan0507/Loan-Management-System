@@ -14,19 +14,31 @@ import { ThemeConstantService } from '../../shared/services/theme-constant.servi
     templateUrl: './common-layout.component.html',
 })
 
-export class CommonLayoutComponent  {
+export class CommonLayoutComponent {
 
     breadcrumbs$: Observable<IBreadcrumb[]>;
     contentHeaderDisplay: string;
-    isFolded : boolean ;
-    isSideNavDark : boolean;
+    isFolded: boolean;
+    isSideNavDark: boolean;
     isExpand: boolean;
     selectedHeaderColor: string;
     showBreadCrumb: any;
-    UserPermissionDataSubscription : any
-    isSlash : boolean = false
-    constructor(private router: Router,  private activatedRoute: ActivatedRoute, private themeService: ThemeConstantService, private message: NzMessageService,
-        private http: HttpService, private permissionsService : NgxPermissionsService, private globaldata : GlobalServicesService) {
+    UserPermissionDataSubscription: any
+    isSlash: boolean = false
+
+    // Global Route Data:
+    globalCommonData: any;
+
+    // Branch List API:
+    branchData: any = [{ id: 1, name: 'Trial' }]
+    selectedBranch: any;
+    hideBranchFilter: boolean;
+
+    // Add Button:
+    hidGlobalButton: boolean;
+
+    constructor(private router: Router, private activatedRoute: ActivatedRoute, private themeService: ThemeConstantService, private message: NzMessageService,
+        private http: HttpService, private permissionsService: NgxPermissionsService, private globaldata: GlobalServicesService) {
         this.router.events.pipe(
             filter(event => event instanceof NavigationEnd),
             map(() => {
@@ -42,31 +54,31 @@ export class CommonLayoutComponent  {
                 }
                 return null;
             })
-        ).subscribe( (data: any) => {
+        ).subscribe((data: any) => {
             this.contentHeaderDisplay = data;
         });
     }
 
     ngOnInit() {
-        if(localStorage.getItem('kvix_user_data')){
+        if (localStorage.getItem('kvix_user_data')) {
             var check_token_exists = JSON.parse(localStorage.getItem('kvix_user_data')).token;
-            if(check_token_exists){
-              this.VerifyUserFunction()
+            if (check_token_exists) {
+                this.VerifyUserFunction()
             }
-          }
-          else{
+        }
+        else {
             this.router.navigate(['/authentication/login']);
             this.message.error('Authorization Details Not Found, Kindly Login again');
-          }
+        }
         this.breadcrumbs$ = this.router.events.pipe(
             startWith(new NavigationEnd(0, '/', '/')),
-            filter(event => event instanceof NavigationEnd),distinctUntilChanged(),
+            filter(event => event instanceof NavigationEnd), distinctUntilChanged(),
             map(data => this.buildBreadCrumb(this.activatedRoute.root))
         );
         this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);
         this.themeService.isSideNavDarkChanges.subscribe(isDark => this.isSideNavDark = isDark);
-        this.themeService.selectedHeaderColor.subscribe(color => this.selectedHeaderColor = color);   
-        this.themeService.isExpandChanges.subscribe(isExpand => this.isExpand = isExpand);     
+        this.themeService.selectedHeaderColor.subscribe(color => this.selectedHeaderColor = color);
+        this.themeService.isExpandChanges.subscribe(isExpand => this.isExpand = isExpand);
     }
 
     private buildBreadCrumb(route: ActivatedRoute, url: string = '', breadcrumbs: IBreadcrumb[] = []): IBreadcrumb[] {
@@ -83,10 +95,14 @@ export class CommonLayoutComponent  {
                 }
                 if (route.routeConfig.data['parent'] && route.routeConfig.data['title']) {
                     this.isSlash = true
-                }else if(route.routeConfig.data['parent'] && !route.routeConfig.data['title']){
+                } else if (route.routeConfig.data['parent'] && !route.routeConfig.data['title']) {
                     this.isSlash = false
                 }
                 this.showBreadCrumb = route.routeConfig.data['parent'];
+                this.hideBranchFilter = route.routeConfig.data['hideBranchFilter'];
+
+                this.globalCommonData = route.routeConfig.data?.globalCommonData;
+                
             }
         }
         // else {
@@ -107,34 +123,46 @@ export class CommonLayoutComponent  {
     }
 
 
-    VerifyUserFunction(){
+    VerifyUserFunction() {
         this.http.VerifyUser().subscribe((res) => {
-          if(res.success){
-            // this.http.setPermissionValue(res.data.data.permissions_slug_list)
-            localStorage.setItem('kvix_user_data', JSON.stringify(res.data));
-            this.globaldata.sendUserData(res?.data);
-            if(localStorage.getItem('kvix_user_data')){
-                var check_token_exists = JSON.parse(localStorage.getItem('kvix_user_data')).permissions;
-                check_token_exists.push('')
-                this.permissionsService.loadPermissions(check_token_exists);
-              }
-              this.UserPermissionDataSubscription = this.http.globalUserPermissionsData.subscribe((value) => {
-                value.push('')
-                this.permissionsService.loadPermissions(value);
-              });
-            // if(res.data.data.icon){
-            // //   this.http.setBrandLogoValueOnChange(res.data.data.icon)
-            // }
-          }
-          else{
-            this.router.navigate(['/authentication/login']);
-            this.message.error(res.message);
-            localStorage.removeItem('kvix_user_data')
-          }
+            if (res.success) {
+                // this.http.setPermissionValue(res.data.data.permissions_slug_list)
+                localStorage.setItem('kvix_user_data', JSON.stringify(res.data));
+                this.globaldata.sendUserData(res?.data);
+                if (localStorage.getItem('kvix_user_data')) {
+                    var check_token_exists = JSON.parse(localStorage.getItem('kvix_user_data')).permissions;
+                    check_token_exists.push('')
+                    this.permissionsService.loadPermissions(check_token_exists);
+                }
+                this.UserPermissionDataSubscription = this.http.globalUserPermissionsData.subscribe((value) => {
+                    value.push('')
+                    this.permissionsService.loadPermissions(value);
+                });
+                // if(res.data.data.icon){
+                // //   this.http.setBrandLogoValueOnChange(res.data.data.icon)
+                // }
+            }
+            else {
+                this.router.navigate(['/authentication/login']);
+                this.message.error(res.message);
+                localStorage.removeItem('kvix_user_data')
+            }
         }, (err) => {
-          this.router.navigate(['/authentication/login']);
-          this.message.error('Oops! something went wrong, Kindly Login again');
-          localStorage.removeItem('kvix_user_data')
+            this.router.navigate(['/authentication/login']);
+            this.message.error('Oops! something went wrong, Kindly Login again');
+            localStorage.removeItem('kvix_user_data')
         })
-      }
+    }
+
+    onBranchValueChange() { 
+        this.globaldata.setBranchDetails(this.selectedBranch)
+    }
+
+    getBranchList(){
+        this.http.getBranchList().subscribe((res:any)=>{
+            if(res?.success){
+                this.branchData = res?.data?.results
+            }
+        })
+    }
 }

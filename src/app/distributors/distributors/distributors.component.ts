@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { HttpService } from 'src/app/shared/services/http.service';
+import * as moment from 'moment';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 
 @Component({
   selector: 'app-distributors',
@@ -22,8 +24,12 @@ export class DistributorsComponent implements OnInit {
   globalPageSize: any;
   total_count: any
   searchValue: any
-  distributorsList :any = [ ]
+  distributorsList: any = []
+  globalBranchData: any;
+  status: any;
+  globalDateRangeFilterData: any = ''
 
+  currentDistributorsDetail:any
   authorizedUserData: any = [
     {
       "userId": "rirani",
@@ -38,12 +44,19 @@ export class DistributorsComponent implements OnInit {
     },
   ]
 
-  constructor(private http: HttpService, private message: NzMessageService) { }
+  constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
 
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
     this.getDistributorsList()
+
+    this.global.globalBranchData.subscribe((res: any) => {
+      if (res?.id) {
+        this.globalBranchData = res;
+        this.getDistributorsList();
+      }
+    })
   }
 
   handleCancel() {
@@ -69,8 +82,14 @@ export class DistributorsComponent implements OnInit {
       data['page'] = this.page
       data['size'] = this.globalPageSize
     }
-   
-    this.distributorsList = []
+    if (this.globalDateRangeFilterData) {
+      moment()
+      data['start_date'] = moment(this.globalDateRangeFilterData[0]).format("YYYY-MM-DD")
+      data['end_date'] = moment(this.globalDateRangeFilterData[1]).format("YYYY-MM-DD")
+    }
+    if (this.status) {
+      data['status'] = this.status
+    }
     this.http.getDistributorsList(data).subscribe((res: any) => {
       if (res?.success) {
         this.distributorsList = res?.data?.results
@@ -83,8 +102,14 @@ export class DistributorsComponent implements OnInit {
     })
   }
 
+  actionMethods(data, type?){
+
+  }
+
   resetFilters() {
     this.searchValue = null;
+    this.globalDateRangeFilterData = null;
+    this.status = null
     this.page = 1;
     this.getDistributorsList()
   }

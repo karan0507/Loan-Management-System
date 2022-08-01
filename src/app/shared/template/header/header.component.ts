@@ -26,7 +26,6 @@ export class HeaderComponent{
     ngOnInit(): void {
 
         this.globalFunction.globalUserData.subscribe(res => {
-            console.log(res);
             this.userDetails = res?.user_details;
         })
         this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);

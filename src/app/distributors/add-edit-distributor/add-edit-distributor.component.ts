@@ -25,6 +25,7 @@ export class AddEditDistributorComponent implements OnInit {
       city: [null, [Validators.required]],
       state: [null, [Validators.required]],
       pincode: [null, [Validators.required]],
+      acc_name:[null, [Validators.required]],
       bank_name: [null, [Validators.required]],
       ac_number: [null, [Validators.required]],
       ifsc_code: [null, [Validators.required]],
@@ -46,6 +47,7 @@ export class AddEditDistributorComponent implements OnInit {
     data.append('city', this.distributorForm.get('city').value);
     data.append('state', this.distributorForm.get('state').value);
     data.append('pincode', this.distributorForm.get('pincode').value);
+    data.append('acc_name', this.distributorForm.get('pincode').value);
     data.append('bank_name', this.distributorForm.get('bank_name').value);
     data.append('account_number', this.distributorForm.get('ac_number').value);
     data.append('ifsc', this.distributorForm.get('ifsc_code').value);

@@ -118,6 +118,17 @@
                 <h5 class="font-weight-bold mb-3">Bank Details</h5>
                 <div class="col-md-6">
                     <nz-form-item>
+                        <nz-form-label [nzSpan]="8" class="text-left" nzRequired>Acc Holder Name
+                        </nz-form-label>
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check Acc holders name!">
+                            <nz-input-group>
+                                <input type="text" nz-input formControlName="acc_name" placeholder="Enter Acc holder name" />
+                            </nz-input-group>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div class="col-md-6">
+                    <nz-form-item>
                         <nz-form-label [nzSpan]="8" class="text-left" nzRequired>Bank Name
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please check your bank name!">

@@ -1,10 +1,8 @@
-<div class="common-layout {{ 'is-' + selectedHeaderColor }}" 
-    [ngClass]="{
+<div class="common-layout {{ 'is-' + selectedHeaderColor }}" [ngClass]="{
         'is-folded': isFolded,
         'is-side-nav-dark' : isSideNavDark,
         'is-expand' : isExpand
-    }"
->
+    }">
     <app-header></app-header>
     <app-sidenav></app-sidenav>
     <div class="page-container">
@@ -22,10 +20,26 @@
                         </nz-breadcrumb-item>
                     </nz-breadcrumb>
                 </div>
+
+                <div class="d-flex d-md-flex flex-wrap">
+                    <ng-container>
+                        <!-- *ngIf="branchData.length > 1"  -->
+                        <nz-select *ngIf="!globalCommonData?.hideBranchFilter" nzDropdownMatchSelectWidth="true"
+                            style="min-width: 12rem;" nzShowSearch class="mr-3 mb-3 mb-md-0"
+                            nzPlaceHolder="Select Branch" [(ngModel)]="selectedBranch"
+                            (ngModelChange)="onBranchValueChange()" (nzFocus)="getBranchList()">
+                            <nz-option *ngFor="let a_branch of branchData;" [nzLabel]="a_branch.branch_name"
+                                [nzValue]="a_branch"></nz-option>
+                        </nz-select>
+                        <button nz-button nzType="primary" [routerLink]="'/' + globalCommonData?.btn_url" *ngIf="!globalCommonData?.hidGlobalButton"
+                            class=" text-white border-0">{{globalCommonData?.btn_name}}</button>
+                    </ng-container>
+                </div>
             </div>
-    
+
             <div *ngIf="router.url.includes('dashboard')">
-                <h4 class="font-weight-semibold" *ngIf="breadcrumbs$ | async; let breadcrumbs">{{(breadcrumbs[breadcrumbs.length - 1].label)}}</h4>
+                <h4 class="font-weight-semibold" *ngIf="breadcrumbs$ | async; let breadcrumbs">
+                    {{(breadcrumbs[breadcrumbs.length - 1].label)}}</h4>
             </div>
             <h4 class="font-weight-semibold d-none" [ngClass]="showBreadCrumb ? 'mt-4' : ''"
                 *ngIf="breadcrumbs$ | async; let breadcrumbs">{{(breadcrumbs[breadcrumbs.length - 1]?.label)}}</h4>

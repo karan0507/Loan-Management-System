@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { truncateSync } from 'fs';
 import { AuthorizationPolicyComponent } from './authorization-policy/authorization-policy.component';
 import { DisbursementComponent } from './disbursement/disbursement.component';
 import { EscrowStatementComponent } from './escrow-statement/escrow-statement.component';
@@ -36,7 +37,11 @@ const routes: Routes = [
         component: AuthorizationPolicyComponent,
         data: {
           title: 'Authorization Policy',
-          parent: 'LMS'
+          parent: 'LMS',
+          globalCommonData:{
+            hideBranchFilter : true,
+            hidGlobalButton : true,
+            },
         }
       },
       {
