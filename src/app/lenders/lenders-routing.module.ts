@@ -10,7 +10,13 @@ const routes: Routes = [
     data: {
       title: 'Lenders List',
       parent: 'Lenders',
-      custom_url: 'lenders'
+      custom_url: 'lenders',
+      globalCommonData:{
+        hideBranchFilter : false,
+        hidGlobalButton : false,
+        btn_name: '+ Add Lenders',
+        btn_url:'/lenders/add-lender'
+        },
     }
   },
 
@@ -29,7 +35,11 @@ const routes: Routes = [
         data: {
           title: 'Add Lender',
           parent: 'Lenders',
-          custom_url: 'add-lender'
+          custom_url: 'add-lender',
+          globalCommonData: {
+            hideBranchFilter: true,
+            hidGlobalButton: true,
+          },
         }
       },
       {
@@ -38,7 +48,11 @@ const routes: Routes = [
         data: {
           title: 'Edit Lender',
           parent: 'Lenders',
-          custom_url: 'edit-lender'
+          custom_url: 'edit-lender',
+          globalCommonData: {
+            hideBranchFilter: true,
+            hidGlobalButton: true,
+          },
         }
       }
     ]

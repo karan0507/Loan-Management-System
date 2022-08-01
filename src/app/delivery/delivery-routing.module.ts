@@ -17,7 +17,13 @@ const routes: Routes = [
         component: PickUpComponent,
         data: {
           title: 'Pick Up',
-          parent: 'Delivery'
+          parent: 'Delivery',
+          globalCommonData:{
+            hideBranchFilter : true,
+            hidGlobalButton : false,
+            btn_name: '+ Schedule Pickup',
+            btn_url:'/delivery/pick-up/schedule-pickup'
+            },
         },
         children: []
       },
@@ -26,7 +32,13 @@ const routes: Routes = [
         component: DropComponent,
         data: {
           title: 'Drop',
-          parent: 'Delivery'
+          parent: 'Delivery',
+          globalCommonData:{
+            hideBranchFilter : true,
+            hidGlobalButton : false,
+            btn_name: '+ Schedule Drop',
+            btn_url:'/delivery/drop/schedule-drop'
+            },
         },
         children: []
       }
@@ -52,7 +64,11 @@ const routes: Routes = [
             data:{
               title:'View Pickup',
               parent:'Delivery',
-              custom_url:'view-pickup'
+              custom_url:'view-pickup',
+              globalCommonData:{
+                hideBranchFilter : true,
+                hidGlobalButton : true,
+                },
             },
             children:[]
           },
@@ -62,7 +78,11 @@ const routes: Routes = [
             data:{
               title:'Schedule Pickup',
               parent:'Delivery',
-              custom_url:'schedule-pickup'
+              custom_url:'schedule-pickup',
+              globalCommonData:{
+                hideBranchFilter : true,
+                hidGlobalButton : true,
+                },
             },
             children:[]
           },
@@ -75,7 +95,11 @@ const routes: Routes = [
         data: {
           title: 'Drop',
           parent: 'Delivery',
-          custom_url: 'delivery/drop'
+          custom_url: 'delivery/drop',
+          globalCommonData:{
+            hideBranchFilter : true,
+            hidGlobalButton : true,
+            },
         },
         children: []
       },
@@ -93,7 +117,11 @@ const routes: Routes = [
             data:{
               title:'View Drop',
               parent:'Delivery',
-              custom_url:'view-drop'
+              custom_url:'view-drop',
+              globalCommonData:{
+                hideBranchFilter : true,
+                hidGlobalButton : true,
+                },
             },
             children:[]
           },
@@ -103,7 +131,11 @@ const routes: Routes = [
             data:{
               title:'Schedule Drop',
               parent:'Delivery',
-              custom_url:'schedule-drop'
+              custom_url:'schedule-drop',
+              globalCommonData:{
+                hideBranchFilter : true,
+                hidGlobalButton : true,
+                },
             },
             children:[]
           },

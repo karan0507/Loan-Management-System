@@ -11,7 +11,13 @@ const routes: Routes = [
     data: {
       parent: 'Customer',
       title: 'Customers List',
-      custom_url: 'customer'
+      custom_url: 'customer',
+      globalCommonData:{
+        hideBranchFilter : false,
+        hidGlobalButton : false,
+        btn_name: '+ Add Customer',
+        btn_url:'/customer/add-customer'
+        },
     }
   },
   {
@@ -28,7 +34,11 @@ const routes: Routes = [
         data: {
           title:'Add Customer',
           parent:'Customer',
-          custom_url: 'add-customer'
+          custom_url: 'add-customer',
+          globalCommonData: {
+            hideBranchFilter: true,
+            hidGlobalButton: true,
+          },
         }
       },
       {
@@ -37,7 +47,11 @@ const routes: Routes = [
         data: {
           title:'Edit Customer',
           parent:'Customer',
-          custom_url: 'edit-customer'
+          custom_url: 'edit-customer',
+          globalCommonData: {
+            hideBranchFilter: true,
+            hidGlobalButton: true,
+          },
         }
       },
       {
@@ -46,7 +60,11 @@ const routes: Routes = [
         data: {
           title:'View Customer',
           parent:'Customer',
-          custom_url: 'view-customer'
+          custom_url: 'view-customer',
+          globalCommonData: {
+            hideBranchFilter: true,
+            hidGlobalButton: true,
+          },
         }
       }
     ]

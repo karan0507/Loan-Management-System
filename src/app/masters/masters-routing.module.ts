@@ -21,7 +21,13 @@ const routes: Routes = [
         component: EmployeesComponent,
         data: {
           title: 'Employees',
-          parent: 'Masters'
+          parent: 'Masters',
+          globalCommonData: {
+            hideBranchFilter: false,
+            hidGlobalButton: false,
+            btn_name: '+ Add Employee',
+            btn_url: '/masters/employee/add-employee'
+          },
         }
       },
       {
@@ -37,7 +43,13 @@ const routes: Routes = [
         component: BranchesComponent,
         data: {
           title: 'Branches',
-          parent: 'Masters'
+          parent: 'Masters',
+          globalCommonData: {
+            hideBranchFilter: false,
+            hidGlobalButton: false,
+            btn_name: '+ Add Branch',
+            btn_url: '/masters/branches/add-branch'
+          },
         }
       },
       {
@@ -45,13 +57,19 @@ const routes: Routes = [
         component: VaultsComponent,
         data: {
           title: 'Vaults',
-          parent: 'Masters'
+          parent: 'Masters',
+          globalCommonData: {
+            hideBranchFilter: false,
+            hidGlobalButton: false,
+            btn_name: '+ Add Vault',
+            btn_url: '/masters/vaults/add-vault'
+          },
         }
       }
     ]
   },
 
-  
+
   {
     path: '',
     data: {
@@ -65,14 +83,18 @@ const routes: Routes = [
           parent: 'Masters',
           custom_url: 'masters/employee'
         },
-        children:[
+        children: [
           {
             path: 'add-employee',
             component: AddEmployeComponent,
             data: {
               title: 'Add Employee',
               parent: 'Masters',
-              custom_url: 'add-employee'
+              custom_url: 'add-employee',
+              globalCommonData: {
+                hideBranchFilter: true,
+                hidGlobalButton: true,
+              },
             }
           },
           {
@@ -81,7 +103,11 @@ const routes: Routes = [
             data: {
               title: 'Edit Employee',
               parent: 'Masters',
-              custom_url: 'edit-employee'
+              custom_url: 'edit-employee',
+              globalCommonData: {
+                hideBranchFilter: true,
+                hidGlobalButton: true,
+              },
             }
           },
         ]
@@ -93,14 +119,18 @@ const routes: Routes = [
           parent: 'Masters',
           custom_url: 'masters/branches'
         },
-        children:[
+        children: [
           {
             path: 'add-branch',
             component: AddBranchComponent,
             data: {
               title: 'Add Branch',
               parent: 'Masters',
-              custom_url: 'add-branch'
+              custom_url: 'add-branch',
+              globalCommonData: {
+                hideBranchFilter: true,
+                hidGlobalButton: true,
+              },
             }
           },
           {
@@ -109,7 +139,11 @@ const routes: Routes = [
             data: {
               title: 'Edit Branch',
               parent: 'Masters',
-              custom_url: 'edit-branch'
+              custom_url: 'edit-branch',
+              globalCommonData: {
+                hideBranchFilter: true,
+                hidGlobalButton: true,
+              },
             }
           },
         ]
@@ -121,14 +155,18 @@ const routes: Routes = [
           parent: 'Masters',
           custom_url: 'masters/vaults'
         },
-        children:[
+        children: [
           {
             path: 'add-vault',
             component: AddVaultComponent,
             data: {
               title: 'Add Vault',
               parent: 'Masters',
-              custom_url: 'add-vault'
+              custom_url: 'add-vault',
+              globalCommonData: {
+                hideBranchFilter: true,
+                hidGlobalButton: true,
+              },
             }
           },
           {
@@ -137,7 +175,11 @@ const routes: Routes = [
             data: {
               title: 'Edit Vault',
               parent: 'Masters',
-              custom_url: 'edit-vault'
+              custom_url: 'edit-vault',
+              globalCommonData: {
+                hideBranchFilter: true,
+                hidGlobalButton: true,
+              },
             }
           },
           {
@@ -146,14 +188,18 @@ const routes: Routes = [
             data: {
               title: 'View Collaterals',
               parent: 'Masters',
-              custom_url: 'view-collaterals'
+              custom_url: 'view-collaterals',
+              globalCommonData: {
+                hideBranchFilter: true,
+                hidGlobalButton: true,
+              },
             }
           },
         ]
       },
     ]
   }
-  
+
 ];
 
 @NgModule({
