@@ -96,7 +96,7 @@
                 </div>
             </section>
             <section *ngIf="tab?.name == 'Firm Details' || tab?.name == 'Dashboard'">
-                <nz-page-header class="acc-bg-light" [nzTitle]="firmDetails">
+                <nz-page-header class="header_bg_dark" [nzTitle]="firmDetails">
                     <ng-template #firmDetails>
                         <div class="d-flex px-3">
                             <i nz-icon nzType="idcard" class="mr-3 align-self-center" nzTheme="outline"></i>
@@ -133,7 +133,7 @@
                     </div>
                 </nz-card>
                 <!-- Contact Details -->
-                <nz-page-header class="acc-bg-light" [nzTitle]="contactDetails">
+                <nz-page-header class="header_bg_dark" [nzTitle]="contactDetails">
                     <ng-template #contactDetails>
                         <div class="d-flex px-3">
                             <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i>
@@ -161,7 +161,7 @@
                 </nz-card>
 
                 <!-- Credit Details -->
-                <nz-page-header class="acc-bg-light" [nzTitle]="creditDetails">
+                <nz-page-header class="header_bg_dark" [nzTitle]="creditDetails">
                     <ng-template #creditDetails>
                         <div class="d-flex px-3">
                             <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i>
@@ -192,7 +192,7 @@
                     </div>
                 </nz-card>
 
-                <nz-page-header class="acc-bg-light" [nzTitle]="bankDetails">
+                <nz-page-header class="header_bg_dark" [nzTitle]="bankDetails">
                     <ng-template #bankDetails>
                         <div class="d-flex px-3">
                             <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i>
@@ -223,7 +223,7 @@
                     </div>
                 </nz-card>
 
-                <nz-page-header class="acc-bg-light" [nzTitle]="docDetails">
+                <nz-page-header class="header_bg_dark" [nzTitle]="docDetails">
                     <ng-template #docDetails>
                         <div class="d-flex px-3">
                             <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i>
@@ -239,7 +239,7 @@
                     </div>
                 </nz-card>
 
-                <nz-page-header class="w-100 acc-bg-light" [nzTitle]="appStatus">
+                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="appStatus">
                     <ng-template #appStatus>
                         <div class="d-flex px-3">
                             <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i>
@@ -254,7 +254,7 @@
                 </nz-card>
             </section>
             <section *ngIf="tab?.name == 'Authorized Users' || tab?.name == 'Dashboard'">
-                <nz-page-header class="w-100 acc-bg-light" [nzTitle]="authUsers">
+                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="authUsers">
                     <nz-page-header-extra>
                         <button nz-button nzSize="small" nzType="primary" [routerLink]="['/distributors/add-auth-user']"
                             class=" float-right text-white border-0">+ Add User</button>
@@ -324,7 +324,7 @@
             </section>
             <!-- Customer Section -->
             <section *ngIf="tab?.name == 'Customers' || tab?.name == 'Dashboard'">
-                <nz-page-header class="w-100 acc-bg-light" [nzTitle]="custDetails">
+                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="custDetails">
                     <ng-template #custDetails>
                         <div class="d-flex justify-content-between px-3">
                             <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
@@ -417,7 +417,7 @@
 
             <!-- Loans Section -->
             <section *ngIf="tab?.name == 'Loans' || tab?.name == 'Dashboard'">
-                <nz-page-header class="w-100 acc-bg-light" [nzTitle]="loanDetails">
+                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="loanDetails">
                     <ng-template #loanDetails>
                         <div class="d-flex justify-content-between px-3">
                             <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
@@ -512,7 +512,7 @@
 
             <!-- Collaterals Section -->
             <section *ngIf="tab?.name == 'Collaterals' || tab?.name == 'Dashboard'">
-                <nz-page-header class="w-100 acc-bg-light" [nzTitle]="collateralDetails">
+                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="collateralDetails">
                     <ng-template #collateralDetails>
                         <div class="d-flex justify-content-between px-3">
                             <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->

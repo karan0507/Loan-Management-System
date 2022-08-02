@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { HttpService } from 'src/app/shared/services/http.service';
 
@@ -14,9 +14,24 @@ export class AddEditDistributorComponent implements OnInit {
   firmType: []
   loadBtn: boolean = false;
   states: []
-  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router) { }
+
+  // Edit Distributors Vars
+  currentDistributorID:any
+  isEdit : boolean = false;
+  currentDistributorDetials
+  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
+    private ac_route: ActivatedRoute) { }
 
   ngOnInit(): void {
+
+this.ac_route.queryParams.subscribe((res: any)=>{
+  if(res['id']){
+this.currentDistributorID = res['id']
+this.isEdit = true;
+this.getDistributorsDetaisl()
+  }
+})
+
     this.distributorForm = this.fb.group({
       firmname: [null, [Validators.required]],
       firm_type: [null, [Validators.required]],
@@ -25,6 +40,7 @@ export class AddEditDistributorComponent implements OnInit {
       city: [null, [Validators.required]],
       state: [null, [Validators.required]],
       pincode: [null, [Validators.required]],
+      acc_name:[null, [Validators.required]],
       bank_name: [null, [Validators.required]],
       ac_number: [null, [Validators.required]],
       ifsc_code: [null, [Validators.required]],
@@ -46,6 +62,7 @@ export class AddEditDistributorComponent implements OnInit {
     data.append('city', this.distributorForm.get('city').value);
     data.append('state', this.distributorForm.get('state').value);
     data.append('pincode', this.distributorForm.get('pincode').value);
+    data.append('acc_name', this.distributorForm.get('pincode').value);
     data.append('bank_name', this.distributorForm.get('bank_name').value);
     data.append('account_number', this.distributorForm.get('ac_number').value);
     data.append('ifsc', this.distributorForm.get('ifsc_code').value);
@@ -76,6 +93,26 @@ export class AddEditDistributorComponent implements OnInit {
         this.states = res?.data
       } else {
         this.message.error(res?.message)
+      }
+    })
+  }
+
+  getDistributorsDetaisl(){
+    this.http.getDistributorsDetails(this.currentDistributorID).subscribe((res:any)=>{
+      if(res?.success){
+        this.currentDistributorDetials  = res?.data  
+        this.distributorForm.get('firm_name').patchValue(this.currentDistributorDetials?.firstname)
+        this.distributorForm.get('firm_type').patchValue(this.currentDistributorDetials?.firstname)
+        this.distributorForm.get('address_line_1').patchValue(this.currentDistributorDetials?.firstname)
+        this.distributorForm.get('address_line_2').patchValue(this.currentDistributorDetials?.firstname)
+        this.distributorForm.get('city').patchValue(this.currentDistributorDetials?.firstname)
+        this.distributorForm.get('state').patchValue(this.currentDistributorDetials?.firstname)
+        this.distributorForm.get('pincode').patchValue(this.currentDistributorDetials?.firstname)
+        this.distributorForm.get('acc_name').patchValue(this.currentDistributorDetials?.firstname)
+        this.distributorForm.get('bank_name').patchValue(this.currentDistributorDetials?.firstname)
+        this.distributorForm.get('account_number').patchValue(this.currentDistributorDetials?.firstname)
+        this.distributorForm.get('ifsc').patchValue(this.currentDistributorDetials?.firstname)
+        this.distributorForm.get('branch').patchValue(this.currentDistributorDetials?.firstname)
       }
     })
   }

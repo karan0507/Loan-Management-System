@@ -12,7 +12,13 @@ const routes: Routes = [
     data: {
       parent: 'Distributors',
       title: 'Distributors List',
-      custom_url: 'distributors'
+      custom_url: 'distributors',
+      globalCommonData:{
+        hideBranchFilter : false,
+        hidGlobalButton : false,
+        btn_name: '+ Add Distributor',
+        btn_url:'distributors/add-distributor'
+        },
     }
   },
   {
@@ -29,7 +35,14 @@ const routes: Routes = [
         data: {
           title: 'Add Distributors',
           parent: 'Distributors',
-          custom_url: 'add-distributor'
+          custom_url: 'add-distributor',
+          globalCommonData:{
+          hideBranchFilter : true,
+          hidGlobalButton : true,
+          btn_name: '+ Add Distributor',
+          btn_url:'add-distributor'
+          },
+
         }
       },
       {
@@ -38,7 +51,9 @@ const routes: Routes = [
         data: {
           title: 'Edit Distributors',
           parent: 'Distributors',
-          custom_url: 'edit-distributor'
+          custom_url: 'edit-distributor',
+          hideBranchFilter : true,
+          hidGlobalButton : true
         }
       },
       {

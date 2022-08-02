@@ -1,7 +1,7 @@
-<div class="header_breadcrumb_section justify-content-md-end">
+<!-- <div class="header_breadcrumb_section justify-content-md-end">
     <button nz-button nzType="primary" [routerLink]="['add-customer']" class=" text-white border-0">+ Add
         Customer</button>
-</div>
+</div> -->
 <nz-card>
     <div class="row mb-3">
         <div class="col-md-4">
@@ -119,7 +119,7 @@
                     </tr>
                     <tr [nzExpand]="expandSet.has(data.id)">
                         <div class="justify-content-center">
-                            <nz-page-header class="site-page-header acc-bg-light" [nzTitle]="personalDetail">
+                            <nz-page-header class="site-page-header header_bg_dark" [nzTitle]="personalDetail">
                             </nz-page-header>
                             <nz-card class="mb-md-0 border"
                                 [nzLoading]="_currentId == data.id ? api_call_loader['accordian'] : null">
@@ -171,7 +171,7 @@
                             </ng-template>
                         </div>
                         <div class="my-3">
-                            <nz-page-header class="site-page-header acc-bg-light" [nzTitle]="empHeader">
+                            <nz-page-header class="site-page-header header_bg_dark" [nzTitle]="empHeader">
                             </nz-page-header>
                             <nz-card class="mb-md-0 border"
                                 [nzLoading]="_currentId == data.id ? api_call_loader['accordian'] : null">
@@ -212,7 +212,7 @@
 
                         <!-- KYC Details -->
                         <div class="my-3">
-                            <nz-page-header class="site-page-header acc-bg-light" [nzTitle]="kycDetails">
+                            <nz-page-header class="site-page-header header_bg_dark" [nzTitle]="kycDetails">
                             </nz-page-header>
                             <nz-card class="mb-md-0 border"
                                 [nzLoading]="_currentId == data.id ? api_call_loader['accordian'] : null">
@@ -253,7 +253,7 @@
 
                         <!-- Aadhar Address -->
                         <div class="my-3">
-                            <nz-page-header class="site-page-header acc-bg-light" [nzTitle]="aadharAddress">
+                            <nz-page-header class="site-page-header header_bg_dark" [nzTitle]="aadharAddress">
                             </nz-page-header>
                             <nz-card class="mb-md-0 border"
                                 [nzLoading]="_currentId == data.id ? api_call_loader['accordian'] : null">
@@ -351,7 +351,7 @@
 
                         <!-- API Response -->
                         <div class="my-3">
-                            <nz-page-header class="site-page-header acc-bg-light" [nzTitle]="response">
+                            <nz-page-header class="site-page-header header_bg_dark" [nzTitle]="response">
                             </nz-page-header>
                             <nz-card class="mb-md-0 border"
                                 [nzLoading]="_currentId == data.id ? api_call_loader['accordian'] : null">

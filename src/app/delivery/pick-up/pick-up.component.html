@@ -1,7 +1,7 @@
-<div class="breadcrumbutton">
+<!-- <div class="breadcrumbutton">
     <button nz-button nzType="primary" [routerLink]="['schedule-pickup']" class="ml-auto  text-white">+ Schedule
         Pickup</button>
-</div>
+</div> -->
 <nz-card>
     <div class="row mb-3">
         <div class="col-md-3">
@@ -93,6 +93,12 @@
                                     <li nz-menu-item [routerLink]="['view-pickup']">
                                         <span class="m-l-5">View</span>
                                     </li>
+                                    <li nz-menu-item>
+                                        <span class="m-l-5">Edit</span>
+                                    </li>
+                                    <li nz-menu-item >
+                                        <span class="m-l-5">Delete</span>
+                                    </li>
                                     <li nz-menu-item (click)="isModalOpen = true; isCheckPakage = true">
                                         <span class="m-l-5">Check Package</span>
                                     </li>
@@ -102,7 +108,7 @@
                     </tr>
                     <tr [nzExpand]="expandSet.has(data.id)">
                         <div class="justify-content-center">
-                            <nz-page-header class="site-page-header acc-bg-light" [nzTitle]="personalDetail">
+                            <nz-page-header class="site-page-header header_bg_dark" [nzTitle]="personalDetail">
                             </nz-page-header>
                             <nz-card class="mb-md-0 border"
                                 [nzLoading]="_currentId == data.id ? api_call_loader['accordian'] : null">
@@ -182,7 +188,7 @@
             <d-flex><h4 class="font-weight-semibold mb-3">
                 Collateral Check-in
             </h4></d-flex>
-            <nz-page-header class="site-page-header acc-bg-light w-100" [nzTitle]="chekPage">
+            <nz-page-header class="site-page-header header_bg_dark w-100" [nzTitle]="chekPage">
             </nz-page-header>
             <ng-template #chekPage>
                 <h5>Received Collaterals</h5>

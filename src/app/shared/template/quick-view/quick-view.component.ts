@@ -29,7 +29,6 @@ export class QuickViewComponent {
 
     ngOnInit(): void {
         this.globalFunction.globalUserData.subscribe(res => {
-            console.log(res);
             this.profileDetails[0].data = res?.user_details?.first_name;
             this.profileDetails[1].data = res?.user_details?.last_name;
             this.profileDetails[2].data = res?.user_details?.first_name;

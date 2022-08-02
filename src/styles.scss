@@ -3,6 +3,9 @@
 @import url('../node_modules/@fortawesome/fontawesome-free/css/all.min.css');
 @import './assets/scss/app.scss';
 
+.ant-menu{
+    position : relative;
+}
 .common-layout .page-container .main-content {
     min-height: unset !important;
 }
@@ -14,12 +17,12 @@
 // //     align-items: center !important;
 // // }
 
-// // .totalCount {
-// //     .ant-pagination-total-text {
-// //       margin-inline-end: auto;
-// //     }
-// //   }
-
+.totalCount {
+    .ant-pagination-total-text {
+      margin-inline-end: auto;
+    }
+  }
+  
 .bg-light-gray {
     background: #F9F9F9;
 }
@@ -32,8 +35,9 @@
     }
 }
 
-.acc-bg-light {
-    background-color: #FFEAB2 !important;
+.header_bg_dark {
+    background-color: #267874 !important;
+    color: #ffff;
     border-radius: 8px 8px 0 0;
     text-align: center;
     width: 25%;
@@ -123,7 +127,7 @@
 }
 
 .ant-carousel .slick-dots-bottom {
-    bottom: 150px;
+    // bottom: 50px;
 }
 
 .slick-dots {
