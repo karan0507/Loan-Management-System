@@ -77,10 +77,10 @@ export class DistributorsComponent implements OnInit {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
       data['page'] = this.page
-      data['size'] = this.globalPageSize
+      data['limit'] = this.globalPageSize
     } else {
       data['page'] = this.page
-      data['size'] = this.globalPageSize
+      data['limit'] = this.globalPageSize
     }
     if (this.globalDateRangeFilterData) {
       moment()
