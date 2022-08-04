@@ -20,8 +20,8 @@
                 </button>
             </div>
             <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
-                <nz-range-picker style="min-width: 10rem;" [(ngModel)]="globalDateRangeFilterData"
-                    (ngModelChange)="getDistributorsList()" class="mx-3"></nz-range-picker>
+                <nz-range-picker style="min-width: 10rem;" [(ngModel)]="globalDateRangeFilterData" [nzDisabledDate]="disabledDate"
+                    (ngModelChange)="getDistributorsList()" [(ngModel)]="globalDateRangeFilterData" class="mx-3"></nz-range-picker>
                 <nz-select class="mb-2" style="min-width: 10rem;" [(ngModel)]="status" nzAllowClear
                     (ngModelChange)="getDistributorsList()" nzPlaceHolder="Filter By Status">
                     <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
@@ -65,13 +65,13 @@
                         <td nzRight>
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
-                                    [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
+                                    [nzTrigger]="'click'"  [nzPlacement]="'bottomRight'"
                                     [nzDropdownMenu]="latestUploadDropDown">
                                     <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item [routerLink]="['view-distributor']">
+                                        <li nz-menu-item [routerLink]="['view-distributor']" [queryParams]="{id:data.id}">
                                             <span class="m-l-5">View</span>
                                         </li>
                                         <li nz-menu-item [routerLink]="['edit-distributor']" [queryParams]="{id:data.id}">
@@ -84,7 +84,8 @@
                                     <span class="m-l-5">Active</span>
                                 </li> -->
                                         <li nz-menu-item (click)="isModalOpen = true; isAuthorizeUser = true">
-                                            <span class="m-l-5">Inactive</span>
+                                        <span class="font-size-12 mr-2">Inactive</span> <nz-switch [ngModel]="getSwitchValue(data)"></nz-switch>
+                                        <span class="font-size-12 ml-2">Active</span> 
                                         </li>
                                         <!-- <li nz-menu-item>
                                     <span class="m-l-5">Firm Verification</span>
@@ -121,13 +122,13 @@
         <section *ngIf="isAuthorizeUser">
             <div class="d-flex flex-column justify-content-center">
                 <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-                <h3 class="text-center my-3">This action will deactivate this account</h3>
-                <p class="text-center">If required, you can activate this account after 15 days</p>
+                <h3 class="text-center my-3">This action will <span *ngIf="switchValue">Deactivate</span> <span *ngIf="!switchValue">Activate</span> this account</h3>
+                <p class="text-center">If required, you can <span *ngIf="switchValue">Activate</span> <span *ngIf="!switchValue">Deactivate</span> this account after 15 days</p>
                 <h6 class="text-center my-3">Are you sure?</h6>
                 <div class="d-flex justify-content-center">
                     <button nz-button class="text-black border-dark" (click)="handleCancel()" nzType="default"
                         nzGhost>Cancel</button>
-                    <button nz-button nzType="primary" class="ml-3 px-5">Ok</button>
+                    <button nz-button  (click)="actionMethods(currentDistributorsDetail,'ac_dc')" nzType="primary" class="ml-3 px-5">Ok</button>
 
                 </div>
             </div>
@@ -141,7 +142,7 @@
                 <div class="d-flex justify-content-center">
                     <button nz-button class="text-black border-dark" (click)="handleCancel()" nzType="default"
                         nzGhost>Cancel</button>
-                    <button nz-button nzType="primary" (click)="actionMethods(currentDistributorsDetail, 'delete')" class="ml-3 px-5">Ok</button>
+                    <button nz-button nzType="primary" [nzLoading]="api_call_loader['button']" (click)="actionMethods(currentDistributorsDetail, 'delete')" class="ml-3 px-5">Ok</button>
 
                 </div>
             </div>

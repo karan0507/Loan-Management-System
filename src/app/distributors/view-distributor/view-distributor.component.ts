@@ -1,4 +1,9 @@
 import { Component, OnInit } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
+import { ActivatedRoute } from '@angular/router';
+import { NzUploadFile } from 'ng-zorro-antd/upload';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
+import { HttpService } from 'src/app/shared/services/http.service';
 import { ThemeConstantService } from 'src/app/shared/services/theme-constant.service';
 
 @Component({
@@ -128,9 +133,9 @@ export class ViewDistributorComponent implements OnInit {
 
 
     // Collateral Data Vars
-    collateralSearchValue : any
-    collateralDateValue : any
-    collateralFilterValue : any
+    collateralSearchValue: any
+    collateralDateValue: any
+    collateralFilterValue: any
     collateralDataList: any = [
         {
             "name": "Vansh Mehta",
@@ -171,18 +176,55 @@ export class ViewDistributorComponent implements OnInit {
     ]
 
     paymentOpt: any = 'today'
+    _currDistributorId: any
+
     // Modal Actions
     isModalOpen: boolean = false
     isDeleteUser: boolean = false
     isInActiveUser: boolean = false
-    constructor(private colorConfig: ThemeConstantService) { }
+
+    isAgreementView: boolean = false
+    isAgreementUpload: boolean = false
+    _curragreementData: any;
+    noDataMessage: any
+
+    // File Upload:
+    fileList: NzUploadFile[] = [];
+    constructor(private colorConfig: ThemeConstantService, public http: HttpService, private ac_route: ActivatedRoute,
+        private sanitize: DomSanitizer, public global: GlobalServicesService) { }
 
     ngOnInit(): void {
+        this.ac_route.queryParams.subscribe((params: any) => {
+            if (params['id']) {
+                this._currDistributorId = params['id']
+            }
+        })
     }
 
     handleCancel() {
         this.isDeleteUser = false;
         this.isModalOpen = false;
         this.isInActiveUser = false
+        this.isAgreementUpload = false;
+        this.isAgreementView = false;
+        this._curragreementData = null;
     }
+
+    getAgreement() {
+        this.http.getDistributorAgreement(this._currDistributorId).subscribe((res: any) => {
+            if (res?.success) {
+                if (res?.data) {
+                    this._curragreementData = res?.data
+                    this._curragreementData['agreement'] = this.sanitize.bypassSecurityTrustResourceUrl(res?.data?.agreement)
+                }
+            } else {
+                this.noDataMessage = res?.message
+            }
+        })
+    }
+
+    beforeUpload = (file: NzUploadFile): boolean => {
+        this.fileList = this.fileList.concat(file);
+        return false;
+    };
 }

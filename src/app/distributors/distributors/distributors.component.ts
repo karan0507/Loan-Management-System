@@ -3,6 +3,7 @@ import { NzMessageService } from 'ng-zorro-antd/message';
 import { HttpService } from 'src/app/shared/services/http.service';
 import * as moment from 'moment';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
+import { differenceInCalendarDays } from 'date-fns/esm';
 
 @Component({
   selector: 'app-distributors',
@@ -28,8 +29,8 @@ export class DistributorsComponent implements OnInit {
   globalBranchData: any;
   status: any;
   globalDateRangeFilterData: any = ''
-
-  currentDistributorsDetail:any
+  switchValue: boolean = false;
+  currentDistributorsDetail: any
   authorizedUserData: any = [
     {
       "userId": "rirani",
@@ -43,6 +44,22 @@ export class DistributorsComponent implements OnInit {
       "emailAddress": "romin.k.irani@gmail.com"
     },
   ]
+
+  disabledDate = (current: Date): boolean =>
+    // Can not select days before today and today
+    differenceInCalendarDays(current, new Date()) > 0;
+  customRanges = {
+    Today: [new Date(), new Date()],
+    'Last 7 days': [new Date().setDate(new Date().getDate() - 7), new Date()],
+    'This Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1), new Date()],
+    'Last Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 1), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'Last 3 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 3), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'Last 6 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 6), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'This Year': [new Date(new Date().getFullYear(), 0, 1), new Date()],
+    // 'Last Year': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 12), new Date(new Date().getFullYear(), new Date().getMonth(), 1)],
+    'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
+    // d.setMonth(d.getMonth() - 3);
+  };
 
   constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
 
@@ -83,7 +100,6 @@ export class DistributorsComponent implements OnInit {
       data['limit'] = this.globalPageSize
     }
     if (this.globalDateRangeFilterData) {
-      moment()
       data['start_date'] = moment(this.globalDateRangeFilterData[0]).format("YYYY-MM-DD")
       data['end_date'] = moment(this.globalDateRangeFilterData[1]).format("YYYY-MM-DD")
     }
@@ -102,10 +118,48 @@ export class DistributorsComponent implements OnInit {
     })
   }
 
-  actionMethods(data, type?){
+  actionMethods(data, type?) {
+    if (type == 'delete') {
+      this.api_call_loader['button'] = true
+      this.http.deleteDistributor(data?.id).subscribe((res: any) => {
+        if (res?.success) {
+          this.message.success(res?.message);
+          this.api_call_loader['button'] = false
+          this.isModalOpen = false  
+          this.currentDistributorsDetail = null
+          this.getDistributorsList()
+        } else {
+          this.message.error(res?.message)
+          this.api_call_loader['button'] = false
+          this.isModalOpen = false
+        }
+      })
 
+    }else if(type == 'ac_dc'){
+      this.api_call_loader['button'] = true;
+      console.log(this.currentDistributorsDetail);
+      
+      this.http.activeInActiveDistributor(this.currentDistributorsDetail?.id).subscribe((res:any)=>{
+        if(res?.success){
+          this.message.success(res?.message);
+          this.isModalOpen = false;
+          this.currentDistributorsDetail = null
+          this.getDistributorsList();
+        }
+      })
+    }
   }
 
+  getSwitchValue(data) {
+    if (data?.status == 'Inactive') {
+      this.switchValue = false;
+    } else if (data?.status == 'Active') {
+      this.switchValue = true
+    }
+    this.currentDistributorsDetail = data
+    return this.switchValue
+  }
+  
   resetFilters() {
     this.searchValue = null;
     this.globalDateRangeFilterData = null;

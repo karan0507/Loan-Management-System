@@ -1,4 +1,6 @@
 import { Injectable } from '@angular/core';
+import * as FileSaver from 'file-saver';
+import { NzMessageService } from 'ng-zorro-antd/message';
 import { ReplaySubject } from 'rxjs';
 
 @Injectable({
@@ -8,9 +10,9 @@ export class GlobalServicesService {
       public globalUserData = new ReplaySubject<any>();
       public globalBranchData = new ReplaySubject<any>()
 
-      constructor() { }
+      constructor(private message: NzMessageService) { }
 
-  public  amountFromatterFinction(value) {
+      public amountFromatterFinction(value) {
             var val: any
             val = Math.abs(value)
             if (val >= 10000000) {
@@ -33,6 +35,24 @@ export class GlobalServicesService {
 
       setBranchDetails(data) {
             this.globalBranchData.next(data)
+      }
+
+      exportMasterSectionModuleImg(res, section, file_formate) {
+            var data = new Blob([res], { type: 'text/plain;charset=utf-8' });
+            const generateloader = this.message.loading('Generating File..', { nzDuration: 0 }).messageId;
+           
+            FileSaver.saveAs(data, (section + '.' + file_formate));
+            this.message.success('File Downloaded');
+            this.message.remove(generateloader);
+      }
+
+      exportMasterSectionModule(res, section, file_formate?) {
+            const pdfBlob = new Blob([res], { type: "application/pdf" })
+            const blob = new Blob([res], {type: 'application/pdf'});
+            const link = document.createElement('a');
+            link.download = section + '.pdf';
+            link.href = URL.createObjectURL(blob);
+            link.click();
       }
 
 }
