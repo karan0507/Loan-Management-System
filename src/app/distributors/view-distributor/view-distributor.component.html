@@ -16,7 +16,7 @@
                                     *ngIf="i == 0 || i == 1">₹</span>{{item?.value}}
                             </h3>
                             <div class="w-100" *ngIf="i == 0">
-                                <nz-progress [nzStrokeColor]="'black'" nzStrokeLinecap="square"
+                                <nz-progress  nzStrokeLinecap="square"
                                     [nzPercent]="item?.value / 1000"></nz-progress>
                             </div>
                             <!-- <div class="my-3 w-100" style="position: absolute; bottom:0">
@@ -99,8 +99,8 @@
                 <nz-page-header class="header_bg_dark" [nzTitle]="firmDetails">
                     <ng-template #firmDetails>
                         <div class="d-flex px-3">
-                            <i nz-icon nzType="idcard" class="mr-3 align-self-center" nzTheme="outline"></i>
-                            <h6 class="mb-0 align-self-center font-weight-semmibold">
+                            <i nz-icon nzType="idcard" class="mr-3 align-self-center text-white" nzTheme="outline"></i>
+                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
                                 Firm Details
                             </h6>
                         </div>
@@ -136,8 +136,8 @@
                 <nz-page-header class="header_bg_dark" [nzTitle]="contactDetails">
                     <ng-template #contactDetails>
                         <div class="d-flex px-3">
-                            <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i>
-                            <h6 class="mb-0 align-self-center font-weight-semmibold">
+                            <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
                                 Contact Details
                             </h6>
                         </div>
@@ -164,8 +164,8 @@
                 <nz-page-header class="header_bg_dark" [nzTitle]="creditDetails">
                     <ng-template #creditDetails>
                         <div class="d-flex px-3">
-                            <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i>
-                            <h6 class="mb-0 align-self-center font-weight-semmibold">
+                            <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
                                 Credit Details
                             </h6>
                         </div>
@@ -195,8 +195,8 @@
                 <nz-page-header class="header_bg_dark" [nzTitle]="bankDetails">
                     <ng-template #bankDetails>
                         <div class="d-flex px-3">
-                            <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i>
-                            <h6 class="mb-0 align-self-center font-weight-semmibold">
+                            <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
                                 Bank Details
                             </h6>
                         </div>
@@ -226,8 +226,8 @@
                 <nz-page-header class="header_bg_dark" [nzTitle]="docDetails">
                     <ng-template #docDetails>
                         <div class="d-flex px-3">
-                            <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i>
-                            <h6 class="mb-0 align-self-center font-weight-semmibold">
+                            <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
                                 Document Details
                             </h6>
                         </div>
@@ -242,8 +242,8 @@
                 <nz-page-header class="w-100 header_bg_dark" [nzTitle]="appStatus">
                     <ng-template #appStatus>
                         <div class="d-flex px-3">
-                            <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i>
-                            <h6 class="mb-0 align-self-center font-weight-semmibold">
+                            <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
                                 Application Status
                             </h6>
                         </div>
@@ -262,7 +262,7 @@
                     <ng-template #authUsers>
                         <div class="d-flex justify-content-between px-3">
                             <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
-                            <h6 class="mb-0 align-self-center font-weight-semmibold">
+                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
                                 Authorized Users
                             </h6>
                         </div>
@@ -328,7 +328,7 @@
                     <ng-template #custDetails>
                         <div class="d-flex justify-content-between px-3">
                             <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
-                            <h6 class="mb-0 align-self-center font-weight-semmibold">
+                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
                                 Customer Details
                             </h6>
                         </div>
@@ -351,10 +351,10 @@
                         <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
                             <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="custDateValue">
                             </nz-range-picker>
-                            <nz-select class="mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By "
+                            <nz-select class="mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Status"
                                 [(ngModel)]="custFilterValue">
-                                <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
-                                <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
+                                <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
+                                <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
                             </nz-select>
                         </div>
                     </div>
@@ -421,7 +421,7 @@
                     <ng-template #loanDetails>
                         <div class="d-flex justify-content-between px-3">
                             <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
-                            <h6 class="mb-0 align-self-center font-weight-semmibold">
+                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
                                 Loans
                             </h6>
                         </div>
@@ -444,10 +444,10 @@
                         <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
                             <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="loanDateValue">
                             </nz-range-picker>
-                            <nz-select class="mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By "
+                            <nz-select class="mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Status"
                                 [(ngModel)]="loanFilterValue">
-                                <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
-                                <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
+                                <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
+                                <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
                             </nz-select>
                         </div>
                     </div>
@@ -516,7 +516,7 @@
                     <ng-template #collateralDetails>
                         <div class="d-flex justify-content-between px-3">
                             <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
-                            <h6 class="mb-0 align-self-center font-weight-semmibold">
+                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
                                 Collaterals
                             </h6>
                         </div>
@@ -540,10 +540,10 @@
                         <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
                             <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="collateralDateValue">
                             </nz-range-picker>
-                            <nz-select class="mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By "
+                            <nz-select class="mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Status"
                                 [(ngModel)]="collateralFilterValue">
-                                <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
-                                <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
+                                <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
+                                <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
                             </nz-select>
                         </div>
                     </div>
@@ -690,6 +690,6 @@
     <ng-template #footer>
         <button nz-button nzType="primary" class=" text-white border-0"
             (click)="global.exportMasterSectionModuleImg(_curragreementData?.agreement, 'Dist_Agreement', 'jpg')">
-            <i nz-icon nzType="download" nzTheme="outline" class="mr-2"></i> Download</button>
+            <i nz-icon nzType="download" [diasbled]="!_curragreementData ? true : false" nzTheme="outline" class="mr-2"></i> Download</button>
     </ng-template>
 </section>

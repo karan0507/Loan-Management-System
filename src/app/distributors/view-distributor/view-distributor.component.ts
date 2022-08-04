@@ -16,7 +16,7 @@ export class ViewDistributorComponent implements OnInit {
     themeColors = this.colorConfig.get().colors;
 
     stackedAreaChartData: Array<any> = [
-        { data: [28, 48, 40, 55, 86, 55, 90, 28, 48, 40, 55, 86, 55], label: '' }
+        { data: [282131, 211455,325686, 483121, 401221, 572675, 956520, 574328, 48778, 47870, 55790, 80896, 589895], label: '' }
     ];
 
     currentstackedAreaChartLabelsIdx = 2;
@@ -61,7 +61,6 @@ export class ViewDistributorComponent implements OnInit {
                     }
                 },
                 ticks: {
-                    max: 100,
                     stepSize: 20,
                     display: true,
                     beginAtZero: true,

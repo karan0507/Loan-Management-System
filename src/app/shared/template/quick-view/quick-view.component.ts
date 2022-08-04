@@ -17,7 +17,7 @@ export class QuickViewComponent {
         { label: 'Last Name', data: '' },
         { label: 'Registered as', data: '' },
         { label: 'Mobile no.', data: '' },
-        { label: 'Email', data: '' }
+        { label: 'Email-ID', data: '' }
     ]
     _apiCallLoader : boolean = false
     selectedHeaderColor: string;

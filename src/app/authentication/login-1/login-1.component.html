@@ -17,8 +17,9 @@
                     <div class="col-md-9 col-lg-9 col-xl-8 mx-auto">
                         <nz-card class="shadow p-3 mb-5 bg-white rounded">
                             <div class="d-flex justify-content-start mb-5 p-b-10">
-                                <h4 *ngIf="is_forget" class="rounded-pill bg-white w-40 h-40">
-                                <img  (click)="is_forget = false" class=" w-100 h-100" role="button" src="../../../assets/images/logo/OnlyText.svg" alt="">
+                                <h4 *ngIf="is_forget" class="d-flex rounded-pill bg-white w-40 h-40">
+                                    <i nz-icon nzType="arrow-left" role="button" nzTheme="outline" class="mr-4 font-size-20" (click)="is_forget = false"></i>
+                                <img   class=" w-100 h-100"  src="../../../assets/images/logo/OnlyText.svg" alt="">
                                 </h4>
                                 <h4 *ngIf="!is_forget" class="rounded-pill bg-white w-40 h-40">
                                     <img class=" w-100 h-100" role="button" src="../../../assets/images/logo/OnlyText.svg" alt="">

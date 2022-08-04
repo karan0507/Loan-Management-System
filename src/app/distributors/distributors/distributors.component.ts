@@ -151,6 +151,8 @@ export class DistributorsComponent implements OnInit {
   }
 
   getSwitchValue(data) {
+    console.log(data);
+    
     if (data?.status == 'Inactive') {
       this.switchValue = false;
     } else if (data?.status == 'Active') {
