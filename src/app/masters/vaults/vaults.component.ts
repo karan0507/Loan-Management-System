@@ -126,7 +126,7 @@ export class VaultsComponent implements OnInit {
         this.message.error(res?.message);
       }
 
-    })
+    }) 
   }
 
 
