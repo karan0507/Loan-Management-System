@@ -1,6 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { Data } from '@angular/router';
 import { differenceInCalendarDays } from 'date-fns/esm';
+import { HttpService } from 'src/app/shared/services/http.service';
+import * as moment from 'moment';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 
 @Component({
   selector: 'app-customers',
@@ -11,16 +15,17 @@ export class CustomersComponent implements OnInit {
   // Card Variables:
   api_call_loader = {
     'listLoader': false,
-    'accordian':false
+    'accordian': false
   }
   searchValue: any
   filterByStatus: any
   stageStatusList: any = []
-  customersDataset: any = [
-    {name:'Shyam Zavar',uid:'MSN92823',mobile:'90021200453',loan:'OS9201',total_loan_amount:'12,000', outstanding_amt:'9,200',regd_date:'2022-06-01',created_by:'Jamin',status:'Pending' }
-  ]
+  customersDataset: any = []
+  globalDateRangeFilterData: any = ''
+  status: any
+  globalBranchData:any;
   date: any
-  currentCustomerData : any;
+  currentCustomerData: any;
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
     differenceInCalendarDays(current, new Date()) > 0;
@@ -52,15 +57,55 @@ export class CustomersComponent implements OnInit {
   listOfCurrentPageData: readonly Data[] = [];
   setOfCheckedId = new Set<number>();
 
-  constructor() { }
+  constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
 
   ngOnInit(): void {
     this.page = 1
-    this.getCustomersData()
+     this.globalPageSize = '30';
+     this.getCustomersData()
+
+    this.global.globalBranchData.subscribe((res: any) => {
+      if (res?.id) {
+        this.globalBranchData = res;
+        this.getCustomersData();
+      }
+    })
   }
 
   getCustomersData(tableFilter?) {
-
+    this.api_call_loader['listLoader'] = true
+    let data = {}
+    if (this.searchValue) {
+      this.page = 1;
+      data['page'] = this.page
+      data['keyword'] = this.searchValue
+    }
+    if (tableFilter) {
+      this.page = tableFilter?.pageIndex;
+      this.globalPageSize = tableFilter?.pageSize;
+      data['page'] = this.page
+      data['limit'] = this.globalPageSize
+    } else {
+      data['page'] = this.page
+      data['limit'] = this.globalPageSize
+    }
+    if (this.globalDateRangeFilterData) {
+      data['start_date'] = moment(this.globalDateRangeFilterData[0]).format("YYYY-MM-DD")
+      data['end_date'] = moment(this.globalDateRangeFilterData[1]).format("YYYY-MM-DD")
+    }
+    if (this.status) {
+      data['status'] = this.status
+    }
+    this.http.getCustomersList(data).subscribe((res: any) => {
+      if (res?.success) {
+        this.customersDataset = res?.data?.results
+        this.total_count = res?.data?.total_count
+        this.api_call_loader['listLoader'] = false
+      } else {
+        this.message.error(res?.message)
+        this.api_call_loader['listLoader'] = false
+      }
+    })
   }
 
   resetFilters() {

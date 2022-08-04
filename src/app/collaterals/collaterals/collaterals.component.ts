@@ -36,10 +36,10 @@ export class CollateralsComponent implements OnInit {
       this.page = tableFilter?.page
       this.globalPageSize = tableFilter?.globalPageSize
       data['page'] = this.page
-      data['size'] = this.globalPageSize
+      data['limit'] = this.globalPageSize
     } else {
       data['page'] = this.page
-      data['size'] = this.globalPageSize
+      data['limit'] = this.globalPageSize
     }
     if (this.searchValue) {
       data['page'] = 1

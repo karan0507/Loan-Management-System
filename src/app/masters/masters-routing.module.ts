@@ -45,7 +45,7 @@ const routes: Routes = [
           title: 'Branches',
           parent: 'Masters',
           globalCommonData: {
-            hideBranchFilter: false,
+            hideBranchFilter: true,
             hidGlobalButton: false,
             btn_name: '+ Add Branch',
             btn_url: '/masters/branches/add-branch'

@@ -1,4 +1,9 @@
 import { Component, OnInit } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
+import { ActivatedRoute } from '@angular/router';
+import { NzUploadFile } from 'ng-zorro-antd/upload';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
+import { HttpService } from 'src/app/shared/services/http.service';
 import { ThemeConstantService } from 'src/app/shared/services/theme-constant.service';
 
 @Component({
@@ -11,7 +16,7 @@ export class ViewDistributorComponent implements OnInit {
     themeColors = this.colorConfig.get().colors;
 
     stackedAreaChartData: Array<any> = [
-        { data: [28, 48, 40, 55, 86, 55, 90, 28, 48, 40, 55, 86, 55], label: '' }
+        { data: [282131, 211455,325686, 483121, 401221, 572675, 956520, 574328, 48778, 47870, 55790, 80896, 589895], label: '' }
     ];
 
     currentstackedAreaChartLabelsIdx = 2;
@@ -56,7 +61,6 @@ export class ViewDistributorComponent implements OnInit {
                     }
                 },
                 ticks: {
-                    max: 100,
                     stepSize: 20,
                     display: true,
                     beginAtZero: true,
@@ -128,9 +132,9 @@ export class ViewDistributorComponent implements OnInit {
 
 
     // Collateral Data Vars
-    collateralSearchValue : any
-    collateralDateValue : any
-    collateralFilterValue : any
+    collateralSearchValue: any
+    collateralDateValue: any
+    collateralFilterValue: any
     collateralDataList: any = [
         {
             "name": "Vansh Mehta",
@@ -171,18 +175,55 @@ export class ViewDistributorComponent implements OnInit {
     ]
 
     paymentOpt: any = 'today'
+    _currDistributorId: any
+
     // Modal Actions
     isModalOpen: boolean = false
     isDeleteUser: boolean = false
     isInActiveUser: boolean = false
-    constructor(private colorConfig: ThemeConstantService) { }
+
+    isAgreementView: boolean = false
+    isAgreementUpload: boolean = false
+    _curragreementData: any;
+    noDataMessage: any
+
+    // File Upload:
+    fileList: NzUploadFile[] = [];
+    constructor(private colorConfig: ThemeConstantService, public http: HttpService, private ac_route: ActivatedRoute,
+        private sanitize: DomSanitizer, public global: GlobalServicesService) { }
 
     ngOnInit(): void {
+        this.ac_route.queryParams.subscribe((params: any) => {
+            if (params['id']) {
+                this._currDistributorId = params['id']
+            }
+        })
     }
 
     handleCancel() {
         this.isDeleteUser = false;
         this.isModalOpen = false;
         this.isInActiveUser = false
+        this.isAgreementUpload = false;
+        this.isAgreementView = false;
+        this._curragreementData = null;
     }
+
+    getAgreement() {
+        this.http.getDistributorAgreement(this._currDistributorId).subscribe((res: any) => {
+            if (res?.success) {
+                if (res?.data) {
+                    this._curragreementData = res?.data
+                    this._curragreementData['agreement'] = this.sanitize.bypassSecurityTrustResourceUrl(res?.data?.agreement)
+                }
+            } else {
+                this.noDataMessage = res?.message
+            }
+        })
+    }
+
+    beforeUpload = (file: NzUploadFile): boolean => {
+        this.fileList = this.fileList.concat(file);
+        return false;
+    };
 }
