@@ -13,7 +13,7 @@
                 <button nz-button nzType="secondary" (click)="getFormLoanData()" nzSearch><i nz-icon
                         nzType="search"></i></button>
             </ng-template>
-        </div> 
+        </div>
         <div class="col-md-2">
             <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
                 (click)="resetFilters()" class="mr-2">
@@ -21,13 +21,14 @@
             </button>
         </div>
         <div class="col-md-6 d-flex justify-content-end">
-            <nz-range-picker [(ngModel)]="date" [nzDisabledDate]="disabledDate" (ngModelChange)="getCustomersData()"
-                [nzRanges]="customRanges"></nz-range-picker>
+            <nz-range-picker [(ngModel)]="date" [(ngModel)]="globalDateRangeFilterData" [nzDisabledDate]="disabledDate"
+                (ngModelChange)="getCustomersData()" class="mr-3" [nzRanges]="customRanges"></nz-range-picker>
             <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getCustomersData()" nzAllowClear -->
             <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
-            <nz-select class="select ml-3" [(ngModel)]="filterByStatus" [nzSize]="'small'" nzMode="multiple" nzPlaceHolder="Select Status">
-                <nz-option *ngFor="let item of stageStatusList" [nzValue]="item.id" [nzLabel]="item.status">
-                </nz-option>
+            <nz-select class="mb-2" style="min-width: 10rem;" [(ngModel)]="status" nzAllowClear
+                (ngModelChange)="getCustomersData()" nzPlaceHolder="Filter By Status">
+                <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
+                <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
             </nz-select>
         </div>
     </div>
@@ -69,7 +70,7 @@
                         <td *ngIf="page > 1">{{( (page-1) * globalPageSize) + (i+1)}}</td>
                         <td>{{ data?.name }}</td>
                         <td>
-                          {{data?.uid}}
+                            {{data?.uid}}
                         </td>
                         <td>
                             {{data?.mobile}}
@@ -104,7 +105,7 @@
                                             nzPopconfirmPlacement="topLeft"
                                             (nzOnConfirm)="deleteCorrespondingSection(data.id)" -->
                                     <!-- /applications/form-filling/track-status -->
-                                    <li  nz-menu-item (click)="customerActions('delete', data)">
+                                    <li nz-menu-item (click)="customerActions('delete', data)">
                                         <span class="m-l-5">Delete</span>
                                     </li>
                                     <li nz-menu-item>
@@ -401,5 +402,6 @@
 </nz-card>
 
 <section>
-    <app-common-actions [isModalOpen]="isDeleteOpen" (close)="isDeleteOpen = false" [action] ="'delete'" *ngIf="isDeleteOpen"></app-common-actions>
+    <app-common-actions [isModalOpen]="isDeleteOpen" (close)="isDeleteOpen = false" [action]="'delete'"
+        *ngIf="isDeleteOpen"></app-common-actions>
 </section>

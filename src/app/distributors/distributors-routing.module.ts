@@ -39,8 +39,6 @@ const routes: Routes = [
           globalCommonData:{
           hideBranchFilter : true,
           hidGlobalButton : true,
-          btn_name: '+ Add Distributor',
-          btn_url:'add-distributor'
           },
 
         }
@@ -52,8 +50,10 @@ const routes: Routes = [
           title: 'Edit Distributors',
           parent: 'Distributors',
           custom_url: 'edit-distributor',
-          hideBranchFilter : true,
-          hidGlobalButton : true
+          globalCommonData:{
+            hideBranchFilter : true,
+            hidGlobalButton : true,
+            },
         }
       },
       {
@@ -61,7 +61,11 @@ const routes: Routes = [
         component: ViewDistributorComponent,
         data: {
           title: 'View Distributors',
-          parent: 'Distributors'
+          parent: 'Distributors',
+          globalCommonData:{
+            hideBranchFilter : true,
+            hidGlobalButton : true,
+            },
         }
       },
       {
@@ -69,7 +73,11 @@ const routes: Routes = [
         component: AddEditAuthUserComponent,
         data: {
           title: 'Add Autherized User',
-          parent: 'Distributors'
+          parent: 'Distributors',
+          globalCommonData:{
+            hideBranchFilter : true,
+            hidGlobalButton : true,
+            },
         }
       },
       {
@@ -77,7 +85,11 @@ const routes: Routes = [
         component: AddEditAuthUserComponent,
         data: {
           title: 'Edit Distributors',
-          parent: 'Distributors'
+          parent: 'Distributors',
+          globalCommonData:{
+            hideBranchFilter : true,
+            hidGlobalButton : true,
+            },
         }
       }
     ]

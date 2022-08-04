@@ -94,9 +94,46 @@ export class HttpService {
   }
 
   public getDistributorsDetails(id) {
-    console.log(id)
     return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-distributor-details/' + id)
   }
+
+  public deleteDistributor(id) {
+    return this.http.delete(this.url + 'internal-admin/del-internal-admin-distributor/' + id)
+  }
+
+  public activeInActiveDistributor(id, data?) {
+    return this.http.put(this.url + 'internal-admin/internal-admin-distributor-activate-deactivate/' + id, data)
+  }
+
+  public getDistributorAgreement(id) {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-agreement/' + id)
+  }
+
+  public uploadDistributorAgreement(data?) {
+    return this.http.put(this.url + 'internal-admin/upload-internal-admin-distributor-agreement/', data)
+  }
+
+  // Customers API's
+  public getCustomersList(data) {
+    return this.http.get(this.url + 'customer/customer_admin-list/', { params: data })
+  }
+
+  public getCustomersDetails(id) {
+    return this.http.get(this.url + 'customer/customer_admin-detail/' + id)
+  }
+
+  public deleteCustomerDetails(id) {
+    return this.http.delete(this.url + 'customer/customer_admin-delete/' + id)
+  }
+
+  public addEditCustomerDetails(data?) {
+    return this.http.post(this.url + 'customer/customer_admin-post/', data)
+  }  
+
+  public activeInActiveCustomer(id, data?) {
+    return this.http.put(this.url + ' customer/customer_admin-toggle_status/' + id, data)
+  }
+ 
   //master -> employees
   public getEmployeeList(data): Observable<any> {
     return this.http.get(this.url + 'internal-admin/get-internal-admin-master-employee/', { params: data })
@@ -157,7 +194,7 @@ export class HttpService {
 
   }
   public editVault(formData, id): Observable<any> {
-    return this.http.put(this.url + 'vault/vault-put/'+ id, formData)
+    return this.http.put(this.url + 'vault/vault-put/' + id, formData)
 
   }
   public deleteVault(id): Observable<any> {
@@ -173,7 +210,7 @@ export class HttpService {
   }
 
   public getLMSLoansList(data) {
-    return this.http.get(this.url + 'loan/loan-admin-get-list/', {params:data})
+    return this.http.get(this.url + 'loan/loan-admin-get-list/', { params: data })
   }
   public addLMSLona() {
     return this.http.get(this.url + '')

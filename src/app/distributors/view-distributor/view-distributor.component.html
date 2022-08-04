@@ -611,14 +611,29 @@
         </nz-tab>
     </nz-tabset>
     <ng-template #extraTemplate>
-        <button class="bg-gray text-white" nz-button>Edit</button>
+        <div class="d-flex justify-content-between">
+            <a nz-dropdown [nzDropdownMenu]="menu" class="align-self-center ml-3">
+                Actions
+                <i nz-icon nzType="down"></i>
+            </a>
+            <nz-dropdown-menu #menu="nzDropdownMenu">
+                <ul nz-menu nzSelectable>
+                    <li nz-menu-item>Edit</li>
+                    <li nz-menu-item>Make Inactive</li>
+                    <li nz-menu-item (click)="getAgreement(); isModalOpen = true; isAgreementView = true">Show Agreement
+                    </li>
+                    <li nz-menu-item (click)="isModalOpen = true; isAgreementUpload = true">Upload Agreement</li>
+                </ul>
+            </nz-dropdown-menu>
+        </div>
     </ng-template>
 </nz-card>
 
 
 <section>
-    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="null"
-        [nzClosable]="isDeleteUser ? false : true " (nzOnCancel)="handleCancel()" [nzFooter]="null">
+    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzWidth]="isAgreementView ? 800 : 500"
+        [nzTitle]="isAgreementView || isAgreementUpload ? title : null" [nzClosable]="isDeleteUser ? false : true "
+        (nzOnCancel)="handleCancel()" [nzFooter]="isAgreementView ? footer :null">
 
         <section *ngIf="isInActiveUser">
             <div class="d-flex flex-column justify-content-center">
@@ -649,5 +664,32 @@
                 </div>
             </div>
         </section>
+        <section *ngIf="isAgreementView">
+            <ng-container *ngIf="_curragreementData">
+                <div style="height:600px">
+                    <iframe class="w-100 h-100" [src]="_curragreementData?.agreement" type=""></iframe>
+                </div>
+            </ng-container>
+            <label *ngIf="!_curragreementData" class="d-flex text-danger mr-3 align-items-center"><i nz-icon
+                    class="mr-3" nzType="stop" nzTheme="outline"></i>{{noDataMessage}}</label>
+        </section>
+        <section *ngIf="isAgreementUpload">
+            <nz-upload nzType="drag" [nzAccept]="'.pdf'" [nzMultiple]="false" (nzChange)="handleChangeLogoUpload($event)">
+                <p class="ant-upload-drag-icon">
+                    <i nz-icon nzType="inbox"></i>
+                </p>
+                <p class="ant-upload-text">Click or drag file to this area to upload</p>
+            </nz-upload>
+        </section>
     </nz-modal>
+    <ng-template #title>
+        <h6 *ngIf="isAgreementView">View Agreement</h6>
+        <h6 *ngIf="isAgreementUpload">Uplaod Agreement</h6>
+
+    </ng-template>
+    <ng-template #footer>
+        <button nz-button nzType="primary" class=" text-white border-0"
+            (click)="global.exportMasterSectionModuleImg(_curragreementData?.agreement, 'Dist_Agreement', 'jpg')">
+            <i nz-icon nzType="download" nzTheme="outline" class="mr-2"></i> Download</button>
+    </ng-template>
 </section>
