@@ -1,14 +1,7 @@
-<div class="header_breadcrumb_section">
-    <div class="ml-auto">
-        <nz-select class="me-3 mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Branch">
-            <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
-            <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
-        </nz-select>
+<section>
+    <div class="d-flex justify-content-end mb-3">
         <button nz-button nzType="primary" routerLink="/lenders/add-lender">Export</button>
     </div>
-    
-</div>
-<section>
     <nz-card>
         <div class="row">
             <div class="col-md-3 mb-3 d-flex">
@@ -42,15 +35,15 @@
 
         <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
         [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
-        <nz-table #basicTable [nzFrontPagination]="false" [nzData]="collatralsList"
-        [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
-        [nzLoading]="api_call_loader['listLoader']"
+        <div class="totalCount">
+            <nz-table #basicTable [nzData]="collatralsList" [nzTotal]="total_count" [nzFrontPagination]="false"
+        [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize"
+        [nzLoading]="api_call_loader['listLoader']" [nzShowTotal]="botTotalCount"
         (nzQueryParams)="collatralsList ? getCollatralsList($event) : ''" >
             <thead>
                 <tr>
                     <th nzWidth="3rem">#</th>
-                    <th>Customer
-                        Name</th>
+                    <th>Customer Name</th>
                     <th>Firm Name </th>
                     <th>UID</th>
                     <th>No. Pieces</th>
@@ -64,47 +57,30 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>1</td>
+                <tr *ngFor="let item of collatralsList; index as i">
+                    <td>{{i+1}}</td>
                     <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                    <td>Rohit</td>
-                    <td>Tanishq </td>
-                    <td>C-00001</td>
-                    <td>2</td>
-                    <td>10</td>
-                    <td>4234234</td>
-                    <td>₹ 53,000</td>
-                    <td>Kvix</td>
-                    <td>Vault 1</td>
+                    <td>{{item?.name}}</td>
+                    <td>{{item?.firm_name}} </td>
+                    <td>{{item?.uid}}</td>
+                    <td>{{item?.no_of_peices}}</td>
+                    <td>{{item?.net_weight}}</td>
+                    <td>{{item?.sr_no}}</td>
+                    <td>{{item?.gold_price}}</td>
+                    <td>{{item?.collateral_status}}</td>
+                    <td>{{item?.vault}}</td>
                     <td><a (click)="showModal()" class=" text-decoration-underline text-dark">View</a></td>
-                    <td nzRight>
-                        <div>
-                            <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
-                                [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown">
-                                <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                            </a>
-                            <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                <ul nz-menu>
-                                    <li nz-menu-item routerLink="/lenders/edit-lender">
-                                        <span class="m-l-5">Edit</span>
-                                    </li>
-                                    <li nz-menu-item>
-                                        <span class="m-l-5">Inactive</span>
-                                    </li>
-                                    <li nz-menu-item>
-                                        <span class="m-l-5">Upload Agreement</span>
-                                    </li>
-                                    <li nz-menu-item>
-                                        <span class="m-l-5">Show Agreement</span>
-                                    </li>
-                                </ul>
-                            </nz-dropdown-menu>
-                        </div>
-                    </td>
+                    <td><a (click)="showModal()" class=" text-decoration-underline text-dark">View</a></td>
                 </tr>
             </tbody>
         </nz-table>
+        </div>
+        <ng-template #botTotalCount>
+            <div class="font-weight-semibold">
+                <b>{{total_count}} Results Found </b>
+            </div>
+        </ng-template>
     </nz-card>
 
     <nz-modal [(nzVisible)]="isVisible" nzTitle="Invoice" [nzWidth]="800" [nzOkDisabled]="true" (nzOnCancel)="handleCancel()" (nzOnOk)="handleOk()">
