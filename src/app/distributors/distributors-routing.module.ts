@@ -66,35 +66,63 @@ const routes: Routes = [
             hideBranchFilter : true,
             hidGlobalButton : true,
             },
-        }
+        },
       },
+     
+    ]
+  },
+
+
+  {
+    path: '',
+    data: {
+      parent: 'Distributors',
+      title: 'Distributors List',
+      custom_url: 'distributors'
+    },
+    children:[
       {
-        path: 'add-auth-user',
-        component: AddEditAuthUserComponent,
+        path: 'view-distributor',
         data: {
-          title: 'Add Autherized User',
+          title: 'View Distributors',
           parent: 'Distributors',
           globalCommonData:{
             hideBranchFilter : true,
             hidGlobalButton : true,
             },
-        }
+        },
+        children:[
+          {
+            path: 'add-auth-user',
+            component: AddEditAuthUserComponent,
+            data: {
+              title: 'Add Autherized User',
+              parent: 'Distributors',
+              globalCommonData:{
+                hideBranchFilter : true,
+                hidGlobalButton : true,
+                },
+            }
+          },
+          {
+            path: 'edit-auth-user',
+            component: AddEditAuthUserComponent,
+            data: {
+              title: 'Edit Autherized User',
+              parent: 'Distributors',
+              globalCommonData:{
+                hideBranchFilter : true,
+                hidGlobalButton : true,
+                },
+            }
+          }
+        ]
       },
-      {
-        path: 'edit-auth-user',
-        component: AddEditAuthUserComponent,
-        data: {
-          title: 'Edit Distributors',
-          parent: 'Distributors',
-          globalCommonData:{
-            hideBranchFilter : true,
-            hidGlobalButton : true,
-            },
-        }
-      }
+     
     ]
   }
 ];
+
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],

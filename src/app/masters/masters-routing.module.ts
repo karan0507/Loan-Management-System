@@ -5,6 +5,7 @@ import { BranchesComponent } from './branches/branches.component';
 import { DeliveryPersonComponent } from './delivery-person/delivery-person.component';
 import { AddEmployeComponent } from './employees/add-employe/add-employe.component';
 import { EmployeesComponent } from './employees/employees.component';
+import { SchemeListComponent } from './scheme/scheme-list/scheme-list.component';
 import { AddVaultComponent } from './vaults/add-vault/add-vault.component';
 import { VaultsComponent } from './vaults/vaults.component';
 import { ViewCollateralsComponent } from './vaults/view-collaterals/view-collaterals.component';
@@ -65,7 +66,21 @@ const routes: Routes = [
             btn_url: '/masters/vaults/add-vault'
           },
         }
-      }
+      },
+      {
+        path: 'scheme',
+        component: SchemeListComponent,
+        data: {
+          title: 'Schemes',
+          parent: 'Masters',
+          globalCommonData: {
+            hideBranchFilter: false,
+            hidGlobalButton: false,
+            btn_name: '+ Add Schemes',
+            btn_url: '/masters/scheme/add-employee'
+          },
+        }
+      },
     ]
   },
 

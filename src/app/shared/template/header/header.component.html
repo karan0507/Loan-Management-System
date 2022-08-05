@@ -2,7 +2,7 @@
     <div class="logo logo-dark">
         <a href="">
             <img class="m-3 px-5 pt-1" src="./assets/images/logo/KVIX-text-beside.svg" alt="Logo">
-            <img class="m-3 pb-3 logo-fold"  src="./assets/images/logo/KVIX- No text Logo.svg" alt="Logo">
+            <img class="m-3 pb-3 logo-fold" src="./assets/images/logo/KVIX- No text Logo.svg" alt="Logo">
         </a>
     </div>
     <div class="logo logo-white">
@@ -27,18 +27,25 @@
         <span style="align-self: center;min-width: 26%;">
             <nz-input-group [nzPrefix]="prefixTemplateUser">
                 <input type="text" nz-input placeholder="Search Text" />
-              </nz-input-group>
-              <ng-template #prefixTemplateUser>
+            </nz-input-group>
+            <ng-template #prefixTemplateUser>
                 <i nz-icon class="text-muted" nzType="search"></i>
-              </ng-template>
+            </ng-template>
         </span>
         <ul class="nav-right" nz-menu>
+            <li>
+                <a class="align-items-center">
+                 <nz-badge [nzCount]="5">
+                     <i nz-icon nzType="bell" class="align-self-center" nzTheme="outline"></i>
+                 </nz-badge>
+                </a>
+             </li>
             <div class="align-self-center d-none d-md-block mr-md-3 px-md-0">
                
                 <li nz-menu-item class="align-self-center">
                     <div class="m-l-10 my-2 d-flex align-self-center">
-                        <i nz-icon nzType="bell" class="align-self-center" nzTheme="outline"></i>
-                        <p class="m-b-0 text-dark font-weight-semibold">{{userDetails?.first_name + userDetails?.last_name}}</p>
+                        <p class="m-b-0 text-dark font-weight-semibold">{{userDetails?.first_name +
+                            userDetails?.last_name}}</p>
                         <!-- <p class="m-b-0 opacity-07 font-size-12">{{userDetails?.userId}} </p> -->
                     </div>
                 </li>

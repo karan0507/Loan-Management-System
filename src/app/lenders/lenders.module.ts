@@ -6,10 +6,11 @@ import { LendersComponent } from './lenders/lenders.component';
 import { DemoNgZorroAntdModule } from '../ng-zorro-antd.module';
 import { AddLenderComponent } from './lenders/add-lender/add-lender.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ViewLendersComponent } from './view-lenders/view-lenders.component';
 
 
 @NgModule({
-  declarations: [LendersComponent, AddLenderComponent],
+  declarations: [LendersComponent, AddLenderComponent, ViewLendersComponent],
   imports: [
     CommonModule,
     LendersRoutingModule,

@@ -32,11 +32,11 @@
             </nz-select>
         </div>
     </div>
-    <div class="accordianLoanApp">
+    <div class="totalCount">
         <nz-table #rowSelectionTable [nzData]="customersDataset" [nzTotal]="total_count" [nzFrontPagination]="false"
             [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
             (nzCurrentPageDataChange)="onCurrentPageDataChange($event)"
-            (nzQueryParams)="customersDataset[0] ? getCustomersData($event) : null"
+            (nzQueryParams)="customersDataset[0] ? getCustomersData($event) : null" [nzShowTotal]="botTotalCount"
             [nzLoading]="api_call_loader['listLoader']">
             <thead>
                 <tr>
@@ -68,23 +68,25 @@
                             (nzCheckedChange)="onItemChecked(data.id, $event)"></td>
                         <td *ngIf="page == 1">{{i+1}}</td>
                         <td *ngIf="page > 1">{{( (page-1) * globalPageSize) + (i+1)}}</td>
-                        <td>{{ data?.name }}</td>
+                        <td>{{ data?.first_name + ' ' + data?.middle_name + ' ' + data?.last_name }}</td>
                         <td>
-                            {{data?.uid}}
+                            {{data?.customer_code}}
                         </td>
                         <td>
-                            {{data?.mobile}}
+                            {{data?.mobile_number}}
                             <!-- <div class="d-flex flex-column">
                                 <div>{{ data?.created_at | date:'shortDate' }}</div>
                                 <div>{{ data?.created_at | date:'shortTime' }}</div>
                             </div> -->
                         </td>
-                        <td>{{data?.loan ? data?.loan : '--'}}</td>
-                        <td>{{data?.total_loan_amount ? data?.total_loan_amount : '--'}}</td>
-                        <td>{{ data?.outstanding_amt ? data?.outstanding_amt : '--' }}</td>
-                        <td>{{ data?.regd_date ? data?.regd_date : '--' }}</td>
+                        <td>{{data?.loans ? data?.loans : '--'}}</td>
+                        <td>₹{{data?.total_loan_amount ? global.amountFromatterFinction(data?.total_loan_amount) : '0'}}
+                        </td>
+                        <td>₹{{ data?.outstanding_amount ? global.amountFromatterFinction(data?.outstanding_amount) :
+                            '0' }}</td>
+                        <td>{{ data?.created_at ? (data?.created_at | date: "mediumDate") : '--' }}</td>
                         <td>{{data?.created_by}}</td>
-                        <td>{{data?.status ? data?.status : '--'}}</td>
+                        <td>{{data?.is_active ? 'Active' : 'Inactive'}}</td>
                         <td nzRight [nzWidth]="'5rem'">
                             <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
                                 [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown">
@@ -166,7 +168,8 @@
                             </nz-card>
                             <ng-template #personalDetail>
                                 <div class="ml-md-2">
-                                    <h6 class="mb-0"><i nz-icon class="mr-2" nzType="user" nzTheme="outline"></i>
+                                    <h6 class="mb-0 text-white"><i nz-icon class="mr-2" nzType="user"
+                                            nzTheme="outline"></i>
                                         Personal Details</h6>
                                 </div>
                             </ng-template>
@@ -205,7 +208,8 @@
                             </nz-card>
                             <ng-template #empHeader>
                                 <div class="ml-md-2">
-                                    <h6 class="mb-0"><i nz-icon class="mr-2" nzType="file" nzTheme="outline"></i>
+                                    <h6 class="mb-0 text-white"><i nz-icon class="mr-2" nzType="file"
+                                            nzTheme="outline"></i>
                                         Employement Details</h6>
                                 </div>
                             </ng-template>
@@ -246,7 +250,8 @@
                             </nz-card>
                             <ng-template #kycDetails>
                                 <div class="ml-md-2">
-                                    <h6 class="mb-0"><i nz-icon class="mr-2" nzType="file" nzTheme="outline"></i> KYC
+                                    <h6 class="mb-0 text-white"><i nz-icon class="mr-2" nzType="file"
+                                            nzTheme="outline"></i> KYC
                                         Details</h6>
                                 </div>
                             </ng-template>
@@ -344,7 +349,8 @@
                             </nz-card>
                             <ng-template #aadharAddress>
                                 <div class="ml-md-2">
-                                    <h6 class="mb-0"><i nz-icon class="mr-2" nzType="file" nzTheme="outline"></i> Aadhar
+                                    <h6 class="mb-0 text-white"><i nz-icon class="mr-2" nzType="file"
+                                            nzTheme="outline"></i> Aadhar
                                         Address</h6>
                                 </div>
                             </ng-template>
@@ -356,40 +362,30 @@
                             </nz-page-header>
                             <nz-card class="mb-md-0 border"
                                 [nzLoading]="_currentId == data.id ? api_call_loader['accordian'] : null">
-                                <nz-table #colSpanTable [nzFrontPagination]="false" [nzShowSizeChanger]="false"
-                                    [nzData]="data?.expanddata?.api_calls_response" nzBordered>
-                                    <thead>
+                                <nz-table #basicTable [nzFrontPagination]="false" [nzData]="applicationStatusList">
+                                    <thead class="text-white">
                                         <tr>
-                                            <th></th>
-                                            <th *ngFor="let item of data?.expanddata?.api_calls_response">
-                                                {{item?.name }} </th>
-
+                                            <th>Register</th>
+                                            <th>Firm Details</th>
+                                            <th>Firm KYC </th>
+                                            <th>Bank Verification</th>
+                                            <th>User Authorization</th>
                                         </tr>
                                     </thead>
             <tbody>
-
                 <tr>
-                    <td class="font-weight-semibold">API Call</td>
-                    <td *ngFor="let item of data?.expanddata?.api_calls_response">
-                        <i *ngIf="item?.called" nz-icon nzType="check-circle" nzTheme="fill" class="text-success"></i>
-                        <i *ngIf="!(item?.called)" nz-icon nzType="close-circle" nzTheme="fill" class="text-danger"></i>
-                    </td>
-                </tr>
-                <tr>
-
-                    <td>Response came</td>
-                    <td *ngFor="let item of data?.expanddata?.api_calls_response">
-                        <i *ngIf="item?.response" nz-icon nzType="check-circle" nzTheme="fill" class="text-success"></i>
-                        <i *ngIf="!(item?.response)" nz-icon nzType="close-circle" nzTheme="fill"
-                            class="text-danger"></i>
-                    </td>
+                    <td><i nz-icon nzType="check-circle" class="text-success" nzTheme="fill"></i></td>
+                    <td><i nz-icon nzType="check-circle" class="text-success" nzTheme="fill"></i></td>
+                    <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td>
+                    <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td>
+                    <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td>
                 </tr>
             </tbody>
         </nz-table>
 </nz-card>
 <ng-template #response>
     <div class="ml-md-2">
-        <h6 class="mb-0"><i nz-icon class="mr-2" nzType="file" nzTheme="outline"></i> API response</h6>
+        <h6 class="mb-0 text-white"><i nz-icon class="mr-2" nzType="file" nzTheme="outline"></i> API response</h6>
     </div>
 </ng-template>
 </div>
@@ -398,6 +394,11 @@
 </ng-container>
 </tbody>
 </nz-table>
+<ng-template #botTotalCount>
+    <div class="font-weight-semibold">
+        <b>{{total_count}} Results Found </b>
+    </div>
+</ng-template>
 </div>
 </nz-card>
 

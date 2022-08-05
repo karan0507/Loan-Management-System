@@ -47,7 +47,8 @@ this.getDistributorsDetaisl()
       ifsc_code: [null, [Validators.required]],
       branch: [null, [Validators.required]],
       daily_credit_limit: [null],
-      max_appr_limit: [null]
+      max_appr_limit: [null],
+      switch : [false,[Validators.required]]
     })
   }
 
@@ -67,7 +68,7 @@ this.getDistributorsDetaisl()
     data.append('account_number', this.distributorForm.get('ac_number').value);
     data.append('ifsc', this.distributorForm.get('ifsc_code').value);
     data.append('branch', this.distributorForm.get('branch').value);
-    data.append('is_active', this.switchValue ? 'Active' : 'Inactive')
+    data.append('is_active', this.distributorForm.get('switch').value ? 'Active' : 'Inactive')
 
     console.log(data);
     

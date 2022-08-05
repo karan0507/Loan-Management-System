@@ -94,6 +94,18 @@ export class ViewDistributorComponent implements OnInit {
         },
     ]
 
+
+//Documents Data:
+documentData : any = [
+    {id:1, name:'Aadhar Card',status:'pending', label:'Aadhar No.', value:'****7067'},
+    {id:2, name:'PAN Card',status:'pending',label:'PAN No.', value:'****3067M'},
+    {id:3, name:'GST Certificate',status:'pending', label:'GST number', value:'****7067'},
+    {id:4, name:'Memorandum of Agreement',status:'pending', label:'Aadhar No.', value:'****7067'},
+
+] 
+
+// App Status:
+applicationStatusList: any = [{}]
     // Customer Data Vars
     custSearchValue: any
     custDateValue: any
