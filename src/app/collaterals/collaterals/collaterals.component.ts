@@ -18,9 +18,15 @@ export class CollateralsComponent implements OnInit {
   //  Table attributes
   page: any
   globalPageSize: any;
-  total_count: any
+  total_count: any = 5;
   searchValue: any
-  collatralsList: any;
+  collatralsList: any = [
+    {id:1,name:'Rohit', firm_name:'PGNP',uid:'0231',no_of_peices:'9',net_weight:'11', sr_no:'02122',gold_price:'52121',collateral_status:'Active', vault:'Vault 1'},
+    {id:2,name:'Vian', firm_name:'PGNP',uid:'0631',no_of_peices:'4',net_weight:'11', sr_no:'02123',gold_price:'56121',collateral_status:'Active', vault:'Vault 2'},
+    {id:3,name:'Rihan', firm_name:'PGNP',uid:'0233',no_of_peices:'6',net_weight:'11', sr_no:'02124',gold_price:'42121',collateral_status:'Active', vault:'Vault 5'},
+    {id:4,name:'Gohan', firm_name:'PGNP',uid:'0731',no_of_peices:'2',net_weight:'11', sr_no:'02125',gold_price:'55121',collateral_status:'Active', vault:'Vault 6'},
+    {id:5,name:'Vansh', firm_name:'PGNP',uid:'0831',no_of_peices:'7',net_weight:'11', sr_no:'02126',gold_price:'52121',collateral_status:'Active', vault:'Vault 3'}
+  ];
 
 
   ngOnInit(): void {
@@ -33,8 +39,8 @@ export class CollateralsComponent implements OnInit {
     this.api_call_loader['listLoader'] = true
     let data = {}
     if (tableFilter) {
-      this.page = tableFilter?.page
-      this.globalPageSize = tableFilter?.globalPageSize
+      this.page = tableFilter?.pageIndex;
+      this.globalPageSize = tableFilter?.pageSize;
       data['page'] = this.page
       data['limit'] = this.globalPageSize
     } else {

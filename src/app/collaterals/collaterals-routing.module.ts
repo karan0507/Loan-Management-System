@@ -9,7 +9,11 @@ const routes: Routes = [
     data: {
       title: 'Collaterals list',
       parent: 'Collaterals',
-      custom_url: 'collaterals'
+      custom_url: 'collaterals',
+      globalCommonData: {
+        hideBranchFilter: false,
+        hidGlobalButton: true,
+      },
     }
   }
 ];

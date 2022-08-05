@@ -5,6 +5,7 @@ import { BranchesComponent } from './branches/branches.component';
 import { DeliveryPersonComponent } from './delivery-person/delivery-person.component';
 import { AddEmployeComponent } from './employees/add-employe/add-employe.component';
 import { EmployeesComponent } from './employees/employees.component';
+import { AddEditSchemeComponent } from './scheme/add-edit-scheme/add-edit-scheme.component';
 import { SchemeListComponent } from './scheme/scheme-list/scheme-list.component';
 import { AddVaultComponent } from './vaults/add-vault/add-vault.component';
 import { VaultsComponent } from './vaults/vaults.component';
@@ -77,7 +78,7 @@ const routes: Routes = [
             hideBranchFilter: false,
             hidGlobalButton: false,
             btn_name: '+ Add Schemes',
-            btn_url: '/masters/scheme/add-employee'
+            btn_url: '/masters/scheme/add-scheme'
           },
         }
       },
@@ -204,6 +205,43 @@ const routes: Routes = [
               title: 'View Collaterals',
               parent: 'Masters',
               custom_url: 'view-collaterals',
+              globalCommonData: {
+                hideBranchFilter: true,
+                hidGlobalButton: true,
+              },
+            }
+          },
+        ]
+      },
+
+      {
+        path: 'scheme',
+        data: {
+          title: 'Schemes',
+          parent: 'Masters',
+          custom_url: 'masters/scheme'
+        },
+        children: [
+          {
+            path: 'add-scheme',
+            component: AddEditSchemeComponent,
+            data: {
+              title: 'Add Scheme',
+              parent: 'Masters',
+              custom_url: 'add-scheme',
+              globalCommonData: {
+                hideBranchFilter: true,
+                hidGlobalButton: true,
+              },
+            }
+          },
+          {
+            path: 'edit-scheme',
+            component: AddEditSchemeComponent,
+            data: {
+              title: 'Edit Scheme',
+              parent: 'Masters',
+              custom_url: 'edit-scheme',
               globalCommonData: {
                 hideBranchFilter: true,
                 hidGlobalButton: true,
