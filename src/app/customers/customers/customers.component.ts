@@ -26,6 +26,8 @@ export class CustomersComponent implements OnInit {
   globalBranchData:any;
   date: any
   currentCustomerData: any;
+
+  applicationStatusList : any = [{}]
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
     differenceInCalendarDays(current, new Date()) > 0;

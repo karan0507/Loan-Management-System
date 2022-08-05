@@ -13,10 +13,12 @@ import { PasswordComponent } from './employees/password/password.component';
 import { AddBranchComponent } from './branches/add-branch/add-branch.component';
 import { AddVaultComponent } from './vaults/add-vault/add-vault.component';
 import { ViewCollateralsComponent } from './vaults/view-collaterals/view-collaterals.component';
+import { SchemeListComponent } from './scheme/scheme-list/scheme-list.component';
+import { AddEditSchemeComponent } from './scheme/add-edit-scheme/add-edit-scheme.component';
 
 
 @NgModule({
-  declarations: [EmployeesComponent, DeliveryPersonComponent, BranchesComponent, VaultsComponent, AddEmployeComponent, PasswordComponent, AddBranchComponent, AddVaultComponent, ViewCollateralsComponent],
+  declarations: [EmployeesComponent, DeliveryPersonComponent, BranchesComponent, VaultsComponent, AddEmployeComponent, PasswordComponent, AddBranchComponent, AddVaultComponent, ViewCollateralsComponent, SchemeListComponent, AddEditSchemeComponent],
   imports: [
     CommonModule,
     MastersRoutingModule,
