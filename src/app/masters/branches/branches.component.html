@@ -33,14 +33,16 @@
             <thead>
                 <tr>
                     <th nzWidth="3rem">#</th>
+                    <th>Branch Code</th>
                     <th>Branch Name</th>
-                    <th>UID</th>
+                    <th>City/State</th>
                     <th>Address</th>
-                    <th>state</th>
-                    <th>city</th>
-                    <th>pincode</th>
-                    <th>Regd. On </th>
-                    <th>Active Users</th>
+                    <th>Pincodes</th>
+                    <th>Active Employees</th>
+                    <th>Active Distributors</th>
+                    <th>Active Customers</th>
+                    <th>Active Loans</th>
+                    <th>Created At</th>
                     <th>Status</th>
                     <th nzWidth="5rem" nzRight>Action</th>
                 </tr> 
@@ -50,14 +52,16 @@
                     <td>{{i+1}}</td>
                     <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                    <td>{{branch.branch_name}}</td>
                     <td>{{branch.branch_code}}</td>
-                    <td>{{branch?.address}}</td>
-                    <td>{{branch.state.state}}</td>
-                    <td>{{branch.city}}</td>
+                    <td>{{branch.branch_name}}</td>
+                    <td>{{branch.city}}/{{branch.state.state}}</td>
+                    <!-- <td>{{branch?.address}}</td> -->
                     <td>{{branch.pincode}}</td>
-                    <td>{{branch.created_at | date: short}}</td>
                     <td>{{branch.active_users}}</td>
+                    <td>{{branch.active_users}}</td>
+                    <td>{{branch.active_users}}</td>
+                    <td>{{branch.active_users}}</td>
+                    <td>{{branch.created_at | date: short}}</td>
                     <td>{{branch.status}}</td>
                     <td nzRight>
                         <div>
@@ -67,11 +71,11 @@
                             </a>
                             <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                 <ul nz-menu>
+                                    <li nz-menu-item (click)="openDeleteModal(branch.id, branch.branch_code)">
+                                        <span class="m-l-5">View</span>
+                                    </li>
                                     <li nz-menu-item [routerLink]="['/masters/branches/edit-branch']" [queryParams]="{id: branch.id}">
                                         <span class="m-l-5">Edit</span>
-                                    </li>
-                                    <li nz-menu-item (click)="openDeleteModal(branch.id, branch.branch_code)">
-                                        <span class="m-l-5">Delete</span>
                                     </li>
                                     <li nz-menu-item (click)="onMakeActiveInactive(branch.id)">
                                         <span class="m-l-5" >{{branch.status=='Active'?'Inactive': 'Active'}}</span>
