@@ -10,6 +10,7 @@ import { ThemeConstantService } from './services/theme-constant.service';
 import { SearchPipe } from './pipes/search.pipe';
 import { DemoNgZorroAntdModule } from '../ng-zorro-antd.module';
 import { NzFormModule } from 'ng-zorro-antd/form';
+import { NzBadgeModule } from 'ng-zorro-antd/badge';
 
 @NgModule({
     exports: [
@@ -31,6 +32,7 @@ import { NzFormModule } from 'ng-zorro-antd/form';
         NzFormModule,
         FormsModule,
         ReactiveFormsModule,
+        NzBadgeModule
     ],
     declarations: [
         SearchPipe

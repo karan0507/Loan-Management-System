@@ -16,7 +16,7 @@ export class ViewDistributorComponent implements OnInit {
     themeColors = this.colorConfig.get().colors;
 
     stackedAreaChartData: Array<any> = [
-        { data: [28, 48, 40, 55, 86, 55, 90, 28, 48, 40, 55, 86, 55], label: '' }
+        { data: [282131, 211455,325686, 483121, 401221, 572675, 956520, 574328, 48778, 47870, 55790, 80896, 589895], label: '' }
     ];
 
     currentstackedAreaChartLabelsIdx = 2;
@@ -61,7 +61,6 @@ export class ViewDistributorComponent implements OnInit {
                     }
                 },
                 ticks: {
-                    max: 100,
                     stepSize: 20,
                     display: true,
                     beginAtZero: true,
@@ -95,6 +94,18 @@ export class ViewDistributorComponent implements OnInit {
         },
     ]
 
+
+//Documents Data:
+documentData : any = [
+    {id:1, name:'Aadhar Card',status:'pending', label:'Aadhar No.', value:'****7067'},
+    {id:2, name:'PAN Card',status:'pending',label:'PAN No.', value:'****3067M'},
+    {id:3, name:'GST Certificate',status:'pending', label:'GST number', value:'****7067'},
+    {id:4, name:'Memorandum of Agreement',status:'pending', label:'Aadhar No.', value:'****7067'},
+
+] 
+
+// App Status:
+applicationStatusList: any = [{}]
     // Customer Data Vars
     custSearchValue: any
     custDateValue: any

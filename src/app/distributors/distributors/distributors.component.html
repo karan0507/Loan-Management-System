@@ -65,7 +65,7 @@
                         <td nzRight>
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
-                                    [nzTrigger]="'click'"  [nzPlacement]="'bottomRight'"
+                                    [nzTrigger]="'click'"  (click)="getSwitchValue(data)" [nzPlacement]="'bottomRight'"
                                     [nzDropdownMenu]="latestUploadDropDown">
                                     <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
                                 </a>
@@ -77,14 +77,14 @@
                                         <li nz-menu-item [routerLink]="['edit-distributor']" [queryParams]="{id:data.id}">
                                             <span class="m-l-5">Edit</span>
                                         </li>
-                                        <li nz-menu-item (click)="isModalOpen = true; isDeleteDistibutor = true; currentDistributorsDetail = data">
+                                        <li nz-menu-item (click)="isModalOpen = true; isAuthorizeUser = false;isDeleteDistibutor = true; currentDistributorsDetail = data">
                                             <span class="m-l-5">Delete</span>
                                         </li>
                                         <!-- <li nz-menu-item>
                                     <span class="m-l-5">Active</span>
                                 </li> -->
                                         <li nz-menu-item (click)="isModalOpen = true; isAuthorizeUser = true">
-                                        <span class="font-size-12 mr-2">Inactive</span> <nz-switch [ngModel]="getSwitchValue(data)"></nz-switch>
+                                        <span class="font-size-12 mr-2">Inactive</span> <nz-switch [(ngModel)]="switchValue"></nz-switch>
                                         <span class="font-size-12 ml-2">Active</span> 
                                         </li>
                                         <!-- <li nz-menu-item>
@@ -105,7 +105,7 @@
             </nz-table>
             <ng-template #botTotalCount>
                 <div class="font-weight-semibold">
-                    <b>Total Count : </b>{{total_count}}
+                    <b>{{total_count}} Results Found </b>
                 </div>
             </ng-template>
         </div>
@@ -122,8 +122,8 @@
         <section *ngIf="isAuthorizeUser">
             <div class="d-flex flex-column justify-content-center">
                 <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-                <h3 class="text-center my-3">This action will <span *ngIf="switchValue">Deactivate</span> <span *ngIf="!switchValue">Activate</span> this account</h3>
-                <p class="text-center">If required, you can <span *ngIf="switchValue">Activate</span> <span *ngIf="!switchValue">Deactivate</span> this account after 15 days</p>
+                <h3 class="text-center my-3">This action will <span *ngIf="!switchValue">Deactivate</span> <span *ngIf="switchValue">Activate</span> this account</h3>
+                <p class="text-center">If required, you can <span *ngIf="switchValue">Deactivate</span> <span *ngIf="!switchValue">Activate</span> this account after 15 days</p>
                 <h6 class="text-center my-3">Are you sure?</h6>
                 <div class="d-flex justify-content-center">
                     <button nz-button class="text-black border-dark" (click)="handleCancel()" nzType="default"

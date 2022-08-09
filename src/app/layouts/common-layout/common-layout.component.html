@@ -26,7 +26,7 @@
                         <!-- *ngIf="branchData.length > 1"  -->
                         <nz-select *ngIf="!globalCommonData?.hideBranchFilter" nzDropdownMatchSelectWidth="true"
                             style="min-width: 12rem;" nzShowSearch class="mr-3 mb-3 mb-md-0"
-                            nzPlaceHolder="Select Branch" [(ngModel)]="selectedBranch"
+                            nzPlaceHolder="Filter By Branch" [(ngModel)]="selectedBranch"
                             (ngModelChange)="onBranchValueChange()" (nzFocus)="getBranchList()">
                             <nz-option *ngFor="let a_branch of branchData;" [nzLabel]="a_branch.branch_name"
                                 [nzValue]="a_branch"></nz-option>

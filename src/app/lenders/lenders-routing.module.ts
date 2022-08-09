@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { AddLenderComponent } from './lenders/add-lender/add-lender.component';
 import { LendersComponent } from './lenders/lenders.component';
+import { ViewLendersComponent } from './view-lenders/view-lenders.component';
 
 const routes: Routes = [
   {
@@ -49,6 +50,19 @@ const routes: Routes = [
           title: 'Edit Lender',
           parent: 'Lenders',
           custom_url: 'edit-lender',
+          globalCommonData: {
+            hideBranchFilter: true,
+            hidGlobalButton: true,
+          },
+        }
+      },
+      {
+        path: 'view-lender',
+        component: ViewLendersComponent,
+        data: {
+          title: 'View Lender',
+          parent: 'Lenders',
+          custom_url: 'view-lender',
           globalCommonData: {
             hideBranchFilter: true,
             hidGlobalButton: true,

@@ -28,6 +28,76 @@
 
             <section *ngIf="tab?.name == 'Dashboard'">
                 <div class="row mb-3">
+
+                    <div class="col-md-6">
+                        <nz-card class="bg-light-gray">
+                            <div class="d-flex">
+                                <div class="d-flex flex-nowrap justify-content-between">
+                                    <i nz-icon nzType="user" nzTheme="outline" class="me-2 font-size-20"></i>
+                                    <h5>Total Amount</h5>
+                                </div>
+
+                                <h6 class="text-gray ml-auto">Disbursed Date - <span class=" fw-bold">20th June
+                                        2022</span></h6>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-md-6 row">
+                                    <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                                        <nz-badge nzStatus="default" [nzColor]="'#36CBCB'"
+                                            class="h-100 rounded dashboard-badge">
+                                        </nz-badge>
+                                        <div class="ml-3 d-flex flex-column">
+                                            <label class="text-muted font-size-14">Disbursed Amount</label>
+                                            <h3>₹ 2,00,000</h3>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                                        <nz-badge nzStatus="default" [nzColor]="'#3AA0FF'"
+                                            class="h-100 dashboard-badge">
+                                        </nz-badge>
+                                        <div class="ml-3 d-flex flex-column">
+                                            <label class="text-muted font-size-14">Interest</label>
+                                            <h3>₹ 5,000</h3>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                                        <nz-badge nzStatus="default" [nzColor]="'#FAD337'"
+                                            class="h-100 dashboard-badge">
+                                        </nz-badge>
+                                        <div class="ml-3 d-flex flex-column">
+                                            <label class="text-muted font-size-14">Penalty</label>
+                                            <h3>₹ 1,000</h3>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                                        <nz-badge nzStatus="default" [nzColor]="'#F2637B'"
+                                            class="h-100 dashboard-badge">
+                                        </nz-badge>
+                                        <div class="ml-3 d-flex flex-column">
+                                            <label class="text-muted font-size-14">Fees</label>
+                                            <h3>₹ 500</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="text-center chart-container" style="width:220px;height:220px;position:relative;">
+                                        <div class="col-md-7 d-flex justify-content-center">
+                                            <div class="text-center chart-container"
+                                                style="width: 250px; height: 250px; position: absolute;">
+                                                <b class="w-100 text-center no-data-title" style="color: black">No Data To Show</b>
+                                                <canvas ngChartjs [data]="dummyData" [labels]="dummyDataLabels"
+                                                    [chartType]="customersChartType" [colors]="dummyDataColors"
+                                                    [options]="customersChartOptions" [legend]="false">
+                                                </canvas>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </nz-card>
+                    </div>
+
+<!-- 
                     <div class="col-md-6">
                         <nz-card class="bg-light-gray">
                             <div class="d-flex justify-content-between">
@@ -35,11 +105,7 @@
                                     <i nz-icon nzType="user" class="align-self-center" nzTheme="outline"></i>
                                     <h5 class="ml-3 font-weight-bold">Total Amount</h5>
                                 </div>
-                                <!-- <nz-radio-group [(ngModel)]="paymentOpt">
-                                    <label nz-radio-button nzValue="today"><span>Today</span></label>
-                                    <label nz-radio-button nzValue="this_month"><span>This Month</span></label>
-                                    <label nz-radio-button nzValue="over_all"><span>Overall</span></label>
-                                </nz-radio-group> -->
+                               
                                 <label for="">
                                     As on Date - 5th October 2022
                                 </label>
@@ -62,26 +128,10 @@
                                         </div>
                                     </div>
                                 </div>
-                                
-                                <!-- <div class="col-md-7 d-flex justify-content-center" *ngIf="
-                          fetchedList?.active_employees || fetchedList?.inactive_employees ||
-                          fetchedList?.inprocess_employees">
-                                    <div class="text-center chart-container"
-                                        style="width: 250px; height: 250px; position: absolute;">
-            
-                                        <div class="text-center title font-size-12">Total No. of Employees</div><br>
-                                        <b class="text-center title text-dark font-size-16 p-3">{{empData?.total_employees}}
-                                            +</b>
-                                        <canvas ngChartjs [data]="customersChartData" [labels]="customersChartLabels"
-                                            [chartType]="customersChartType" [colors]="customersChartColors"
-                                            [options]="customersChartOptions" [legend]="false">
-                                        </canvas>
-                                    </div>
-                                </div> -->
                               </div>
                             </div>
                         </nz-card>
-                    </div>
+                    </div> -->
 
                     <div class="col-md-6">
                         <div class="row mb-3">
@@ -108,7 +158,7 @@
                             <label class="font-weight-semibold font-size-36 my-3"><span>₹</span>2,00,000
                             </label>
                             <div class="w-100">
-                                <nz-progress [nzStrokeColor]="'black'" nzStrokeLinecap="square"
+                                <nz-progress nzStrokeLinecap="square"
                                     [nzPercent]="20000 / 1000"></nz-progress>
                             </div>
                         </nz-card>
@@ -116,7 +166,7 @@
                     <nz-page-header class="header_bg_dark" [nzTitle]="firmDetails">
                         <ng-template #firmDetails>
                             <div class="d-flex px-3">
-                                <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i>
+                                <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
                                 <h6 class="mb-0 align-self-center font-weight-semmibold text-white">
                                     Address Details
                                 </h6>
@@ -147,8 +197,8 @@
                     <nz-page-header class="header_bg_dark" [nzTitle]="bankDetails">
                         <ng-template #bankDetails>
                             <div class="d-flex px-3">
-                                <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i>
-                                <h6 class="mb-0 align-self-center font-weight-semmibold text-white">
+                                <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                                <h6 class="mb-0 text-white align-self-center font-weight-semmibold text-white">
                                     Bank Details
                                 </h6>
                             </div>
@@ -179,7 +229,7 @@
                     <nz-page-header class="header_bg_dark" [nzTitle]="docDetails">
                         <ng-template #docDetails>
                             <div class="d-flex px-3">
-                                <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i>
+                                <i nz-icon nzType="file" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
                                 <h6 class="mb-0 align-self-center font-weight-semmibold text-white">
                                     Document Details
                                 </h6>
@@ -188,7 +238,20 @@
                     </nz-page-header>
                     <nz-card class="card-bg-light">
                         <div class="row">
-
+                            <div class="col-md-4" *ngFor="let item of documentData">
+                                <div class="d-block mb-5">
+                                    <div class="d-flex">
+                                        <h6>
+                                            {{item?.name}}
+                                        </h6>
+                                        <span class="font-size-12 mx-3 text-muted">{{item?.status}}</span>
+                                        <i nz-icon class="pointer mb-1 " nzType="eye" nzTheme="outline"></i>
+                                    </div>
+                                    <div class="d-flex" *ngIf="item.id !== 4">
+                                        <h6>{{item?.name + item?.value}}</h6>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </nz-card>
 
@@ -196,14 +259,34 @@
                     <nz-page-header class="w-100 header_bg_dark" [nzTitle]="appStatus">
                         <ng-template #appStatus>
                             <div class="d-flex px-3">
-                                <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i>
+                                <i nz-icon nzType="eye" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
                                 <h6 class="mb-0 align-self-center font-weight-semmibold text-white">
                                     Application Status
                                 </h6>
                             </div>
                         </ng-template>
                     </nz-page-header>
-                    <nz-card class="card-bg-light">
+                    <nz-card class="">
+                        <nz-table #basicTable [nzFrontPagination]="false" [nzData]="applicationStatusList">
+                            <thead class="text-white">
+                                <tr>
+                                    <th>Register</th>
+                                    <th>Firm Details</th>
+                                    <th>Firm KYC </th>
+                                    <th>Bank Verification</th>
+                                    <th>User Authorization</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><i nz-icon nzType="check-circle" class="text-success" nzTheme="fill"></i></td>
+                                    <td><i nz-icon nzType="check-circle" class="text-success" nzTheme="fill"></i></td>
+                                    <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td>
+                                    <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td>
+                                    <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td>
+                                </tr>
+                            </tbody>
+                        </nz-table>
                     </nz-card>
                 </div>
             </section>
@@ -222,7 +305,7 @@
                         </div>
                     </ng-template>
                 </nz-page-header>
-                <nz-card class="card-bg-light">
+                <nz-card class="">
                     <div class="row">
                         <div class="col-md-4 mb-3 d-flex">
                             <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
@@ -317,7 +400,7 @@
                         </div>
                     </ng-template>
                 </nz-page-header>
-                <nz-card class="card-bg-light">
+                <nz-card class="">
                     <div class="row">
                         <div class="col-md-4 mb-3 d-flex">
                             <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
@@ -410,7 +493,7 @@
             </div>
         </ng-template>
     </nz-page-header>
-    <nz-card class="card-bg-light">
+    <nz-card class="">
         <div class="row">
             <div class="col-md-4 mb-3 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
@@ -494,7 +577,7 @@
         </nz-tab>
     </nz-tabset>
     <ng-template #extraTemplate>
-        <button class="bg-gray text-white" nz-button>Edit</button>
+        <button class="px-5" nzType="primary" nz-button>Edit</button>
     </ng-template>
 </nz-card>
 

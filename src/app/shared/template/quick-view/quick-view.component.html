@@ -1,4 +1,7 @@
 <section>
+    <div>
+        <i nz-icon nzType="arrow-left" role="button" nzTheme="outline" class="mr-4 font-size-20"></i>
+    </div>
     <div class="row my-md-4">
         <div class="col-12 justify-content-center d-flex">
             <i nz-icon nzType="user" style="font-size: 100px; border-radius: 50%;" nzTheme="outline"></i>
@@ -23,14 +26,14 @@
     <div class="row">
         <!-- <nz-divider></nz-divider> -->
         <div class="col-md-12 mb-md-3">
-            <a class="h5 text-primary align-self-center"  (click)="isChangePassword = true">
-                <i nz-icon nzType="lock" nzTheme="outline"></i>
+            <a class="h5 text-primary d-flex align-items-center"  (click)="isChangePassword = true">
+                <i nz-icon nzType="lock" class="mr-3" nzTheme="outline"></i>
                 Change Password
             </a>
         </div>
         <div class="col-md-12">
-            <a class="h5 text-primary align-self-center" (click)="showLogoutModalConfirm()">
-                <i nz-icon nzType="logout" nzTheme="outline"></i>
+            <a class="h5 text-primary d-flex align-items-center" (click)="showLogoutModalConfirm()">
+                <i nz-icon nzType="logout" class="mr-3" nzTheme="outline"></i>
                 Logout
             </a>
         </div>

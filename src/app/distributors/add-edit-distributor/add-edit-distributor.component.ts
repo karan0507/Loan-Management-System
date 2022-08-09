@@ -19,6 +19,7 @@ export class AddEditDistributorComponent implements OnInit {
   currentDistributorID:any
   isEdit : boolean = false;
   currentDistributorDetials
+  switchValue : boolean = false;
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
     private ac_route: ActivatedRoute) { }
 
@@ -46,7 +47,8 @@ this.getDistributorsDetaisl()
       ifsc_code: [null, [Validators.required]],
       branch: [null, [Validators.required]],
       daily_credit_limit: [null],
-      max_appr_limit: [null]
+      max_appr_limit: [null],
+      switch : [false,[Validators.required]]
     })
   }
 
@@ -54,7 +56,6 @@ this.getDistributorsDetaisl()
     console.log(this.distributorForm.value.firmname);
     this.loadBtn = true;
     let data = new FormData();
-    console.debug()
     data.append('firm_name', this.distributorForm.get('firmname').value);
     data.append('firm_type', this.distributorForm.get('firm_type').value);
     data.append('address_line_1', this.distributorForm.get('adddr_1').value);
@@ -67,15 +68,19 @@ this.getDistributorsDetaisl()
     data.append('account_number', this.distributorForm.get('ac_number').value);
     data.append('ifsc', this.distributorForm.get('ifsc_code').value);
     data.append('branch', this.distributorForm.get('branch').value);
+    data.append('is_active', this.distributorForm.get('switch').value ? 'Active' : 'Inactive')
 
     console.log(data);
     
     this.http.addEditDistributor(data).subscribe((res: any) => {
       if (res?.success) {
         this.message.success(res?.message)
+        this.loadBtn = false;
         this.router.navigateByUrl('/distributors')
       } else {
         this.message.error(res?.message)
+        this.loadBtn = false;
+
       }
     })
   }

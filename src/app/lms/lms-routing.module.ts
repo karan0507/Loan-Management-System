@@ -101,7 +101,11 @@ const routes: Routes = [
             data: {
               title: 'Add Loan',
               parent: 'LMS',
-              custom_url: 'add-loan'
+              custom_url: 'add-loan',
+              globalCommonData:{
+                hideBranchFilter : true,
+                hidGlobalButton : true,
+                },
             }
           },
           {
@@ -110,7 +114,11 @@ const routes: Routes = [
             data: {
               title: 'Edit Loan',
               parent: 'LMS',
-              custom_url: 'edit-loan'
+              custom_url: 'edit-loan',
+              globalCommonData:{
+                hideBranchFilter : true,
+                hidGlobalButton : true,
+                },
             }
           },
           {
@@ -118,7 +126,11 @@ const routes: Routes = [
             component: ViewLoanComponent,
             data: {
               title: 'View Loan',
-              parent: 'LMS'
+              parent: 'LMS',
+              globalCommonData:{
+                hideBranchFilter : true,
+                hidGlobalButton : true,
+                },
             }
           },
         ]

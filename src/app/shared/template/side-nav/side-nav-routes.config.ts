@@ -47,6 +47,14 @@ export const ROUTES: SideNavInterface[] = [
                 iconTheme: '',
                 submenu: [] 
             },
+            { 
+                path: 'masters/scheme',
+                title: 'Schemes', 
+                iconType: '', 
+                icon: '',
+                iconTheme: '',
+                submenu: [] 
+            },
         ]
     },
     {

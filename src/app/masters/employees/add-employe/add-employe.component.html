@@ -23,7 +23,7 @@
     </nz-form-item>
 
     <!-- employeeCode -->
-    <nz-form-item class="col-lg-6" *ngIf="isEditMode">
+    <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Employee Code</nz-form-label>
       <nz-form-control [nzSpan]="14" nzHasFeedback>
         <input nz-input formControlName="employeeCode"/>
@@ -75,7 +75,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Reporting Manager</nz-form-label>
       <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="reportingManagerErrorTpl">
-        <nz-select formControlName="reportingManager" nzPlaceHolder="Please Select Reporting Manager">
+        <nz-select formControlName="reportingManager" nzPlaceHolder="Please Select Reporting Manager" (nzFocus)="getReportingManagers()">
           <nz-option class=" text-capitalize" *ngFor="let manager of reportingManagersList" [nzValue]="manager.id"
             [nzLabel]="manager.first_name +' '+ manager.last_name"></nz-option>
         </nz-select>
@@ -87,14 +87,14 @@
 
     <!-- branch -->
     <nz-form-item class="col-lg-6">
+
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Assign Branch</nz-form-label>
-      <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="branchErrorTpl">
-        <nz-select nzMode="multiple" formControlName="branch" nzPlaceHolder="Select Branch">
-          <nz-option *ngFor="let branch of branchList" [nzValue]="branch.id" [nzLabel]="branch.branch_name"></nz-option>
-        </nz-select>
-        <ng-template #branchErrorTpl let-control>
-          <ng-container *ngIf="control.hasError('required')">Please select your Assign Branch!</ng-container>
-        </ng-template>
+      <nz-form-control [nzSpan]="14" nzHasFeedback nzErrorTip="Please select Stockists">
+        <nz-select formControlName="branch" class="w-100" nzPlaceHolder="Select Branch">
+        <nz-option *ngFor="let option of branchList;" [nzLabel]="option.branch_name"
+              [nzValue]="option.id">
+        </nz-option>
+      </nz-select>
       </nz-form-control>
     </nz-form-item>
 
@@ -102,7 +102,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Mobile no</nz-form-label>
       <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="mobileNumErrorTpl">
-        <input nz-input formControlName="mobileNum" />
+        <input nz-input formControlName="mobileNum" max="10"/>
         <ng-template #mobileNumErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your Mobile number!</ng-container>
         </ng-template>
@@ -167,7 +167,7 @@
     <div class="d-flex ms-auto">
       <button nz-button nzType="default" class="text-black border-dark" (click)="handleCancel($event)">Cancel</button>
       <button nz-button nzType="primary" class="ml-3  px-5 text-white border-0" (click)="handleOk()"
-        [nzLoading]="isOkLoading" [disabled]="!addEmployeeForm.valid">Save</button>
+        [nzLoading]="isOkLoading" [disabled]="addEmployeeForm.invalid ? true : false">Save</button>
     </div>
   </div>
 </div>

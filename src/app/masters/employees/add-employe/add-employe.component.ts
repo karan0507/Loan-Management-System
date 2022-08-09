@@ -11,11 +11,12 @@ import { HttpService } from 'src/app/shared/services/http.service';
 })
 export class AddEmployeComponent implements OnInit {
   addEmployeeForm: FormGroup;
-
+  branches: any
+  branchList: any = [];
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router,
-    private acRoute: ActivatedRoute) { 
+    private acRoute: ActivatedRoute) {
   }
-  
+
   isEditMode: boolean;
   ngOnInit(): void {
     this.route.url.includes('/edit-employee') ? this.isEditMode = true : this.isEditMode = false;
@@ -29,10 +30,10 @@ export class AddEmployeComponent implements OnInit {
       role: ['', [Validators.required]],
       reportingManager: ['', [Validators.required]],
       branch: ['', [Validators.required]],
-      mobileNum: ['', [Validators.required]],
+      mobileNum: ['', [Validators.required, Validators.pattern("^[7-9][0-9]{9}$")]],
       email: ['', [Validators.email, Validators.required]],
-      password: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]],
-      confirm: ['', [!this.isEditMode? this.confirmValidator: Validators.nullValidator]],
+      password: ['', [!this.isEditMode ? Validators.required : Validators.nullValidator]],
+      confirm: ['', [!this.isEditMode ? this.confirmValidator : Validators.nullValidator]],
       status: ['', [Validators.required]]
     });
 
@@ -58,10 +59,10 @@ export class AddEmployeComponent implements OnInit {
     formData.append('designation', this.addEmployeeForm.get('designation').value);
     formData.append('reporting_manager', this.addEmployeeForm.get('reportingManager').value);
     formData.append('role', this.addEmployeeForm.get('role').value);
-    let branch:any[]=[this.addEmployeeForm.get('branch').value];
-    formData.append('branches_assigned', JSON.stringify(branch));
+    // let branch:any[]=[this.addEmployeeForm.get('branch').value];JSON.stringify(this.branches)
+    formData.append('branches_assigned', this.addEmployeeForm.get('branch').value);
     formData.append('is_active', this.addEmployeeForm.get('status').value == "Active" ? 'active' : 'inactive');
-    if(!this.isEditMode){
+    if (!this.isEditMode) {
       formData.append('password', this.addEmployeeForm.get('password').value);
       formData.append('confirm_password', this.addEmployeeForm.get('confirm').value);
     }
@@ -79,9 +80,14 @@ export class AddEmployeComponent implements OnInit {
     });
   }
 
-  handleCancel(e: MouseEvent): void {
-    this.onReset(e);
+  onBranchChange(ids) {
+    console.log(ids);
 
+  }
+
+  handleCancel(e: MouseEvent): void {
+    console.log(this.addEmployeeForm.value);
+    this.onReset(e);
     this.route.navigate(['/masters/employee']);
   }
 
@@ -127,9 +133,9 @@ export class AddEmployeComponent implements OnInit {
   };
 
   //get team departments
-  teamDepartmentList:any[];
-  getTeamDepartments(){
-    this.http.getTeamDepartments().subscribe(res=>{
+  teamDepartmentList: any[];
+  getTeamDepartments() {
+    this.http.getTeamDepartments().subscribe(res => {
       if (res?.success) {
         this.teamDepartmentList = res?.data;
       } else {
@@ -139,9 +145,9 @@ export class AddEmployeComponent implements OnInit {
   }
 
   //get designations
-  designationsList:any[];
-  getDesignations(){
-    this.http.getDesignations().subscribe(res=>{
+  designationsList: any[];
+  getDesignations() {
+    this.http.getDesignations().subscribe(res => {
       if (res?.success) {
         this.designationsList = res?.data;
       } else {
@@ -151,9 +157,9 @@ export class AddEmployeComponent implements OnInit {
   }
 
   //get roles
-  roleList:any[];
-  getRoles(){
-    this.http.getRoles().subscribe(res=>{
+  roleList: any[];
+  getRoles() {
+    this.http.getRoles().subscribe(res => {
       if (res?.success) {
         this.roleList = res?.data;
       } else {
@@ -163,9 +169,9 @@ export class AddEmployeComponent implements OnInit {
   }
 
   //get reporting manager
-  reportingManagersList:any[];
-  getReportingManagers(){
-    this.http.getReportingManagers().subscribe(res=>{
+  reportingManagersList: any[];
+  getReportingManagers() {
+    this.http.getReportingManagers().subscribe(res => {
       if (res?.success) {
         this.reportingManagersList = res?.data?.results;
       } else {
@@ -175,18 +181,20 @@ export class AddEmployeComponent implements OnInit {
   }
 
   //get branches
-  branchList:any[];
-  getBranches(){
-    this.http.getBranchList().subscribe(res=>{
+ 
+  getBranches() {
+    this.http.getBranchList().subscribe(( res:any) => {
       if (res?.success) {
         this.branchList = res?.data?.results;
+        console.log(this.branchList);
+
       } else {
         this.message.error(res?.message);
       }
     })
   }
 
-  onReset(e:MouseEvent){
+  onReset(e: MouseEvent) {
     e.preventDefault();
     this.addEmployeeForm.reset();
     for (const key in this.addEmployeeForm.controls) {

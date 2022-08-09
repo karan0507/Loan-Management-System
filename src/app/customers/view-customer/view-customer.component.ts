@@ -23,6 +23,15 @@ pink = this.themeColors.pink
 yellow = this.themeColors.yellow;
 skyblue = this.themeColors.skyblue;
 orange = this.themeColors.orange;
+applicationStatusList : any = [{}]
+documentData : any = [
+  {id:1, name:'Aadhar Card',status:'pending', label:'Aadhar No.', value:'****7067'},
+  {id:2, name:'PAN Card',status:'pending',label:'PAN No.', value:'****3067M'},
+  {id:3, name:'GST Certificate',status:'pending', label:'GST number', value:'****7067'},
+  {id:4, name:'Memorandum of Agreement',status:'pending', label:'Aadhar No.', value:'****7067'},
+
+] 
+
 dummyData: number[] = [1];
 dummyDataLabels: string[] = ['No Data To Show'];
 dummyDataColors: Array<any> = [{
