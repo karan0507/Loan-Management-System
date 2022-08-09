@@ -33,7 +33,7 @@
         [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="page" [nzPageSize]="globalPageSize"> 
             <thead>
                 <tr>
-                    <th nzWidth="3rem">#</th>
+                    <th nzWidth="3rem">Sr no.</th>
                     <th>Branch Code</th>
                     <th>Branch Name</th>
                     <th>City/State</th>
@@ -62,7 +62,7 @@
                     <td>{{branch.active_users}}</td>
                     <td>{{branch.active_users}}</td>
                     <td>{{branch.active_users}}</td>
-                    <td>{{branch.created_at | date: short}}</td>
+                    <td>{{branch.created_at | date: short}} by  {{branch.created_by}}</td>
                     <td>{{branch.status}}</td>
                     <td nzRight>
                         <div>
@@ -72,14 +72,14 @@
                             </a>
                             <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                 <ul nz-menu>
-                                    <li nz-menu-item (click)="openDeleteModal(branch.id, branch.branch_code)">
+                                    <li nz-menu-item>
                                         <span class="m-l-5">View</span>
                                     </li>
                                     <li nz-menu-item [routerLink]="['/masters/branches/edit-branch']" [queryParams]="{id: branch.id}">
                                         <span class="m-l-5">Edit</span>
                                     </li>
                                     <li nz-menu-item (click)="onMakeActiveInactive(branch.id)">
-                                        <span class="m-l-5" >{{branch.status=='Active'?'Inactive': 'Active'}}</span>
+                                        <span class="m-l-5" >{{branch.status=='Active'?'Deactivate': 'Activate'}}</span>
                                     </li>
                                 </ul>
                             </nz-dropdown-menu>

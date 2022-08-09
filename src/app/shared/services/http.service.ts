@@ -209,6 +209,20 @@ export class HttpService {
 
   }
 
+  //master -> Schemes
+  public getSchemesList(data): Observable<any> {
+    return this.http.get(this.url + 'loan/master-loan-scheme-admin-get-list/', { params: data })
+  }
+  public getSpecificScheme(id): Observable<any> {
+    return this.http.get(this.url + 'loan/master-loan-scheme-admin-get-detail/' + id)
+  }
+  public addEditNewScheme(formData): Observable<any> {
+    return this.http.post(this.url + 'loan/master-loan-scheme-admin-add-edit/', formData)
+  }
+  public makeSchemeAcitiveInactive(id): Observable<any> {
+    return this.http.put(this.url + 'loan/master-loan-scheme-admin-activate-deactivate/' + id, {})
+  }
+
   public getLMSLoansList(data) {
     return this.http.get(this.url + 'loan/loan-admin-get-list/', { params: data })
   }

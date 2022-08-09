@@ -7,7 +7,7 @@
         <div class="row">
             <div class="col-md-4 mb-3 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                    <input type="text" nz-input placeholder="Search by name, mobile" (change)="this.getEmployeeList()"
+                    <input type="text" nz-input placeholder="Search by name, mobile, designation, employee code, email" (change)="this.getEmployeeList()"
                         [(ngModel)]="searchValue" />
                 </nz-input-group>
                 <ng-template #suffixIconButton>
@@ -41,14 +41,15 @@
             [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="page" [nzPageSize]="globalPageSize">
             <thead>
                 <tr>
-                    <th nzWidth="3rem">#</th>
-                    <th>Employee name</th>
+                    <th nzWidth="3rem">Sr no.</th>
                     <th>Employee Code</th>
-                    <th>Work Role</th>
-                    <th>Designation</th>
+                    <th>Branch</th>
+                    <th>Employee name</th>
                     <th>Mobile No.</th>
                     <th>Email-ID</th>
-                    <th>Regd. On</th>
+                    <th>Work Role</th>
+                    <th>Designation</th>
+                    <th>Created At</th>
                     <th>Status</th>
                     <th nzWidth="5rem" nzRight>Action</th>
                 </tr>
@@ -58,13 +59,16 @@
                     <td>{{i+1}}</td>
                     <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                    <td>{{employee.first_name}}</td>
                     <td>{{employee.employee_code}}</td>
-                    <td>{{employee.role?.role}}</td>
-                    <td>{{employee.designation?.designation}}</td>
+                    <td class="text-wrap">
+                        <span *ngFor="let branch of employee.branches_assigned; let lastELem = last">{{branch.branch_name}}<span *ngIf="!lastELem">, </span></span>
+                    </td>
+                    <td>{{employee.first_name}}</td>
                     <td>+91 {{employee.mobile}}</td>
                     <td>{{employee.email}}</td>
-                    <td>{{employee.created_at | date: 'short'}}</td>
+                    <td>{{employee.role?.role}}</td>
+                    <td>{{employee.designation?.designation}}</td>
+                    <td>{{employee.created_at | date: 'short'}} by {{employee.created_by}}</td>
                     <td>{{employee.status}}</td>
                     <td nzRight>
                         <div>
@@ -74,18 +78,23 @@
                             </a>
                             <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                 <ul nz-menu>
-                                    <li nz-menu-item (click)="openChangePasswordModal(employee.first_name, employee.id, employee.employee_code)">
-                                        <span class="m-l-5">Change
-                                            Password</span>
+                                    <li nz-menu-item>
+                                        <span class="m-l-5">View</span>
                                     </li>
                                     <li nz-menu-item routerLink="/masters/employee/edit-employee" [queryParams]="{id: employee.id}">
                                         <span class="m-l-5">Edit</span>
                                     </li>
-                                    <li nz-menu-item (click)="openDeleteModal(employee.id, employee.employee_code)">
-                                        <span class="m-l-5">Delete</span>
+                                    <li nz-menu-item (click)="openChangePasswordModal(employee.first_name, employee.id, employee.employee_code)">
+                                        <span class="m-l-5">Change
+                                            Password</span>
                                     </li>
+                                    
+                                    <!-- <li nz-menu-item (click)="openDeleteModal(employee.id, employee.employee_code)">
+                                        <span class="m-l-5">Delete</span>
+                                    </li> -->
+                                   
                                     <li nz-menu-item (click)="onMakeActiveInactive(employee.id)">
-                                        <span class="m-l-5">{{employee.status=='Active'?'Inactive': 'Active'}}</span>
+                                        <span class="m-l-5">{{employee.status=='Active'?'Deactivate': 'Activate'}}</span>
                                     </li>
                                     <li nz-menu-item
                                         (click)="openShowPasswordModal(employee.id, employee.employee_code)">

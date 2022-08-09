@@ -11,41 +11,8 @@ import { HttpService } from 'src/app/shared/services/http.service';
   styleUrls: ['./scheme-list.component.css']
 })
 export class SchemeListComponent implements OnInit {
-//  Modal Actions
-api_call_loader = {
-  'listLoader': false,
-  'button': false
-}
-// Modal 
-isModalOpen: boolean = false;
-isAuthorizeUser: boolean = false
-isDeleteDistibutor: boolean = false;
-//  Table attributes
-page: any
-globalPageSize: any;
-total_count: any
-searchValue: any
-distributorsList: any = []
-globalBranchData: any;
-status: any;
-globalDateRangeFilterData: any = ''
-switchValue: boolean = false;
-currentDistributorsDetail: any
-authorizedUserData: any = [
-  {
-    "userId": "rirani",
-    "jobTitleName": "Developer",
-    "firstName": "Romin",
-    "lastName": "Irani",
-    "preferredFullName": "Romin Irani",
-    "employeeCode": "E1",
-    "region": "CA",
-    "phoneNumber": "408-1234567",
-    "emailAddress": "romin.k.irani@gmail.com"
-  },
-]
 
-disabledDate = (current: Date): boolean =>
+  disabledDate = (current: Date): boolean =>
   // Can not select days before today and today
   differenceInCalendarDays(current, new Date()) > 0;
 customRanges = {
@@ -60,113 +27,109 @@ customRanges = {
   'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
   // d.setMonth(d.getMonth() - 3);
 };
+  constructor(private http: HttpService, private message: NzMessageService) { }
 
-constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
+  // loader
+  api_call_loader = {
+    'listLoader': false,
+    'button': false
+  }
 
-ngOnInit(): void {
-  this.page = 1;
-  this.globalPageSize = '30';
-  this.getDistributorsList()
+  //  Table attributes
+  page: any = 1;
+  globalPageSize: any = '30';
+  total_count: any
+  searchValue: any
+  schemeList: any = [];
 
-  this.global.globalBranchData.subscribe((res: any) => {
-    if (res?.id) {
-      this.globalBranchData = res;
-      this.getDistributorsList();
-    }
-  })
-}
-
-handleCancel() {
-  this.isAuthorizeUser = false
-  this.isDeleteDistibutor = false
-  this.isModalOpen = false
-}
-
-getDistributorsList(tableFilter?) {
-  this.api_call_loader['listLoader'] = true
-  let data = {}
-  if (this.searchValue) {
+  //search
+  ngOnInit(): void {
     this.page = 1;
-    data['page'] = this.page
-    data['keyword'] = this.searchValue
+    this.globalPageSize = '30';
+    this.getSchemeList();
   }
-  if (tableFilter) {
-    this.page = tableFilter?.pageIndex;
-    this.globalPageSize = tableFilter?.pageSize;
-    data['page'] = this.page
-    data['limit'] = this.globalPageSize
-  } else {
-    data['page'] = this.page
-    data['limit'] = this.globalPageSize
-  }
-  if (this.globalDateRangeFilterData) {
-    data['start_date'] = moment(this.globalDateRangeFilterData[0]).format("YYYY-MM-DD")
-    data['end_date'] = moment(this.globalDateRangeFilterData[1]).format("YYYY-MM-DD")
-  }
-  if (this.status) {
-    data['status'] = this.status
-  }
-  this.http.getDistributorsList(data).subscribe((res: any) => {
-    if (res?.success) {
-      this.distributorsList = res?.data?.results
-      this.total_count = res?.data?.total_count
-      this.api_call_loader['listLoader'] = false
-    } else {
-      this.message.error(res?.message)
-      this.api_call_loader['listLoader'] = false
-    }
-  })
-}
 
-actionMethods(data, type?) {
-  if (type == 'delete') {
-    this.api_call_loader['button'] = true
-    this.http.deleteDistributor(data?.id).subscribe((res: any) => {
+  getSchemeList(tableFilter?) {
+    this.api_call_loader['listLoader'] = true;
+    let data = {}
+    if (tableFilter) {
+      this.page = tableFilter?.pageIndex;
+      this.globalPageSize = tableFilter?.pageSize;
+      data['page'] = this.page
+      data['limit'] = this.globalPageSize
+    }
+    else {
+      data['page'] = this.page
+      data['limit'] = this.globalPageSize
+    }
+    if (this.searchValue) {
+      data['page'] = 1
+      data['keyword'] = this.searchValue;
+    }
+
+    if (this.dateFilterValues) {
+      let start_date = this.formatDate(this.dateFilterValues[0]);
+      let end_date = this.formatDate(this.dateFilterValues[1]);
+      data['page'] = 1
+      data['start_date'] = start_date;
+      data['end_date'] = end_date;
+    }
+
+    if (this.filterByStatus) {
+      data['page'] = 1
+      data['status'] = this.filterByStatus;
+    }
+
+    this.http.getSchemesList(data).subscribe((res: any) => {
       if (res?.success) {
-        this.message.success(res?.message);
-        this.api_call_loader['button'] = false
-        this.isModalOpen = false  
-        this.currentDistributorsDetail = null
-        this.getDistributorsList()
+        this.schemeList = res?.data?.results
+        this.total_count = res?.data?.total_count
+        this.api_call_loader['listLoader'] = false
       } else {
         this.message.error(res?.message)
-        this.api_call_loader['button'] = false
-        this.isModalOpen = false
+        this.api_call_loader['listLoader'] = false
       }
     })
+  }
 
-  }else if(type == 'ac_dc'){
-    this.api_call_loader['button'] = true;
-    console.log(this.currentDistributorsDetail);
-    
-    this.http.activeInActiveDistributor(this.currentDistributorsDetail?.id).subscribe((res:any)=>{
-      if(res?.success){
+  // reset all filters
+  resetFilters() {
+    this.searchValue = null;
+    this.dateFilterValues = null;
+    this.filterByStatus = null;
+    this.getSchemeList();
+  }
+
+  //status toggle
+  onMakeActiveInactive(id) {
+    this.http.makeSchemeAcitiveInactive(id).subscribe(res => {
+      if (res?.success) {
         this.message.success(res?.message);
-        this.isModalOpen = false;
-        this.currentDistributorsDetail = null
-        this.getDistributorsList();
+        this.getSchemeList();
+      } else {
+        this.message.error(res?.message);
       }
+
     })
   }
-}
 
-getSwitchValue(data) {
-  console.log(data);
-  
-  if (data?.status == 'Inactive') {
-    this.switchValue = false;
-  } else if (data?.status == 'Active') {
-    this.switchValue = true
+  //date filter
+  dateFilterValues: any;
+
+  formatDate(date) {
+    var d = new Date(date),
+      month = '' + (d.getMonth() + 1),
+      day = '' + d.getDate(),
+      year = d.getFullYear();
+
+    if (month.length < 2)
+      month = '0' + month;
+    if (day.length < 2)
+      day = '0' + day;
+
+    return [year, month, day].join('-');
   }
-  this.currentDistributorsDetail = data
-  return this.switchValue
-}
 
-resetFilters() {
-  this.searchValue = null;
-  this.globalDateRangeFilterData = null;
-  this.status = null
-  this.page = 1;
-  this.getDistributorsList()
-}
+  //filter by
+  filterByStatus: any;
 }

@@ -31,6 +31,8 @@ export class AddVaultComponent implements OnInit {
       state: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]],
       pinCode: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]],
       assignBranch: ['', [Validators.required]],
+      AuthorizedPersonMobile: ['',  [!this.isEditMode? Validators.required: Validators.nullValidator]],
+      AuthorizedPersonName: ['',  [!this.isEditMode? Validators.required: Validators.nullValidator]],
       vaultCode: [{value: '', disabled: true}],
       status: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]]
     });
