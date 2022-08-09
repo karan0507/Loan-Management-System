@@ -97,7 +97,7 @@ export class LendersComponent implements OnInit {
   closeDeleteModal(id: number) {
     this.branchId = null;
     this.isDeleteModalOpen = false;
-  }
+  } 
 
   // delete 
   onDelete() {
