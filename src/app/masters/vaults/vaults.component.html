@@ -50,7 +50,7 @@
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
                     <td>{{vaults.vault_name}}</td>
                     <td>{{vaults.vault_code}}</td>
-                    <td>{{vaults.address_line_1}}</td>
+                    <td>{{vaults.address_line_1}}</td> 
                     <td>{{vaults.address_line_2}}</td>
                     <td class="text-wrap">
                         <span *ngFor="let branch of vaults.branches_assigned; let lastELem = last">{{branch.branch_name}}<span *ngIf="!lastELem">, </span></span>

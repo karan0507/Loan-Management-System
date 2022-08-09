@@ -21,8 +21,10 @@
                 </button>
             </div>
             <div class="col-md-8 mb-3 d-flex justify-content-md-end flex-wrap">
-                <nz-range-picker style="min-width: 10rem;" [(ngModel)]="dateFilterValues" (ngModelChange)="getEmployeeList()"></nz-range-picker>
-                <nz-select class="mx-1 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByValue" (ngModelChange)="getEmployeeList()" nzAllowClear nzPlaceHolder="Filter By Role">
+                <nz-range-picker style="min-width: 10rem;" [(ngModel)]="dateFilterValues"
+                    (ngModelChange)="getEmployeeList()"></nz-range-picker>
+                <nz-select class="mx-1 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByValue"
+                    (ngModelChange)="getEmployeeList()" nzAllowClear nzPlaceHolder="Filter By Role">
                     <nz-option *ngFor="let role of roleList" [nzValue]="role.id" [nzLabel]="role.role_name"></nz-option>
                 </nz-select>
                 <nz-select class="mb-2" style="min-width: 10rem;" [(ngModel)]="status" nzAllowClear
@@ -41,12 +43,13 @@
             <thead>
                 <tr>
                     <th nzWidth="3rem">#</th>
-                    <th>Employee name</th>
                     <th>Employee Code</th>
-                    <th>Work Role</th>
-                    <th>Designation</th>
+                    <th>Branch</th>
+                    <th>Employee name</th>
                     <th>Mobile No.</th>
                     <th>Email-ID</th>
+                    <th>Work Role</th>
+                    <th>Designation</th>
                     <th>Regd. On</th>
                     <th>Status</th>
                     <th nzWidth="5rem" nzRight>Action</th>
@@ -57,13 +60,17 @@
                     <td>{{i+1}}</td>
                     <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                    <td>{{employee.first_name}}</td>
                     <td>{{employee.employee_code}}</td>
-                    <td>{{employee.role?.role}}</td>
-                    <td>{{employee.designation?.designation}}</td>
+                    <td> <span
+                            *ngFor="let branch of employee.branches_assigned; let lastELem = last">{{branch.branch_name}}<span
+                                *ngIf="!lastELem">, </span></span>
+                    </td>
+                    <td>{{employee.first_name}} {{employee.last_name}}</td>
                     <td>+91 {{employee.mobile}}</td>
                     <td>{{employee.email}}</td>
-                    <td>{{employee.created_at | date: 'short'}}</td>
+                    <td>{{employee.role?.role}}</td>
+                    <td>{{employee.designation?.designation}}</td>
+                    <td>{{employee.created_at | date: 'short'}} by {{employee.created_by}}</td>
                     <td>{{employee.status}}</td>
                     <td nzRight>
                         <div>
@@ -73,11 +80,13 @@
                             </a>
                             <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                 <ul nz-menu>
-                                    <li nz-menu-item (click)="openChangePasswordModal(employee.first_name, employee.id, employee.employee_code)">
+                                    <li nz-menu-item
+                                        (click)="openChangePasswordModal(employee.first_name, employee.id, employee.employee_code)">
                                         <span class="m-l-5">Change
                                             Password</span>
                                     </li>
-                                    <li nz-menu-item routerLink="/masters/employee/edit-employee" [queryParams]="{id: employee.id}">
+                                    <li nz-menu-item routerLink="/masters/employee/edit-employee"
+                                        [queryParams]="{id: employee.id}">
                                         <span class="m-l-5">Edit</span>
                                     </li>
                                     <li nz-menu-item (click)="openDeleteModal(employee.id, employee.employee_code)">
@@ -100,7 +109,8 @@
     </nz-card>
 </section>
 
-<app-password [isVisible]="passwordModel" [employeeDetail]="employeeDetail" (modalVisible)="passwordModel=$event" (passwordChanged)="getEmployeeList()"></app-password>
+<app-password [isVisible]="passwordModel" [employeeDetail]="employeeDetail" (modalVisible)="passwordModel=$event"
+    (passwordChanged)="getEmployeeList()"></app-password>
 
 <nz-modal [(nzVisible)]="isDeleteModalOpen" [nzWidth]="'600px'" nzClassName="titleContent" [nzTitle]="null"
     [nzClosable]="false" [nzFooter]="null">
