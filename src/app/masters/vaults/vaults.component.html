@@ -3,10 +3,10 @@
 </div> -->
 <section>
     <nz-card>
-        <div class="row"> 
+        <div class="row">
             <div class="col-md-4 mb-3 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                    <input type="text" nz-input placeholder="Search by name, mobile" (change)="this.getVaultsList()"
+                    <input type="text" nz-input placeholder="Search by vault ID, name, authorized person (name and mobile)" (change)="this.getVaultsList()"
                         [(ngModel)]="searchValue" />
                 </nz-input-group>
                 <ng-template #suffixIconButton>
@@ -21,9 +21,15 @@
             <div class="col-md-8 mb-3 d-flex justify-content-md-end flex-wrap">
                 <nz-range-picker style="min-width: 10rem;" [(ngModel)]="dateFilterValues"
                     (ngModelChange)="getVaultsList()"></nz-range-picker>
-                <nz-select class="mx-1 mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By ">
-                    <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
-                    <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
+                <nz-select class="mb-2 mx-1" style="min-width: 10rem;" [(ngModel)]="filterByStatus" nzAllowClear
+                    (ngModelChange)="getVaultsList()" nzPlaceHolder="Filter By Status">
+                    <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
+                    <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
+                </nz-select>
+                <nz-select class="mb-2" style="min-width: 10rem;" [(ngModel)]="filterByStatus" nzAllowClear
+                    (ngModelChange)="getVaultsList()" nzPlaceHolder="Filter By Lenders">
+                    <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
+                    <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
                 </nz-select>
             </div>
         </div>
@@ -36,13 +42,15 @@
             [nzFrontPagination]="false" [nzPageIndex]="page" [nzPageSize]="globalPageSize">
             <thead>
                 <tr>
-                    <th nzWidth="3rem"></th>
-                    <th nzWidth="3rem">#</th>
+                    <th nzWidth="3rem">Sr no.</th>
+                    <th>Vault ID</th>
                     <th>Vault Name</th>
-                    <th>UID</th>
-                    <th>Address</th>
-                    <th>Regd. On </th>
-                    <th>Branch name</th>
+                    <th>City/State</th>
+                    <th>Pincode</th>
+                    <th>Authorized Person</th>
+                    <th>Branch</th>
+                    <th>Lender</th>
+                    <th>Created At </th>
                     <th>Status</th>
                     <th nzWidth="5rem" nzRight>Action</th>
                 </tr>
@@ -52,13 +60,18 @@
                     <td>{{i+1}}</td>
                     <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                    <td>{{vaults.vault_name}}</td>
                     <td>{{vaults.vault_code}}</td>
-                    <td>{{vaults.address_line_1}}</td>
-                    <td>{{vaults.address_line_2}}</td>
+                    <td>{{vaults.vault_name}}</td>
+                    <td>{{vaults.city}}/{{vaults.state.state}}</td>
+                    <td>{{vaults.pincode}}</td>
+                    <td>-</td>
                     <td class="text-wrap">
-                        <span *ngFor="let branch of vaults.branches_assigned; let lastELem = last">{{branch.branch_name}}<span *ngIf="!lastELem">, </span></span>
+                        <span
+                            *ngFor="let branch of vaults.branches_assigned; let lastELem = last">{{branch.branch_name}}<span
+                                *ngIf="!lastELem">, </span></span>
                     </td>
+                    <td>-</td>
+                    <td>{{vaults.created_at | date: short}} by {{vaults.created_by}}</td>
                     <td>{{vaults.status}}</td>
                     <td nzRight>
                         <div>
@@ -67,22 +80,23 @@
                                 <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
                             </a>
                             <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                <ul nz-menu>    
-                                    <li nz-menu-item routerLink="/masters/vaults/edit-vault" [queryParams]="{id: vaults.id}">
+                                <ul nz-menu>
+                                    <li nz-menu-item routerLink="/masters/vaults/edit-vault"
+                                        [queryParams]="{id: vaults.id}">
                                         <span class="m-l-5">Edit</span>
                                     </li>
                                     <li nz-menu-item (click)="openDeleteModal(vaults.id, vaults.vault_code)">
-                                        <span class="m-l-5" >Delete</span>
+                                        <span class="m-l-5">Delete</span>
                                     </li>
                                     <li nz-menu-item (click)="onMakeActiveInactive(vaults.id)">
-                                        <span class="m-l-5">{{vaults.status=='Active'?'Inactive': 'Active'}}</span>
+                                        <span class="m-l-5">{{vaults.status=='Active'?'Deactivate': 'Activate'}}</span>
                                     </li>
                                     <li nz-menu-item routerLink="/masters/vaults/view-collaterals">
                                         <span class="m-l-5">View Collaterals</span>
                                     </li>
                                 </ul>
                             </nz-dropdown-menu>
-                        </div> 
+                        </div>
                     </td>
                 </tr>
             </tbody>

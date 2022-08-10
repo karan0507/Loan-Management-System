@@ -74,6 +74,29 @@
           </ng-template>
         </nz-form-control>
       </nz-form-item>
+
+      <!-- Authorized Person mobile -->
+      <nz-form-item class="col-lg-6">
+        <nz-form-label [nzSpan]="9" nzRequired class="text-left">Authorized Person mobile</nz-form-label>
+        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="AuthorizedPersonMobile">
+          <input nz-input formControlName="AuthorizedPersonMobile" />
+          <ng-template #AuthorizedPersonMobile let-control>
+            <ng-container *ngIf="control.hasError('required')">Please input your Authorized Person mobile!</ng-container>
+          </ng-template>
+        </nz-form-control>
+      </nz-form-item>
+
+      <!-- Authorized Person name -->
+      <nz-form-item class="col-lg-6">
+        <nz-form-label [nzSpan]="9" nzRequired class="text-left">Authorized Person name</nz-form-label>
+        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="AuthorizedPersonName">
+          <input nz-input formControlName="AuthorizedPersonName" />
+          <ng-template #AuthorizedPersonName let-control>
+            <ng-container *ngIf="control.hasError('required')">Please input your Authorized Person name!</ng-container>
+          </ng-template>
+        </nz-form-control>
+      </nz-form-item>
+      
     </ng-container>
 
     <!-- branch -->
@@ -88,6 +111,8 @@
         </ng-template>
       </nz-form-control>
     </nz-form-item>
+
+      
 
     <!-- status -->
     <nz-form-item class="col-lg-6" *ngIf="!isEditMode">

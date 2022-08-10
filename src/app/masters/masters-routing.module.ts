@@ -75,7 +75,7 @@ const routes: Routes = [
           title: 'Schemes',
           parent: 'Masters',
           globalCommonData: {
-            hideBranchFilter: false,
+            hideBranchFilter: true,
             hidGlobalButton: false,
             btn_name: '+ Add Schemes',
             btn_url: '/masters/scheme/add-scheme'

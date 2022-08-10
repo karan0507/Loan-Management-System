@@ -74,9 +74,9 @@ export class VaultsComponent implements OnInit {
       data['end_date'] = end_date;
     }
 
-    if (this.filterByValue) {
+    if (this.filterByStatus) {
       data['page'] = 1
-      data['status'] = this.filterByValue;
+      data['status'] = this.filterByStatus;
     }
 
     this.http.getVaultList(data).subscribe((res: any) => {
@@ -95,7 +95,7 @@ export class VaultsComponent implements OnInit {
   resetFilters() {
     this.searchValue = null;
     this.dateFilterValues = null;
-    this.filterByValue = null;
+    this.filterByStatus = null;
     this.getVaultsList();
   }
 
@@ -161,7 +161,7 @@ export class VaultsComponent implements OnInit {
   }
 
   //filter by
-  filterByValue: any;
+  filterByStatus: any;
 
  // Table Dropdowns functions
  expandSet = new Set<number>();
