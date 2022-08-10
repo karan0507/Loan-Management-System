@@ -68,7 +68,7 @@
                     <td>{{employee.email}}</td>
                     <td>{{employee.role?.role}}</td>
                     <td>{{employee.designation?.designation}}</td>
-                    <td>{{employee.created_at | date: 'short'}} by {{employee.created_by}}</td>
+                    <td>{{employee.created_at | date: 'short'}} <br> {{employee?.created_by?.name ? 'by ' + employee?.created_by?.name : '' }}</td>
                     <td>{{employee.status}}</td>
                     <td nzRight>
                         <div>
