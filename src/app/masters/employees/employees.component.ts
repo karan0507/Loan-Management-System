@@ -59,7 +59,7 @@ export class EmployeesComponent implements OnInit {
       data['status'] = this.status
     }
 
-    if (this.dateFilterValues) {
+    if (this.dateFilterValues && (this.dateFilterValues[0])) {
       let start_date = this.formatDate(this.dateFilterValues[0]);
       let end_date = this.formatDate(this.dateFilterValues[1]);
       data['page'] = 1
@@ -163,7 +163,7 @@ export class EmployeesComponent implements OnInit {
 
 
   //date filter
-  dateFilterValues: any;
+  dateFilterValues: any = '';
 
   formatDate(date) {
     var d = new Date(date),
