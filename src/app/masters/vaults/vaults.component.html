@@ -19,7 +19,7 @@
                 </button>
             </div>
             <div class="col-md-8 mb-3 d-flex justify-content-md-end flex-wrap">
-                <nz-range-picker style="min-width: 10rem;" [(ngModel)]="dateFilterValues"
+                <nz-range-picker style="min-width: 10rem;" [(ngModel)]="dateFilterValues" [nzDisabledDate]="disabledDate" [nzRanges]="customRanges"
                     (ngModelChange)="getVaultsList()"></nz-range-picker>
                 <nz-select class="mb-2 mx-1" style="min-width: 10rem;" [(ngModel)]="filterByStatus" nzAllowClear
                     (ngModelChange)="getVaultsList()" nzPlaceHolder="Filter By Status">
@@ -62,7 +62,7 @@
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
                     <td>{{vaults.vault_code}}</td>
                     <td>{{vaults.vault_name}}</td>
-                    <td>{{vaults.city}}/{{vaults.state.state}}</td>
+                    <td>{{vaults.city_state}}</td>
                     <td>{{vaults.pincode}}</td>
                     <td>-</td>
                     <td class="text-wrap">

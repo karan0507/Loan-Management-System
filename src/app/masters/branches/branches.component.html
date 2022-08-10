@@ -17,7 +17,7 @@
                 </button>
             </div>
             <div class="col-md-8 mb-3 d-flex justify-content-md-end flex-wrap">
-                <nz-range-picker style="min-width: 10rem;" [(ngModel)]="dateFilterValues" (ngModelChange)="getBranchList()"></nz-range-picker>
+                <nz-range-picker style="min-width: 10rem;" [(ngModel)]="dateFilterValues" [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" (ngModelChange)="getBranchList()"></nz-range-picker>
                 <nz-select class="mx-1 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByValue" (ngModelChange)="getBranchList()" nzAllowClear nzPlaceHolder="Filter By Status">
                     <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
                     <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
@@ -55,14 +55,14 @@
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
                     <td>{{branch.branch_code}}</td>
                     <td>{{branch.branch_name}}</td>
-                    <td>{{branch.city}}/{{branch.state.state}}</td>
+                    <td>{{branch.city_state?.city/state}}</td>
                     <!-- <td>{{branch?.address}}</td> -->
                     <td>{{branch.pincode}}</td>
                     <td>{{branch.active_users}}</td>
                     <td>{{branch.active_users}}</td>
                     <td>{{branch.active_users}}</td>
                     <td>{{branch.active_users}}</td>
-                    <td>{{branch.created_at | date: short}} by  {{branch.created_by}}</td>
+                    <td>{{branch.created_at | date: short}} by  {{branch.created_by?.name}}</td>
                     <td>{{branch.status}}</td>
                     <td nzRight>
                         <div>
