@@ -29,7 +29,9 @@ customRanges = {
   constructor(private http: HttpService, private message: NzMessageService) { }
   // modal
   isDeleteModalOpen: boolean = false;
+  isModalOpen: boolean = false;
   isOkLoading: boolean = false;
+  switchValue: boolean = false;
 
   // loader
   api_call_loader = {
@@ -115,26 +117,26 @@ customRanges = {
   }
 
   //delete modal
-  deleteId: number;
+  vaultId: number;
   vaults_code: string;
   openDeleteModal(id: number, vaults_code: string) {
-    this.deleteId = id;
+    this.vaultId = id;
     this.isDeleteModalOpen = true;
     this.vaults_code = vaults_code;
   }
   closeDeleteModal(id: number) {
-    this.deleteId = null;
+    this.vaultId = null;
     this.isDeleteModalOpen = false;
   }
 
   // delete 
   onDelete() {
     this.isOkLoading = true;
-    this.http.deleteVault(this.deleteId).subscribe((res: any) => {
+    this.http.deleteVault(this.vaultId).subscribe((res: any) => {
       if (res?.success) {
         this.isOkLoading = false;
         this.isDeleteModalOpen = false;
-        this.deleteId = null;
+        this.vaultId = null;
         this.message.success(res?.message);
         this.getVaultsList();
       } else {
@@ -145,9 +147,19 @@ customRanges = {
   }
 
   //status toggle
-  onMakeActiveInactive(id) {
-    this.http.makeVaultAcitiveInactive(id).subscribe(res => {
+   openAcDcModal(id: number) {
+    this.vaultId = id;
+    this.isModalOpen = true;
+  }
+  closeAcDcModal() {
+    this.vaultId = null;
+    this.isModalOpen = false;
+  }
+  onMakeActiveInactive() {
+    this.http.makeVaultAcitiveInactive(this.vaultId).subscribe(res => {
       if (res?.success) {
+        this.isModalOpen = false;
+        this.vaultId = null;
         this.message.success(res?.message);
         this.getVaultsList();
       } else {

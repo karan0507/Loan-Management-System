@@ -29,7 +29,9 @@ export class BranchesComponent implements OnInit {
   constructor(private http: HttpService, private message: NzMessageService) { }
   // modal
   isDeleteModalOpen: boolean = false;
+  isModalOpen: boolean = false;
   isOkLoading: boolean = false;
+  switchValue: boolean = false;
 
   // loader
   api_call_loader = {
@@ -84,12 +86,12 @@ export class BranchesComponent implements OnInit {
 
     this.http.getBranchList(data).subscribe((res: any) => {
       if (res?.success) {
-        this.branchList = res?.data?.results
-        this.total_count = res?.data?.total_count
-        this.api_call_loader['listLoader'] = false
+        this.branchList = res?.data?.results;
+        this.total_count = res?.data?.total_count;
+        this.api_call_loader['listLoader'] = false;
       } else {
         this.message.error(res?.message)
-        this.api_call_loader['listLoader'] = false
+        this.api_call_loader['listLoader'] = false;
       }
     })
   }
@@ -114,7 +116,7 @@ export class BranchesComponent implements OnInit {
     this.branchId = null;
     this.isDeleteModalOpen = false;
   }
-
+ 
   // delete 
   onDelete() {
     this.isOkLoading = true;
@@ -133,9 +135,20 @@ export class BranchesComponent implements OnInit {
   }
 
   //status toggle
-  onMakeActiveInactive(id) {
-    this.http.makeBranchActiveInactive(id).subscribe(res => {
+  openAcDcModal(id: number) {
+    this.branchId = id;
+    this.isModalOpen = true;
+  }
+  closeAcDcModal() {
+    this.branchId = null;
+    this.isModalOpen = false;
+  }
+  onMakeActiveInactive() {
+    this.api_call_loader['button'] = true;
+    this.http.makeBranchActiveInactive(this.branchId).subscribe(res => {
       if (res?.success) {
+        this.isModalOpen = false;
+        this.branchId = null;
         this.message.success(res?.message);
         this.getBranchList();
       } else {

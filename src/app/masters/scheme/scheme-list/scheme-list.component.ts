@@ -28,6 +28,9 @@ export class SchemeListComponent implements OnInit {
     // d.setMonth(d.getMonth() - 3);
   };
   constructor(private http: HttpService, private message: NzMessageService) { }
+  //modal
+  isModalOpen: boolean = false;
+  switchValue: boolean = false;
 
   // loader
   api_call_loader = {
@@ -93,6 +96,7 @@ export class SchemeListComponent implements OnInit {
   }
 
   // reset all filters
+  schemeId:number;
   resetFilters() {
     this.searchValue = null;
     this.dateFilterValues = null;
@@ -101,9 +105,19 @@ export class SchemeListComponent implements OnInit {
   }
 
   //status toggle
-  onMakeActiveInactive(id) {
-    this.http.makeSchemeAcitiveInactive(id).subscribe(res => {
+   openAcDcModal(id: number) {
+    this.schemeId = id;
+    this.isModalOpen = true;
+  }
+  closeAcDcModal() {
+    this.schemeId = null;
+    this.isModalOpen = false;
+  }
+  onMakeActiveInactive() {
+    this.http.makeSchemeAcitiveInactive(this.schemeId).subscribe(res => {
       if (res?.success) {
+        this.isModalOpen = false;
+        this.schemeId = null;
         this.message.success(res?.message);
         this.getSchemeList();
       } else {
