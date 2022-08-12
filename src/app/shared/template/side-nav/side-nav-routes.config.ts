@@ -131,7 +131,7 @@ export const ROUTES: SideNavInterface[] = [
         submenu: []
     },
     {
-        path: '',
+        path: 'application',
         title: 'Application',
         iconType: 'nzIcon',
         iconTheme: 'outline',

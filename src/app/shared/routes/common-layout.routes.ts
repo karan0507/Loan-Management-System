@@ -30,6 +30,10 @@ export const CommonLayout_ROUTES: Routes = [
         loadChildren: () => import('../../lenders/lenders.module').then(m => m.LendersModule),
     },
     {
+        path: 'application',
+        loadChildren: () => import('../../application/application.module').then(m => m.ApplicationModule),
+    },
+    {
         path: 'collaterals',
         loadChildren: () => import('../../collaterals/collaterals.module').then(m => m.CollateralsModule),
     },
