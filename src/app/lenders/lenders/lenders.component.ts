@@ -28,7 +28,9 @@ customRanges = {
   constructor(private http: HttpService, private message: NzMessageService) { }
   // modal
   isDeleteModalOpen: boolean = false;
+  isModalOpen: boolean = false;
   isOkLoading: boolean = false;
+  switchValue: boolean = false;
 
   // loader
   api_call_loader = {
@@ -132,9 +134,19 @@ customRanges = {
   }
 
   //status toggle
-  onMakeActiveInactive(id) {
-    this.http.makeBranchActiveInactive(id).subscribe(res => {
+  openAcDcModal(id: number) {
+    this.branchId = id;
+    this.isModalOpen = true;
+  }
+  closeAcDcModal() {
+    this.branchId = null;
+    this.isModalOpen = false;
+  }
+  onMakeActiveInactive() {
+    this.http.makeBranchActiveInactive(this.branchId).subscribe(res => {
       if (res?.success) {
+        this.isModalOpen = false;
+        this.branchId = null;
         this.message.success(res?.message);
         this.getLendersList();
       } else {

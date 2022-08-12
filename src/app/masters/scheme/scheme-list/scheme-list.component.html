@@ -20,8 +20,8 @@
                 </button>
             </div>
             <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
-                <nz-range-picker style="min-width: 10rem;"
-                [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" [(ngModel)]="dateFilterValues" (ngModelChange)="getSchemeList()" class="mx-1"></nz-range-picker>
+                <nz-range-picker style="min-width: 10rem;" [nzDisabledDate]="disabledDate" [nzRanges]="customRanges"
+                    [(ngModel)]="dateFilterValues" (ngModelChange)="getSchemeList()" class="mx-1"></nz-range-picker>
                 <nz-select class="mb-2" style="min-width: 10rem;" [(ngModel)]="filterByStatus" nzAllowClear
                     (ngModelChange)="getSchemeList()" nzPlaceHolder="Filter By Status">
                     <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
@@ -63,13 +63,15 @@
                         <td>{{ data.start_date ? data?.start_date : '-' }}</td>
                         <td>{{ data.end_date ? data.end_date : '-' }}</td>
                         <td>{{ data.lenders ? data.lenders : '-' }}</td>
-                        <td>{{ data.created_at ? (data.created_at | date: "mediumDate") : '-'}} by {{data.created_by?.name}}</td>
+                        <td>{{ data.created_at ? (data.created_at | date: "mediumDate") : '-'}} by
+                            {{data.created_by?.name}}</td>
                         <td>{{ data.status ? data.status : '-' }}</td>
                         <td nzRight>
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
                                     [nzTrigger]="'click'" (click)="getSwitchValue(data)" [nzPlacement]="'bottomRight'"
-                                    [nzDropdownMenu]="latestUploadDropDown">
+                                    [nzDropdownMenu]="latestUploadDropDown"
+                                    (click)="data.status=='Active'? this.switchValue = true:this.switchValue = false;">
                                     <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
@@ -82,8 +84,9 @@
                                             [queryParams]="{id:data.id}">
                                             <span class="m-l-5">Edit</span>
                                         </li>
-                                        <li nz-menu-item (click)="onMakeActiveInactive(data.id)">
-                                            <span class="m-l-5" >{{data.status=='Active'?'Deactivate': 'Activate'}}</span>
+                                        <li nz-menu-item (click)="openAcDcModal(data.id)">
+                                            <span class="font-size-12 mr-2">Inactive</span> <nz-switch [(ngModel)]="switchValue"></nz-switch>
+                                            <span class="font-size-12 ml-2">Active</span> 
                                         </li>
                                         <!-- <li nz-menu-item>
                                     <span class="m-l-5">Firm Verification</span>
@@ -110,4 +113,26 @@
 
 
     </nz-card>
+</section>
+
+<section class="wrapper">
+    <!-- [nzWidth]="isAuthorizeUser ? '1000px' : '600px'" -->
+    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="null"
+        [nzClosable]="true " (nzOnCancel)="closeAcDcModal()" [nzFooter]="null">
+
+        <section>
+            <div class="d-flex flex-column justify-content-center">
+                <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
+                <h3 class="text-center my-3">This action will <span *ngIf="!switchValue">Deactivate</span> <span *ngIf="switchValue">Activate</span> this account</h3>
+                <p class="text-center">If required, you can <span *ngIf="switchValue">Deactivate</span> <span *ngIf="!switchValue">Activate</span> this account after 15 days</p>
+                <h6 class="text-center my-3">Are you sure?</h6>
+                <div class="d-flex justify-content-center">
+                    <button nz-button class="text-black border-dark" (click)="closeAcDcModal()" nzType="default"
+                        nzGhost>Cancel</button>
+                    <button nz-button  (click)="onMakeActiveInactive()" nzType="primary" class="ml-3 px-5">Ok</button>
+
+                </div>
+            </div>
+        </section>
+    </nz-modal>
 </section>
