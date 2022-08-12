@@ -30,6 +30,7 @@ export class BranchesComponent implements OnInit {
   // modal
   isDeleteModalOpen: boolean = false;
   isModalOpen: boolean = false;
+  isCountModalOpen: boolean = false;
   isOkLoading: boolean = false;
   switchValue: boolean = false;
 
