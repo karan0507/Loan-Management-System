@@ -31,6 +31,7 @@
         <nz-table #columnTable [nzLoading]="api_call_loader['listLoader']" [nzData]="branchList" [nzTotal]="total_count"
         (nzQueryParams)="branchList[0] ? getBranchList($event) : null"  [nzShowTotal]="botTotalCount"
         [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="page" [nzPageSize]="globalPageSize"> 
+        <!-- [nzScroll]="{ x: '1500px', y: '' }" -->
             <thead>
                 <tr>
                     <th nzWidth="3rem">Sr no.</th>
@@ -122,8 +123,8 @@
         <section>
             <div class="d-flex flex-column justify-content-center">
                 <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-                <h3 class="text-center my-3">This action will <span *ngIf="!switchValue">Deactivate</span> <span *ngIf="switchValue">Activate</span> this account</h3>
-                <p class="text-center">If required, you can <span *ngIf="switchValue">Deactivate</span> <span *ngIf="!switchValue">Activate</span> this account after 15 days</p>
+                <h3 class="text-center my-3">This action will <span *ngIf="!switchValue">Deactivate</span> <span *ngIf="switchValue">Activate</span> this branch</h3>
+                <p class="text-center">If required, you can <span *ngIf="switchValue">Deactivate</span> <span *ngIf="!switchValue">Activate</span> this branch after 15 days</p>
                 <h6 class="text-center my-3">Are you sure?</h6>
                 <div class="d-flex justify-content-center">
                     <button nz-button class="text-black border-dark" (click)="closeAcDcModal()" nzType="default"
