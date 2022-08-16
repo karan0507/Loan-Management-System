@@ -64,7 +64,7 @@
                         <td>{{ data.start_date ? data?.start_date : '-' }}</td>
                         <td>{{ data.end_date ? data.end_date : '-' }}</td>
                         <td>{{ data.lenders ? data.lenders : '-' }}</td>
-                        <td>{{ data.created_at ? (data.created_at | date: "mediumDate") : '-'}} by
+                        <td>{{ data.created_at ? (data.created_at | date: "medium") : '-'}} by
                             {{data.created_by?.name}}</td>
                         <td>{{ data.status ? data.status : '-' }}</td>
                         <td nzRight>

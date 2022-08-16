@@ -151,8 +151,7 @@
     <nz-modal [(nzVisible)]="isCountModalOpen" nzClassName="titleContent" [nzTitle]="null" [nzClosable]="true "
         (nzOnCancel)="this.isCountModalOpen=false" [nzFooter]="null" [nzWidth]="1000">
 
-        <section>
-            <div class="d-flex flex-column justify-content-center">
+            <div class="d-flex flex-column justify-content-center px-2 py-4">
                 <div class="totalCount">
                     <nz-table #columnTable [nzLoading]="api_call_loader['listLoader']" [nzData]="branchList"
                         [nzTotal]="total_count" (nzQueryParams)="branchList[0] ? getBranchList($event) : null"
@@ -177,6 +176,5 @@
                     </nz-table>
                 </div>
             </div>
-        </section>
     </nz-modal>
 </section>

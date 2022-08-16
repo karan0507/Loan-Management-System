@@ -2,14 +2,16 @@
     <button nz-button nzType="primary" class="ml-auto" routerLink="/lenders/add-lender">+ Add Lender</button>
 </div> -->
 <section>
-    <nz-card> 
+    <nz-card>
         <div class="row">
             <div class="col-md-4 mb-3 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                    <input type="text" nz-input placeholder="Search by name, mobile" (change)="this.getLendersList()" [(ngModel)]= "searchValue"/>
+                    <input type="text" nz-input placeholder="Search by name, mobile" (change)="this.getLendersList()"
+                        [(ngModel)]="searchValue" />
                 </nz-input-group>
                 <ng-template #suffixIconButton>
-                    <button nz-button nzType="secondary" nzSearch (click)="searchValue.trim()? this.getLendersList(): ''"><i nz-icon nzType="search"></i></button>
+                    <button nz-button nzType="secondary" nzSearch
+                        (click)="searchValue.trim()? this.getLendersList(): ''"><i nz-icon nzType="search"></i></button>
                 </ng-template>
                 <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
                     class="ml-2" (click)="resetFilters()">
@@ -17,94 +19,102 @@
                 </button>
             </div>
             <div class="col-md-8 mb-3 d-flex justify-content-md-end flex-wrap">
-                <nz-range-picker style="min-width: 10rem;" [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" [(ngModel)]="dateFilterValues" (ngModelChange)="getLendersList()"></nz-range-picker>
-                <nz-select class="mx-1 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByValue" (ngModelChange)="getLendersList()" nzAllowClear nzPlaceHolder="Filter By ">
+                <nz-range-picker style="min-width: 10rem;" [nzDisabledDate]="disabledDate" [nzRanges]="customRanges"
+                    [(ngModel)]="dateFilterValues" (ngModelChange)="getLendersList()"></nz-range-picker>
+                <nz-select class="mx-1 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByValue"
+                    (ngModelChange)="getLendersList()" nzAllowClear nzPlaceHolder="Filter By ">
                     <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
                     <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
                 </nz-select>
             </div>
         </div>
-
-        <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
+        <div class="totalCount">
+            <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
         [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
-        <nz-table #columnTable [nzLoading]="api_call_loader['listLoader']" [nzData]="lendersList" [nzTotal]="total_count"
-        (nzQueryParams)="lendersList[0] ? getLendersList($event) : null" 
-        [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="page" [nzPageSize]="globalPageSize">
-         <!-- [nzScroll]="{ x: '1500px', y: '' }" -->
-            <thead>
-                <tr>
-                    <th nzWidth="3rem">#</th>
-                    <th>Lender Detail</th>
-                    <th>Regd. On </th>
-                    <th>NBFC Line Given</th>
-                    <th>Amt. Received in Escrow A/C</th>
-                    <th>Verified(KYC)</th>
-                    <th>Status</th>
-                    <th nzWidth="5rem" nzRight>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr *ngFor="let lender of lendersList; index as i">
-                    <td>{{i+1}}</td>
-                    <!-- <td *ngIf="page === 1">{{i+1}}</td>
+            <nz-table #columnTable [nzLoading]="api_call_loader['listLoader']" [nzData]="lendersList"
+                [nzTotal]="total_count" (nzQueryParams)="lendersList[0] ? getLendersList($event) : null"
+                [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="page"
+                [nzPageSize]="globalPageSize">
+                <!-- [nzScroll]="{ x: '1500px', y: '' }" -->
+                <thead>
+                    <tr>
+                        <th nzWidth="3rem">#</th>
+                        <th>Lender Detail</th>
+                        <th>Regd. On </th>
+                        <th>NBFC Line Given</th>
+                        <th>Amt. Received in Escrow A/C</th>
+                        <th>Verified(KYC)</th>
+                        <th>Status</th>
+                        <th nzWidth="5rem" nzRight>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let lender of lendersList; index as i">
+                        <td>{{i+1}}</td>
+                        <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                    <td>{{lender.display_name}}</td>
-                    <td>{{lender.created_at | date: short}} </td>
-                    <td>{{lender.nbfc_line_given}}</td>
-                    <td>{{lender.amt_received}}</td>
-                    <td>{{lender.verified_kyc}}</td>
-                    <td>{{lender.is_active}}</td>
-                    <td nzRight>
-                        <div>
-                            <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
-                                [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown"
-                                (click)="lender.status=='Active'? this.switchValue = true:this.switchValue = false;">
-                                <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                            </a>
-                            <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                <ul nz-menu>
-                                    <li nz-menu-item routerLink="/lenders/view-lender">
-                                        <span class="m-l-5">View</span>
-                                    </li>
-                                    <li nz-menu-item routerLink="/lenders/edit-lender">
-                                        <span class="m-l-5">Edit</span>
-                                    </li>
-                                    <li nz-menu-item (click)="openAcDcModal(lender.id)">
-                                        <span class="font-size-12 mr-2">Inactive</span> <nz-switch [(ngModel)]="switchValue"></nz-switch>
-                                        <span class="font-size-12 ml-2">Active</span> 
-                                    </li>
-                                    <li nz-menu-item>
-                                        <span class="m-l-5">Upload Agreement</span>
-                                    </li>
-                                    <li nz-menu-item>
-                                        <span class="m-l-5">Show Agreement</span>
-                                    </li>
-                                </ul>
-                            </nz-dropdown-menu>
-                        </div>
-                    </td>
-                </tr>
-            </tbody>
-        </nz-table>
+                        <td>{{lender.display_name}}</td>
+                        <td>{{lender.created_at | date: "medium"}} </td>
+                        <td>{{lender.nbfc_line_given}}</td>
+                        <td>{{lender.amt_received}}</td>
+                        <td>{{lender.verified_kyc}}</td>
+                        <td>{{lender.is_active}}</td>
+                        <td nzRight>
+                            <div>
+                                <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
+                                    [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
+                                    [nzDropdownMenu]="latestUploadDropDown"
+                                    (click)="lender.status=='Active'? this.switchValue = true:this.switchValue = false;">
+                                    <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                                </a>
+                                <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                    <ul nz-menu>
+                                        <li nz-menu-item routerLink="/lenders/view-lender">
+                                            <span class="m-l-5">View</span>
+                                        </li>
+                                        <li nz-menu-item routerLink="/lenders/edit-lender">
+                                            <span class="m-l-5">Edit</span>
+                                        </li>
+                                        <li nz-menu-item (click)="openAcDcModal(lender.id)">
+                                            <span class="font-size-12 mr-2">Inactive</span>
+                                            <nz-switch [(ngModel)]="switchValue"></nz-switch>
+                                            <span class="font-size-12 ml-2">Active</span>
+                                        </li>
+                                        <li nz-menu-item>
+                                            <span class="m-l-5">Upload Agreement</span>
+                                        </li>
+                                        <li nz-menu-item>
+                                            <span class="m-l-5">Show Agreement</span>
+                                        </li>
+                                    </ul>
+                                </nz-dropdown-menu>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </nz-table>
+        </div>
     </nz-card>
 
 </section>
 
 <section class="wrapper">
     <!-- [nzWidth]="isAuthorizeUser ? '1000px' : '600px'" -->
-    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="null"
-        [nzClosable]="true " (nzOnCancel)="closeAcDcModal()" [nzFooter]="null">
+    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="null" [nzClosable]="true "
+        (nzOnCancel)="closeAcDcModal()" [nzFooter]="null">
 
         <section>
             <div class="d-flex flex-column justify-content-center">
                 <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-                <h3 class="text-center my-3">This action will <span *ngIf="!switchValue">Deactivate</span> <span *ngIf="switchValue">Activate</span> this lender</h3>
-                <p class="text-center">If required, you can <span *ngIf="switchValue">Deactivate</span> <span *ngIf="!switchValue">Activate</span> this lender after 15 days</p>
+                <h3 class="text-center my-3">This action will <span *ngIf="!switchValue">Deactivate</span> <span
+                        *ngIf="switchValue">Activate</span> this lender</h3>
+                <p class="text-center">If required, you can <span *ngIf="switchValue">Deactivate</span> <span
+                        *ngIf="!switchValue">Activate</span> this lender after 15 days</p>
                 <h6 class="text-center my-3">Are you sure?</h6>
                 <div class="d-flex justify-content-center">
                     <button nz-button class="text-black border-dark" (click)="closeAcDcModal()" nzType="default"
                         nzGhost>Cancel</button>
-                    <button nz-button  (click)="onMakeActiveInactive()" nzType="primary" class="ml-3 px-5">Ok</button>
+                    <button nz-button (click)="onMakeActiveInactive()" nzType="primary" class="ml-3 px-5">Ok</button>
 
                 </div>
             </div>
