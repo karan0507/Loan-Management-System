@@ -42,6 +42,7 @@
         <nz-table #columnTable [nzLoading]="api_call_loader['listLoader']" [nzData]="vaultsList" [nzTotal]="total_count"
             (nzQueryParams)="vaultsList[0] ? getVaultsList($event) : null" [nzShowSizeChanger]="true"
             [nzFrontPagination]="false" [nzPageIndex]="page" [nzPageSize]="globalPageSize">
+             <!-- [nzScroll]="{ x: '1500px', y: '' }" -->
             <thead>
                 <tr>
                     <th nzWidth="3rem">Sr no.</th>

@@ -225,6 +225,10 @@ rotateimg180 {
     border-radius: 10px !important;
   }
 
+.cursor_pointer{
+    cursor:  pointer !important;
+}
+
 @media only screen and (max-width: 500px) {
     .ant-calendar-range {
         width: 276px;

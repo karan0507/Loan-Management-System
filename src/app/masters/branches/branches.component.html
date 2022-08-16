@@ -6,10 +6,12 @@
         <div class="row">
             <div class="col-md-4 mb-3 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                    <input type="text" nz-input placeholder="Search by name, mobile" (change)="this.getBranchList()" [(ngModel)]= "searchValue" />
+                    <input type="text" nz-input placeholder="Search by name, mobile" (change)="this.getBranchList()"
+                        [(ngModel)]="searchValue" />
                 </nz-input-group>
                 <ng-template #suffixIconButton>
-                    <button nz-button nzType="secondary" nzSearch (click)="searchValue.trim()? this.getBranchList(): ''"><i nz-icon nzType="search"></i></button>
+                    <button nz-button nzType="secondary" nzSearch
+                        (click)="searchValue.trim()? this.getBranchList(): ''"><i nz-icon nzType="search"></i></button>
                 </ng-template>
                 <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
                     class="ml-2" (click)="resetFilters()">
@@ -17,8 +19,11 @@
                 </button>
             </div>
             <div class="col-md-8 mb-3 d-flex justify-content-md-end flex-wrap">
-                <nz-range-picker style="min-width: 10rem;" [(ngModel)]="dateFilterValues" [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" (ngModelChange)="getBranchList()"></nz-range-picker>
-                <nz-select class="mx-1 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByValue" (ngModelChange)="getBranchList()" nzAllowClear nzPlaceHolder="Filter By Status">
+                <nz-range-picker style="min-width: 10rem;" [(ngModel)]="dateFilterValues"
+                    [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" (ngModelChange)="getBranchList()">
+                </nz-range-picker>
+                <nz-select class="mx-1 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByValue"
+                    (ngModelChange)="getBranchList()" nzAllowClear nzPlaceHolder="Filter By Status">
                     <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
                     <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
                 </nz-select>
@@ -27,75 +32,80 @@
 
         <!-- [nzPageIndex]="page" 
         [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
-       <div class="totalCount">
-        <nz-table #columnTable [nzLoading]="api_call_loader['listLoader']" [nzData]="branchList" [nzTotal]="total_count"
-        (nzQueryParams)="branchList[0] ? getBranchList($event) : null"  [nzShowTotal]="botTotalCount"
-        [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="page" [nzPageSize]="globalPageSize"> 
-        <!-- [nzScroll]="{ x: '1500px', y: '' }" -->
-            <thead>
-                <tr>
-                    <th nzWidth="3rem">Sr no.</th>
-                    <th>Branch Code</th>
-                    <th>Branch Name</th>
-                    <th>City/State</th>
-                    <!-- <th>Address</th> -->
-                    <th>Pincodes</th>
-                    <th>Active Employees</th>
-                    <th>Active Distributors</th>
-                    <th>Active Customers</th>
-                    <th>Active Loans</th>
-                    <th>Created At</th>
-                    <th>Status</th>
-                    <th nzWidth="5rem" nzRight>Action</th>
-                </tr> 
-            </thead>
-            <tbody>
-                <tr *ngFor="let branch of branchList; index as i">
-                    <td>{{i+1}}</td>
-                    <!-- <td *ngIf="page === 1">{{i+1}}</td>
+        <div class="totalCount">
+            <nz-table #columnTable [nzLoading]="api_call_loader['listLoader']" [nzData]="branchList"
+                [nzTotal]="total_count" (nzQueryParams)="branchList[0] ? getBranchList($event) : null"
+                [nzShowTotal]="botTotalCount" [nzShowSizeChanger]="true" [nzFrontPagination]="false"
+                [nzPageIndex]="page" [nzPageSize]="globalPageSize">
+                <!-- [nzScroll]="{ x: '1500px', y: '' }" -->
+                <thead>
+                    <tr>
+                        <th nzWidth="3rem">Sr no.</th>
+                        <th>Branch Code</th>
+                        <th>Branch Name</th>
+                        <th>City/State</th>
+                        <!-- <th>Address</th> -->
+                        <th>Pincodes</th>
+                        <th>Active Employees</th>
+                        <th>Active Distributors</th>
+                        <th>Active Customers</th>
+                        <th>Active Loans</th>
+                        <th>Created At</th>
+                        <th>Status</th>
+                        <th nzWidth="5rem" nzRight>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let branch of branchList; index as i">
+                        <td>{{i+1}}</td>
+                        <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                    <td>{{branch.branch_code}}</td>
-                    <td>{{branch.branch_name}}</td>
-                    <td>{{branch.city_state?.city/state}}</td>
-                    <!-- <td>{{branch?.address}}</td> -->
-                    <td>{{branch.pincode}}</td>
-                    <td>{{branch.active_users}}</td>
-                    <td>{{branch.active_users}}</td>
-                    <td>{{branch.active_users}}</td>
-                    <td>{{branch.active_users}}</td>
-                    <td>{{branch.created_at | date: short}} by  {{branch.created_by?.name}}</td>
-                    <td>{{branch.status}}</td>
-                    <td nzRight>
-                        <div>
-                            <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
-                                [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown" (click)="branch.status=='Active'? this.switchValue = true:this.switchValue = false;">
-                                <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                            </a>
-                            <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                <ul nz-menu>
-                                    <li nz-menu-item>
-                                        <span class="m-l-5">View</span>
-                                    </li>
-                                    <li nz-menu-item [routerLink]="['/masters/branches/edit-branch']" [queryParams]="{id: branch.id}">
-                                        <span class="m-l-5">Edit</span>
-                                    </li>
-                                    <li nz-menu-item (click)="openAcDcModal(branch.id)">
-                                        <span class="font-size-12 mr-2">Inactive</span> <nz-switch [(ngModel)]="switchValue"></nz-switch>
-                                        <span class="font-size-12 ml-2">Active</span> 
-                                    </li>
-                                </ul>
-                            </nz-dropdown-menu>
-                        </div>
-                    </td>
-                </tr>
-            </tbody>
-        </nz-table>
-        <ng-template #botTotalCount>
-            <div class="font-weight-semibold">
-                <b>{{total_count}} Results Found </b>
-            </div>
-        </ng-template>
-       </div>
+                        <td>{{branch.branch_code}}</td>
+                        <td>{{branch.branch_name}}</td>
+                        <td>{{branch.city_state?.city/state}}</td>
+                        <!-- <td>{{branch?.address}}</td> -->
+                        <td>{{branch.pincode}}</td>
+                        <td class="cursor_pointer" (click)="this.isCountModalOpen=true">{{branch.active_users}}</td>
+                        <td class="cursor_pointer">{{branch.active_users}}</td>
+                        <td class="cursor_pointer">{{branch.active_users}}</td>
+                        <td class="cursor_pointer">{{branch.active_users}}</td>
+                        <td>{{branch.created_at | date: short}} by {{branch.created_by?.name}}</td>
+                        <td>{{branch.status}}</td>
+                        <td nzRight>
+                            <div>
+                                <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
+                                    [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
+                                    [nzDropdownMenu]="latestUploadDropDown"
+                                    (click)="branch.status=='Active'? this.switchValue = true:this.switchValue = false;">
+                                    <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                                </a>
+                                <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                    <ul nz-menu>
+                                        <li nz-menu-item>
+                                            <span class="m-l-5">View</span>
+                                        </li>
+                                        <li nz-menu-item [routerLink]="['/masters/branches/edit-branch']"
+                                            [queryParams]="{id: branch.id}">
+                                            <span class="m-l-5">Edit</span>
+                                        </li>
+                                        <li nz-menu-item (click)="openAcDcModal(branch.id)">
+                                            <span class="font-size-12 mr-2">Inactive</span>
+                                            <nz-switch [(ngModel)]="switchValue"></nz-switch>
+                                            <span class="font-size-12 ml-2">Active</span>
+                                        </li>
+                                    </ul>
+                                </nz-dropdown-menu>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </nz-table>
+            <ng-template #botTotalCount>
+                <div class="font-weight-semibold">
+                    <b>{{total_count}} Results Found </b>
+                </div>
+            </ng-template>
+        </div>
     </nz-card>
 
 
@@ -117,20 +127,54 @@
 
 <section class="wrapper">
     <!-- [nzWidth]="isAuthorizeUser ? '1000px' : '600px'" -->
-    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="null"
-        [nzClosable]="true " (nzOnCancel)="closeAcDcModal()" [nzFooter]="null">
+    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="null" [nzClosable]="true "
+        (nzOnCancel)="closeAcDcModal()" [nzFooter]="null">
 
         <section>
             <div class="d-flex flex-column justify-content-center">
                 <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-                <h3 class="text-center my-3">This action will <span *ngIf="!switchValue">Deactivate</span> <span *ngIf="switchValue">Activate</span> this branch</h3>
-                <p class="text-center">If required, you can <span *ngIf="switchValue">Deactivate</span> <span *ngIf="!switchValue">Activate</span> this branch after 15 days</p>
+                <h3 class="text-center my-3">This action will <span *ngIf="!switchValue">Deactivate</span> <span
+                        *ngIf="switchValue">Activate</span> this branch</h3>
+                <p class="text-center">If required, you can <span *ngIf="switchValue">Deactivate</span> <span
+                        *ngIf="!switchValue">Activate</span> this branch after 15 days</p>
                 <h6 class="text-center my-3">Are you sure?</h6>
                 <div class="d-flex justify-content-center">
                     <button nz-button class="text-black border-dark" (click)="closeAcDcModal()" nzType="default"
                         nzGhost>Cancel</button>
-                    <button nz-button  (click)="onMakeActiveInactive()" nzType="primary" class="ml-3 px-5">Ok</button>
+                    <button nz-button (click)="onMakeActiveInactive()" nzType="primary" class="ml-3 px-5">Ok</button>
 
+                </div>
+            </div>
+        </section>
+    </nz-modal>
+
+    <nz-modal [(nzVisible)]="isCountModalOpen" nzClassName="titleContent" [nzTitle]="null" [nzClosable]="true "
+        (nzOnCancel)="this.isCountModalOpen=false" [nzFooter]="null" [nzWidth]="1000">
+
+        <section>
+            <div class="d-flex flex-column justify-content-center">
+                <div class="totalCount">
+                    <nz-table #columnTable [nzLoading]="api_call_loader['listLoader']" [nzData]="branchList"
+                        [nzTotal]="total_count" (nzQueryParams)="branchList[0] ? getBranchList($event) : null"
+                        [nzShowTotal]="botTotalCount" [nzShowSizeChanger]="true" [nzFrontPagination]="false"
+                        [nzPageIndex]="page" [nzPageSize]="globalPageSize">
+                        <thead>
+                            <tr>
+                                <th nzWidth="3rem">Sr no.</th>
+                                <th>Name</th>
+                                <th>id</th>
+                               
+                            </tr>
+
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>-</td>
+                                <td>-</td>                        
+                            </tr>
+                        </tbody>
+                    </nz-table>
                 </div>
             </div>
         </section>

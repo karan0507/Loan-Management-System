@@ -43,6 +43,7 @@
                 [nzTotal]="total_count" (nzQueryParams)="employeesList[0] ? getEmployeeList($event) : null"
                 [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="page"
                 [nzPageSize]="globalPageSize">
+                 <!-- [nzScroll]="{ x: '1500px', y: '' }" -->
                 <thead>
                     <tr>
                         <th nzWidth="3rem">Sr no.</th>
