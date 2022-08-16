@@ -35,6 +35,7 @@
                 [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize"
                 [nzLoading]="api_call_loader['listLoader']" [nzShowTotal]="botTotalCount"
                 (nzQueryParams)="schemeList[0] ? getSchemeList($event) : ''">
+                 <!-- [nzScroll]="{ x: '1500px', y: '' }" -->
                 <thead>
                     <tr>
                         <th nzWidth="3rem">Sr no.</th>
