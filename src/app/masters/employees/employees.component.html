@@ -36,13 +36,11 @@
             </div>
         </div>
 
-        <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
-        [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
         <div class="totalCount">
-            <nz-table #basicTable [nzLoading]="api_call_loader['listLoader']" [nzData]="employeesList"
-                [nzTotal]="total_count" (nzQueryParams)="employeesList[0] ? getEmployeeList($event) : null"
-                [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="page"
-                [nzPageSize]="globalPageSize">
+                <nz-table #basicTable [nzData]="employeesList" [nzTotal]="total_count" [nzFrontPagination]="false"
+                [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize"
+                [nzLoading]="api_call_loader['listLoader']" [nzShowTotal]="botTotalCount"
+                (nzQueryParams)="employeesList[0] ? getEmployeeList($event) : ''">
                  <!-- [nzScroll]="{ x: '1500px', y: '' }" -->
                 <thead>
                     <tr>
@@ -56,7 +54,7 @@
                         <th>Designation</th>
                         <th>Created At</th>
                         <th>Status</th>
-                        <th nzWidth="5rem" nzRight>Action</th>
+                        <th nzRight>Action</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -75,7 +73,7 @@
                         <td>{{employee.email}}</td>
                         <td>{{employee.role?.role}}</td>
                         <td>{{employee.designation?.designation}}</td>
-                        <td>{{employee.created_at | date: 'short'}} <br> {{employee?.created_by?.name ? 'by ' +
+                        <td>{{employee.created_at | date: 'medium'}} <br> {{employee?.created_by?.name ? 'by ' +
                             employee?.created_by?.name : '' }}</td>
                         <td>{{employee.status}}</td>
                         <td nzRight>
@@ -114,6 +112,11 @@
                         </td>
                     </tr>
                 </tbody>
+                <ng-template #botTotalCount>
+                    <div class="font-weight-semibold">
+                        <b>{{total_count}} Results Found </b>
+                    </div>
+                </ng-template>
             </nz-table>
         </div>
     </nz-card>
