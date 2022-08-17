@@ -5,6 +5,7 @@ import { BranchesComponent } from './branches/branches.component';
 import { DeliveryPersonComponent } from './delivery-person/delivery-person.component';
 import { AddEmployeComponent } from './employees/add-employe/add-employe.component';
 import { EmployeesComponent } from './employees/employees.component';
+import { ViewEmployeeComponent } from './employees/view-employee/view-employee.component';
 import { AddEditSchemeComponent } from './scheme/add-edit-scheme/add-edit-scheme.component';
 import { SchemeListComponent } from './scheme/scheme-list/scheme-list.component';
 import { AddVaultComponent } from './vaults/add-vault/add-vault.component';
@@ -123,6 +124,21 @@ const routes: Routes = [
               globalCommonData: {
                 hideBranchFilter: true,
                 hidGlobalButton: true,
+              },
+            }
+          },
+          {
+            path: 'view-employee',
+            component: ViewEmployeeComponent,
+            data: {
+              title: 'View Employee',
+              parent: 'Masters',
+              custom_url: 'view-employee',
+              globalCommonData: {
+                hideBranchFilter: true,
+                hidGlobalButton: false,
+                btn_name: 'Edit',
+                btn_url:'/masters/employee/edit-employee'
               },
             }
           },

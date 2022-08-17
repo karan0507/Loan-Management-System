@@ -47,7 +47,7 @@ export class EmployeesComponent implements OnInit {
   searchValue: any
   employeesList: any = [];
   status: any;
-
+  _currEmployeeDetails: any
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
@@ -158,7 +158,7 @@ export class EmployeesComponent implements OnInit {
   }
 
   //status toggle
-  openAcDcModal(id: number) {
+  openAcDcModal(id: number, data) {
     this.employeeId = id;
     this.isModalOpen = true;
   }
