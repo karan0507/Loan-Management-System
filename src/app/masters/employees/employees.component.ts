@@ -105,6 +105,7 @@ export class EmployeesComponent implements OnInit {
     this.searchValue = null;
     this.dateFilterValues = null;
     this.filterByValue = null;
+    this.status = null
     this.getEmployeeList();
   }
 
