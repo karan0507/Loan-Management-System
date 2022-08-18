@@ -4,7 +4,7 @@
 <section>
     <nz-card>
         <div class="row mb-3">
-            <div class="col-md-4 mb-lg-0 mb-2 d-flex">
+            <div class="col-lg-4 mb-lg-0 mb-2 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                     <input type="text" nz-input placeholder="Search by name, mobile" (change)="this.getBranchList()"
                         [(ngModel)]="searchValue" />
@@ -18,7 +18,7 @@
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
-            <div class="col-md-8 mb-3 d-flex justify-content-md-end flex-wrap">
+            <div class="col-lg-8 mb-3 d-flex justify-content-md-end flex-wrap">
                 <nz-range-picker class="mb-lg-0 mb-2" style="min-width: 10rem;" [(ngModel)]="dateFilterValues"
                     [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" (ngModelChange)="getBranchList()">
                 </nz-range-picker>
@@ -37,7 +37,7 @@
                 [nzPageIndex]="page" [nzPageSize]="globalPageSize" [nzScroll]="{ x: '1500px', y: '50vh' }">
                 <thead>
                     <tr>
-                        <th nzWidth="3rem">Sr no.</th>
+                        <th nzWidth="5rem">Sr no.</th>
                         <th>Branch Code</th>
                         <th>Branch Name</th>
                         <th>City/State</th>
@@ -54,19 +54,24 @@
                 </thead>
                 <tbody>
                     <tr *ngFor="let branch of branchList; index as i">
-                        <td>{{i+1}}</td>
-                        <!-- <td *ngIf="page === 1">{{i+1}}</td>
-                    <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
+                        <!-- <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
+                        <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                        <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                         <td>{{branch.branch_code}}</td>
                         <td>{{branch.branch_name}}</td>
                         <td>{{branch.city_state}}</td>
                         <!-- <td>{{branch?.address}}</td> -->
-                        <td>{{branch.pincodes_assigned.length}}</td>
-                        <td class="cursor_pointer" (click)="this.isCountModalOpen=true">{{branch.employees_assigned.length}}</td>
-                        <td class="cursor_pointer">{{branch.distributors_assigned.length}}</td>
-                        <td class="cursor_pointer">{{branch.active_users}}</td>
-                        <td class="cursor_pointer">{{branch.active_users}}</td>
-                        <td>{{branch.created_at | date: short}} by {{branch.created_by?.name}}</td>
+                        <td class="cursor_pointer" (click)="openCountModal(true, i)">{{branch.pincodes_assigned ? branch.pincodes_assigned?.length : '0'}}</td>
+                        <td class="cursor_pointer" (click)="openCountModal(false,i,'employee')">{{branch.employees_assigned ?
+                            branch.employees_assigned?.length : '0'}}</td>
+                        <td class="cursor_pointer" (click)="openCountModal(false,i,'distributor')">{{branch.distibutors_assigned ? branch.distibutors_assigned?.length :
+                            '0'}}</td>
+                        <td class="cursor_pointer" (click)="openCountModal(false,i,'customer')">{{branch.customers_assigned ? branch.customers_assigned?.length :
+                            '0'}}</td>
+                        <td class="cursor_pointer" (click)="openCountModal(false,i,'loan')">{{branch.loans_assigned ? branch.loans_assigned?.length : '0'}}</td>
+                        <td>{{branch.created_at | date: short}} <br> {{branch.created_by?.name ? 'by ' +
+                            branch.created_by?.name : ''}}</td>
                         <td>{{branch.status}}</td>
                         <td nzRight>
                             <div>
@@ -104,26 +109,9 @@
             </ng-template>
         </div>
     </nz-card>
-
-
-    <!-- <nz-modal [(nzVisible)]="isDeleteModalOpen" [nzWidth]="'600px'" nzClassName="titleContent" [nzTitle]="null"
-        [nzClosable]="false" [nzFooter]="null">
-
-        <div class="d-flex flex-column justify-content-center" *nzModalContent>
-            <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-            <h3 class="text-center my-3">You are about to delete Branch details with UID as {{branch_code}}</h3>
-            <p class="text-center">This action will delete the details permanently.
-                Are You Sure? </p>
-            <div class="d-flex justify-content-center">
-                <button nz-button class="text-black border-dark" nzType="default" nzGhost (click)="closeDeleteModal()">Cancel</button>
-                <button nz-button nzType="primary" class="ml-3 px-5 text-white border-0" (click)="onDelete()" [nzLoading]="isOkLoading">Ok</button>
-            </div>
-        </div>
-    </nz-modal> -->
 </section>
 
 <section class="wrapper">
-    <!-- [nzWidth]="isAuthorizeUser ? '1000px' : '600px'" -->
     <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="null" [nzClosable]="true "
         (nzOnCancel)="closeAcDcModal()" [nzFooter]="null">
 
@@ -145,17 +133,92 @@
         </section>
     </nz-modal>
 
-    <nz-modal [(nzVisible)]="isCountModalOpen" nzClassName="titleContent" [nzTitle]="'Pincode Assigned'" [nzClosable]="true "
-        (nzOnCancel)="this.isCountModalOpen=false" [nzFooter]="null" [nzWidth]="1000">
+    <nz-modal [(nzVisible)]="isCountModalOpen" nzClassName="titleContent" [nzTitle]="countModalTitle"
+        [nzClosable]="true " (nzOnCancel)="this.isCountModalOpen=false" [nzFooter]="null" [nzWidth]="1000">
 
-        <nz-card>
-            <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+        <!-- for tags  -->
+        <ng-container *ngIf="isPincodeModal">
+            <nz-input-group class="mb-2" nzSearch [nzAddOnAfter]="suffixIconButton">
                 <input type="text" nz-input placeholder="Search by name, mobile" (change)="this.getBranchList()"
                     [(ngModel)]="searchValue" />
             </nz-input-group>
-            <div class="d-flex flex-column justify-content-center px-2 py-4">
-                <nz-tag >#2db7f5</nz-tag>
-            </div>
-        </nz-card>
+            <nz-card>
+                <div>
+                    <nz-tag *ngFor="let pincode of countDataList" [nzColor]="'#66A5AE33'" style="min-width: 7rem;" class="text-dark font-size-14 text-center">
+                        {{pincode.pincodes_assigned}}</nz-tag>
+                </div>
+            </nz-card>
+        </ng-container>
+        <!-- for tables  -->
+        <ng-container *ngIf="!isPincodeModal">
+            <nz-card>
+                <nz-table #columnTable [nzData]="countDataList"
+                    [nzTotal]="total_count"
+                    [nzShowTotal]="total_count" [nzShowSizeChanger]="true" [nzFrontPagination]="false"
+                    [nzPageIndex]="1" [nzPageSize]="10" [nzScroll]="{ x: '1500px', y: '50vh' }">
+                    <!-- Employee Table  -->
+                    <ng-container *ngIf="countTables.employeeTable">
+                        <thead>
+                            <tr>
+                                <th nzWidth="5rem">Sr no.</th>
+                                <th>Employee Name</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let data of countDataList; index as i">
+                                <td nzWidth="5rem">{{i+1}}</td>
+                                <td>{{data.employee_full_name}}</td>
+                            </tr>
+                        </tbody>
+                    </ng-container>
+                    <!-- Distributor Table  -->
+                    <ng-container *ngIf="countTables.distributorTable">
+                        <thead>
+                            <tr>
+                                <th nzWidth="5rem">Sr no.</th>
+                                <th>Distributor Name</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let data of countDataList; index as i">
+                                <td nzWidth="5rem">{{i+1}}</td>
+                                <td>{{data.distributor_firms_assigned}}</td>
+                            </tr>
+                        </tbody>
+                    </ng-container>
+                    <!-- Customer Table  -->
+                    <ng-container *ngIf="countTables.customerTable">
+                        <thead>
+                            <tr>
+                                <th nzWidth="5rem">Sr no.</th>
+                                <th>Customer Name</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let data of countDataList; index as i">
+                                <td nzWidth="5rem">{{i+1}}</td>
+                                <td>{{data.loan_request_id}}</td>
+                            </tr>
+                        </tbody>
+                    </ng-container>
+                    <!-- Loan Table  -->
+                    <ng-container *ngIf="countTables.loanTable">
+                        <thead>
+                            <tr>
+                                <th nzWidth="5rem">Sr no.</th>
+                                <th>Loans</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let data of countDataList; index as i">
+                                <td nzWidth="5rem">{{i+1}}</td>
+                                <td>{{data.loan_request_id}}</td>
+                            </tr>
+                        </tbody>
+                    </ng-container>
+                    
+                </nz-table>
+            </nz-card>
+        </ng-container>
     </nz-modal>
 </section>
