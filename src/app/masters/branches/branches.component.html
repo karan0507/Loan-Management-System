@@ -61,9 +61,9 @@
                         <td>{{branch.branch_name}}</td>
                         <td>{{branch.city_state}}</td>
                         <!-- <td>{{branch?.address}}</td> -->
-                        <td>{{branch.pincode}}</td>
-                        <td class="cursor_pointer" (click)="this.isCountModalOpen=true">{{branch.active_users}}</td>
-                        <td class="cursor_pointer">{{branch.active_users}}</td>
+                        <td>{{branch.pincodes_assigned.length}}</td>
+                        <td class="cursor_pointer" (click)="this.isCountModalOpen=true">{{branch.employees_assigned.length}}</td>
+                        <td class="cursor_pointer">{{branch.distributors_assigned.length}}</td>
                         <td class="cursor_pointer">{{branch.active_users}}</td>
                         <td class="cursor_pointer">{{branch.active_users}}</td>
                         <td>{{branch.created_at | date: short}} by {{branch.created_by?.name}}</td>
