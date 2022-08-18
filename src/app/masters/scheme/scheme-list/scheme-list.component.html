@@ -38,7 +38,7 @@
                  <!-- [nzScroll]="{ x: '1500px', y: '' }" -->
                 <thead>
                     <tr>
-                        <th nzWidth="3rem">Sr no.</th>
+                        <th nzWidth="5rem">Sr no.</th>
                         <th>Scheme ID</th>
                         <th>Scheme name</th>
                         <th>Rate of Interest</th>
@@ -54,7 +54,8 @@
                 </thead>
                 <tbody>
                     <tr *ngFor="let data of schemeList; index as i">
-                        <td>{{i+1}}</td>
+                        <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                         <!-- <td *ngIf="page === 1">{{i+1}}</td>
                 <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
                         <td>{{ data.loan_scheme_code ? data.loan_scheme_code : '-' }}</td>
@@ -64,8 +65,7 @@
                         <td>{{ data.start_date ? data?.start_date : '-' }}</td>
                         <td>{{ data.end_date ? data.end_date : '-' }}</td>
                         <td>{{ data.lenders ? data.lenders : '-' }}</td>
-                        <td>{{ data.created_at ? (data.created_at | date: "medium") : '-'}} by
-                            {{data.created_by?.name}}</td>
+                        <td>{{data.created_at | date: "medium"}} <br> {{data.created_by?.name ? 'by ' + data.created_by?.name : ''}}</td>
                         <td>{{ data.status ? data.status : '-' }}</td>
                         <td nzRight>
                             <div>

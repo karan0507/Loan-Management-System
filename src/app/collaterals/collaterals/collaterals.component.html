@@ -42,7 +42,7 @@
         (nzQueryParams)="collatralsList ? getCollatralsList($event) : ''" [nzScroll]="{ x: '1500px', y: '50vh' }">
             <thead>
                 <tr>
-                    <th nzWidth="3rem">#</th>
+                    <th nzWidth="5rem">Sr no.</th>
                     <th>Customer Name</th>
                     <th>Firm Name </th>
                     <th>UID</th>
@@ -58,7 +58,8 @@
             </thead>
             <tbody>
                 <tr *ngFor="let item of collatralsList; index as i">
-                    <td>{{i+1}}</td>
+                    <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                     <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
                     <td>{{item?.name}}</td>

@@ -305,7 +305,7 @@
                     <nz-table #basicTable [nzFrontPagination]="false" [nzData]="authorizedUserData">
                         <thead>
                             <tr>
-                                <th nzWidth="3rem">#</th>
+                                <th nzWidth="5rem">Sr no.</th>
                                 <th>Name</th>
                                 <th>UID</th>
                                 <th>Regd. On </th>
@@ -316,7 +316,8 @@
                         </thead>
                         <tbody>
                             <tr *ngFor="let data of authorizedUserData; index as i">
-                                <td>{{i+1}}</td>
+                                <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                                 <!-- <td *ngIf="page === 1">{{i+1}}</td>
        <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
                                 <td>{{ data.name ? data.name : '-' }}</td>
@@ -393,7 +394,7 @@
                     <nz-table #basicTable [nzFrontPagination]="false" [nzData]="customerDataList">
                         <thead>
                             <tr>
-                                <th nzWidth="3rem">#</th>
+                                <th nzWidth="5rem">Sr no.</th>
                                 <th>Name</th>
                                 <th>UID</th>
                                 <th>#Loans </th>
@@ -407,7 +408,8 @@
                         </thead>
                         <tbody>
                             <tr *ngFor="let data of customerDataList; index as i">
-                                <td>{{i+1}}</td>
+                                <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                                 <td>{{ data.name ? data.name : '-' }}</td>
                                 <td>{{ data.uid ? data.uid : '-' }}</td>
                                 <td>{{ data.loans }}</td>
@@ -486,7 +488,7 @@
                     <nz-table #basicTable [nzFrontPagination]="false" [nzData]="loanDataList">
                         <thead>
                             <tr>
-                                <th nzWidth="3rem">#</th>
+                                <th nzWidth="5rem">Sr no.</th>
                                 <th>Name</th>
                                 <th>UID</th>
                                 <th>#Collaterals </th>
@@ -501,7 +503,8 @@
                         </thead>
                         <tbody>
                             <tr *ngFor="let data of loanDataList; index as i">
-                                <td>{{i+1}}</td>
+                                <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                                 <td>{{ data.name ? data.name : '-' }}</td>
                                 <td>{{ data.uid ? data.uid : '-' }}</td>
                                 <td>{{ data.loans }}</td>
@@ -582,7 +585,7 @@
                     <nz-table #basicTable [nzFrontPagination]="false" [nzData]="collateralDataList">
                         <thead>
                             <tr>
-                                <th nzWidth="3rem">#</th>
+                                <th nzWidth="5rem">Sr no.</th>
                                 <th>Name</th>
                                 <th>UID</th>
                                 <th>No. Pieces </th>
@@ -595,7 +598,8 @@
                         </thead>
                         <tbody>
                             <tr *ngFor="let data of loanDataList; index as i">
-                                <td>{{i+1}}</td>
+                                <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                                 <td>{{ data.name ? data.name : '-' }}</td>
                                 <td>{{ data.uid ? data.uid : '-' }}</td>
                                 <td>{{ data.no_of_pieces }}</td>

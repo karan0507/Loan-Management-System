@@ -38,7 +38,7 @@
                 <!-- [nzScroll]="{ x: '1500px', y: '' }" -->
                 <thead>
                     <tr>
-                        <th nzWidth="3rem">#</th>
+                        <th nzWidth="5rem">Sr no.</th>
                         <th>Lender Detail</th>
                         <th>Regd. On </th>
                         <th>NBFC Line Given</th>
@@ -50,7 +50,8 @@
                 </thead>
                 <tbody>
                     <tr *ngFor="let lender of lendersList; index as i">
-                        <td>{{i+1}}</td>
+                        <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                         <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
                         <td>{{lender.display_name}}</td>

@@ -178,4 +178,46 @@ export class BranchesComponent implements OnInit {
 
   //filter by
   filterByValue:any;
+
+  countModalTitle:string;
+  isPincodeModal:boolean;
+  countDataList:any[];
+  countTables:any={
+    employeeTable: false,
+    distributorTable: false,
+    customerTable: false,
+    loanTable: false,
+  };
+  openCountModal(isPincodeModal:boolean, index, countTable:string){
+    this.isCountModalOpen=true;
+    this.isPincodeModal= isPincodeModal;
+    if(isPincodeModal){
+      this.countModalTitle="Pincode Assigned"
+      this.countDataList=this.branchList[index].pincodes_assigned;
+    }
+    else{
+      Object.keys(this.countTables).forEach(v => this.countTables[v] = false);
+      switch (countTable) {
+        case 'employee': this.countTables.employeeTable=true;
+        this.countModalTitle="Active Employees"
+        this.countDataList=this.branchList[index].employees_assigned;
+          break;
+        case 'distributor': this.countTables.distributorTable=true;
+        this.countModalTitle="Active Distributors"
+        this.countDataList=this.branchList[index].distributors_assigned;
+          break;
+        case 'customer': this.countTables.customerTable=true;
+        this.countModalTitle="Active Customers"
+        this.countDataList=this.branchList[index].customers_assigned;
+          break;
+        case 'loan': this.countTables.loanTable=true;
+        this.countModalTitle="Active Loans"
+        this.countDataList=this.branchList[index].loans_assigned;
+          break;
+      
+        default:
+          break;
+      }
+    }
+  }
 }

@@ -45,7 +45,7 @@
              <!-- [nzScroll]="{ x: '1500px', y: '' }" -->
             <thead>
                 <tr>
-                    <th nzWidth="3rem">Sr no.</th>
+                    <th nzWidth="5rem">Sr no.</th>
                     <th>Vault ID</th>
                     <th>Vault Name</th>
                     <th>City/State</th>
@@ -60,7 +60,8 @@
             </thead>
             <tbody>
                 <tr *ngFor="let vaults of vaultsList; index as i">
-                    <td>{{i+1}}</td>
+                    <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                     <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
                     <td>{{vaults.vault_code}}</td>
@@ -74,7 +75,8 @@
                                 *ngIf="!lastELem">, </span></span>
                     </td>
                     <td>{{vaults.lender}}</td>
-                    <td>{{vaults.created_at | date: "medium"}} by {{vaults.created_by}}</td>
+                    <td>{{vaults.created_at | date: "medium"}} <br> {{vaults.created_by ? 'by ' + vaults.created_by : ''}}</td>
+
                     <td>{{vaults.status}}</td>
                     <td nzRight>
                         <div>

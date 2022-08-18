@@ -37,7 +37,7 @@
                 (nzQueryParams)="distributorsList[0] ? getDistributorsList($event) : ''" [nzScroll]="{ x: '1500px', y: '50vh' }">
                 <thead>
                     <tr>
-                        <th nzWidth="3rem">#</th>
+                        <th nzWidth="5rem">Sr no.</th>
                         <th>Firm Name</th>
                         <th>UID</th>
                         <th>Location</th>
@@ -51,7 +51,8 @@
                 </thead>
                 <tbody>
                     <tr *ngFor="let data of distributorsList; index as i">
-                        <td>{{i+1}}</td>
+                        <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                         <!-- <td *ngIf="page === 1">{{i+1}}</td>
                 <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
                         <td>{{ data.firm_name ? data.firm_name : '-' }}</td>
