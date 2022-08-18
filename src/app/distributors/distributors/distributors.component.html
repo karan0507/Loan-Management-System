@@ -4,8 +4,8 @@
 </div> -->
 <section>
     <nz-card>
-        <div class="row">
-            <div class="col-md-4 mb-3 d-flex">
+        <div class="row mb-3">
+            <div class="col-md-4 mb-lg-0 mb-2 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="searchButton">
                     <input type="text" [(ngModel)]="searchValue" nz-input placeholder="Search by firm name"
                         (keyup.enter)="getDistributorsList()" />
@@ -20,9 +20,9 @@
                 </button>
             </div>
             <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
-                <nz-range-picker style="min-width: 10rem;" [(ngModel)]="globalDateRangeFilterData" [nzDisabledDate]="disabledDate"
-                    (ngModelChange)="getDistributorsList()" [(ngModel)]="globalDateRangeFilterData" class="mx-3"></nz-range-picker>
-                <nz-select class="mb-2" style="min-width: 10rem;" [(ngModel)]="status" nzAllowClear
+                <nz-range-picker  style="min-width: 10rem;" [(ngModel)]="globalDateRangeFilterData" [nzDisabledDate]="disabledDate"
+                    (ngModelChange)="getDistributorsList()" [(ngModel)]="globalDateRangeFilterData"  class="mx-0 mx-lg-1 mb-lg-0 mb-2"></nz-range-picker>
+                <nz-select class="mb-lg-0 mb-2" style="min-width: 10rem;" [(ngModel)]="status" nzAllowClear
                     (ngModelChange)="getDistributorsList()" nzPlaceHolder="Filter By Status">
                     <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
                     <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>

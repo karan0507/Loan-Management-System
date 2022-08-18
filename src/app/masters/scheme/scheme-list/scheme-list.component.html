@@ -4,8 +4,8 @@
 </div> -->
 <section>
     <nz-card>
-        <div class="row">
-            <div class="col-md-4 mb-3 d-flex">
+        <div class="row mb-3">
+            <div class="col-md-4 mb-lg-0 mb-2 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="searchButton">
                     <input type="text" [(ngModel)]="searchValue" nz-input placeholder="Search by scheme ID, scheme name"
                         (keyup.enter)="getSchemeList()" />
@@ -21,8 +21,8 @@
             </div>
             <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
                 <nz-range-picker style="min-width: 10rem;" [nzDisabledDate]="disabledDate" [nzRanges]="customRanges"
-                    [(ngModel)]="dateFilterValues" (ngModelChange)="getSchemeList()" class="mx-1"></nz-range-picker>
-                <nz-select class="mb-2" style="min-width: 10rem;" [(ngModel)]="filterByStatus" nzAllowClear
+                    [(ngModel)]="dateFilterValues" (ngModelChange)="getSchemeList()"  class="mx-0 mx-lg-1 mb-lg-0 mb-2"></nz-range-picker>
+                <nz-select class="mb-lg-0 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByStatus" nzAllowClear
                     (ngModelChange)="getSchemeList()" nzPlaceHolder="Filter By Status">
                     <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
                     <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>

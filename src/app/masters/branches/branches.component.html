@@ -3,8 +3,8 @@
 </div> -->
 <section>
     <nz-card>
-        <div class="row">
-            <div class="col-md-4 mb-3 d-flex">
+        <div class="row mb-3">
+            <div class="col-md-4 mb-lg-0 mb-2 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                     <input type="text" nz-input placeholder="Search by name, mobile" (change)="this.getBranchList()"
                         [(ngModel)]="searchValue" />
@@ -19,10 +19,10 @@
                 </button>
             </div>
             <div class="col-md-8 mb-3 d-flex justify-content-md-end flex-wrap">
-                <nz-range-picker style="min-width: 10rem;" [(ngModel)]="dateFilterValues"
+                <nz-range-picker class="mb-lg-0 mb-2" style="min-width: 10rem;" [(ngModel)]="dateFilterValues"
                     [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" (ngModelChange)="getBranchList()">
                 </nz-range-picker>
-                <nz-select class="mx-1 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByValue"
+                <nz-select class="mx-0 mx-lg-1 mb-lg-0 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByValue"
                     (ngModelChange)="getBranchList()" nzAllowClear nzPlaceHolder="Filter By Status">
                     <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
                     <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
