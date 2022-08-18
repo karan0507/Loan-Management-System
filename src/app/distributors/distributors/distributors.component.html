@@ -34,7 +34,7 @@
             <nz-table #basicTable [nzData]="distributorsList" [nzTotal]="total_count" [nzFrontPagination]="false"
                 [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize"
                 [nzLoading]="api_call_loader['listLoader']" [nzShowTotal]="botTotalCount"
-                (nzQueryParams)="distributorsList[0] ? getDistributorsList($event) : ''">
+                (nzQueryParams)="distributorsList[0] ? getDistributorsList($event) : ''" [nzScroll]="{ x: '1500px', y: '50vh' }">
                 <thead>
                     <tr>
                         <th nzWidth="3rem">#</th>

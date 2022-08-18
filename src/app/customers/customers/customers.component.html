@@ -35,7 +35,7 @@
             [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
             (nzCurrentPageDataChange)="onCurrentPageDataChange($event)"
             (nzQueryParams)="customersDataset[0] ? getCustomersData($event) : null" [nzShowTotal]="botTotalCount"
-            [nzLoading]="api_call_loader['listLoader']">
+            [nzLoading]="api_call_loader['listLoader']" [nzScroll]="{ x: '1500px', y: '50vh' }">
             <thead>
                 <tr>
                     <th nzWidth="2rem"></th>

@@ -24,7 +24,7 @@
 
         <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
         [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
-        <nz-table #basicTable [nzFrontPagination]="false" [nzData]="tableData" [nzShowSizeChanger]="true" [nzPageIndex]="1" [nzTotal]="1">
+        <nz-table #basicTable [nzFrontPagination]="false" [nzData]="tableData" [nzShowSizeChanger]="true" [nzPageIndex]="1" [nzTotal]="1" [nzScroll]="{ x: '1500px', y: '50vh' }">
             <thead>
                 <tr>
                     <th nzWidth="3rem">#</th>

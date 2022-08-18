@@ -34,7 +34,7 @@
             <nz-table #columnTable [nzLoading]="api_call_loader['listLoader']" [nzData]="lendersList"
                 [nzTotal]="total_count" (nzQueryParams)="lendersList[0] ? getLendersList($event) : null"
                 [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="page"
-                [nzPageSize]="globalPageSize">
+                [nzPageSize]="globalPageSize" [nzScroll]="{ x: '1500px', y: '50vh' }">
                 <!-- [nzScroll]="{ x: '1500px', y: '' }" -->
                 <thead>
                     <tr>

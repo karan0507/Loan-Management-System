@@ -28,7 +28,7 @@
         <nz-table #basicTable [nzFrontPagination]="false" [nzData]="loansList" [nzTotal]="total_count" 
         [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize" [nzPageIndex]="page"
         [nzLoading]="api_call_loader['listLoader']"
-        (nzQueryParams)="loansList[0] ? getLoansList($event) : ''">
+        (nzQueryParams)="loansList[0] ? getLoansList($event) : ''" [nzScroll]="{ x: '1500px', y: '50vh' }">
             <thead>
                 <tr>
                     <th nzWidth="3rem">#</th>
