@@ -30,14 +30,11 @@
             </div>
         </div>
 
-        <!-- [nzPageIndex]="page" 
-        [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
         <div class="totalCount">
             <nz-table #columnTable [nzLoading]="api_call_loader['listLoader']" [nzData]="branchList"
                 [nzTotal]="total_count" (nzQueryParams)="branchList[0] ? getBranchList($event) : null"
                 [nzShowTotal]="botTotalCount" [nzShowSizeChanger]="true" [nzFrontPagination]="false"
-                [nzPageIndex]="page" [nzPageSize]="globalPageSize">
-                <!-- [nzScroll]="{ x: '1500px', y: '' }" -->
+                [nzPageIndex]="page" [nzPageSize]="globalPageSize" [nzScroll]="{ x: '1500px', y: '50vh' }">
                 <thead>
                     <tr>
                         <th nzWidth="3rem">Sr no.</th>
@@ -64,27 +61,11 @@
                         <td>{{branch.branch_name}}</td>
                         <td>{{branch.city_state}}</td>
                         <!-- <td>{{branch?.address}}</td> -->
-                        <td>
-                            <span
-                            *ngFor="let pincode of branch.pincodes_assigned; let lastELem = last">{{pincode.pincodes_assigned}}<span
-                                *ngIf="!lastELem">, </span></span>
-                        </td>
-                        <td class="cursor_pointer" (click)="this.isCountModalOpen=true">
-                            <span
-                            *ngFor="let employee of branch.employees_assigned; let lastELem = last">{{employee.employee_full_name}}<span
-                                *ngIf="!lastELem">, </span></span>
-                        </td>
-                        <td class="cursor_pointer">
-                            <span
-                            *ngFor="let distributor of branch.distributors_assigned; let lastELem = last">{{distributor.distributor_firms_assigned}}<span
-                                *ngIf="!lastELem">, </span></span>
-                        </td>
-                        <td class="cursor_pointer">{{branch.customers_assigned}}</td>
-                        <td class="cursor_pointer">
-                            <span
-                            *ngFor="let loan of branch.loans_assigned; let lastELem = last">{{loan.loan_request_id}}<span
-                                *ngIf="!lastELem">, </span></span>
-                        </td>
+                        <td>{{branch.pincode}}</td>
+                        <td class="cursor_pointer" (click)="this.isCountModalOpen=true">{{branch.active_users}}</td>
+                        <td class="cursor_pointer">{{branch.active_users}}</td>
+                        <td class="cursor_pointer">{{branch.active_users}}</td>
+                        <td class="cursor_pointer">{{branch.active_users}}</td>
                         <td>{{branch.created_at | date: short}} by {{branch.created_by?.name}}</td>
                         <td>{{branch.status}}</td>
                         <td nzRight>

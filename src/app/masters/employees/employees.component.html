@@ -24,7 +24,7 @@
                 <nz-range-picker class="mb-lg-0 mb-2" style="min-width: 10rem;" [(ngModel)]="dateFilterValues"
                     [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" (ngModelChange)="getEmployeeList()">
                 </nz-range-picker>
-                <nz-select class="mx-0 mx-lg-1 mb-lg-0 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByValue"
+                <nz-select class="mx-0 mx-lg-3 mb-lg-0 mb-3" style="min-width: 10rem;" [(ngModel)]="filterByValue"
                     (ngModelChange)="getEmployeeList()" nzAllowClear nzPlaceHolder="Filter By Role">
                     <nz-option *ngFor="let role of roleList" [nzValue]="role.id" [nzLabel]="role.role_name"></nz-option>
                 </nz-select>
@@ -40,14 +40,14 @@
                 <nz-table #basicTable [nzData]="employeesList" [nzTotal]="total_count" [nzFrontPagination]="false"
                 [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize"
                 [nzLoading]="api_call_loader['listLoader']" [nzShowTotal]="botTotalCount"
-                (nzQueryParams)="employeesList[0] ? getEmployeeList($event) : ''">
+                (nzQueryParams)="employeesList[0] ? getEmployeeList($event) : ''" [nzScroll]="{ x: '1500px', y: '50vh' }">
                  <!-- [nzScroll]="{ x: '1500px', y: '' }" -->
                 <thead>
                     <tr>
-                        <th nzWidth="3rem">Sr no.</th>
+                        <th nzWidth="5rem">Sr no.</th>
                         <th>Employee Code</th>
                         <th>Branch</th>
-                        <th>Employee name</th>
+                        <th>Employee Name</th>
                         <th>Mobile No.</th>
                         <th>Email-ID</th>
                         <th>Work Role</th>
@@ -59,9 +59,9 @@
                 </thead>
                 <tbody>
                     <tr *ngFor="let employee of employeesList; index as i">
-                        <td>{{i+1}}</td>
-                        <!-- <td *ngIf="page === 1">{{i+1}}</td>
-                    <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
+                        <!-- <td nzWidth="5rem">{{i+1}}</td> -->
+                        <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                         <td>{{employee.employee_code}}</td>
                         <td class="text-wrap">
                             <span
@@ -86,7 +86,7 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item>
+                                        <li nz-menu-item routerLink="/masters/employee/view-employee" [queryParams]="{id: employee.id}">
                                             <span class="m-l-5">View</span>
                                         </li>
                                         <li nz-menu-item routerLink="/masters/employee/edit-employee"
@@ -102,7 +102,7 @@
                                         <!-- <li nz-menu-item (click)="openDeleteModal(employee.id, employee.employee_code)">
                                         <span class="m-l-5">Delete</span>
                                     </li> -->
-                                        <li nz-menu-item (click)="openAcDcModal(employee.id)">
+                                        <li nz-menu-item (click)="_currEmployeeDetails = employee; openAcDcModal(employee.id, employee)">
                                             <span class="font-size-12 mr-2">Inactive</span> <nz-switch [(ngModel)]="switchValue"></nz-switch>
                                             <span class="font-size-12 ml-2">Active</span> 
                                         </li>
@@ -165,7 +165,7 @@
         <section>
             <div class="d-flex flex-column justify-content-center">
                 <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-                <h3 class="text-center my-3">This action will <span *ngIf="!switchValue">Deactivate</span> <span *ngIf="switchValue">Activate</span> this employee</h3>
+                <h3 class="text-center my-3">This action will <span *ngIf="!switchValue">Deactivate</span> <span *ngIf="switchValue">Activate</span> {{_currEmployeeDetails?.first_name}} employee</h3>
                 <p class="text-center">If required, you can <span *ngIf="switchValue">Deactivate</span> <span *ngIf="!switchValue">Activate</span> this employee after 15 days</p>
                 <h6 class="text-center my-3">Are you sure?</h6>
                 <div class="d-flex justify-content-center">
