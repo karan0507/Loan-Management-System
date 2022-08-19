@@ -35,10 +35,10 @@
                             <form *ngIf="!is_forget" nz-form [formGroup]="loginForm" nzLayout="vertical"
                                 class="login-form" (ngSubmit)="submitForm(loginForm)">
                                 <nz-form-item>
-                                    <nz-form-label nzRequired nzFor="mobile">Enter Mobile Number</nz-form-label>
-                                    <nz-form-control nzErrorTip="Please input your registered mobile number!">
+                                    <nz-form-label nzRequired nzFor="email">Enter Email ID</nz-form-label>
+                                    <nz-form-control nzErrorTip="Please input your registered email number!">
                                         <nz-input-group [nzPrefix]="prefixUser">
-                                            <input type="text" nz-input formControlName="mobile" placeholder="Mobile Number">
+                                            <input type="text" nz-input formControlName="email" placeholder="Email ID">
                                         </nz-input-group>
                                     </nz-form-control>
                                 </nz-form-item>
@@ -135,7 +135,7 @@
                                     (click)="VerifyOtp()" [nzLoading]="api_calling_loader" [nzType]="'primary'">Change
                                     password</button>
                             </form>
-                            <ng-template #prefixUser><i nz-icon style="transform: rotate(90deg);" class="text-primary rotateimg180 mr-2" nzType="phone"></i>+91 - </ng-template>
+                            <ng-template #prefixUser><i nz-icon style="transform: rotate(90deg);" class="text-primary rotateimg180 mr-2" nzType="phone"></i> </ng-template>
                             <ng-template #prefixLock><i nz-icon nzType="lock"></i></ng-template>
                         </nz-card>
                     </div>

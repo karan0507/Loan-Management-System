@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { FormControl } from '@angular/forms';
+import { differenceInCalendarDays } from 'date-fns';
 
 @Component({
   selector: 'app-employees',
@@ -9,13 +10,29 @@ import { FormControl } from '@angular/forms';
   styleUrls: ['./employees.component.css']
 })
 export class EmployeesComponent implements OnInit {
-
+  disabledDate = (current: Date): boolean =>
+    // Can not select days before today and today
+    differenceInCalendarDays(current, new Date()) > 0;
+  customRanges = {
+    Today: [new Date(), new Date()],
+    'Last 7 days': [new Date().setDate(new Date().getDate() - 7), new Date()],
+    'This Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1), new Date()],
+    'Last Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 1), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'Last 3 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 3), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'Last 6 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 6), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'This Year': [new Date(new Date().getFullYear(), 0, 1), new Date()],
+    // 'Last Year': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 12), new Date(new Date().getFullYear(), new Date().getMonth(), 1)],
+    'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
+    // d.setMonth(d.getMonth() - 3);
+  };
   constructor(private http: HttpService, private message: NzMessageService) { }
   // modal
   passwordModel: boolean = false;
   isDeleteModalOpen: boolean = false;
+  isModalOpen: boolean = false;
   isShowPasswordModalOpen: boolean = false;
   isOkLoading: boolean = false;
+  switchValue: boolean = false;
 
   // loader
   api_call_loader = {
@@ -29,8 +46,8 @@ export class EmployeesComponent implements OnInit {
   total_count: any
   searchValue: any
   employeesList: any = [];
-  status : any;
-
+  status: any;
+  _currEmployeeDetails: any
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
@@ -55,11 +72,11 @@ export class EmployeesComponent implements OnInit {
       data['page'] = 1
       data['keyword'] = this.searchValue
     }
-    if(this.status){
+    if (this.status) {
       data['status'] = this.status
     }
 
-    if (this.dateFilterValues) {
+    if (this.dateFilterValues && (this.dateFilterValues[0])) {
       let start_date = this.formatDate(this.dateFilterValues[0]);
       let end_date = this.formatDate(this.dateFilterValues[1]);
       data['page'] = 1
@@ -88,6 +105,7 @@ export class EmployeesComponent implements OnInit {
     this.searchValue = null;
     this.dateFilterValues = null;
     this.filterByValue = null;
+    this.status = null
     this.getEmployeeList();
   }
 
@@ -140,9 +158,21 @@ export class EmployeesComponent implements OnInit {
     })
   }
 
-  onMakeActiveInactive(id) {
-    this.http.makeEmployeeActiveInactive(id).subscribe(res => {
+  //status toggle
+  openAcDcModal(id: number, data) {
+    this.employeeId = id;
+    this.isModalOpen = true;
+  }
+  closeAcDcModal() {
+    this.employeeId = null;
+    this.isModalOpen = false;
+  }
+  onMakeActiveInactive() {
+    this.api_call_loader['button'] = true;
+    this.http.makeEmployeeActiveInactive(this.employeeId).subscribe(res => {
       if (res?.success) {
+        this.isModalOpen = false;
+        this.employeeId = null;
         this.message.success(res?.message);
         this.getEmployeeList();
       } else {
@@ -163,7 +193,7 @@ export class EmployeesComponent implements OnInit {
 
 
   //date filter
-  dateFilterValues: any;
+  dateFilterValues: any = '';
 
   formatDate(date) {
     var d = new Date(date),

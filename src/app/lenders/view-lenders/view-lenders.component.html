@@ -196,7 +196,7 @@
                         <nz-table #basicTable [nzFrontPagination]="false" [nzData]="loanDataList">
                             <thead>
                                 <tr>
-                                    <th nzWidth="3rem">#</th>
+                                    <th nzWidth="5rem">Sr no.</th>
                                     <th>User Details</th>
                                     <th>Transaction Type</th>
                                     <th>Details </th>
@@ -211,13 +211,15 @@
                             </thead>
                             <tbody>
                                 <tr *ngFor="let data of loanDataList; index as i">
-                                    <td>{{i+1}}</td>
+                                    <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                                     <td>{{ data.name ? data.name : '-' }}</td>
                                     <td>{{ data.uid ? data.uid : '-' }}</td>
                                     <td>{{ data.loans }}</td>
                                     <td>{{ data.total_disb_amt }}</td>
                                     <td>{{ data.outstanding_amt }}</td>
-                                    <td>{{ data.regd_on }}</td>
+                                    <td>{{data.regd_on | date: "medium"}} <br> {{data.regd_on?.name ? 'by ' + data.regd_on?.name : ''}}</td>
+
                                     <td>{{data?.tenor_month}}</td>
                                     <td>{{data?.autherization_status}}</td>
                                     <td>{{ data.status }}</td>

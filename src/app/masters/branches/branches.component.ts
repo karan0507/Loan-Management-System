@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { HttpService } from 'src/app/shared/services/http.service';
+import { differenceInCalendarDays } from 'date-fns';
 
 @Component({
   selector: 'app-branches',
@@ -10,10 +11,28 @@ import { HttpService } from 'src/app/shared/services/http.service';
 })
 export class BranchesComponent implements OnInit {
 
+  disabledDate = (current: Date): boolean =>
+    // Can not select days before today and today
+    differenceInCalendarDays(current, new Date()) > 0;
+  customRanges = {
+    Today: [new Date(), new Date()],
+    'Last 7 days': [new Date().setDate(new Date().getDate() - 7), new Date()],
+    'This Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1), new Date()],
+    'Last Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 1), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'Last 3 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 3), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'Last 6 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 6), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'This Year': [new Date(new Date().getFullYear(), 0, 1), new Date()],
+    // 'Last Year': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 12), new Date(new Date().getFullYear(), new Date().getMonth(), 1)],
+    'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
+    // d.setMonth(d.getMonth() - 3);
+  };
   constructor(private http: HttpService, private message: NzMessageService) { }
   // modal
   isDeleteModalOpen: boolean = false;
+  isModalOpen: boolean = false;
+  isCountModalOpen: boolean = false;
   isOkLoading: boolean = false;
+  switchValue: boolean = false;
 
   // loader
   api_call_loader = {
@@ -68,12 +87,12 @@ export class BranchesComponent implements OnInit {
 
     this.http.getBranchList(data).subscribe((res: any) => {
       if (res?.success) {
-        this.branchList = res?.data?.results
-        this.total_count = res?.data?.total_count
-        this.api_call_loader['listLoader'] = false
+        this.branchList = res?.data?.results;
+        this.total_count = res?.data?.total_count;
+        this.api_call_loader['listLoader'] = false;
       } else {
         this.message.error(res?.message)
-        this.api_call_loader['listLoader'] = false
+        this.api_call_loader['listLoader'] = false;
       }
     })
   }
@@ -98,7 +117,7 @@ export class BranchesComponent implements OnInit {
     this.branchId = null;
     this.isDeleteModalOpen = false;
   }
-
+ 
   // delete 
   onDelete() {
     this.isOkLoading = true;
@@ -117,9 +136,20 @@ export class BranchesComponent implements OnInit {
   }
 
   //status toggle
-  onMakeActiveInactive(id) {
-    this.http.makeBranchActiveInactive(id).subscribe(res => {
+  openAcDcModal(id: number) {
+    this.branchId = id;
+    this.isModalOpen = true;
+  }
+  closeAcDcModal() {
+    this.branchId = null;
+    this.isModalOpen = false;
+  }
+  onMakeActiveInactive() {
+    this.api_call_loader['button'] = true;
+    this.http.makeBranchActiveInactive(this.branchId).subscribe(res => {
       if (res?.success) {
+        this.isModalOpen = false;
+        this.branchId = null;
         this.message.success(res?.message);
         this.getBranchList();
       } else {
@@ -148,4 +178,46 @@ export class BranchesComponent implements OnInit {
 
   //filter by
   filterByValue:any;
+
+  countModalTitle:string;
+  isPincodeModal:boolean;
+  countDataList:any[];
+  countTables:any={
+    employeeTable: false,
+    distributorTable: false,
+    customerTable: false,
+    loanTable: false,
+  };
+  openCountModal(isPincodeModal:boolean, index, countTable:string){
+    this.isCountModalOpen=true;
+    this.isPincodeModal= isPincodeModal;
+    if(isPincodeModal){
+      this.countModalTitle="Pincode Assigned"
+      this.countDataList=this.branchList[index].pincodes_assigned;
+    }
+    else{
+      Object.keys(this.countTables).forEach(v => this.countTables[v] = false);
+      switch (countTable) {
+        case 'employee': this.countTables.employeeTable=true;
+        this.countModalTitle="Active Employees"
+        this.countDataList=this.branchList[index].employees_assigned;
+          break;
+        case 'distributor': this.countTables.distributorTable=true;
+        this.countModalTitle="Active Distributors"
+        this.countDataList=this.branchList[index].distributors_assigned;
+          break;
+        case 'customer': this.countTables.customerTable=true;
+        this.countModalTitle="Active Customers"
+        this.countDataList=this.branchList[index].customers_assigned;
+          break;
+        case 'loan': this.countTables.loanTable=true;
+        this.countModalTitle="Active Loans"
+        this.countDataList=this.branchList[index].loans_assigned;
+          break;
+      
+        default:
+          break;
+      }
+    }
+  }
 }

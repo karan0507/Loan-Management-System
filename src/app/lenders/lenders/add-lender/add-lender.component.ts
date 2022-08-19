@@ -65,8 +65,8 @@ export class AddLenderComponent implements OnInit {
   isOkLoading: boolean = false;
   isKycDocumentsAdded:boolean= false;
   handleOk(): void {
-    // console.log(this.fileList)
-    this.isOkLoading = true;
+    console.log(this.fileList)
+    this.isOkLoading = true; 
     let formData = new FormData();
     formData.append('nbfc_name', this.addLenderForm.get('nbfcName').value);
     formData.append('address_1', this.addLenderForm.get('addressLine1').value);

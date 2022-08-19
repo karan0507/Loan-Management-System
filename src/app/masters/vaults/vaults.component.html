@@ -3,11 +3,12 @@
 </div> -->
 <section>
     <nz-card>
-        <div class="row">
-            <div class="col-md-4 mb-3 d-flex">
+        <div class="row mb-3">
+            <div class="col-md-4 mb-lg-0 mb-2 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                    <input type="text" nz-input placeholder="Search by name, mobile" (change)="this.getVaultsList()"
-                        [(ngModel)]="searchValue" />
+                    <input type="text" nz-input
+                        placeholder="Search by vault ID, name, authorized person (name and mobile)"
+                        (change)="this.getVaultsList()" [(ngModel)]="searchValue" />
                 </nz-input-group>
                 <ng-template #suffixIconButton>
                     <button nz-button nzType="secondary" nzSearch
@@ -19,11 +20,18 @@
                 </button>
             </div>
             <div class="col-md-8 mb-3 d-flex justify-content-md-end flex-wrap">
-                <nz-range-picker style="min-width: 10rem;" [(ngModel)]="dateFilterValues"
-                    (ngModelChange)="getVaultsList()"></nz-range-picker>
-                <nz-select class="mx-1 mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By ">
-                    <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
-                    <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
+                <nz-range-picker class="mb-lg-0 mb-2" style="min-width: 10rem;" [(ngModel)]="dateFilterValues"
+                    [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" (ngModelChange)="getVaultsList()">
+                </nz-range-picker>
+                <nz-select class="mx-0 mx-lg-1 mb-lg-0 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByStatus" nzAllowClear
+                    (ngModelChange)="getVaultsList()" nzPlaceHolder="Filter By Status">
+                    <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
+                    <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
+                </nz-select>
+                <nz-select class="mb-lg-0 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByStatus" nzAllowClear
+                    (ngModelChange)="getVaultsList()" nzPlaceHolder="Filter By Lenders">
+                    <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
+                    <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
                 </nz-select>
             </div>
         </div>
@@ -33,105 +41,71 @@
 
         <nz-table #columnTable [nzLoading]="api_call_loader['listLoader']" [nzData]="vaultsList" [nzTotal]="total_count"
             (nzQueryParams)="vaultsList[0] ? getVaultsList($event) : null" [nzShowSizeChanger]="true"
-            [nzFrontPagination]="false" [nzPageIndex]="page" [nzPageSize]="globalPageSize">
+            [nzFrontPagination]="false" [nzPageIndex]="page" [nzPageSize]="globalPageSize" [nzScroll]="{ x: '1500px', y: '50vh' }">
+             <!-- [nzScroll]="{ x: '1500px', y: '' }" -->
             <thead>
                 <tr>
-                    <th nzWidth="3rem"></th>
-                    <th nzWidth="3rem">#</th>
+                    <th nzWidth="5rem">Sr no.</th>
+                    <th>Vault ID</th>
                     <th>Vault Name</th>
-                    <th>UID</th>
-                    <th>Address</th>
-                    <th>Regd. On </th>
-                    <th>Branch name</th>
+                    <th>City/State</th>
+                    <th>Pincode</th>
+                    <th>Authorized Person</th>
+                    <th>Branch</th>
+                    <th>Lender</th>
+                    <th>Created At </th>
                     <th>Status</th>
                     <th nzWidth="5rem" nzRight>Action</th>
                 </tr>
             </thead>
             <tbody>
-                <ng-container *ngFor="let vaults of vaultsList; index as i">
-                    <tr>
-                        <td nzWidth="2rem" [nzExpand]="expandSet.has(vaults?.id)"
-                            (nzExpandChange)="onExpandChange(vaults?.id, $event, i)"></td>
-                        <!-- <td nzWidth="3rem" [nzChecked]="setOfCheckedId.has(vaults?.id)" [nzDisabled]="vaults?.disabled"
-                            (nzCheckedChange)="onItemChecked(vaults?.id, $event)"></td> -->
-                        <td>{{i+1}}</td>
-                        <td>{{vaults.vault_name}}</td>
-                        <td>{{vaults.vault_code}}</td>
-                        <td>{{vaults.address_line_1}}</td>
-                        <td>{{vaults.address_line_2}}</td>
-                        <td class="text-wrap">
-                            <span
-                                *ngFor="let branch of vaults.branches_assigned; let lastELem = last">{{branch.branch_name}}<span
-                                    *ngIf="!lastELem">, </span></span>
-                        </td>
-                        <td>{{vaults.status}}</td>
-                        <td nzRight>
-                            <div>
-                                <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
-                                    [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
-                                    [nzDropdownMenu]="latestUploadDropDown">
-                                    <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                                </a>
-                                <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                    <ul nz-menu>
-                                        <li nz-menu-item routerLink="/masters/vaults/edit-vault"
-                                            [queryParams]="{id: vaults.id}">
-                                            <span class="m-l-5">Edit</span>
-                                        </li>
-                                        <li nz-menu-item (click)="openDeleteModal(vaults.id, vaults.vault_code)">
-                                            <span class="m-l-5">Delete</span>
-                                        </li>
-                                        <li nz-menu-item (click)="onMakeActiveInactive(vaults.id)">
-                                            <span class="m-l-5">{{vaults.status=='Active'?'Inactive': 'Active'}}</span>
-                                        </li>
-                                        <li nz-menu-item routerLink="/masters/vaults/view-collaterals">
-                                            <span class="m-l-5">View Collaterals</span>
-                                        </li>
-                                    </ul>
-                                </nz-dropdown-menu>
-                            </div>
-                        </td>
-                    </tr>
+                <tr *ngFor="let vaults of vaultsList; index as i">
+                    <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                    <!-- <td *ngIf="page === 1">{{i+1}}</td>
+                    <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
+                    <td>{{vaults.vault_code}}</td>
+                    <td>{{vaults.vault_name}}</td>
+                    <td>{{vaults.city_state}}</td>
+                    <td>{{vaults.pincode}}</td>
+                    <td>{{vaults.authorized_person}}</td>
+                    <td class="text-wrap">
+                        <span
+                            *ngFor="let branch of vaults.branches_assigned; let lastELem = last">{{branch.branch_name}}<span
+                                *ngIf="!lastELem">, </span></span>
+                    </td>
+                    <td>{{vaults.lender}}</td>
+                    <td>{{vaults.created_at | date: "medium"}} <br> {{vaults.created_by ? 'by ' + vaults.created_by : ''}}</td>
 
-
-                    <tr [nzExpand]="expandSet.has(vaults?.id)">
-                        <div class="justify-content-center">
-                            <nz-card class="mb-md-0 border"
-                                [nzLoading]="_currentId == vaults?.id ? api_call_loader['accordian'] : null">
-                                <nz-table #basicTable [nzFrontPagination]="false" [nzData]="subVaultTableList">
-                                    <thead class="text-white">
-                                        <tr>
-                                            <th>Name</th>
-                                            <th>UID</th>
-                                            <th>No. Pieces </th>
-                                            <th>Net weight</th>
-                                            <th>Serial number</th>
-                                            <th>Status</th>
-                                            <th>Collaterals</th>
-                                            <th>Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr *ngFor="let item of subVaultTableList">
-                                         <td>{{item?.name}}</td>
-                                         <td>{{item?.uid}}</td>
-                                         <td>{{item?.no_of_peice}}</td>
-                                         <td>{{item?.weight}}</td>
-                                         <td>{{item?.serial_number}}</td>
-                                         <td>{{item?.status}}</td>
-                                         <td>{{item?.collaterals}}</td>
-                                         <td>Action</td>
-                                        </tr>
-                                    </tbody>
-                                </nz-table>
-                            </nz-card>
-
+                    <td>{{vaults.status}}</td>
+                    <td nzRight>
+                        <div>
+                            <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
+                                [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown"
+                                (click)="vaults.status=='Active'? this.switchValue = true:this.switchValue = false;">
+                                <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                            </a>
+                            <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                <ul nz-menu>
+                                    <li nz-menu-item routerLink="/masters/vaults/edit-vault"
+                                        [queryParams]="{id: vaults.id}">
+                                        <span class="m-l-5">Edit</span>
+                                    </li>
+                                    <li nz-menu-item (click)="openDeleteModal(vaults.id, vaults.vault_code)">
+                                        <span class="m-l-5">Delete</span>
+                                    </li>
+                                    <li nz-menu-item (click)="openAcDcModal(vaults.id)">
+                                        <span class="font-size-12 mr-2">Inactive</span> <nz-switch [(ngModel)]="switchValue"></nz-switch>
+                                        <span class="font-size-12 ml-2">Active</span> 
+                                    </li>
+                                    <li nz-menu-item routerLink="/masters/vaults/view-collaterals">
+                                        <span class="m-l-5">View Collaterals</span>
+                                    </li>
+                                </ul>
+                            </nz-dropdown-menu>
                         </div>
-                    </tr>
-
-                </ng-container>
-
-
+                    </td>
+                </tr>
             </tbody>
         </nz-table>
     </nz-card>
@@ -151,5 +125,27 @@
                     [nzLoading]="isOkLoading">Ok</button>
             </div>
         </div>
+    </nz-modal>
+</section>
+
+<section class="wrapper">
+    <!-- [nzWidth]="isAuthorizeUser ? '1000px' : '600px'" -->
+    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="null"
+        [nzClosable]="true " (nzOnCancel)="closeAcDcModal()" [nzFooter]="null">
+
+        <section>
+            <div class="d-flex flex-column justify-content-center">
+                <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
+                <h3 class="text-center my-3">This action will <span *ngIf="!switchValue">Deactivate</span> <span *ngIf="switchValue">Activate</span> this vault</h3>
+                <p class="text-center">If required, you can <span *ngIf="switchValue">Deactivate</span> <span *ngIf="!switchValue">Activate</span> this vault after 15 days</p>
+                <h6 class="text-center my-3">Are you sure?</h6>
+                <div class="d-flex justify-content-center">
+                    <button nz-button class="text-black border-dark" (click)="closeAcDcModal()" nzType="default"
+                        nzGhost>Cancel</button>
+                    <button nz-button  (click)="onMakeActiveInactive()" nzType="primary" class="ml-3 px-5">Ok</button>
+
+                </div>
+            </div>
+        </section>
     </nz-modal>
 </section>

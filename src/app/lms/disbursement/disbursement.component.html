@@ -1,7 +1,7 @@
 <section>
     <nz-card>
-        <div class="row">
-            <div class="col-md-4 mb-3 d-flex">
+        <div class="row mb-3">
+            <div class="col-md-4  mb-lg-0 mb-2 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                     <input type="text"nz-input placeholder="Search text"/>
                 </nz-input-group>
@@ -13,8 +13,8 @@
                 </button>
             </div>
             <div class="col-md-8 mb-3 d-flex justify-content-md-end flex-wrap">
-                <nz-range-picker style="min-width: 10rem;" ></nz-range-picker>
-                <nz-select class="mx-1 mb-2" style="min-width: 10rem;" nzAllowClear
+                <nz-range-picker class="mx-0 mx-lg-1 mb-lg-0 mb-2" style="min-width: 10rem;" ></nz-range-picker>
+                <nz-select class="mb-lg-0 mb-2" style="min-width: 10rem;" nzAllowClear
                     nzPlaceHolder="Filter By Payment Status">
                     <nz-option [nzValue]="'approve'" nzLabel="Approved"></nz-option>
                     <nz-option [nzValue]="'pending'" nzLabel="Pending"></nz-option>
@@ -24,10 +24,10 @@
 
         <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
         [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
-        <nz-table #basicTable [nzFrontPagination]="false" [nzData]="tableData" [nzShowSizeChanger]="true" [nzPageIndex]="1" [nzTotal]="1">
+        <nz-table #basicTable [nzFrontPagination]="false" [nzData]="tableData" [nzShowSizeChanger]="true" [nzPageIndex]="1" [nzTotal]="1" [nzScroll]="{ x: '1500px', y: '50vh' }">
             <thead>
                 <tr>
-                    <th nzWidth="3rem">#</th>
+                    <th nzWidth="5rem">Sr no.</th>
                     <th>Cust Name</th>
                     <th>Loan ID</th>
                     <th>Firm Name</th>
@@ -39,7 +39,8 @@
             </thead>
             <tbody>
                 <tr *ngFor="let data of tableData; index as i">
-                    <td>{{i+1}}</td>
+                    <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                     <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
                     <td>{{ data.name ? data.name : '-' }}</td>

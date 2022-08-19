@@ -4,7 +4,7 @@
 </div> -->
 <nz-card>
     <div class="row mb-3">
-        <div class="col-md-4">
+        <div class="col-md-4 mb-lg-0 mb-2 d-flex">
             <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                 <input type="text" [(ngModel)]="searchValue" (keyup.enter)="getCustomersData()" nz-input
                     placeholder="Search text" />
@@ -13,19 +13,17 @@
                 <button nz-button nzType="secondary" (click)="getFormLoanData()" nzSearch><i nz-icon
                         nzType="search"></i></button>
             </ng-template>
-        </div>
-        <div class="col-md-2">
             <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
-                (click)="resetFilters()" class="mr-2">
-                <i nz-icon nzType="undo"></i>
-            </button>
+            (click)="resetFilters()" class="mr-2">
+            <i nz-icon nzType="undo"></i>
+        </button>
         </div>
-        <div class="col-md-6 d-flex justify-content-end">
+        <div class="col-md-8 mb-0 d-flex justify-content-md-end flex-wrap">
             <nz-range-picker [(ngModel)]="date" [(ngModel)]="globalDateRangeFilterData" [nzDisabledDate]="disabledDate"
-                (ngModelChange)="getCustomersData()" class="mr-3" [nzRanges]="customRanges"></nz-range-picker>
+                (ngModelChange)="getCustomersData()" class="mx-0 mx-lg-1 mb-lg-0 mb-2" [nzRanges]="customRanges"></nz-range-picker>
             <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getCustomersData()" nzAllowClear -->
             <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
-            <nz-select class="mb-2" style="min-width: 10rem;" [(ngModel)]="status" nzAllowClear
+            <nz-select class="mb-lg-0 mb-2" style="min-width: 10rem;" [(ngModel)]="status" nzAllowClear
                 (ngModelChange)="getCustomersData()" nzPlaceHolder="Filter By Status">
                 <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
                 <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
@@ -37,17 +35,18 @@
             [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
             (nzCurrentPageDataChange)="onCurrentPageDataChange($event)"
             (nzQueryParams)="customersDataset[0] ? getCustomersData($event) : null" [nzShowTotal]="botTotalCount"
-            [nzLoading]="api_call_loader['listLoader']">
+            [nzLoading]="api_call_loader['listLoader']" [nzScroll]="{ x: '1500px', y: '50vh' }">
             <thead>
                 <tr>
                     <th nzWidth="2rem"></th>
-                    <th nzWidth="3rem" [nzChecked]=" customersDataset[0] ? checked : false"
+                    <th nzWidth="2rem" [nzChecked]=" customersDataset[0] ? checked : false"
                         [nzIndeterminate]=" customersDataset[0] ? indeterminate : false"
                         (nzCheckedChange)="customersDataset[0] ? onAllChecked($event) : false">
                     </th>
-                    <th nzWidth="100px">#</th>
+                    <th>Sr. No</th>
+                    <th>Cust ID</th>
                     <th>Name</th>
-                    <th>UID</th>
+                    
                     <th>Mobile No.</th>
                     <th>#Loans</th>
                     <th>Total Loan Amount</th>
@@ -64,21 +63,13 @@
                     <tr>
                         <td nzWidth="2rem" [nzExpand]="expandSet.has(data.id)"
                             (nzExpandChange)="onExpandChange(data.id, $event, i)"></td>
-                        <td nzWidth="3rem" [nzChecked]="setOfCheckedId.has(data.id)" [nzDisabled]="data.disabled"
+                        <td nzWidth="2rem" [nzChecked]="setOfCheckedId.has(data.id)" [nzDisabled]="data.disabled"
                             (nzCheckedChange)="onItemChecked(data.id, $event)"></td>
                         <td *ngIf="page == 1">{{i+1}}</td>
                         <td *ngIf="page > 1">{{( (page-1) * globalPageSize) + (i+1)}}</td>
+                        <td>{{data?.customer_code}}</td>
                         <td>{{ data?.first_name + ' ' + data?.middle_name + ' ' + data?.last_name }}</td>
-                        <td>
-                            {{data?.customer_code}}
-                        </td>
-                        <td>
-                            {{data?.mobile_number}}
-                            <!-- <div class="d-flex flex-column">
-                                <div>{{ data?.created_at | date:'shortDate' }}</div>
-                                <div>{{ data?.created_at | date:'shortTime' }}</div>
-                            </div> -->
-                        </td>
+                        <td>{{data?.mobile_number}}    </td>
                         <td>{{data?.loans ? data?.loans : '--'}}</td>
                         <td>₹{{data?.total_loan_amount ? global.amountFromatterFinction(data?.total_loan_amount) : '0'}}
                         </td>
