@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { PermissionComponent } from './permission/permission.component';
 
 const routes: Routes = [
   {
@@ -10,6 +11,7 @@ const routes: Routes = [
     children: [
       {
         path: 'permissions',
+        component: PermissionComponent,
         data: {
           title: 'Permission',
           parent: 'Access Control',

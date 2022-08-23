@@ -3,13 +3,18 @@ import { CommonModule } from '@angular/common';
 
 import { AccessControlRoutingModule } from './access-control-routing.module';
 import { PermissionComponent } from './permission/permission.component';
-
+import { DemoNgZorroAntdModule } from '../ng-zorro-antd.module';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { RoleManagementComponent } from './role-management/role-management.component';
 
 @NgModule({
-  declarations: [PermissionComponent],
+  declarations: [PermissionComponent, RoleManagementComponent],
   imports: [
     CommonModule,
-    AccessControlRoutingModule
+    AccessControlRoutingModule,
+    ReactiveFormsModule,
+    FormsModule,
+    DemoNgZorroAntdModule
   ]
 })
 export class AccessControlModule { }

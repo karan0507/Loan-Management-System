@@ -3,12 +3,14 @@
 @import url('../node_modules/@fortawesome/fontawesome-free/css/all.min.css');
 @import './assets/scss/app.scss';
 
-.ant-menu{
-    position : relative;
+.ant-menu {
+    position: relative;
 }
+
 .common-layout .page-container .main-content {
     min-height: unset !important;
 }
+
 // .total_count_text {
 //     width: fit-content;
 //     margin-top: -3em;
@@ -19,10 +21,10 @@
 
 .totalCount {
     .ant-pagination-total-text {
-      margin-inline-end: auto;
+        margin-inline-end: auto;
     }
-  }
-  
+}
+
 .bg-light-gray {
     background: #F9F9F9;
 }
@@ -130,7 +132,7 @@
     cursor: pointer;
 }
 
-.total-section{
+.total-section {
     width: 100%;
     height: 5em;
     position: fixed;
@@ -215,22 +217,31 @@ rotateimg180 {
 ::-webkit-scrollbar {
     width: 5px !important;
     height: 5px !important;
-  }
+}
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-    background:  #267874 !important; 
+    background: #267874 !important;
     border-radius: 10px !important;
-  }
+}
 
-  /* Track */
+/* Track */
 ::-webkit-scrollbar-track {
-    box-shadow: inset 0 0 5px rgb(214, 214, 214) !important; 
+    box-shadow: inset 0 0 5px rgb(214, 214, 214) !important;
     border-radius: 10px !important;
-  }
+}
 
-.cursor_pointer{
-    cursor:  pointer !important;
+.cursor_pointer {
+    cursor: pointer !important;
+}
+
+.ant-card-head {
+    background: #267874 !important;
+
+}
+
+.nz-list-item{
+    border: 0% !important;
 }
 
 @media only screen and (max-width: 500px) {
