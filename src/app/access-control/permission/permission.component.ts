@@ -6,10 +6,15 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./permission.component.css']
 })
 export class PermissionComponent implements OnInit {
-
   constructor() { }
 
+  roleName:string;
   ngOnInit(): void {
   }
+
+  viewTabs = [
+    { id: 1, name: 'Permission' },
+    { id: 2, name: 'Role Management' },
+  ]
 
 }
