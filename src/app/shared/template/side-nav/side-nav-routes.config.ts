@@ -187,4 +187,12 @@ export const ROUTES: SideNavInterface[] = [
         icon: 'file-text',
         submenu: []
     },
+    {
+        path: 'access-control/permissions',
+        title: 'Access Control',
+        iconType: 'nzIcon',
+        iconTheme: 'outline',
+        icon: 'file-text',
+        submenu: []
+    },
 ]    

@@ -1,0 +1,63 @@
+<section>
+    <nz-card>
+        <div class="d-flex justify-content-end mb-3">
+            <button nz-button nzType="primary" (click)="showModal(false)">+ Add Role</button>
+        </div>
+
+        <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
+        [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
+        <div class="totalCount">
+            <nz-table #basicTable [nzData]="rolesList" [nzTotal]="total_count" [nzShowPagination]="false"
+        [nzShowSizeChanger]="false" [nzPageIndex]="page" [nzShowSizeChanger]="false" [nzPageSize]="globalPageSize"
+        [nzLoading]="api_call_loader['listLoader']"
+        (nzQueryParams)="rolesList ? getRoleList($event) : ''" [nzScroll]="{ x:'', y: '50vh' }">
+            <thead>
+                <tr>
+                    <th nzWidth="5rem">Sr no.</th>
+                    <th >Role Name</th>                   
+                    <th nzWidth="8rem" nzRight>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of rolesList; index as i">
+                    <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                    <!-- <td *ngIf="page === 1">{{i+1}}</td>
+                    <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
+                    <td>{{item?.name}}</td>
+                    <td class="row">
+                        <i nz-icon nzType="edit" nzTheme="outline" class="col-6 pointer" (click)="showModal(true)"></i>
+                        <i nz-icon nzType="delete" nzTheme="outline" class="col-6 pointer"></i>
+                    </td>
+                </tr>
+            </tbody>
+        </nz-table>
+        </div>
+    </nz-card>
+</section>
+
+<nz-modal
+[(nzVisible)]="isRoleModalOpen"
+[nzTitle]="modalTitle"
+[nzContent]="modalContent"
+[nzFooter]="modalFooter"
+(nzOnCancel)="handleCancel()"
+>
+    <ng-template #modalTitle>{{isEditMode? 'Edit':'Add'}} Role</ng-template>
+
+    <ng-template #modalContent>
+        <form nz-form [formGroup]="roleForm" class="mt-4">
+            <nz-form-item>
+                <nz-form-label [nzSpan]="8" class="text-left" nzRequired>Role Name</nz-form-label>
+                <nz-form-control [nzSpan]="13" nzHasFeedback nzErrorTip="Please input role name!">
+                    <input type="text" nz-input formControlName="role"/>                 
+                </nz-form-control>
+              </nz-form-item>
+        </form>    
+    </ng-template>
+
+    <ng-template #modalFooter>
+        <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
+        <button nz-button nzType="primary" (click)="handleOk()" [nzLoading]="isOkLoading" [disabled]="roleForm.invalid">Ok</button>
+    </ng-template>
+</nz-modal>

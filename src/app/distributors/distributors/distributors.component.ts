@@ -20,6 +20,12 @@ export class DistributorsComponent implements OnInit {
   isModalOpen: boolean = false;
   isAuthorizeUser: boolean = false
   isDeleteDistibutor: boolean = false;
+  isCountModal: boolean = false;
+  _currCountData : any = []
+  page2: any
+  globalPageSize2: any
+  totalCount2: any
+  title : any
   //  Table attributes
   page: any
   globalPageSize: any;
@@ -31,19 +37,6 @@ export class DistributorsComponent implements OnInit {
   globalDateRangeFilterData: any = ''
   switchValue: boolean = false;
   currentDistributorsDetail: any
-  authorizedUserData: any = [
-    {
-      "userId": "rirani",
-      "jobTitleName": "Developer",
-      "firstName": "Romin",
-      "lastName": "Irani",
-      "preferredFullName": "Romin Irani",
-      "employeeCode": "E1",
-      "region": "CA",
-      "phoneNumber": "408-1234567",
-      "emailAddress": "romin.k.irani@gmail.com"
-    },
-  ]
 
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
@@ -79,6 +72,8 @@ export class DistributorsComponent implements OnInit {
   handleCancel() {
     this.isAuthorizeUser = false
     this.isDeleteDistibutor = false
+    this.isCountModal = false;
+    this._currCountData = null;
     this.isModalOpen = false
   }
 
@@ -125,7 +120,7 @@ export class DistributorsComponent implements OnInit {
         if (res?.success) {
           this.message.success(res?.message);
           this.api_call_loader['button'] = false
-          this.isModalOpen = false  
+          this.isModalOpen = false
           this.currentDistributorsDetail = null
           this.getDistributorsList()
         } else {
@@ -135,12 +130,12 @@ export class DistributorsComponent implements OnInit {
         }
       })
 
-    }else if(type == 'ac_dc'){
+    } else if (type == 'ac_dc') {
       this.api_call_loader['button'] = true;
       console.log(this.currentDistributorsDetail);
-      
-      this.http.activeInActiveDistributor(this.currentDistributorsDetail?.id).subscribe((res:any)=>{
-        if(res?.success){
+
+      this.http.activeInActiveDistributor(this.currentDistributorsDetail?.id).subscribe((res: any) => {
+        if (res?.success) {
           this.message.success(res?.message);
           this.isModalOpen = false;
           this.currentDistributorsDetail = null
@@ -152,7 +147,7 @@ export class DistributorsComponent implements OnInit {
 
   getSwitchValue(data) {
     console.log(data);
-    
+
     if (data?.status == 'Inactive') {
       this.switchValue = false;
     } else if (data?.status == 'Active') {
@@ -161,7 +156,7 @@ export class DistributorsComponent implements OnInit {
     this.currentDistributorsDetail = data
     return this.switchValue
   }
-  
+
   resetFilters() {
     this.searchValue = null;
     this.globalDateRangeFilterData = null;

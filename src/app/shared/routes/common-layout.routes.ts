@@ -49,4 +49,8 @@ export const CommonLayout_ROUTES: Routes = [
         path: 'barcodes',
         loadChildren: () => import('../../barcodes/barcodes.module').then(m => m.BarcodesModule),
     },
+    {
+        path: 'access-control',
+        loadChildren: () => import('../../access-control/access-control.module').then(m => m.AccessControlModule),
+    },
 ];

@@ -45,7 +45,7 @@
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
-                        <th>Employee Code</th>
+                        <th>Employee Code</th> 
                         <th>Branch</th>
                         <th>Employee Name</th>
                         <th>Mobile No.</th>
@@ -93,6 +93,10 @@
                                             [queryParams]="{id: employee.id}">
                                             <span class="m-l-5">Edit</span>
                                         </li>
+                                        <li nz-menu-item (click)="openShowPasswordModal(employee?.id)">
+                                            <span class="m-l-5">View Password</span>
+                                        </li>
+                                        
                                         <li nz-menu-item
                                             (click)="openChangePasswordModal(employee.first_name, employee.id, employee.employee_code)">
                                             <span class="m-l-5">Change

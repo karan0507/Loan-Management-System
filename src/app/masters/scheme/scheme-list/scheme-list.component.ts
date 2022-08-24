@@ -31,6 +31,7 @@ export class SchemeListComponent implements OnInit {
   //modal
   isModalOpen: boolean = false;
   switchValue: boolean = false;
+  isCountModalOpen: boolean = false;
 
   // loader
   api_call_loader = {
@@ -146,4 +147,10 @@ export class SchemeListComponent implements OnInit {
 
   //filter by
   filterByStatus: any;
+
+  countDataList:any[];
+  openCountModal(index){
+    this.isCountModalOpen=true;
+      this.countDataList=this.schemeList[index].lenders_assigned;
+  }
 }
