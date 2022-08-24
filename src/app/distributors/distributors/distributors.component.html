@@ -20,8 +20,9 @@
                 </button>
             </div>
             <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
-                <nz-range-picker  style="min-width: 10rem;" [(ngModel)]="globalDateRangeFilterData" [nzDisabledDate]="disabledDate"
-                    (ngModelChange)="getDistributorsList()" [(ngModel)]="globalDateRangeFilterData"  class="mx-0 mx-lg-1 mb-lg-0 mb-2"></nz-range-picker>
+                <nz-range-picker style="min-width: 10rem;" [(ngModel)]="globalDateRangeFilterData"
+                    [nzDisabledDate]="disabledDate" (ngModelChange)="getDistributorsList()"
+                    [(ngModel)]="globalDateRangeFilterData" class="mx-0 mx-lg-1 mb-lg-0 mb-2"></nz-range-picker>
                 <nz-select class="mb-lg-0 mb-2" style="min-width: 10rem;" [(ngModel)]="status" nzAllowClear
                     (ngModelChange)="getDistributorsList()" nzPlaceHolder="Filter By Status">
                     <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
@@ -34,62 +35,94 @@
             <nz-table #basicTable [nzData]="distributorsList" [nzTotal]="total_count" [nzFrontPagination]="false"
                 [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize"
                 [nzLoading]="api_call_loader['listLoader']" [nzShowTotal]="botTotalCount"
-                (nzQueryParams)="distributorsList[0] ? getDistributorsList($event) : ''" [nzScroll]="{ x: '1500px', y: '50vh' }">
+                (nzQueryParams)="distributorsList[0] ? getDistributorsList($event) : ''"
+                [nzScroll]="{ x: '1500px', y: '50vh' }">
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
+                        <th>Firm Code</th>
                         <th>Firm Name</th>
-                        <th>UID</th>
-                        <th>Location</th>
-                        <th>#Customers</th>
-                        <th>#Collaterals</th>
                         <th>Branch name</th>
-                        <th>Regd. On </th>
+                        <th>City/State</th>
+                        <th>Pincode</th>
+                        <th>#Loans Pending</th>
+                        <th># Loan Disbursed</th>
+                        <th>#Customers</th>
+                        <th># Lenders Assigned</th>
                         <th>Status</th>
                         <th nzRight>Action</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr *ngFor="let data of distributorsList; index as i">
-                        <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
-                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                        <!-- <td *ngIf="page === 1">{{i+1}}</td>
-                <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
+                        <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                        <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                        <td>{{data?.firm_code}}</td>
                         <td>{{ data.firm_name ? data.firm_name : '-' }}</td>
-                        <td>{{ data.firm_code ? data.firm_code : '-' }}</td>
-                        <td>{{ data.location ? data.location : '-' }}</td>
-                        <td>{{ data.customers ? data?.customers : '0' }}</td>
-                        <td>{{ data.collaterals ? data?.collaterals : '0' }}</td>
                         <td>{{ data.branch_name ? data.branch_name : '-' }}</td>
-                        <td>{{ data.created_at ? (data.created_at | date: "mediumDate") : '-'}}</td>
+                        <td>{{data?.city_state ? data?.city_state : '-'}}</td>
+                        <td>{{data?.pincode ? data?.pincode : '-'}}</td>
+                        <td>
+                        <div [ngClass]="data?.loans_pending?.length > 0 ? 'pointer' : ''" (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.loans_pending; title = 'Pending Loans'">
+                            {{data?.loans_pending ? (data?.loans_pending?.length) : '0' }}
+                        </div>
+                        </td>
+                        <td>
+                            <div [ngClass]="data?.loans_disbursed?.length > 0 ? 'pointer' : ''" (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.loans_disbursed; title = 'Disbursed Loans'">
+                                {{data?.loans_disbursed ? data?.loans_disbursed?.length : '0' }}
+                            </div>
+                           </td>
+                        <td>
+                            <div [ngClass]="data?.customers_assigned?.length > 0 ? 'pointer' : ''" (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.customers_assigned; title = 'Customers'">
+                                {{data?.customers_assigned ? data?.customers_assigned?.length : '0' }}
+                            </div>
+                           </td>
+                        <td>
+                            <div [ngClass]="data?.lenders_assigned?.length > 0 ? 'pointer' : ''" (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.lenders_assigned; title = 'Lenders'">
+                                {{data?. lenders_assigned ? data?. lenders_assigned?.length : '0' }}
+                            </div>
+                          </td>
                         <td>{{ data.status ? data.status : '-' }}</td>
                         <td nzRight>
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
-                                    [nzTrigger]="'click'"  (click)="getSwitchValue(data)" [nzPlacement]="'bottomRight'"
+                                    [nzTrigger]="'click'" (click)="getSwitchValue(data)" [nzPlacement]="'bottomRight'"
                                     [nzDropdownMenu]="latestUploadDropDown">
                                     <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item [routerLink]="['view-distributor']" [queryParams]="{id:data.id}">
+                                        <li nz-menu-item [routerLink]="['view-distributor']"
+                                            [queryParams]="{id:data.id}">
                                             <span class="m-l-5">View</span>
                                         </li>
-                                        <li nz-menu-item [routerLink]="['edit-distributor']" [queryParams]="{id:data.id}">
+                                        <li nz-menu-item [routerLink]="['edit-distributor']"
+                                            [queryParams]="{id:data.id}">
                                             <span class="m-l-5">Edit</span>
                                         </li>
-                                        <li nz-menu-item (click)="isModalOpen = true; isAuthorizeUser = false;isDeleteDistibutor = true; currentDistributorsDetail = data">
+                                        <li nz-menu-item
+                                            (click)="isModalOpen = true; isAuthorizeUser = false;isDeleteDistibutor = true; currentDistributorsDetail = data">
                                             <span class="m-l-5">Delete</span>
                                         </li>
                                         <!-- <li nz-menu-item>
                                     <span class="m-l-5">Active</span>
                                 </li> -->
                                         <li nz-menu-item (click)="isModalOpen = true; isAuthorizeUser = true">
-                                        <span class="font-size-12 mr-2">Inactive</span> <nz-switch [(ngModel)]="switchValue"></nz-switch>
-                                        <span class="font-size-12 ml-2">Active</span> 
+                                            <span class="font-size-12 mr-2">Inactive</span>
+                                            <nz-switch [(ngModel)]="switchValue"></nz-switch>
+                                            <span class="font-size-12 ml-2">Active</span>
                                         </li>
                                         <!-- <li nz-menu-item>
-                                    <span class="m-l-5">Firm Verification</span>
+                                        <li nz-menu-item>
+                                            <span class="m-l-5">Assign Bar Code - List</span>
+                                        </li>
+                                    </ul>
+                                </nz-dropdown-menu>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </nz-table>                        <span class="m-l-5">Firm Verification</span>
                                 </li>
                                 <li nz-menu-item (click)="isModalOpen = true; isAuthorizeUser = true">
                                     <span class="m-l-5">Authorize User</span>
@@ -105,31 +138,37 @@
                 </tbody>
             </nz-table>
             <ng-template #botTotalCount>
-                <div class="font-weight-semibold">
+                <div *ngIf="!isCountModal" class="font-weight-semibold">
                     <b>{{total_count}} Results Found </b>
+                </div>
+                <div *ngIf="isCountModal" class="font-weight-semibold">
+                    <b>{{totalCount2}} Results Found </b>
                 </div>
             </ng-template>
         </div>
-     
+
 
     </nz-card>
 </section>
 
 <section class="wrapper">
     <!-- [nzWidth]="isAuthorizeUser ? '1000px' : '600px'" -->
-    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="isDeleteDistibutor ? null : null"
+    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="isDeleteDistibutor || isAuthorizeUser ? null : modalTitle"
         [nzClosable]="isDeleteDistibutor ? false : true " (nzOnCancel)="handleCancel()" [nzFooter]="null">
 
         <section *ngIf="isAuthorizeUser">
             <div class="d-flex flex-column justify-content-center">
                 <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-                <h3 class="text-center my-3">This action will <span *ngIf="!switchValue">Deactivate</span> <span *ngIf="switchValue">Activate</span> this account</h3>
-                <p class="text-center">If required, you can <span *ngIf="switchValue">Deactivate</span> <span *ngIf="!switchValue">Activate</span> this account after 15 days</p>
+                <h3 class="text-center my-3">This action will <span *ngIf="!switchValue">Deactivate</span> <span
+                        *ngIf="switchValue">Activate</span> this account</h3>
+                <p class="text-center">If required, you can <span *ngIf="switchValue">Deactivate</span> <span
+                        *ngIf="!switchValue">Activate</span> this account after 15 days</p>
                 <h6 class="text-center my-3">Are you sure?</h6>
                 <div class="d-flex justify-content-center">
                     <button nz-button class="text-black border-dark" (click)="handleCancel()" nzType="default"
                         nzGhost>Cancel</button>
-                    <button nz-button  (click)="actionMethods(currentDistributorsDetail,'ac_dc')" nzType="primary" class="ml-3 px-5">Ok</button>
+                    <button nz-button (click)="actionMethods(currentDistributorsDetail,'ac_dc')" nzType="primary"
+                        class="ml-3 px-5">Ok</button>
 
                 </div>
             </div>
@@ -137,29 +176,53 @@
         <section *ngIf="isDeleteDistibutor">
             <div class="d-flex flex-column justify-content-center">
                 <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-                <h3 class="text-center my-3">You are about to delete  {{currentDistributorsDetail?.firm_name}} Distributor details</h3>
+                <h3 class="text-center my-3">You are about to delete {{currentDistributorsDetail?.firm_name}}
+                    Distributor details</h3>
                 <p class="text-center">This action will delete the details permanently.
                     Are You Sure? </p>
                 <div class="d-flex justify-content-center">
                     <button nz-button class="text-black border-dark" (click)="handleCancel()" nzType="default"
                         nzGhost>Cancel</button>
-                    <button nz-button nzType="primary" [nzLoading]="api_call_loader['button']" (click)="actionMethods(currentDistributorsDetail, 'delete')" class="ml-3 px-5">Ok</button>
+                    <button nz-button nzType="primary" [nzLoading]="api_call_loader['button']"
+                        (click)="actionMethods(currentDistributorsDetail, 'delete')" class="ml-3 px-5">Ok</button>
 
                 </div>
             </div>
+        </section>
+
+        <section *ngIf="isCountModal">
+            <nz-table #basicTable [nzData]="_currCountData" [nzTotal]="totalCount2" [nzFrontPagination]="false"
+            [nzShowSizeChanger]="false">
+            <thead>
+                <tr>
+                    <th nzWidth="5rem">Sr no.</th>
+                    <th *ngIf="title !== 'Customers'">{{title == 'Pending Loans' ? 'Loan Id' : (title == 'Disbursed Loans' ? 'Loan Id' : (title == 'Lenders' ? 'Lender Id' : null))}}
+                    </th>
+                    <th *ngIf="title == 'Lenders' || title == 'Customers'">{{title == 'Customers' ? 'Customers Name' : 'Lenders Name'}}</th>
+                    <th  *ngIf="title == 'Pending Loans' || title == 'Disbursed Loans'">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let data of _currCountData; index as i">
+                    <td nzWidth="5rem">{{i+1}}</td>
+                    <td *ngIf="title !== 'Customers'">
+                        {{title == 'Pending Loans' ? data?.loan_unique_id : (title == 'Disbursed Loans' ? data?.loan_unique_id : (title == 'Lenders' ?  data?.lender_unique_code : ''))}}
+                    </td>
+                    <td *ngIf="title == 'Lenders' || title == 'Customers'">{{title == 'Lenders' ? data?.lender_display_name : data?.customer_full_name}}</td>
+                    <td  *ngIf="title == 'Pending Loans' || title == 'Disbursed Loans'">{{ title == 'Pending Loans' ? data.loan_request_status : data?.loan_disbursement_status }}</td>
+                </tr>
+            </tbody>
+        </nz-table>
         </section>
     </nz-modal>
 
     <!-- <ng-template #footerModal>
 
     </ng-template> -->
-    <!-- <ng-template #modalTitles>
+    <ng-template #modalTitle>
         <div class="border-none"></div>
-        <div *ngIf="isAuthorizeUser" class="d-flex mt-5 justify-content-between">
-            <h4 class="mb-0 align-self-center">Authorized Users</h4>
-            <button nz-button nzType="primary" [routerLink]="['add-auth-user']" class=" text-white border-0">+
-                Add User</button>
-
+        <div *ngIf="isCountModal">
+            <h4 class="mb-0 align-self-center">{{title + ' List'}}</h4>
         </div>
-    </ng-template> -->
+    </ng-template>
 </section>
