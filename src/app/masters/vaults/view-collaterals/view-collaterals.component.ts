@@ -6,7 +6,7 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./view-collaterals.component.css']
 })
 export class ViewCollateralsComponent implements OnInit {
-
+  viewDistTabs : any = [{name:'General'}]
   constructor() { }
 
   ngOnInit(): void {

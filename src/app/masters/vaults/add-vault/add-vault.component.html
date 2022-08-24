@@ -56,11 +56,11 @@
       <!-- State -->
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">State</nz-form-label>
-        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="stateErrorTpl">
-          <input nz-input formControlName="state" />
-          <ng-template #stateErrorTpl let-control>
-            <ng-container *ngIf="control.hasError('required')">Please input your State!</ng-container>
-          </ng-template>
+        <nz-form-control [nzSpan]="14" [nzErrorTip]="stateErrorTpl">
+          <nz-select class="w-100" nzPlaceHolder="Select State" formControlName="state" nzShowSearch nzAllowClear
+            (nzFocus)="getStates()">
+            <nz-option *ngFor="let item of states" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
+          </nz-select>
         </nz-form-control>
       </nz-form-item>
 
@@ -75,20 +75,55 @@
         </nz-form-control>
       </nz-form-item>
 
-      <!-- Authorized Person mobile -->
+
+
+
+
       <nz-form-item class="col-lg-6">
-        <nz-form-label [nzSpan]="9" nzRequired class="text-left">Authorized Person mobile</nz-form-label>
-        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="AuthorizedPersonMobile">
-          <input nz-input formControlName="AuthorizedPersonMobile" />
-          <ng-template #AuthorizedPersonMobile let-control>
-            <ng-container *ngIf="control.hasError('required')">Please input your Authorized Person mobile!</ng-container>
+        <nz-form-label [nzSpan]="9" nzRequired class="text-left">Select</nz-form-label>
+        <nz-form-control [nzSpan]="14" [nzErrorTip]="pinCodeErrorTpl">
+          <div class="grid gap-3">
+            <nz-radio-group formControlName="branch_lender">
+              <label nz-radio [nzValue]="1">Assign Branch</label>
+              <label nz-radio [nzValue]="2">Assign Lender</label>
+            </nz-radio-group>
+            <div class="my-3">
+              <nz-select *ngIf="addVaultForm.get('branch_lender').value == 1" formControlName="branch_lender_value"
+                (nzFocus)="getBranches()" nzPlaceHolder="Select Branch">
+                <nz-option *ngFor="let branch of branchList" [nzValue]="branch.id" [nzLabel]="branch.branch_name">
+                </nz-option>
+              </nz-select>
+              <nz-select *ngIf="addVaultForm.get('branch_lender').value == 2" (nzFocus)="getLenderList()"
+                formControlName="branch_lender_value" nzPlaceHolder="Select Lender" [nzSuffixIcon]="null">
+                <nz-option *ngFor="let item of lenderList" [nzValue]="item.id" [nzLabel]="item.branch_name"></nz-option>
+              </nz-select>
+            </div>
+          </div>
+        </nz-form-control>
+      </nz-form-item>
+
+
+      <!-- status -->
+      <nz-form-item class="col-lg-6" *ngIf="!isEditMode">
+        <nz-form-label [nzSpan]="9" nzRequired class="text-left">Status</nz-form-label>
+        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="statusErrorTpl">
+          <nz-select formControlName="status" nzPlaceHolder="Select Status">
+            <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
+            <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
+          </nz-select>
+          <ng-template #statusErrorTpl let-control>
+            <ng-container *ngIf="control.hasError('required')">Please input your employee code!</ng-container>
           </ng-template>
         </nz-form-control>
       </nz-form-item>
 
+      <div class="col-md-12">
+        <h6>Authorised Person:</h6>
+      </div>
+
       <!-- Authorized Person name -->
       <nz-form-item class="col-lg-6">
-        <nz-form-label [nzSpan]="9" nzRequired class="text-left">Authorized Person name</nz-form-label>
+        <nz-form-label [nzSpan]="9" nzRequired class="text-left">Name</nz-form-label>
         <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="AuthorizedPersonName">
           <input nz-input formControlName="AuthorizedPersonName" />
           <ng-template #AuthorizedPersonName let-control>
@@ -96,11 +131,23 @@
           </ng-template>
         </nz-form-control>
       </nz-form-item>
-      
+
+      <!-- Authorized Person mobile -->
+      <nz-form-item class="col-lg-6">
+        <nz-form-label [nzSpan]="9" nzRequired class="text-left"> Mobile</nz-form-label>
+        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="AuthorizedPersonMobile">
+          <input nz-input formControlName="AuthorizedPersonMobile" />
+          <ng-template #AuthorizedPersonMobile let-control>
+            <ng-container *ngIf="control.hasError('required')">Please input your Authorized Person mobile!
+            </ng-container>
+          </ng-template>
+        </nz-form-control>
+      </nz-form-item>
+
     </ng-container>
 
     <!-- branch -->
-    <nz-form-item class="col-lg-6">
+    <!-- <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Assign Branch</nz-form-label>
       <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="branchErrorTpl">
         <nz-select formControlName="assignBranch" nzPlaceHolder="Select Branch">
@@ -110,23 +157,8 @@
           <ng-container *ngIf="control.hasError('required')">Please select your Assign Branch!</ng-container>
         </ng-template>
       </nz-form-control>
-    </nz-form-item>
+    </nz-form-item> -->
 
-      
-
-    <!-- status -->
-    <nz-form-item class="col-lg-6" *ngIf="!isEditMode">
-      <nz-form-label [nzSpan]="9" nzRequired class="text-left">Status</nz-form-label>
-      <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="statusErrorTpl">
-        <nz-select formControlName="status" nzPlaceHolder="Select Status">
-          <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
-          <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
-        </nz-select>
-        <ng-template #statusErrorTpl let-control>
-          <ng-container *ngIf="control.hasError('required')">Please input your employee code!</ng-container>
-        </ng-template>
-      </nz-form-control>
-    </nz-form-item>
   </form>
 </nz-card>
 

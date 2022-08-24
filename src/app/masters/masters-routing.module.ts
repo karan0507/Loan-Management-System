@@ -215,12 +215,12 @@ const routes: Routes = [
             }
           },
           {
-            path: 'view-collaterals',
+            path: 'view-vaults',
             component: ViewCollateralsComponent,
             data: {
-              title: 'View Collaterals',
+              title: 'View Vaults',
               parent: 'Masters',
-              custom_url: 'view-collaterals',
+              custom_url: 'view-vaults',
               globalCommonData: {
                 hideBranchFilter: true,
                 hidGlobalButton: true,

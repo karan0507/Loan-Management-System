@@ -14,6 +14,10 @@ export class AddVaultComponent implements OnInit {
   
   addVaultForm: FormGroup;
 
+  // Select Lists 
+  lenderList :any = []
+  states : any = []
+
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router,
     private acRoute: ActivatedRoute) { 
   }
@@ -31,6 +35,8 @@ export class AddVaultComponent implements OnInit {
       state: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]],
       pinCode: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]],
       assignBranch: ['', [Validators.required]],
+      branch_lender : [1],
+      branch_lender_value:[null, [Validators.required]],
       AuthorizedPersonMobile: ['',  [!this.isEditMode? Validators.required: Validators.nullValidator]],
       AuthorizedPersonName: ['',  [!this.isEditMode? Validators.required: Validators.nullValidator]],
       vaultCode: [{value: '', disabled: true}],
@@ -136,5 +142,19 @@ export class AddVaultComponent implements OnInit {
         this.addVaultForm.controls[key].updateValueAndValidity();
       }
     }
+   }
+
+   getLenderList(){
+    // this.http.getLendersList
+   }
+
+   getStates(){
+    this.http.getStates().subscribe((res:any)=>{
+      if (res?.success) {
+        this.states = res?.data
+      } else {
+        this.message.error(res?.message)
+      }
+    })
    }
 }
