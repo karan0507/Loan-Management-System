@@ -21,7 +21,7 @@ export class AddEditSchemeComponent implements OnInit {
       rate_of_interest : [null, [Validators.required]],
       schemDetails1  : [null, [Validators.required]],
       tenor:[null, [Validators.required]],
-      schemDetails2:[null, [Validators.required]],
+      schemDetails2:[null, [Validators.required]], 
       min_gold:[null, [Validators.required]],
       status:[null, [Validators.required]],
     })
