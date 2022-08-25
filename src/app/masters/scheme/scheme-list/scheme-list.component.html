@@ -23,7 +23,7 @@
                 <nz-range-picker style="min-width: 10rem;" [nzDisabledDate]="disabledDate" [nzRanges]="customRanges"
                     [(ngModel)]="dateFilterValues" (ngModelChange)="getSchemeList()" class="mb-xl-0 mb-2 me-2">
                 </nz-range-picker>
-                <nz-select class="mx-0 mx-lg-1 mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByStatus" nzAllowClear
+                <nz-select class=" mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByStatus" nzAllowClear
                     (ngModelChange)="getSchemeList()" nzPlaceHolder="Filter By Status">
                     <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
                     <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
