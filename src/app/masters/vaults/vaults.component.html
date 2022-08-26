@@ -69,11 +69,7 @@
                     <td>{{vaults.city_state}}</td>
                     <td>{{vaults.pincode}}</td>
                     <td>{{vaults.authorized_person}}</td>
-                    <td class="text-wrap">
-                        <span
-                            *ngFor="let branch of vaults.branches_assigned; let lastELem = last">{{branch.branch_name}}<span
-                                *ngIf="!lastELem">, </span></span>
-                    </td>
+                    <td>{{vaults.branch}}</td>
                     <td>{{vaults.lender}}</td>
                     <td>{{vaults.status}}</td>
                     <td>{{vaults.created_at | date: "medium"}} <br> {{vaults.created_by ? 'by ' + vaults.created_by : ''}}</td>

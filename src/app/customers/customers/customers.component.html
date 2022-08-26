@@ -4,7 +4,7 @@
 </div> -->
 <nz-card>
     <div class="row mb-3">
-        <div class="col-md-4 mb-lg-0 mb-2 d-flex">
+        <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
             <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                 <input type="text" [(ngModel)]="searchValue" (keyup.enter)="getCustomersData()" nz-input
                     placeholder="Search text" />
@@ -18,12 +18,12 @@
             <i nz-icon nzType="undo"></i>
         </button>
         </div>
-        <div class="col-md-8 mb-0 d-flex justify-content-md-end flex-wrap">
+        <div class="col-xl-8 mb-0 d-flex justify-content-xl-end flex-wrap">
             <nz-range-picker [(ngModel)]="date" [(ngModel)]="globalDateRangeFilterData" [nzDisabledDate]="disabledDate"
-                (ngModelChange)="getCustomersData()" class="mx-0 mx-lg-1 mb-lg-0 mb-2" [nzRanges]="customRanges"></nz-range-picker>
+                (ngModelChange)="getCustomersData()" class="mb-xl-0 mb-2 me-2" [nzRanges]="customRanges"></nz-range-picker>
             <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getCustomersData()" nzAllowClear -->
             <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
-            <nz-select class="mb-lg-0 mb-2" style="min-width: 10rem;" [(ngModel)]="status" nzAllowClear
+            <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="status" nzAllowClear
                 (ngModelChange)="getCustomersData()" nzPlaceHolder="Filter By Status">
                 <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
                 <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
