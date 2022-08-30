@@ -14,8 +14,9 @@
     <!-- Vault Code -->
     <nz-form-item class="col-lg-6" *ngIf="isEditMode">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Vault Code</nz-form-label>
-      <nz-form-control [nzSpan]="14" nzHasFeedback>
+      <nz-form-control [nzSpan]="14">
         <input nz-input formControlName="vaultCode" />
+
       </nz-form-control>
     </nz-form-item>
 
@@ -95,7 +96,8 @@
               </nz-select>
               <nz-select *ngIf="addVaultForm.get('branch_lender').value == 2" (nzFocus)="getLenderList()"
                 formControlName="branch_lender_value" nzPlaceHolder="Select Lender" [nzSuffixIcon]="null">
-                <nz-option *ngFor="let item of lenderList" [nzValue]="item.id" [nzLabel]="item.branch_name"></nz-option>
+                <nz-option *ngFor="let item of lenderList" [nzValue]="item.id" [nzLabel]="item.branch_name">
+                </nz-option>
               </nz-select>
             </div>
           </div>
@@ -127,7 +129,8 @@
         <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="AuthorizedPersonName">
           <input nz-input formControlName="AuthorizedPersonName" />
           <ng-template #AuthorizedPersonName let-control>
-            <ng-container *ngIf="control.hasError('required')">Please input your Authorized Person name!</ng-container>
+            <ng-container *ngIf="control.hasError('required')">Please input your Authorized Person name!
+            </ng-container>
           </ng-template>
         </nz-form-control>
       </nz-form-item>

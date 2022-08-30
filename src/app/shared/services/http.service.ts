@@ -211,7 +211,7 @@ export class HttpService {
 
   //master -> Schemes
   public getSchemesList(data): Observable<any> {
-    return this.http.get(this.url + 'loan/master-loan-scheme-admin-get-list/', { params: data })
+    return this.http.get(this.url + 'loan_scheme/loan_admin-scheme_list/', { params: data })
   }
   public getSpecificScheme(id): Observable<any> {
     return this.http.get(this.url + 'loan/master-loan-scheme-admin-get-detail/' + id)
