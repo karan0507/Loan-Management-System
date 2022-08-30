@@ -246,8 +246,11 @@ export class HttpService {
   }
 
   // Lenders
-  public getLendersList(data): Observable<any> {
-    return this.http.get(this.url + 'lender/lender_admin-list/', { params: data })
+  public getParentLendersList(data): Observable<any> {
+    return this.http.get(this.url + 'lender/lender_admin-parent_list/', { params: data })
+  }
+  public getChildLendersList(data): Observable<any> {
+    return this.http.get(this.url + 'lender/lender_admin-child_list/', { params: data })
   }
   public addNewLender(formData): Observable<any> {
     return this.http.get(this.url + 'lender/lender_admin-post/', formData)

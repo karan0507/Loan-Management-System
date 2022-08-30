@@ -77,7 +77,7 @@ export const ROUTES: SideNavInterface[] = [
         path: 'lms',
         title: 'LMS',
         iconType: 'nzIcon',
-        iconTheme: 'outline',
+        iconTheme: 'outline', 
         icon: 'file-text',
         submenu: [
             { 
@@ -126,9 +126,26 @@ export const ROUTES: SideNavInterface[] = [
         path: 'lenders',
         title: 'Lenders',
         iconType: 'nzIcon',
-        iconTheme: 'outline',
+        iconTheme: 'outline', 
         icon: 'file-text',
-        submenu: []
+        submenu: [
+            { 
+                path: '/lenders/parent-lenders',
+                title: 'Parent Lenders', 
+                iconType: '', 
+                icon: '',
+                iconTheme: '',
+                submenu: [] 
+            },
+            { 
+                path: '/lenders/child-lenders',
+                title: 'Child Lenders', 
+                iconType: '', 
+                icon: '',
+                iconTheme: '',
+                submenu: [] 
+            }
+        ]
     },
     {
         path: 'application',

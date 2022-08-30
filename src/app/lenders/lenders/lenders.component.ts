@@ -83,7 +83,7 @@ customRanges = {
       data['status'] = this.filterByValue;
     }
 
-    this.http.getLendersList(data).subscribe((res: any) => {
+    this.http.getChildLendersList(data).subscribe((res: any) => {
       if (res?.success) {
         this.lendersList = res?.data?.results
         this.total_count = res?.data?.total_count
