@@ -141,6 +141,9 @@ export class HttpService {
   public getSpecificEmployee(id): Observable<any> {
     return this.http.get(this.url + 'internal-admin/get-internal-admin-master-employee-details/' + id)
   }
+  public getShowEmployee(id): Observable<any> {
+    return this.http.get(this.url + 'internal-admin/show-internal-admin-master-branch-details/' + id)
+  }
   public addNewEmployee(formData): Observable<any> {
     return this.http.post(this.url + 'internal-admin/post-internal-admin-master-employee/', formData)
   }

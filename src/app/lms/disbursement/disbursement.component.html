@@ -28,12 +28,12 @@
             <thead>
                 <tr>
                     <th nzWidth="5rem">Sr no.</th>
-                    <th>Cust Name</th>
-                    <th>Loan ID</th>
-                    <th>Firm Name</th>
-                    <th>Disbursed Amount</th>
-                    <th>Due date & Time</th>
-                    <th>Payment Status</th>
+                    <th>File Name</th>
+                    <th>Added on</th>
+                    <th>Added By</th>
+                    <th>Rejected By</th>
+                    <th>Rejected on</th>
+                    <th>Remarks</th>
                     <th nzWidth="5rem" nzRight>Action</th>
                 </tr>
             </thead>
@@ -43,6 +43,7 @@
                     <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                     <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
+                    <td>{{ data.name ? data.name : '-' }}</td>
                     <td>{{ data.name ? data.name : '-' }}</td>
                     <td>{{ data.product_master ? data.product_master.name : '-' }}</td>
                     <td>{{ data.fees_type >= 0 ? data.fees_type : '-' }}</td>
@@ -61,19 +62,13 @@
                                         <span class="m-l-5">View</span>
                                     </li>
                                     <li nz-menu-item>
-                                        <span class="m-l-5">Edit</span>
+                                        <span class="m-l-5">Download</span>
                                     </li>
                                     <li nz-menu-item>
-                                        <span class="m-l-5">Active</span>
+                                        <span class="m-l-5">Approve</span>
                                     </li>
                                     <li nz-menu-item>
-                                        <span class="m-l-5">Inactive</span>
-                                    </li>
-                                    <li nz-menu-item>
-                                        <span class="m-l-5">Approve/ Reject Loan</span>
-                                    </li>
-                                    <li nz-menu-item>
-                                        <span class="m-l-5">Change Loan Details</span>
+                                        <span class="m-l-5">Reject</span>
                                     </li>
                                 </ul>
                             </nz-dropdown-menu>

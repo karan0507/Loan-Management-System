@@ -29,6 +29,7 @@ export class AddBranchComponent implements OnInit {
       pinCode: ['', [Validators.required]],
       contactNum: ['', [Validators.required]],
       branchCode: [{value: '', disabled: true}],
+      assignPincodes: [{value: ''}],
       status: ['', [Validators.required]]
     });
 
@@ -73,14 +74,17 @@ export class AddBranchComponent implements OnInit {
   }
 
   editId: any;
+  pincodeList:any[];
   setValuesForEdit() {
     if (!this.isEditMode) {
       return;
     }
+    const loader = this.message.loading('Loading...', { nzDuration: 0 }).messageId;
     this.acRoute.queryParams.subscribe((res: any) => {
       if (res?.id) this.editId = res.id;
     });
     this.http.getSpecificBranch(this.editId).subscribe(res => {
+      this.message.remove(loader);
       if (res?.success) {
         const data = res?.data;
         this.addBranchForm.get('branchName').setValue(data.branch_name);
@@ -92,6 +96,7 @@ export class AddBranchComponent implements OnInit {
         this.addBranchForm.get('contactNum').setValue(data.branch_contact_number);
         this.addBranchForm.get('status').setValue(data.status);
         this.addBranchForm.get('branchCode').setValue(data.branch_code);
+        this.pincodeList= data.pincodes_assigned;
       } else {
         this.message.error(res?.message);
       }

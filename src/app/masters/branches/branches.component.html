@@ -42,12 +42,12 @@
                         <th>Branch Name</th>
                         <th>City/State</th>
                         <!-- <th>Address</th> -->
-                        <th>Pincodes</th>
+                        <th>Pincodes Assigned</th>
                         <th>Active Employees</th>
                         <th>Active Distributors</th>
                         <th>Active Customers</th>
                         <th>Active Loans</th>
-                        <th>Created At</th>
+                        <th>Created At/By</th>
                         <th>Status</th>
                         <th nzWidth="5rem" nzRight>Action</th>
                     </tr>
@@ -83,7 +83,8 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item>
+                                        <li nz-menu-item [routerLink]="['/masters/branches/view-branch']"
+                                        [queryParams]="{id: branch.id}">
                                             <span class="m-l-5">View</span>
                                         </li>
                                         <li nz-menu-item [routerLink]="['/masters/branches/edit-branch']"

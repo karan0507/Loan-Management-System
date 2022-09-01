@@ -1,99 +1,146 @@
 <nz-card>
   <form nz-form [formGroup]="addBranchForm" class="row">
     <!-- branchName -->
-      <nz-form-item class="col-lg-6">
-          <nz-form-label [nzSpan]="9" nzRequired class="text-left">Branch Name</nz-form-label>
-          <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="branchNameErrorTpl">
-            <input nz-input formControlName="branchName"/>
-            <ng-template #branchNameErrorTpl let-control>
-              <ng-container *ngIf="control.hasError('required')">Please input your Branch Name!</ng-container>
-            </ng-template>
-          </nz-form-control>
-      </nz-form-item>
-
-      <nz-form-item class="col-lg-6">
-          <nz-form-label [nzSpan]="9" nzRequired class="text-left">Address Line 1</nz-form-label>
-          <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="addressLine1ErrorTpl">
-            <input nz-input formControlName="addressLine1"/>
-            <ng-template #addressLine1ErrorTpl let-control>
-              <ng-container *ngIf="control.hasError('required')">Please input Address Line 1!</ng-container>
-            </ng-template>
-          </nz-form-control>
-      </nz-form-item>
-
-      <nz-form-item class="col-lg-6">
-          <nz-form-label [nzSpan]="9" nzRequired class="text-left">Address Line 2</nz-form-label>
-          <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="addressLine2ErrorTpl">
-            <input nz-input formControlName="addressLine2"/>
-            <ng-template #addressLine2ErrorTpl let-control>
-              <ng-container *ngIf="control.hasError('required')">Please input Address Line 2!</ng-container>
-            </ng-template>
-          </nz-form-control>
-      </nz-form-item>
-
-      <nz-form-item class="col-lg-6">
-        <nz-form-label [nzSpan]="9" nzRequired class="text-left">City</nz-form-label>
-        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="cityErrorTpl">
-          <input nz-input formControlName="city"/>
-          <ng-template #cityErrorTpl let-control>
-            <ng-container *ngIf="control.hasError('required')">Please input your City!</ng-container>
-          </ng-template>
-        </nz-form-control>
+    <nz-form-item class="col-lg-6">
+      <nz-form-label [nzSpan]="9" nzRequired class="text-left">Branch Name</nz-form-label>
+      <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="branchNameErrorTpl">
+        <input nz-input formControlName="branchName" />
+        <ng-template #branchNameErrorTpl let-control>
+          <ng-container *ngIf="control.hasError('required')">Please input your Branch Name!</ng-container>
+        </ng-template>
+      </nz-form-control>
     </nz-form-item>
 
-      <nz-form-item class="col-lg-6">
-        <nz-form-label [nzSpan]="9" nzRequired class="text-left">State</nz-form-label>
-        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="stateErrorTpl">
-          <nz-select formControlName="state" nzPlaceHolder="Select state" nzShowSearch nzAllowClear>
-            <nz-option *ngFor="let state of statesList" [nzValue]="state.id" [nzLabel]="state.name"></nz-option>
-          </nz-select>
-          <ng-template #stateErrorTpl let-control>
-            <ng-container *ngIf="control.hasError('required')">Please input your State!</ng-container>
-          </ng-template>
-        </nz-form-control>
+    <nz-form-item class="col-lg-6">
+      <nz-form-label [nzSpan]="9" nzRequired class="text-left">Address Line 1</nz-form-label>
+      <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="addressLine1ErrorTpl">
+        <input nz-input formControlName="addressLine1" />
+        <ng-template #addressLine1ErrorTpl let-control>
+          <ng-container *ngIf="control.hasError('required')">Please input Address Line 1!</ng-container>
+        </ng-template>
+      </nz-form-control>
     </nz-form-item>
 
-      <nz-form-item class="col-lg-6">
-        <nz-form-label [nzSpan]="9" nzRequired class="text-left">Pin Code</nz-form-label>
-        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="pinCodeErrorTpl">
-          <input nz-input formControlName="pinCode"/>
-          <ng-template #pinCodeErrorTpl let-control>
-            <ng-container *ngIf="control.hasError('required')">Please input your Pin Code!</ng-container>
-          </ng-template>
-        </nz-form-control>
+    <nz-form-item class="col-lg-6">
+      <nz-form-label [nzSpan]="9" nzRequired class="text-left">Address Line 2</nz-form-label>
+      <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="addressLine2ErrorTpl">
+        <input nz-input formControlName="addressLine2" />
+        <ng-template #addressLine2ErrorTpl let-control>
+          <ng-container *ngIf="control.hasError('required')">Please input Address Line 2!</ng-container>
+        </ng-template>
+      </nz-form-control>
     </nz-form-item>
 
-      <nz-form-item class="col-lg-6">
-        <nz-form-label [nzSpan]="9" nzRequired class="text-left">Contact no</nz-form-label>
-        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="mobileNumErrorTpl">
-          <input nz-input formControlName="contactNum"/>
-          <ng-template #mobileNumErrorTpl let-control>
-            <ng-container *ngIf="control.hasError('required')">Please input your Contact no!</ng-container>
-          </ng-template>
-        </nz-form-control>
+    <nz-form-item class="col-lg-6">
+      <nz-form-label [nzSpan]="9" nzRequired class="text-left">City</nz-form-label>
+      <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="cityErrorTpl">
+        <input nz-input formControlName="city" />
+        <ng-template #cityErrorTpl let-control>
+          <ng-container *ngIf="control.hasError('required')">Please input your City!</ng-container>
+        </ng-template>
+      </nz-form-control>
     </nz-form-item>
 
-      <nz-form-item class="col-lg-6" *ngIf="isEditMode">
-        <nz-form-label [nzSpan]="9" nzRequired class="text-left">Branch Code</nz-form-label>
-        <nz-form-control [nzSpan]="14" nzHasFeedback>
-          <input nz-input formControlName="branchCode"/>
-         
-        </nz-form-control>
+    <nz-form-item class="col-lg-6">
+      <nz-form-label [nzSpan]="9" nzRequired class="text-left">State</nz-form-label>
+      <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="stateErrorTpl">
+        <nz-select formControlName="state" nzPlaceHolder="Select state" nzShowSearch nzAllowClear>
+          <nz-option *ngFor="let state of statesList" [nzValue]="state.id" [nzLabel]="state.name"></nz-option>
+        </nz-select>
+        <ng-template #stateErrorTpl let-control>
+          <ng-container *ngIf="control.hasError('required')">Please input your State!</ng-container>
+        </ng-template>
+      </nz-form-control>
     </nz-form-item>
 
-      <nz-form-item class="col-lg-6">
-        <nz-form-label [nzSpan]="9" nzRequired class="text-left">Status</nz-form-label>
-        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="statusErrorTpl">
-          <nz-select formControlName="status" nzPlaceHolder="Select Status">
-            <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
-            <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
-          </nz-select>
-          <ng-template #statusErrorTpl let-control>
-            <ng-container *ngIf="control.hasError('required')">Please input your Status!</ng-container>
-          </ng-template>
-        </nz-form-control>
+    <nz-form-item class="col-lg-6">
+      <nz-form-label [nzSpan]="9" nzRequired class="text-left">Pin Code</nz-form-label>
+      <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="pinCodeErrorTpl">
+        <input nz-input formControlName="pinCode" />
+        <ng-template #pinCodeErrorTpl let-control>
+          <ng-container *ngIf="control.hasError('required')">Please input your Pin Code!</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item class="col-lg-6">
+      <nz-form-label [nzSpan]="9" nzRequired class="text-left">Contact no</nz-form-label>
+      <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="mobileNumErrorTpl">
+        <input nz-input formControlName="contactNum" />
+        <ng-template #mobileNumErrorTpl let-control>
+          <ng-container *ngIf="control.hasError('required')">Please input your Contact no!</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item class="col-lg-6" *ngIf="isEditMode">
+      <nz-form-label [nzSpan]="9" nzRequired class="text-left">Branch Code</nz-form-label>
+      <nz-form-control [nzSpan]="14" nzHasFeedback>
+        <input nz-input formControlName="branchCode" />
+
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item class="col-lg-6">
+      <nz-form-label [nzSpan]="9" nzRequired class="text-left">Status</nz-form-label>
+      <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="statusErrorTpl">
+        <nz-select formControlName="status" nzPlaceHolder="Select Status">
+          <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
+          <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
+        </nz-select>
+        <ng-template #statusErrorTpl let-control>
+          <ng-container *ngIf="control.hasError('required')">Please input your Status!</ng-container>
+        </ng-template>
+      </nz-form-control>
     </nz-form-item>
   </form>
+</nz-card>
+
+<nz-card>
+  <div class="d-flex flex-wrap mb-3">
+    <label for="" class="me-3">Assign Pincodes :</label>
+    <a class="d-flex align-items-center me-4 text-primary"><span nz-icon nzType="upload" nzTheme="outline"
+        class="me-2"></span> Upload File</a>
+
+    <a *ngIf="isEditMode" class="d-flex align-items-center me-4 text-primary"><span nz-icon nzType="download" nzTheme="outline"
+        class="me-2"></span> Export File</a>
+
+    <a class="d-flex align-items-center  text-primary"><span nz-icon nzType="download" nzTheme="outline"
+        class="me-2"></span> Download Sample File</a>
+  </div>
+
+  <ng-container *ngIf="!isEditMode">
+    <label for="" class="mb-3">Total number of Pincodes : </label>
+    <nz-card class="col-lg-7">
+
+    </nz-card>
+  </ng-container>
+
+  <ng-container *ngIf="isEditMode">
+    <div class="row col-lg-7">
+      <div class="col-lg-7 px-0">
+        <nz-input-group class="mb-2 me-3 " nzSearch [nzAddOnAfter]="suffixIconButton">
+          <input type="text" nz-input placeholder="Search Pincode" />
+        </nz-input-group>
+        <ng-template #suffixIconButton>
+          <button nz-button nzType="secondary" nzSearch><i
+              nz-icon nzType="search"></i></button>
+        </ng-template>
+      </div>
+
+      <div class="col-lg-5 d-flex align-items-center justify-content-end">
+        Total number of Pincodes : <span class="ms-1 fw-bold">{{pincodeList.length}}</span> 
+      </div>
+      <!-- <label for="" class="col-lg-6"></label> -->
+    </div>
+    <nz-card class=" col-lg-7">
+      <div>
+        <nz-tag *ngFor="let pincode of pincodeList" [nzColor]="'#66A5AE33'" style="min-width: 7rem;"
+          class="text-dark font-size-14 text-center">
+          {{pincode.pincodes_assigned}}</nz-tag>
+      </div>
+    </nz-card>
+  </ng-container>
 </nz-card>
 
 <div class="total-section text-center">

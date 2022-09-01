@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { AddBranchComponent } from './branches/add-branch/add-branch.component';
 import { BranchesComponent } from './branches/branches.component';
+import { ViewBranchComponent } from './branches/view-branch/view-branch.component';
 import { DeliveryPersonComponent } from './delivery-person/delivery-person.component';
 import { AddEmployeComponent } from './employees/add-employe/add-employe.component';
 import { EmployeesComponent } from './employees/employees.component';
@@ -175,6 +176,21 @@ const routes: Routes = [
               globalCommonData: {
                 hideBranchFilter: true,
                 hidGlobalButton: true,
+              },
+            }
+          },
+          {
+            path: 'view-branch',
+            component: ViewBranchComponent,
+            data: {
+              title: 'View Branch',
+              parent: 'Masters',
+              custom_url: 'view-branch',
+              globalCommonData: {
+                hideBranchFilter: true,
+                hidGlobalButton: false,
+                btn_name: 'Edit',
+                btn_url:'/masters/branches/edit-branch'
               },
             }
           },
