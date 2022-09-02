@@ -1,37 +1,38 @@
-    <nz-tabset [nzTabPosition]="'top'">
-        <nz-tab class="text-gray" *ngFor="let tab of viewTabs" [nzTitle]="tab?.name" [nzForceRender]="'true'">
+<nz-tabset [nzTabPosition]="'top'">
+    <nz-tab class="text-gray" *ngFor="let tab of viewTabs" [nzTitle]="tab?.name" [nzForceRender]="'true'">
 
-            <section *ngIf="tab?.name == 'Permission'">
-                <nz-card>
-                    <div class="row mb-4">
-                        <div class="col-lg-6">
-                            <nz-form-item>
-                                <nz-form-label [nzSpan]="9" class="text-left">Select Preferred Role
-                                </nz-form-label>
-                                <nz-form-control [nzSpan]="14" nzHasFeedback>
-                                    <nz-select class="mb-lg-0 mb-2" style="min-width: 10rem;" [(ngModel)]="roleName" nzAllowClear
-                                    (ngModelChange)="getDistributorsList()" nzPlaceHolder="Select Role">
+        <section *ngIf="tab?.name == 'Permission'">
+            <nz-card>
+                <div class="row mb-4">
+                    <div class="col-lg-6">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="9" class="text-left">Select Preferred Role
+                            </nz-form-label>
+                            <nz-form-control [nzSpan]="14" nzHasFeedback>
+                                <nz-select class="mb-lg-0 mb-2" style="min-width: 10rem;" [(ngModel)]="roleName"
+                                    nzAllowClear (ngModelChange)="getDistributorsList()" nzPlaceHolder="Select Role">
                                     <nz-option [nzValue]="'Superuser'" nzLabel="Superuser"></nz-option>
                                     <nz-option [nzValue]="'Maneger'" nzLabel="Maneger"></nz-option>
                                 </nz-select>
-                                </nz-form-control>
-                            </nz-form-item>
-                        </div>
-                        <div class="col-lg-6" *ngIf="roleName">
-                            <nz-form-item>
-                                <nz-form-label [nzSpan]="9" class="text-left">Select Section
-                                </nz-form-label>
-                                <nz-form-control [nzSpan]="14" nzHasFeedback>
-                                    <nz-select nzPlaceHolder="Select Section" nzAllowClear>
-                                        <nz-option nzValue="Master-Branch" nzLabel="Master-Branch"></nz-option>
-                                        <nz-option nzValue="Distributor" nzLabel="Distributor"></nz-option>
-                                    </nz-select>
-                                </nz-form-control>
-                            </nz-form-item>
-                        </div>
+                            </nz-form-control>
+                        </nz-form-item>
                     </div>
+                    <div class="col-lg-6" *ngIf="roleName">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="9" class="text-left">Select Section
+                            </nz-form-label>
+                            <nz-form-control [nzSpan]="14" nzHasFeedback>
+                                <nz-select nzPlaceHolder="Select Section" nzAllowClear>
+                                    <nz-option nzValue="Master-Branch" nzLabel="Master-Branch"></nz-option>
+                                    <nz-option nzValue="Distributor" nzLabel="Distributor"></nz-option>
+                                </nz-select>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                </div>
 
-                    <div class="row" *ngIf="roleName">
+                <div *ngIf="roleName">
+                    <ng-container *ngIf="false">
                         <div class="col-lg-4 mb-4">
                             <nz-card [nzTitle]="sectionDetails" [nzBorderless]="true">
                                 <ng-template #sectionDetails>
@@ -44,75 +45,49 @@
                                 </ng-template>
                                 <div>
                                     <li class="row py-2 ">
-                                        <span class="col-1">1</span> <div class="col-11" ><h5 nz-checkbox
-                                            [(ngModel)]="checked">Add Vault</h5> </div>
+                                        <span class="col-1">1</span>
+                                        <div class="col-11">
+                                            <h5 nz-checkbox [(ngModel)]="checked">Add Vault</h5>
+                                        </div>
                                     </li>
                                     <li class="row py-2">
-                                        <span class="col-1">2</span> <div class="col-11" ><h5 nz-checkbox
-                                            [(ngModel)]="checked">Edit Vault</h5> </div>
+                                        <span class="col-1">2</span>
+                                        <div class="col-11">
+                                            <h5 nz-checkbox [(ngModel)]="checked">Edit Vault</h5>
+                                        </div>
                                     </li>
                                     <li class="row py-2">
-                                        <span class="col-1">3</span> <div class="col-11" ><h5 nz-checkbox
-                                            [(ngModel)]="checked">Delete Vault</h5> </div>
-                                    </li>                                 
+                                        <span class="col-1">3</span>
+                                        <div class="col-11">
+                                            <h5 nz-checkbox [(ngModel)]="checked">Delete Vault</h5>
+                                        </div>
+                                    </li>
                                     <li class="row py-2">
-                                        <span class="col-1">4</span> <div class="col-11" ><h5 nz-checkbox
-                                            [(ngModel)]="checked">Active Vault</h5> </div>
-                                    </li>                                 
+                                        <span class="col-1">4</span>
+                                        <div class="col-11">
+                                            <h5 nz-checkbox [(ngModel)]="checked">Active Vault</h5>
+                                        </div>
+                                    </li>
                                     <li class="row py-2">
-                                        <span class="col-1">5</span> <div class="col-11" ><h5 nz-checkbox
-                                            [(ngModel)]="checked">Deactivate Vault</h5> </div>
-                                    </li>                                 
-                                    
+                                        <span class="col-1">5</span>
+                                        <div class="col-11">
+                                            <h5 nz-checkbox [(ngModel)]="checked">Deactivate Vault</h5>
+                                        </div>
+                                    </li>
+
                                 </div>
                             </nz-card>
                         </div>
-                        <div class="col-lg-4 mb-4">
-                            <nz-card [nzTitle]="sectionDetails2" [nzBorderless]="true">
-                                <ng-template #sectionDetails2>
-                                    <div class="d-flex bg-primary">
-                                        <h6 class="mb-0 align-self-center font-weight-semmibold text-white" nz-checkbox
-                                            [(ngModel)]="checked">
-                                            Master - Schemes
-                                        </h6>
-                                    </div>
-                                </ng-template>
-                                <div>
-                                    <li class="row py-2 ">
-                                        <span class="col-1">1</span> <div class="col-11" ><h5 nz-checkbox
-                                            [(ngModel)]="checked">Add Schemes</h5> </div>
-                                    </li>
-                                    <li class="row py-2">
-                                        <span class="col-1">2</span> <div class="col-11" ><h5 nz-checkbox
-                                            [(ngModel)]="checked">Edit Schemes</h5> </div>
-                                    </li>
-                                    <li class="row py-2">
-                                        <span class="col-1">3</span> <div class="col-11" ><h5 nz-checkbox
-                                            [(ngModel)]="checked">Delete Schemes</h5> </div>
-                                    </li>                                 
-                                    <li class="row py-2">
-                                        <span class="col-1">4</span> <div class="col-11" ><h5 nz-checkbox
-                                            [(ngModel)]="checked">Active Schemes</h5> </div>
-                                    </li>                                 
-                                    <li class="row py-2">
-                                        <span class="col-1">5</span> <div class="col-11" ><h5 nz-checkbox
-                                            [(ngModel)]="checked">Deactivate Schemes</h5> </div>
-                                    </li>                                 
-                                    <li class="row py-2">
-                                        <span class="col-1">5</span> <div class="col-11" ><h5 nz-checkbox
-                                            [(ngModel)]="checked">Assign Scheme</h5> </div>
-                                    </li>                                 
-                                    
-                                </div>
-                            </nz-card>
-                        </div>
-                    </div>
-                </nz-card>
-            </section>
+                    </ng-container>
+                    
+                    <app-manage-permissions></app-manage-permissions>
+                </div>
+            </nz-card>
+        </section>
 
-            <section *ngIf="tab?.name == 'Role Management'">
-                <app-role-management></app-role-management>
-            </section>
+        <section *ngIf="tab?.name == 'Role Management'">
+            <app-role-management></app-role-management>
+        </section>
 
-        </nz-tab>
-    </nz-tabset>
+    </nz-tab>
+</nz-tabset>
