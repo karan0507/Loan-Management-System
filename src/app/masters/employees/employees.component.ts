@@ -33,6 +33,7 @@ export class EmployeesComponent implements OnInit {
   isShowPasswordModalOpen: boolean = false;
   isOkLoading: boolean = false;
   switchValue: boolean = false;
+  isCountModalOpen: boolean = false;
 
   // loader
   api_call_loader = {
@@ -241,5 +242,11 @@ export class EmployeesComponent implements OnInit {
       this.deisgnationList = res?.data
     }
     })
+  }
+
+  countDataList:any[];
+  openCountModal(index){
+    this.isCountModalOpen=true;
+      this.countDataList=this.employeesList[index].branches_assigned;
   }
 }

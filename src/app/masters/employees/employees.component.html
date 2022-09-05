@@ -71,10 +71,9 @@
                         <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                         <td>{{employee.employee_code}}</td>
-                        <td class="text-wrap">
-                            <span
-                                *ngFor="let branch of employee.branches_assigned; let lastELem = last">{{branch.branch_name}}<span
-                                    *ngIf="!lastELem">, </span></span>
+                       
+                        <td class="pointer" (click)="employee.branches_assigned?.length? openCountModal(i): ''">
+                            {{employee.branches_assigned ? employee.branches_assigned?.length : '0'}}
                         </td>
                         <td>{{employee.first_name}}</td>
                         <td>+91 {{employee.mobile}}</td>
@@ -196,4 +195,28 @@
             </div>
         </section>
     </nz-modal>
+
+    <nz-modal [(nzVisible)]="isCountModalOpen" nzClassName="titleContent" [nzTitle]="'Lenders'" [nzClosable]="true "
+    (nzOnCancel)="this.isCountModalOpen=false" [nzFooter]="null" [nzWidth]="1000">
+    <!-- for tables  -->
+    <nz-card>
+        <nz-table #columnTable [nzData]="countDataList" [nzTotal]="total_count" [nzShowTotal]="total_count"
+            [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="1" [nzPageSize]="10"
+            [nzScroll]="{ x: '', y: '50vh' }">
+            <!-- Lender Table  -->
+            <thead>
+                <tr>
+                    <th nzWidth="5rem">Sr no.</th>
+                    <th>Lender Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let data of countDataList; index as i">
+                    <td nzWidth="5rem">{{i+1}}</td>
+                    <td>{{data.branch_name}}</td>
+                </tr>
+            </tbody>
+        </nz-table>
+    </nz-card>
+</nz-modal>
 </section>

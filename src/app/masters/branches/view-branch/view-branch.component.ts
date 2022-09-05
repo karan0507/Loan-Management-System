@@ -17,7 +17,7 @@ export class ViewBranchComponent implements OnInit {
   ngOnInit(): void {
    this.getBranchDetails();
   }
-  
+   
   details:any;
   getBranchDetails(){
     const loader = this.message.loading('Loading...', { nzDuration: 0 }).messageId;
