@@ -225,6 +225,9 @@ export class HttpService {
   public getSpecificScheme(id): Observable<any> {
     return this.http.get(this.url + 'loan/master-loan-scheme-admin-get-detail/' + id)
   }
+  public getShowScheme(id): Observable<any> {
+    return this.http.get(this.url + 'loan_scheme/loan_admin-scheme_detail/' + id)
+  }
   public addEditNewScheme(formData): Observable<any> {
     return this.http.post(this.url + 'loan/master-loan-scheme-admin-add-edit/', formData)
   }

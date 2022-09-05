@@ -17,10 +17,11 @@ import { AddEditSchemeComponent } from './scheme/add-edit-scheme/add-edit-scheme
 import { ViewEmployeeComponent } from './employees/view-employee/view-employee.component';
 import { ViewBranchComponent } from './branches/view-branch/view-branch.component';
 import { ViewVaultComponent } from './vaults/view-vault/view-vault.component';
+import { ViewSchemeComponent } from './scheme/view-scheme/view-scheme.component';
 
 
 @NgModule({
-  declarations: [EmployeesComponent, DeliveryPersonComponent, BranchesComponent, VaultsComponent, AddEmployeComponent, PasswordComponent, AddBranchComponent, AddVaultComponent, SchemeListComponent, AddEditSchemeComponent, ViewEmployeeComponent, ViewBranchComponent, ViewVaultComponent],
+  declarations: [EmployeesComponent, DeliveryPersonComponent, BranchesComponent, VaultsComponent, AddEmployeComponent, PasswordComponent, AddBranchComponent, AddVaultComponent, SchemeListComponent, AddEditSchemeComponent, ViewEmployeeComponent, ViewBranchComponent, ViewVaultComponent, ViewSchemeComponent],
   imports: [
     CommonModule,
     MastersRoutingModule,

@@ -9,6 +9,7 @@ import { EmployeesComponent } from './employees/employees.component';
 import { ViewEmployeeComponent } from './employees/view-employee/view-employee.component';
 import { AddEditSchemeComponent } from './scheme/add-edit-scheme/add-edit-scheme.component';
 import { SchemeListComponent } from './scheme/scheme-list/scheme-list.component';
+import { ViewSchemeComponent } from './scheme/view-scheme/view-scheme.component';
 import { AddVaultComponent } from './vaults/add-vault/add-vault.component';
 import { VaultsComponent } from './vaults/vaults.component';
 import { ViewVaultComponent } from './vaults/view-vault/view-vault.component';
@@ -277,6 +278,20 @@ const routes: Routes = [
               globalCommonData: {
                 hideBranchFilter: true,
                 hidGlobalButton: true,
+              },
+            }
+          },
+          {
+            path: 'view-scheme',
+            component: ViewSchemeComponent,
+            data: {
+              title: 'View Scheme',
+              parent: 'Masters',
+              custom_url: 'view-scheme',
+              globalCommonData: {
+                hideBranchFilter: true,
+                hidGlobalButton: true,
+
               },
             }
           },
