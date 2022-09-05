@@ -25,7 +25,7 @@ export class ViewBranchComponent implements OnInit {
     this.acRoute.queryParams.subscribe((res: any) => {
       if (res?.id) id = res.id;
     });
-    this.http.getShowEmployee(id).subscribe(res => {
+    this.http.getShowBranch(id).subscribe(res => {
       this.message.remove(loader);
       if (res?.success) {
         this.details = res?.data;

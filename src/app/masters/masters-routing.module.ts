@@ -11,7 +11,7 @@ import { AddEditSchemeComponent } from './scheme/add-edit-scheme/add-edit-scheme
 import { SchemeListComponent } from './scheme/scheme-list/scheme-list.component';
 import { AddVaultComponent } from './vaults/add-vault/add-vault.component';
 import { VaultsComponent } from './vaults/vaults.component';
-import { ViewCollateralsComponent } from './vaults/view-collaterals/view-collaterals.component';
+import { ViewVaultComponent } from './vaults/view-vault/view-vault.component';
 
 const routes: Routes = [
   {
@@ -189,9 +189,8 @@ const routes: Routes = [
               custom_url: 'view-branch',
               globalCommonData: {
                 hideBranchFilter: true,
-                hidGlobalButton: false,
-                btn_name: 'Edit',
-                btn_url:'/masters/branches/edit-branch'
+                hidGlobalButton: true,
+
               },
             }
           },
@@ -233,7 +232,7 @@ const routes: Routes = [
           },
           {
             path: 'view-vaults',
-            component: ViewCollateralsComponent,
+            component: ViewVaultComponent,
             data: {
               title: 'View Vaults',
               parent: 'Masters',

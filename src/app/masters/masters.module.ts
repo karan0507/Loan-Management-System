@@ -12,15 +12,15 @@ import { AddEmployeComponent } from './employees/add-employe/add-employe.compone
 import { PasswordComponent } from './employees/password/password.component';
 import { AddBranchComponent } from './branches/add-branch/add-branch.component';
 import { AddVaultComponent } from './vaults/add-vault/add-vault.component';
-import { ViewCollateralsComponent } from './vaults/view-collaterals/view-collaterals.component';
 import { SchemeListComponent } from './scheme/scheme-list/scheme-list.component';
 import { AddEditSchemeComponent } from './scheme/add-edit-scheme/add-edit-scheme.component';
 import { ViewEmployeeComponent } from './employees/view-employee/view-employee.component';
 import { ViewBranchComponent } from './branches/view-branch/view-branch.component';
+import { ViewVaultComponent } from './vaults/view-vault/view-vault.component';
 
 
 @NgModule({
-  declarations: [EmployeesComponent, DeliveryPersonComponent, BranchesComponent, VaultsComponent, AddEmployeComponent, PasswordComponent, AddBranchComponent, AddVaultComponent, ViewCollateralsComponent, SchemeListComponent, AddEditSchemeComponent, ViewEmployeeComponent, ViewBranchComponent],
+  declarations: [EmployeesComponent, DeliveryPersonComponent, BranchesComponent, VaultsComponent, AddEmployeComponent, PasswordComponent, AddBranchComponent, AddVaultComponent, SchemeListComponent, AddEditSchemeComponent, ViewEmployeeComponent, ViewBranchComponent, ViewVaultComponent],
   imports: [
     CommonModule,
     MastersRoutingModule,

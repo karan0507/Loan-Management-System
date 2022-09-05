@@ -22,24 +22,24 @@
                             <div class="col-md-4 mb-3 d-flex flex-column">
                                 <label class="text-muted">Vault Name</label>
                                 <h6>
-                                  Branch -121
+                                  {{details?.vault_name}}
                                 </h6>
                             </div>
                             <div class="col-md-4 mb-3 d-flex flex-column">
                                 <label class="text-muted">Vault Code</label>
-                                <h6>P-0231</h6>
+                                <h6> {{details?.vault_code}}</h6>
                             </div>
                             <div class="col-md-4 mb-3 d-flex flex-column">
                                 <label class="text-muted">Address</label>
-                                <h6>ABC Near Shoe Palace</h6>
+                                <h6> {{details?.address_line_1}} {{details?.address_line_2}}</h6>
                             </div>
                             <div class="col-md-4 mb-3 d-flex flex-column">
                                 <label class="text-muted">City/State</label>
-                                <h6> Pune/Maharashtra</h6>
+                                <h6> {{details?.city_state}}</h6>
                             </div>
                             <div class="col-md-4 mb-3 d-flex flex-column">
                                 <label class="text-muted">Pincode</label>
-                                <h6>  411002</h6>
+                                <h6> {{details?.pincode}}</h6>
                             </div>
 
                         </div>
@@ -60,11 +60,11 @@
                         <div class="row">
                             <div class="col-md-4 d-flex flex-column">
                                 <label class="text-muted">Name</label>
-                                <h6>Rohan</h6>
+                                <h6> {{details?.authorized_person?.name}}</h6>
                             </div>
                             <div class="col-md-4 d-flex flex-column">
                                 <label class="text-muted">Mobile No.</label>
-                                <h6>2668500900</h6>
+                                <h6> {{details?.authorized_person?.mobile}}</h6>
                             </div>
                             
                         </div>
@@ -84,23 +84,23 @@
                         <div class="row">
                             <div class="col-md-4 d-flex flex-column">
                                 <label class="text-muted">Branch Name</label>
-                                <h6>Branch 1</h6>
+                                <h6> {{details?.branch?.branch_name}}</h6>
                             </div>
                             <div class="col-md-4 d-flex flex-column">
                                 <label class="text-muted">Branch Code</label>
-                                <h6>B-012</h6>
+                                <h6> {{details?.branch?.branch_code}}</h6>
                             </div>
                              <div class="col-md-4 d-flex flex-column">
                                 <label class="text-muted">Address</label>
-                                <h6>Sadashiv Peth</h6>
+                                <h6> {{details?.branch?.address_line_1}} {{details?.branch?.address_line_2}}</h6>
                             </div>
                             <div class="col-md-4 d-flex flex-column">
                                 <label class="text-muted">City/State</label>
-                                <h6>Pune/Maharashtra</h6>
+                                <h6> {{details?.branch?.city_state}}</h6>
                             </div>
                             <div class="col-md-4 d-flex flex-column">
                                 <label class="text-muted">Pincode</label>
-                                <h6>411003</h6>
+                                <h6> {{details?.branch?.pincode}}</h6>
                             </div>
                         </div>
                     </nz-card>

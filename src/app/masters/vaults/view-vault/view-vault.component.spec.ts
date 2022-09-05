@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ViewCollateralsComponent } from './view-collaterals.component';
+import { ViewVaultComponent } from './view-vault.component';
 
-describe('ViewCollateralsComponent', () => {
-  let component: ViewCollateralsComponent;
-  let fixture: ComponentFixture<ViewCollateralsComponent>;
+describe('ViewVaultComponent', () => {
+  let component: ViewVaultComponent;
+  let fixture: ComponentFixture<ViewVaultComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ViewCollateralsComponent ]
+      declarations: [ ViewVaultComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ViewCollateralsComponent);
+    fixture = TestBed.createComponent(ViewVaultComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

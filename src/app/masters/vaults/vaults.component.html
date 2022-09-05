@@ -82,7 +82,8 @@
                             </a>
                             <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                 <ul nz-menu>
-                                    <li nz-menu-item routerLink="/masters/vaults/view-vaults">
+                                    <li nz-menu-item  [routerLink]="['/masters/vaults/view-vaults']" [queryParams]="{id: vaults.id}"
+                                    >
                                         <span class="m-l-5">View</span>
                                     </li>
                                     <li nz-menu-item routerLink="/masters/vaults/edit-vault"
