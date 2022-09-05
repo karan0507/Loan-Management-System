@@ -1,0 +1,81 @@
+<section>
+    <nz-card>
+        <div class="row mb-3">
+            <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
+                <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                    <input type="text" nz-input placeholder="Search by name, mobile" (change)="this.getLendersList()"
+                        [(ngModel)]="searchValue" />
+                </nz-input-group>
+                <ng-template #suffixIconButton>
+                    <button nz-button nzType="secondary" nzSearch
+                        (click)="searchValue.trim()? this.getLendersList(): ''"><i nz-icon nzType="search"></i></button>
+                </ng-template>
+                <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                    class="ml-2" (click)="resetFilters()">
+                    <i nz-icon nzType="undo"></i>
+                </button>
+            </div>
+            <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
+                <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [nzDisabledDate]="disabledDate" [nzRanges]="customRanges"
+                    [(ngModel)]="dateFilterValues" (ngModelChange)="getLendersList()"></nz-range-picker>
+                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByValue"
+                    (ngModelChange)="getLendersList()" nzAllowClear nzPlaceHolder="Filter By ">
+                    <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
+                    <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
+                </nz-select>
+            </div>
+        </div>
+        <div class="totalCount">
+            <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
+        [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
+            <nz-table #columnTable [nzLoading]="api_call_loader['listLoader']" [nzData]="lendersList"
+                [nzTotal]="total_count" (nzQueryParams)="lendersList[0] ? getLendersList($event) : null"
+                [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="page"
+                [nzPageSize]="globalPageSize" [nzScroll]="{ x: '1500px', y: '50vh' }">
+                <!-- [nzScroll]="{ x: '1500px', y: '' }" -->
+                <thead>
+                    <tr>
+                        <th nzWidth="5rem">Sr no.</th>
+                        <th>Parent Lender ID</th>
+                        <th>Lender Name</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let lender of lendersList; index as i">
+                        <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                        <!-- <td *ngIf="page === 1">{{i+1}}</td>
+                    <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
+                        <td>{{lender.lender_code}}</td>
+                        <td>{{lender.display_name}}</td>
+                    </tr>
+                </tbody>
+            </nz-table>
+        </div>
+    </nz-card>
+
+</section>
+
+<section class="wrapper">
+    <!-- [nzWidth]="isAuthorizeUser ? '1000px' : '600px'" -->
+    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="null" [nzClosable]="true "
+        (nzOnCancel)="closeAcDcModal()" [nzFooter]="null">
+
+        <section>
+            <div class="d-flex flex-column justify-content-center">
+                <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
+                <h3 class="text-center my-3">This action will <span *ngIf="!switchValue">Deactivate</span> <span
+                        *ngIf="switchValue">Activate</span> this lender</h3>
+                <p class="text-center">If required, you can <span *ngIf="switchValue">Deactivate</span> <span
+                        *ngIf="!switchValue">Activate</span> this lender after 15 days</p>
+                <h6 class="text-center my-3">Are you sure?</h6>
+                <div class="d-flex justify-content-center">
+                    <button nz-button class="text-black border-dark" (click)="closeAcDcModal()" nzType="default"
+                        nzGhost>Cancel</button>
+                    <button nz-button (click)="onMakeActiveInactive()" nzType="primary" class="ml-3 px-5">Ok</button>
+
+                </div>
+            </div>
+        </section>
+    </nz-modal>
+</section>

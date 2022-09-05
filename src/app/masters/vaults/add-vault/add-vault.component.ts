@@ -14,6 +14,10 @@ export class AddVaultComponent implements OnInit {
   
   addVaultForm: FormGroup;
 
+  // Select Lists 
+  lenderList :any = []
+  states : any = []
+
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router,
     private acRoute: ActivatedRoute) { 
   }
@@ -31,6 +35,8 @@ export class AddVaultComponent implements OnInit {
       state: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]],
       pinCode: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]],
       assignBranch: ['', [Validators.required]],
+      branch_lender : [1],
+      branch_lender_value:[null, [Validators.required]],
       AuthorizedPersonMobile: ['',  [!this.isEditMode? Validators.required: Validators.nullValidator]],
       AuthorizedPersonName: ['',  [!this.isEditMode? Validators.required: Validators.nullValidator]],
       vaultCode: [{value: '', disabled: true}],
@@ -100,13 +106,13 @@ export class AddVaultComponent implements OnInit {
       if (res?.success) {
         const data = res?.data;
         this.addVaultForm.get('vaultName').setValue(data.vault_name);
-        this.addVaultForm.get('addressLine1').setValue(data.address_line_1);
-        this.addVaultForm.get('addressLine2').setValue(data.address_line_2);
-        this.addVaultForm.get('city').setValue(data.city);
-        this.addVaultForm.get('state').setValue(data.state);
-        this.addVaultForm.get('pinCode').setValue(data.pincode);
-        this.addVaultForm.get('assignBranch').setValue(data.branches_assigned[0]);
-        this.addVaultForm.get('status').setValue(data.status);
+        // this.addVaultForm.get('addressLine1').setValue(data.address_line_1);
+        // this.addVaultForm.get('addressLine2').setValue(data.address_line_2);
+        // this.addVaultForm.get('city').setValue(data.city);
+        // this.addVaultForm.get('state').setValue(data.state);
+        // this.addVaultForm.get('pinCode').setValue(data.pincode);
+        // this.addVaultForm.get('assignBranch').setValue(data.branches_assigned[0]);
+        // this.addVaultForm.get('status').setValue(data.status);
         this.addVaultForm.get('vaultCode').setValue(data.vault_code);
       } else {
         this.message.error(res?.message);
@@ -136,5 +142,19 @@ export class AddVaultComponent implements OnInit {
         this.addVaultForm.controls[key].updateValueAndValidity();
       }
     }
+   }
+
+   getLenderList(){
+    // this.http.getLendersList
+   }
+
+   getStates(){
+    this.http.getStates().subscribe((res:any)=>{
+      if (res?.success) {
+        this.states = res?.data
+      } else {
+        this.message.error(res?.message)
+      }
+    })
    }
 }

@@ -17,6 +17,7 @@ export class Login1Component {
           "assets/images/others/Frame.svg",
           "assets/images/others/Frame-1.svg",
           "assets/images/others/Frame-2.svg",
+          "assets/images/others/Frame-3.svg",
     ]
     is_forget: boolean = false;
     is_link_send: boolean;

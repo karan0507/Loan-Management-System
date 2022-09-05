@@ -141,6 +141,9 @@ export class HttpService {
   public getSpecificEmployee(id): Observable<any> {
     return this.http.get(this.url + 'internal-admin/get-internal-admin-master-employee-details/' + id)
   }
+  public getShowEmployee(id): Observable<any> {
+    return this.http.get(this.url + 'internal-admin/show-internal-admin-master-employee-details/' + id)
+  }
   public addNewEmployee(formData): Observable<any> {
     return this.http.post(this.url + 'internal-admin/post-internal-admin-master-employee/', formData)
   }
@@ -168,6 +171,9 @@ export class HttpService {
   public getSpecificBranch(id): Observable<any> {
     return this.http.get(this.url + 'internal-admin/get-internal-admin-master-branch-details/' + id)
   }
+  public getShowBranch(id): Observable<any> {
+    return this.http.get(this.url + 'internal-admin/show-internal-admin-master-branch-details/' + id)
+  }
   public addNewBranch(formData): Observable<any> {
     return this.http.post(this.url + 'internal-admin/post-internal-admin-master-branch/', formData)
   }
@@ -187,6 +193,9 @@ export class HttpService {
     return this.http.get(this.url + 'vault/vault-list/', { params: data })
   }
   public getSpecificVault(id): Observable<any> {
+    return this.http.get(this.url + 'vault/vault-details/' + id)
+  }
+  public getShowVault(id): Observable<any> {
     return this.http.get(this.url + 'vault/vault-details/' + id)
   }
   public addNewVault(formData): Observable<any> {
@@ -211,10 +220,13 @@ export class HttpService {
 
   //master -> Schemes
   public getSchemesList(data): Observable<any> {
-    return this.http.get(this.url + 'loan/master-loan-scheme-admin-get-list/', { params: data })
+    return this.http.get(this.url + 'loan_scheme/loan_admin-scheme_list/', { params: data })
   }
   public getSpecificScheme(id): Observable<any> {
     return this.http.get(this.url + 'loan/master-loan-scheme-admin-get-detail/' + id)
+  }
+  public getShowScheme(id): Observable<any> {
+    return this.http.get(this.url + 'loan_scheme/loan_admin-scheme_detail/' + id)
   }
   public addEditNewScheme(formData): Observable<any> {
     return this.http.post(this.url + 'loan/master-loan-scheme-admin-add-edit/', formData)
@@ -246,8 +258,11 @@ export class HttpService {
   }
 
   // Lenders
-  public getLendersList(data): Observable<any> {
-    return this.http.get(this.url + 'lender/lender_admin-list/', { params: data })
+  public getParentLendersList(data): Observable<any> {
+    return this.http.get(this.url + 'lender/lender_admin-parent_list/', { params: data })
+  }
+  public getChildLendersList(data): Observable<any> {
+    return this.http.get(this.url + 'lender/lender_admin-child_list/', { params: data })
   }
   public addNewLender(formData): Observable<any> {
     return this.http.get(this.url + 'lender/lender_admin-post/', formData)

@@ -36,7 +36,7 @@
       <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="associatedTeamErrorTpl">
         <nz-select formControlName="associatedTeam" nzPlaceHolder="Please Select Associated Team">
           <nz-option *ngFor="let teamDepartment of teamDepartmentList" [nzValue]="teamDepartment.id"
-            [nzLabel]="teamDepartment.team_department_name"></nz-option>
+            [nzLabel]="teamDepartment.name"></nz-option>
         </nz-select>
         <ng-template #associatedTeamErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please select your Associated Team!</ng-container>
@@ -50,7 +50,7 @@
       <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="designationErrorTpl">
         <nz-select formControlName="designation" nzPlaceHolder="Please Select Designation">
           <nz-option *ngFor="let designation of designationsList" [nzValue]="designation.id"
-            [nzLabel]="designation.designation_name"></nz-option>
+            [nzLabel]="designation.name"></nz-option>
         </nz-select>
         <ng-template #designationErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please select your Designation!</ng-container>
@@ -63,7 +63,7 @@
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Work Role</nz-form-label>
       <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="roleErrorTpl">
         <nz-select formControlName="role" nzPlaceHolder="Please Select Work Role">
-          <nz-option *ngFor="let role of roleList" [nzValue]="role.id" [nzLabel]="role.role_name"></nz-option>
+          <nz-option *ngFor="let role of roleList" [nzValue]="role.id" [nzLabel]="role.name"></nz-option>
         </nz-select>
         <ng-template #roleErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please select your Work Role!</ng-container>

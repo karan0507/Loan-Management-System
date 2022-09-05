@@ -30,6 +30,8 @@ export class AddLenderComponent implements OnInit {
       pinCode: ['', [Validators.required]],
       displayName: ['', [Validators.required]],
       contactNum: ['', [Validators.required]],
+      lenderType: ['', [Validators.required]],
+      lender: ['', [Validators.required]],
       personal: this.fb.group({
         name: ['', [Validators.required]],
         phoneNum: ['', [Validators.required]],
@@ -46,13 +48,7 @@ export class AddLenderComponent implements OnInit {
       kyc: this.fb.group({
         aadharNum: ['', [Validators.required]],
         panNum: ['', [Validators.required]],
-      }),
-      other: this.fb.group({
-        totalCommit: ['', [Validators.required]],
-        fldg: ['', [Validators.required]],
-        roiUtilized: ['', [Validators.required]],
-        roiUnUtilized: ['', [Validators.required]],
-      }),
+      })
     });
 
     this.getStates();

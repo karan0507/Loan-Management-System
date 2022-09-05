@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ViewCollateralsComponent } from './view-collaterals.component';
+import { ParentLenderComponent } from './parent-lender.component';
 
-describe('ViewCollateralsComponent', () => {
-  let component: ViewCollateralsComponent;
-  let fixture: ComponentFixture<ViewCollateralsComponent>;
+describe('ParentLenderComponent', () => {
+  let component: ParentLenderComponent;
+  let fixture: ComponentFixture<ParentLenderComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ViewCollateralsComponent ]
+      declarations: [ ParentLenderComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ViewCollateralsComponent);
+    fixture = TestBed.createComponent(ParentLenderComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

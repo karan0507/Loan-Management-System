@@ -96,10 +96,12 @@ export class AddEmployeComponent implements OnInit {
     if (!this.isEditMode) {
       return;
     }
+    const loader = this.message.loading('Loading...', { nzDuration: 0 }).messageId;
     this.acRoute.queryParams.subscribe((res: any) => {
       if (res?.id) this.editId = res.id;
     });
     this.http.getSpecificEmployee(this.editId).subscribe(res => {
+      this.message.remove(loader);
       if (res?.success) {
         const data = res?.data;
         this.addEmployeeForm.get('firstName').setValue(data.first_name);
@@ -108,9 +110,9 @@ export class AddEmployeComponent implements OnInit {
         this.addEmployeeForm.get('employeeCode').setValue(data.employee_code);
         this.addEmployeeForm.get('mobileNum').setValue(data.mobile);
         this.addEmployeeForm.get('associatedTeam').setValue(data.associated_team);
-        this.addEmployeeForm.get('designation').setValue(data.designation);
+        this.addEmployeeForm.get('designation').setValue(data.designation.id);
         this.addEmployeeForm.get('reportingManager').setValue(data.reporting_manager);
-        this.addEmployeeForm.get('role').setValue(data.role);
+        this.addEmployeeForm.get('role').setValue(data.role.id);
         this.addEmployeeForm.get('branch').setValue(data.branches_assigned);
         this.addEmployeeForm.get('status').setValue(data.status);
       } else {

@@ -2,15 +2,17 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { AddBranchComponent } from './branches/add-branch/add-branch.component';
 import { BranchesComponent } from './branches/branches.component';
+import { ViewBranchComponent } from './branches/view-branch/view-branch.component';
 import { DeliveryPersonComponent } from './delivery-person/delivery-person.component';
 import { AddEmployeComponent } from './employees/add-employe/add-employe.component';
 import { EmployeesComponent } from './employees/employees.component';
 import { ViewEmployeeComponent } from './employees/view-employee/view-employee.component';
 import { AddEditSchemeComponent } from './scheme/add-edit-scheme/add-edit-scheme.component';
 import { SchemeListComponent } from './scheme/scheme-list/scheme-list.component';
+import { ViewSchemeComponent } from './scheme/view-scheme/view-scheme.component';
 import { AddVaultComponent } from './vaults/add-vault/add-vault.component';
 import { VaultsComponent } from './vaults/vaults.component';
-import { ViewCollateralsComponent } from './vaults/view-collaterals/view-collaterals.component';
+import { ViewVaultComponent } from './vaults/view-vault/view-vault.component';
 
 const routes: Routes = [
   {
@@ -137,6 +139,7 @@ const routes: Routes = [
               globalCommonData: {
                 hideBranchFilter: true,
                 hidGlobalButton: false,
+                showStatus:true,
                 btn_name: 'Edit',
                 btn_url:'/masters/employee/edit-employee'
               },
@@ -178,6 +181,20 @@ const routes: Routes = [
               },
             }
           },
+          {
+            path: 'view-branch',
+            component: ViewBranchComponent,
+            data: {
+              title: 'View Branch',
+              parent: 'Masters',
+              custom_url: 'view-branch',
+              globalCommonData: {
+                hideBranchFilter: true,
+                hidGlobalButton: true,
+
+              },
+            }
+          },
         ]
       },
       {
@@ -215,12 +232,12 @@ const routes: Routes = [
             }
           },
           {
-            path: 'view-collaterals',
-            component: ViewCollateralsComponent,
+            path: 'view-vaults',
+            component: ViewVaultComponent,
             data: {
-              title: 'View Collaterals',
+              title: 'View Vaults',
               parent: 'Masters',
-              custom_url: 'view-collaterals',
+              custom_url: 'view-vaults',
               globalCommonData: {
                 hideBranchFilter: true,
                 hidGlobalButton: true,
@@ -261,6 +278,20 @@ const routes: Routes = [
               globalCommonData: {
                 hideBranchFilter: true,
                 hidGlobalButton: true,
+              },
+            }
+          },
+          {
+            path: 'view-scheme',
+            component: ViewSchemeComponent,
+            data: {
+              title: 'View Scheme',
+              parent: 'Masters',
+              custom_url: 'view-scheme',
+              globalCommonData: {
+                hideBranchFilter: true,
+                hidGlobalButton: true,
+
               },
             }
           },

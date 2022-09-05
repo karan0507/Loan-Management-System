@@ -33,6 +33,7 @@ export class EmployeesComponent implements OnInit {
   isShowPasswordModalOpen: boolean = false;
   isOkLoading: boolean = false;
   switchValue: boolean = false;
+  isCountModalOpen: boolean = false;
 
   // loader
   api_call_loader = {
@@ -48,6 +49,11 @@ export class EmployeesComponent implements OnInit {
   employeesList: any = [];
   status: any;
   _currEmployeeDetails: any
+
+  // Designation
+  _currDesignation:any;
+  deisgnationList:any = []
+
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
@@ -88,6 +94,10 @@ export class EmployeesComponent implements OnInit {
       data['page'] = 1
       data['role'] = this.filterByValue;
     }
+    if (this._currDesignation) {
+      data['page'] = 1
+      data['designation'] = this._currDesignation;
+    }
 
     this.http.getEmployeeList(data).subscribe((res: any) => {
       if (res?.success) {
@@ -106,6 +116,7 @@ export class EmployeesComponent implements OnInit {
     this.dateFilterValues = null;
     this.filterByValue = null;
     this.status = null
+    this._currDesignation = null;
     this.getEmployeeList();
   }
 
@@ -135,11 +146,6 @@ export class EmployeesComponent implements OnInit {
     });
     this.isShowPasswordModalOpen = true;
     this.employee_code = branch_code;
-  }
-
-  closeShowPasswordModal(id: number) {
-    this.isShowPasswordModalOpen = null;
-    this.isShowPasswordModalOpen = false;
   }
 
   onDelete() {
@@ -222,5 +228,25 @@ export class EmployeesComponent implements OnInit {
         this.message.error(res?.message);
       }
     })
+  }
+
+  handleCancel(){
+    this.isShowPasswordModalOpen = false;
+    this.employee_code = ''
+    this.employeePassword = ''
+  }
+
+  getDesignations(){
+    this.http.getDesignations().subscribe((res:any)=>{
+    if(res){
+      this.deisgnationList = res?.data
+    }
+    })
+  }
+
+  countDataList:any[];
+  openCountModal(index){
+    this.isCountModalOpen=true;
+      this.countDataList=this.employeesList[index].branches_assigned;
   }
 }
