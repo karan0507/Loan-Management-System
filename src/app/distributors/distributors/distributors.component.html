@@ -21,7 +21,7 @@
             </div>
             <div class="col-xl-8 mb-3  d-flex justify-content-xl-end flex-wrap">
                 <nz-range-picker style="min-width: 10rem;" [(ngModel)]="globalDateRangeFilterData"
-                    [nzDisabledDate]="disabledDate" (ngModelChange)="getDistributorsList()"
+                    [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" (ngModelChange)="getDistributorsList()"
                     [(ngModel)]="globalDateRangeFilterData" class="mb-xl-0 mb-2 me-2"></nz-range-picker>
                 <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="status" nzAllowClear
                     (ngModelChange)="getDistributorsList()" nzPlaceHolder="Filter By Status">
@@ -50,6 +50,7 @@
                         <th>#Customers</th>
                         <th># Lenders Assigned</th>
                         <th>Status</th>
+                        <th>Created At / By</th>
                         <th nzRight>Action</th>
                     </tr>
                 </thead>
@@ -59,30 +60,39 @@
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                         <td>{{data?.firm_code}}</td>
                         <td>{{ data.firm_name ? data.firm_name : '-' }}</td>
-                        <td>{{ data.branch_name ? data.branch_name : '-' }}</td>
+                        <td>{{ data.branch_assigned ? data.branch_assigned : '-' }}</td>
                         <td>{{data?.city_state ? data?.city_state : '-'}}</td>
                         <td>{{data?.pincode ? data?.pincode : '-'}}</td>
                         <td>
-                        <div [ngClass]="data?.loans_pending?.length > 0 ? 'pointer' : ''" (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.loans_pending; title = 'Pending Loans'">
-                            {{data?.loans_pending ? (data?.loans_pending?.length) : '0' }}
-                        </div>
+                            <div [ngClass]="data?.loans_pending?.length > 0 ? 'pointer' : ''"
+                                (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.loans_pending; title = 'Pending Loans'">
+                                {{data?.loans_pending ? (data?.loans_pending?.length) : '0' }}
+                            </div>
                         </td>
                         <td>
-                            <div [ngClass]="data?.loans_disbursed?.length > 0 ? 'pointer' : ''" (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.loans_disbursed; title = 'Disbursed Loans'">
+                            <div [ngClass]="data?.loans_disbursed?.length > 0 ? 'pointer' : ''"
+                                (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.loans_disbursed; title = 'Disbursed Loans'">
                                 {{data?.loans_disbursed ? data?.loans_disbursed?.length : '0' }}
                             </div>
-                           </td>
+                        </td>
                         <td>
-                            <div [ngClass]="data?.customers_assigned?.length > 0 ? 'pointer' : ''" (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.customers_assigned; title = 'Customers'">
+                            <div [ngClass]="data?.customers_assigned?.length > 0 ? 'pointer' : ''"
+                                (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.customers_assigned; title = 'Customers'">
                                 {{data?.customers_assigned ? data?.customers_assigned?.length : '0' }}
                             </div>
-                           </td>
+                        </td>
                         <td>
-                            <div [ngClass]="data?.lenders_assigned?.length > 0 ? 'pointer' : ''" (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.lenders_assigned; title = 'Lenders'">
+                            <div [ngClass]="data?.lenders_assigned?.length > 0 ? 'pointer' : ''"
+                                (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.lenders_assigned; title = 'Lenders'">
                                 {{data?. lenders_assigned ? data?. lenders_assigned?.length : '0' }}
                             </div>
-                          </td>
+                        </td>
+
                         <td>{{ data.status ? data.status : '-' }}</td>
+                        <td>
+                            {{data?.created_at ? (data?.created_at | date: 'medium') : ''}}
+                            <br>{{data?.created_by?.name ? 'by ' + data?.created_by?.name : ''}}
+                        </td>
                         <td nzRight>
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
@@ -153,7 +163,8 @@
 
 <section class="wrapper">
     <!-- [nzWidth]="isAuthorizeUser ? '1000px' : '600px'" -->
-    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="isDeleteDistibutor || isAuthorizeUser ? null : modalTitle"
+    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent"
+        [nzTitle]="isDeleteDistibutor || isAuthorizeUser ? null : modalTitle"
         [nzClosable]="isDeleteDistibutor ? false : true " (nzOnCancel)="handleCancel()" [nzFooter]="null">
 
         <section *ngIf="isAuthorizeUser">
@@ -192,27 +203,32 @@
 
         <section *ngIf="isCountModal">
             <nz-table #basicTable [nzData]="_currCountData" [nzTotal]="totalCount2" [nzFrontPagination]="false"
-            [nzShowSizeChanger]="false">
-            <thead>
-                <tr>
-                    <th nzWidth="5rem">Sr no.</th>
-                    <th *ngIf="title !== 'Customers'">{{title == 'Pending Loans' ? 'Loan Id' : (title == 'Disbursed Loans' ? 'Loan Id' : (title == 'Lenders' ? 'Lender Id' : null))}}
-                    </th>
-                    <th *ngIf="title == 'Lenders' || title == 'Customers'">{{title == 'Customers' ? 'Customers Name' : 'Lenders Name'}}</th>
-                    <th  *ngIf="title == 'Pending Loans' || title == 'Disbursed Loans'">Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr *ngFor="let data of _currCountData; index as i">
-                    <td nzWidth="5rem">{{i+1}}</td>
-                    <td *ngIf="title !== 'Customers'">
-                        {{title == 'Pending Loans' ? data?.loan_unique_id : (title == 'Disbursed Loans' ? data?.loan_unique_id : (title == 'Lenders' ?  data?.lender_unique_code : ''))}}
-                    </td>
-                    <td *ngIf="title == 'Lenders' || title == 'Customers'">{{title == 'Lenders' ? data?.lender_display_name : data?.customer_full_name}}</td>
-                    <td  *ngIf="title == 'Pending Loans' || title == 'Disbursed Loans'">{{ title == 'Pending Loans' ? data.loan_request_status : data?.loan_disbursement_status }}</td>
-                </tr>
-            </tbody>
-        </nz-table>
+                [nzShowSizeChanger]="false">
+                <thead>
+                    <tr>
+                        <th nzWidth="5rem">Sr no.</th>
+                        <th *ngIf="title !== 'Customers'">{{title == 'Pending Loans' ? 'Loan Id' : (title == 'Disbursed
+                            Loans' ? 'Loan Id' : (title == 'Lenders' ? 'Lender Id' : null))}}
+                        </th>
+                        <th *ngIf="title == 'Lenders' || title == 'Customers'">{{title == 'Customers' ? 'Customers Name'
+                            : 'Lenders Name'}}</th>
+                        <th *ngIf="title == 'Pending Loans' || title == 'Disbursed Loans'">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let data of _currCountData; index as i">
+                        <td nzWidth="5rem">{{i+1}}</td>
+                        <td *ngIf="title !== 'Customers'">
+                            {{title == 'Pending Loans' ? data?.loan_unique_id : (title == 'Disbursed Loans' ?
+                            data?.loan_unique_id : (title == 'Lenders' ? data?.lender_unique_code : ''))}}
+                        </td>
+                        <td *ngIf="title == 'Lenders' || title == 'Customers'">{{title == 'Lenders' ?
+                            data?.lender_display_name : data?.customer_full_name}}</td>
+                        <td *ngIf="title == 'Pending Loans' || title == 'Disbursed Loans'">{{ title == 'Pending Loans' ?
+                            data.loan_request_status : data?.loan_disbursement_status }}</td>
+                    </tr>
+                </tbody>
+            </nz-table>
         </section>
     </nz-modal>
 
