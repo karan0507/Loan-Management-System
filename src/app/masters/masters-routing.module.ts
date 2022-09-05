@@ -138,6 +138,7 @@ const routes: Routes = [
               globalCommonData: {
                 hideBranchFilter: true,
                 hidGlobalButton: false,
+                showStatus:true,
                 btn_name: 'Edit',
                 btn_url:'/masters/employee/edit-employee'
               },

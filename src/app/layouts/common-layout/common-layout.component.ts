@@ -36,7 +36,8 @@ export class CommonLayoutComponent {
 
     // Add Button:
     hidGlobalButton: boolean;
-
+    // Status 
+    isShowStatus: boolean = false;
     constructor(private router: Router, private activatedRoute: ActivatedRoute, private themeService: ThemeConstantService, private message: NzMessageService,
         private http: HttpService, private permissionsService: NgxPermissionsService, private globaldata: GlobalServicesService) {
         this.router.events.pipe(
@@ -100,9 +101,9 @@ export class CommonLayoutComponent {
                 }
                 this.showBreadCrumb = route.routeConfig.data['parent'];
                 this.hideBranchFilter = route.routeConfig.data['hideBranchFilter'];
-
+                this.isShowStatus = route.routeConfig.data['showStatus'];
                 this.globalCommonData = route.routeConfig.data?.globalCommonData;
-                
+
             }
         }
         // else {
@@ -154,13 +155,13 @@ export class CommonLayoutComponent {
         })
     }
 
-    onBranchValueChange() { 
+    onBranchValueChange() {
         this.globaldata.setBranchDetails(this.selectedBranch)
     }
 
-    getBranchList(){
-        this.http.getBranchList().subscribe((res:any)=>{
-            if(res?.success){
+    getBranchList() {
+        this.http.getBranchList().subscribe((res: any) => {
+            if (res?.success) {
                 this.branchData = res?.data?.results
             }
         })
