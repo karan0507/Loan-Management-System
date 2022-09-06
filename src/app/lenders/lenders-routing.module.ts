@@ -93,9 +93,7 @@ const routes: Routes = [
               custom_url: 'view-lender',
               globalCommonData: {
                 hideBranchFilter: true,
-                hidGlobalButton: false,
-                btn_name: 'Edit',
-                btn_url:'/lenders/parent-lenders/edit-lender'
+                hidGlobalButton: true,
               },
             }
           }

@@ -67,7 +67,7 @@
                         <td class="pointer" (click)="data.lenders_assigned?.length? openCountModal(i): ''">
                             {{data.lenders_assigned ? data.lenders_assigned?.length : '0'}}
                         </td>
-                        <td>{{data.created_at | date: "medium"}} <br> {{data.created_by? 'by ' + data.created_by : ''}}
+                        <td>{{data.created_at | date: "medium"}} <br> {{data.created_by? '/ ' + data.created_by : ''}}
                         </td>
                         <td>{{ data.status ? data.status : '-' }}</td>  
                         <td nzRight>

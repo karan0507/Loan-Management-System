@@ -72,7 +72,7 @@
                     <td>{{vaults.branch}}</td>
                     <td>{{vaults.lender}}</td>
                     <td>{{vaults.status}}</td>
-                    <td>{{vaults.created_at | date: "medium"}} <br> {{vaults.created_by ? 'by ' + vaults.created_by : ''}}</td>
+                    <td>{{vaults.created_at | date: "medium"}} <br> {{vaults.created_by ? '/ ' + vaults.created_by : ''}}</td>
                     <td nzRight>
                         <div>
                             <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
