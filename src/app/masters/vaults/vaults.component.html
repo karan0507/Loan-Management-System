@@ -90,9 +90,6 @@
                                         [queryParams]="{id: vaults.id}">
                                         <span class="m-l-5">Edit</span>
                                     </li>
-                                    <li nz-menu-item (click)="openDeleteModal(vaults.id, vaults.vault_code)">
-                                        <span class="m-l-5">Delete</span>
-                                    </li>
                                     <li nz-menu-item (click)="openAcDcModal(vaults.id)">
                                         <span class="font-size-12 mr-2">Inactive</span> <nz-switch [(ngModel)]="switchValue"></nz-switch>
                                         <span class="font-size-12 ml-2">Active</span> 
