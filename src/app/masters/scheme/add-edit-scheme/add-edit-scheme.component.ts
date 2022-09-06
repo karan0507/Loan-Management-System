@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { HttpService } from 'src/app/shared/services/http.service';
@@ -18,19 +18,40 @@ export class AddEditSchemeComponent implements OnInit {
   ngOnInit(): void {
     this.schemeForm = this.fb.group({
       scheme_name: [null, [Validators.required]],
-      rate_of_interest : [null, [Validators.required]],
-      schemDetails1  : [null, [Validators.required]],
-      tenor:[null, [Validators.required]],
-      schemDetails2:[null, [Validators.required]], 
-      min_gold:[null, [Validators.required]],
+      activate_date : [null, [Validators.required]],
+      deactivate_date  : [null, [Validators.required]],
       status:[null, [Validators.required]],
+      schemeDetails: this.fb.array([this.createScheme()],Validators.required)
+      
     })
 
   }
 
+  createScheme():FormGroup{
+
+    return this.fb.group({
+      min_days:  [null, [Validators.required]],
+      max_days:  [null, [Validators.required]],
+      rate_of_interest:  [null, [Validators.required]],
+      min_gold_weight:  [null, [Validators.required]],
+    })
+  }
+
+  addSchemeDetails() {
+    this.schemeDetails.push(this.createScheme());
+  }
+  deleteSchemeDetails() {
+    this.schemeDetails.length>1? this.schemeDetails.removeAt(this.schemeDetails.length-1): '';
+  }
+
+  get schemeDetails():FormArray{
+    return <FormArray> this.schemeForm.get('schemeDetails');
+  }
+
   handleOkSubmit(){
-    this.message.success("New Scheme has been added successfully")
-    this.route.navigateByUrl('/masters/scheme')
+    // this.message.success("New Scheme has been added successfully")
+    // this.route.navigateByUrl('/masters/scheme')
+   console.log('sheme' ,this.schemeForm.value)
   }
 
 }
