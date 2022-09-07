@@ -20,6 +20,7 @@ export class AddEditDistributorComponent implements OnInit {
   isEdit : boolean = false;
   currentDistributorDetials
   switchValue : boolean = false;
+  branchList : any = []
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
     private ac_route: ActivatedRoute) { }
 
@@ -41,6 +42,9 @@ this.getDistributorsDetaisl()
       city: [null, [Validators.required]],
       state: [null, [Validators.required]],
       pincode: [null, [Validators.required]],
+      license:[null, [Validators.required]],
+      license_copy:[null, [Validators.required]],
+      branchId:[null,[Validators.required]],
       acc_name:[null, [Validators.required]],
       bank_name: [null, [Validators.required]],
       ac_number: [null, [Validators.required]],
@@ -118,6 +122,16 @@ this.getDistributorsDetaisl()
         this.distributorForm.get('account_number').patchValue(this.currentDistributorDetials?.firstname)
         this.distributorForm.get('ifsc').patchValue(this.currentDistributorDetials?.firstname)
         this.distributorForm.get('branch').patchValue(this.currentDistributorDetials?.firstname)
+      }
+    })
+  }
+
+  getBranches() {
+    this.http.getBranchList().subscribe(( res:any) => {
+      if (res?.success) {
+        this.branchList = res?.data?.results;
+      } else {
+        this.message.error(res?.message);
       }
     })
   }

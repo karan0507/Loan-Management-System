@@ -53,6 +53,7 @@ export class LoansComponent implements OnInit {
     this.http.getLMSLoansList(data).subscribe((res: any) => {
       if (res?.success) {
         this.loansList = res?.data?.results
+        this.total_count = res?.data?.total_count
         this.api_call_loader['listLoader'] = false
       } else {
         this.message.error(res?.message)

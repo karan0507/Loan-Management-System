@@ -17,13 +17,13 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Firm Type
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please input your firm name!" >
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please input your firm name!">
                             <!-- (nzFocus)="" (keyup)="" -->
-                            <nz-select class="w-100" nzPlaceHolder="Select Firm Type"
-                            formControlName="firm_type" nzShowSearch nzAllowClear (nzFocus)="getFirmType()">
-                            <nz-option *ngFor="let item of firmType" [nzValue]="item?.id"
-                                [nzLabel]="item?.firm_type"></nz-option>
-                        </nz-select>
+                            <nz-select class="w-100" nzPlaceHolder="Select Firm Type" formControlName="firm_type"
+                                nzShowSearch nzAllowClear (nzFocus)="getFirmType()">
+                                <nz-option *ngFor="let item of firmType" [nzValue]="item?.id"
+                                    [nzLabel]="item?.firm_type"></nz-option>
+                            </nz-select>
                         </nz-form-control>
                     </nz-form-item>
                 </div>
@@ -69,11 +69,11 @@
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>State
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please select your state!">
-                            <nz-select class="w-100" nzPlaceHolder="Select State"
-                            formControlName="state" nzShowSearch nzAllowClear (nzFocus)="getStates()">
-                            <nz-option *ngFor="let item of states" [nzValue]="item?.id"
-                                [nzLabel]="item?.name"></nz-option>
-                        </nz-select>
+                            <nz-select class="w-100" nzPlaceHolder="Select State" formControlName="state" nzShowSearch
+                                nzAllowClear (nzFocus)="getStates()">
+                                <nz-option *ngFor="let item of states" [nzValue]="item?.id" [nzLabel]="item?.name">
+                                </nz-option>
+                            </nz-select>
                         </nz-form-control>
                     </nz-form-item>
                 </div>
@@ -89,9 +89,47 @@
                         </nz-form-control>
                     </nz-form-item>
                 </div>
+
                 <div class="col-md-6">
-                    <span class=" mr-3">Inactive</span> <nz-switch formControlName="switch"></nz-switch>
-                    <span class=" ml-3">Active</span> 
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>License Number
+                        </nz-form-label>
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your pincode!">
+                            <nz-input-group>
+                                <input type="text" nz-input formControlName="license" placeholder="Enter pincode" />
+                            </nz-input-group>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>License Copy
+                        </nz-form-label>
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your pincode!">
+                            <button nz-button nzType="link" nzShape="round"><span nz-icon nzType="upload" class="mr-2"></span>Upload File</button>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Branch
+                        </nz-form-label>
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please select your branch!">
+                            <nz-select formControlName="branchId" (nzFocus)="getBranches()" class="w-100" nzPlaceHolder="Select Branch">
+                                <nz-option *ngFor="let option of branchList;" [nzLabel]="option.branch_name"
+                                    [nzValue]="option.id">
+                                </nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <div class="col-md-6">
+                    <span class=" mr-3">Inactive</span>
+                    <nz-switch formControlName="switch"></nz-switch>
+                    <span class=" ml-3">Active</span>
                 </div>
             </div>
             <nz-divider></nz-divider>
@@ -126,7 +164,8 @@
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please check Acc holders name!">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="acc_name" placeholder="Enter Acc holder name" />
+                                <input type="text" nz-input formControlName="acc_name"
+                                    placeholder="Enter Acc holder name" />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -144,18 +183,6 @@
                 </div>
                 <div class="col-md-6">
                     <nz-form-item>
-                        <nz-form-label [nzSpan]="8" class="text-left" nzRequired>A/C Number
-                        </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your A/C number!">
-                            <nz-input-group>
-                                <input type="text" nz-input formControlName="ac_number"
-                                    placeholder="Enter A/C number" />
-                            </nz-input-group>
-                        </nz-form-control>
-                    </nz-form-item>
-                </div>
-                <div class="col-md-6">
-                    <nz-form-item>
                         <nz-form-label [nzSpan]="8" class="text-left" nzRequired>IFSC Code
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your IFSC Code!">
@@ -167,6 +194,19 @@
                 </div>
                 <div class="col-md-6">
                     <nz-form-item>
+                        <nz-form-label [nzSpan]="8" class="text-left" nzRequired>A/C Number
+                        </nz-form-label>
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your A/C number!">
+                            <nz-input-group>
+                                <input type="text" nz-input formControlName="ac_number"
+                                    placeholder="Enter A/C number" />
+                            </nz-input-group>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                
+                <div class="col-md-6">
+                    <nz-form-item>
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Branch
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please check your branch!">
@@ -176,10 +216,20 @@
                         </nz-form-control>
                     </nz-form-item>
                 </div>
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>License Copy
+                        </nz-form-label>
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your pincode!">
+                            <button nz-button nzType="link" nzShape="round"><span nz-icon nzType="upload" class="mr-2"></span>Upload Cheque</button>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
             </div>
             <nz-divider></nz-divider>
             <h5 class="font-weight-bold">Firm Documents</h5>
-            <button nz-button class="text-black border-dark" nzType="default" nzGhost>+ Add Document</button>
+            <button nz-button class="text-primary font-weight-semibold" nzType="default" nzGhost>+ Add Document</button>
             <nz-divider></nz-divider>
             <h5 class="font-weight-bold">Other Details</h5>
             <div class="row">
@@ -213,9 +263,11 @@
         </div> -->
     </nz-card>
     <div class="total-section text-center">
-      <div class="d-flex justify-content-end m-3">
-        <button nz-button class="text-black border-dark px-5" nzType="default" nzGhost>Reset</button>
-        <button nz-button nzType="primary" class="ml-3  px-5 text-white border-0" [nzLoading]="loadBtn" [disabled]="distributorForm.invalid ? true : false" (click)="submitDistributorDetails($event)">Save</button>
-      </div>
+        <div class="d-flex justify-content-end m-3">
+            <button nz-button class="text-black border-dark px-5" nzType="default" nzGhost>Reset</button>
+            <button nz-button nzType="primary" class="ml-3  px-5 text-white border-0" [nzLoading]="loadBtn"
+                [disabled]="distributorForm.invalid ? true : false"
+                (click)="submitDistributorDetails($event)">Save</button>
+        </div>
     </div>
 </main>
