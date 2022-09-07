@@ -29,6 +29,8 @@ customRanges = {
   // modal
   isDeleteModalOpen: boolean = false;
   isModalOpen: boolean = false;
+  isUpdateLineModalOpen: boolean = false;
+  isUpdateAmountModalOpen: boolean = false;
   isOkLoading: boolean = false;
   switchValue: boolean = false;
 

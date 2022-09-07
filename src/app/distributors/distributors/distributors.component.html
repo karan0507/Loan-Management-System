@@ -91,7 +91,7 @@
                         <td>{{ data.status ? data.status : '-' }}</td>
                         <td>
                             {{data?.created_at ? (data?.created_at | date: 'medium') : ''}}
-                            <br>{{data?.created_by?.name ? 'by ' + data?.created_by?.name : ''}}
+                            <br>{{data?.created_by?.name ? '/ ' + data?.created_by?.name : ''}}
                         </td>
                         <td nzRight>
                             <div>

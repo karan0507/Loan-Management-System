@@ -19,8 +19,9 @@
                 </button>
             </div>
             <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
-                <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [nzDisabledDate]="disabledDate" [nzRanges]="customRanges"
-                    [(ngModel)]="dateFilterValues" (ngModelChange)="getLendersList()"></nz-range-picker>
+                <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [nzDisabledDate]="disabledDate"
+                    [nzRanges]="customRanges" [(ngModel)]="dateFilterValues" (ngModelChange)="getLendersList()">
+                </nz-range-picker>
                 <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByValue"
                     (ngModelChange)="getLendersList()" nzAllowClear nzPlaceHolder="Filter By ">
                     <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
@@ -39,25 +40,33 @@
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
-                        <th>Lender Detail</th>
-                        <th>Regd. On </th>
+                        <th>Lender ID</th>
+                        <th>Lender Name</th>
+                        <th>Parent Lender</th>
+                        <th>Created At</th>
                         <th>NBFC Line Given</th>
-                        <th>Amt. Received in Escrow A/C</th>
-                        <th>Verified(KYC)</th>
-                        <th>Status</th>
+                        <th>Amt. Received</th>
+                        <th>Amt. Disbursed as Loans</th>
+                        <th>Amt. Outstanding</th>
+                        <th>KYC Status</th>
+                        <th>System Status</th>
                         <th nzWidth="5rem" nzRight>Action</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr *ngFor="let lender of lendersList; index as i">
-                        <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
-                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                        <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                        <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                         <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
+                        <td>{{lender.lender_code}}</td>
                         <td>{{lender.display_name}}</td>
+                        <td>{{lender.lender_parent}}</td>
                         <td>{{lender.created_at | date: "medium"}} </td>
                         <td>{{lender.nbfc_line_given}}</td>
                         <td>{{lender.amt_received}}</td>
+                        <td>{{lender.amt_disbursed_as_loan}}</td>
+                        <td>{{lender.amt_outstanding}}</td>
                         <td>{{lender.verified_kyc}}</td>
                         <td>{{lender.is_active}}</td>
                         <td nzRight>
@@ -70,10 +79,10 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item routerLink="/lenders/view-lender">
+                                        <li nz-menu-item routerLink="/lenders/child-lenders/view-lender">
                                             <span class="m-l-5">View</span>
                                         </li>
-                                        <li nz-menu-item routerLink="/lenders/edit-lender">
+                                        <li nz-menu-item routerLink="/lenders/child-lenders/edit-lender">
                                             <span class="m-l-5">Edit</span>
                                         </li>
                                         <li nz-menu-item (click)="openAcDcModal(lender.id)">
@@ -81,11 +90,11 @@
                                             <nz-switch [(ngModel)]="switchValue"></nz-switch>
                                             <span class="font-size-12 ml-2">Active</span>
                                         </li>
-                                        <li nz-menu-item>
-                                            <span class="m-l-5">Upload Agreement</span>
+                                        <li nz-menu-item (click)="isUpdateLineModalOpen=true">
+                                            <span class="m-l-5">Update Line</span>
                                         </li>
-                                        <li nz-menu-item>
-                                            <span class="m-l-5">Show Agreement</span>
+                                        <li nz-menu-item (click)="isUpdateAmountModalOpen=true"> 
+                                            <span class="m-l-5">Update Amount Received</span>
                                         </li>
                                     </ul>
                                 </nz-dropdown-menu>
@@ -120,5 +129,99 @@
                 </div>
             </div>
         </section>
+    </nz-modal>
+
+    <nz-modal [(nzVisible)]="isUpdateLineModalOpen" [nzTitle]="modalTitle" [nzContent]="modalContent" [nzFooter]="modalFooter"
+        (nzOnCancel)="this.isUpdateLineModalOpen=false" [nzClosable]="true">
+
+        <ng-template #modalTitle>Update Line</ng-template>
+        <ng-template #modalContent>
+            <p class=" font-size-18">History</p>
+            <nz-table #columnTable [nzData]="['']" [nzShowSizeChanger]="false" [nzFrontPagination]="false" nzBordered
+                [nzScroll]="{ x: '', y: '50vh' }">
+                <!-- Lender Table  -->
+                <thead>
+                    <tr>
+                        <th nzWidth="5rem">Sr no.</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td nzWidth="5rem">1</td>
+                        <td>12/4/21</td>
+                        <td>₹ 50,000</td>
+                    </tr>
+                    <tr>
+                        <td nzWidth="5rem">2</td>
+                        <td>12/4/21</td>
+                        <td>₹ 50,000</td>
+                    </tr>
+                    <tr>
+                        <td nzWidth="5rem">3</td>
+                        <td>12/4/21</td>
+                        <td>₹ 50,000</td>
+                    </tr>
+                    <tr>
+                        <td nzWidth="5rem">4</td>
+                        <td>12/4/21</td>
+                        <td>₹ 50,000</td>
+                    </tr>
+                    <tr>
+                        <td nzWidth="5rem"></td>
+                        <td>Total</td>
+                        <td>₹ 2,00,000</td>
+                    </tr>
+                </tbody>
+            </nz-table>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="8" class="text-left">Current Value</nz-form-label>
+                <nz-form-control [nzSpan]="13">
+                    ₹ 2,00,000
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="8" class=" text-left">Type New Value</nz-form-label>
+                <nz-form-control [nzSpan]="13" nzHasFeedback>
+                    <input type="text" nz-input formControlName="newValue" placeholder="Type New Value" />
+                </nz-form-control>
+            </nz-form-item>
+        </ng-template>
+        <ng-template #modalFooter>
+            <button nz-button nzType="default" (click)="this.isUpdateLineModalOpen=false">Cancel</button>
+            <button nz-button nzType="primary" (click)="this.isUpdateLineModalOpen=false">Save</button>
+        </ng-template>
+
+    </nz-modal>
+
+    <nz-modal [(nzVisible)]="isUpdateAmountModalOpen" nzTitle="Update Amount Received" [nzContent]="modalUpdateAmountContent" [nzFooter]="modalUpdateAmountFooter"
+        (nzOnCancel)="this.isUpdateAmountModalOpen=false" [nzClosable]="true">
+
+        <ng-template #modalUpdateAmountContent>
+            <nz-form-item>
+                <nz-form-label [nzSpan]="24" class=" text-left">Date</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzHasFeedback>
+                    <nz-date-picker class="w-100" formControlName="activate_date" nz-input></nz-date-picker>
+                </nz-form-control>
+                <nz-form-label [nzSpan]="24" class=" text-left">Amount</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzHasFeedback>
+                    <input type="text" nz-input formControlName="newValue" placeholder="Enter Amount" />
+                </nz-form-control>
+                <nz-form-label [nzSpan]="24" class=" text-left">Transaction Reference Number</nz-form-label>
+                <nz-form-control [nzSpan]="24" nzHasFeedback>
+                    <input type="text" nz-input formControlName="newValue" placeholder="Enter Transaction Reference Number" />
+                </nz-form-control>
+            </nz-form-item>
+        </ng-template>
+        <ng-template #modalUpdateAmountFooter>
+            <div class="text-center">
+                <button nz-button nzType="default" (click)="this.isUpdateAmountModalOpen=false">Cancel</button>
+                <button nz-button nzType="primary" (click)="this.isUpdateAmountModalOpen=false">Update</button>
+            </div>
+        </ng-template>
+
     </nz-modal>
 </section>

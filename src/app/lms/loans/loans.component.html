@@ -25,23 +25,26 @@
 
         <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
         [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
-        <nz-table #basicTable [nzFrontPagination]="false" [nzData]="loansList" [nzTotal]="total_count" 
-        [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize" [nzPageIndex]="page"
-        [nzLoading]="api_call_loader['listLoader']"
+       <div class="totalCount">
+        <nz-table #basicTable [nzData]="loansList" [nzTotal]="total_count" 
+        [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize" [nzPageIndex]="page"
+        [nzLoading]="api_call_loader['listLoader']" [nzShowTotal]="botTotalCount"
         (nzQueryParams)="loansList[0] ? getLoansList($event) : ''" [nzScroll]="{ x: '1500px', y: '50vh' }">
             <thead>
                 <tr>
                     <th nzWidth="5rem">Sr no.</th>
-                    <th>Firm Name</th>
-                    <th>UID</th>
-                    <th>#Collaterals</th>
+                    <!-- <th>Firm Name</th> -->
+                    <th>Loan ID</th>
+                    <th>Distributor Name</th>
+                    <th>Customer Name</th>
                     <th>Loan Amount</th>
                     <th>Outstanding Amt</th>
-                    <th>Loan date</th>
-                    <th>Due date</th>
-                    <th>Tenor(Months)</th>
+                    <th>Loan Date / Disbursement Date</th>
+                    <th>Due Date  </th>
+                    <th>Scheme Name</th>
+                    <th>Branch Name</th>
                     <th>Loan Status</th>
-                    <th nzWidth="5rem" nzRight>Action</th>
+                    <th nzRight>Action</th>
                 </tr>
             </thead>
             <tbody>
@@ -50,14 +53,16 @@
                     <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                     <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                    <td>{{ data.firm_name ? data.firm_name : '-' }}</td>
+                    <!-- <td>{{ data.firm_name ? data.firm_name : '-' }}</td> -->
                     <td>{{ data.loan_unique_id ? data.loan_unique_id : '-' }}</td>
-                    <td>{{ data.collaterals ? data.collaterals : '-' }}</td>
+                    <td>{{ data.distributor?.name ? data.distributor?.name + (data?.distributor?.mobile ? ' / ' + data?.distributor?.mobile : '') : '-' }}</td>
+                    <td>{{ data.customer?.name ? data.customer?.name + (data?.customer?.mobile ? ' / ' + data?.customer?.mobile : '') : '-' }}</td>
                     <td>₹ {{ data.loan_amount ? global.amountFromatterFinction(data?.loan_amount) : '0'  }}</td>
                     <td>₹ {{ data.outstanding_amount ? global.amountFromatterFinction(data?.outstanding_amount) : '0'  }}</td>
-                    <td>{{ data.loan_date | date: "mediumDate" }}</td>
-                    <td>{{ data.loan_due_date | date: "mediumDate"}} {{data.created_at | date: "shortTime" }}</td>
-                    <td>{{ data.tenure ? data.tenure : '-' }} Months</td>
+                    <td>{{ data.loan_date | date: "mediumDate" }} {{(data.disbursement_date ? (' / ' + data.disbursement_date | date: "mediumDate") : ' / April 20, 2022')}}</td>
+                    <td>{{ data.loan_due_date | date: "mediumDate"}}</td>
+                    <td>{{ data.scheme_name ? data.scheme_name : 'Scheme 1' }}</td>
+                    <td>{{ data.branch_name ? data.branch_name : 'Wadi' }}</td>
                     <td>{{ data.loan_status ? data?.loan_status : '--' }}</td>
                     <td nzRight>
                         <div>
@@ -70,7 +75,7 @@
                                     <li nz-menu-item routerLink="/lms/loans/view-loan/">
                                         <span class="m-l-5" >View</span>
                                     </li>
-                                    <li nz-menu-item routerLink="/lms/loans/edit-loan/">
+                                    <!-- <li nz-menu-item routerLink="/lms/loans/edit-loan/">
                                         <span class="m-l-5" >Edit</span>
                                     </li>
                                     <li nz-menu-item>
@@ -90,7 +95,7 @@
                                     </li>
                                     <li nz-menu-item>
                                         <span class="m-l-5">Add Repayment</span>
-                                    </li>
+                                    </li> -->
                                 </ul>
                             </nz-dropdown-menu>
                         </div>
@@ -98,9 +103,12 @@
                 </tr>
             </tbody>
         </nz-table>
-        <!-- <div class="total_count_text" *ngIf="total_count">
-            <b>Total Count : </b>{{total_count}}
-        </div> -->
+        <ng-template #botTotalCount>
+            <div class="font-weight-semibold">
+                <b>{{total_count}} Results Found </b>
+            </div>
+        </ng-template>
+       </div>
     </nz-card>
 </section>
 

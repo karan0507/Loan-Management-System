@@ -60,14 +60,14 @@
                         <td>{{ data.loan_scheme_code ? data.loan_scheme_code : '-' }}</td>
                         <td>{{ data.scheme_name ? data.scheme_name : '-' }}</td>
                         <td>
-                            -
+                            <div *ngFor="let schemeDetail of data.loan_schemes">{{schemeDetail.minimum_day+' - '+ schemeDetail.maximum_day+' : '+ schemeDetail.interest_rate_monthly+'% P.M ('+schemeDetail.interest_rate_yearly+'% P.A)'}}</div>
                         </td>
                         <td>{{ data.activate_date ? data?.activate_date : '-' }}</td>
                         <td>{{ data.deactivate_date ? data.deactivate_date : '-' }}</td>
                         <td class="pointer" (click)="data.lenders_assigned?.length? openCountModal(i): ''">
                             {{data.lenders_assigned ? data.lenders_assigned?.length : '0'}}
                         </td>
-                        <td>{{data.created_at | date: "medium"}} <br> {{data.created_by? 'by ' + data.created_by : ''}}
+                        <td>{{data.created_at | date: "medium"}} <br> {{data.created_by? '/ ' + data.created_by : ''}}
                         </td>
                         <td>{{ data.status ? data.status : '-' }}</td>  
                         <td nzRight>
@@ -84,7 +84,7 @@
                                             [queryParams]="{id:data.id}">
                                             <span class="m-l-5">View</span>
                                         </li>
-                                        <li nz-menu-item [routerLink]="['edit-distributor']"
+                                        <li nz-menu-item [routerLink]="['/masters/scheme/add-scheme']"
                                             [queryParams]="{id:data.id}">
                                             <span class="m-l-5">Edit</span>
                                         </li>
