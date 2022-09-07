@@ -16,7 +16,7 @@ const routes: Routes = [
         path: 'child-lenders',
         component: LendersComponent,
         data: {
-          title: 'Child Lenders',
+          title: 'Lender',
           parent: 'Lenders',
           globalCommonData: {
             hideBranchFilter: true,
@@ -53,7 +53,7 @@ const routes: Routes = [
       {
         path: 'child-lenders',
         data: {
-          title: 'Child Lenders',
+          title: 'Lender',
           parent: 'Lenders',
           custom_url: '/lenders/child-lenders'
         },

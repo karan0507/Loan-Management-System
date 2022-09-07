@@ -39,12 +39,16 @@
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
-                        <th>Lender Detail</th>
-                        <th>Regd. On </th>
+                        <th>Lender ID</th>
+                        <th>Lender Name</th>
+                        <th>Parent Lender</th>
+                        <th>Created At</th>
                         <th>NBFC Line Given</th>
-                        <th>Amt. Received in Escrow A/C</th>
-                        <th>Verified(KYC)</th>
-                        <th>Status</th>
+                        <th>Amt. Received</th>
+                        <th>Amt. Disbursed as Loans</th>
+                        <th>Amt. Outstanding</th>
+                        <th>KYC Status</th>
+                        <th>System Status</th>
                         <th nzWidth="5rem" nzRight>Action</th>
                     </tr>
                 </thead>
@@ -54,10 +58,14 @@
                     <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                         <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
+                        <td>{{lender.lender_code}}</td>
                         <td>{{lender.display_name}}</td>
+                        <td>{{lender.lender_parent}}</td>
                         <td>{{lender.created_at | date: "medium"}} </td>
                         <td>{{lender.nbfc_line_given}}</td>
                         <td>{{lender.amt_received}}</td>
+                        <td>{{lender.amt_disbursed_as_loan}}</td>
+                        <td>{{lender.amt_outstanding}}</td>
                         <td>{{lender.verified_kyc}}</td>
                         <td>{{lender.is_active}}</td>
                         <td nzRight>

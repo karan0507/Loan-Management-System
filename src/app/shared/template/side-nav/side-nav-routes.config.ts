@@ -131,7 +131,7 @@ export const ROUTES: SideNavInterface[] = [
         submenu: [
             { 
                 path: '/lenders/parent-lenders',
-                title: 'Parent Lenders', 
+                title: 'Lender Parent', 
                 iconType: '', 
                 icon: '',
                 iconTheme: '',
@@ -139,7 +139,7 @@ export const ROUTES: SideNavInterface[] = [
             },
             { 
                 path: '/lenders/child-lenders',
-                title: 'Child Lenders', 
+                title: 'Lender', 
                 iconType: '', 
                 icon: '',
                 iconTheme: '',

@@ -24,10 +24,13 @@ export class PasswordComponent implements OnInit {
   confirmPasswordVisible: boolean = false;
 
   ngOnInit(): void {
+   
     this.passwordForm = this.fb.group({
       password: ['', [Validators.required]],
       confirm: ['', [this.confirmValidator]],
     });
+    this.passwordForm.reset();
+    this.isOkLoading = false;
   }
 
   handleOk(employeeId): void {
@@ -65,4 +68,9 @@ export class PasswordComponent implements OnInit {
   };
 
 
+  handleCancel(){
+    this.modalVisible.emit(false);
+    this.passwordForm.reset();
+    this.isOkLoading = false;
+  }
 }
