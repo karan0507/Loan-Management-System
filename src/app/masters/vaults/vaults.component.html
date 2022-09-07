@@ -53,8 +53,8 @@
                     <th>Authorized Person</th>
                     <th>Branch</th>
                     <th>Lender</th>
-                    <th>Status</th>
                     <th>Created At/By </th>
+                    <th>Status</th>
                     <th nzWidth="5rem" nzRight>Action</th>
                 </tr>
             </thead>
@@ -71,8 +71,8 @@
                     <td>{{vaults.authorized_person?.authorized_person_name}}/{{vaults.authorized_person?.authorized_person_number}}</td>
                     <td>{{vaults.branch}}</td>
                     <td>{{vaults.lender}}</td>
-                    <td>{{vaults.status}}</td>
                     <td>{{vaults.created_at | date: "medium"}} <br> {{vaults.created_by ? '/ ' + vaults.created_by : ''}}</td>
+                    <td>{{vaults.status}}</td>
                     <td nzRight>
                         <div>
                             <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
@@ -89,9 +89,6 @@
                                     <li nz-menu-item routerLink="/masters/vaults/edit-vault"
                                         [queryParams]="{id: vaults.id}">
                                         <span class="m-l-5">Edit</span>
-                                    </li>
-                                    <li nz-menu-item (click)="openDeleteModal(vaults.id, vaults.vault_code)">
-                                        <span class="m-l-5">Delete</span>
                                     </li>
                                     <li nz-menu-item (click)="openAcDcModal(vaults.id)">
                                         <span class="font-size-12 mr-2">Inactive</span> <nz-switch [(ngModel)]="switchValue"></nz-switch>

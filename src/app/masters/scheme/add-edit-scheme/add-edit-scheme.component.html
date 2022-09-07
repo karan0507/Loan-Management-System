@@ -4,7 +4,8 @@
         <div class="col-md-7">
             <form nz-form [formGroup]="schemeForm">
                 <nz-card>
-                    <nz-table [nzData]="['']" [nzFrontPagination]="false" [nzShowSizeChanger]="false" class="p-0">
+                    <nz-table [nzData]="['']" [nzFrontPagination]="false" [nzShowSizeChanger]="false" class="p-0"
+                    [nzScroll]="{ x: '10px', y: '' }">
                         <thead>
                             <tr>
                                 <th>Scheme Name</th>
@@ -48,7 +49,7 @@
                 </nz-card>
                 <nz-card>
                     <nz-table [nzData]="['']" [nzFrontPagination]="false" [nzShowSizeChanger]="false" class="p-0"
-                        [nzFooter]="Footer">
+                        [nzFooter]="Footer" [nzScroll]="{ x: '10px', y: '' }">
                         <thead>
                             <tr>
                                 <th>Min Day</th>

@@ -16,7 +16,7 @@ export class RoleManagementComponent implements OnInit {
     'button': false
   }
   //  Table attributes
-  page: any
+  page: any 
   globalPageSize: any;
   total_count: any = 5;
   rolesList: any = [

@@ -9,7 +9,7 @@ export class PermissionComponent implements OnInit {
   constructor() { }
 
   roleName:string;
-  ngOnInit(): void {
+  ngOnInit(): void { 
   }
 
   viewTabs = [

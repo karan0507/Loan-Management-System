@@ -9,7 +9,7 @@ export class ManagePermissionsComponent implements OnInit {
 
   constructor() { }
   api_call_loader = {
-    'listLoader': false,
+    'listLoader': false, 
     'button': false
   }
   ngOnInit(): void {
