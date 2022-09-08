@@ -231,6 +231,10 @@ rotateimg180 {
     border-radius: 10px !important;
 }
 
+.ant-table-tbody>tr>td>.ant-table-wrapper:only-child .ant-table{
+    margin-left: -16px;
+  }
+  
 .cursor_pointer {
     cursor: pointer !important;
 }
