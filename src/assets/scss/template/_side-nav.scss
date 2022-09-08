@@ -2,11 +2,13 @@
     position: fixed;
     top: $header-height;
     width: $side-nav-width;
+    box-shadow: 0px 2px 8px rgb(0 0 0 / 15%);
     background-color: $white;
+    overflow: hidden;
     border-right: 1px solid $border-color;
     height: 100%;
     z-index: $zindex-navbar;
-    overflow-y: hidden;
+    /*overflow-y: auto;*/
     @include transition(all 0.2s ease); 
 
     @include screen-tablet {
@@ -29,6 +31,7 @@
 
                 > .dropdown-menu {
                     display: block !important;
+                    background-color: inherit !important;
                 }    
             }
         }
@@ -129,9 +132,8 @@
 
 @each $theme in $theme-color-loop {
     .#{nth($theme, 1)} {
-
+       
         &:not(.is-side-nav-dark) {
-
             .side-nav-menu {
                 .ant-menu:not(.ant-menu-horizontal)  {
 
@@ -139,9 +141,16 @@
                         background: rgba(nth($theme, 2), 0.1);
                         
                         a {
-                            color: #{nth($theme, 2)};
+                            color: #fff;
                         }
                     }
+                }
+                .ant-menu-submenu-open {
+
+                    .dropdown-menu {
+                        display: block !important;
+                        background-color:#001529 !important;
+                    }    
                 }
     
                 .ant-menu-inline,
@@ -159,20 +168,20 @@
                 .ant-menu-submenu-title {
 
                     &:active {
-                        background: rgba(nth($theme, 2), 0.1);
+                        background: #001529 !important;
                     }
 
                     > a {
 
                         &:hover {
-                            color: #{nth($theme, 2)};
+                            color: #fff;
                         }
                     }
                 }
-
+               
                 .ant-menu-submenu-title {
                     &:hover {
-                        color: #{nth($theme, 2)};
+                        color: #fff;
 
                         .ant-menu-submenu-arrow{
                             &:after,
