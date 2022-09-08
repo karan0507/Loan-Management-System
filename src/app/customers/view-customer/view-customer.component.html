@@ -1,24 +1,62 @@
 <nz-card>
-    <div class="row">
+    <div class="d-flex justify-content-between flex-wrap align-items-center">
+        <div class="d-flex">
+            <i (click)="onBack()" nz-icon nzType="arrow-left" class="cursor-pointer mr-3 align-self-center"
+                nzTheme="outline"></i>
+            <h5 class="mb-0 align-self-center">Rohit Thakur</h5>
+        </div>
+        <div class="d-flex">
+            <h5 class="mb-0 align-self-center">Mobile no:</h5><label class="ml-3 text-muted">9800099009 /
+                78999882300</label>
+        </div>
+        <div class="d-flex">
+            <h5 class="mb-0 align-self-center">Email:</h5><label class="ml-3 text-muted">ghanekar84@gmail.in</label>
+        </div>
+        <nz-select name="value" nzPlaceHolder="Choose status" nzAllowClear class="">
+            <nz-option nzLabel="Approved" [nzValue]="1">
+            </nz-option>
+            <nz-option nzLabel="Block" [nzValue]="2">
+          </nz-option>
+          <nz-option nzLabel="Verified" [nzValue]="3">
+          </nz-option>
+            <nz-option nzLabel="Unverified" [nzValue]="4">
+          </nz-option>
+          </nz-select>
+    </div>
+    <!-- <div class="row">
+      
         <div class="col-md-3">
             <div class="d-flex">
                 <i (click)="onBack()" nz-icon nzType="arrow-left" class="cursor-pointer mr-3 align-self-center"
                     nzTheme="outline"></i>
-                <h5 class="mb-0 align-self-center">View Customer</h5>
+                <h5 class="mb-0 align-self-center">Rohit Thakur</h5>
             </div>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-3">
             <div class="d-flex">
                 <h5 class="mb-0 align-self-center">Mobile no:</h5><label class="ml-3 text-muted">9800099009 /
                     78999882300</label>
             </div>
         </div>
-        <div class="col-md-5">
+        <div class="col-md-3">
             <div class="d-flex">
                 <h5 class="mb-0 align-self-center">Email:</h5><label class="ml-3 text-muted">ghanekar84@gmail.in</label>
             </div>
         </div>
-    </div>
+        <div class="col-md-3">
+            <nz-select name="value" nzPlaceHolder="" nzAllowClear class="w-100">
+              <nz-option nzLabel="Approved" [nzValue]="1">
+              </nz-option>
+              <nz-option nzLabel="Block" [nzValue]="2">
+            </nz-option>
+            <nz-option nzLabel="Verified" [nzValue]="3">
+            </nz-option>
+              <nz-option nzLabel="Unverified" [nzValue]="4">
+            </nz-option>
+            </nz-select>
+            
+        </div>
+    </div> -->
 </nz-card>
 
 
@@ -138,13 +176,14 @@
                             <div class="col-md-4" *ngFor="let item of dashboardCardData; let i = index">
                                 <nz-card class="bg-light-gray h-100">
 
-                                    <div class="d-flex">
-                                        <label class="text-muted font-size-14">
-                                            {{item?.name}}</label> <i nz-icon class="align-self-center ml-3"
-                                            nzType="info-circle" nzTheme="outline"></i>
+                                    <div class="d-flex justify-content-between align-items-center ">
+                                        <h6 class="font-size-14 mb-0">
+                                            {{item?.name}}</h6> 
+                                            <!-- <i nz-icon class="align-self-center"
+                                            nzType="info-circle" nzTheme="outline"></i> -->
                                     </div>
-                                    <h3 class="font-weight-semibold font-size-30 mt-3"><span
-                                            *ngIf="i == 0 || i == 1">₹</span>{{item?.value}}
+                                    <h3 class="font-weight-semibold font-size-30 mt-3">
+                                        {{item?.value}}
                                     </h3>
                                 </nz-card>
                             </div>
@@ -152,14 +191,15 @@
                         <nz-card class="bg-light-gray">
                             <div class="d-flex">
                                 <label class="text-muted font-size-20">
-                                    Total Outstanding Amount</label> <i nz-icon class="align-self-center ml-3"
+                                    Utilized/ Total Eligible</label> <i nz-icon class="align-self-center ml-3"
                                     nzType="info-circle" nzTheme="outline"></i>
                             </div>
-                            <label class="font-weight-semibold font-size-36 my-3"><span>₹</span>2,00,000
+                            <label class="font-weight-semibold font-size-21 my-3"><span>₹</span>1,00,000
+                            </label> / <label class="font-weight-semibold text-muted font-size-16 my-3 ml-1"><span>₹</span>2,00,000
                             </label>
                             <div class="w-100">
                                 <nz-progress nzStrokeLinecap="square"
-                                    [nzPercent]="20000 / 1000"></nz-progress>
+                                   class="text-danger" [nzPercent]="20000 / 1000"></nz-progress>
                             </div>
                         </nz-card>
                     </div>

@@ -43,17 +43,22 @@
             <thead>
                 <tr>
                     <th nzWidth="5rem">Sr no.</th>
-                    <th>Customer Name</th>
-                    <th>Firm Name </th>
+                    <th>Customer</th>
+                    <th>Distributor</th>
                     <th>UID</th>
                     <th>No. Pieces</th>
+                    <th>Gross weight</th>
                     <th>Net weight</th>
-                    <th>Serial number</th>
-                    <th>Gold Price</th>
+                    <th>Purity(1%)</th>
+                    <th>Pure Gold</th>
+                    <th>Loan gold rate/Computed Value</th>
+                    <th>Current gold rate/Computed Value</th>
+                    <th>Serial No</th>
+                    <th>Asset Value</th>
                     <th>Collateral Status</th>
                     <th>Vault</th>
-                    <th>Collaterals</th>
-                    <th nzWidth="5rem" nzRight>Action</th>
+                    <th>Images</th>
+                    <th nzRight>Invoices</th>
                 </tr>
             </thead>
             <tbody>
@@ -66,13 +71,19 @@
                     <td>{{item?.firm_name}} </td>
                     <td>{{item?.uid}}</td>
                     <td>{{item?.no_of_peices}}</td>
+                    <td>{{item?.gross_weight}}</td>
                     <td>{{item?.net_weight}}</td>
+                    <td>{{item?.purity}}</td>
+                    <td>{{item?.pure_gold}}</td>
+                    <td >{{item?.loan_rate + '/' + item?.computed_value}}</td>
+                    <td >{{item?.current_value + '/' + item?.computed_value}}</td>
                     <td>{{item?.sr_no}}</td>
+                    <td>{{'₹ '+ item?.asset_value}}</td>
                     <td>{{item?.gold_price}}</td>
                     <td>{{item?.collateral_status}}</td>
                     <td>{{item?.vault}}</td>
                     <td><a (click)="showModal()" class=" text-decoration-underline text-dark">View</a></td>
-                    <td><a (click)="showModal()" class=" text-decoration-underline text-dark">View</a></td>
+                    <td nzRight><a (click)="showModal()" class=" text-decoration-underline text-dark">View</a></td>
                 </tr>
             </tbody>
         </nz-table>

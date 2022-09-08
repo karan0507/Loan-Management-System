@@ -21,6 +21,12 @@ export class CustomersComponent implements OnInit {
   filterByStatus: any
   stageStatusList: any = []
   customersDataset: any = []
+  _currCountData : any = []
+  page2: any
+  globalPageSize2: any
+  totalCount2: any
+  title : any
+  
   globalDateRangeFilterData: any = ''
   status: any
   globalBranchData:any;
@@ -46,7 +52,7 @@ export class CustomersComponent implements OnInit {
 
   // Modal Actions: 
   isDeleteOpen: boolean = false
-
+  isCountModal: boolean = false;
   // Pagination
   total_count: any
   page: any
@@ -114,6 +120,9 @@ export class CustomersComponent implements OnInit {
 
   }
 
+  handleCancel(){
+    this.isCountModal = false;
+  }
 
   // Table Dropdowns functions
   expandSet = new Set<number>();
