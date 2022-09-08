@@ -39,7 +39,8 @@
 
         > th {
             background: $table-head-bg;
-            text-align: left;
+            /*text-align: left;*/
+            text-align: center;
             color: $table-head-color;
             font-weight: 500;
             border-bottom: 1px solid $table-border;
@@ -59,7 +60,7 @@
                 &.ant-table-column-has-sorters {
 
                     &:hover {
-                        background: $table-has-action-hover-bg;
+                        background: $gray-lightest;
 
                         .anticon-filter,
                         .ant-table-filter-icon {
@@ -105,6 +106,7 @@
 
         > td {
             padding: $table-spacing;
+            text-align: center;
             border-bottom: 1px solid $table-border;
 
             @include screen-mobile {
@@ -120,7 +122,7 @@
 
             &:hover {
                 > td {
-                    background: $table-hover; 
+                    background: $gray-lightest; 
                 }
             }
         }
@@ -159,7 +161,8 @@ tbody > tr.ant-table-placeholder:hover > td {
 .ant-table-tbody > tr.ant-table-row-hover:not(.ant-table-expanded-row):not(.ant-table-row-selected) > td,
 .ant-table-thead > tr:hover:not(.ant-table-expanded-row):not(.ant-table-row-selected) > td,
 .ant-table-tbody > tr:hover:not(.ant-table-expanded-row):not(.ant-table-row-selected) > td {
-    background: $table-hover;
+    /*background: $table-hover;*/
+    background: $gray-lightest;
 }
 
 .ant-table-column-sorter {
