@@ -27,9 +27,9 @@ customRanges = {
 };
   constructor(private http: HttpService, private message: NzMessageService) { }
   // modal
-  isDeleteModalOpen: boolean = false;
+  isDeleteModalOpen: boolean = false; 
   isModalOpen: boolean = false;
-  isUpdateLineModalOpen: boolean = false;
+  isUpdateLineModalOpen: boolean = false; 
   isUpdateAmountModalOpen: boolean = false;
   isOkLoading: boolean = false;
   switchValue: boolean = false;
