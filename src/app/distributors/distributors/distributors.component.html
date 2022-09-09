@@ -49,8 +49,8 @@
                         <th># Loan Disbursed</th>
                         <th>#Customers</th>
                         <th># Lenders Assigned</th>
-                        <th>Status</th>
                         <th>Created At / By</th>
+                        <th>Status</th>
                         <th nzRight>Action</th>
                     </tr>
                 </thead>
@@ -87,12 +87,11 @@
                                 {{data?. lenders_assigned ? data?. lenders_assigned?.length : '0' }}
                             </div>
                         </td>
-
-                        <td>{{ data.status ? data.status : '-' }}</td>
                         <td>
                             {{data?.created_at ? (data?.created_at | date: 'medium') : ''}}
                             <br>{{data?.created_by?.name ? '/ ' + data?.created_by?.name : ''}}
                         </td>
+                        <td>{{ data.status ? data.status : '-' }}</td>
                         <td nzRight>
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
@@ -212,7 +211,7 @@
                         </th>
                         <th *ngIf="title == 'Lenders' || title == 'Customers'">{{title == 'Customers' ? 'Customers Name'
                             : 'Lenders Name'}}</th>
-                        <th *ngIf="title == 'Pending Loans' || title == 'Disbursed Loans'">Status</th>
+                        <th *ngIf="title == 'Pending Loans'">Status</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -224,7 +223,7 @@
                         </td>
                         <td *ngIf="title == 'Lenders' || title == 'Customers'">{{title == 'Lenders' ?
                             data?.lender_display_name : data?.customer_full_name}}</td>
-                        <td *ngIf="title == 'Pending Loans' || title == 'Disbursed Loans'">{{ title == 'Pending Loans' ?
+                        <td *ngIf="title == 'Pending Loans'">{{ title == 'Pending Loans' ?
                             data.loan_request_status : data?.loan_disbursement_status }}</td>
                     </tr>
                 </tbody>

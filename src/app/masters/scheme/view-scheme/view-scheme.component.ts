@@ -13,7 +13,7 @@ export class ViewSchemeComponent implements OnInit {
   constructor(private http: HttpService,  private message: NzMessageService, private route: Router,
     private acRoute: ActivatedRoute) { }
   viewDistTabs : any = [{name:'General'}]
-
+  total_count : any
   ngOnInit(): void {
    this.getVaultDetails();
   }

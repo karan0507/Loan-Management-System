@@ -1,113 +1,108 @@
 
 <nz-card>
     <!-- [nzTabBarExtraContent]="extraTemplate" -->
-    <nz-tabset [nzTabPosition]="'top'">
-        <nz-tab class="text-gray" *ngFor="let tab of viewDistTabs" [nzTitle]="tab?.name" [nzForceRender]="'true'">
+    <section>
+        <div class="row mb-3">
 
-            <section *ngIf="tab?.name == 'General'">
-                <div class="row mb-3">
+            <nz-page-header class="header_bg_dark" [nzTitle]="firmDetails">
+                <ng-template #firmDetails>
+                    <div class="d-flex px-3">
+                        <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                        <h6 class="mb-0 align-self-center font-weight-semmibold text-white">
+                            Vault Details
+                        </h6>
+                    </div>
+                </ng-template>
+            </nz-page-header>
+            <nz-card class="card-bg-light">
+                <div class="row">
+                    <div class="col-md-4 mb-3 d-flex flex-column">
+                        <label class="text-muted">Vault Name</label>
+                        <h6>
+                          {{details?.vault_name}}
+                        </h6>
+                    </div>
+                    <div class="col-md-4 mb-3 d-flex flex-column">
+                        <label class="text-muted">Vault Code</label>
+                        <h6> {{details?.vault_code}}</h6>
+                    </div>
+                    <div class="col-md-4 mb-3 d-flex flex-column">
+                        <label class="text-muted">Address</label>
+                        <h6> {{details?.address_line_1}} {{details?.address_line_2}}</h6>
+                    </div>
+                    <div class="col-md-4 mb-3 d-flex flex-column">
+                        <label class="text-muted">City/State</label>
+                        <h6> {{details?.city_state}}</h6>
+                    </div>
+                    <div class="col-md-4 mb-3 d-flex flex-column">
+                        <label class="text-muted">Pincode</label>
+                        <h6> {{details?.pincode}}</h6>
+                    </div>
 
-                    <nz-page-header class="header_bg_dark" [nzTitle]="firmDetails">
-                        <ng-template #firmDetails>
-                            <div class="d-flex px-3">
-                                <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
-                                <h6 class="mb-0 align-self-center font-weight-semmibold text-white">
-                                    Vault Details
-                                </h6>
-                            </div>
-                        </ng-template>
-                    </nz-page-header>
-                    <nz-card class="card-bg-light">
-                        <div class="row">
-                            <div class="col-md-4 mb-3 d-flex flex-column">
-                                <label class="text-muted">Vault Name</label>
-                                <h6>
-                                  {{details?.vault_name}}
-                                </h6>
-                            </div>
-                            <div class="col-md-4 mb-3 d-flex flex-column">
-                                <label class="text-muted">Vault Code</label>
-                                <h6> {{details?.vault_code}}</h6>
-                            </div>
-                            <div class="col-md-4 mb-3 d-flex flex-column">
-                                <label class="text-muted">Address</label>
-                                <h6> {{details?.address_line_1}} {{details?.address_line_2}}</h6>
-                            </div>
-                            <div class="col-md-4 mb-3 d-flex flex-column">
-                                <label class="text-muted">City/State</label>
-                                <h6> {{details?.city_state}}</h6>
-                            </div>
-                            <div class="col-md-4 mb-3 d-flex flex-column">
-                                <label class="text-muted">Pincode</label>
-                                <h6> {{details?.pincode}}</h6>
-                            </div>
-
-                        </div>
-                    </nz-card>
-
-                    <!-- Bank Details -->
-                    <nz-page-header class="header_bg_dark" [nzTitle]="authPerson">
-                        <ng-template #authPerson>
-                            <div class="d-flex px-3">
-                                <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
-                                <h6 class="mb-0 text-white align-self-center font-weight-semmibold text-white">
-                                    Authorised Person Details
-                                </h6>
-                            </div>
-                        </ng-template>
-                    </nz-page-header>
-                    <nz-card class="card-bg-light">
-                        <div class="row">
-                            <div class="col-md-4 d-flex flex-column">
-                                <label class="text-muted">Name</label>
-                                <h6> {{details?.authorized_person?.name}}</h6>
-                            </div>
-                            <div class="col-md-4 d-flex flex-column">
-                                <label class="text-muted">Mobile No.</label>
-                                <h6> {{details?.authorized_person?.mobile}}</h6>
-                            </div>
-                            
-                        </div>
-                    </nz-card>
-
-                    <nz-page-header class="header_bg_dark" [nzTitle]="bankDetails">
-                        <ng-template #bankDetails>
-                            <div class="d-flex px-3">
-                                <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
-                                <h6 class="mb-0 text-white align-self-center font-weight-semmibold text-white">
-                                   Branch / Lender Details
-                                </h6>
-                            </div>
-                        </ng-template>
-                    </nz-page-header>
-                    <nz-card class="card-bg-light">
-                        <div class="row">
-                            <div class="col-md-4 d-flex flex-column">
-                                <label class="text-muted">Branch Name</label>
-                                <h6> {{details?.branch?.branch_name}}</h6>
-                            </div>
-                            <div class="col-md-4 d-flex flex-column">
-                                <label class="text-muted">Branch Code</label>
-                                <h6> {{details?.branch?.branch_code}}</h6>
-                            </div>
-                             <div class="col-md-4 d-flex flex-column">
-                                <label class="text-muted">Address</label>
-                                <h6> {{details?.branch?.address_line_1}} {{details?.branch?.address_line_2}}</h6>
-                            </div>
-                            <div class="col-md-4 d-flex flex-column">
-                                <label class="text-muted">City/State</label>
-                                <h6> {{details?.branch?.city_state}}</h6>
-                            </div>
-                            <div class="col-md-4 d-flex flex-column">
-                                <label class="text-muted">Pincode</label>
-                                <h6> {{details?.branch?.pincode}}</h6>
-                            </div>
-                        </div>
-                    </nz-card>
                 </div>
-            </section>
-        </nz-tab>
-    </nz-tabset>
+            </nz-card>
+
+            <!-- Bank Details -->
+            <nz-page-header class="header_bg_dark" [nzTitle]="authPerson">
+                <ng-template #authPerson>
+                    <div class="d-flex px-3">
+                        <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                        <h6 class="mb-0 text-white align-self-center font-weight-semmibold text-white">
+                            Authorised Person Details
+                        </h6>
+                    </div>
+                </ng-template>
+            </nz-page-header>
+            <nz-card class="card-bg-light">
+                <div class="row">
+                    <div class="col-md-4 d-flex flex-column">
+                        <label class="text-muted">Name</label>
+                        <h6> {{details?.authorized_person?.name}}</h6>
+                    </div>
+                    <div class="col-md-4 d-flex flex-column">
+                        <label class="text-muted">Mobile No.</label>
+                        <h6> {{details?.authorized_person?.mobile}}</h6>
+                    </div>
+                    
+                </div>
+            </nz-card>
+
+            <nz-page-header class="header_bg_dark" [nzTitle]="bankDetails">
+                <ng-template #bankDetails>
+                    <div class="d-flex px-3">
+                        <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                        <h6 class="mb-0 text-white align-self-center font-weight-semmibold text-white">
+                           Branch / Lender Details
+                        </h6>
+                    </div>
+                </ng-template>
+            </nz-page-header>
+            <nz-card class="card-bg-light">
+                <div class="row">
+                    <div class="col-md-4 d-flex flex-column">
+                        <label class="text-muted">Branch Name</label>
+                        <h6> {{details?.branch?.branch_name}}</h6>
+                    </div>
+                    <div class="col-md-4 d-flex flex-column">
+                        <label class="text-muted">Branch Code</label>
+                        <h6> {{details?.branch?.branch_code}}</h6>
+                    </div>
+                     <div class="col-md-4 d-flex flex-column">
+                        <label class="text-muted">Address</label>
+                        <h6> {{details?.branch?.address_line_1}} {{details?.branch?.address_line_2}}</h6>
+                    </div>
+                    <div class="col-md-4 d-flex flex-column">
+                        <label class="text-muted">City/State</label>
+                        <h6> {{details?.branch?.city_state}}</h6>
+                    </div>
+                    <div class="col-md-4 d-flex flex-column">
+                        <label class="text-muted">Pincode</label>
+                        <h6> {{details?.branch?.pincode}}</h6>
+                    </div>
+                </div>
+            </nz-card>
+        </div>
+    </section>
     <!-- <ng-template #extraTemplate>
         <button class="px-5" nzType="primary" nz-button>Edit</button>
     </ng-template> -->
