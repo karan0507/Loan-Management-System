@@ -11,10 +11,12 @@ import { DemoNgZorroAntdModule } from '../ng-zorro-antd.module';
 import { AddLoanComponent } from './loans/add-loan/add-loan.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ViewLoanComponent } from './loans/view-loan/view-loan.component';
+import { TransactionComponent } from './transaction/transaction.component';
+import { LmsCalculationComponent } from './lms-calculation/lms-calculation.component';
 
 
 @NgModule({
-  declarations: [LoansComponent, RepaymentsComponent, AuthorizationPolicyComponent, DisbursementComponent, EscrowStatementComponent, AddLoanComponent, ViewLoanComponent],
+  declarations: [LoansComponent, RepaymentsComponent, AuthorizationPolicyComponent, DisbursementComponent, EscrowStatementComponent, AddLoanComponent, ViewLoanComponent, TransactionComponent, LmsCalculationComponent],
   imports: [
     CommonModule, 
     LmsRoutingModule,

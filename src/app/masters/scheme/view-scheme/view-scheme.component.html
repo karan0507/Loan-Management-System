@@ -1,98 +1,94 @@
 
 <nz-card>
     <!-- [nzTabBarExtraContent]="extraTemplate" -->
-    <nz-tabset [nzTabPosition]="'top'">
-        <nz-tab class="text-gray" *ngFor="let tab of viewDistTabs" [nzTitle]="tab?.name" [nzForceRender]="'true'">
+   
+    <section>
+        <div class="row mb-3">
 
-            <section *ngIf="tab?.name == 'General'">
-                <div class="row mb-3">
+            <nz-page-header class="header_bg_dark" [nzTitle]="firmDetails">
+                <ng-template #firmDetails>
+                    <div class="d-flex px-3">
+                        <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                        <h6 class="mb-0 align-self-center font-weight-semmibold text-white">
+                            Scheme
+                        </h6>
+                    </div>
+                </ng-template>
+            </nz-page-header>
+            <nz-card class="card-bg-light">
+                <div class="row">
+                    <div class="col-md-4 mb-3 d-flex flex-column">
+                        <label class="text-muted">Scheme Name</label>
+                        <h6>
+                          {{details?.scheme_name}}
+                        </h6>
+                    </div>
+                    <div class="col-md-4 mb-3 d-flex flex-column">
+                        <label class="text-muted">Scheme ID</label>
+                        <h6> {{details?.loan_scheme_code}}</h6>
+                    </div>
+                    <div class="col-md-4 mb-3 d-flex flex-column">
+                        <label class="text-muted">Active Date</label>
+                        <h6> {{details?.activate_date}}</h6>
+                    </div>
+                    <div class="col-md-4 mb-3 d-flex flex-column">
+                        <label class="text-muted">Deactivate Date</label>
+                        <h6> {{details?.deactivate_date}}</h6>
+                    </div>
 
-                    <nz-page-header class="header_bg_dark" [nzTitle]="firmDetails">
-                        <ng-template #firmDetails>
-                            <div class="d-flex px-3">
-                                <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
-                                <h6 class="mb-0 align-self-center font-weight-semmibold text-white">
-                                    Scheme
-                                </h6>
-                            </div>
-                        </ng-template>
-                    </nz-page-header>
-                    <nz-card class="card-bg-light">
-                        <div class="row">
-                            <div class="col-md-4 mb-3 d-flex flex-column">
-                                <label class="text-muted">Scheme Name</label>
-                                <h6>
-                                  {{details?.scheme_name}}
-                                </h6>
-                            </div>
-                            <div class="col-md-4 mb-3 d-flex flex-column">
-                                <label class="text-muted">Scheme ID</label>
-                                <h6> {{details?.loan_scheme_code}}</h6>
-                            </div>
-                            <div class="col-md-4 mb-3 d-flex flex-column">
-                                <label class="text-muted">Active Date</label>
-                                <h6> {{details?.activate_date}}</h6>
-                            </div>
-                            <div class="col-md-4 mb-3 d-flex flex-column">
-                                <label class="text-muted">Deactivate Date</label>
-                                <h6> {{details?.deactivate_date}}</h6>
-                            </div>
-
-                        </div>
-                    </nz-card>
-
-                    <!-- Bank Details -->
-                    <nz-page-header class="header_bg_dark" [nzTitle]="authPerson">
-                        <ng-template #authPerson>
-                            <div class="d-flex px-3">
-                                <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
-                                <h6 class="mb-0 text-white align-self-center font-weight-semmibold text-white">
-                                    Scheme Details
-                                </h6>
-                            </div>
-                        </ng-template>
-                    </nz-page-header>
-                    <nz-table #basicTable [nzData]="schemeList" [nzTotal]="total_count" [nzFrontPagination]="false"
-                        [nzShowSizeChanger]="false" class="p-0"
-                        [nzScroll]="{ x: '', y: '50vh' }">
-                            <thead>
-                                <tr>
-                                    <th>Minimum Day</th>
-                                    <th>Maximum Day </th>
-                                    <th>Rate of Interest</th> 
-                                    <th>Minimum Gold Weight</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr *ngFor="let item of schemeList; index as i">
-                                    <td>{{item?.minimum_day}}</td>
-                                    <td>{{item?.maximum_day}} </td>
-                                    <td>{{item?.interest_rate_monthly}}%</td>
-                                    <td>{{item?.interest_rate_yearly}}</td>
-                                </tr>
-                            </tbody>
-                        </nz-table>
-
-                    <nz-page-header class="header_bg_dark" [nzTitle]="bankDetails">
-                        <ng-template #bankDetails>
-                            <div class="d-flex px-3">
-                                <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
-                                <h6 class="mb-0 text-white align-self-center font-weight-semmibold text-white">
-                                    Lenders
-                                </h6>
-                            </div>
-                        </ng-template>
-                    </nz-page-header>
-                    <nz-card class="card-bg-light">
-                        <div >
-                                <nz-tag *ngFor="let lender of details?.lenders_assigned" [nzColor]="'#66A5AE33'" style="min-width: 7rem;" class="text-dark font-size-14 text-center">
-                                    {{lender?.lender}}</nz-tag>
-                        </div>
-                    </nz-card>
                 </div>
-            </section>
-        </nz-tab>
-    </nz-tabset>
+            </nz-card>
+
+            <!-- Bank Details -->
+            <nz-page-header class="header_bg_dark" [nzTitle]="authPerson">
+                <ng-template #authPerson>
+                    <div class="d-flex px-3">
+                        <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                        <h6 class="mb-0 text-white align-self-center font-weight-semmibold text-white">
+                            Scheme Details
+                        </h6>
+                    </div>
+                </ng-template>
+            </nz-page-header>
+            <nz-table #basicTable [nzData]="schemeList" [nzTotal]="total_count" [nzFrontPagination]="false"
+                [nzShowSizeChanger]="false" class="p-0"
+                [nzScroll]="{ x: '', y: '50vh' }">
+                    <thead>
+                        <tr>
+                            <th>Minimum Day</th>
+                            <th>Maximum Day </th>
+                            <th>Rate of Interest</th> 
+                            <th>Minimum Gold Weight</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of schemeList; index as i">
+                            <td>{{item?.minimum_day}}</td>
+                            <td>{{item?.maximum_day}} </td>
+                            <td>{{item?.interest_rate_monthly}}%</td>
+                            <td>{{item?.interest_rate_yearly}}</td>
+                        </tr>
+                    </tbody>
+                </nz-table>
+
+            <nz-page-header class="header_bg_dark" [nzTitle]="bankDetails">
+                <ng-template #bankDetails>
+                    <div class="d-flex px-3">
+                        <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                        <h6 class="mb-0 text-white align-self-center font-weight-semmibold text-white">
+                            Lenders
+                        </h6>
+                    </div>
+                </ng-template>
+            </nz-page-header>
+            <nz-card class="card-bg-light">
+                <div >
+                        <nz-tag *ngFor="let lender of details?.lenders_assigned" [nzColor]="'#66A5AE33'" style="min-width: 7rem;" class="text-dark font-size-14 text-center">
+                            {{lender?.lender}}</nz-tag>
+                </div>
+            </nz-card>
+        </div>
+    </section>
     <!-- <ng-template #extraTemplate>
         <button class="px-5" nzType="primary" nz-button>Edit</button>
     </ng-template> -->

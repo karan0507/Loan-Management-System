@@ -172,10 +172,14 @@ applicationStatusList: any = [{}]
 
 
     dashboardCardData: any = [
-        { name: 'Total Outstanding Amount', value: 50000 },
-        { name: 'Total Disbursed Amount', value: 82000 },
-        { name: 'Total Active Customers', value: 921 },
-        { name: 'Total Active Loans', value: 872 }
+        { name: 'Total Active Customers', value: 921, src:'../../../assets/images/icons/Group 147218.svg' },
+        { name: 'Total Active Loans', value: 872,src:'../../../assets/images/icons/Group 147220.svg' },
+        { name: 'Loans Due - Next 30 Days', value: 872,src:'../../../assets/images/icons/Group 147222.svg'  },
+        { name: 'Total Collateral Value (Eligible/Market)', value: 50000,src:'../../../assets/images/icons/Group 147194.svg'  },
+        { name: 'Total Loans Outstanding (Overdue)', value: 82000,src:'../../../assets/images/icons/Group 147221.svg'  },
+        {name:'Payout Due',value:40000}
+       ,
+        
     ]
 
     recenTransactionData: any = [

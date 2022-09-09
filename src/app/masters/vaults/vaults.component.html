@@ -38,70 +38,77 @@
 
         <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
         [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
+<div class="totalCount">
 
-        <nz-table #columnTable [nzLoading]="api_call_loader['listLoader']" [nzData]="vaultsList" [nzTotal]="total_count"
-            (nzQueryParams)="vaultsList[0] ? getVaultsList($event) : null" [nzShowSizeChanger]="true"
-            [nzFrontPagination]="false" [nzPageIndex]="page" [nzPageSize]="globalPageSize" [nzScroll]="{ x: '1500px', y: '50vh' }">
-             <!-- [nzScroll]="{ x: '1500px', y: '' }" -->
-            <thead>
-                <tr>
-                    <th nzWidth="5rem">Sr no.</th>
-                    <th>Vault ID</th>
-                    <th>Vault Name</th>
-                    <th>City/State</th>
-                    <th>Pincode</th>
-                    <th>Authorized Person</th>
-                    <th>Branch</th>
-                    <th>Lender</th>
-                    <th>Created At/By </th>
-                    <th>Status</th>
-                    <th nzWidth="5rem" nzRight>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr *ngFor="let vaults of vaultsList; index as i">
-                    <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
-                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                    <!-- <td *ngIf="page === 1">{{i+1}}</td>
-                    <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                    <td>{{vaults.vault_code}}</td>
-                    <td>{{vaults.vault_name}}</td>
-                    <td>{{vaults.city_state}}</td>
-                    <td>{{vaults.pincode}}</td>
-                    <td>{{vaults.authorized_person?.authorized_person_name}}/{{vaults.authorized_person?.authorized_person_number}}</td>
-                    <td>{{vaults.branch}}</td>
-                    <td>{{vaults.lender}}</td>
-                    <td>{{vaults.created_at | date: "medium"}} <br> {{vaults.created_by ? '/ ' + vaults.created_by : ''}}</td>
-                    <td>{{vaults.status}}</td>
-                    <td nzRight>
-                        <div>
-                            <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
-                                [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown"
-                                (click)="vaults.status=='Active'? this.switchValue = true:this.switchValue = false;">
-                                <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                            </a>
-                            <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                <ul nz-menu>
-                                    <li nz-menu-item  [routerLink]="['/masters/vaults/view-vaults']" [queryParams]="{id: vaults.id}"
-                                    >
-                                        <span class="m-l-5">View</span>
-                                    </li>
-                                    <li nz-menu-item routerLink="/masters/vaults/edit-vault"
-                                        [queryParams]="{id: vaults.id}">
-                                        <span class="m-l-5">Edit</span>
-                                    </li>
-                                    <li nz-menu-item (click)="openAcDcModal(vaults.id)">
-                                        <span class="font-size-12 mr-2">Inactive</span> <nz-switch [(ngModel)]="switchValue"></nz-switch>
-                                        <span class="font-size-12 ml-2">Active</span> 
-                                    </li>
-                                    
-                                </ul>
-                            </nz-dropdown-menu>
-                        </div>
-                    </td>
-                </tr>
-            </tbody>
-        </nz-table>
+    <nz-table #columnTable [nzLoading]="api_call_loader['listLoader']" [nzData]="vaultsList" [nzTotal]="total_count"
+    (nzQueryParams)="vaultsList[0] ? getVaultsList($event) : null" [nzShowSizeChanger]="true" [nzShowTotal]="botTotalCount"
+    [nzFrontPagination]="false" [nzPageIndex]="page" [nzPageSize]="globalPageSize" [nzScroll]="{ x: '1500px', y: '50vh' }">
+     <!-- [nzScroll]="{ x: '1500px', y: '' }" -->
+    <thead>
+        <tr>
+            <th nzWidth="5rem">Sr no.</th>
+            <th>Vault ID</th>
+            <th>Vault Name</th>
+            <th>City/State</th>
+            <th>Pincode</th>
+            <th>Authorized Person</th>
+            <th>Branch</th>
+            <th>Lender</th>
+            <th>Created At/By </th>
+            <th>Status</th>
+            <th nzRight>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let vaults of vaultsList; index as i">
+            <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+            <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+            <!-- <td *ngIf="page === 1">{{i+1}}</td>
+            <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
+            <td>{{vaults.vault_code}}</td>
+            <td>{{vaults.vault_name}}</td>
+            <td>{{vaults.city_state}}</td>
+            <td>{{vaults.pincode}}</td>
+            <td>{{vaults.authorized_person?.authorized_person_name}}/{{vaults.authorized_person?.authorized_person_number}}</td>
+            <td>{{vaults.branch}}</td>
+            <td>{{vaults.lender}}</td>
+            <td>{{vaults.created_at | date: "medium"}} <br> {{vaults.created_by ? '/ ' + vaults.created_by : ''}}</td>
+            <td>{{vaults.status}}</td>
+            <td nzRight>
+                <div>
+                    <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
+                        [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown"
+                        (click)="vaults.status=='Active'? this.switchValue = true:this.switchValue = false;">
+                        <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                    </a>
+                    <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                        <ul nz-menu>
+                            <li nz-menu-item  [routerLink]="['/masters/vaults/view-vaults']" [queryParams]="{id: vaults.id}"
+                            >
+                                <span class="m-l-5">View</span>
+                            </li>
+                            <li nz-menu-item routerLink="/masters/vaults/edit-vault"
+                                [queryParams]="{id: vaults.id}">
+                                <span class="m-l-5">Edit</span>
+                            </li>
+                            <li nz-menu-item (click)="openAcDcModal(vaults.id)">
+                                <span class="font-size-12 mr-2">Inactive</span> <nz-switch [(ngModel)]="switchValue"></nz-switch>
+                                <span class="font-size-12 ml-2">Active</span> 
+                            </li>
+                            
+                        </ul>
+                    </nz-dropdown-menu>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</nz-table>
+<ng-template #botTotalCount>
+    <div class="font-weight-semibold">
+        <b>{{total_count}} Results Found </b>
+    </div>
+</ng-template>
+</div>
     </nz-card>
 
     <nz-modal [(nzVisible)]="isDeleteModalOpen" [nzWidth]="'600px'" nzClassName="titleContent" [nzTitle]="null"

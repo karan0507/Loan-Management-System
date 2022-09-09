@@ -4,24 +4,55 @@
 
             <section *ngIf="tab?.name == 'Dashboard'">
                 <div class="row my-3">
-                    <div class="col-md-3" *ngFor="let item of dashboardCardData; let i = index">
-                        <nz-card class="bg-light-gray h-100">
-
-                            <div class="d-flex">
-                                <label class="text-muted font-size-14">
-                                    {{item?.name}}</label> <i nz-icon class="align-self-center ml-3"
-                                    nzType="info-circle" nzTheme="outline"></i>
+                    <div class="col-md-8">
+                      <div class="row">
+                        <div class="col-md-4 mt-3" *ngFor="let item of dashboardCardData; let i = index">
+                            <nz-card class="border  h-100">
+    
+                                <div class="d-flex">
+                                    <label class="font-size-14 font-weight-semibold">
+                                        {{item?.name}}</label> 
+                                       
+                                </div>
+                                <h5 class="font-weight-semibold font-size-24 my-3">
+                                   <img *ngIf="i !== 5" [src]="item?.src" alt="">
+                                        <span
+                                        *ngIf="i == 3 || i == 5">₹</span>
+                                        {{item?.value}}
+                                </h5>
+                                <div class="w-100" *ngIf="i == 5">
+                                    <div class="d-block">
+                                        <nz-progress nzStrokeLinecap="square" [nzPercent]="item?.value / 1000"></nz-progress>
+                                        <label for="">Total Payout   ₹ 10,000                                        </label>
+                                    </div>
+                                </div>
+                                <!-- <div class="my-3 w-100" style="position: absolute; bottom:0">
+                                       
+                                    </div> -->
+    
+                            </nz-card>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-4 mt-3">
+                        <nz-card class="border h-100">
+                            <div class="d-flex flex-column justify-content-center text-center mx-auto">
+                                <label class="font-size-14">Total Amount Outstanding
+                                </label> 
+                                <h3>₹ 5,00,000</h3>
                             </div>
-                            <h3 class="font-weight-semibold font-size-30 my-3"><span
-                                    *ngIf="i == 0 || i == 1">₹</span>{{item?.value}}
-                            </h3>
-                            <div class="w-100" *ngIf="i == 0">
-                                <nz-progress nzStrokeLinecap="square" [nzPercent]="item?.value / 1000"></nz-progress>
+                            <nz-divider></nz-divider>
+                            <div class="d-flex flex-column justify-content-center mx-auto">
+                                <nz-progress nzStrokeLinecap="square" [nzPercent]="23120/ 1000"></nz-progress>
+                                <h6>37.5%</h6>
+                                <label class="font-size-14 text-center">Total Principal Amount Paid</label>
+                                <h3>₹ 3,00,000</h3>
+                                <div class="d-flex"><label class="text-muted font-size-14">Total Amount Disbursed  
+                                    <span class="text-dark font-size-16 font-weight-semibold">
+                                    ₹ 8,00,000
+                                </span>
+                                </label></div>
                             </div>
-                            <!-- <div class="my-3 w-100" style="position: absolute; bottom:0">
-                                   
-                                </div> -->
-
                         </nz-card>
                     </div>
                 </div>
@@ -53,7 +84,7 @@
                     <div class="col-md-6">
                         <div class="d-flex my-3">
                             <div class="col-md-6  d-flex">
-                                <nz-badge nzStatus="default" [nzColor]="'gray'" class="h-100 dashboard-badge">
+                                <nz-badge nzStatus="default" nzColor="volcano" class="h-100 dashboard-badge">
                                 </nz-badge>
                                 <div class="ml-3 d-flex flex-column">
                                     <label class="text-muted font-size-14">Loan Requests</label>
@@ -61,7 +92,7 @@
                                 </div>
                             </div>
                             <div class="col-md-6  d-flex">
-                                <nz-badge nzStatus="default" [nzColor]="'gray'" class="h-100 dashboard-badge">
+                                <nz-badge nzStatus="default" nzColor="volcano" class="h-100 dashboard-badge">
                                 </nz-badge>
                                 <div class="ml-3 d-flex flex-column">
                                     <label class="text-muted font-size-14">Verified Users</label>
@@ -129,6 +160,45 @@
                                 Tanishq, near Benetton, Linking Rd, Santacruz West, Mumbai, Maharashtra 400052
                             </h6>
                         </div>
+                    </div>
+                </nz-card>
+
+                <nz-page-header class="header_bg_dark" [nzTitle]="branchDetails">
+                    <ng-template #branchDetails>
+                        <div class="d-flex px-3">
+                            <i nz-icon nzType="idcard" class="mr-3 align-self-center text-white" nzTheme="outline"></i>
+                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
+                                Branch Details
+                            </h6>
+                        </div>
+                    </ng-template>
+                </nz-page-header>
+                <nz-card class="card-bg-light">
+                    
+                    <div class="row">
+                        <div class="col-md-3 d-flex flex-column">
+                            <label class="text-muted">Branch Name</label>
+                            <h6>Tanishq Jewellers</h6>
+                        </div>
+                        <div class="col-md-3 d-flex flex-column">
+                            <label class="text-muted">Branch Code</label>
+                            <h6>Private Limited</h6>
+                        </div>
+                        <div class="col-md-12 d-flex flex-column">
+                            <label class="text-muted">Address</label>
+                            <h6>
+                                Tanishq, near Benetton, Linking Rd, Santacruz West, Mumbai, Maharashtra 400052
+                            </h6>
+                        </div>
+                        <div class="col-md-3 d-flex flex-column">
+                            <label class="text-muted">City/State</label>
+                            <h6>Mumbai</h6>
+                        </div>
+                        <div class="col-md-3 d-flex flex-column">
+                            <label class="text-muted">Pincode</label>
+                            <h6>450012</h6>
+                        </div>
+                       
                     </div>
                 </nz-card>
                 <!-- Contact Details -->

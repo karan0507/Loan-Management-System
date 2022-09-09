@@ -62,14 +62,14 @@
                         <td>{{branch.branch_name}}</td>
                         <td>{{branch.city_state}}</td>
                         <!-- <td>{{branch?.address}}</td> -->
-                        <td class="cursor_pointer" (click)="branch.pincodes_assigned?.length? openCountModal(true, i): ''">{{branch.pincodes_assigned ? branch.pincodes_assigned?.length : '0'}}</td>
-                        <td class="cursor_pointer" (click)="branch.employees_assigned?.length? openCountModal(false,i,'employee'): ''">{{branch.employees_assigned ?
+                        <td [ngClass]="branch.pincodes_assigned?.length > 0 ? 'cursor_pointer' : ''" (click)="branch.pincodes_assigned?.length? openCountModal(true, i): ''">{{branch.pincodes_assigned ? branch.pincodes_assigned?.length : '0'}}</td>
+                        <td [ngClass]="branch.employees_assigned?.length > 0 ? 'cursor_pointer' : ''" (click)="branch.employees_assigned?.length? openCountModal(false,i,'employee'): ''">{{branch.employees_assigned ?
                             branch.employees_assigned?.length : '0'}}</td>
-                        <td class="cursor_pointer" (click)="branch.distibutors_assigned?.length? openCountModal(false,i,'distributor'): ''">{{branch.distibutors_assigned ? branch.distibutors_assigned?.length :
+                        <td [ngClass]="branch.distibutors_assigned?.length > 0 ? 'cursor_pointer' : ''" (click)="branch.distibutors_assigned?.length? openCountModal(false,i,'distributor'): ''">{{branch.distibutors_assigned ? branch.distibutors_assigned?.length :
                             '0'}}</td>
-                        <td class="cursor_pointer" (click)="branch.customers_assigned?.length? openCountModal(false,i,'customer'): ''">{{branch.customers_assigned ? branch.customers_assigned?.length :
+                        <td [ngClass]="branch.customers_assigned?.length > 0 ? 'cursor_pointer' : ''" (click)="branch.customers_assigned?.length? openCountModal(false,i,'customer'): ''">{{branch.customers_assigned ? branch.customers_assigned?.length :
                             '0'}}</td>
-                        <td class="cursor_pointer" (click)="branch.loans_assigned?.length? openCountModal(false,i,'loan'): ''">{{branch.loans_assigned ? branch.loans_assigned?.length : '0'}}</td>
+                        <td [ngClass]="branch.loans_assigned?.length > 0 ? 'cursor_pointer' : ''" (click)="branch.loans_assigned?.length? openCountModal(false,i,'loan'): ''">{{branch.loans_assigned ? branch.loans_assigned?.length : '0'}}</td>
                         <td>{{branch.created_at | date: short}} <br> {{branch.created_by?.name ? '/ ' +
                             branch.created_by?.name : ''}}</td>
                         <td>{{branch.status}}</td>
@@ -146,7 +146,7 @@
             <nz-card>
                 <div>
                     <nz-tag *ngFor="let pincode of countDataList" [nzColor]="'#66A5AE33'" style="min-width: 7rem;" class="text-dark font-size-14 text-center">
-                        {{pincode.pincodes_assigned}}</nz-tag>
+                        {{pincode}}</nz-tag>
                 </div>
             </nz-card>
         </ng-container>
@@ -156,7 +156,7 @@
                 <nz-table #columnTable [nzData]="countDataList"
                     [nzTotal]="total_count"
                     [nzShowTotal]="total_count" [nzShowSizeChanger]="true" [nzFrontPagination]="false"
-                    [nzPageIndex]="1" [nzPageSize]="10" [nzScroll]="{ x: '1500px', y: '50vh' }">
+                    [nzPageIndex]="1" [nzPageSize]="10">
                     <!-- Employee Table  -->
                     <ng-container *ngIf="countTables.employeeTable">
                         <thead>
@@ -198,7 +198,7 @@
                         <tbody>
                             <tr *ngFor="let data of countDataList; index as i">
                                 <td nzWidth="5rem">{{i+1}}</td>
-                                <td>{{data.loan_request_id}}</td>
+                                <td>{{data.customer_full_name}}</td>
                             </tr>
                         </tbody>
                     </ng-container>
@@ -207,13 +207,13 @@
                         <thead>
                             <tr>
                                 <th nzWidth="5rem">Sr no.</th>
-                                <th>Loans</th>
+                                <th>Loan ID</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr *ngFor="let data of countDataList; index as i">
                                 <td nzWidth="5rem">{{i+1}}</td>
-                                <td>{{data.loan_request_id}}</td>
+                                <td>{{data.loan_unique_id}}</td>
                             </tr>
                         </tbody>
                     </ng-container>

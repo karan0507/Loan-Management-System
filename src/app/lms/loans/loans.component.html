@@ -2,7 +2,7 @@
 <section>
     <nz-card>
         <div class="row mb-3">
-            <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
+            <div class="col-xl-3 mb-xl-0 mb-2 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                     <input type="text"nz-input placeholder="Search by name, mobile"/>
                 </nz-input-group>
@@ -13,8 +13,18 @@
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
-            <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
+            <div class="col-xl-9 mb-3 d-flex justify-content-xl-end flex-wrap">
                 <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" ></nz-range-picker>
+                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear
+                    nzPlaceHolder="Filter By Distributor" [ngModel]="status">
+                    <!-- <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
+                    <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option> -->
+                </nz-select>
+                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear
+                    nzPlaceHolder="Filter By Customer" [ngModel]="status">
+                    <!-- <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
+                    <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option> -->
+                </nz-select>
                 <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzAllowClear
                     nzPlaceHolder="Filter By Status" [ngModel]="status" (ngModelChange)="getLoansList()">
                     <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
@@ -26,10 +36,11 @@
         <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
         [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
        <div class="totalCount">
-        <nz-table #basicTable [nzData]="loansList" [nzTotal]="total_count" 
+        <nz-table #basicTable [nzData]="['']" [nzTotal]="total_count" 
         [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize" [nzPageIndex]="page"
-        [nzLoading]="api_call_loader['listLoader']" [nzShowTotal]="botTotalCount"
+         [nzShowTotal]="botTotalCount"
         (nzQueryParams)="loansList[0] ? getLoansList($event) : ''" [nzScroll]="{ x: '1500px', y: '50vh' }">
+        <!-- [nzLoading]="api_call_loader['listLoader']" -->
             <thead>
                 <tr>
                     <th nzWidth="5rem">Sr no.</th>
@@ -48,22 +59,19 @@
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let data of loansList; index as i">
-                    <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
-                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                    <!-- <td *ngIf="page === 1">{{i+1}}</td>
-                    <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                    <!-- <td>{{ data.firm_name ? data.firm_name : '-' }}</td> -->
-                    <td>{{ data.loan_unique_id ? data.loan_unique_id : '-' }}</td>
-                    <td>{{ data.distributor?.name ? data.distributor?.name + (data?.distributor?.mobile ? ' / ' + data?.distributor?.mobile : '') : '-' }}</td>
-                    <td>{{ data.customer?.name ? data.customer?.name + (data?.customer?.mobile ? ' / ' + data?.customer?.mobile : '') : '-' }}</td>
-                    <td>₹ {{ data.loan_amount ? global.amountFromatterFinction(data?.loan_amount) : '0'  }}</td>
-                    <td>₹ {{ data.outstanding_amount ? global.amountFromatterFinction(data?.outstanding_amount) : '0'  }}</td>
-                    <td>{{ data.loan_date | date: "mediumDate" }} {{(data.disbursement_date ? (' / ' + data.disbursement_date | date: "mediumDate") : ' / April 20, 2022')}}</td>
-                    <td>{{ data.loan_due_date | date: "mediumDate"}}</td>
-                    <td>{{ data.scheme_name ? data.scheme_name : 'Scheme 1' }}</td>
-                    <td>{{ data.branch_name ? data.branch_name : 'Wadi' }}</td>
-                    <td>{{ data.loan_status ? data?.loan_status : '--' }}</td>
+                <tr >
+                    <td>1</td>
+                    <td>L-00001</td>
+                    <td>Tanishq/992074324</td>
+                    <td>Rohan/992074324</td>
+                    <td>200000</td>
+                    <td>100000</td>
+                    <td>Mar 20, 2022 / Apr 20, 2022</td>
+                    <td>Dec 20, 2022 </td>
+                    <td class="pointer" (click)="isSchemeModalOpen=true">Scheme 1</td>
+                    <td>Wadi</td>
+                    <td>Document
+                        Upload</td>
                     <td nzRight>
                         <div>
                             <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
@@ -128,3 +136,43 @@
         </div>
     </div>
 </nz-modal>
+<section class="wrapper">
+    <nz-modal [(nzVisible)]="isSchemeModalOpen" nzClassName="titleContent" [nzTitle]="null" [nzClosable]="false "
+        (nzOnCancel)="this.isSchemeModalOpen=false" [nzFooter]="null" [nzWidth]="1000">
+        <!-- for tables  -->
+            <nz-table #columnTable [nzData]="['']" [nzTotal]="total_count" [nzShowTotal]="total_count"
+                [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="1" [nzPageSize]="10"
+                [nzScroll]="{ x: '', y: '50vh' }">
+                <!-- Lender Table  -->
+                <thead>
+                    <tr>
+                        <th>Scheme Name</th>
+                        <th>Rate of Interest</th>
+                        <th>Min Day</th>
+                        <th>Max Day</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Scheme 1</td>
+                        <td>0.49% P.M.</td>
+                        <td>0</td>
+                        <td>30</td>
+                    </tr>
+                </tbody>
+            </nz-table>
+    </nz-modal>
+</section>
+
+<!-- <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+<td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+<td>{{ data.loan_unique_id ? data.loan_unique_id : '-' }}</td>
+<td>{{ data.distributor?.name ? data.distributor?.name + (data?.distributor?.mobile ? ' / ' + data?.distributor?.mobile : '') : '-' }}</td>
+<td>{{ data.customer?.name ? data.customer?.name + (data?.customer?.mobile ? ' / ' + data?.customer?.mobile : '') : '-' }}</td>
+<td>₹ {{ data.loan_amount ? global.amountFromatterFinction(data?.loan_amount) : '0'  }}</td>
+<td>₹ {{ data.outstanding_amount ? global.amountFromatterFinction(data?.outstanding_amount) : '0'  }}</td>
+<td>{{ data.loan_date | date: "mediumDate" }} {{(data.disbursement_date ? (' / ' + data.disbursement_date | date: "mediumDate") : ' / April 20, 2022')}}</td>
+<td>{{ data.loan_due_date | date: "mediumDate"}}</td>
+<td>{{ data.scheme_name ? data.scheme_name : 'Scheme 1' }}</td>
+<td>{{ data.branch_name ? data.branch_name : 'Wadi' }}</td>
+<td>{{ data.loan_status ? data?.loan_status : '--' }}</td> -->

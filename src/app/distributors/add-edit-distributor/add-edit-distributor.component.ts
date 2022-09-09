@@ -16,23 +16,23 @@ export class AddEditDistributorComponent implements OnInit {
   states: []
 
   // Edit Distributors Vars
-  currentDistributorID:any
-  isEdit : boolean = false;
+  currentDistributorID: any
+  isEdit: boolean = false;
   currentDistributorDetials
-  switchValue : boolean = false;
-  branchList : any = []
+  switchValue: boolean = false;
+  branchList: any = []
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
     private ac_route: ActivatedRoute) { }
 
   ngOnInit(): void {
 
-this.ac_route.queryParams.subscribe((res: any)=>{
-  if(res['id']){
-this.currentDistributorID = res['id']
-this.isEdit = true;
-this.getDistributorsDetaisl()
-  }
-})
+    this.ac_route.queryParams.subscribe((res: any) => {
+      if (res['id']) {
+        this.currentDistributorID = res['id']
+        this.isEdit = true;
+        this.getDistributorsDetaisl()
+      }
+    })
 
     this.distributorForm = this.fb.group({
       firmname: [null, [Validators.required]],
@@ -42,17 +42,19 @@ this.getDistributorsDetaisl()
       city: [null, [Validators.required]],
       state: [null, [Validators.required]],
       pincode: [null, [Validators.required]],
-      license:[null, [Validators.required]],
-      license_copy:[null, [Validators.required]],
-      branchId:[null,[Validators.required]],
-      acc_name:[null, [Validators.required]],
+      license: [null, [Validators.required]],
+      license_copy: [null, [Validators.required]],
+      branchId: [null, [Validators.required]],
+      acc_name: [null, [Validators.required]],
       bank_name: [null, [Validators.required]],
       ac_number: [null, [Validators.required]],
       ifsc_code: [null, [Validators.required]],
       branch: [null, [Validators.required]],
       daily_credit_limit: [null],
       max_appr_limit: [null],
-      switch : [false,[Validators.required]]
+      no_disbursement: [null],
+      overall_credit: [null],
+      switch: [false, [Validators.required]]
     })
   }
 
@@ -75,7 +77,7 @@ this.getDistributorsDetaisl()
     data.append('is_active', this.distributorForm.get('switch').value ? 'Active' : 'Inactive')
 
     console.log(data);
-    
+
     this.http.addEditDistributor(data).subscribe((res: any) => {
       if (res?.success) {
         this.message.success(res?.message)
@@ -106,10 +108,10 @@ this.getDistributorsDetaisl()
     })
   }
 
-  getDistributorsDetaisl(){
-    this.http.getDistributorsDetails(this.currentDistributorID).subscribe((res:any)=>{
-      if(res?.success){
-        this.currentDistributorDetials  = res?.data  
+  getDistributorsDetaisl() {
+    this.http.getDistributorsDetails(this.currentDistributorID).subscribe((res: any) => {
+      if (res?.success) {
+        this.currentDistributorDetials = res?.data
         this.distributorForm.get('firm_name').patchValue(this.currentDistributorDetials?.firstname)
         this.distributorForm.get('firm_type').patchValue(this.currentDistributorDetials?.firstname)
         this.distributorForm.get('address_line_1').patchValue(this.currentDistributorDetials?.firstname)
@@ -127,7 +129,7 @@ this.getDistributorsDetaisl()
   }
 
   getBranches() {
-    this.http.getBranchList().subscribe(( res:any) => {
+    this.http.getBranchList().subscribe((res: any) => {
       if (res?.success) {
         this.branchList = res?.data?.results;
       } else {
