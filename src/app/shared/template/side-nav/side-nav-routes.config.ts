@@ -163,14 +163,14 @@ export const ROUTES: SideNavInterface[] = [
             }
         ]
     },
-    {
-        path: 'application',
-        title: 'Application',
-        iconType: 'nzIcon',
-        iconTheme: 'outline',
-        icon: 'picture',
-        submenu: []
-    },
+    // {
+    //     path: 'application',
+    //     title: 'Application',
+    //     iconType: 'nzIcon',
+    //     iconTheme: 'outline',
+    //     icon: 'picture',
+    //     submenu: []
+    // },
     {
         path: 'barcodes',
         title: 'Barcode',
@@ -227,31 +227,31 @@ export const ROUTES: SideNavInterface[] = [
                 submenu: []
             },]
     },
-    {
-        path: 'delivery',
-        title: 'Delivery',
-        iconType: 'nzIcon',
-        iconTheme: 'outline',
-        icon: 'file-text',
-        submenu: [
-            {
-                path: 'delivery/pick-up',
-                title: 'Pick up',
-                iconType: '',
-                icon: '',
-                iconTheme: '',
-                submenu: []
-            },
-            {
-                path: 'delivery/drop',
-                title: 'Drop',
-                iconType: '',
-                icon: '',
-                iconTheme: '',
-                submenu: []
-            }
-        ]
-    },
+    // {
+    //     path: 'delivery',
+    //     title: 'Delivery',
+    //     iconType: 'nzIcon',
+    //     iconTheme: 'outline',
+    //     icon: 'file-text',
+    //     submenu: [
+    //         {
+    //             path: 'delivery/pick-up',
+    //             title: 'Pick up',
+    //             iconType: '',
+    //             icon: '',
+    //             iconTheme: '',
+    //             submenu: []
+    //         },
+    //         {
+    //             path: 'delivery/drop',
+    //             title: 'Drop',
+    //             iconType: '',
+    //             icon: '',
+    //             iconTheme: '',
+    //             submenu: []
+    //         }
+    //     ]
+    // },
     {
         path: 'report',
         title: 'Reports',
