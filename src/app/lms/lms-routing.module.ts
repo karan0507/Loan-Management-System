@@ -3,10 +3,12 @@ import { Routes, RouterModule } from '@angular/router';
 import { AuthorizationPolicyComponent } from './authorization-policy/authorization-policy.component';
 import { DisbursementComponent } from './disbursement/disbursement.component';
 import { EscrowStatementComponent } from './escrow-statement/escrow-statement.component';
+import { LmsCalculationComponent } from './lms-calculation/lms-calculation.component';
 import { AddLoanComponent } from './loans/add-loan/add-loan.component';
 import { LoansComponent } from './loans/loans.component';
 import { ViewLoanComponent } from './loans/view-loan/view-loan.component';
 import { RepaymentsComponent } from './repayments/repayments.component';
+import { TransactionComponent } from './transaction/transaction.component';
 
 const routes: Routes = [
   {
@@ -23,8 +25,8 @@ const routes: Routes = [
           parent: 'LMS',
           title: 'Loans',
           globalCommonData:{
-            hideBranchFilter : true,
-            hidGlobalButton : false,
+            hideBranchFilter : false,
+            hidGlobalButton : true,
             btn_name: '+ Add Loan',
             btn_url:'/lms/loans/add-loan/'
             },
@@ -74,6 +76,30 @@ const routes: Routes = [
           parent: 'LMS',
           globalCommonData:{
             hideBranchFilter : true,
+            hidGlobalButton : true,
+            },
+        }
+      },
+      {
+        path: 'transaction',
+        component: TransactionComponent,
+        data: {
+          title: 'Transaction',
+          parent: 'LMS',
+          globalCommonData:{
+            hideBranchFilter : false,
+            hidGlobalButton : true,
+            },
+        }
+      },
+      {
+        path: 'lms-calculation',
+        component: LmsCalculationComponent,
+        data: {
+          title: 'LMS Calculation',
+          parent: 'LMS',
+          globalCommonData:{
+            hideBranchFilter : false,
             hidGlobalButton : true,
             },
         }

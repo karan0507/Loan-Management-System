@@ -20,6 +20,7 @@ export class DisbursementComponent implements OnInit {
     "emailAddress":"romin.k.irani@gmail.com"
     },
   ]
+  status:string='pending';
   constructor() { }
 
   ngOnInit(): void {

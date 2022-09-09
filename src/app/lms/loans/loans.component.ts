@@ -13,6 +13,7 @@ export class LoansComponent implements OnInit {
   loansList: any = []
   status: any
   constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
+  isSchemeModalOpen:boolean=false;
   api_call_loader = {
     'listLoader': false,
     'button': false

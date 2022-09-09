@@ -14,7 +14,7 @@
                 <div class="row mt-3">
                     <div class="col-md-6 row">
                         <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#36CBCB'" class="h-100 rounded dashboard-badge">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 rounded dashboard-badge">
                             </nz-badge>
                             <div class="ml-3 d-flex flex-column">
                                 <label class="text-muted font-size-14">Registered through App</label>
@@ -22,7 +22,7 @@
                             </div>
                         </div>
                         <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#3AA0FF'" class="h-100 dashboard-badge">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
                             </nz-badge>
                             <div class="ml-3 d-flex flex-column">
                                 <label class="text-muted font-size-14">Total Registered Users</label>
@@ -30,7 +30,7 @@
                             </div>
                         </div>
                         <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#FAD337'" class="h-100 dashboard-badge">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
                             </nz-badge>
                             <div class="ml-3 d-flex flex-column">
                                 <label class="text-muted font-size-14">Active Users</label>
@@ -68,7 +68,7 @@
                 <div class="row mt-3">
                     <div class="col-md-6 row">
                         <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#36CBCB'" class="h-100 rounded dashboard-badge">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 rounded dashboard-badge">
                             </nz-badge>
                             <div class="ml-3 d-flex flex-column">
                                 <label class="text-muted font-size-14">Total Loans Disturbed</label>
@@ -76,7 +76,7 @@
                             </div>
                         </div>
                         <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#3AA0FF'" class="h-100 dashboard-badge">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
                             </nz-badge>
                             <div class="ml-3 d-flex flex-column">
                                 <label class="text-muted font-size-14">Total Loans Outstanding</label>
@@ -84,7 +84,7 @@
                             </div>
                         </div>
                         <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#FAD337'" class="h-100 dashboard-badge">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
                             </nz-badge>
                             <div class="ml-3 d-flex flex-column">
                                 <label class="text-muted font-size-14">Total Loans Overdue</label>
@@ -94,7 +94,7 @@
                     </div>
                     <div class="col-md-6 row">
                         <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#36CBCB'" class="h-100 rounded dashboard-badge">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 rounded dashboard-badge">
                             </nz-badge>
                             <div class="ml-3 d-flex flex-column">
                                 <label class="text-muted font-size-14">Total Collateral Value</label>
@@ -102,7 +102,7 @@
                             </div>
                         </div>
                         <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#3AA0FF'" class="h-100 dashboard-badge">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
                             </nz-badge>
                             <div class="ml-3 d-flex flex-column">
                                 <label class="text-muted font-size-14">Total Collateral Value Outstanding</label>
@@ -130,6 +130,201 @@
                         [options]="stackedAreaChartOptions" [colors]="stackedAreaChartColors"
                         [legend]="stackedAreaChartLegend" [chartType]="stackedAreaChartType">
                     </canvas>
+                </div>
+            </div>
+
+        </nz-card>
+    </div>
+    <div class="col-md-6">
+
+    </div>
+    <div class="col-md-6">
+        <nz-card>
+            <div>
+                <div class="d-flex justify-content-between">
+                    <h5 class="font-weight-bold"><i nz-icon nzType="user" nzTheme="outline"
+                            class="me-2 font-size-20"></i> Income</h5>
+                    <nz-range-picker [nzDisabledDate]="disabledDate" class="mb-xl-0 mb-2 me-2"
+                        [nzRanges]="customRanges"></nz-range-picker>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-6 row">
+                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 rounded dashboard-badge">
+                            </nz-badge>
+                            <div class="ml-3 d-flex flex-column">
+                                <label class="text-muted font-size-14">Total Income Earned</label>
+                                <h3>10,000+</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
+                            </nz-badge>
+                            <div class="ml-3 d-flex flex-column">
+                                <label class="text-muted font-size-14">Total Income Due</label>
+                                <h3>12,000+</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
+                            </nz-badge>
+                            <div class="ml-3 d-flex flex-column">
+                                <label class="text-muted font-size-14">Total Interest Income (Overdue)</label>
+                                <h3>6,000+</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 row">
+                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 rounded dashboard-badge">
+                            </nz-badge>
+                            <div class="ml-3 d-flex flex-column">
+                                <label class="text-muted font-size-14">Gross Yield</label>
+                                <h3>10,000+</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
+                            </nz-badge>
+                            <div class="ml-3 d-flex flex-column">
+                                <label class="text-muted font-size-14">Net Yield</label>
+                                <h3>12,000+</h3>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </nz-card>
+    </div>
+    <div class="col-md-6">
+        <nz-card>
+            <div>
+                <div class="d-flex justify-content-between">
+                    <h5 class="font-weight-bold"><i nz-icon nzType="user" nzTheme="outline"
+                            class="me-2 font-size-20"></i> Users</h5>
+                    <nz-range-picker [nzDisabledDate]="disabledDate" class="mb-xl-0 mb-2 me-2"
+                        [nzRanges]="customRanges"></nz-range-picker>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-6 row">
+                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 rounded dashboard-badge">
+                            </nz-badge>
+                            <div class="ml-3 d-flex flex-column">
+                                <label class="text-muted font-size-14">Total Number of Distributors</label>
+                                <h3>10,000+</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
+                            </nz-badge>
+                            <div class="ml-3 d-flex flex-column">
+                                <label class="text-muted font-size-14">
+                                    Total Number of Customers</label>
+                                <h3>12,000+</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
+                            </nz-badge>
+                            <div class="ml-3 d-flex flex-column">
+                                <label class="text-muted font-size-14">Total Number of Authorized Users</label>
+                                <h3>6,000+</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 row">
+                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 rounded dashboard-badge">
+                            </nz-badge>
+                            <div class="ml-3 d-flex flex-column">
+                                <label class="text-muted font-size-14">No. of Distributors(O/S Transactions)</label>
+                                <h3>10,000+</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
+                            </nz-badge>
+                            <div class="ml-3 d-flex flex-column">
+                                <label class="text-muted font-size-14">No. of Distributors(O/S Transactions)</label>
+                                <h3>12,000+</h3>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </nz-card>
+    </div>
+    <div class="col-md-6">
+        <nz-card>
+            <div>
+                <div class="d-flex justify-content-between">
+                    <h5 class="font-weight-bold"><i nz-icon nzType="user" nzTheme="outline"
+                            class="me-2 font-size-20"></i> Lenders</h5>
+                    <nz-range-picker [nzDisabledDate]="disabledDate" class="mb-xl-0 mb-2 me-2"
+                        [nzRanges]="customRanges"></nz-range-picker>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-6 row">
+                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 rounded dashboard-badge">
+                            </nz-badge>
+                            <div class="ml-3 d-flex flex-column">
+                                <label class="text-muted font-size-14">Principle value Disbursed
+                                </label>
+                                <h3>10,000+</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
+                            </nz-badge>
+                            <div class="ml-3 d-flex flex-column">
+                                <label class="text-muted font-size-14">Principle value Outstanding
+
+                                </label>
+                                <h3>12,000+</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
+                            </nz-badge>
+                            <div class="ml-3 d-flex flex-column">
+                                <label class="text-muted font-size-14">Principle value + Interest payable</label>
+                                <h3>6,000+</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 row">
+                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 rounded dashboard-badge">
+                            </nz-badge>
+                            <div class="ml-3 d-flex flex-column">
+                                <label class="text-muted font-size-14">Total Income Paid</label>
+                                <h3>10,000+</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
+                            </nz-badge>
+                            <div class="ml-3 d-flex flex-column">
+                                <label class="text-muted font-size-14">Total Income Payable</label>
+                                <h3>12,000+</h3>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
+                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
+                            </nz-badge>
+                            <div class="ml-3 d-flex flex-column">
+                                <label class="text-muted font-size-14">Gross Yield / Net Yield</label>
+                                <h3>12,000+</h3>
+                            </div>
+                        </div>
+
+                    </div>
                 </div>
             </div>
 
