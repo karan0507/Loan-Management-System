@@ -114,9 +114,9 @@ customersChartType = 'doughnut';
 
 
   dashboardCardData: any = [
-    { name: 'Total Active Loans', value: 5 },
-    { name: 'Total Collaterals', value: 8 },
-    { name: 'Total Distributors', value: 9 },
+    { name: 'Total Active Loans', value: 5,src:'../../../assets/images/icons/Group 147222.svg' },
+    { name: 'Total Collaterals', value: 8,src:'../../../assets/images/icons/Group 147194.svg' },
+    { name: 'Total Distributors', value: 9, src:'../../../assets/images/icons/Group 147218.svg' },
   ]
 
   recenTransactionData: any = [

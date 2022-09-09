@@ -15,13 +15,13 @@ export const ROUTES: SideNavInterface[] = [
         iconTheme: 'outline',
         icon: 'unordered-list',
         submenu: [
-            { 
+            {
                 path: 'masters/employee',
-                title: 'Employees', 
-                iconType: '', 
+                title: 'Employees',
+                iconType: '',
                 icon: '',
                 iconTheme: '',
-                submenu: [] 
+                submenu: []
             },
             // { 
             //     path: 'masters/delivery-person',
@@ -31,29 +31,29 @@ export const ROUTES: SideNavInterface[] = [
             //     iconTheme: '',
             //     submenu: [] 
             // },
-            { 
+            {
                 path: 'masters/branches',
-                title: 'Branches', 
-                iconType: '', 
+                title: 'Branches',
+                iconType: '',
                 icon: '',
                 iconTheme: '',
-                submenu: [] 
+                submenu: []
             },
-            { 
+            {
                 path: 'masters/vaults',
-                title: 'Vaults', 
-                iconType: '', 
+                title: 'Vaults',
+                iconType: '',
                 icon: '',
                 iconTheme: '',
-                submenu: [] 
+                submenu: []
             },
-            { 
+            {
                 path: 'masters/scheme',
-                title: 'Schemes', 
-                iconType: '', 
+                title: 'Schemes',
+                iconType: '',
                 icon: '',
                 iconTheme: '',
-                submenu: [] 
+                submenu: []
             },
         ]
     },
@@ -77,48 +77,48 @@ export const ROUTES: SideNavInterface[] = [
         path: 'lms',
         title: 'LMS',
         iconType: 'nzIcon',
-        iconTheme: 'outline', 
+        iconTheme: 'outline',
         icon: 'file-text',
         submenu: [
-            { 
+            {
                 path: 'lms/loans',
-                title: 'Loans', 
-                iconType: '', 
+                title: 'Loans',
+                iconType: '',
                 icon: '',
                 iconTheme: '',
-                submenu: [] 
+                submenu: []
             },
-            { 
+            {
                 path: 'lms/repayments',
-                title: 'Repayments', 
-                iconType: '', 
+                title: 'Repayments',
+                iconType: '',
                 icon: '',
                 iconTheme: '',
-                submenu: [] 
+                submenu: []
             },
-            { 
+            {
                 path: 'lms/authorization-policy',
-                title: 'Authorization Policy', 
-                iconType: '', 
+                title: 'Authorization Policy',
+                iconType: '',
                 icon: '',
                 iconTheme: '',
-                submenu: [] 
+                submenu: []
             },
-            { 
+            {
                 path: 'lms/disbursement',
-                title: 'Disbursement', 
-                iconType: '', 
+                title: 'Disbursement',
+                iconType: '',
                 icon: '',
                 iconTheme: '',
-                submenu: [] 
+                submenu: []
             },
-            { 
+            {
                 path: 'lms/escrow-statement',
-                title: 'Escrow Statement', 
-                iconType: '', 
+                title: 'Escrow Statement',
+                iconType: '',
                 icon: '',
                 iconTheme: '',
-                submenu: [] 
+                submenu: []
             },
             { 
                 path: 'lms/transaction',
@@ -142,24 +142,24 @@ export const ROUTES: SideNavInterface[] = [
         path: 'lenders',
         title: 'Lenders',
         iconType: 'nzIcon',
-        iconTheme: 'outline', 
+        iconTheme: 'outline',
         icon: 'file-text',
         submenu: [
-            { 
+            {
                 path: '/lenders/parent-lenders',
-                title: 'Lender Parent', 
-                iconType: '', 
+                title: 'Lender Parent',
+                iconType: '',
                 icon: '',
                 iconTheme: '',
-                submenu: [] 
+                submenu: []
             },
-            { 
+            {
                 path: '/lenders/child-lenders',
-                title: 'Lender', 
-                iconType: '', 
+                title: 'Lender',
+                iconType: '',
                 icon: '',
                 iconTheme: '',
-                submenu: [] 
+                submenu: []
             }
         ]
     },
@@ -169,7 +169,7 @@ export const ROUTES: SideNavInterface[] = [
         iconType: 'nzIcon',
         iconTheme: 'outline',
         icon: 'picture',
-        submenu: [ ]
+        submenu: []
     },
     {
         path: 'barcodes',
@@ -185,7 +185,47 @@ export const ROUTES: SideNavInterface[] = [
         iconType: 'nzIcon',
         iconTheme: 'outline',
         icon: 'file-text',
-        submenu: []
+        submenu: [
+            {
+                path: 'collaterals/collaterals',
+                title: 'Collaterals',
+                iconType: 'nzIcon',
+                iconTheme: 'outline',
+                icon: 'file-text',
+                submenu: []
+            },
+            {
+                path: 'collaterals/pickup',
+                title: 'Pickup',
+                iconType: 'nzIcon',
+                iconTheme: 'outline',
+                icon: 'file-text',
+                submenu: []
+            },
+            {
+                path: 'collaterals/checkin',
+                title: 'Collateral Check-in',
+                iconType: 'nzIcon',
+                iconTheme: 'outline',
+                icon: 'file-text',
+                submenu: []
+            },
+            {
+                path: 'collaterals/vault-transfer',
+                title: 'Vault Transfer',
+                iconType: 'nzIcon',
+                iconTheme: 'outline',
+                icon: 'file-text',
+                submenu: []
+            },
+            {
+                path: 'collaterals/drop',
+                title: 'Drop',
+                iconType: 'nzIcon',
+                iconTheme: 'outline',
+                icon: 'file-text',
+                submenu: []
+            },]
     },
     {
         path: 'delivery',
@@ -194,21 +234,21 @@ export const ROUTES: SideNavInterface[] = [
         iconTheme: 'outline',
         icon: 'file-text',
         submenu: [
-            { 
+            {
                 path: 'delivery/pick-up',
-                title: 'Pick up', 
-                iconType: '', 
+                title: 'Pick up',
+                iconType: '',
                 icon: '',
                 iconTheme: '',
-                submenu: [] 
+                submenu: []
             },
-            { 
+            {
                 path: 'delivery/drop',
-                title: 'Drop', 
-                iconType: '', 
+                title: 'Drop',
+                iconType: '',
                 icon: '',
                 iconTheme: '',
-                submenu: [] 
+                submenu: []
             }
         ]
     },

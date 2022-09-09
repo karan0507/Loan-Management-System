@@ -140,7 +140,7 @@ const routes: Routes = [
                 hideBranchFilter: true,
                 hidGlobalButton: false,
                 showStatus:true,
-                btn_name: 'Edit',
+                btn_name: 'Edit Employee',
                 btn_url:'/masters/employee/edit-employee'
               },
             }

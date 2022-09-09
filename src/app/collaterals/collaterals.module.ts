@@ -5,16 +5,27 @@ import { DemoNgZorroAntdModule } from '../ng-zorro-antd.module';
 
 import { CollateralsRoutingModule } from './collaterals-routing.module';
 import { CollateralsComponent } from './collaterals/collaterals.component';
+import { PickupComponent } from './pickup/pickup.component';
+import { DropComponent } from './drop/drop.component';
+import { ViewDeliveryComponent } from './view-delivery/view-delivery.component';
+import { SchedulePickupComponent } from './schedule-pickup/schedule-pickup.component';
+import { ScheduleDropComponent } from './schedule-drop/schedule-drop.component';
+import { VaultTransferComponent } from './vault-transfer/vault-transfer.component';
+import { CheckinComponent } from './checkin/checkin.component';
+import { AgmCoreModule } from '@agm/core';
+import { SharedModule } from '../shared/shared.module';
 
 
 @NgModule({
-  declarations: [CollateralsComponent],
+  declarations: [CollateralsComponent, PickupComponent, DropComponent, ViewDeliveryComponent, SchedulePickupComponent, ScheduleDropComponent, VaultTransferComponent, CheckinComponent],
   imports: [
     CommonModule,
     CollateralsRoutingModule,
     ReactiveFormsModule,
     FormsModule,
-    DemoNgZorroAntdModule
+    DemoNgZorroAntdModule,
+    SharedModule,
+    AgmCoreModule
   ]
 })
 export class CollateralsModule { }

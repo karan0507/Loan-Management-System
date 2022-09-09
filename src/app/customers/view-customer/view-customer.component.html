@@ -68,7 +68,7 @@
                 <div class="row mb-3">
 
                     <div class="col-md-6">
-                        <nz-card class="bg-light-gray">
+                        <nz-card class="border">
                             <div class="d-flex">
                                 <div class="d-flex flex-nowrap justify-content-between">
                                     <i nz-icon nzType="user" nzTheme="outline" class="me-2 font-size-20"></i>
@@ -174,7 +174,7 @@
                     <div class="col-md-6">
                         <div class="row mb-3">
                             <div class="col-md-4" *ngFor="let item of dashboardCardData; let i = index">
-                                <nz-card class="bg-light-gray h-100">
+                                <nz-card class="border h-100">
 
                                     <div class="d-flex justify-content-between align-items-center ">
                                         <h6 class="font-size-14 mb-0">
@@ -183,12 +183,12 @@
                                             nzType="info-circle" nzTheme="outline"></i> -->
                                     </div>
                                     <h3 class="font-weight-semibold font-size-30 mt-3">
-                                        {{item?.value}}
+                                       <img [src]="item?.src" alt=""> {{item?.value}}
                                     </h3>
                                 </nz-card>
                             </div>
                         </div>
-                        <nz-card class="bg-light-gray">
+                        <nz-card class="border">
                             <div class="d-flex">
                                 <label class="text-muted font-size-20">
                                     Utilized/ Total Eligible</label> <i nz-icon class="align-self-center ml-3"
