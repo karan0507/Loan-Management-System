@@ -70,7 +70,7 @@ export const ROUTES: SideNavInterface[] = [
         title: 'Customer',
         iconType: 'nzIcon',
         iconTheme: 'outline',
-        icon: 'file-text',
+        icon: 'team',
         submenu: []
     },
     {
@@ -176,7 +176,7 @@ export const ROUTES: SideNavInterface[] = [
         title: 'Barcode',
         iconType: 'nzIcon',
         iconTheme: 'outline',
-        icon: 'picture',
+        icon: 'qrcode',
         submenu: []
     },
     {
@@ -184,14 +184,14 @@ export const ROUTES: SideNavInterface[] = [
         title: 'Collaterals',
         iconType: 'nzIcon',
         iconTheme: 'outline',
-        icon: 'file-text',
+        icon: 'node-index',
         submenu: [
             {
                 path: 'collaterals/collaterals',
                 title: 'Collaterals',
                 iconType: 'nzIcon',
                 iconTheme: 'outline',
-                icon: 'file-text',
+                icon: '',
                 submenu: []
             },
             {
@@ -199,7 +199,7 @@ export const ROUTES: SideNavInterface[] = [
                 title: 'Pickup',
                 iconType: 'nzIcon',
                 iconTheme: 'outline',
-                icon: 'file-text',
+                icon: '',
                 submenu: []
             },
             {
@@ -207,7 +207,7 @@ export const ROUTES: SideNavInterface[] = [
                 title: 'Collateral Check-in',
                 iconType: 'nzIcon',
                 iconTheme: 'outline',
-                icon: 'file-text',
+                icon: '',
                 submenu: []
             },
             {
@@ -215,7 +215,7 @@ export const ROUTES: SideNavInterface[] = [
                 title: 'Vault Transfer',
                 iconType: 'nzIcon',
                 iconTheme: 'outline',
-                icon: 'file-text',
+                icon: '',
                 submenu: []
             },
             {
@@ -223,7 +223,7 @@ export const ROUTES: SideNavInterface[] = [
                 title: 'Drop',
                 iconType: 'nzIcon',
                 iconTheme: 'outline',
-                icon: 'file-text',
+                icon: '',
                 submenu: []
             },]
     },
