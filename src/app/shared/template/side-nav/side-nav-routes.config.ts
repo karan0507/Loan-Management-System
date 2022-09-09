@@ -120,6 +120,22 @@ export const ROUTES: SideNavInterface[] = [
                 iconTheme: '',
                 submenu: []
             },
+            { 
+                path: 'lms/transaction',
+                title: 'Transaction', 
+                iconType: '', 
+                icon: '',
+                iconTheme: '',
+                submenu: [] 
+            },
+            { 
+                path: 'lms/lms-calculation',
+                title: 'LMS Calculation', 
+                iconType: '', 
+                icon: '',
+                iconTheme: '',
+                submenu: [] 
+            },
         ]
     },
     {

@@ -13,12 +13,7 @@
                 </button>
             </div>
             <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
-                <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" ></nz-range-picker>
-                <nz-select  class="mb-xl-0 mb-2" style="min-width: 10rem;" nzAllowClear
-                    nzPlaceHolder="Filter By Payment Status">
-                    <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
-                    <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
-                </nz-select>
+                <nz-range-picker class="mb-xl-0 mb-2" style="min-width: 10rem;" ></nz-range-picker>
             </div>
         </div>
 
@@ -28,58 +23,29 @@
             <thead>
                 <tr>
                     <th nzWidth="5rem">Sr no.</th>
-                    <th>User Details</th>
-                    <th>Transaction Type</th>
-                    <th>Payment Method</th>
-                    <th>Date & Time</th>
+                    <th>Transaction Date</th>
+                    <th>Type</th>
                     <th>Amount</th>
-                    <th>Status</th>
-                    <th nzWidth="5rem" nzRight>Action</th>
+                    <th>Transaction ID</th>
+                    <th>Loan ID</th>
+                    <th>Remarks</th>
+                    <th>Cheque no</th>
+                    <th>Balance</th>
+                    <th>Value Date</th>
                 </tr>
             </thead>
             <tbody>
                 <tr *ngFor="let data of tableData; index as i">
-                    <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
-                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                    <!-- <td *ngIf="page === 1">{{i+1}}</td>
-                    <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                    <td>{{ data.name ? data.name : '-' }}</td>
-                    <td>{{ data.name ? data.name : '-' }}</td>
-                    <td>{{ data.product_master ? data.product_master.name : '-' }}</td>
-                    <td>{{ data.fees_type >= 0 ? data.fees_type : '-' }}</td>
-                    <td>{{ data.is_active ? 'Active' : 'Inactive'  }}</td>
-                    <td>{{ data.is_draft ? 'Draft' : 'Complete'  }}</td>
-                    <td>{{ data.activation_date | date: "mediumDate" }}</td>
-                    <td nzRight>
-                        <div>
-                            <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
-                                [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown">
-                                <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                            </a>
-                            <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                <ul nz-menu>    
-                                    <li nz-menu-item>
-                                        <span class="m-l-5">View</span>
-                                    </li>
-                                    <li nz-menu-item>
-                                        <span class="m-l-5">Edit</span>
-                                    </li>
-                                    <li nz-menu-item>
-                                        <span class="m-l-5">Active</span>
-                                    </li>
-                                    <li nz-menu-item>
-                                        <span class="m-l-5">Inactive</span>
-                                    </li>
-                                    <li nz-menu-item>
-                                        <span class="m-l-5">Approve/ Reject Loan</span>
-                                    </li>
-                                    <li nz-menu-item>
-                                        <span class="m-l-5">Change Loan Details</span>
-                                    </li>
-                                </ul>
-                            </nz-dropdown-menu>
-                        </div>
-                    </td>
+                    <td>1</td>
+                    <td>May 18, 2022, 12:45:51 PM</td>
+                    <td>DR</td>
+                    <td>₹ 500.00</td>
+                    <td>16516641</td>
+                    <td>L-00001</td>
+                    <td>UPI/054151/ICICI</td>
+                    <td>-</td>
+                    <td>₹ 50000.00</td>
+                    <td>02-02-2020</td>
                 </tr>
             </tbody>
         </nz-table>
