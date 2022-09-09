@@ -39,7 +39,6 @@ export class AddVaultComponent implements OnInit {
       branch_lender_value:[null, [Validators.required]],
       AuthorizedPersonMobile: ['',  [!this.isEditMode? Validators.required: Validators.nullValidator]],
       AuthorizedPersonName: ['',  [!this.isEditMode? Validators.required: Validators.nullValidator]],
-      vaultCode: [{value: '', disabled: true}],
       status: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]]
     });
 
@@ -106,14 +105,14 @@ export class AddVaultComponent implements OnInit {
       if (res?.success) {
         const data = res?.data;
         this.addVaultForm.get('vaultName').setValue(data.vault_name);
-        // this.addVaultForm.get('addressLine1').setValue(data.address_line_1);
-        // this.addVaultForm.get('addressLine2').setValue(data.address_line_2);
-        // this.addVaultForm.get('city').setValue(data.city);
-        // this.addVaultForm.get('state').setValue(data.state);
-        // this.addVaultForm.get('pinCode').setValue(data.pincode);
-        // this.addVaultForm.get('assignBranch').setValue(data.branches_assigned[0]);
-        // this.addVaultForm.get('status').setValue(data.status);
-        this.addVaultForm.get('vaultCode').setValue(data.vault_code);
+        this.addVaultForm.get('addressLine1').setValue(data.address_line_1);
+        this.addVaultForm.get('addressLine2').setValue(data.address_line_2);
+        this.addVaultForm.get('city').setValue(data.city);
+        this.addVaultForm.get('state').setValue(data.state);
+        this.addVaultForm.get('pinCode').setValue(data.pincode);
+        this.addVaultForm.get('assignBranch').setValue(data.branches_assigned[0]);
+        this.addVaultForm.get('AuthorizedPersonMobile').setValue(data.authorized_person.mobile);
+        this.addVaultForm.get('AuthorizedPersonName').setValue(data.authorized_person.name);
       } else {
         this.message.error(res?.message);
       }
