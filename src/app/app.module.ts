@@ -43,7 +43,6 @@ registerLocaleData(en);
         NgxPermissionsModule.forRoot(),
         AgmCoreModule.forRoot({
             apiKey: '',
-            libraries: ['drawing']
         })
     ],
     providers: [
