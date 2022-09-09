@@ -11,16 +11,6 @@
       </nz-form-control>
     </nz-form-item>
 
-    <!-- Vault Code -->
-    <nz-form-item class="col-lg-6" *ngIf="isEditMode">
-      <nz-form-label [nzSpan]="9" nzRequired class="text-left">Vault Code</nz-form-label>
-      <nz-form-control [nzSpan]="14">
-        <input nz-input formControlName="vaultCode" />
-
-      </nz-form-control>
-    </nz-form-item>
-
-    <ng-container *ngIf="!isEditMode">
       <!-- Address 1 -->
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Address Line 1</nz-form-label>
@@ -62,6 +52,9 @@
             (nzFocus)="getStates()">
             <nz-option *ngFor="let item of states" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
           </nz-select>
+          <ng-template #stateErrorTpl let-control>
+            <ng-container *ngIf="control.hasError('required')">Please select state!</ng-container>
+          </ng-template>
         </nz-form-control>
       </nz-form-item>
 
@@ -75,10 +68,6 @@
           </ng-template>
         </nz-form-control>
       </nz-form-item>
-
-
-
-
 
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Select</nz-form-label>
@@ -146,8 +135,6 @@
           </ng-template>
         </nz-form-control>
       </nz-form-item>
-
-    </ng-container>
 
     <!-- branch -->
     <!-- <nz-form-item class="col-lg-6">
