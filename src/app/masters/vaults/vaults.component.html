@@ -47,8 +47,8 @@
     <thead>
         <tr>
             <th nzWidth="5rem">Sr no.</th>
-            <th>Vault ID</th>
             <th>Vault Name</th>
+            <th>Vault ID</th>
             <th>City/State</th>
             <th>Pincode</th>
             <th>Authorized Person</th>
@@ -65,8 +65,8 @@
             <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
             <!-- <td *ngIf="page === 1">{{i+1}}</td>
             <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-            <td>{{vaults.vault_code}}</td>
             <td>{{vaults.vault_name}}</td>
+            <td>{{vaults.vault_code}}</td>
             <td>{{vaults.city_state}}</td>
             <td>{{vaults.pincode}}</td>
             <td>{{vaults.authorized_person?.authorized_person_name}}/{{vaults.authorized_person?.authorized_person_number}}</td>

@@ -159,10 +159,13 @@
                     [(ngModel)]="searchValue" />
             </nz-input-group>
             <nz-card>
-                <div>
+                <div *ngIf="countDataList.length>0">
                     <nz-tag *ngFor="let pincode of countDataList" [nzColor]="'#66A5AE33'" style="min-width: 7rem;"
                         class="text-dark font-size-14 text-center">
                         {{pincode}}</nz-tag>
+                </div>
+                <div *ngIf="countDataList.length==0">
+                    No Pincode Assigned!
                 </div>
             </nz-card>
         </ng-container>
