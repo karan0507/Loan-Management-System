@@ -40,8 +40,8 @@
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
-                        <th>Scheme ID</th>
                         <th>Scheme name</th>
+                        <th>Scheme ID</th>
                         <th>Scheme Details</th>
                         <th>Activate Date</th>
                         <th>Deactivate Date</th>
@@ -57,8 +57,9 @@
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                         <!-- <td *ngIf="page === 1">{{i+1}}</td>
                 <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                        <td>{{ data.loan_scheme_code ? data.loan_scheme_code : '-' }}</td>
-                        <td>{{ data.scheme_name ? data.scheme_name : '-' }}</td>
+                <td> <a [routerLink]="['/masters/scheme/view-scheme']" [queryParams]="{id: data.id}"> {{ data.scheme_name ? data.scheme_name : '-' }}</a>
+                   </td>
+                <td>{{ data.loan_scheme_code ? data.loan_scheme_code : '-' }}</td>
                         <td>
                             <div *ngFor="let schemeDetail of data.loan_schemes">{{schemeDetail.minimum_day+' - '+ schemeDetail.maximum_day+' : '+ schemeDetail.interest_rate_monthly+'% P.M ('+schemeDetail.interest_rate_yearly+'% P.A)'}}</div>
                         </td>

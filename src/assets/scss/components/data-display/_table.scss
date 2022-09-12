@@ -29,6 +29,7 @@
                 color: $gray-dark;
                 font-weight: $font-weight-semibold;
                 background: $table-head-bg;
+                width: min-content !important;
             }
         }
     }
@@ -110,7 +111,7 @@
             border-bottom: 1px solid $table-border;
 
             @include screen-mobile {
-                white-space: nowrap;
+                white-space: pre-wrap;
             }
 
             &.ant-table-column-sort {

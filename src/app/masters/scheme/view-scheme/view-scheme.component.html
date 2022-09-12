@@ -82,9 +82,12 @@
                 </ng-template>
             </nz-page-header>
             <nz-card class="card-bg-light">
-                <div >
+                <div *ngIf="details?.lenders_assigned.length>0">
                         <nz-tag *ngFor="let lender of details?.lenders_assigned" [nzColor]="'#66A5AE33'" style="min-width: 7rem;" class="text-dark font-size-14 text-center">
                             {{lender?.lender}}</nz-tag>
+                </div>
+                <div *ngIf="details?.lenders_assigned.length==0">
+                    No Lender Assigned!
                 </div>
             </nz-card>
         </div>

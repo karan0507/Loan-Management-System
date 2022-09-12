@@ -8,7 +8,11 @@ const routes: Routes = [
     component: BarcodesComponent,
     data: {
       title: 'Barcode',
-      parent: 'Barcode'
+      parent: 'Barcode',
+      globalCommonData:{
+        hideBranchFilter : false,
+        hidGlobalButton : true,
+        },
     }
   }
 ];

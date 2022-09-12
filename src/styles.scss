@@ -231,10 +231,19 @@ rotateimg180 {
     border-radius: 10px !important;
 }
 
-.ant-table-tbody>tr>td>.ant-table-wrapper:only-child .ant-table{
+.ant-table-tbody>tr>td>.ant-table-wrapper:only-child .ant-table {
     margin-left: -16px;
-  }
-  
+}
+
+.ant-table-thead>tr>th {
+    overflow-wrap: initial;
+}
+
+.ant-table-tbody>tr>td,
+.ant-table-thead>tr>th {
+    overflow-wrap: initial;
+}
+
 .cursor_pointer {
     cursor: pointer !important;
 }
@@ -244,7 +253,7 @@ rotateimg180 {
 
 }
 
-.nz-list-item{
+.nz-list-item {
     border: 0% !important;
 }
 

@@ -38,15 +38,16 @@
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
-                        <th>Branch Code</th>
                         <th>Branch Name</th>
-                        <th>City/State</th>
+                        <th>Branch Code</th>
+                        <th>City</th>
                         <!-- <th>Address</th> -->
                         <th>Pincodes Assigned</th>
                         <th>Active Employees</th>
                         <th>Active Distributors</th>
                         <th>Active Customers</th>
                         <th>Active Loans</th>
+                        <th>Vaults</th>
                         <th>Created At/By</th>
                         <th>Status</th>
                         <th nzWidth="5rem" nzRight>Action</th>
@@ -58,18 +59,36 @@
                     <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
                         <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                        <td>
+                            <a [routerLink]="['/masters/branches/view-branch']" [queryParams]="{id: branch.id}">
+                                {{branch.branch_name}}
+                            </a>
+                        </td>
                         <td>{{branch.branch_code}}</td>
-                        <td>{{branch.branch_name}}</td>
-                        <td>{{branch.city_state}}</td>
+
+                        <td>{{branch.city}}</td>
                         <!-- <td>{{branch?.address}}</td> -->
-                        <td [ngClass]="branch.pincodes_assigned?.length > 0 ? 'cursor_pointer' : ''" (click)="branch.pincodes_assigned?.length? openCountModal(true, i): ''">{{branch.pincodes_assigned ? branch.pincodes_assigned?.length : '0'}}</td>
-                        <td [ngClass]="branch.employees_assigned?.length > 0 ? 'cursor_pointer' : ''" (click)="branch.employees_assigned?.length? openCountModal(false,i,'employee'): ''">{{branch.employees_assigned ?
+                        <td [ngClass]="branch.pincodes_assigned?.length > 0 ? 'cursor_pointer' : ''"
+                            (click)="branch.pincodes_assigned?.length? openCountModal(true, i): ''">
+                            {{branch.pincodes_assigned ? branch.pincodes_assigned?.length : '0'}}</td>
+                        <td [ngClass]="branch.employees_assigned?.length > 0 ? 'cursor_pointer' : ''"
+                            (click)="branch.employees_assigned?.length? openCountModal(false,i,'employee'): ''">
+                            {{branch.employees_assigned ?
                             branch.employees_assigned?.length : '0'}}</td>
-                        <td [ngClass]="branch.distibutors_assigned?.length > 0 ? 'cursor_pointer' : ''" (click)="branch.distibutors_assigned?.length? openCountModal(false,i,'distributor'): ''">{{branch.distibutors_assigned ? branch.distibutors_assigned?.length :
+                        <td [ngClass]="branch.distibutors_assigned?.length > 0 ? 'cursor_pointer' : ''"
+                            (click)="branch.distibutors_assigned?.length? openCountModal(false,i,'distributor'): ''">
+                            {{branch.distibutors_assigned ? branch.distibutors_assigned?.length :
                             '0'}}</td>
-                        <td [ngClass]="branch.customers_assigned?.length > 0 ? 'cursor_pointer' : ''" (click)="branch.customers_assigned?.length? openCountModal(false,i,'customer'): ''">{{branch.customers_assigned ? branch.customers_assigned?.length :
+                        <td [ngClass]="branch.customers_assigned?.length > 0 ? 'cursor_pointer' : ''"
+                            (click)="branch.customers_assigned?.length? openCountModal(false,i,'customer'): ''">
+                            {{branch.customers_assigned ? branch.customers_assigned?.length :
                             '0'}}</td>
-                        <td [ngClass]="branch.loans_assigned?.length > 0 ? 'cursor_pointer' : ''" (click)="branch.loans_assigned?.length? openCountModal(false,i,'loan'): ''">{{branch.loans_assigned ? branch.loans_assigned?.length : '0'}}</td>
+                        <td [ngClass]="branch.loans_assigned?.length > 0 ? 'cursor_pointer' : ''"
+                            (click)="branch.loans_assigned?.length? openCountModal(false,i,'loan'): ''">
+                            {{branch.loans_assigned ? branch.loans_assigned?.length : '0'}}</td>
+                        <td [ngClass]="branch.loans_assigned?.length > 0 ? 'cursor_pointer' : ''"
+                            (click)="branch.loans_assigned?.length? openCountModal(false,i,'vault'): ''">
+                            {{branch.loans_assigned ? branch.loans_assigned?.length : '0'}}</td>
                         <td>{{branch.created_at | date: short}} <br> {{branch.created_by?.name ? '/ ' +
                             branch.created_by?.name : ''}}</td>
                         <td>{{branch.status}}</td>
@@ -82,9 +101,9 @@
                                     <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                    <ul nz-menu> 
+                                    <ul nz-menu>
                                         <li nz-menu-item [routerLink]="['/masters/branches/view-branch']"
-                                        [queryParams]="{id: branch.id}">
+                                            [queryParams]="{id: branch.id}">
                                             <span class="m-l-5">View</span>
                                         </li>
                                         <li nz-menu-item [routerLink]="['/masters/branches/edit-branch']"
@@ -144,19 +163,21 @@
                     [(ngModel)]="searchValue" />
             </nz-input-group>
             <nz-card>
-                <div>
-                    <nz-tag *ngFor="let pincode of countDataList" [nzColor]="'#66A5AE33'" style="min-width: 7rem;" class="text-dark font-size-14 text-center">
+                <div *ngIf="countDataList.length>0">
+                    <nz-tag *ngFor="let pincode of countDataList" [nzColor]="'#66A5AE33'" style="min-width: 7rem;"
+                        class="text-dark font-size-14 text-center">
                         {{pincode}}</nz-tag>
+                </div>
+                <div *ngIf="countDataList.length==0">
+                    No Pincode Assigned!
                 </div>
             </nz-card>
         </ng-container>
         <!-- for tables  -->
         <ng-container *ngIf="!isPincodeModal">
             <nz-card>
-                <nz-table #columnTable [nzData]="countDataList"
-                    [nzTotal]="total_count"
-                    [nzShowTotal]="total_count" [nzShowSizeChanger]="true" [nzFrontPagination]="false"
-                    [nzPageIndex]="1" [nzPageSize]="10">
+                <nz-table #columnTable [nzData]="countDataList" [nzTotal]="total_count" [nzShowTotal]="total_count"
+                    [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="1" [nzPageSize]="10">
                     <!-- Employee Table  -->
                     <ng-container *ngIf="countTables.employeeTable">
                         <thead>
@@ -217,7 +238,22 @@
                             </tr>
                         </tbody>
                     </ng-container>
-                    
+                    <!-- vault Table  -->
+                    <ng-container *ngIf="countTables.vaultTable">
+                        <thead>
+                            <tr>
+                                <th nzWidth="5rem">Sr no.</th>
+                                <th>Vault ID</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let data of countDataList; index as i">
+                                <td nzWidth="5rem">{{i+1}}</td>
+                                <td>{{data.loan_unique_id}}</td>
+                            </tr>
+                        </tbody>
+                    </ng-container>
+
                 </nz-table>
             </nz-card>
         </ng-container>
