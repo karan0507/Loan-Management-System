@@ -187,6 +187,7 @@ export class BranchesComponent implements OnInit {
     distributorTable: false,
     customerTable: false,
     loanTable: false,
+    vaultTable: false,
   };
   openCountModal(isPincodeModal:boolean, index, countTable:string){
     this.isCountModalOpen=true;
@@ -212,6 +213,10 @@ export class BranchesComponent implements OnInit {
           break;
         case 'loan': this.countTables.loanTable=true;
         this.countModalTitle="Active Loans"
+        this.countDataList=this.branchList[index].loans_assigned;
+          break;
+        case 'vault': this.countTables.vaultTable=true;
+        this.countModalTitle="Vaults"
         this.countDataList=this.branchList[index].loans_assigned;
           break;
       
