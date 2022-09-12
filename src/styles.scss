@@ -234,6 +234,10 @@ rotateimg180 {
 .ant-table-tbody>tr>td>.ant-table-wrapper:only-child .ant-table{
     margin-left: -16px;
   }
+
+  .ant-table-thead>tr>th {
+    overflow-wrap: initial;
+}
   
 .cursor_pointer {
     cursor: pointer !important;

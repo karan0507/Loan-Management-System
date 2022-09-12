@@ -53,9 +53,9 @@
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
+                        <th>Employee Name</th>
                         <th>Employee Code</th>
                         <th>Branch</th>
-                        <th>Employee Name</th>
                         <th>Mobile No.</th>
                         <th>Email-ID</th>
                         <th>Work Role</th>
@@ -70,11 +70,14 @@
                         <!-- <td nzWidth="5rem">{{i+1}}</td> -->
                         <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                        <td>
+                            <a routerLink="/masters/employee/view-employee"
+                            [queryParams]="{id: employee.id}">{{employee.first_name}}</a>
+                           </td>
                         <td>{{employee.employee_code}}</td>
                         <td class="pointer" (click)="employee.branches_assigned?.length? openCountModal(i): ''">
                             {{employee.branches_assigned ? employee.branches_assigned?.length : '0'}}
                         </td>
-                        <td>{{employee.first_name}}</td>
                         <td>+91 {{employee.mobile}}</td>
                         <td>{{employee.email}}</td>
                         <td>{{employee.role?.role}}</td>
