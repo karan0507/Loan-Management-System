@@ -40,8 +40,8 @@
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
-                        <th>Firm Code</th>
                         <th>Firm Name</th>
+                        <th>Firm Code</th>
                         <th>Branch name</th>
                         <th>City/State</th>
                         <th>Pincode</th>
@@ -58,10 +58,12 @@
                     <tr *ngFor="let data of distributorsList; index as i">
                         <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                        <td>
+                            <a [routerLink]="['view-distributor']" [queryParams]="{id:data.id}">
+                                {{ data.firm_name ? data.firm_name : '-' }} </a> </td>
                         <td>{{data?.firm_code}}</td>
-                        <td>{{ data.firm_name ? data.firm_name : '-' }}</td>
                         <td>{{ data.branch_assigned ? data.branch_assigned : '-' }}</td>
-                        <td>{{data?.city_state ? data?.city_state : '-'}}</td>
+                        <td>{{data?.city ? data?.city : '-'}}</td>
                         <td>{{data?.pincode ? data?.pincode : '-'}}</td>
                         <td>
                             <div [ngClass]="data?.loans_pending?.length > 0 ? 'pointer' : ''"
@@ -122,23 +124,8 @@
                                             <span class="font-size-12 ml-2">Active</span>
                                         </li>
                                         <!-- <li nz-menu-item>
-                                        <li nz-menu-item>
                                             <span class="m-l-5">Assign Bar Code - List</span>
-                                        </li>
-                                    </ul>
-                                </nz-dropdown-menu>
-                            </div>
-                        </td>
-                    </tr>
-                </tbody>
-            </nz-table>                        <span class="m-l-5">Firm Verification</span>
-                                </li>
-                                <li nz-menu-item (click)="isModalOpen = true; isAuthorizeUser = true">
-                                    <span class="m-l-5">Authorize User</span>
-                                </li> -->
-                                        <li nz-menu-item>
-                                            <span class="m-l-5">Assign Bar Code - List</span>
-                                        </li>
+                                        </li> -->
                                     </ul>
                                 </nz-dropdown-menu>
                             </div>
