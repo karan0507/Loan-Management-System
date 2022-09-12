@@ -40,8 +40,8 @@
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
-                        <th>Lender ID</th>
                         <th>Lender Name</th>
+                        <th>Lender ID</th>
                         <th>Parent Lender</th>
                         <th>Created At</th>
                         <th>NBFC Line Given</th>
@@ -59,8 +59,10 @@
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                         <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
+                        <td>
+                            <a routerLink="/lenders/child-lenders/view-lender"
+                            [queryParams]="{id: lender.id}">{{lender.display_name}}</a></td>
                         <td>{{lender.lender_code}}</td>
-                        <td>{{lender.display_name}}</td>
                         <td>{{lender.lender_parent}}</td>
                         <td>{{lender.created_at | date: "medium"}} </td>
                         <td>{{lender.nbfc_line_given}}</td>
@@ -93,7 +95,7 @@
                                         <li nz-menu-item (click)="isUpdateLineModalOpen=true">
                                             <span class="m-l-5">Update Line</span>
                                         </li>
-                                        <li nz-menu-item (click)="isUpdateAmountModalOpen=true"> 
+                                        <li nz-menu-item (click)="isUpdateAmountModalOpen=true">
                                             <span class="m-l-5">Update Amount Received</span>
                                         </li>
                                     </ul>
@@ -131,8 +133,8 @@
         </section>
     </nz-modal>
 
-    <nz-modal [(nzVisible)]="isUpdateLineModalOpen" [nzTitle]="modalTitle" [nzContent]="modalContent" [nzFooter]="modalFooter"
-        (nzOnCancel)="this.isUpdateLineModalOpen=false" [nzClosable]="true">
+    <nz-modal [(nzVisible)]="isUpdateLineModalOpen" [nzTitle]="modalTitle" [nzContent]="modalContent"
+        [nzFooter]="modalFooter" (nzOnCancel)="this.isUpdateLineModalOpen=false" [nzClosable]="true">
 
         <ng-template #modalTitle>Update Line</ng-template>
         <ng-template #modalContent>
@@ -197,10 +199,11 @@
 
     </nz-modal>
 
-    <nz-modal [(nzVisible)]="isUpdateAmountModalOpen" nzTitle="Update Amount Received" [nzContent]="modalUpdateAmountContent" [nzFooter]="modalUpdateAmountFooter"
+    <nz-modal [(nzVisible)]="isUpdateAmountModalOpen" nzTitle="Update Amount Received"
+        [nzContent]="modalUpdateAmountContent" [nzFooter]="modalUpdateAmountFooter"
         (nzOnCancel)="this.isUpdateAmountModalOpen=false" [nzClosable]="true">
 
-        <ng-template #modalUpdateAmountContent> 
+        <ng-template #modalUpdateAmountContent>
             <nz-form-item>
                 <nz-form-label [nzSpan]="24" class=" text-left">Date</nz-form-label>
                 <nz-form-control [nzSpan]="24" nzHasFeedback>
@@ -212,7 +215,8 @@
                 </nz-form-control>
                 <nz-form-label [nzSpan]="24" class=" text-left">Transaction Reference Number</nz-form-label>
                 <nz-form-control [nzSpan]="24" nzHasFeedback>
-                    <input type="text" nz-input formControlName="newValue" placeholder="Enter Transaction Reference Number" />
+                    <input type="text" nz-input formControlName="newValue"
+                        placeholder="Enter Transaction Reference Number" />
                 </nz-form-control>
             </nz-form-item>
         </ng-template>

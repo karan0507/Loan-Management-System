@@ -34,6 +34,7 @@ export class EmployeesComponent implements OnInit {
   isOkLoading: boolean = false;
   switchValue: boolean = false;
   isCountModalOpen: boolean = false;
+  isRoleModalOpen:boolean=false;
 
   // loader
   api_call_loader = {
@@ -249,4 +250,12 @@ export class EmployeesComponent implements OnInit {
     this.isCountModalOpen=true;
       this.countDataList=this.employeesList[index].branches_assigned;
   }
+
+  rolesDataList:any[];
+  openRoleModal(index){
+    this.isRoleModalOpen=true;
+      // this.rolesDataList=this.employeesList[index].branches_assigned;
+  }
+
+  
 }

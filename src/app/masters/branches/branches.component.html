@@ -65,7 +65,7 @@
                         </td>
                         <td>{{branch.branch_code}}</td>
 
-                        <td>{{branch.city_state}}</td>
+                        <td>{{branch.city}}</td>
                         <!-- <td>{{branch?.address}}</td> -->
                         <td [ngClass]="branch.pincodes_assigned?.length > 0 ? 'cursor_pointer' : ''"
                             (click)="branch.pincodes_assigned?.length? openCountModal(true, i): ''">
@@ -159,10 +159,13 @@
                     [(ngModel)]="searchValue" />
             </nz-input-group>
             <nz-card>
-                <div>
+                <div *ngIf="countDataList.length>0">
                     <nz-tag *ngFor="let pincode of countDataList" [nzColor]="'#66A5AE33'" style="min-width: 7rem;"
                         class="text-dark font-size-14 text-center">
                         {{pincode}}</nz-tag>
+                </div>
+                <div *ngIf="countDataList.length==0">
+                    No Pincode Assigned!
                 </div>
             </nz-card>
         </ng-container>
