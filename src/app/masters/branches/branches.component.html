@@ -65,7 +65,7 @@
                         </td>
                         <td>{{branch.branch_code}}</td>
 
-                        <td>{{branch.city_state}}</td>
+                        <td>{{branch.city}}</td>
                         <!-- <td>{{branch?.address}}</td> -->
                         <td [ngClass]="branch.pincodes_assigned?.length > 0 ? 'cursor_pointer' : ''"
                             (click)="branch.pincodes_assigned?.length? openCountModal(true, i): ''">

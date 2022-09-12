@@ -80,8 +80,10 @@
                         </td>
                         <td>+91 {{employee.mobile}}</td>
                         <td>{{employee.email}}</td>
-                        <td><span nz-icon nzType="info-circle" class="cursor-pointer" (click)="openRoleModal()" nzTheme="outline"></span>
-                            {{employee.role?.role}}</td>
+                        <td>
+                            {{employee.role?.role}}
+                            <span nz-icon nzType="info-circle" class="cursor-pointer" (click)="openRoleModal()" nzTheme="outline"></span>
+                        </td>
                         <td>{{employee.designation?.designation}}</td>
 
                         <td>{{employee.created_at | date: 'medium'}} <br> {{employee?.created_by?.name ? '/ ' +
