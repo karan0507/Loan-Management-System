@@ -71,7 +71,7 @@
             <td>{{vaults.vault_code}}</td>
             <td>{{vaults.city}}</td>
             <td>{{vaults.pincode}}</td>
-            <td>{{vaults.authorized_person?.authorized_person_name}}/{{vaults.authorized_person?.authorized_person_number}}</td>
+            <td>{{vaults.authorized_person?.authorized_person_name}} <br> {{vaults.authorized_person?.authorized_person_number ? '/ ' + vaults.authorized_person?.authorized_person_number : '-'}}</td>
             <td>{{vaults.branch}}</td>
             <td>{{vaults.lender}}</td>
             <td>{{vaults.created_at | date: "medium"}} <br> {{vaults.created_by ? '/ ' + vaults.created_by : ''}}</td>
