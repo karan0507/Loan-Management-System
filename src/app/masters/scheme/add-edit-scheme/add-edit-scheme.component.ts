@@ -30,10 +30,10 @@ export class AddEditSchemeComponent implements OnInit {
   createScheme():FormGroup{
 
     return this.fb.group({
-      min_days:  [null, [Validators.required]],
-      max_days:  [null, [Validators.required]],
+      min_values:  [null, [Validators.required]],
+      max_values:  [null, [Validators.required]],
       rate_of_interest:  [null, [Validators.required]],
-      min_gold_weight:  [null, [Validators.required]],
+      compoundedBy:  [null, [Validators.required]],
     })
   }
 

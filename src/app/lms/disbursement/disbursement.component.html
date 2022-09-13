@@ -1,4 +1,9 @@
 <section>
+    <nz-radio-group class="mb-2" [(ngModel)]="status">
+        <label nz-radio-button nzValue="pending"><span>Pending</span></label>
+        <label nz-radio-button nzValue="approved"><span>Approved</span></label>
+        <label nz-radio-button nzValue="reject"><span>Reject</span></label>
+    </nz-radio-group>
     <nz-card>
         <div class="row mb-3">
             <div class="col-xl-4  mb-xl-0 mb-2 d-flex">
@@ -14,8 +19,7 @@
             </div>
             <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
                 <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" ></nz-range-picker>
-                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;"  [(ngModel)]="status"
-                    nzPlaceHolder="Filter By Payment Status">
+                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Payment Status">
                     <nz-option [nzValue]="'approve'" nzLabel="Approved"></nz-option>
                     <nz-option [nzValue]="'pending'" nzLabel="Pending"></nz-option>
                     <nz-option [nzValue]="'reject'" nzLabel="Reject"></nz-option>

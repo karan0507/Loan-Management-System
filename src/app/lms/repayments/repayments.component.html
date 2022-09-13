@@ -31,7 +31,7 @@
             <thead>
                 <tr>
                     <th nzWidth="5rem">Sr no.</th>
-                    <th>Cust Name</th>
+                    <th nzWidth="10rem" class="text-left">Cust Name</th>
                     <th>Loan ID</th>
                     <th>Firm Name</th>
                     <th>Principal Amount</th>
@@ -49,15 +49,15 @@
                     <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                     <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                    <td>{{ data.cust_name ? data.cust_name : '-' }}</td>
+                    <td nzWidth="10rem" class="text-left">{{ data.cust_name ? data.cust_name : '-' }}</td>
                     <td>{{ data.loan_id ? data.loan_id : '-' }}</td>
                     <td>{{ data.firmname ? data.firmname : '-' }}</td>
 
-                    <td>{{ data.principalamount ? data.principalamount : '-' }}</td>
-                    <td>{{ data.outstanding_amount ? data.outstanding_amount : '-' }}</td>
+                    <td>₹ {{data.principalamount ? global.amountFromatterFinction(data.principalamount) : '0'}}</td>
+                    <td>₹ {{data.outstanding_amount ? global.amountFromatterFinction(data.outstanding_amount) : '0'}}</td>
                     <!-- | date: "mediumDate" -->
                     <td>{{ data.due_date }}</td>
-                    <td>{{ data.amount_paid ? data.amount_paid : '-' }}</td>
+                    <td>₹ {{data.amount_paid ? global.amountFromatterFinction(data.amount_paid) : '0'}}</td>
                     <td>{{data?.branch_name ? data?.branch_name : 'Pune'}}</td>
                     <td>{{ data.pay_status ? data?.pay_status : '-'}}</td>
                     <td nzRight>

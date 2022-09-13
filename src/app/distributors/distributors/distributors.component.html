@@ -48,7 +48,7 @@
                         <th>#Loans</th>
                         <th>#Customers</th>
                         <th># Lenders</th>
-                        <th>Created On</th>
+                        <th nzWidth="10rem">Created On</th>
                         <th>Created By</th>
                         <th nzRight>Status</th>
                         <th nzRight>Action</th>
@@ -89,7 +89,7 @@
                                 {{data?.lenders_assigned?.length > 0  ? data?. lenders_assigned?.length : '-' }}
                             </div>
                         </td>
-                        <td>
+                        <td nzWidth="10rem">
                             {{data?.created_at ? (data?.created_at | date: 'medium') : ''}}
                         </td>
                         <td>{{data?.created_by?.name ? data?.created_by?.name : '-'}}</td>
