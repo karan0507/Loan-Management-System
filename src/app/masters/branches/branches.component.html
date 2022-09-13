@@ -69,10 +69,11 @@
 
                         <td>{{branch.city}}</td>
                         <!-- <td>{{branch?.address}}</td> -->
-                        <td [ngClass]="branch.pincodes_assigned?.length > 0 ? 'cursor_pointer' : ''"
+                        <td [ngClass]="branch.pincodes_assigned?.length > 0 ? 'cursor_pointer' : ''" 
                             (click)="branch.pincodes_assigned?.length? openCountModal(i): ''">
                             {{branch.pincodes_assigned ? branch.pincodes_assigned?.length : '0'}}</td>
-                        <td [ngClass]="branch.employees_assigned?.length > 0 ? 'cursor_pointer' : ''" 
+                        <td [ngClass]="branch.employees_assigned?.length > 0 ? 'cursor_pointer' : ''"
+                            [style.pointer-events]="branch.employees_assigned?.length>0? 'auto':'none'" 
                             (click)="branch.employees_assigned?.length? onRedirection(i,'employee'): ''">
                             {{branch.employees_assigned ?
                             branch.employees_assigned?.length : '-'}}</td>
