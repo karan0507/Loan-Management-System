@@ -76,7 +76,7 @@
                                 [queryParams]="{id: employee.id}">{{employee.first_name}}</a>
                         </td>
                         <td>{{employee.employee_code}}</td>
-                        <td class="pointer" (click)="employee.branches_assigned?.length? openCountModal(i): ''">
+                        <td class="pointer" [style.pointer-events]="employee.branches_assigned?.length>0? 'auto':'none'"  >
                             {{employee.branches_assigned ? employee.branches_assigned?.length : '0'}}
                         </td>
                         <td nzWidth="10rem" class="text-left">+91 {{employee.mobile}}</td>
