@@ -14,7 +14,7 @@
                         nzType="search"></i></button>
             </ng-template>
             <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
-            (click)="resetFilters()" class="mr-2">
+            (click)="resetFilters()" class="ml-2">
             <i nz-icon nzType="undo"></i>
         </button>
         </div>
@@ -52,8 +52,9 @@
                     <th>Total Loan Amount</th>
                     <th>Outstanding Amt</th>
                     <th>Branch Name</th>
-                    <th>Created At / By</th>
-                    <th>Status</th>
+                    <th nzWidth="10rem">Created On</th>
+                    <th>Created By</th>
+                    <th nzRight>Status</th>
                     <!-- <th>Remarks</th> -->
                     <th nzRight>Action</th>
                 </tr>
@@ -73,15 +74,15 @@
                         <td>{{data?.customer_code}}</td>
                         <td>{{data?.mobile_number}}    </td>
                         <td>
-                            <div [ngClass]="data?.loans?.length > 0 ? 'pointer' : ''"
-                                (click)="isCountModal = true; _currCountData = data?.loans; title = 'Loans'">
-                                {{data?.loans ? (data?.loans?.length) : '0' }}
+                            <!-- isCountModal = true; _currCountData = data?.loans; title = 'Loans' -->
+                            <div [ngClass]="data?.loans?.length > 0 ? 'pointer' : ''" [style.pointer-events]="data?.loans?.length > 0 ? 'auto' : 'none'" routerLink=" /lms/loans">
+                                {{data?.loans?.length > 0 ? (data?.loans?.length) : '-' }}
                             </div>
                         </td>
                         <td>
-                            <div [ngClass]="data?.distributor?.length > 0 ? 'pointer' : ''"
-                                (click)="isCountModal = true; _currCountData = data?.distributor; title = 'Distributors'">
-                                {{data?.distributor ? (data?.distributor?.length) : '0' }}
+                            <!-- (click)="isCountModal = true; _currCountData = data?.distributor; title = 'Distributors'" -->
+                            <div [ngClass]="data?.distributor?.length > 0 ? 'pointer' : ''" [style.pointer-events]="data?.distributor?.length > 0 ? 'auto' : 'none'" routerLink="/distributors">
+                                {{data?.distributor?.length > 0 ? (data?.distributor?.length) : '-' }}
                             </div>
                         </td>
                         <td>₹{{data?.total_loan_amount ? global.amountFromatterFinction(data?.total_loan_amount) : '0'}}
@@ -89,8 +90,9 @@
                         <td>₹{{ data?.outstanding_amount ? global.amountFromatterFinction(data?.outstanding_amount) :
                             '0' }}</td>
                             <td>{{data?.branch_name ? data?.branch_name : 'Wadi'}}</td>
-                        <td>{{ data?.created_at ? (data?.created_at | date: "medium") + (data?.created_by ?  ' ' + data?.created_by  : ' ') : '--' }}</td>
-                        <td>{{data?.is_active ? 'Active' : 'Inactive'}}</td>
+                        <td nzWidth="10rem">{{ data?.created_at ? (data?.created_at | date: "medium") : '--' }}</td>
+                        <td>{{(data?.created_by ?  ' ' + data?.created_by  : '-')}}</td>
+                        <td nzRight>{{data?.is_active ? 'Active' : 'Inactive'}}</td>
                         <td nzRight>
                             <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
                                 [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown">

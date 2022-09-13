@@ -34,7 +34,7 @@
             <nz-table #columnTable [nzLoading]="api_call_loader['listLoader']" [nzData]="branchList"
                 [nzTotal]="total_count" (nzQueryParams)="branchList[0] ? getBranchList($event) : null"
                 [nzShowTotal]="botTotalCount" [nzShowSizeChanger]="true" [nzFrontPagination]="false"
-                [nzPageIndex]="page" [nzPageSize]="globalPageSize" [nzScroll]="{ x: '', y: '50vh' }">
+                [nzPageIndex]="page" [nzPageSize]="globalPageSize" [nzScroll]="{ x: '1500px', y: '50vh' }">
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
