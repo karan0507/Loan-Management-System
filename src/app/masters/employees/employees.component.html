@@ -60,7 +60,8 @@
                         <th>Email-ID</th>
                         <th>Work Role</th>
                         <th>Designation</th>
-                        <th>Created At/By</th>
+                        <th>Created At</th>
+                        <th>Created By</th>
                         <th>Status</th>
                         <th nzRight>Action</th>
                     </tr>
@@ -82,12 +83,14 @@
                         <td>{{employee.email}}</td>
                         <td>
                             {{employee.role?.role}}
-                            <span nz-icon nzType="info-circle" class="cursor-pointer" (click)="openRoleModal()" nzTheme="outline"></span>
+                            <span nz-icon nzType="info-circle" class="cursor-pointer" (click)="openRoleModal()"
+                                nzTheme="outline"></span>
                         </td>
                         <td>{{employee.designation?.designation}}</td>
 
-                        <td>{{employee.created_at | date: 'medium'}} <br> {{employee?.created_by?.name ? '/ ' +
-                            employee?.created_by?.name : '' }}</td>
+                        <td>{{employee.created_at | date: 'medium'}}</td>
+
+                        <td>{{ employee.created_by?.name}}</td>
                         <td>{{employee.status}}</td>
                         <td nzRight>
                             <div>
@@ -224,10 +227,10 @@
                 </tbody>
             </nz-table>
         </nz-card>
-        </nz-modal>
+    </nz-modal>
 
-        <nz-modal [(nzVisible)]="isRoleModalOpen" nzClassName="titleContent" [nzTitle]="'Work Roles'"
-        [nzClosable]="true " (nzOnCancel)="this.isRoleModalOpen=false" [nzFooter]="null" [nzWidth]="1000">
+    <nz-modal [(nzVisible)]="isRoleModalOpen" nzClassName="titleContent" [nzTitle]="'Work Roles'" [nzClosable]="true "
+        (nzOnCancel)="this.isRoleModalOpen=false" [nzFooter]="null" [nzWidth]="1000">
         <!-- for tables  -->
         <nz-card>
             <!-- <nz-table #columnTable [nzData]="countDataList" [nzTotal]="total_count" [nzShowTotal]="total_count"

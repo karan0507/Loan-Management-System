@@ -49,6 +49,50 @@
                 </nz-card>
                 <nz-card>
                     <nz-table [nzData]="['']" [nzFrontPagination]="false" [nzShowSizeChanger]="false" class="p-0"
+                    [nzScroll]="{ x: '10px', y: '' }">
+                        <thead>
+                            <tr>
+                                <th>Min Value</th>
+                                <th>Max Value</th>
+                                <th>Rate of Interest</th>
+                                <th>Compound Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-bottom-0">
+                                <td>
+                                    <nz-form-control>
+                                        <input nz-input formControlName="scheme_name" 
+                                            placeholder="Scheme name" />
+                                    </nz-form-control>
+                                </td>
+                                <td>
+                                    <nz-form-control>
+                                        <!-- <input nz-input formControlName="scheme_name"  placeholder="Enter your scheme name"/> -->
+                                        <nz-date-picker formControlName="activate_date" nz-input></nz-date-picker>
+                                    </nz-form-control>
+                                </td>
+                                <td> 
+                                    <nz-form-control>
+                                        <!-- <input nz-input formControlName="scheme_name"  placeholder="Enter your scheme name"/> -->
+                                        <nz-date-picker formControlName="deactivate_date" nz-input></nz-date-picker>
+                                    </nz-form-control>
+                                </td>
+                                <td>
+                                    <nz-form-control>
+                                        <nz-select nzAllowClear nzPlaceHolder="Status" formControlName="status">
+                                            <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
+                                            <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
+                                        </nz-select>
+                                    </nz-form-control>
+                                </td>
+
+                            </tr>
+                        </tbody>
+                    </nz-table>
+                </nz-card>
+                <nz-card>
+                    <nz-table [nzData]="['']" [nzFrontPagination]="false" [nzShowSizeChanger]="false" class="p-0"
                         [nzFooter]="Footer" [nzScroll]="{ x: '10px', y: '' }">
                         <thead>
                             <tr>

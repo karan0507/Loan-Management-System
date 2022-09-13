@@ -46,7 +46,8 @@
                         <th>Activate Date</th>
                         <th>Deactivate Date</th>
                         <th># of Lenders</th>
-                        <th>Created At/BY</th>
+                        <th>Created At</th>
+                        <th>Created By</th>
                         <th>Status</th>
                         <th nzRight>Action</th>
                     </tr>
@@ -65,11 +66,11 @@
                         </td>
                         <td>{{ data.activate_date ? data?.activate_date : '-' }}</td>
                         <td>{{ data.deactivate_date ? data.deactivate_date : '-' }}</td>
-                        <td class="pointer" (click)="data.lenders_assigned?.length? openCountModal(i): ''">
+                        <!-- <td class="pointer" (click)="data.lenders_assigned?.length? openCountModal(i): ''">
                             {{data.lenders_assigned ? data.lenders_assigned?.length : '0'}}
-                        </td>
-                        <td>{{data.created_at | date: "medium"}} <br> {{data.created_by? '/ ' + data.created_by : ''}}
-                        </td>
+                        </td> -->
+                        <td>{{data.created_at | date: "medium"}}</td>
+                        <td>{{data.created_by}}</td>
                         <td>{{ data.status ? data.status : '-' }}</td>  
                         <td nzRight>
                             <div>
