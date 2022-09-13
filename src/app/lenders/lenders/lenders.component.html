@@ -40,10 +40,10 @@
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
-                        <th>Lender Name</th>
+                        <th nzWidth="10rem" class="text-left">Lender Name</th>
                         <th>Lender ID</th>
                         <th>Parent Lender</th>
-                        <th>Created At</th>
+                        <th>Created On</th>
                         <th>NBFC Line Given</th>
                         <th>Amt. Received</th>
                         <th>Amt. Disbursed as Loans</th>
@@ -59,16 +59,16 @@
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                         <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                        <td>
+                        <td nzWidth="10rem" class="text-left">
                             <a routerLink="/lenders/child-lenders/view-lender"
                             [queryParams]="{id: lender.id}">{{lender.display_name}}</a></td>
                         <td>{{lender.lender_code}}</td>
                         <td>{{lender.lender_parent}}</td>
                         <td>{{lender.created_at | date: "medium"}} </td>
                         <td>{{lender.nbfc_line_given}}</td>
-                        <td>{{lender.amt_received}}</td>
-                        <td>{{lender.amt_disbursed_as_loan}}</td>
-                        <td>{{lender.amt_outstanding}}</td>
+                        <td>₹ {{lender.amt_received ? global.amountFromatterFinction(lender.amt_received) : '0'}}</td>
+                        <td>₹ {{lender.amt_disbursed_as_loan ? global.amountFromatterFinction(lender.amt_disbursed_as_loan) : '0'}}</td>
+                        <td>₹ {{lender.amt_outstanding ? global.amountFromatterFinction(lender.amt_outstanding) : '0'}}</td>
                         <td>{{lender.verified_kyc}}</td>
                         <td>{{lender.is_active}}</td>
                         <td nzRight>

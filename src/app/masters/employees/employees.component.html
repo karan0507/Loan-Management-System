@@ -53,16 +53,16 @@
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
-                        <th>Employee Name</th>
+                        <th  nzWidth="10rem" class="text-left">Employee Name</th>
                         <th>Employee Code</th>
                         <th>Branch</th>
-                        <th>Mobile No.</th>
-                        <th>Email-ID</th>
+                        <th nzWidth="10rem" class="text-left">Mobile No.</th>
+                        <th nzWidth="10rem" class="text-left">Email-ID</th>
                         <th>Work Role</th>
                         <th>Designation</th>
-                        <th>Created At</th>
+                        <th>Created On</th>
                         <th>Created By</th>
-                        <th>Status</th>
+                        <th nzRight>Status</th>
                         <th nzRight>Action</th>
                     </tr>
                 </thead>
@@ -71,7 +71,7 @@
                         <!-- <td nzWidth="5rem">{{i+1}}</td> -->
                         <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                        <td>
+                        <td nzWidth="10rem" class="text-left">
                             <a routerLink="/masters/employee/view-employee"
                                 [queryParams]="{id: employee.id}">{{employee.first_name}}</a>
                         </td>
@@ -79,11 +79,11 @@
                         <td class="pointer" (click)="employee.branches_assigned?.length? openCountModal(i): ''">
                             {{employee.branches_assigned ? employee.branches_assigned?.length : '0'}}
                         </td>
-                        <td>+91 {{employee.mobile}}</td>
-                        <td>{{employee.email}}</td>
+                        <td nzWidth="10rem" class="text-left">+91 {{employee.mobile}}</td>
+                        <td nzWidth="10rem" class="text-left">{{employee.email}}</td>
                         <td>
                             {{employee.role?.role}}
-                            <span nz-icon nzType="info-circle" class="cursor-pointer" (click)="openRoleModal()"
+                            <span nz-icon nzType="info-circle" *ngIf="employee.role?.role" class="cursor-pointer" (click)="openRoleModal()"
                                 nzTheme="outline"></span>
                         </td>
                         <td>{{employee.designation?.designation}}</td>
@@ -91,7 +91,7 @@
                         <td>{{employee.created_at | date: 'medium'}}</td>
 
                         <td>{{ employee.created_by?.name}}</td>
-                        <td>{{employee.status}}</td>
+                        <td nzRight>{{employee.status}}</td>
                         <td nzRight>
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"

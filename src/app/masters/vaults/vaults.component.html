@@ -48,16 +48,16 @@
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
-                        <th>Vault Name</th>
+                        <th nzWidth="10rem" class="text-left">Vault Name</th>
                         <th>Vault ID</th>
                         <th>City</th>
                         <th>Pincode</th>
                         <th>Authorized Person</th>
                         <th>Branch</th>
                         <th>Lender</th>
-                        <th>Created At</th>
+                        <th>Created On</th>
                         <th>Created By</th>
-                        <th>Status</th>
+                        <th nzRight>Status</th>
                         <th nzRight>Action</th>
                     </tr>
                 </thead>
@@ -67,7 +67,7 @@
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                         <!-- <td *ngIf="page === 1">{{i+1}}</td>
             <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                        <td>
+                        <td nzWidth="10rem" class="text-left">
                             <a [routerLink]="['/masters/vaults/view-vaults']"
                                 [queryParams]="{id: vaults.id}">{{vaults.vault_name}}</a>
                         </td>
@@ -79,7 +79,7 @@
                         <td>{{vaults.lender}}</td>
                         <td>{{vaults.created_at | date: "medium"}}</td>
                         <td>{{vaults.created_by}}</td>
-                        <td>{{vaults.status}}</td>
+                        <td nzRight>{{vaults.status}}</td>
                         <td nzRight>
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"

@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 
 @Component({
   selector: 'app-authorization-policy',
@@ -7,7 +8,7 @@ import { Component, OnInit } from '@angular/core';
 })
 export class AuthorizationPolicyComponent implements OnInit {
 
-  constructor() { }
+  constructor(public global: GlobalServicesService) { }
 
   ngOnInit(): void {
   }
