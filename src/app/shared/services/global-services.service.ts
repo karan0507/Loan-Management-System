@@ -1,14 +1,14 @@
 import { Injectable } from '@angular/core';
 import * as FileSaver from 'file-saver';
 import { NzMessageService } from 'ng-zorro-antd/message';
-import { ReplaySubject } from 'rxjs';
+import { BehaviorSubject, ReplaySubject } from 'rxjs';
 
 @Injectable({
       providedIn: 'root'
 })
 export class GlobalServicesService {
       public globalUserData = new ReplaySubject<any>();
-      public globalBranchData = new ReplaySubject<any>()
+      public globalBranchData = new BehaviorSubject<any>('')
 
       constructor(private message: NzMessageService) { }
 
@@ -35,6 +35,11 @@ export class GlobalServicesService {
 
       setBranchDetails(data) {
             this.globalBranchData.next(data)
+      }
+      setBranchID(data) {
+            this.globalBranchData.next(data)
+            console.log('Current branch details', this.globalBranchData);
+            
       }
 
       exportMasterSectionModuleImg(res, section, file_formate) {
