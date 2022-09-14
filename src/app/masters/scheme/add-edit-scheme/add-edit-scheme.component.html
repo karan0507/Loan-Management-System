@@ -36,7 +36,7 @@
                                 </td>
                                 <td>
                                     <nz-form-control>
-                                        <nz-select nzAllowClear nzPlaceHolder="Status" formControlName="status">
+                                        <nz-select nzAllowClear nzPlaceHolder="Status" class="w-100" formControlName="status">
                                             <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
                                             <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
                                         </nz-select>
@@ -52,10 +52,10 @@
                         [nzFooter]="Footer" [nzScroll]="{ x: '10px', y: '' }">
                         <thead>
                             <tr>
-                                <th>Min Day</th>
-                                <th>Max Day</th>
+                                <th>Min Value</th>
+                                <th>Max Value</th>
                                 <th>Rate of Interest</th>
-                                <th>Minimum Gold Weight</th>
+                                <th>Compounded By</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -64,14 +64,14 @@
                                 <ng-container [formGroupName]="i">
                                     <td>
                                         <nz-form-control>
-                                            <input nz-input formControlName="min_days" 
-                                                placeholder="Min Days" />
+                                            <input nz-input formControlName="min_value" 
+                                                placeholder="Min Values" />
                                         </nz-form-control>
                                     </td>
                                     <td>
                                         <nz-form-control>
-                                            <input nz-input formControlName="max_days" 
-                                                placeholder="Max days" />
+                                            <input nz-input formControlName="max_value" 
+                                                placeholder="Max Values" />
                                         </nz-form-control>
                                     </td>
                                     <td>
@@ -81,9 +81,13 @@
                                         </nz-form-control>
                                     </td>
                                     <td>
-                                        <nz-form-control>
-                                            <input nz-input formControlName="min_gold_weight" 
-                                                placeholder="grams" />
+                                        <nz-form-control class="w-100">
+                                            <nz-select nzAllowClear nzPlaceHolder="Select" class="w-100" formControlName="compoundedBy">
+                                                <nz-option [nzValue]="'daily'" nzLabel="Daily"></nz-option>
+                                                <nz-option [nzValue]="'monthly'" nzLabel="Monthly"></nz-option>
+                                                <nz-option [nzValue]="'quaterly'" nzLabel="Quaterly"></nz-option>
+                                                <nz-option [nzValue]="'yearly'" nzLabel="Yearly"></nz-option>
+                                            </nz-select>
                                         </nz-form-control>
                                     </td>
                                 </ng-container>

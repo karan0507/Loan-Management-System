@@ -36,8 +36,8 @@
             <thead>
                 <tr>
                     <th nzWidth="5rem">Sr no.</th>
-                    <th>User Details</th>
-                    <th>Firm Name</th>
+                    <th nzWidth="10rem" class="text-left">User Details</th>
+                    <th nzWidth="10rem" class="text-left">Firm Name</th>
                     <th>Transaction ID</th>
                     <th>Transaction Status</th>
                     <th>Transaction type</th>
@@ -55,18 +55,18 @@
                     <td  nzWidth="5rem" >1</td>
                     <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                    <td>
+                    <td nzWidth="10rem" class="text-left">
                         <div>Rahul</div>
                         <p class="small">Contact no: 9920743234</p>
                     </td>
-                    <td>Tanishq</td>
+                    <td nzWidth="10rem" class="text-left">Tanishq</td>
                     <td>16516641</td>
                     <td>Shambhu</td>
                     <td>Expense Speed</td>
                     <td><span nz-icon nzType="close-circle" nzTheme="outline"></span></td>
                     <td>-</td>
                     <td>May 18, 2022, 12:45:51 PM	</td>
-                    <td>25000</td>
+                    <td>₹ {{global.amountFromatterFinction(25000)}}</td>
                     <td>N/A</td>
                     <td>Success</td>
                     

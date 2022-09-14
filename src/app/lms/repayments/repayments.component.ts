@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 
 @Component({
   selector: 'app-repayments',
@@ -6,6 +7,7 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./repayments.component.css']
 })
 export class RepaymentsComponent implements OnInit {
+
   isModalOpen: boolean = false;
   isDeleteRepayment: boolean = false;
   isAddRepayment: boolean = false;
@@ -48,7 +50,7 @@ export class RepaymentsComponent implements OnInit {
       "pay_status": "Approved"
     },
   ]
-  constructor() { }
+  constructor(public global: GlobalServicesService) { }
 
   ngOnInit(): void {
   }

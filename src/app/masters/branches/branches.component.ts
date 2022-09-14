@@ -3,6 +3,8 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { differenceInCalendarDays } from 'date-fns';
+import { Router } from '@angular/router';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 
 @Component({
   selector: 'app-branches',
@@ -26,7 +28,7 @@ export class BranchesComponent implements OnInit {
     'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
     // d.setMonth(d.getMonth() - 3);
   };
-  constructor(private http: HttpService, private message: NzMessageService) { }
+  constructor(private http: HttpService, private message: NzMessageService, private router: Router, public global: GlobalServicesService) { }
   // modal
   isDeleteModalOpen: boolean = false;
   isModalOpen: boolean = false;
@@ -182,47 +184,33 @@ export class BranchesComponent implements OnInit {
   countModalTitle:string;
   isPincodeModal:boolean;
   countDataList:any[];
-  countTables:any={
-    employeeTable: false,
-    distributorTable: false,
-    customerTable: false,
-    loanTable: false,
-    vaultTable: false,
-  };
-  openCountModal(isPincodeModal:boolean, index, countTable:string){
+  openCountModal(index){
     this.isCountModalOpen=true;
-    this.isPincodeModal= isPincodeModal;
-    if(isPincodeModal){
       this.countModalTitle="Pincode Assigned"
       this.countDataList=this.branchList[index].pincodes_assigned;
-    }
-    else{
-      Object.keys(this.countTables).forEach(v => this.countTables[v] = false);
-      switch (countTable) {
-        case 'employee': this.countTables.employeeTable=true;
-        this.countModalTitle="Active Employees"
-        this.countDataList=this.branchList[index].employees_assigned;
-          break;
-        case 'distributor': this.countTables.distributorTable=true;
-        this.countModalTitle="Active Distributors"
-        this.countDataList=this.branchList[index].distributors_assigned;
-          break;
-        case 'customer': this.countTables.customerTable=true;
-        this.countModalTitle="Active Customers"
-        this.countDataList=this.branchList[index].customers_assigned;
-          break;
-        case 'loan': this.countTables.loanTable=true;
-        this.countModalTitle="Active Loans"
-        this.countDataList=this.branchList[index].loans_assigned;
-          break;
-        case 'vault': this.countTables.vaultTable=true;
-        this.countModalTitle="Vaults"
-        this.countDataList=this.branchList[index].loans_assigned;
-          break;
-      
-        default:
-          break;
-      }
+  }
+
+  onRedirection(i, redirectionName){
+    switch (redirectionName) {
+      case 'employee':
+        this.router.navigate(['/masters/employee'])
+        break;
+      case 'distributor':
+        this.global.setBranchID(i)
+        this.router.navigate(['/distributors'])
+        break;
+      case 'customer':
+        this.router.navigate(['/customer'])
+        break;
+      case 'loan':
+        this.router.navigate(['/lms/loans'])
+        break;
+      case 'vault':
+        this.router.navigate(['/masters/vaults'])
+        break;
+    
+      default:
+        break;
     }
   }
 }

@@ -40,17 +40,17 @@
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
-                        <th>Firm Name</th>
+                        <th nzWidth="10rem" class="text-left">Firm Name</th>
                         <th>Firm Code</th>
                         <th>Branch name</th>
-                        <th>City/State</th>
+                        <th>City</th>
                         <th>Pincode</th>
-                        <th>#Loans Pending</th>
-                        <th># Loan Disbursed</th>
+                        <th>#Loans</th>
                         <th>#Customers</th>
-                        <th># Lenders Assigned</th>
-                        <th>Created At / By</th>
-                        <th>Status</th>
+                        <th># Lenders</th>
+                        <th nzWidth="10rem">Created On</th>
+                        <th>Created By</th>
+                        <th nzRight>Status</th>
                         <th nzRight>Action</th>
                     </tr>
                 </thead>
@@ -58,42 +58,42 @@
                     <tr *ngFor="let data of distributorsList; index as i">
                         <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                        <td>
+                        <td nzWidth="10rem" class="text-left">
                             <a [routerLink]="['view-distributor']" [queryParams]="{id:data.id}">
                                 {{ data.firm_name ? data.firm_name : '-' }} </a> </td>
                         <td>{{data?.firm_code}}</td>
                         <td>{{ data.branch_assigned ? data.branch_assigned : '-' }}</td>
                         <td>{{data?.city ? data?.city : '-'}}</td>
                         <td>{{data?.pincode ? data?.pincode : '-'}}</td>
+                        <!-- <td>
+                            (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.loans_pending; title = 'Pending Loans'"
+                            <div [ngClass]="data?.loans_pending?.length > 0 ? 'pointer' : ''" routerLink="/lenders/child-lenders">
+                                {{data?.loans_pending?.length > 0 ? (data?.loans_pending?.length) : '-' }}
+                            </div>
+                        </td> -->
                         <td>
-                            <div [ngClass]="data?.loans_pending?.length > 0 ? 'pointer' : ''"
-                                (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.loans_pending; title = 'Pending Loans'">
-                                {{data?.loans_pending ? (data?.loans_pending?.length) : '0' }}
+                            <!-- (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.loans_disbursed; title = 'Disbursed Loans'" -->
+                            <div [ngClass]="data?.loans_assigned > 0 ? 'pointer' : ''" [style.pointer-events]="data?.loans_assigned > 0 ? 'auto' : 'none'" routerLink="/lms/loans">
+                                {{data?.loans_assigned > 0 ? data?.loans_assigned : '-' }}
                             </div>
                         </td>
                         <td>
-                            <div [ngClass]="data?.loans_disbursed?.length > 0 ? 'pointer' : ''"
-                                (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.loans_disbursed; title = 'Disbursed Loans'">
-                                {{data?.loans_disbursed ? data?.loans_disbursed?.length : '0' }}
+                            <!-- (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.customers_assigned; title = 'Customers'" -->
+                            <div [ngClass]="data?.customers_assigned > 0 ? 'pointer' : ''" [style.pointer-events]="data?.customers_assigned > 0 ? 'auto' : 'none'" routerLink="/customer">
+                                {{data?.customers_assigned > 0 ? data?.customers_assigned : '-' }}
                             </div>
                         </td>
                         <td>
-                            <div [ngClass]="data?.customers_assigned?.length > 0 ? 'pointer' : ''"
-                                (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.customers_assigned; title = 'Customers'">
-                                {{data?.customers_assigned ? data?.customers_assigned?.length : '0' }}
+                            <!-- (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.lenders_assigned; title = 'Lenders'" -->
+                            <div [ngClass]="data?.lenders_assigned > 0 ? 'pointer' : ''" [style.pointer-events]="data?.lenders_assigned > 0 ? 'auto' : 'none'" routerLink="/lenders/child-lenders">
+                                {{data?.lenders_assigned > 0  ? data?. lenders_assigned : '-' }}
                             </div>
                         </td>
-                        <td>
-                            <div [ngClass]="data?.lenders_assigned?.length > 0 ? 'pointer' : ''"
-                                (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.lenders_assigned; title = 'Lenders'">
-                                {{data?. lenders_assigned ? data?. lenders_assigned?.length : '0' }}
-                            </div>
-                        </td>
-                        <td>
+                        <td nzWidth="10rem">
                             {{data?.created_at ? (data?.created_at | date: 'medium') : ''}}
-                            <br>{{data?.created_by?.name ? '/ ' + data?.created_by?.name : ''}}
                         </td>
-                        <td>{{ data.status ? data.status : '-' }}</td>
+                        <td>{{data?.created_by?.name ? data?.created_by?.name : '-'}}</td>
+                        <td nzRight>{{ data.status ? data.status : '-' }}</td>
                         <td nzRight>
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"

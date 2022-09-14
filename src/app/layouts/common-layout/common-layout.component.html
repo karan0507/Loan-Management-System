@@ -30,9 +30,9 @@
                         <nz-select *ngIf="!globalCommonData?.hideBranchFilter" nzDropdownMatchSelectWidth="true"
                             style="min-width: 12rem;" nzShowSearch class="mr-3 mb-3 mb-md-0"
                             nzPlaceHolder="Filter By Branch" [(ngModel)]="selectedBranch"
-                            (ngModelChange)="onBranchValueChange()" (nzFocus)="getBranchList()">
+                            (ngModelChange)="onBranchValueChange()" nzAllowClear (nzFocus)="getBranchList()">
                             <nz-option *ngFor="let a_branch of branchData;" [nzLabel]="a_branch.branch_name"
-                                [nzValue]="a_branch"></nz-option>
+                                [nzValue]="a_branch?.id"></nz-option>
                         </nz-select>
                         <button nz-button nzType="primary" [routerLink]="'/' + globalCommonData?.btn_url" *ngIf="!globalCommonData?.hidGlobalButton"
                             class=" text-white border-0">{{globalCommonData?.btn_name}}</button>
