@@ -65,6 +65,7 @@ export class CommonLayoutComponent {
             var check_token_exists = JSON.parse(localStorage.getItem('kvix_user_data')).token;
             if (check_token_exists) {
                 this.VerifyUserFunction()
+                this.getBranchList()
             }
         }
         else {
@@ -162,7 +163,19 @@ export class CommonLayoutComponent {
     getBranchList() {
         this.http.getBranchList().subscribe((res: any) => {
             if (res?.success) {
+                console.log(res);
                 this.branchData = res?.data?.results
+                
+                this.globaldata.globalBranchData.subscribe((data : any)=>{
+                    if(!data){
+                        console.log(data);
+                        this.globaldata.setBranchDetails(this.branchData[0]?.id)
+                    }else{
+                        this.selectedBranch = data
+                    }
+                    console.log(this.selectedBranch );
+                    
+                })
             }
         })
     }

@@ -4,6 +4,7 @@ import { NzMessageService } from 'ng-zorro-antd/message';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { differenceInCalendarDays } from 'date-fns';
 import { Router } from '@angular/router';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 
 @Component({
   selector: 'app-branches',
@@ -27,7 +28,7 @@ export class BranchesComponent implements OnInit {
     'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
     // d.setMonth(d.getMonth() - 3);
   };
-  constructor(private http: HttpService, private message: NzMessageService, private router: Router) { }
+  constructor(private http: HttpService, private message: NzMessageService, private router: Router, public global: GlobalServicesService) { }
   // modal
   isDeleteModalOpen: boolean = false;
   isModalOpen: boolean = false;
@@ -195,6 +196,7 @@ export class BranchesComponent implements OnInit {
         this.router.navigate(['/masters/employee'])
         break;
       case 'distributor':
+        this.global.setBranchID(i)
         this.router.navigate(['/distributors'])
         break;
       case 'customer':

@@ -73,20 +73,20 @@
                         </td> -->
                         <td>
                             <!-- (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.loans_disbursed; title = 'Disbursed Loans'" -->
-                            <div [ngClass]="data?.loans_disbursed?.length > 0 ? 'pointer' : ''" [style.pointer-events]="data?.loans_disbursed?.length > 0 ? 'auto' : 'none'" routerLink="/lms/loans">
-                                {{data?.loans_disbursed?.length > 0 ? data?.loans_disbursed?.length : '-' }}
+                            <div [ngClass]="data?.loans_assigned > 0 ? 'pointer' : ''" [style.pointer-events]="data?.loans_assigned > 0 ? 'auto' : 'none'" routerLink="/lms/loans">
+                                {{data?.loans_assigned > 0 ? data?.loans_assigned : '-' }}
                             </div>
                         </td>
                         <td>
                             <!-- (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.customers_assigned; title = 'Customers'" -->
-                            <div [ngClass]="data?.customers_assigned?.length > 0 ? 'pointer' : ''" [style.pointer-events]="data?.customers_assigned?.length > 0 ? 'auto' : 'none'" routerLink="/customer">
-                                {{data?.customers_assigned?.length > 0 ? data?.customers_assigned?.length : '-' }}
+                            <div [ngClass]="data?.customers_assigned > 0 ? 'pointer' : ''" [style.pointer-events]="data?.customers_assigned > 0 ? 'auto' : 'none'" routerLink="/customer">
+                                {{data?.customers_assigned > 0 ? data?.customers_assigned : '-' }}
                             </div>
                         </td>
                         <td>
                             <!-- (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.lenders_assigned; title = 'Lenders'" -->
-                            <div [ngClass]="data?.lenders_assigned?.length > 0 ? 'pointer' : ''" [style.pointer-events]="data?.lenders_assigned?.length > 0 ? 'auto' : 'none'" routerLink="/lenders/child-lenders">
-                                {{data?.lenders_assigned?.length > 0  ? data?. lenders_assigned?.length : '-' }}
+                            <div [ngClass]="data?.lenders_assigned > 0 ? 'pointer' : ''" [style.pointer-events]="data?.lenders_assigned > 0 ? 'auto' : 'none'" routerLink="/lenders/child-lenders">
+                                {{data?.lenders_assigned > 0  ? data?. lenders_assigned : '-' }}
                             </div>
                         </td>
                         <td nzWidth="10rem">

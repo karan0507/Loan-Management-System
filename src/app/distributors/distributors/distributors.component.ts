@@ -63,7 +63,9 @@ Today: [new Date(), new Date()],
     this.getDistributorsList()
 
     this.global.globalBranchData.subscribe((res: any) => {
-      if (res?.id) {
+      if (res) {
+        console.log(res?.id);
+        
         this.globalBranchData = res;
         this.getDistributorsList();
       }
@@ -81,6 +83,9 @@ Today: [new Date(), new Date()],
   getDistributorsList(tableFilter?) {
     this.api_call_loader['listLoader'] = true
     let data = {}
+    if(this.globalBranchData){
+      data['id'] = this.globalBranchData?.id
+    }
     if (this.searchValue) {
       this.page = 1;
       data['page'] = this.page
