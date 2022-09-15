@@ -51,7 +51,7 @@
                         <th nzWidth="10rem" class="text-left">Vault Name</th>
                         <th>Vault ID</th>
                         <th>City</th>
-                        <th>Pincode</th>
+                        <!-- <th>Pincode</th> -->
                         <th>Authorized Person</th>
                         <th>Branch</th>
                         <th>Lender</th>
@@ -71,15 +71,15 @@
                             <a [routerLink]="['/masters/vaults/view-vaults']"
                                 [queryParams]="{id: vaults.id}">{{vaults.vault_name}}</a>
                         </td>
-                        <td>{{vaults.vault_code}}</td>
-                        <td>{{vaults.city}}</td>
-                        <td>{{vaults.pincode}}</td>
+                        <td>{{vaults.vault_code ? vaults.vault_code : '-'}}</td>
+                        <td>{{vaults.city ? vaults.city : '-'}}</td>
+                        <!-- <td>{{vaults.pincode ? vaults.pincode : '-'}}</td> -->
                         <td>{{vaults.authorized_person?.authorized_person_name}} <br> {{vaults.authorized_person?.authorized_person_number ? '/ ' + vaults.authorized_person?.authorized_person_number : '-'}}</td>
-                        <td>{{vaults.branch}}</td>
-                        <td>{{vaults.lender}}</td>
+                        <td>{{vaults.branch ? vaults.branch : '-'}}</td>
+                        <td>{{vaults.lender ? vaults.lender : '-' }}</td>
                         <td>{{vaults.created_at | date: "medium"}}</td>
-                        <td>{{vaults.created_by}}</td>
-                        <td nzRight>{{vaults.status}}</td>
+                        <td>{{vaults.created_by ? vaults.created_by : '-'}}</td>
+                        <td nzRight>{{vaults.status ? vaults.status : '-'}}</td>
                         <td nzRight>
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"

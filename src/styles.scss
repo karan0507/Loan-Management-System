@@ -11,6 +11,10 @@
     min-height: unset !important;
 }
 
+.ant-checkbox-input{
+    opacity: 1;
+    border: #267874 !important;
+}
 // .total_count_text {
 //     width: fit-content;
 //     margin-top: -3em;
@@ -241,9 +245,8 @@ rotateimg180 {
     right:auto
 }
 
-.ant-table-tbody>tr>td,
-.ant-table-thead>tr>th {
-    overflow-wrap: initial;
+.ant-table-tbody>tr>td{
+    overflow-wrap: break-word;
     right:auto
 }
 
