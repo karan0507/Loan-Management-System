@@ -15,7 +15,7 @@
     position: relative;
     vertical-align: middle;
     top: $checkbox-top-adjust;
-
+    border-color: $checkbox-theme-color;
     &:hover {
         .ant-checkbox-inner {
             border-color: $checkbox-theme-color;

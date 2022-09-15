@@ -251,11 +251,15 @@ export class EmployeesComponent implements OnInit {
       this.countDataList=this.employeesList[index].branches_assigned;
   }
 
-  rolesDataList:any[];
-  openRoleModal(index){
+  roleMappings:any[];
+  openRoleModal(id){
     this.isRoleModalOpen=true;
-      // this.rolesDataList=this.employeesList[index].branches_assigned;
+    this.http.getRoleMapping(id).subscribe((res)=>{
+      if (res?.success) {
+        this.roleMappings = res?.data?.role_controler_mapping.find(elem=> elem.module=='Master-Employee').controller_function;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
   }
-
-  
 }

@@ -283,6 +283,10 @@ export class HttpService {
     return this.http.get(this.url + '')
   }
 
+  // Access Control
+  public getRoleMapping(id): Observable<any> {
+    return this.http.get(this.url + 'platform_central/get-role_controler_mapping/' + id)
+  }
 
   public getCollateralsList() {
     return this.http.get(this.url + '')

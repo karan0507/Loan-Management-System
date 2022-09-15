@@ -33,6 +33,13 @@ export class CheckinComponent implements OnInit {
     { region: 'Mumbai', pickup_id: 'P-0006', no_distributor: '2', loans: '1', branch_name: 'Pune', schedule_date: '5th Nov 2022 / 04.00 PM', pickup_status: 'Pending', pickup_person: 'Ruchit Shah' },
 
   ]
+  checkinDataSet:any = [
+    {collateral_id:1,distributor_name:'Tanishq',no_of_peices:'8',gross_weight:'4',serial_no:'4234231',loan_id:'L-0023'},
+    {collateral_id:2,distributor_name:'P&G',no_of_peices:'9',gross_weight:'8',serial_no:'4234231',loan_id:'L-0021'},
+    {collateral_id:3,distributor_name:'C-0002',no_of_peices:'7',gross_weight:'7',serial_no:'4234231',loan_id:'L-231'},
+    {collateral_id:4,distributor_name:'',no_of_peices:'9',gross_weight:'5',serial_no:'4234231',loan_id:'L-412'}
+
+  ]
   date: any
   currentCustomerData: any;
   disabledDate = (current: Date): boolean =>
@@ -70,8 +77,6 @@ export class CheckinComponent implements OnInit {
 
   handleCancel() {
     this.isModalOpen = false
-    this.isCheckPakage = false
-    this.isDeletePickUp = false
   }
 
   ngOnInit(): void {
