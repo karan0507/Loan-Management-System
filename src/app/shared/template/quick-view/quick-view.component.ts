@@ -12,12 +12,14 @@ import { ThemeConstantService } from '../../services/theme-constant.service';
 })
 
 export class QuickViewComponent {
+    profileImage = {label : 'Profile_Image',data : ''};
+
     profileDetails = [
         { label: 'First Name', data: '', mobile: '', email: '' },
         { label: 'Last Name', data: '' },
         { label: 'Registered as', data: '' },
         { label: 'Mobile no.', data: '' },
-        { label: 'Email-ID', data: '' }
+        { label: 'Email-ID', data: '' },
     ]
     _apiCallLoader : boolean = false
     selectedHeaderColor: string;
@@ -34,6 +36,7 @@ export class QuickViewComponent {
             this.profileDetails[2].data = res?.user_details?.first_name;
             this.profileDetails[3].data = res?.user_details?.mobile;
             this.profileDetails[4].data = res?.user_details?.email;
+            this.profileImage.data = res?.user_details?.profile_image;
         })
         this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);
         this.themeService.isSideNavDarkChanges.subscribe(isDark => this.isSideNavDark = isDark);
@@ -78,6 +81,13 @@ export class QuickViewComponent {
                 this.router.navigate(['/authentication/login']);
             }
             this._apiCallLoader = false
+        })
+    }
+
+    changePassword(){
+        this.modal.confirm({
+            nzTitle :"are you sure",
+            nzContent : "You want to change password"
         })
     }
 }
