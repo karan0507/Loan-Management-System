@@ -28,11 +28,11 @@ customRanges = {
 };
   constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
   // modal
-  isDeleteModalOpen: boolean = false; 
+  isDeleteModalOpen: boolean = false;  
   isModalOpen: boolean = false;
   isUpdateLineModalOpen: boolean = false; 
   isUpdateAmountModalOpen: boolean = false;
-  isOkLoading: boolean = false;
+  isOkLoading: boolean = false; 
   switchValue: boolean = false;
 
   // loader
@@ -43,7 +43,7 @@ customRanges = {
 
   //  Table attributes
   page: any = 1;
-  globalPageSize: any = '30';
+  globalPageSize: any = '30'; 
   total_count: any
   searchValue: any
   lendersList: any = [];
@@ -61,7 +61,7 @@ customRanges = {
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
-      data['page'] = this.page
+      data['page'] = this.page 
       data['limit'] = this.globalPageSize
     }
     else {
