@@ -1,12 +1,12 @@
 <section>
     <div>
-        <i nz-icon nzType="arrow-left" role="button" nzTheme="outline" class="mr-4 font-size-20"></i>
+        <i nz-icon  nzType="arrow-left" role="button" (click)="onCloseDrawer()" nzTheme="outline" class="mr-4 font-size-20"></i>
     </div>
     <div class="row my-md-4">
         <div class="col-12 justify-content-center d-flex">
             <!-- <nz-space [nzSize]="1"> -->
-            <img *ngIf="profileImage.data.length>0"  [src]="profileImage.data" style="border-radius: 50%; height: 100px;"/>
-            <i  *ngIf="profileImage.data.length==0" nz-icon nzType="user"  style="font-size: 100px; border-radius: 50%;" nzTheme="outline"></i>
+            <img *ngIf="profileImage.length>0"  [src]="profileImage" style="border-radius: 50%; height: 100px;"/>
+            <i  *ngIf="profileImage.length==0" nz-icon nzType="user"  style="font-size: 100px; border-radius: 50%;" nzTheme="outline"></i>
             <!-- </nz-space>        -->
         </div>
     </div>
@@ -29,7 +29,7 @@
     <div class="row">
         <!-- <nz-divider></nz-divider> -->
         <div class="col-md-12 mb-md-3">
-            <a class="h5 text-primary d-flex align-items-center"  (click)="changePassword()">
+            <a class="h5 text-primary d-flex align-items-center"  (click)="showChangePasswordModal()">
                 <i nz-icon nzType="lock" class="mr-3" nzTheme="outline"></i>
                 Change Password
             </a>
@@ -41,18 +41,20 @@
             </a>
         </div>
     </div>
-    <!-- <nz-modal [(nzVisible)]="isChangePassword" nzTitle="Change Password" (nzOnCancel)="isChangePassword = false" (nzOnOk)="changePassword()"
-        nzOkText="Update">
+    <nz-modal [(nzVisible)]="isChangePassword" (nzOnCancel)="handleCancel()" (nzOnOK)="changePassword()" nzOkText="update" >
+        <!-- <p *nzModalContent>hello</p> -->
+       
         <ng-container *nzModalContent>
-            <nz-spin [nzSpinning]="formLoading">
-                <form [formGroup]="changePasswordForm">
+            <!-- <nz-spin [nzSpinning]="formLoading">
+                <form  nz-form>
+                [formGroup]="changePasswordForm">
                     <div class="row">
                         <div class="col-md-12">
                             <nz-form-item>
                                 <nz-form-label [nzSm]="24" [nzXs]="24" nzFor="old_password" class="text-left" nzRequired>Old Password
                                 </nz-form-label>
                                 <nz-form-control [nzSm]="24" [nzXs]="24" nzErrorTip="Please input Old Password!">
-                                    <input nz-input type="text" formControlName="old_password" />
+                                    <input nz-input  type="text" formControlName="old_password" />
                                 </nz-form-control>
                             </nz-form-item>
                         </div>
@@ -75,8 +77,8 @@
                             </nz-form-item>
                         </div>
                     </div>
-                </form>
-            </nz-spin>
+                </form> -->
+            <!-- </nz-spin> -->
         </ng-container>
-    </nz-modal> -->
+    </nz-modal>
 </section>

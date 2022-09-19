@@ -12,7 +12,7 @@ import { ThemeConstantService } from '../../services/theme-constant.service';
 })
 
 export class HeaderComponent{
-
+    profileImage = {label : 'Profile_Image',data : ''};
     searchVisible : boolean = false;
     quickViewVisible : boolean = false;
     isFolded : boolean;
@@ -27,6 +27,7 @@ export class HeaderComponent{
 
         this.globalFunction.globalUserData.subscribe(res => {
             this.userDetails = res?.user_details;
+            this.profileImage.data = res?.user_details?.profile_image;
         })
         this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);
         this.themeService.isExpandChanges.subscribe(isExpand => this.isExpand = isExpand);
@@ -107,5 +108,10 @@ export class HeaderComponent{
             } 
             this._apiCallLoader = false
         })
+    }
+
+    onDrawerAdded(eventData : {value : boolean}){
+       this.quickViewVisible = eventData.value;    
+       console.log(eventData.value);  
     }
 }

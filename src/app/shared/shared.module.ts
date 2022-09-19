@@ -11,6 +11,7 @@ import { SearchPipe } from './pipes/search.pipe';
 import { DemoNgZorroAntdModule } from '../ng-zorro-antd.module';
 import { NzFormModule } from 'ng-zorro-antd/form';
 import { NzBadgeModule } from 'ng-zorro-antd/badge';
+import { NzModalService } from 'ng-zorro-antd/modal';
 
 @NgModule({
     exports: [
@@ -20,7 +21,8 @@ import { NzBadgeModule } from 'ng-zorro-antd/badge';
         HttpClientJsonpModule,
         NzIconModule,
         PerfectScrollbarModule,
-        SearchPipe
+        SearchPipe,
+        DemoNgZorroAntdModule
     ],
     imports: [
         RouterModule,
@@ -32,7 +34,8 @@ import { NzBadgeModule } from 'ng-zorro-antd/badge';
         NzFormModule,
         FormsModule,
         ReactiveFormsModule,
-        NzBadgeModule
+        NzBadgeModule,
+        // DemoNgZorroAntdModule
     ],
     declarations: [
         SearchPipe

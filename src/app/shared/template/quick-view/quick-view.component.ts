@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { NzModalService } from 'ng-zorro-antd/modal';
@@ -12,7 +12,10 @@ import { ThemeConstantService } from '../../services/theme-constant.service';
 })
 
 export class QuickViewComponent {
-    profileImage = {label : 'Profile_Image',data : ''};
+    @Input()
+    profileImage : string;
+
+    @Output() foldedDrawer = new EventEmitter<{ value: boolean }>();
 
     profileDetails = [
         { label: 'First Name', data: '', mobile: '', email: '' },
@@ -21,6 +24,7 @@ export class QuickViewComponent {
         { label: 'Mobile no.', data: '' },
         { label: 'Email-ID', data: '' },
     ]
+    // isChangePassword : boolean = false;
     _apiCallLoader : boolean = false
     selectedHeaderColor: string;
     isSideNavDark: boolean;
@@ -36,7 +40,7 @@ export class QuickViewComponent {
             this.profileDetails[2].data = res?.user_details?.first_name;
             this.profileDetails[3].data = res?.user_details?.mobile;
             this.profileDetails[4].data = res?.user_details?.email;
-            this.profileImage.data = res?.user_details?.profile_image;
+            //this.profileImage.data = res?.user_details?.profile_image;
         })
         this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);
         this.themeService.isSideNavDarkChanges.subscribe(isDark => this.isSideNavDark = isDark);
@@ -53,6 +57,14 @@ export class QuickViewComponent {
 
     toggleFold() {
         this.themeService.toggleFold(this.isFolded);
+    }
+
+   
+
+    onCloseDrawer(){
+       this.foldedDrawer.emit({
+        value : false
+       })
     }
 
     showLogoutModalConfirm(): void {
@@ -84,11 +96,17 @@ export class QuickViewComponent {
         })
     }
 
+
+    showChangePasswordModal(){
+        this.isChangePassword = true;
+    }
+
     changePassword(){
-        this.modal.confirm({
-            nzTitle :"are you sure",
-            nzContent : "You want to change password"
-        })
+    
+    }
+
+    handleCancel() : void{
+        this.isChangePassword=false;
     }
 }
 
