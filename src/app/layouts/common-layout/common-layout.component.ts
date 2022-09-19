@@ -27,11 +27,11 @@ export class CommonLayoutComponent {
     isSlash: boolean = false
 
     // Global Route Data:
-    globalCommonData: any;
+    globalCommonData: any = [];
 
     // Branch List API:
-    branchData: any = [{ id: 1, name: 'Trial' }]
-    selectedBranch: any;
+    branchData: any = []
+    selectedBranch: any = 0;
     hideBranchFilter: boolean;
 
     // Add Button:
@@ -65,7 +65,6 @@ export class CommonLayoutComponent {
             var check_token_exists = JSON.parse(localStorage.getItem('kvix_user_data')).token;
             if (check_token_exists) {
                 this.VerifyUserFunction()
-                this.getBranchList()
             }
         }
         else {
@@ -157,25 +156,27 @@ export class CommonLayoutComponent {
     }
 
     onBranchValueChange() {
-        this.globaldata.setBranchDetails(this.selectedBranch)
+            console.log(this.selectedBranch);
+            
+        if (this.selectedBranch == 0) {
+            this.globaldata.setBranchDetails(this.selectedBranch)
+        } else if (this.selectedBranch == null || this.selectedBranch == undefined || this.selectedBranch == 'null') {
+            this.selectedBranch = 0
+            console.log('In else if', this.selectedBranch)
+            this.globaldata.setBranchDetails(this.selectedBranch)
+        } else {
+            console.log(this.selectedBranch, 'Else ');
+            this.globaldata.setBranchDetails(this.selectedBranch)
+        }
+        console.log(this.selectedBranch
+            )
     }
 
     getBranchList() {
         this.http.getBranchList().subscribe((res: any) => {
             if (res?.success) {
-                console.log(res);
-                this.branchData = res?.data?.results
-                
-                this.globaldata.globalBranchData.subscribe((data : any)=>{
-                    if(!data){
-                        console.log(data);
-                        this.globaldata.setBranchDetails(this.branchData[0]?.id)
-                    }else{
-                        this.selectedBranch = data
-                    }
-                    console.log(this.selectedBranch );
-                    
-                })
+                // console.log(res);
+                this.branchData = (res?.data?.results)
             }
         })
     }

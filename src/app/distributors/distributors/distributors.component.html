@@ -42,7 +42,7 @@
                         <th nzWidth="5rem">Sr no.</th>
                         <th nzWidth="10rem" class="text-left">Firm Name</th>
                         <th>Firm Code</th>
-                        <th>Branch name</th>
+                        <th nzWidth="10rem"  class="text-left">Branch name</th>
                         <th>City</th>
                         <th>Pincode</th>
                         <th>#Loans</th>
@@ -62,7 +62,7 @@
                             <a [routerLink]="['view-distributor']" [queryParams]="{id:data.id}">
                                 {{ data.firm_name ? data.firm_name : '-' }} </a> </td>
                         <td>{{data?.firm_code}}</td>
-                        <td>{{ data.branch_assigned ? data.branch_assigned : '-' }}</td>
+                        <td nzWidth="10rem"  class="text-left">{{ data.branch_assigned ? data.branch_assigned : '-' }}</td>
                         <td>{{data?.city ? data?.city : '-'}}</td>
                         <td>{{data?.pincode ? data?.pincode : '-'}}</td>
                         <!-- <td>
@@ -103,8 +103,7 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item [routerLink]="['view-distributor']"
-                                            [queryParams]="{id:data.id}">
+                                        <li nz-menu-item [routerLink]="['view-distributor/'] + data.id">
                                             <span class="m-l-5">View</span>
                                         </li>
                                         <li nz-menu-item [routerLink]="['edit-distributor']"

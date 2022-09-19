@@ -57,7 +57,7 @@ const routes: Routes = [
         }
       },
       {
-        path: 'view-distributor',
+        path: 'view-distributor/:id',
         component: ViewDistributorComponent,
         data: {
           title: 'View Distributors',
