@@ -67,8 +67,8 @@
                         <td>{{loan.firm_name_contact? loan.firm_name_contact:'-'}}</td>
                         <td>₹ {{global.amountFromatterFinction(loan.loan_amount? loan.loan_amount:0)}}</td>
                         <td>₹ {{global.amountFromatterFinction(loan.outstanding_amount? loan.outstanding_amount:0)}}</td>
-                        <td>{{'-'}}</td>
-                        <td>{{"-"}} </td>
+                        <td>{{loan.loan_disbursement_date | date: "medium"}}</td>
+                        <td>{{loan.loan_due_date | date: "medium"}} </td>
                         <td class="pointer" (click)="isSchemeModalOpen=true">{{loan.loan_scheme_name? loan.loan_scheme_name:'-'}}</td>
                         <td>{{'-'}}</td>
                         <td>Document
