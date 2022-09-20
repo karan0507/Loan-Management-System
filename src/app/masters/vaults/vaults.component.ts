@@ -78,7 +78,7 @@ customRanges = {
     this.api_call_loader['listLoader'] = true;
     let data = {}
     if (this.globalBranchData) {
-      data['branch'] = this.globalBranchData
+      data['branch'] = this.globalBranchData;
     }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
