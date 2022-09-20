@@ -30,8 +30,11 @@ export class AddEditDistributorComponent implements OnInit {
       if (res['id']) {
         this.currentDistributorID = res['id']
         this.isEdit = true;
-        this.getDistributorsDetaisl()
+        if(this.isEdit){
+          this.getDistributorsDetaisl()
+        }
       }
+     
     })
 
     this.distributorForm = this.fb.group({

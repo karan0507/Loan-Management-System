@@ -35,6 +35,8 @@ export class GlobalServicesService {
 
       setBranchDetails(data) {
             this.globalBranchData.next(data)
+            console.log(this.globalBranchData);
+            
       }
       setBranchID(data) {
             this.globalBranchData.next(data)

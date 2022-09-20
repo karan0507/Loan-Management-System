@@ -76,10 +76,17 @@ export class CommonLayoutComponent {
             filter(event => event instanceof NavigationEnd), distinctUntilChanged(),
             map(data => this.buildBreadCrumb(this.activatedRoute.root))
         );
+        this.getBranchList()
         this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);
         this.themeService.isSideNavDarkChanges.subscribe(isDark => this.isSideNavDark = isDark);
         this.themeService.selectedHeaderColor.subscribe(color => this.selectedHeaderColor = color);
         this.themeService.isExpandChanges.subscribe(isExpand => this.isExpand = isExpand);
+        this.globaldata.globalBranchData.subscribe((res:any)=>{
+            if(res){
+                this.selectedBranch = res
+                console.log(this.selectedBranch);
+            }
+        })
     }
 
     private buildBreadCrumb(route: ActivatedRoute, url: string = '', breadcrumbs: IBreadcrumb[] = []): IBreadcrumb[] {

@@ -49,7 +49,16 @@ export class HttpService {
     return this.http.post((this.url + `internal-admin/internal-logout/`), data);
   }
 
-  //   public createOnline$() {
+  public forgotPasswordSendOTP(data): any {
+    return this.http.post((this.url + `internal-admin/internal-forgot-password/`), data);
+  }
+
+  public verifyUserOtpPassword(data){
+    return this.http.post((this.url + `internal-admin/internal-forgot-password-verify-otp/`), data); 
+  }
+
+
+    //   public createOnline$() {
   //     return merge<boolean>(
   //           fromEvent(window, 'offline').pipe(map(() => false)),
   //           fromEvent(window, 'online').pipe(map(() => true)),

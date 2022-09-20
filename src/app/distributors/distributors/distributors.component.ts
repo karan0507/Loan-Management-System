@@ -82,7 +82,7 @@ export class DistributorsComponent implements OnInit {
     this.api_call_loader['listLoader'] = true
     let data = {}
     if (this.globalBranchData) {
-      data['id'] = this.globalBranchData?.id
+      data['id'] = this.globalBranchData
     }
     if (this.searchValue) {
       this.page = 1;
