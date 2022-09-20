@@ -76,7 +76,7 @@ export class DistributorsComponent implements OnInit {
     this.isCountModal = false;
     this._currCountData = null;
     this.isModalOpen = false
-  }
+  } 
 
   getDistributorsList(tableFilter?) {
     this.api_call_loader['listLoader'] = true
