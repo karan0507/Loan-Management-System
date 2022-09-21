@@ -53,12 +53,12 @@ export class HttpService {
     return this.http.post((this.url + `internal-admin/internal-forgot-password/`), data);
   }
 
-  public verifyUserOtpPassword(data){
-    return this.http.post((this.url + `internal-admin/internal-forgot-password-verify-otp/`), data); 
+  public verifyUserOtpPassword(data) {
+    return this.http.post((this.url + `internal-admin/internal-forgot-password-verify-otp/`), data);
   }
 
 
-    //   public createOnline$() {
+  //   public createOnline$() {
   //     return merge<boolean>(
   //           fromEvent(window, 'offline').pipe(map(() => false)),
   //           fromEvent(window, 'online').pipe(map(() => true)),
@@ -137,12 +137,21 @@ export class HttpService {
 
   public addEditCustomerDetails(data?) {
     return this.http.post(this.url + 'customer/customer_admin-post/', data)
-  }  
+  }
 
   public activeInActiveCustomer(id, data?) {
-    return this.http.put(this.url + ' customer/customer_admin-toggle_status/' + id, data)
+    return this.http.put(this.url + 'customer/customer_admin-toggle_status/' + id, data)
   }
- 
+
+  public addEditCustomerDocuments(data) {
+    return this.http.post(this.url + 'customer/upload-kyc-document', data)
+  }
+
+  public getCustomerDocumentMaster(data) {
+    return this.http.post(this.url + 'customer/get-document-with-types', data)
+  }
+
+
   //master -> employees
   public getEmployeeList(data): Observable<any> {
     return this.http.get(this.url + 'internal-admin/get-internal-admin-master-employee/', { params: data })

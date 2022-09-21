@@ -20,9 +20,13 @@
         </div>
         <div class="col-xl-8 mb-0 d-flex justify-content-xl-end flex-wrap">
             <nz-range-picker [(ngModel)]="date" [(ngModel)]="globalDateRangeFilterData" [nzDisabledDate]="disabledDate"
-                (ngModelChange)="getCustomersData()" class="mb-xl-0 mb-2 me-2" [nzRanges]="customRanges"></nz-range-picker>
+                (ngModelChange)="getCustomersData()" class="mb-xl-0 mb-2" [nzRanges]="customRanges"></nz-range-picker>
             <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getCustomersData()" nzAllowClear -->
             <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
+        <nz-select class="mb-xl-0 mb-2 mx-3" style="min-width: 10rem;" [(ngModel)]="currDistributor" nzAllowClear
+            (ngModelChange)="getCustomersData()" (nzFocus)="getDistributorList()" (keyup.enter)="global" nzPlaceHolder="Filter By Distributor">
+            <nz-option *ngFor="let item of distributorList" [nzValue]="item?.id" [nzLabel]="item?.firm_name"></nz-option>
+        </nz-select>
             <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="status" nzAllowClear
                 (ngModelChange)="getCustomersData()" nzPlaceHolder="Filter By Status">
                 <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
@@ -44,15 +48,15 @@
                         (nzCheckedChange)="customersDataset[0] ? onAllChecked($event) : false">
                     </th> -->
                     <th>Sr. No</th>
-                    <th>Name</th>
-                    <th>Cust ID</th>
-                    <th>Mobile No.</th>
+                    <th  class="text-left">Name</th>
+                    <th nzWidth="8rem">Cust ID</th>
+                    <th >Mobile No.</th>
+                    <th >Branch Name</th>
                     <th>#Loans</th>
-                    <th>#Distributors</th>
+                    <th >#Distributors</th>
                     <th>Total Loan Amount</th>
                     <th>Outstanding Amt</th>
-                    <th>Branch Name</th>
-                    <th nzWidth="10rem">Created On</th>
+                    <th >Created On</th>
                     <th>Created By</th>
                     <th nzRight>Status</th>
                     <!-- <th>Remarks</th> -->
@@ -68,18 +72,19 @@
                             (nzCheckedChange)="onItemChecked(data.id, $event)"></td> -->
                         <td *ngIf="page == 1">{{i+1}}</td>
                         <td *ngIf="page > 1">{{( (page-1) * globalPageSize) + (i+1)}}</td>
-                        <td>
+                        <td  class="text-left">
                             <a [routerLink]="['view-customer']" [queryParams]="{id:data.id}">  {{ (data?.first_name ? data?.first_name : '')  + ' ' + (data?.middle_name ? data?.middle_name : '' ) + ' ' + (data?.last_name ? data?.last_name : '') }}</a>  
                             </td>
-                        <td>{{data?.customer_code}}</td>
-                        <td>{{data?.mobile_number}}    </td>
+                        <td nzWidth="8rem" class="text-left">{{data?.customer_code}}</td>
+                        <td >{{data?.mobile_number}}    </td>
+                        <td >{{data?.branch ? data?.branch?.branch_name : '--'}}</td>
                         <td>
                             <!-- isCountModal = true; _currCountData = data?.loans; title = 'Loans' -->
                             <div [ngClass]="data?.loans?.length > 0 ? 'pointer' : ''" [style.pointer-events]="data?.loans?.length > 0 ? 'auto' : 'none'" routerLink=" /lms/loans">
                                 {{data?.loans?.length > 0 ? (data?.loans?.length) : '-' }}
                             </div>
                         </td>
-                        <td>
+                        <td >
                             <!-- (click)="isCountModal = true; _currCountData = data?.distributor; title = 'Distributors'" -->
                             <div [ngClass]="data?.distributor?.length > 0 ? 'pointer' : ''" [style.pointer-events]="data?.distributor?.length > 0 ? 'auto' : 'none'" routerLink="/distributors">
                                 {{data?.distributor?.length > 0 ? (data?.distributor?.length) : '-' }}
@@ -89,8 +94,7 @@
                         </td>
                         <td>₹{{ data?.outstanding_amount ? global.amountFromatterFinction(data?.outstanding_amount) :
                             '0' }}</td>
-                            <td>{{data?.branch_name ? data?.branch_name : 'Wadi'}}</td>
-                        <td nzWidth="10rem">{{ data?.created_at ? (data?.created_at | date: "medium") : '--' }}</td>
+                        <td >{{ data?.created_at ? (data?.created_at | date: "medium") : '--' }}</td>
                         <td>{{(data?.created_by ?  ' ' + data?.created_by  : '-')}}</td>
                         <td nzRight>{{data?.is_active ? 'Active' : 'Inactive'}}</td>
                         <td nzRight>

@@ -73,6 +73,12 @@
     border: none;
 }
 
+.anticon-ellipsis{
+        background: #e0edef;
+        border-radius: 50% !important;
+        padding: 0.3rem;
+}
+
 .invalidInput {
     border: 1px solid red !important;
     outline: red !important;
@@ -243,7 +249,7 @@ rotateimg180 {
 }
 
 .ant-table-thead>tr>th {
-    overflow-wrap: initial;
+    overflow-wrap: break-word;
     right:auto
 }
 
