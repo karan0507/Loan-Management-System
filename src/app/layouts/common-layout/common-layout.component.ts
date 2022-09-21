@@ -84,7 +84,6 @@ export class CommonLayoutComponent {
         this.globaldata.globalBranchData.subscribe((res:any)=>{
             if(res){
                 this.selectedBranch = res
-                console.log(this.selectedBranch);
             }
         })
     }
@@ -94,7 +93,6 @@ export class CommonLayoutComponent {
 
         if (route.routeConfig) {
             if (route.routeConfig.data) {
-                // console.log(route.routeConfig.path)
                 label = route.routeConfig.data['title'];
                 if (route.routeConfig.data['custom_url']) {
                     path += route.routeConfig.data['custom_url'];
@@ -138,7 +136,7 @@ export class CommonLayoutComponent {
                 localStorage.setItem('kvix_user_data', JSON.stringify(res.data));
                 this.globaldata.sendUserData(res?.data);
                 if (localStorage.getItem('kvix_user_data')) {
-                    var check_token_exists = JSON.parse(localStorage.getItem('kvix_user_data')).permissions;
+                    var check_token_exists = JSON.parse(localStorage.getItem('kvix_user_data'))?.permissions;
                     check_token_exists.push('')
                     this.permissionsService.loadPermissions(check_token_exists);
                 }
@@ -163,26 +161,19 @@ export class CommonLayoutComponent {
     }
 
     onBranchValueChange() {
-            console.log(this.selectedBranch);
-            
         if (this.selectedBranch == 0) {
             this.globaldata.setBranchDetails(this.selectedBranch)
         } else if (this.selectedBranch == null || this.selectedBranch == undefined || this.selectedBranch == 'null') {
             this.selectedBranch = 0
-            console.log('In else if', this.selectedBranch)
             this.globaldata.setBranchDetails(this.selectedBranch)
         } else {
-            console.log(this.selectedBranch, 'Else ');
             this.globaldata.setBranchDetails(this.selectedBranch)
         }
-        console.log(this.selectedBranch
-            )
     }
 
     getBranchList() {
         this.http.getBranchList().subscribe((res: any) => {
             if (res?.success) {
-                // console.log(res);
                 this.branchData = (res?.data?.results)
             }
         })

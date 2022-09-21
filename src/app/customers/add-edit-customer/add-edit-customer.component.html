@@ -67,13 +67,13 @@
 
                 <div class="col-md-6">
                     <nz-form-item>
-                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-center" nzRequired>State
+                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>State
                         </nz-form-label>
-                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your state!">
-                            <nz-select class="w-100" nzPlaceHolder="Select state" formControlName="state"
-                                nzShowSearch nzAllowClear>
-                                <nz-option *ngFor="let item of firmNameList" [nzValue]="item?.id"
-                                    [nzLabel]="item?.first_name + item?.last_name"></nz-option>
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please select your state!">
+                            <nz-select class="w-100" nzPlaceHolder="Select State" formControlName="state" nzShowSearch
+                                nzAllowClear (nzFocus)="getStates()">
+                                <nz-option *ngFor="let item of states" [nzValue]="item?.id" [nzLabel]="item?.name">
+                                </nz-option>
                             </nz-select>
                         </nz-form-control>
                     </nz-form-item>

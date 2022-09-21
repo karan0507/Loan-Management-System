@@ -35,13 +35,10 @@ export class GlobalServicesService {
 
       setBranchDetails(data) {
             this.globalBranchData.next(data)
-            console.log(this.globalBranchData);
-            
       }
+
       setBranchID(data) {
-            this.globalBranchData.next(data)
-            console.log('Current branch details', this.globalBranchData);
-            
+            this.globalBranchData.next(data)            
       }
 
       exportMasterSectionModuleImg(res, section, file_formate) {

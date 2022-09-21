@@ -54,17 +54,23 @@ export class DistributorsComponent implements OnInit {
   globalDateRangeFilterData: any = '';
   switchValue: boolean = false;
   currentDistributorsDetail: any
+  unsubscribeList = {'branchId':null}
 
   constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
 
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
-    this.getDistributorsList()
 
-    this.global.globalBranchData.subscribe((res: any) => {
+    this.unsubscribeList['branchId'] = this.global.globalBranchData.subscribe((res: any) => {
+      console.log(res);
+      
       if (res) {
         this.globalBranchData = res;
+        this.getDistributorsList();
+      }
+      if(res == 0 || res == ''){
+        this.globalBranchData = null
         this.getDistributorsList();
       }
     })
@@ -82,7 +88,7 @@ export class DistributorsComponent implements OnInit {
     this.api_call_loader['listLoader'] = true
     let data = {}
     if (this.globalBranchData) {
-      data['id'] = this.globalBranchData
+      data['filter_by_branch'] = this.globalBranchData
     }
     if (this.searchValue) {
       this.page = 1;
@@ -136,8 +142,6 @@ export class DistributorsComponent implements OnInit {
 
     } else if (type == 'ac_dc') {
       this.api_call_loader['button'] = true;
-      console.log(this.currentDistributorsDetail);
-
       this.http.activeInActiveDistributor(this.currentDistributorsDetail?.id).subscribe((res: any) => {
         if (res?.success) {
           this.message.success(res?.message);
@@ -165,5 +169,9 @@ export class DistributorsComponent implements OnInit {
     this.status = null
     this.page = 1;
     this.getDistributorsList()
+  }
+
+  ngOnDestroy(): void {
+    this.unsubscribeList['branchId']?.unsubscribe()
   }
 }
