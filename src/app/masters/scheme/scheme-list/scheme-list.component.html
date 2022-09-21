@@ -15,13 +15,13 @@
                             nzType="search"></i></button>
                 </ng-template>
                 <button nz-button nzType="primary" nzShape="circle" (click)="resetFilters()" nz-tooltip
-                    nzTooltipTitle="Reset Filter" class="ml-2">
+                    nzTooltipTitle="Reset Filter" class="ml-2"> 
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
             <div class="col-xl-8 mb-3  d-flex justify-content-xl-end flex-wrap">
                 <nz-range-picker style="min-width: 10rem;" [nzDisabledDate]="disabledDate" [nzRanges]="customRanges"
-                    [(ngModel)]="dateFilterValues" (ngModelChange)="getSchemeList()" class="mb-xl-0 mb-2 me-2">
+                     [(ngModel)]="dateFilterValues" (ngModelChange)="getSchemeList()" class="mb-xl-0 mb-2 me-2">
                 </nz-range-picker>
                 <nz-select class=" mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByStatus" nzAllowClear
                     (ngModelChange)="getSchemeList()" nzPlaceHolder="Filter By Status">

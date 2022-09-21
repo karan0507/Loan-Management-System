@@ -5,7 +5,7 @@
             <form nz-form [formGroup]="schemeForm">
                 <nz-card>
                     <nz-table [nzData]="['']" [nzFrontPagination]="false" [nzShowSizeChanger]="false" class="p-0"
-                    [nzScroll]="{ x: '10px', y: '' }">
+                    [nzScroll]="{ x: '', y: '' }">
                         <thead>
                             <tr>
                                 <th>Scheme Name</th>
@@ -25,13 +25,13 @@
                                 <td>
                                     <nz-form-control>
                                         <!-- <input nz-input formControlName="scheme_name"  placeholder="Enter your scheme name"/> -->
-                                        <nz-date-picker formControlName="activate_date" nz-input></nz-date-picker>
+                                        <nz-date-picker [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" formControlName="activate_date" nz-input></nz-date-picker>
                                     </nz-form-control>
                                 </td>
                                 <td> 
                                     <nz-form-control>
                                         <!-- <input nz-input formControlName="scheme_name"  placeholder="Enter your scheme name"/> -->
-                                        <nz-date-picker formControlName="deactivate_date" nz-input></nz-date-picker>
+                                        <nz-date-picker [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" formControlName="deactivate_date" nz-input></nz-date-picker>
                                     </nz-form-control>
                                 </td>
                                 <td>
@@ -49,7 +49,7 @@
                 </nz-card>
                 <nz-card>
                     <nz-table [nzData]="['']" [nzFrontPagination]="false" [nzShowSizeChanger]="false" class="p-0"
-                        [nzFooter]="Footer" [nzScroll]="{ x: '10px', y: '' }">
+                        [nzFooter]="Footer" [nzScroll]="{ x: '', y: '' }">
                         <thead>
                             <tr>
                                 <th>Min Value</th>
@@ -64,13 +64,13 @@
                                 <ng-container [formGroupName]="i">
                                     <td>
                                         <nz-form-control>
-                                            <input nz-input formControlName="min_value" 
+                                            <input nz-input formControlName="min_values" 
                                                 placeholder="Min Values" />
                                         </nz-form-control>
                                     </td>
                                     <td>
                                         <nz-form-control>
-                                            <input nz-input formControlName="max_value" 
+                                            <input nz-input formControlName="max_values" 
                                                 placeholder="Max Values" />
                                         </nz-form-control>
                                     </td>
@@ -119,17 +119,8 @@
                 </nz-page-header>
                 <nz-card>
                     <ol style="list-style-type: 1;">
-                        <li class="m-3 font-size-16">
-                            <label nz-checkbox class="px-3" [ngModel]="false">Lender 1</label>
-                        </li>
-                        <li class="m-3 font-size-16">
-                            <label nz-checkbox class="px-3" [ngModel]="false">Lender 2</label>
-                        </li>
-                        <li class="m-3 font-size-16">
-                            <label nz-checkbox class="px-3" [ngModel]="false">Lender 3</label>
-                        </li>
-                        <li class="m-3 font-size-16">
-                            <label nz-checkbox class="px-3" [ngModel]="false">Lender 4</label>
+                        <li class="m-3 font-size-16" *ngFor="let lender of lendersList; index as i">
+                            <label nz-checkbox class="px-3 text-capitalize" [(ngModel)]="lenderCheckbox[lender.id]">{{lender.display_name}}</label>
                         </li>
                     </ol>
                 </nz-card>
