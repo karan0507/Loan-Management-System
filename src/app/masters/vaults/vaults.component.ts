@@ -3,6 +3,7 @@ import { FormControl } from '@angular/forms';
 import { Data } from '@angular/router';
 import { differenceInCalendarDays } from 'date-fns';
 import { NzMessageService } from 'ng-zorro-antd/message';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
 
 @Component({
@@ -26,7 +27,7 @@ customRanges = {
   'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
   // d.setMonth(d.getMonth() - 3);
 };
-  constructor(private http: HttpService, private message: NzMessageService) { }
+  constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
   // modal
   isDeleteModalOpen: boolean = false;
   isModalOpen: boolean = false;
@@ -53,6 +54,7 @@ customRanges = {
   searchValue: any
   vaultsList: any = [];
   _currentId : any
+  globalBranchData: any;
   // Checked:
   checked: boolean = false;
   indeterminate: boolean = false;
@@ -63,11 +65,21 @@ customRanges = {
     this.page = 1;
     this.globalPageSize = '30';
     this.getVaultsList()
+
+    this.global.globalBranchData.subscribe((res: any) => {
+      if (res) {
+        this.globalBranchData = res;
+        this.getVaultsList();
+      }
+    })
   }
 
   getVaultsList(tableFilter?) {
     this.api_call_loader['listLoader'] = true;
     let data = {}
+    if (this.globalBranchData) {
+      data['branch'] = this.globalBranchData;
+    }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;

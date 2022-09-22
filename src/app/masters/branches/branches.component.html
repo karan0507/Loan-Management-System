@@ -47,7 +47,7 @@
                         <th># Distributors</th>
                         <th># Customers</th>
                         <th># Loans</th>
-                        <th>Vaults</th>
+                        <th># Vaults</th>
                         <th>Created On</th>
                         <th>Created By</th>
                         <th nzRight>Status</th>
@@ -88,9 +88,9 @@
                         <td [ngClass]="branch.loans_assigned  > 0 ? 'cursor_pointer' : ''"
                             (click)="branch.loans_assigned ? onRedirection(branch,'loan'): ''">
                             {{branch.loans_assigned ? branch.loans_assigned  : '-'}}</td>
-                        <td [ngClass]="branch.loans_assigned  > 0 ? 'cursor_pointer' : ''"
-                            (click)="branch.loans_assigned ? onRedirection(branch,'vault'): ''">
-                            {{branch.loans_assigned ? branch.loans_assigned  : '-'}}</td>
+                        <td [ngClass]="branch.vaults_assigned  > 0 ? 'cursor_pointer' : ''"
+                            (click)="branch.vaults_assigned ? onRedirection(branch,'vault'): ''">
+                            {{branch.vaults_assigned ? branch.vaults_assigned  : '-'}}</td>
                         <td>{{branch.created_at | date: short}}</td>
                             <td>{{branch.created_by?.name}}</td>
                         <td nzRight>{{branch.status}}</td>

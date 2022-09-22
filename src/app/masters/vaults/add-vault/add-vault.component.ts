@@ -70,7 +70,7 @@ export class AddVaultComponent implements OnInit {
           this.route.navigate(['/masters/vaults'])
         } else {
           this.message.error(res?.message);
-        }
+        } 
       });
     }
     else{
@@ -78,10 +78,10 @@ export class AddVaultComponent implements OnInit {
         this.isOkLoading = false;
         if (res?.success) {
           this.message.success(res?.message);
-          this.route.navigate(['/masters/vaults'])
+          this.route.navigate(['/masters/vaults']) 
         } else {
           this.message.error(res?.message);
-        }
+        } 
       });
     }
     
