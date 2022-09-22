@@ -32,8 +32,8 @@ export class CustomersComponent implements OnInit {
   globalBranchData: any;
   date: any
   currentCustomerData: any;
-  currDistributor : any;
-  distributorList:any = []
+  currDistributor: any;
+  distributorList: any = []
   applicationStatusList: any = [{}]
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
@@ -91,7 +91,7 @@ export class CustomersComponent implements OnInit {
     if (this.globalBranchData) {
       data['branch'] = this.globalBranchData
     }
-    if(this.currDistributor){
+    if (this.currDistributor) {
       data['distributor_firm'] = this.currDistributor
     }
     if (this.searchValue) {
@@ -113,7 +113,7 @@ export class CustomersComponent implements OnInit {
       data['end_date'] = moment(this.globalDateRangeFilterData[1]).format("YYYY-MM-DD")
     }
     if (this.status) {
-      data['status'] = this.status
+      data['status_para'] = this.status
     }
     this.http.getCustomersList(data).subscribe((res: any) => {
       if (res?.success) {
@@ -128,12 +128,16 @@ export class CustomersComponent implements OnInit {
   }
 
   resetFilters() {
-
+    this.searchValue = null;
+    this.globalDateRangeFilterData = null;
+    this.currDistributor = null;
+    this.status = null;
+    this.getCustomersData();
   }
 
-  getDistributorList(){
-    this.http.getDistributorsList().subscribe((res:any)=>{
-      if(res){
+  getDistributorList() {
+    this.http.getDistributorsList().subscribe((res: any) => {
+      if (res) {
         this.distributorList = res?.data?.results
       }
     })
