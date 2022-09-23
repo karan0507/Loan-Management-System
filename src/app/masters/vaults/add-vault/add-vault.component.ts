@@ -80,7 +80,7 @@ export class AddVaultComponent implements OnInit {
           this.message.success(res?.message);
           this.route.navigate(['/masters/vaults']) 
         } else {
-          this.message.error(res?.message);
+          this.message.error(res?.message); 
         } 
       });
     }

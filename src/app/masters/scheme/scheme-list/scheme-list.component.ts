@@ -32,7 +32,7 @@ export class SchemeListComponent implements OnInit {
   isModalOpen: boolean = false; 
   switchValue: boolean = false;
   isCountModalOpen: boolean = false;
-
+ 
   // loader
   api_call_loader = {
     'listLoader': false,
