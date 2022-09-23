@@ -14,7 +14,7 @@ export class AddEditAuthUserComponent implements OnInit {
 
   ngOnInit(): void {
     this.authUserForm = this.fb.group({
-      full_name:[],
+      full_name:[null, [Validators.required, Validators.pattern('^[a-zA-Z \-\']+')]],
       addr_1:[],
       addr_2:[],
       city: [null, [Validators.required]],

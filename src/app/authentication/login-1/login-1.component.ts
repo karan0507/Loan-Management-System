@@ -66,16 +66,16 @@ export class Login1Component {
                   else {
                         let data = { 'email': form.value.email }
                         this.api_calling['getOTP'] = true
-                              this.http.forgotPasswordSendOTP(data).subscribe((res) => {
-                                    this.api_calling['getOTP'] = false
-                                    if (res.success) {
-                                          this.is_link_send = true;
-                                          this.message.success(res.message);
-                                    }
-                                    else {
-                                          this.message.error(res.message);
-                                    }
-                              })
+                        this.http.forgotPasswordSendOTP(data).subscribe((res) => {
+                              this.api_calling['getOTP'] = false
+                              if (res.success) {
+                                    this.is_link_send = true;
+                                    this.message.success(res.message);
+                              }
+                              else {
+                                    this.message.error(res.message);
+                              }
+                        })
                   }
 
             } else {
@@ -91,13 +91,13 @@ export class Login1Component {
                               this.api_calling_loader = false
                               if (res.success) {
                                     localStorage.setItem('kvix_user_data', JSON.stringify(res.data));
-                                    //     if(localStorage.getItem('kvix_user_data')){
-                                    //           var check_token_exists = JSON.parse(localStorage.getItem('kvix_user_data')).permissions;
-                                    //           check_token_exists.push('')
-                                    //         }
-                                    //   this.UserPermissionDataSubscription = this.http.globalUserPermissionsData.subscribe((value) => {
-                                    //     value.push('')
-                                    //   });
+                                    if (localStorage.getItem('kvix_user_data')) {
+                                          var check_token_exists = JSON.parse(localStorage.getItem('kvix_user_data')).permissions;
+                                          check_token_exists.push('')
+                                    }
+                                    this.UserPermissionDataSubscription = this.http.globalUserPermissionsData.subscribe((value) => {
+                                          value.push('')
+                                    });
                                     this.message.success('Welcome to Kvix');
                                     this.router.navigate(['/dashboard/home']);
 
@@ -138,20 +138,20 @@ export class Login1Component {
                   'confirm_password': this.retype_password
             }
             this.api_calling['confirmOtp'] = true
-              this.http.verifyUserOtpPassword(data).subscribe((res : any) => {
-                    this.api_calling['confirmOtp'] = false
-                    if (res.success) {
-                          this.message.success(res.message);
-                          this.is_forget = false
-                          this.is_link_send = false
-                    }
-                    else {
-                          this.message.error(res.message);
-                    }
-              }, (err) => {
-                    this.api_calling['confirmOtp'] = false
-                    console.log(err)
-              })
+            this.http.verifyUserOtpPassword(data).subscribe((res: any) => {
+                  this.api_calling['confirmOtp'] = false
+                  if (res.success) {
+                        this.message.success(res.message);
+                        this.is_forget = false
+                        this.is_link_send = false
+                  }
+                  else {
+                        this.message.error(res.message);
+                  }
+            }, (err) => {
+                  this.api_calling['confirmOtp'] = false
+                  console.log(err)
+            })
       }
 
       hidePassword() {
