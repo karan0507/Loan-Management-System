@@ -5,11 +5,18 @@ import { NzModalService } from 'ng-zorro-antd/modal';
 import { GlobalServicesService } from '../../services/global-services.service';
 import { HttpService } from '../../services/http.service';
 import { ThemeConstantService } from '../../services/theme-constant.service';
+import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { BrowserTestingModule } from '@angular/platform-browser/testing';
+import { formatDate } from '@angular/common';
+
 
 @Component({
     selector: 'app-quick-view',
-    templateUrl: './quick-view.component.html'
+    templateUrl: './quick-view.component.html',
+    styleUrls: ['./quick-view.component.css']
+    
 })
+
 
 export class QuickViewComponent {
     @Input()
@@ -24,12 +31,17 @@ export class QuickViewComponent {
         { label: 'Mobile no.', data: '' },
         { label: 'Email-ID', data: '' },
     ]
+    // postdata : {id : number , new_password : string,confirm_password : string}
+
     // isChangePassword : boolean = false;
+    // changeImageForm : FormGroup;
+    changePasswordForm : FormGroup;
     _apiCallLoader : boolean = false
-    selectedHeaderColor: string;
+    selectedHeaderColor: string;    
     isSideNavDark: boolean;
     isFolded: boolean;
     isChangePassword: boolean = false;
+    isProfileChanged : boolean = false;
     constructor(private themeService: ThemeConstantService, public globalFunction: GlobalServicesService,
         private modal: NzModalService, private http : HttpService, private router : Router, private message: NzMessageService) { }
 
@@ -42,6 +54,17 @@ export class QuickViewComponent {
             this.profileDetails[4].data = res?.user_details?.email;
             //this.profileImage.data = res?.user_details?.profile_image;
         })
+        this.changePasswordForm = new FormGroup({
+            'new_password' : new FormControl(null,Validators.required),
+            'retype_password': new FormControl(null,Validators.required)
+
+        },
+        );
+
+        // this.changeImageForm = new FormGroup({
+        //  'new_image' : new FormControl(null,Validators.required)
+        // })
+
         this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);
         this.themeService.isSideNavDarkChanges.subscribe(isDark => this.isSideNavDark = isDark);
         this.themeService.selectedHeaderColor.subscribe(color => this.selectedHeaderColor = color);
@@ -57,9 +80,7 @@ export class QuickViewComponent {
 
     toggleFold() {
         this.themeService.toggleFold(this.isFolded);
-    }
-
-   
+    }   
 
     onCloseDrawer(){
        this.foldedDrawer.emit({
@@ -101,12 +122,65 @@ export class QuickViewComponent {
         this.isChangePassword = true;
     }
 
-    changePassword(){
-    
+    onClickSubmit(id: string){
+        if(this.changePasswordForm.valid){
+             console.log(this.changePasswordForm.value.new_password);
+             if(this.changePasswordForm.value.new_password!=this.changePasswordForm.value.retype_password){
+                this.message.error("please Make sure both field are correct")
+                return;
+             }
+              let id1 ;
+             if (JSON.parse(localStorage.getItem('kvix_user_data'))){
+                 id1 = JSON.parse(localStorage.getItem('kvix_user_data')).user_details.id;
+               }
+              let postData = {
+                id : id1,
+                new_password : this.changePasswordForm.value.new_password,
+                confirm_password : this.changePasswordForm.value.retype_password
+              }
+              this.changePasswordForm.reset();
+              this._apiCallLoader=true;
+              this.http.changeUserInternalPassword(postData).subscribe((res)=>{
+                this._apiCallLoader=false;
+                this.message.success("password successfully updated")
+              this.handleCancel();
+         },(err)=>{
+            this._apiCallLoader=false;
+         })
+        }  
+      
     }
 
     handleCancel() : void{
         this.isChangePassword=false;
+        this.isProfileChanged=false;
+    }
+   SelectedFile  = null;
+
+    openImage(){
+        this.isProfileChanged=true;
+    }
+   
+    onUploadImage(){
+        if(this.SelectedFile!=null){
+       const formData = new FormData();
+       formData.append('image',this.SelectedFile);
+       this.http.userImageChange(formData).subscribe((res)=>{
+        console.log(res);
+        this.message.success("image is updated");
+        this.handleCancel();        
+       },(err)=>{
+          this.message.error("image upload false");
+       })
+
+    } else{
+        this.message.error("please select the image file")
+    }
+    }
+    onFileSelected(event : Event){
+        if((<HTMLInputElement>event.target).files.length>0){
+      this.SelectedFile= (<HTMLInputElement>event.target).files[0];
+      console.log(this.SelectedFile);}
     }
 }
 

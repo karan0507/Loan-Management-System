@@ -45,8 +45,16 @@ export class HttpService {
   }
 
   public logoutUserAPI(): any {
-    let data
+    let data;
     return this.http.post((this.url + `internal-admin/internal-logout/`), data);
+  }
+
+  public changeUserInternalPassword(data): any{
+    return this.http.post((this.url + `internal-admin/internal-change-password/`),data);
+  }
+
+  public userImageChange(data) : any{
+    return this.http.post((this.url + `internal-admin/internal-change-profile-image/`),data);
   }
 
   //   public createOnline$() {
