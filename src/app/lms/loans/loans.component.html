@@ -16,17 +16,17 @@
             <div class="col-xl-9 mb-3 d-flex justify-content-xl-end flex-wrap">
                 <nz-range-picker  [(ngModel)]="dateFilterValues" (ngModelChange)="getLoansList()" [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;"></nz-range-picker>
                 <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear
-                    nzPlaceHolder="Filter By Distributor"  [(ngModel)]="status">
+                    nzPlaceHolder="Filter By Distributor"  >
                     <!-- <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
                     <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option> -->
                 </nz-select>
                 <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear
-                    nzPlaceHolder="Filter By Customer" [(ngModel)]="status">
+                    nzPlaceHolder="Filter By Customer" >
                     <!-- <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
                     <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option> -->
                 </nz-select>
                 <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Status"
-                    [ngModel]="status" (ngModelChange)="getLoansList()">
+                [(ngModel)]="status" (ngModelChange)="getLoansList()">
                     <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
                     <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
                 </nz-select>
@@ -69,7 +69,7 @@
                         <td>₹ {{global.amountFromatterFinction(loan.outstanding_amount? loan.outstanding_amount:0)}}</td>
                         <td>{{loan.loan_disbursement_date | date: "medium"}}</td>
                         <td>{{loan.loan_due_date | date: "medium"}} </td>
-                        <td class="pointer" (click)="isSchemeModalOpen=true">{{loan.scheme_name? loan.scheme_name:'-'}}</td>
+                        <td class="pointer" (click)="isSchemeModalOpen=true">{{loan.loan_scheme_name? loan.loan_scheme_name:'-'}}</td>
                         <td>{{'-'}}</td>
                         <td>Document
                             Upload</td>
@@ -123,10 +123,10 @@
 </section>
 
 <section class="wrapper">
-    <nz-modal [(nzVisible)]="isSchemeModalOpen" nzClassName="titleContent" [nzTitle]="null" [nzClosable]="false "
-        (nzOnCancel)="this.isSchemeModalOpen=false" [nzFooter]="null" [nzWidth]="1000">
+    <nz-modal [(nzVisible)]="isSchemeModalOpen" nzClassName="titleContent" [nzTitle]="null" [nzClosable]="false"
+         [nzFooter]="null" [nzWidth]="1000">
         <!-- for tables  -->
-        <nz-table #columnTable [nzData]="['']" [nzTotal]="total_count" [nzShowTotal]="total_count"
+        <nz-table #columnTable [nzData]="['']"
             [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="1" [nzPageSize]="10"
             [nzScroll]="{ x: '', y: '50vh' }">
             <!-- Lender Table  -->

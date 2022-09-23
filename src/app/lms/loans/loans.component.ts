@@ -26,9 +26,10 @@ customRanges = {
   // d.setMonth(d.getMonth() - 3);
 };
 
+
+  constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
   loansList: any = []
   status: any
-  constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
   isSchemeModalOpen:boolean=false;
   api_call_loader = {
     'listLoader': false,
@@ -63,7 +64,7 @@ customRanges = {
       data['page'] = 1
       data['search'] = this.searchValue
     }
-    if (this.dateFilterValues) {
+    if (this.dateFilterValues && (this.dateFilterValues[0])) {
       let start_date = this.formatDate(this.dateFilterValues[0]);
       let end_date = this.formatDate(this.dateFilterValues[1]);
       data['page'] = 1
@@ -106,10 +107,8 @@ customRanges = {
 
   resetFilters() {
     this.searchValue = null;
+    this.dateFilterValues = null;
     this.status = null;
-    this.page = 1;
+    this.getLoansList();
   }
-
-  //modal
-  deleteModalOpen: boolean = false;
 }

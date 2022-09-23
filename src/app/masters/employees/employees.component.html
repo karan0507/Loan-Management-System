@@ -24,7 +24,7 @@
                 <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="dateFilterValues"
                     [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" (ngModelChange)="getEmployeeList()">
                 </nz-range-picker>
-                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="filterByValue"
+                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" (nzFocus)="getRoles()" [(ngModel)]="filterByValue"
                     (ngModelChange)="getEmployeeList()" nzAllowClear nzPlaceHolder="Filter By Role">
                     <nz-option *ngFor="let role of roleList" [nzValue]="role.id" [nzLabel]="role.name"></nz-option>
                 </nz-select>

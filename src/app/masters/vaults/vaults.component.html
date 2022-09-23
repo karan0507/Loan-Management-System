@@ -28,10 +28,9 @@
                     <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
                     <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
                 </nz-select>
-                <nz-select class=" mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByStatus" nzAllowClear
+                <nz-select class=" mb-xl-0 mb-2" style="min-width: 10rem;" (nzFocus)="getLendersList()" [(ngModel)]="lenderId" nzAllowClear
                     (ngModelChange)="getVaultsList()" nzPlaceHolder="Filter By Lenders">
-                    <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
-                    <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
+                    <nz-option *ngFor="let lender of lendersList; index as i" [nzValue]="lender.id" [nzLabel]="lender.display_name"></nz-option>
                 </nz-select>
             </div>
         </div>
