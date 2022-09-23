@@ -79,7 +79,7 @@
                         </td>
                         <td>
                             <!-- (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.customers_assigned; title = 'Customers'" -->
-                            <div [ngClass]="data?.customers_assigned > 0 ? 'pointer' : ''" [style.pointer-events]="data?.customers_assigned > 0 ? 'auto' : 'none'" routerLink="/customer">
+                            <div [ngClass]="data?.customers_assigned > 0 ? 'pointer' : ''" [style.pointer-events]="data?.customers_assigned > 0 ? 'auto' : 'none'" routerLink="/distributor/view-distributor'">
                                 {{data?.customers_assigned > 0 ? data?.customers_assigned : '-' }}
                             </div>
                         </td>

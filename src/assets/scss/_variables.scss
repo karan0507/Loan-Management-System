@@ -308,12 +308,12 @@ $table-cell-padding:            .75rem !default;
 $table-sm-cell-padding:         .3rem !default;
 $table-bg:                      transparent !default;
 $table-color:                   $body-color;
-$table-head-bg:                rgba(102, 165, 174, 0.2)   !important;
+$table-head-bg:                 rgba(102, 165, 174, 0.2)   !important;
 $table-head-color:              $gray-dark !default;
 $table-foot-bg:                 transparent !default;
 $table-foot-color:              $gray-dark !default;
 $table-border-color:            $gray-lighter !default;
-$table-spacing:                 0.9375rem !default;
+$table-spacing:                 0.7375rem !default;
 $table-spacing-sm:              0.9375rem !default;
 $table-spacing-lg:              0.9375rem !default;
 $table-hover:                   #fcfcfc !default;
@@ -324,7 +324,6 @@ $table-border:                  $border-color !default;
 $table-border-radius:           4px !default;
 $table-column-sorter-size:      0.9375rem;
 $table-row-expand-icon-size:    1.0625rem !default;
-
 
 
 // Form states and alerts

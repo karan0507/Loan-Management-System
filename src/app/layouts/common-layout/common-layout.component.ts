@@ -25,7 +25,7 @@ export class CommonLayoutComponent {
     showBreadCrumb: any;
     UserPermissionDataSubscription: any
     isSlash: boolean = false
-
+    mappingData : any[];
     // Global Route Data:
     globalCommonData: any = [];
 
@@ -81,8 +81,8 @@ export class CommonLayoutComponent {
         this.themeService.isSideNavDarkChanges.subscribe(isDark => this.isSideNavDark = isDark);
         this.themeService.selectedHeaderColor.subscribe(color => this.selectedHeaderColor = color);
         this.themeService.isExpandChanges.subscribe(isExpand => this.isExpand = isExpand);
-        this.globaldata.globalBranchData.subscribe((res:any)=>{
-            if(res){
+        this.globaldata.globalBranchData.subscribe((res: any) => {
+            if (res) {
                 this.selectedBranch = res
             }
         })
@@ -132,21 +132,37 @@ export class CommonLayoutComponent {
     VerifyUserFunction() {
         this.http.VerifyUser().subscribe((res) => {
             if (res.success) {
-                // this.http.setPermissionValue(res.data.data.permissions_slug_list)
                 localStorage.setItem('kvix_user_data', JSON.stringify(res.data));
-                this.globaldata.sendUserData(res?.data);
                 if (localStorage.getItem('kvix_user_data')) {
-                    var check_token_exists = JSON.parse(localStorage.getItem('kvix_user_data'))?.permissions;
-                    check_token_exists.push('')
+                    let check_token_exists
+                    let temp = JSON.parse(localStorage.getItem('kvix_user_data')).role_permission?.role_controler_mapping;
+                    for (let i = 0; i < temp.length; i++) {
+                        // console.log(temp[i]?.controller_function);
+                        
+                       for (let j = 0; j < temp[i]?.controller_function?.length; j++) {
+                        console.log(temp[i].controller_function[j]);
+                        check_token_exists.push(temp[i].controller_function[j])
+                       }
+                    }
+                    console.log(check_token_exists);
+
+                    
+                    JSON.parse(localStorage.getItem('kvix_user_data')).role_permission?.role_controler_mapping.forEach(element => {
+                        check_token_exists = element?.controller_function;
+                        check_token_exists.push('')
+                    });
+
+                    // var check_token_exists = JSON.parse(localStorage.getItem('kvix_user_data')).role_permission?.role_controler_mapping;
+
                     this.permissionsService.loadPermissions(check_token_exists);
                 }
                 this.UserPermissionDataSubscription = this.http.globalUserPermissionsData.subscribe((value) => {
                     value.push('')
                     this.permissionsService.loadPermissions(value);
                 });
-                // if(res.data.data.icon){
-                // //   this.http.setBrandLogoValueOnChange(res.data.data.icon)
-                // }
+                // this.message.success('Welcome to Kvix');
+                // this.router.navigate(['/dashboard/home']);
+
             }
             else {
                 this.router.navigate(['/authentication/login']);

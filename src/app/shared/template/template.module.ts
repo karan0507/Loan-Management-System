@@ -1,3 +1,4 @@
+import { NgxPermissionsModule } from 'ngx-permissions';
 import { NgModule } from '@angular/core';
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
@@ -50,6 +51,7 @@ const antdModule = [
         RouterModule,
         CommonModule,
         SharedModule,
+        NgxPermissionsModule.forChild(),
         ...antdModule
     ],
     declarations: [

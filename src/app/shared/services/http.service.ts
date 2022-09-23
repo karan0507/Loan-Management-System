@@ -128,7 +128,7 @@ export class HttpService {
   }
 
   public getCustomersDetails(id) {
-    return this.http.get(this.url + 'customer/customer_admin-detail/' + id)
+    return this.http.get(this.url + 'customer/customer_admin-detail_to_edit/' + id)
   }
 
   public deleteCustomerDetails(id) {
