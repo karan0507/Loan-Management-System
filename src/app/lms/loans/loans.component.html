@@ -14,19 +14,19 @@
                 </button>
             </div>
             <div class="col-xl-9 mb-3 d-flex justify-content-xl-end flex-wrap">
-                <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;"></nz-range-picker>
+                <nz-range-picker  [(ngModel)]="dateFilterValues" (ngModelChange)="getLoansList()" [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;"></nz-range-picker>
                 <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear
-                    nzPlaceHolder="Filter By Distributor" [ngModel]="status">
+                    nzPlaceHolder="Filter By Distributor"  >
                     <!-- <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
                     <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option> -->
                 </nz-select>
                 <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear
-                    nzPlaceHolder="Filter By Customer" [ngModel]="status">
+                    nzPlaceHolder="Filter By Customer" >
                     <!-- <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
                     <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option> -->
                 </nz-select>
                 <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Status"
-                    [ngModel]="status" (ngModelChange)="getLoansList()">
+                [(ngModel)]="status" (ngModelChange)="getLoansList()">
                     <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
                     <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
                 </nz-select>
@@ -41,7 +41,7 @@
                 [nzShowTotal]="botTotalCount" (nzQueryParams)="loansList[0] ? getLoansList($event) : ''"
                 [nzScroll]="{ x: '1500px', y: '50vh' }" [nzLoading]="api_call_loader['listLoader']">
                 
-                <thead>
+                <thead> 
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
                         <!-- <th>Firm Name</th> -->
@@ -122,27 +122,11 @@
     </nz-card>
 </section>
 
-<nz-modal [(nzVisible)]="deleteModalOpen" [nzWidth]="'600px'" nzClassName="titleContent" [nzTitle]="null"
-    [nzClosable]="false" (nzOnCancel)="deleteModalOpen = false" [nzFooter]="null">
-
-    <div class="d-flex flex-column justify-content-center">
-        <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-        <h3 class="text-center my-3">You are about to delete Loan details
-            with UID as L-00001</h3>
-        <p class="text-center">This action will delete the details permanently.
-            Are You Sure? </p>
-        <div class="d-flex justify-content-center">
-            <button nz-button class="text-black border-dark" nzType="default" nzGhost>Cancel</button>
-            <button nz-button nzType="primary" class="ml-3  text-white border-0">Ok</button>
-
-        </div>
-    </div>
-</nz-modal>
 <section class="wrapper">
-    <nz-modal [(nzVisible)]="isSchemeModalOpen" nzClassName="titleContent" [nzTitle]="null" [nzClosable]="false "
-        (nzOnCancel)="this.isSchemeModalOpen=false" [nzFooter]="null" [nzWidth]="1000">
+    <nz-modal [(nzVisible)]="isSchemeModalOpen" nzClassName="titleContent" [nzTitle]="null" [nzClosable]="false"
+         [nzFooter]="null" [nzWidth]="1000">
         <!-- for tables  -->
-        <nz-table #columnTable [nzData]="['']" [nzTotal]="total_count" [nzShowTotal]="total_count"
+        <nz-table #columnTable [nzData]="['']"
             [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="1" [nzPageSize]="10"
             [nzScroll]="{ x: '', y: '50vh' }">
             <!-- Lender Table  -->

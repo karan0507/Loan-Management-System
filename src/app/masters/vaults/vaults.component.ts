@@ -60,6 +60,7 @@ customRanges = {
   indeterminate: boolean = false;
   listOfCurrentPageData: readonly Data[] = [];
   setOfCheckedId = new Set<number>();
+  lenderId:any;
 
   ngOnInit(): void {
     this.page = 1;
@@ -95,7 +96,7 @@ customRanges = {
       data['keyword'] = this.searchValue;
     }
 
-    if (this.dateFilterValues) {
+    if (this.dateFilterValues && (this.dateFilterValues[0])) {
       let start_date = this.formatDate(this.dateFilterValues[0]);
       let end_date = this.formatDate(this.dateFilterValues[1]);
       data['page'] = 1
@@ -107,6 +108,11 @@ customRanges = {
       data['page'] = 1
       data['status'] = this.filterByStatus;
     }
+    if (this.lenderId) {
+      data['page'] = 1
+      data['lender'] = this.lenderId;
+    }
+
 
     this.http.getVaultList(data).subscribe((res: any) => {
       if (res?.success) {
@@ -201,6 +207,18 @@ customRanges = {
 
   //filter by
   filterByStatus: any;
+
+  //getLenders
+  lendersList: any[] = [];
+  getLendersList() {
+    this.http.getChildLendersList(null).subscribe(res => {
+      if (res?.success) {
+        this.lendersList = res?.data?.results;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
+  }
 
  // Table Dropdowns functions
  expandSet = new Set<number>();

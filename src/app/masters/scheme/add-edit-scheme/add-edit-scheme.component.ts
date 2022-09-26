@@ -73,7 +73,7 @@ export class AddEditSchemeComponent implements OnInit {
       if (this.lenderCheckbox[i] === true) {
         isLenderAssigned = true;
         lenderAssigned.push(parseInt(i));
-      }
+      } 
     }
 
     // this.message.success("New Scheme has been added successfully")

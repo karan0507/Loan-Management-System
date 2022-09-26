@@ -60,7 +60,6 @@ export class EmployeesComponent implements OnInit {
     this.page = 1;
     this.globalPageSize = '30';
     this.getEmployeeList()
-    this.getRoles();
 
     this.global.globalBranchData.subscribe((res: any) => {
       if (res) {

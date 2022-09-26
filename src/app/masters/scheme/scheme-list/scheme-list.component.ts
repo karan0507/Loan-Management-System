@@ -32,7 +32,7 @@ export class SchemeListComponent implements OnInit {
   isModalOpen: boolean = false; 
   switchValue: boolean = false;
   isCountModalOpen: boolean = false;
-
+ 
   // loader
   api_call_loader = {
     'listLoader': false,
@@ -71,7 +71,7 @@ export class SchemeListComponent implements OnInit {
       data['keyword'] = this.searchValue;
     }
 
-    if (this.dateFilterValues) {
+    if (this.dateFilterValues && (this.dateFilterValues[0])) {
       let start_date = this.formatDate(this.dateFilterValues[0]);
       let end_date = this.formatDate(this.dateFilterValues[1]);
       data['page'] = 1
