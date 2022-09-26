@@ -1,4 +1,4 @@
-<nz-card>
+<nz-card [nzLoading]="isEditMode ? cardLoader : null">
   <form nz-form [formGroup]="addEmployeeForm" class="row">
     <!-- firstName -->
     <nz-form-item class="col-lg-6">
