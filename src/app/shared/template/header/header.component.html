@@ -87,13 +87,13 @@
             </li> -->
             <li >
                 <a (click)="quickViewToggle()">
-                    <nz-avatar *ngIf="profileImage.data.length==0" [nzIcon]="'user'"></nz-avatar>
-             <img *ngIf="profileImage.data.length>0"  [src]="profileImage.data" style="border-radius: 50%; height: 2.2rem; width: 2.2rem;"/>
+                    <!-- <nz-avatar *ngIf="profileImage.length==0" [nzIcon]="'user'"></nz-avatar> -->
+             <img  [src]="getImage()" (sendImage)="onImageChange($event)" style="border-radius: 50%; height: 2.2rem; width: 2.2rem;"/>
              
             </a>
                 <nz-drawer [nzWidth]="350" [nzTitle]="null" [nzClosable]="false" [nzVisible]="quickViewVisible"
                     nzPlacement="right" (nzOnClose)="quickViewToggle()" [nzCloseOnNavigation]="true" [nzCloseIcon]="true">
-                    <app-quick-view (foldedDrawer)=onDrawerAdded($event) [profileImage]="profileImage.data"></app-quick-view>
+                    <app-quick-view (foldedDrawer)=onDrawerAdded($event) [profileImage]="profileImage"></app-quick-view>
                 </nz-drawer>
             </li>
         </ul>

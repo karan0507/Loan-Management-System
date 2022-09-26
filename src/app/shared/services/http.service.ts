@@ -296,8 +296,10 @@ export class HttpService {
     return this.http.get(this.url + 'platform_central/get-role_controler_mapping/' + id)
   }
 
-  public getCollateralsList() {
-    return this.http.get(this.url + '')
+  public getCollateralsList(data) {
+    // console.log(data);
+    return this.http.get(this.url + 'collateral/collateral_admin-list/',{params:data})
+  
   }
 
   public viewCollateralStatus() {

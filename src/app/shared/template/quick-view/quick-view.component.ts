@@ -22,7 +22,17 @@ export class QuickViewComponent {
     @Input()
     profileImage : string;
 
+    profileImage2 : string;
+
+    getImage(){
+        if(this.profileImage2.length>0){
+            return this.profileImage2;
+        } 
+        return this.profileImage;
+    }
+
     @Output() foldedDrawer = new EventEmitter<{ value: boolean }>();
+    @Output()  sendImage = new EventEmitter<{value : string}>();
 
     profileDetails = [
         { label: 'First Name', data: '', mobile: '', email: '' },
@@ -31,21 +41,18 @@ export class QuickViewComponent {
         { label: 'Mobile no.', data: '' },
         { label: 'Email-ID', data: '' },
     ]
-    // postdata : {id : number , new_password : string,confirm_password : string}
-
-    // isChangePassword : boolean = false;
-    // changeImageForm : FormGroup;
+    SelectedFile  = null;
     changePasswordForm : FormGroup;
     _apiCallLoader : boolean = false
     selectedHeaderColor: string;    
     isSideNavDark: boolean;
     isFolded: boolean;
     isChangePassword: boolean = false;
-    isProfileChanged : boolean = false;
     constructor(private themeService: ThemeConstantService, public globalFunction: GlobalServicesService,
         private modal: NzModalService, private http : HttpService, private router : Router, private message: NzMessageService) { }
 
     ngOnInit(): void {
+        this.profileImage2="";
         this.globalFunction.globalUserData.subscribe(res => {
             this.profileDetails[0].data = res?.user_details?.first_name;
             this.profileDetails[1].data = res?.user_details?.last_name;
@@ -61,9 +68,7 @@ export class QuickViewComponent {
         },
         );
 
-        // this.changeImageForm = new FormGroup({
-        //  'new_image' : new FormControl(null,Validators.required)
-        // })
+        
 
         this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);
         this.themeService.isSideNavDarkChanges.subscribe(isDark => this.isSideNavDark = isDark);
@@ -86,6 +91,12 @@ export class QuickViewComponent {
        this.foldedDrawer.emit({
         value : false
        })
+    }
+
+    onSendImage(){
+      this.sendImage.emit({
+        value : this.profileImage2
+      })
     }
 
     showLogoutModalConfirm(): void {
@@ -142,7 +153,7 @@ export class QuickViewComponent {
               this._apiCallLoader=true;
               this.http.changeUserInternalPassword(postData).subscribe((res)=>{
                 this._apiCallLoader=false;
-                this.message.success("password successfully updated")
+                this.message.success(res?.message);
               this.handleCancel();
          },(err)=>{
             this._apiCallLoader=false;
@@ -153,34 +164,29 @@ export class QuickViewComponent {
 
     handleCancel() : void{
         this.isChangePassword=false;
-        this.isProfileChanged=false;
-    }
-   SelectedFile  = null;
-
-    openImage(){
-        this.isProfileChanged=true;
     }
    
-    onUploadImage(){
-        if(this.SelectedFile!=null){
-       const formData = new FormData();
-       formData.append('image',this.SelectedFile);
-       this.http.userImageChange(formData).subscribe((res)=>{
-        console.log(res);
-        this.message.success("image is updated");
-        this.handleCancel();        
-       },(err)=>{
-          this.message.error("image upload false");
-       })
 
-    } else{
-        this.message.error("please select the image file")
-    }
-    }
+  
+   
     onFileSelected(event : Event){
         if((<HTMLInputElement>event.target).files.length>0){
-      this.SelectedFile= (<HTMLInputElement>event.target).files[0];
-      console.log(this.SelectedFile);}
+           this.SelectedFile= (<HTMLInputElement>event.target).files[0];
+           const formData = new FormData();
+           formData.append('image',this.SelectedFile);
+           this.http.userImageChange(formData).subscribe((res)=>{
+            console.log(res.data.admin_user_updated_profile_image);
+            this.profileImage2 = res.data.admin_user_updated_profile_image;
+            this.onSendImage()
+             this.message.success(res?.message);
+             this.handleCancel();        
+              },(res,err)=>{
+                this.message.error(res?.message);
+              })
+    }
+    else{
+        this.message.error("please select a file first");
+    }
     }
 }
 

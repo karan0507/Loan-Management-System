@@ -18,7 +18,7 @@ export class CollateralsComponent implements OnInit {
   //  Table attributes
   page: any
   globalPageSize: any;
-  total_count: any = 5;
+  total_count: any ;
   searchValue: any
   collatralsList: any = [
     {id:1,name:'Rohit', firm_name:'PGNP',uid:'0231',no_of_peices:'9',gross_weight:'10',net_weight:'11',purity:'100',loan_rate:'209230',asset_value:'8,32,100',computed_value:'32122',current_value:'643311', pure_gold:'10',sr_no:'02122',gold_price:'52121',collateral_status:'Active', vault:'Vault 1'},
@@ -52,15 +52,17 @@ export class CollateralsComponent implements OnInit {
       data['search'] = this.searchValue
     }
     this.api_call_loader['listLoader'] = false
-    // this.http.getCollateralsList().subscribe((res: any) => {
-    //   if (res?.success) {
-    //     this.collatralsList = res?.data
-    //     this.api_call_loader['listLoader'] = false
-    //   } else {
-    //     this.message.error(res?.message)
-    //     this.api_call_loader['listLoader'] = false
-    //   }
-    // })
+    this.http.getCollateralsList(data).subscribe((res: any) => {
+      if (res?.success) {
+        console.log(res?.data.results);
+        this.total_count = res?.data.total_count;
+        this.collatralsList = res?.data.results;
+        this.api_call_loader['listLoader'] = false
+      } else {
+        this.message.error(res?.message)
+        this.api_call_loader['listLoader'] = false
+      }
+    })
   }
 
   resetFilters() {
