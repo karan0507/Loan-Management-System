@@ -91,10 +91,15 @@
                                 <nz-form-item *ngIf="is_link_send">
                                     <nz-form-label nzRequired>OTP</nz-form-label>
                                     <nz-form-control nzErrorTip="Please input your OTP!">
-                                        <nz-input-group [nzPrefix]="prefixLock">
-                                            <input type="number" nz-input [(ngModel)]="otp" name="otp" placeholder="OTP"
-                                                autocomplete="cc-number">
-                                        </nz-input-group>
+                                        <div class="otp_container mt-4">
+                                            <ng-otp-input (onInputChange)="onInputChange($event)"
+                                              [config]="{length : 4, btnClass : 'hide_otp_btn', allowNumbersOnly : true }"></ng-otp-input>
+                                          </div>
+                                        <!-- <nz-input-group [nzPrefix]="prefixLock"> -->
+                                            
+                                            <!-- <input type="number" nz-input [(ngModel)]="otp" name="otp" placeholder="OTP"
+                                                autocomplete="cc-number"> -->
+                                        <!-- </nz-input-group> -->
                                     </nz-form-control>
                                 </nz-form-item>
 

@@ -27,6 +27,7 @@ export class Login1Component {
       is_forget: boolean = false;
       is_link_send: boolean;
       otp = '';
+      otpBoxValue = ''
       new_password = '';
       retype_password = '';
       isView: boolean = false;
@@ -75,6 +76,10 @@ export class Login1Component {
                               else {
                                     this.message.error(res.message);
                               }
+                        },
+                        error=>{
+                              this.api_calling['getOTP'] = false
+                              this.message.error(error?.error?.detail)
                         })
                   }
 
@@ -125,8 +130,11 @@ export class Login1Component {
             }
       }
       VerifyOtp() {
-            console.log(this.otp)
-            if (!this.otp) {
+            if (this.otpBoxValue.length < 4) {
+                  this.message.error('Please enter 4 digit OTP')
+                  return;
+            }
+            if (!this.otpBoxValue) {
                   this.message.error('Please enter OTP')
                   return false
             }
@@ -142,9 +150,11 @@ export class Login1Component {
                   this.message.error('new password and retype password should be match')
                   return false
             }
+            console.log(this.forgetForm.value.email);
+            
             let data = {
                   'email': this.forgetForm.value.email,
-                  'otp': this.otp,
+                  'otp': this.otpBoxValue,
                   'new_password': this.new_password,
                   'confirm_password': this.retype_password
             }
@@ -171,5 +181,9 @@ export class Login1Component {
             } else {
                   this.isView = true
             }
+      }
+
+      onInputChange(event) {
+            this.otpBoxValue = event
       }
 }    

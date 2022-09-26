@@ -1,3 +1,4 @@
+// import { NgOtpInputModule } from 'ng-otp-input';
 import { NgModule } from '@angular/core';
 import { CommonModule } from "@angular/common";
 import { SharedModule } from '../shared/shared.module';
@@ -19,7 +20,7 @@ import { SignUp3Component } from './sign-up-3/sign-up-3.component';
 import { Error1Component } from './error-1/error-1.component';
 import { Error2Component } from './error-2/error-2.component';
 import { DemoNgZorroAntdModule } from '../ng-zorro-antd.module';
-
+import { NgOtpInputModule } from 'ng-otp-input';
 const antdModule= [
     NzFormModule,
     NzInputModule,
@@ -35,6 +36,7 @@ const antdModule= [
         ReactiveFormsModule,
         FormsModule,
         DemoNgZorroAntdModule,
+        NgOtpInputModule,
         AuthenticationRoutingModule,
         ...antdModule
     ],
