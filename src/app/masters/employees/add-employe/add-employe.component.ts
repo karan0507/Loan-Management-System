@@ -92,16 +92,16 @@ export class AddEmployeComponent implements OnInit {
   }
 
   editId: any;
+  cardLoader:boolean=false;
   setValuesForEdit() {
     if (!this.isEditMode) {
       return;
     }
-    const loader = this.message.loading('Loading...', { nzDuration: 0 }).messageId;
+    this.cardLoader=true;
     this.acRoute.queryParams.subscribe((res: any) => {
       if (res?.id) this.editId = res.id;
     });
     this.http.getSpecificEmployee(this.editId).subscribe(res => {
-      this.message.remove(loader);
       if (res?.success) {
         const data = res?.data;
         this.addEmployeeForm.get('firstName').setValue(data.first_name);
@@ -115,6 +115,7 @@ export class AddEmployeComponent implements OnInit {
         this.addEmployeeForm.get('role').setValue(data.role.id);
         this.addEmployeeForm.get('branch').setValue(data.branches_assigned);
         this.addEmployeeForm.get('status').setValue(data.status);
+        this.cardLoader=false;
       } else {
         this.message.error(res?.message);
       }

@@ -3,7 +3,7 @@
     <div class="row">
         <div class="col-md-7">
             <form nz-form [formGroup]="schemeForm">
-                <nz-card>
+                <nz-card [nzLoading]="isEditMode ? cardLoader : null">
                     <nz-table [nzData]="['']" [nzFrontPagination]="false" [nzShowSizeChanger]="false" class="p-0"
                     [nzScroll]="{ x: '', y: '' }">
                         <thead>
@@ -47,7 +47,7 @@
                         </tbody>
                     </nz-table>
                 </nz-card>
-                <nz-card>
+                <nz-card [nzLoading]="isEditMode ? cardLoader : null">
                     <nz-table [nzData]="['']" [nzFrontPagination]="false" [nzShowSizeChanger]="false" class="p-0"
                         [nzFooter]="Footer" [nzScroll]="{ x: '', y: '' }">
                         <thead>
@@ -106,7 +106,7 @@
         </div>
 
         <div class="col-md-5">
-            <nz-card>
+            <nz-card [nzLoading]="isEditMode ? cardLoader : null">
                 <nz-page-header class="card-bg-light" [nzTitle]="firmDetails">
                     <ng-template #firmDetails>
                         <div class="d-flex px-3">

@@ -1,4 +1,4 @@
-<nz-card>
+<nz-card [nzLoading]="isEditMode ? cardLoader : null">
   <form nz-form [formGroup]="addBranchForm" class="row">
     <!-- branchName -->
     <nz-form-item class="col-lg-6">

@@ -1,4 +1,4 @@
-<nz-card>
+<nz-card [nzLoading]="isEditMode ? cardLoader : null">
   <form nz-form [formGroup]="addVaultForm" class="row">
     <!-- Vault Name -->
     <nz-form-item class="col-lg-6">
