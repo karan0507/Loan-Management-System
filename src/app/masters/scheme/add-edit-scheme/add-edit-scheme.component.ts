@@ -28,10 +28,11 @@ export class AddEditSchemeComponent implements OnInit {
   };
 
   schemeForm: FormGroup
-  btnLoader: false
+  btnLoader: false;
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService,
     private route: Router, private ac_route: ActivatedRoute) { }
 
+  isEditMode: boolean = false;
   ngOnInit(): void {
     this.getLendersList();
     this.schemeForm = this.fb.group({
@@ -73,7 +74,7 @@ export class AddEditSchemeComponent implements OnInit {
       if (this.lenderCheckbox[i] === true) {
         isLenderAssigned = true;
         lenderAssigned.push(parseInt(i));
-      } 
+      }
     }
 
     // this.message.success("New Scheme has been added successfully")
@@ -99,6 +100,8 @@ export class AddEditSchemeComponent implements OnInit {
       }
     });
   }
+
+  cardLoader: boolean = false;
 
   lendersList: any[] = [];
   lenderCheckbox: any = {};
