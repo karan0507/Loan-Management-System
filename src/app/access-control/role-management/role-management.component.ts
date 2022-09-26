@@ -16,51 +16,27 @@ export class RoleManagementComponent implements OnInit {
     'button': false
   }
   //  Table attributes
-  page: any 
-  globalPageSize: any;
-  total_count: any = 5;
-  rolesList: any = [
-    {id:1,name:'Rohit'},
-    {id:2,name:'Marketing Executive'},
-    {id:3,name:'Team-Lead'},
-    {id:4,name:'Manager'},
-    {id:5,name:'Senior Manager'},
-    {id:6,name:'BDO'},
-    {id:7,name:'Delivery Person'},
-  ];
-
+  rolesList: any[];
+  isOkLoading:boolean=false;
 
   ngOnInit(): void {
     this.roleForm = new FormGroup({
       role: new FormControl('', [Validators.required]),
     });
-    this.page = 1;
-    this.globalPageSize = '30';
     this.getRoleList()
   } 
 
   getRoleList(tableFilter?) {
     this.api_call_loader['listLoader'] = true;
-    let data = {}
-    if (tableFilter) {
-      this.page = tableFilter?.pageIndex;
-      this.globalPageSize = tableFilter?.pageSize;
-      data['page'] = this.page
-      data['limit'] = this.globalPageSize
-    } else {
-      data['page'] = this.page
-      data['limit'] = this.globalPageSize
-    }
-    this.api_call_loader['listLoader'] = false
-    // this.http.getCollateralsList().subscribe((res: any) => {
-    //   if (res?.success) {
-    //     this.rolesList = res?.data
-    //     this.api_call_loader['listLoader'] = false
-    //   } else {
-    //     this.message.error(res?.message)
-    //     this.api_call_loader['listLoader'] = false
-    //   }
-    // })
+    this.http.getRoles().subscribe((res: any) => {
+      if (res?.success) {
+        this.rolesList = res?.data;
+        this.api_call_loader['listLoader'] = false;
+      } else {
+        this.message.error(res?.message)
+        this.api_call_loader['listLoader'] = false;
+      }
+    })
   }
 
   
@@ -75,7 +51,20 @@ export class RoleManagementComponent implements OnInit {
   }
 
   handleOk(): void {
-    this.isRoleModalOpen = false;
+    this.isOkLoading = true;
+    let formData = new FormData();
+    formData.append('role_name', this.roleForm.get('role').value);
+    this.http.addRole(formData).subscribe(res=> {
+      this.isOkLoading = false;
+      if (res?.success) {
+        this.getRoleList();
+        this.message.success(res?.message);
+        this.isRoleModalOpen = false;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
+    
   }
 
   handleCancel(): void {

@@ -7,8 +7,8 @@
         <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
         [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
         <div class="totalCount">
-            <nz-table #basicTable [nzData]="rolesList" [nzTotal]="total_count" [nzShowPagination]="false"
-        [nzShowSizeChanger]="false" [nzPageIndex]="page" [nzShowSizeChanger]="false" [nzPageSize]="globalPageSize"
+            <nz-table #basicTable [nzData]="rolesList" [nzShowPagination]="false"
+        [nzShowSizeChanger]="false" [nzShowSizeChanger]="false"
         [nzLoading]="api_call_loader['listLoader']"
         (nzQueryParams)="rolesList ? getRoleList($event) : ''" [nzScroll]="{ x:'', y: '50vh' }">
             <thead>
@@ -20,13 +20,13 @@
             </thead>
             <tbody>
                 <tr *ngFor="let item of rolesList; index as i">
-                    <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
-                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                    <td  nzWidth="5rem" >{{i+1}}</td>
+                    <!-- <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
                     <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
                     <td>{{item?.name}}</td>
                     <td class="row">
-                        <i nz-icon nzType="edit" nzTheme="outline" class="col-6 pointer" (click)="showModal(true)"></i>
+                        <i nz-icon nzType="edit" nzTheme="outline" class="col-6 pointer" (click)="showModal(item?.id,true)"></i>
                         <i nz-icon nzType="delete" nzTheme="outline" class="col-6 pointer"></i>
                     </td>
                 </tr>

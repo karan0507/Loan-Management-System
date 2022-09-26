@@ -305,6 +305,11 @@ export class HttpService {
   public getRoleMapping(id): Observable<any> {
     return this.http.get(this.url + 'platform_central/get-role_controler_mapping/' + id)
   }
+  public addRole(formData): Observable<any> {
+    return this.http.post(this.url + 'platform_central/post-roles/',  formData)
+  }
+
+
 
   public getCollateralsList() {
     return this.http.get(this.url + '')

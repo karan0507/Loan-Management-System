@@ -131,6 +131,7 @@ customRanges = {
     this.searchValue = null;
     this.dateFilterValues = null;
     this.filterByStatus = null;
+    this.lenderId= null;
     this.getVaultsList();
   }
 

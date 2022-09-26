@@ -62,11 +62,14 @@ export class EmployeesComponent implements OnInit {
     this.getEmployeeList()
 
     this.global.globalBranchData.subscribe((res: any) => {
-      if (res) {
+      if (res != 'All') {
         this.globalBranchData = res;
         this.getEmployeeList();
-        // this.global.globalBranchData.next(null);
       }
+      else {
+        this.globalBranchData=null;
+        this.getEmployeeList();
+      };
     })
   }
 
