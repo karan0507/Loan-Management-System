@@ -103,7 +103,7 @@ export class HttpService {
   }
 
   public getDistributorsDetails(id) {
-    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-distributor-details/' + id)
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-distributor-details/' + id + '/')
   }
 
   public deleteDistributor(id) {

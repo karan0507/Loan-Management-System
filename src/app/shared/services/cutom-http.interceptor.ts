@@ -18,8 +18,6 @@ export class CutomHttpInterceptor implements HttpInterceptor {
   token = ''
   private pendingHTTPRequests$ = new Subject<void>();
   constructor( private message: NzMessageService, private router : Router, private httpService: HttpService) {
-   console.log('In Constru');
-   
     router.events.subscribe(event => {
       if (event instanceof ActivationStart) {
         // Cancel pending calls

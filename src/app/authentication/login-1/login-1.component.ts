@@ -31,7 +31,7 @@ export class Login1Component {
       retype_password = '';
       isView: boolean = false;
       UserPermissionDataSubscription: any
-
+      mappingData  = []
       constructor(
             private fb: FormBuilder,
             private http: HttpService,
@@ -43,11 +43,11 @@ export class Login1Component {
       }
 
       ngOnInit(): void {
-            this.acRoute.queryParams.subscribe((params: any) => {
-                  if (params['isForgot'] == 'true') {
-                        this.is_forget = true;  // disable patchValue   to preventDefault
-                  }
-            });
+            // this.acRoute.queryParams.subscribe((params: any) => {
+            //       if (params['isForgot'] == 'true') {
+            //             this.is_forget = true;
+            //       }
+            // });
             this.loginForm = this.fb.group({
                   email: [null, [Validators.required]],
                   password: [null, [Validators.required]]
@@ -92,8 +92,19 @@ export class Login1Component {
                               if (res.success) {
                                     localStorage.setItem('kvix_user_data', JSON.stringify(res.data));
                                     if (localStorage.getItem('kvix_user_data')) {
-                                          var check_token_exists = JSON.parse(localStorage.getItem('kvix_user_data')).permissions;
-                                          check_token_exists.push('')
+                                          let check_token_exists = []
+                                          let temp = JSON.parse(localStorage.getItem('kvix_user_data')).role_permission?.role_controler_mapping;
+                                          for (let i = 0; i < temp.length; i++) {
+                                              for (let j = 0; j < temp[i]?.controller_function?.length; j++) {
+                                                  check_token_exists.push(temp[i].controller_function[j])
+                                              }
+                                          }
+                                          for (let i = 0; i < check_token_exists.length; i++) {
+                                              this.mappingData.push(check_token_exists[i]?.slug_name);
+                                          }
+
+                                          // var check_token_exists = JSON.parse(localStorage.getItem('kvix_user_data')).permissions;
+                                          // check_token_exists.push('')
                                     }
                                     this.UserPermissionDataSubscription = this.http.globalUserPermissionsData.subscribe((value) => {
                                           value.push('')

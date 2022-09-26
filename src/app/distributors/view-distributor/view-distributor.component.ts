@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NzUploadFile } from 'ng-zorro-antd/upload';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
@@ -12,6 +12,9 @@ import { ThemeConstantService } from 'src/app/shared/services/theme-constant.ser
     styleUrls: ['./view-distributor.component.css']
 })
 export class ViewDistributorComponent implements OnInit {
+    
+    selectedIndex = 0;
+    cardLoader = {'dashboard':false,} 
     //Stacked Area Chart
     themeColors = this.colorConfig.get().colors;
 
@@ -101,7 +104,6 @@ documentData : any = [
     {id:2, name:'PAN Card',status:'pending',label:'PAN No.', value:'****3067M'},
     {id:3, name:'GST Certificate',status:'pending', label:'GST number', value:'****7067'},
     {id:4, name:'Memorandum of Agreement',status:'pending', label:'Aadhar No.', value:'****7067'},
-
 ] 
 
 // App Status:
@@ -206,14 +208,24 @@ applicationStatusList: any = [{}]
     // File Upload:
     fileList: NzUploadFile[] = [];
     constructor(private colorConfig: ThemeConstantService, public http: HttpService, private ac_route: ActivatedRoute,
-        private sanitize: DomSanitizer, public global: GlobalServicesService) { }
+        private sanitize: DomSanitizer, public global: GlobalServicesService, private router : Router) { }
 
     ngOnInit(): void {
+        this.cardLoader['dashboard'] = false
+        setTimeout(() => {
+            this.cardLoader['dashboard'] = false
+        }, 400);
         this.ac_route.queryParams.subscribe((params: any) => {
             if (params['id']) {
                 this._currDistributorId = params['id']
             }
-        })
+            if(params['tabSection']){
+                this.selectedIndex = params['tabSection']
+            }else{
+                this.selectedIndex = 0
+            }
+        });
+
     }
 
     handleCancel() {
@@ -242,4 +254,9 @@ applicationStatusList: any = [{}]
         this.fileList = this.fileList.concat(file);
         return false;
     };
+
+    onTabChange(tab){
+        this.selectedIndex = tab?.index
+        this.router.navigate([this.router.url.split('?')[0]], { queryParams: { id: this._currDistributorId, tabSection: this.selectedIndex } }); 
+    }
 }

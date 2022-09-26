@@ -25,7 +25,7 @@ export class CommonLayoutComponent {
     showBreadCrumb: any;
     UserPermissionDataSubscription: any
     isSlash: boolean = false
-    mappingData : any[];
+    mappingData = [];
     // Global Route Data:
     globalCommonData: any = [];
 
@@ -134,27 +134,23 @@ export class CommonLayoutComponent {
             if (res.success) {
                 localStorage.setItem('kvix_user_data', JSON.stringify(res.data));
                 if (localStorage.getItem('kvix_user_data')) {
-                    let check_token_exists
+                    let check_token_exists = []
                     let temp = JSON.parse(localStorage.getItem('kvix_user_data')).role_permission?.role_controler_mapping;
                     for (let i = 0; i < temp.length; i++) {
-                        // console.log(temp[i]?.controller_function);
-                        
-                       for (let j = 0; j < temp[i]?.controller_function?.length; j++) {
-                        console.log(temp[i].controller_function[j]);
-                        check_token_exists.push(temp[i].controller_function[j])
-                       }
+                        for (let j = 0; j < temp[i]?.controller_function?.length; j++) {
+                            check_token_exists.push(temp[i].controller_function[j])
+                        }
                     }
-                    console.log(check_token_exists);
+                    for (let i = 0; i < check_token_exists.length; i++) {
+                        this.mappingData.push(check_token_exists[i]?.slug_name);
+                    }
+                    // console.log(this.mappingData);
 
-                    
-                    JSON.parse(localStorage.getItem('kvix_user_data')).role_permission?.role_controler_mapping.forEach(element => {
-                        check_token_exists = element?.controller_function;
-                        check_token_exists.push('')
-                    });
-
-                    // var check_token_exists = JSON.parse(localStorage.getItem('kvix_user_data')).role_permission?.role_controler_mapping;
-
-                    this.permissionsService.loadPermissions(check_token_exists);
+                    // JSON.parse(localStorage.getItem('kvix_user_data')).role_permission?.role_controler_mapping.forEach(element => {
+                    //     check_token_exists = element?.controller_function;
+                    //     check_token_exists.push('')
+                    // });
+                    this.permissionsService.loadPermissions(this.mappingData);
                 }
                 this.UserPermissionDataSubscription = this.http.globalUserPermissionsData.subscribe((value) => {
                     value.push('')
