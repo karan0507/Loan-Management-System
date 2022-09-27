@@ -2,7 +2,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, SimpleChanges } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
@@ -11,8 +11,14 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
   styleUrls: ['./add-edit-customer.component.css']
 })
 export class AddEditCustomerComponent implements OnInit {
+  // Aadhar boolean:
+  isAadhar = 'true'
+
+  //kyc documents:
+  identityDocArray:any = []
+  addressDocArray:any = []
   customerForm: FormGroup
-  firmNameList: any = []
+  distributorList: any = []
   addr_proof_list: any = []
   id_proof_list: any = []
   isEdit: boolean = false;
@@ -43,6 +49,7 @@ export class AddEditCustomerComponent implements OnInit {
       branch: [null, [Validators.required]],
       upi_id: [null, [Validators.required]],
       aadhar_no: ["", [Validators.minLength(12), Validators.maxLength(12)]],
+      isAadhar: ["true", [Validators.required]]
       // addr_proof: [null, [Validators.required]],
       // id_proof: [null, [Validators.required]],
     })
@@ -54,6 +61,7 @@ export class AddEditCustomerComponent implements OnInit {
         this.getCustomerDetails()
       }
     })
+    // this.ngOnChanges()
   }
 
 
@@ -61,7 +69,7 @@ export class AddEditCustomerComponent implements OnInit {
   getCustomerDetails() {
     this.cardLoader = true;
     if (this.isEdit) {
-      this.getFirmType();
+      this.getDistributotrsList();
       this.getStates();
     }
     this.http.getCustomersDetails(this._currCustomerId).subscribe((res: any) => {
@@ -77,7 +85,7 @@ export class AddEditCustomerComponent implements OnInit {
         this.customerForm.get('email').patchValue(this._currCustomerData?.email)
         this.customerForm.get('phone_no').patchValue(this._currCustomerData?.mobile_number)
         this.customerForm.get('alt_phone_no').patchValue(this._currCustomerData?.alternate_mobile_number)
-        
+
 
         // Patch Bank Details:
         this.customerForm.get('bank_name').patchValue(this._currCustomerData?.bank?.bank_name)
@@ -87,7 +95,7 @@ export class AddEditCustomerComponent implements OnInit {
         this.customerForm.get('upi_id').patchValue(this._currCustomerData?.bank?.primary_upi ? this._currCustomerData?.bank?.primary_upi : null)
         this.customerForm.get('aadhar_no').patchValue(this._currCustomerData?.kycdetail?.aadhar_no)
         this.cardLoader = false
-      }else{
+      } else {
         this.message.error(res?.message)
         this.cardLoader = false
 
@@ -95,6 +103,12 @@ export class AddEditCustomerComponent implements OnInit {
     })
   }
 
+  ngOnChanges() {
+    this.customerForm.valueChanges.subscribe((res: any) => {
+      console.log(res);
+
+    })
+  }
 
   // Submit Button API Call
   submitCustomerDetails() {
@@ -150,9 +164,28 @@ export class AddEditCustomerComponent implements OnInit {
     })
   }
 
-  getFirmType() {
-    this.http.getFirmType().subscribe((res: any) => {
-      this.firmNameList = res?.data
+  getDistributotrsList() {
+    this.http.getDistributorsList().subscribe((res: any) => {
+      this.distributorList = res?.data?.results
+    })
+  }
+
+
+  // Check if Aadhar required
+  checkIfAadharRequired() {
+    if(this.customerForm.get('isAadhar').value == "false"){
+        this.customerForm.get('aadhar_no').setValidators(null); 
+    }else{
+      this.customerForm.get('aadhar_no').setValidators([Validators.minLength(12), Validators.maxLength(12)])
+    }
+  }
+
+  getCustomerDocuments(){
+    this.http.getCustomerDocumentMaster().subscribe((res:any)=>{
+      if(res?.success){
+        this.identityDocArray = res?.data?.identity_proof
+        this.addressDocArray = res?.data?.address_proof
+      }
     })
   }
 

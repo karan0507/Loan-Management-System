@@ -147,8 +147,8 @@ export class HttpService {
     return this.http.post(this.url + 'customer/upload-kyc-document', data)
   }
 
-  public getCustomerDocumentMaster(data) {
-    return this.http.post(this.url + 'customer/get-document-with-types', data)
+  public getCustomerDocumentMaster() {
+    return this.http.get(this.url + 'customer/customer_admin-get_kyc_document')
   }
 
 
