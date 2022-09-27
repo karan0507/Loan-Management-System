@@ -1,10 +1,22 @@
 <section>
     <div>
-        <i nz-icon nzType="arrow-left" role="button" nzTheme="outline" class="mr-4 font-size-20"></i>
+        <i nz-icon  nzType="arrow-left" role="button"  (click)="onCloseDrawer()" nzTheme="outline" class="mr-4 font-size-20"></i>
     </div>
-    <div class="row my-md-4">
-        <div class="col-12 justify-content-center d-flex">
-            <i nz-icon nzType="user" style="font-size: 100px; border-radius: 50%;" nzTheme="outline"></i>
+    <div class="row my-md-4" >
+        <div class="col-12 justify-content-center d-flex" >
+
+            <div class="profile-pic" style="background: url('{{getImage()}}');">
+                  <!-- <span nz-icon nzType="camera" nzTheme="fill" class="upload-button" (click)="openImage()"></span> -->
+                  <!-- <img [src]="profileImage" id="output"   /> -->
+                  <input class="my_file" type="file" name="file1" id="file1" accept="image/*" (change)="onFileSelected($event)"><br> 
+                  <!-- <span nz-icon nzType="camera" nzTheme="fill" class="upload-button"></span> -->
+              </div>
+              
+            <!-- <nz-space [nzSize]="1"> -->
+            <!-- <span nz-icon nzType="camera" nzTheme="outline"></span> -->
+            <!-- <img *ngIf="profileImage.length>0"  [src]="profileImage" style="border-radius: 50%; height: 100px;"/> -->
+            <!-- <i  *ngIf="profileImage.length==0" nz-icon nzType="user"  style="font-size: 100px; border-radius: 50%;" nzTheme="outline"></i> -->
+            <!-- </nz-space>        -->
         </div>
     </div>
     <h3>Profile Details</h3>
@@ -26,7 +38,7 @@
     <div class="row">
         <!-- <nz-divider></nz-divider> -->
         <div class="col-md-12 mb-md-3">
-            <a class="h5 text-primary d-flex align-items-center"  (click)="isChangePassword = true">
+            <a class="h5 text-primary d-flex align-items-center"  (click)="showChangePasswordModal()">
                 <i nz-icon nzType="lock" class="mr-3" nzTheme="outline"></i>
                 Change Password
             </a>
@@ -38,42 +50,51 @@
             </a>
         </div>
     </div>
-    <!-- <nz-modal [(nzVisible)]="isChangePassword" nzTitle="Change Password" (nzOnCancel)="isChangePassword = false" (nzOnOk)="changePassword()"
-        nzOkText="Update">
-        <ng-container *nzModalContent>
-            <nz-spin [nzSpinning]="formLoading">
-                <form [formGroup]="changePasswordForm">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <nz-form-item>
-                                <nz-form-label [nzSm]="24" [nzXs]="24" nzFor="old_password" class="text-left" nzRequired>Old Password
-                                </nz-form-label>
-                                <nz-form-control [nzSm]="24" [nzXs]="24" nzErrorTip="Please input Old Password!">
-                                    <input nz-input type="text" formControlName="old_password" />
-                                </nz-form-control>
-                            </nz-form-item>
-                        </div>
-                        <div class="col-md-12">
-                            <nz-form-item>
-                                <nz-form-label [nzSm]="24" [nzXs]="24" nzFor="new_password" class="text-left" nzRequired>New Password
-                                </nz-form-label>
-                                <nz-form-control [nzSm]="24" [nzXs]="24" nzErrorTip="Please input New Password!">
-                                    <input nz-input type="text" formControlName="new_password" />
-                                </nz-form-control>
-                            </nz-form-item>
-                        </div>
-                        <div class="col-md-12">
-                            <nz-form-item>
-                                <nz-form-label [nzSm]="24" [nzXs]="24" nzFor="retype_password" class="text-left" nzRequired>Confirm new Password
-                                </nz-form-label>
-                                <nz-form-control [nzSm]="24" [nzXs]="24" nzErrorTip="Please input Confirm new Password!">
-                                    <input nz-input type="text" formControlName="retype_password" />
-                                </nz-form-control>
-                            </nz-form-item>
-                        </div>
-                    </div>
-                </form>
-            </nz-spin>
-        </ng-container>
+       <!-- password change MOdal -->
+    <nz-modal [(nzVisible)]="isChangePassword" id="custom-modal-1"  [nzFooter]="modalFooter" (nzOnClose)="handleCancel()" >
+       <form nz-form [formGroup]="changePasswordForm"  >
+        <div class="row">
+           <div class="col-md-12">
+               <nz-form-item>
+               <nz-form-label [nzSm]="24" [nzXs]="24" nzFor="new_password" class="text-left" nzRequired>New Password
+               </nz-form-label>
+               <nz-form-control [nzSm]="24" [nzXs]="24" nzErrorTip="Please input New Password!">
+                   <input nz-input type="text" formControlName="new_password" required />
+               </nz-form-control>
+               </nz-form-item>
+               <!-- <span *ngIf="!changePasswordForm.get('new_password' ).valid && changePasswordForm.get('new_password').touched" > Please enter a valid Password!</span> -->
+           </div> 
+
+           <div class="col-md-12">
+            <nz-form-item>
+                <nz-form-label [nzSm]="24" [nzXs]="24" nzFor="retype_password" class="text-left" nzRequired>Confirm new Password
+                </nz-form-label>
+                <nz-form-control [nzSm]="24" [nzXs]="24" nzErrorTip="Please input Confirm new Password!">
+                    <input nz-input type="text" formControlName="retype_password" />
+                </nz-form-control>
+            </nz-form-item>
+        
+        </div>
+           </div>
+           <ng-template #modalFooter>
+            <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
+            <button [disabled]="!changePasswordForm.valid" nz-button nzType="primary" (click)="onClickSubmit()" type="submit"  [nzLoading]="isOkLoading">Update</button>
+        </ng-template>
+            </form>  
+    </nz-modal>
+    <!-- profile picture upload modal -->
+    <!-- <nz-modal  [(nzVisible)]="isProfileChanged" [nzFooter]="modalFooterImage" >
+            <div class="upload">
+            <form id="upload_form" enctype="multipart/form-data"  >
+              <input class="input" type="file" name="file1" id="file1" accept="image/*" (change)="onFileSelected($event)"><br> 
+              <progress id="progressBar" value="0" max="100" style="width:100%;"></progress>
+              <h4 id="status">Upload Status: </h4>
+              <p id="loaded_n_total">Total Bytes: </p>
+            </form>
+        </div>
+        <ng-template #modalFooterImage>
+            <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
+            <button  nz-button nzType="primary"  type="submit" (click)="onUploadImage()" [nzLoading]="isOkLoading">Upload</button>
+        </ng-template>
     </nz-modal> -->
 </section>

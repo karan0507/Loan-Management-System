@@ -45,7 +45,7 @@ export class HttpService {
   }
 
   public logoutUserAPI(): any {
-    let data
+    let data;
     return this.http.post((this.url + `internal-admin/internal-logout/`), data);
   }
 
@@ -57,6 +57,14 @@ export class HttpService {
     return this.http.post((this.url + `internal-admin/internal-forgot-password-verify-otp/`), data);
   }
 
+
+  public changeUserInternalPassword(data): any{
+    return this.http.post((this.url + `internal-admin/internal-change-password/`),data);
+  }
+
+  public userImageChange(data) : any{
+    return this.http.post((this.url + `internal-admin/internal-change-profile-image/`),data);
+  }
 
   //   public createOnline$() {
   //     return merge<boolean>(
@@ -311,16 +319,21 @@ export class HttpService {
 
 
 
-  public getCollateralsList() {
-    return this.http.get(this.url + '')
+  public getCollateralsList(data) {
+    // console.log(data);
+    return this.http.get(this.url + 'collateral/collateral_admin-list/',{params:data})
+  
   }
 
-  public viewCollateralStatus() {
-    return this.http.get(this.url + '')
+  public viewCollateralStatus(id) {
+    return this.http.get(this.url + ''+id)
   }
 
-  public viewCollateralInvoice() {
-    return this.http.get(this.url + '')
+  public viewCollateralInvoice(id) {
+    return this.http.get(this.url + 'collateral/collateral_admin-collateral_invoice/'+id)
+  }
+  public viewCollateralPhotos(id){
+    return this.http.get(this.url+'collateral/collateral_admin-collateral_photos/'+id)
   }
 }
 
