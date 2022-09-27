@@ -10,9 +10,8 @@
                             </nz-form-label>
                             <nz-form-control [nzSpan]="14" nzHasFeedback>
                                 <nz-select class="mb-lg-0 mb-2" style="min-width: 10rem;" [(ngModel)]="roleName"
-                                    nzAllowClear (ngModelChange)="getDistributorsList()" nzPlaceHolder="Select Role">
-                                    <nz-option [nzValue]="'Superuser'" nzLabel="Superuser"></nz-option>
-                                    <nz-option [nzValue]="'Maneger'" nzLabel="Maneger"></nz-option>
+                                    nzAllowClear (nzFocus)="getRoleList()" (ngModelChange)="getRoleMapping()" nzPlaceHolder="Select Role">
+                                    <nz-option *ngFor="let role of rolesList; index as i" [nzValue]="role?.id" [nzLabel]="role?.name"></nz-option>
                                 </nz-select>
                             </nz-form-control>
                         </nz-form-item>
@@ -32,61 +31,59 @@
                 </div>
  
                 <div *ngIf="roleName">
-                    <ng-container *ngIf="false">
-                        <div class="col-lg-4 mb-4">
-                            <nz-card [nzTitle]="sectionDetails" [nzBorderless]="true">
-                                <ng-template #sectionDetails>
-                                    <div class="d-flex bg-primary">
-                                        <h6 class="mb-0 align-self-center font-weight-semmibold text-white" nz-checkbox
-                                            [(ngModel)]="checked">
-                                            Dashboard
-                                        </h6>
-                                    </div>
-                                </ng-template>
-                                <div>
-                                    <li class="row py-2 ">
-                                        <span class="col-1">1</span>
-                                        <div class="col-11">
-                                            <h5 nz-checkbox [(ngModel)]="checked">Add Vault</h5>
+                    <div class="totalCount" >
+                        <nz-table #basicTable [nzData]="roleMappings" [nzShowPagination]="false" [nzShowSizeChanger]="false" [nzShowSizeChanger]="false"
+                            [nzLoading]="api_call_loader['listLoader']" [nzScroll]="{ x:'', y: '50vh' }" nzBordered>
+                            <tbody>
+                                <!-- nzWidth="5rem" -->
+                                <tr *ngFor="let item of roleMappings; index as i">
+                                    <td class=" font-size-18 font-weight-semibold">
+                                        <div class="row">
+                                            <div class="col-12">• {{item?.module}}</div>
+                
                                         </div>
-                                    </li>
-                                    <li class="row py-2">
-                                        <span class="col-1">2</span>
-                                        <div class="col-11">
-                                            <h5 nz-checkbox [(ngModel)]="checked">Edit Vault</h5>
+                                    </td>
+                                    <td class="font-size-18 font-weight-semibold">
+                                        {{item?.module}}
+                                    </td>
+                                    <td>
+                                        <div class="mb-3 text-start">
+                                            <li class="my-3  font-weight-semibold">
+                                                <label nz-checkbox class="px-4" [ngModel]="false">View</label>
+                                            </li>
+                                            <li class="my-3 font-size-15 ps-3" *ngFor="let control of item?.controller_function; index as y">
+                                                <label nz-checkbox class="px-4" [ngModel]="false">{{control?.display_name}}</label>
+                                            </li>
                                         </div>
-                                    </li>
-                                    <li class="row py-2">
-                                        <span class="col-1">3</span>
-                                        <div class="col-11">
-                                            <h5 nz-checkbox [(ngModel)]="checked">Delete Vault</h5>
+                                        <div class="mb-3 text-start">
+                                            <li class="my-3  font-weight-semibold">
+                                                <label nz-checkbox class="px-4" [ngModel]="false">Actions</label>
+                                            </li>
+                                            <li class="my-3 font-size-15 ps-3">
+                                                <label nz-checkbox class="px-4" [ngModel]="false">Add Vault</label>
+                                            </li>
+                                            <li class="my-3 font-size-15 ps-3">
+                                                <label nz-checkbox class="px-4" [ngModel]="false">Edit Vault</label>
+                                            </li>
+                                            <li class="my-3 font-size-15 ps-3">
+                                                <label nz-checkbox class="px-4" [ngModel]="false">Active/Inactive Vault</label>
+                                            </li>
                                         </div>
-                                    </li>
-                                    <li class="row py-2">
-                                        <span class="col-1">4</span>
-                                        <div class="col-11">
-                                            <h5 nz-checkbox [(ngModel)]="checked">Active Vault</h5>
-                                        </div>
-                                    </li>
-                                    <li class="row py-2">
-                                        <span class="col-1">5</span>
-                                        <div class="col-11">
-                                            <h5 nz-checkbox [(ngModel)]="checked">Deactivate Vault</h5>
-                                        </div>
-                                    </li>
-
-                                </div>
-                            </nz-card>
-                        </div>
-                    </ng-container>
+                                    </td>
+                
+                                </tr>
+                >
+                            </tbody>
+                        </nz-table>
+                    </div>
                     
-                    <app-manage-permissions></app-manage-permissions>
                 </div>
             </nz-card>
         </section>
 
         <section *ngIf="tab?.name == 'Role Management'">
             <app-role-management></app-role-management>
+            
         </section>
 
     </nz-tab>

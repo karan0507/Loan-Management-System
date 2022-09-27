@@ -308,7 +308,10 @@ export class HttpService {
   public addRole(formData): Observable<any> {
     return this.http.post(this.url + 'platform_central/post-roles/',  formData)
   }
-
+  public editRole(formData): Observable<any> {
+    return this.http.post(this.url + 'platform_central/edit-roles/',  formData)
+  }
+ 
 
 
   public getCollateralsList() {
