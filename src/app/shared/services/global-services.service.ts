@@ -1,3 +1,4 @@
+import { HttpService } from 'src/app/shared/services/http.service';
 import { Injectable } from '@angular/core';
 import * as FileSaver from 'file-saver';
 import { NzMessageService } from 'ng-zorro-antd/message';
@@ -10,7 +11,7 @@ export class GlobalServicesService {
       public globalUserData = new ReplaySubject<any>();
       public globalBranchData = new BehaviorSubject<any>('')
 
-      constructor(private message: NzMessageService) { }
+      constructor(private message: NzMessageService, private  http: HttpService) { }
 
       public amountFromatterFinction(value) {
             var val: any
@@ -57,6 +58,35 @@ export class GlobalServicesService {
             link.download = section + '.pdf';
             link.href = URL.createObjectURL(blob);
             link.click();
+      }
+
+
+      getDataForKeyEvent(type){
+            let data = {}
+            data['page'] = 1;
+            data['limit'] = '30'
+            switch (type) {
+                  case 'customer':
+                        data['keyword']
+                        this.http.getCustomersList(data).subscribe((res:any)=>{
+                              return res?.data?.results
+                        })
+                        break;
+                  case 'distributor':
+                        data['keyword']
+                        this.http.getDistributorsList(data).subscribe((res:any)=>{
+                              return res?.data?.results
+                        })
+                              break;
+                  case 'branch':
+                        data['keyword']
+                        this.http.getBranchList(data).subscribe((res:any)=>{
+                              return res?.data?.results
+                        })
+                                    break;
+                  default:
+                        break;
+            }
       }
 
 }

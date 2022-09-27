@@ -16,14 +16,13 @@
 
                 <div class="col-md-6">
                     <nz-form-item>
-                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Firm Type
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Firm Name
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your firm name!">
                             <!-- (nzFocus)="" (keyup)="" -->
-                            <nz-select class="w-100" (nzFocus)="getFirmType()" nzPlaceHolder="Select firm name" formControlName="firm_name"
+                            <nz-select class="w-100" (nzFocus)="getDistributotrsList()" nzPlaceHolder="Select firm name" formControlName="firm_name"
                                 nzShowSearch nzAllowClear>
-                                <nz-option *ngFor="let item of firmNameList" [nzValue]="item?.id"
-                                    [nzLabel]="item?.firm_type"></nz-option>
+                                <nz-option *ngFor="let item of distributorList" [nzValue]="item?.id" [nzLabel]="item?.firm_name"></nz-option>
                             </nz-select>
                         </nz-form-control>
                     </nz-form-item>
@@ -108,7 +107,7 @@
                 </div>
                 <div class="col-md-6">
                     <nz-form-item>
-                        <nz-form-label [nzSm]="8" [nzXs]="24" class="text-center" nzRequired>Email
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" nzRequired>Email
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your email!">
                             <nz-input-group>
@@ -148,7 +147,7 @@
                 </div>
                 <div class="col-md-6">
                     <nz-form-item>
-                        <nz-form-label [nzSm]="8" [nzXs]="24" class="text-center" nzRequired>A/C Number
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" nzRequired>A/C Number
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your A/C number!">
                             <nz-input-group>
@@ -171,7 +170,7 @@
                 </div>
                 <div class="col-md-6">
                     <nz-form-item>
-                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-center" nzRequired>Branch
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Branch
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your branch!">
                             <nz-input-group>
@@ -198,12 +197,27 @@
                 <div class="row">
                     <div class="col-md-6">
                         <nz-form-item>
-                            <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Aadhar Card no
+                            <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired="(customerForm.get('isAadhar').value == 'false') ? false : true">Aadhar Card no
                             </nz-form-label>
                             <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your aadhar no!">
                                 <nz-input-group>
                                     <input type="text" max="10" nz-input formControlName="aadhar_no"
                                         placeholder="Enter aadhar no" />
+                                </nz-input-group>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                    <div class="col-md-6">
+
+                        <nz-form-item>
+                            <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left"> Do you have Aadhar Card?
+                            </nz-form-label>
+                            <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your aadhar no!">
+                                <nz-input-group>
+                                    <nz-radio-group formControlName="isAadhar" (ngModelChange)="checkIfAadharRequired()">
+                                        <label nz-radio nzValue="true">Yes</label>
+                                        <label nz-radio nzValue="false">No</label>
+                                      </nz-radio-group>
                                 </nz-input-group>
                             </nz-form-control>
                         </nz-form-item>
@@ -229,7 +243,7 @@
                 </div> -->
                     <div class="col-md-6">
                         <nz-form-item>
-                            <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-center" nzRequired>Address Proof
+                            <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Address Proof
                             </nz-form-label>
                             <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please enter your pincode!">
                                 <div class="d-flex">
