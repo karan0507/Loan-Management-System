@@ -6,10 +6,10 @@
         <div class="row mb-3">
             <div class="col-xl-3 mb-xl-0 mb-2 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                    <input type="text" nz-input placeholder="Search by name, mobile" />
+                    <input type="text" [(ngModel)]="searchValue" nz-input placeholder="Search by name, mobile" (keyup.enter)="getCollatralsList()" />
                 </nz-input-group>
                 <ng-template #suffixIconButton>
-                    <button nz-button nzType="secondary" nzSearch><i nz-icon nzType="search"></i></button>
+                    <button nz-button nzType="secondary" (click)="getCollatralsList()" nzSearch><i nz-icon nzType="search"></i></button>
                 </ng-template>
                 <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
                     class="ml-2" (click)="resetFilters()">
@@ -17,7 +17,9 @@
                 </button>
             </div>
             <div class="col-xl-9 mb-3 d-flex justify-content-xl-end flex-wrap">
-                <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;"></nz-range-picker>
+                <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="dateFilterValues"  [nzDisabledDate]="disabledDate"
+                (ngModelChange)="getCollatralsList()" [nzRanges]="customRanges"
+                ></nz-range-picker>
                 <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Vault ">
                     <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
                     <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
@@ -36,16 +38,16 @@
         <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
         [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
         <div class="totalCount">
-            <nz-table #basicTable [nzData]="collatralsList" [nzTotal]="total_count" [nzFrontPagination]="false"
+            <nz-table #basicTable [nzData]="collatralsList" [nzTotal]="total_count" [nzFrontPagination]="true"
         [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize"
         [nzLoading]="api_call_loader['listLoader']" [nzShowTotal]="botTotalCount"
         (nzQueryParams)="collatralsList ? getCollatralsList($event) : ''" [nzScroll]="{ x: '1500px', y: '50vh' }">
             <thead>
                 <tr>
                     <th nzWidth="5rem">Sr no.</th>
+                    <th nzWidth="10rem">UID</th>
                     <th nzWidth="10rem">Customer</th>
-                    <th nzWidth="10rem">Distributor</th>
-                    <th nzWidth="7rem">UID</th>
+                    <th nzWidth="7rem">Distributor</th>
                     <th nzWidth="7rem">No. Pieces</th>
                     <th nzWidth="7rem">Gross weight</th>
                     <th nzWidth="7rem">Net weight</th>
@@ -69,10 +71,11 @@
                     <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                     <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                    <td nzWidth="10rem">{{item?.name ? item?.name : '-'}}</td>
+                    <td nzWidth="7rem">{{item?.collateral_unique_id ? item?.collateral_unique_id : '-'}}</td>
+                    <td nzWidth="10rem">{{item?.customer ? item?.customer : '-'}}</td>
                     <!-- {{item?.name}} -->
-                    <td nzWidth="10rem">{{item?.customer ? item?.customer : '-'}} </td>
-                    <td nzWidth="7rem">{{item?.uid ? item?.uid : '-'}}</td>
+                    <td nzWidth="10rem">{{item?.distributor ? item?.distributor : '-'}} </td>
+                    
                     <!-- {{item?.uid}} -->
                     <td nzWidth="7rem">{{item?.gold_number_of_pieces?item?.gold_number_of_pieces:'-'}}</td>
                     <td nzWidth="7rem">{{item?.gold_weight_in_grams?item?.gold_weight_in_grams:'-'}}</td>
@@ -87,10 +90,11 @@
                     
                     <td nzWidth="10rem">{{'₹ '+ item?.asset_value ? item?.asset_value : '-'}}</td>
                     <td nzWidth="10rem">{{item?.collateral_status ? item?.collateral_status : '-'}}</td>
-                    <td nzWidth="10rem"></td>
-                    <!-- {{item?.vault}} -->
-                    <td nzWidth="10rem"><a (click)="showModal()" class=" text-decoration-underline text-dark">View</a></td>
-                    <td  nzWidth="10rem"><a (click)="showModal()" class=" text-decoration-underline text-dark">View</a></td>
+                    <td nzWidth="10rem">{{item?.vault ? item?.vault : '-'}}</td>
+                    
+        
+                    <td nzWidth="10rem"><a (click)="showModalPhoto(item?.id)" class=" text-decoration-underline text-dark">View</a></td>
+                    <td nzWidth="10rem"><a (click)="showModalInvoice(item?.id)" class=" text-decoration-underline text-dark">View</a></td>
                 </tr>
             </tbody>
         </nz-table>
@@ -102,12 +106,13 @@
         </ng-template>
     </nz-card>
 
-    <nz-modal [(nzVisible)]="isVisible" nzTitle="Invoice" [nzWidth]="800" [nzOkDisabled]="true" (nzOnCancel)="handleCancel()" (nzOnOk)="handleOk()">
+    <nz-modal [(nzVisible)]="isVisible" nzTitle="Invoice" [nzWidth]="600"  [nzOkDisabled]="true" (nzOnCancel)="handleCancel()" (nzOnOk)="handleOk()" >
       <ng-container *nzModalContent>
         <div class="d-flex justify-center-around">
-            <img src="assets/images/others/Rectangle 3501.png" class="img-fluid w-100 h-100" alt="">
-            <img src="assets/images/others/Rectangle 3502.png" class="img-fluid w-100 h-100" alt="">
+            <img [src]="image" class="img-fluid w=100 h=50" alt="" [nzLoading]="api_call_loader['button']">
+            <!-- <img src="assets/images/others/Rectangle 3502.png" class="img-fluid w-100 h-100" alt=""> -->
         </div>
+        <!-- src="assets/images/others/Rectangle 3501.png" -->
         <!-- <div class="row">
             <div class="col-lg-12">
                 <img src="assets/images/others/Rectangle 3501.png" class="img-fluid" alt="">

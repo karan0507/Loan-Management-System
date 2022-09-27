@@ -302,12 +302,15 @@ export class HttpService {
   
   }
 
-  public viewCollateralStatus() {
-    return this.http.get(this.url + '')
+  public viewCollateralStatus(id) {
+    return this.http.get(this.url + ''+id)
   }
 
-  public viewCollateralInvoice() {
-    return this.http.get(this.url + '')
+  public viewCollateralInvoice(id) {
+    return this.http.get(this.url + 'collateral/collateral_admin-collateral_invoice/'+id)
+  }
+  public viewCollateralPhotos(id){
+    return this.http.get(this.url+'collateral/collateral_admin-collateral_photos/'+id)
   }
 }
 

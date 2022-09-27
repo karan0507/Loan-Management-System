@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { NzMessageService } from 'ng-zorro-antd/message';
+import { promise } from 'protractor';
 import { HttpService } from 'src/app/shared/services/http.service';
+import { differenceInCalendarDays } from 'date-fns/esm';
 
 @Component({
   selector: 'app-collaterals',
@@ -10,25 +12,36 @@ import { HttpService } from 'src/app/shared/services/http.service';
 })
 export class CollateralsComponent implements OnInit {
 
-  constructor(private http: HttpService, private message: NzMessageService) { }
+constructor(private http: HttpService, private message: NzMessageService) { }
+
+disabledDate = (current: Date): boolean =>
+// Can not select days before today and today
+differenceInCalendarDays(current, new Date()) > 0;
+customRanges = {
+Today: [new Date(), new Date()],
+'Last 7 days': [new Date().setDate(new Date().getDate() - 7), new Date()],
+'This Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1), new Date()],
+'Last Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 1), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+'Last 3 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 3), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+'Last 6 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 6), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+'This Year': [new Date(new Date().getFullYear(), 0, 1), new Date()],
+// 'Last Year': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 12), new Date(new Date().getFullYear(), new Date().getMonth(), 1)],
+'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
+// d.setMonth(d.getMonth() - 3);
+};
+
   api_call_loader = {
     'listLoader': false,
     'button': false
   }
   //  Table attributes
+  dateFilterValues: any;
   page: any
   globalPageSize: any;
   total_count: any ;
   searchValue: any
-  collatralsList: any = [
-    {id:1,name:'Rohit', firm_name:'PGNP',uid:'0231',no_of_peices:'9',gross_weight:'10',net_weight:'11',purity:'100',loan_rate:'209230',asset_value:'8,32,100',computed_value:'32122',current_value:'643311', pure_gold:'10',sr_no:'02122',gold_price:'52121',collateral_status:'Active', vault:'Vault 1'},
-    {id:2,name:'Vian', firm_name:'PGNP',uid:'0631',no_of_peices:'4',gross_weight:'10',net_weight:'11',purity:'100',loan_rate:'209230',asset_value:'8,32,100',computed_value:'32122',current_value:'643311', pure_gold:'10',sr_no:'02123',gold_price:'56121',collateral_status:'Active', vault:'Vault 2'},
-    {id:3,name:'Rihan', firm_name:'PGNP',uid:'0233',no_of_peices:'6',gross_weight:'10',net_weight:'11',purity:'100',loan_rate:'209230',asset_value:'8,32,100',computed_value:'32122',current_value:'643311', pure_gold:'10',sr_no:'02124',gold_price:'42121',collateral_status:'Active', vault:'Vault 5'},
-    {id:4,name:'Gohan', firm_name:'PGNP',uid:'0731',no_of_peices:'2',gross_weight:'10',net_weight:'11',purity:'100',loan_rate:'209230',asset_value:'8,32,100',computed_value:'32122',current_value:'643311', pure_gold:'10',sr_no:'02125',gold_price:'55121',collateral_status:'Active', vault:'Vault 6'},
-    {id:5,name:'Vansh', firm_name:'PGNP',uid:'0831',no_of_peices:'7',gross_weight:'10',net_weight:'11',purity:'100',loan_rate:'209230',asset_value:'8,32,100',computed_value:'32122',current_value:'643311', pure_gold:'10',sr_no:'02126',gold_price:'52121',collateral_status:'Active', vault:'Vault 3'}
-  ];
-
-
+  collatralsList : any =[];
+ 
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
@@ -51,7 +64,14 @@ export class CollateralsComponent implements OnInit {
       data['page'] = 1
       data['search'] = this.searchValue
     }
-    this.api_call_loader['listLoader'] = false
+    if (this.dateFilterValues) {
+      let start_date = this.formatDate(this.dateFilterValues[0]);
+      let end_date = this.formatDate(this.dateFilterValues[1]);
+      data['page'] = 1
+      data['start_date'] = start_date;
+      data['end_date'] = end_date;
+    }
+    this.api_call_loader['listLoader'] = true;
     this.http.getCollateralsList(data).subscribe((res: any) => {
       if (res?.success) {
         console.log(res?.data.results);
@@ -68,6 +88,7 @@ export class CollateralsComponent implements OnInit {
   resetFilters() {
     this.searchValue = null;
     this.page = 1;
+    this.getCollatralsList();
   }
   
 
@@ -80,8 +101,15 @@ export class CollateralsComponent implements OnInit {
 
   //modal
   isVisible = false;
-  showModal(): void {
-    this.isVisible = true;
+  image : any;
+   
+  showModalInvoice(id) : void{
+    this.fetchAdminCollateralInvoice(id);
+  }
+
+  showModalPhoto(id): void {
+    this.fetchAdminCollateralPhotos(id);// this.isVisible = true;
+    console.log(id);
   }
 
   handleOk(): void {
@@ -91,4 +119,43 @@ export class CollateralsComponent implements OnInit {
   handleCancel(): void {
     this.isVisible = false;
   }
+  /// fetch admin photos
+  fetchAdminCollateralPhotos(id){
+    this.api_call_loader['button']=true;
+    this.http.viewCollateralPhotos(id).subscribe((res : any)=>{
+      this.isVisible=true;
+      if(res?.data){
+       this.image = res?.data;
+      }
+      this.api_call_loader['button']=false;
+    },(err)=>{
+        this.message.error(err.value);
+        this.api_call_loader['button']=false;
+    })
+  }
+  // fetch collateralInvoice
+  fetchAdminCollateralInvoice(id){
+    this.http.viewCollateralInvoice(id).subscribe((res : any)=>{
+      this.isVisible=true;
+      if(res?.data){
+       this.image = res?.data;
+      }
+    },(err)=>{
+        this.message.error(err.value);
+    })
+  }
+// format the date
+  formatDate(date) {
+    var d = new Date(date),
+      month = '' + (d.getMonth() + 1),
+      day = '' + d.getDate(),
+      year = d.getFullYear();
+
+    if (month.length < 2)
+      month = '0' + month;
+    if (day.length < 2)
+      day = '0' + day;
+
+    return [year, month, day].join('-');
+  }  
 }

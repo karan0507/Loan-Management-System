@@ -30,7 +30,7 @@ export class QuickViewComponent {
         } 
         return this.profileImage;
     }
-
+    // drawer button close event pass to header component
     @Output() foldedDrawer = new EventEmitter<{ value: boolean }>();
     @Output()  sendImage = new EventEmitter<{value : string}>();
 
@@ -133,6 +133,7 @@ export class QuickViewComponent {
         this.isChangePassword = true;
     }
 
+   // change password     
     onClickSubmit(id: string){
         if(this.changePasswordForm.valid){
              console.log(this.changePasswordForm.value.new_password);
@@ -167,7 +168,7 @@ export class QuickViewComponent {
     }
    
 
-  
+  // select profile image and upload
    
     onFileSelected(event : Event){
         if((<HTMLInputElement>event.target).files.length>0){
