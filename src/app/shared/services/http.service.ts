@@ -78,7 +78,7 @@ export class HttpService {
     return this.http.get(this.url + 'platform_central/get-designations/')
   }
   public getRoles(): Observable<any> {
-    return this.http.get(this.url + 'platform_central/get-roles/')
+    return this.http.get(this.url + 'platform_central/get-roles/');
   }
   public getBranches(): Observable<any> {
     return this.http.get(this.url + 'platform_central/get-employees-branches/')

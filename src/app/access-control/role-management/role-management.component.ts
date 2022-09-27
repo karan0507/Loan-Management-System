@@ -13,7 +13,8 @@ export class RoleManagementComponent implements OnInit {
   constructor(private http: HttpService, private message: NzMessageService) { }
   api_call_loader = {
     'listLoader': false,
-    'button': false
+    'button': false,
+    'card': false
   }
   //  Table attributes
   rolesList: any[];
@@ -26,7 +27,7 @@ export class RoleManagementComponent implements OnInit {
     this.getRoleList()
   } 
 
-  getRoleList(tableFilter?) {
+  getRoleList() {
     this.api_call_loader['listLoader'] = true;
     this.http.getRoles().subscribe((res: any) => {
       if (res?.success) {
@@ -45,11 +46,15 @@ export class RoleManagementComponent implements OnInit {
   isRoleModalOpen = false;
   roleForm: FormGroup;
   isEditMode:boolean=false;
-  showModal(isEdit): void {
+  showModal(isEdit, id?): void {
     this.isEditMode=isEdit;
     this.isRoleModalOpen = true;
+    if(this.isEditMode){
+      this.api_call_loader['card'] = true;
+      this.setValuesForEdit(id);
+    }
   }
-
+  
   handleOk(): void {
     this.isOkLoading = true;
     let formData = new FormData();
@@ -62,6 +67,19 @@ export class RoleManagementComponent implements OnInit {
         this.isRoleModalOpen = false;
       } else {
         this.message.error(res?.message);
+      }
+    })
+    
+  }
+
+  setValuesForEdit(id){
+    this.http.getRoles().subscribe(res=> {
+      if (res?.success) {
+        this.roleForm.get('role').setValue(res?.data[0]?.name);
+        this.api_call_loader['card'] = false;
+      } else {
+        this.message.error(res?.message)
+        this.api_call_loader['card'] = false;
       }
     })
     

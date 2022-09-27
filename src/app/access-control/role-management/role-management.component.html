@@ -1,5 +1,5 @@
 <section>
-    <nz-card>
+    <nz-card [nzLoading]="isEditMode ? api_call_loader['listLoader']: null">
         <div class="d-flex justify-content-end mb-3">
             <button nz-button nzType="primary" (click)="showModal(false)">+ Add Role</button>
         </div>
@@ -10,7 +10,7 @@
             <nz-table #basicTable [nzData]="rolesList" [nzShowPagination]="false"
         [nzShowSizeChanger]="false" [nzShowSizeChanger]="false"
         [nzLoading]="api_call_loader['listLoader']"
-        (nzQueryParams)="rolesList ? getRoleList($event) : ''" [nzScroll]="{ x:'', y: '50vh' }">
+         [nzScroll]="{ x:'', y: '50vh' }">
             <thead>
                 <tr>
                     <th nzWidth="5rem">Sr no.</th>
@@ -26,7 +26,7 @@
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
                     <td>{{item?.name}}</td>
                     <td class="row">
-                        <i nz-icon nzType="edit" nzTheme="outline" class="col-6 pointer" (click)="showModal(item?.id,true)"></i>
+                        <i nz-icon nzType="edit" nzTheme="outline" class="col-6 pointer" (click)="showModal(true, item?.id)"></i>
                         <i nz-icon nzType="delete" nzTheme="outline" class="col-6 pointer"></i>
                     </td>
                 </tr>

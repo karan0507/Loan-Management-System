@@ -40,13 +40,6 @@ customRanges = {
     'button': false
   }
 
-  subVaultTableList : any = [
-    {id:1,name:'Rohit',uid:'C-00001',no_of_peice:'4',weight:'2',serial_number:'4234234', status:'Active', collaterals:'--'},
-    {id:2,name:'Ruchit',uid:'C-00001',no_of_peice:'1',weight:'6',serial_number:'4234234', status:'Inactive', collaterals:'--'},
-    {id:3,name:'Rohan',uid:'C-00001',no_of_peice:'7',weight:'1',serial_number:'4234234', status:'Active',  collaterals:'--'},
-    {id:4,name:'Rihan',uid:'C-00001',no_of_peice:'9',weight:'',serial_number:'4234234', status:'Inactive', collaterals:'--'}
-  ]
-
   //  Table attributes
   page: any = 1;
   globalPageSize: any = '30';
@@ -70,6 +63,10 @@ customRanges = {
     this.global.globalBranchData.subscribe((res: any) => {
       if (res) {
         this.globalBranchData = res;
+        this.getVaultsList();
+      }
+      if(res == 0 || res == ''){
+        this.globalBranchData = null
         this.getVaultsList();
       }
     })

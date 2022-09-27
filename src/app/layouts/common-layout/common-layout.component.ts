@@ -174,9 +174,8 @@ export class CommonLayoutComponent {
 
     onBranchValueChange() {
         if (this.selectedBranch == 0) {
-            this.globaldata.setBranchDetails('All');
-            console.log('ALL')
-        } else if (this.selectedBranch == null || this.selectedBranch == undefined || this.selectedBranch == 'null' || this.selectedBranch == 'All') {
+            this.globaldata.setBranchDetails(this.selectedBranch);
+        } else if (this.selectedBranch == null || this.selectedBranch == undefined || this.selectedBranch == 'null') {
             this.selectedBranch = 0
             this.globaldata.setBranchDetails(this.selectedBranch)
         } else {
