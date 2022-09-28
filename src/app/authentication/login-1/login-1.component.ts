@@ -89,7 +89,7 @@ export class Login1Component {
                   }
                   else {
                         let data = new FormData();
-                        data.append('email', form.value.email)
+                        data.append('username', form.value.email)
                         data.append('password', form.value.password)
                         this.api_calling_loader = true
                         this.http.UserLogin(data).subscribe((res) => {
