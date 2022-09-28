@@ -15,8 +15,8 @@ export class AddEditCustomerComponent implements OnInit {
   isAadhar = 'true'
 
   //kyc documents:
-  identityDocArray:any = []
-  addressDocArray:any = []
+  identityDocArray: any = []
+  addressDocArray: any = []
   customerForm: FormGroup
   distributorList: any = []
   addr_proof_list: any = []
@@ -43,13 +43,15 @@ export class AddEditCustomerComponent implements OnInit {
       phone_no: [null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
       email: ['', [Validators.required, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")],],
       alt_phone_no: [null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
+
+      account_holder_name: [null, [Validators.required, Validators.pattern('^[a-zA-Z \-\']+')]],
       bank_name: [null, [Validators.required, Validators.pattern('^[a-zA-Z \-\']+')]],
       ac_number: [null, [Validators.required]],
       ifsc_code: [null, [Validators.required]],
       branch: [null, [Validators.required]],
       upi_id: [null, [Validators.required]],
       aadhar_no: ["", [Validators.minLength(12), Validators.maxLength(12)]],
-      isAadhar: ["true", [Validators.required]]
+      isAadhar: ["true", [Validators.required]],
       // addr_proof: [null, [Validators.required]],
       // id_proof: [null, [Validators.required]],
     })
@@ -75,7 +77,8 @@ export class AddEditCustomerComponent implements OnInit {
     this.http.getCustomersDetails(this._currCustomerId).subscribe((res: any) => {
       if (res) {
         this._currCustomerData = res?.data;
-        this.customerForm.get('full_name').patchValue(this._currCustomerData?.first_name + ' ' + this._currCustomerData?.middle_name + ' ' + this._currCustomerData?.last_name)
+        // this.customerForm.get('full_name').setValue('')
+        this.customerForm.get('full_name').patchValue(this._currCustomerData?.first_name ? this._currCustomerData?.first_name + (this._currCustomerData?.middle_name ? this._currCustomerData?.middle_name  + (this._currCustomerData?.last_name ? this._currCustomerData?.last_name : ' ') : ' ') : null)
         this.customerForm.get('firm_name').patchValue(this._currCustomerData?.address_mapping?.address_1)
         this.customerForm.get('adddr_1').patchValue(this._currCustomerData?.address_mapping?.address_1)
         this.customerForm.get('addr_2').patchValue(this._currCustomerData?.address_mapping?.address_2)
@@ -88,12 +91,25 @@ export class AddEditCustomerComponent implements OnInit {
 
 
         // Patch Bank Details:
+        this.customerForm.get('account_holder_name').patchValue(this._currCustomerData?.bank?.account_holder_name)
         this.customerForm.get('bank_name').patchValue(this._currCustomerData?.bank?.bank_name)
         this.customerForm.get('ac_number').patchValue(this._currCustomerData?.bank?.account_number)
         this.customerForm.get('ifsc_code').patchValue(this._currCustomerData?.bank?.ifsc_code)
         this.customerForm.get('branch').patchValue(this._currCustomerData?.bank?.branch)
         this.customerForm.get('upi_id').patchValue(this._currCustomerData?.bank?.primary_upi ? this._currCustomerData?.bank?.primary_upi : null)
-        this.customerForm.get('aadhar_no').patchValue(this._currCustomerData?.kycdetail?.aadhar_no)
+        // this.customerForm.setValue({isAadhar:'true'})
+        this.customerForm.get('aadhar_no').patchValue(this._currCustomerData?.kycdetail?.aadhar_no ? this._currCustomerData?.kycdetail?.aadhar_no : '')
+        // Check Aadhar card exist?
+        // if(this._currCustomerData?.kycdetail?.aadhar_no?.length > 0){
+        //   this.isAadhar = 'true'
+        //   this.customerForm.setValue({isAadhar:'true'})
+        //   this.customerForm.get('aadhar_no').patchValue(this._currCustomerData?.kycdetail?.aadhar_no)
+        // }else{
+        //   this.customerForm.setValue({isAadhar:'false'})
+        //   this.customerForm.get('aadhar_no').patchValue(null)
+        //   this.isAadhar = 'false'
+        // }
+        
         this.cardLoader = false
       } else {
         this.message.error(res?.message)
@@ -104,10 +120,10 @@ export class AddEditCustomerComponent implements OnInit {
   }
 
   ngOnChanges() {
-    this.customerForm.valueChanges.subscribe((res: any) => {
-      console.log(res);
+    // this.customerForm.valueChanges.subscribe((res: any) => {
+    //   console.log(res);
 
-    })
+    // })
   }
 
   // Submit Button API Call
@@ -115,15 +131,25 @@ export class AddEditCustomerComponent implements OnInit {
     if (this.isEdit) {
       let formData = new FormData
       formData.append('customer_id', this._currCustomerId)
-      formData.append('full_name', this.customerForm.get('full_name').value);
+      formData.append('customer_full_name', this.customerForm.get('full_name').value);
       formData.append('firm_name', this.customerForm.get('firm_name').value);
-      formData.append('adddr_1', this.customerForm.get('adddr_1').value);
-      formData.append('addr_2', this.customerForm.get('addr_2').value);
+      formData.append('address_line_1', this.customerForm.get('adddr_1').value);
+      formData.append('address_line_2', this.customerForm.get('addr_2').value);
       formData.append('city', this.customerForm.get('city').value);
       formData.append('state', this.customerForm.get('state').value)
       formData.append('pincode', this.customerForm.get('pincode').value)
       formData.append('email', this.customerForm.get('email').value)
-      formData.append('phone_no', this.customerForm.get('phone_no').value)
+      formData.append('mobile', this.customerForm.get('phone_no').value)
+      formData.append('alternate_mobile_number', this.customerForm.get('alt_phone_no').value)
+
+      // bank data
+      formData.append('account_holder_name', this.customerForm.get('account_holder_name').value)
+      formData.append('bank_name', this.customerForm.get('bank_name').value)
+      formData.append('account_number', this.customerForm.get('ac_number').value)
+      formData.append('ifsc_code', this.customerForm.get('ifsc_code').value)
+      formData.append('branch', this.customerForm.get('branch').value)
+      formData.append('primary_upi', this.customerForm.get('upi_id').value)
+
       this.http.addEditCustomerDetails(formData).subscribe((res: any) => {
         if (res?.success) {
 
@@ -133,15 +159,24 @@ export class AddEditCustomerComponent implements OnInit {
       })
     } else {
       let formData = new FormData
-      formData.append('full_name', this.customerForm.get('full_name').value);
+      formData.append('customer_full_name', this.customerForm.get('full_name').value);
       formData.append('firm_name', this.customerForm.get('firm_name').value);
-      formData.append('adddr_1', this.customerForm.get('adddr_1').value);
-      formData.append('addr_2', this.customerForm.get('addr_2').value);
+      formData.append('address_line_1', this.customerForm.get('adddr_1').value);
+      formData.append('address_line_2', this.customerForm.get('addr_2').value);
       formData.append('city', this.customerForm.get('city').value);
       formData.append('state', this.customerForm.get('state').value)
       formData.append('pincode', this.customerForm.get('pincode').value)
       formData.append('email', this.customerForm.get('email').value)
-      formData.append('phone_no', this.customerForm.get('phone_no').value)
+      formData.append('mobile', this.customerForm.get('phone_no').value)
+      formData.append('alternate_mobile_number', this.customerForm.get('alt_phone_no').value)
+
+      // bank data
+      formData.append('account_holder_name', this.customerForm.get('account_holder_name').value)
+      formData.append('bank_name', this.customerForm.get('bank_name').value)
+      formData.append('account_number', this.customerForm.get('ac_number').value)
+      formData.append('ifsc_code', this.customerForm.get('ifsc_code').value)
+      formData.append('branch', this.customerForm.get('branch').value)
+      formData.append('primary_upi', this.customerForm.get('upi_id').value)
       this.http.addEditCustomerDetails(formData).subscribe((res: any) => {
         if (res?.success) {
 
@@ -173,16 +208,16 @@ export class AddEditCustomerComponent implements OnInit {
 
   // Check if Aadhar required
   checkIfAadharRequired() {
-    if(this.customerForm.get('isAadhar').value == "false"){
-        this.customerForm.get('aadhar_no').setValidators(null); 
-    }else{
+    if (this.customerForm.get('isAadhar').value == "false") {
+      this.customerForm.get('aadhar_no').setValidators(null);
+    } else {
       this.customerForm.get('aadhar_no').setValidators([Validators.minLength(12), Validators.maxLength(12)])
     }
   }
 
-  getCustomerDocuments(){
-    this.http.getCustomerDocumentMaster().subscribe((res:any)=>{
-      if(res?.success){
+  getCustomerDocuments() {
+    this.http.getCustomerDocumentMaster().subscribe((res: any) => {
+      if (res?.success) {
         this.identityDocArray = res?.data?.identity_proof
         this.addressDocArray = res?.data?.address_proof
       }

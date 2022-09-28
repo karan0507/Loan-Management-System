@@ -136,6 +136,17 @@
             <div class="row">
                 <div class="col-md-6">
                     <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" nzRequired>Acc Holder Name
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your name!">
+                            <nz-input-group>
+                                <input type="text" nz-input formControlName="account_holder_name" placeholder="Enter Acc holder name" />
+                            </nz-input-group>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div class="col-md-6">
+                    <nz-form-item>
                         <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" nzRequired>Bank Name
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your bank name!">
