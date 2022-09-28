@@ -156,7 +156,7 @@ export class HttpService {
   }
 
   public getCustomerDocumentMaster() {
-    return this.http.get(this.url + 'customer/customer_admin-get_kyc_document')
+    return this.http.get(this.url + 'customer/customer_admin-get_kyc_document/')
   }
 
 
