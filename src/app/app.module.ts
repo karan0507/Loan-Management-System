@@ -22,6 +22,7 @@ import { NgxPermissionsModule } from 'ngx-permissions';
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { CutomHttpInterceptor } from './shared/services/cutom-http.interceptor';
 import { AgmCoreModule } from '@agm/core';
+import { NzModalService } from 'ng-zorro-antd/modal';
 
 registerLocaleData(en);
 
