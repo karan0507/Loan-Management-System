@@ -25,13 +25,13 @@ export class CommonLayoutComponent {
     showBreadCrumb: any;
     UserPermissionDataSubscription: any
     isSlash: boolean = false
-
+    mappingData = [];
     // Global Route Data:
-    globalCommonData: any;
+    globalCommonData: any = [];
 
     // Branch List API:
-    branchData: any = [{ id: 1, name: 'Trial' }]
-    selectedBranch: any;
+    branchData: any = []
+    selectedBranch: any = 0;
     hideBranchFilter: boolean;
 
     // Add Button:
@@ -65,7 +65,6 @@ export class CommonLayoutComponent {
             var check_token_exists = JSON.parse(localStorage.getItem('kvix_user_data')).token;
             if (check_token_exists) {
                 this.VerifyUserFunction()
-                this.getBranchList()
             }
         }
         else {
@@ -77,10 +76,16 @@ export class CommonLayoutComponent {
             filter(event => event instanceof NavigationEnd), distinctUntilChanged(),
             map(data => this.buildBreadCrumb(this.activatedRoute.root))
         );
+        this.getBranchList()
         this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);
         this.themeService.isSideNavDarkChanges.subscribe(isDark => this.isSideNavDark = isDark);
         this.themeService.selectedHeaderColor.subscribe(color => this.selectedHeaderColor = color);
         this.themeService.isExpandChanges.subscribe(isExpand => this.isExpand = isExpand);
+        this.globaldata.globalBranchData.subscribe((res: any) => {
+            if (res) {
+                this.selectedBranch = res
+            }
+        })
     }
 
     private buildBreadCrumb(route: ActivatedRoute, url: string = '', breadcrumbs: IBreadcrumb[] = []): IBreadcrumb[] {
@@ -88,7 +93,6 @@ export class CommonLayoutComponent {
 
         if (route.routeConfig) {
             if (route.routeConfig.data) {
-                // console.log(route.routeConfig.path)
                 label = route.routeConfig.data['title'];
                 if (route.routeConfig.data['custom_url']) {
                     path += route.routeConfig.data['custom_url'];
@@ -128,21 +132,33 @@ export class CommonLayoutComponent {
     VerifyUserFunction() {
         this.http.VerifyUser().subscribe((res) => {
             if (res.success) {
-                // this.http.setPermissionValue(res.data.data.permissions_slug_list)
                 localStorage.setItem('kvix_user_data', JSON.stringify(res.data));
-                this.globaldata.sendUserData(res?.data);
                 if (localStorage.getItem('kvix_user_data')) {
-                    var check_token_exists = JSON.parse(localStorage.getItem('kvix_user_data')).permissions;
-                    check_token_exists.push('')
-                    this.permissionsService.loadPermissions(check_token_exists);
+                    let check_token_exists = []
+                    let temp = JSON.parse(localStorage.getItem('kvix_user_data')).role_permission?.role_controler_mapping;
+                    for (let i = 0; i < temp.length; i++) {
+                        for (let j = 0; j < temp[i]?.controller_function?.length; j++) {
+                            check_token_exists.push(temp[i].controller_function[j])
+                        }
+                    }
+                    for (let i = 0; i < check_token_exists.length; i++) {
+                        this.mappingData.push(check_token_exists[i]?.slug_name);
+                    }
+                    // console.log(this.mappingData);
+
+                    // JSON.parse(localStorage.getItem('kvix_user_data')).role_permission?.role_controler_mapping.forEach(element => {
+                    //     check_token_exists = element?.controller_function;
+                    //     check_token_exists.push('')
+                    // });
+                    this.permissionsService.loadPermissions(this.mappingData);
                 }
                 this.UserPermissionDataSubscription = this.http.globalUserPermissionsData.subscribe((value) => {
                     value.push('')
                     this.permissionsService.loadPermissions(value);
                 });
-                // if(res.data.data.icon){
-                // //   this.http.setBrandLogoValueOnChange(res.data.data.icon)
-                // }
+                // this.message.success('Welcome to Kvix');
+                // this.router.navigate(['/dashboard/home']);
+
             }
             else {
                 this.router.navigate(['/authentication/login']);
@@ -157,25 +173,20 @@ export class CommonLayoutComponent {
     }
 
     onBranchValueChange() {
-        this.globaldata.setBranchDetails(this.selectedBranch)
+        if (this.selectedBranch == 0) {
+            this.globaldata.setBranchDetails(this.selectedBranch);
+        } else if (this.selectedBranch == null || this.selectedBranch == undefined || this.selectedBranch == 'null') {
+            this.selectedBranch = 0
+            this.globaldata.setBranchDetails(this.selectedBranch)
+        } else {
+            this.globaldata.setBranchDetails(this.selectedBranch)
+        }
     }
 
     getBranchList() {
         this.http.getBranchList().subscribe((res: any) => {
             if (res?.success) {
-                console.log(res);
-                this.branchData = res?.data?.results
-                
-                this.globaldata.globalBranchData.subscribe((data : any)=>{
-                    if(!data){
-                        console.log(data);
-                        this.globaldata.setBranchDetails(this.branchData[0]?.id)
-                    }else{
-                        this.selectedBranch = data
-                    }
-                    console.log(this.selectedBranch );
-                    
-                })
+                this.branchData = (res?.data?.results)
             }
         })
     }

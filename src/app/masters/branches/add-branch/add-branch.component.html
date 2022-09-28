@@ -1,4 +1,4 @@
-<nz-card>
+<nz-card [nzLoading]="isEditMode ? cardLoader : null">
   <form nz-form [formGroup]="addBranchForm" class="row">
     <!-- branchName -->
     <nz-form-item class="col-lg-6">
@@ -96,7 +96,7 @@
   </form>
 </nz-card>
 
-<nz-card>
+<nz-card *ngIf="isEditMode">
   <div class="d-flex flex-wrap mb-3">
     <label for="" class="me-3">Assign Pincodes :</label>
     <a class="d-flex align-items-center me-4 text-primary"><span nz-icon nzType="upload" nzTheme="outline"
@@ -109,14 +109,14 @@
         class="me-2"></span> Download Sample File</a>
   </div>
 
-  <ng-container *ngIf="!isEditMode">
+  <ng-container >
     <label for="" class="mb-3">Total number of Pincodes : </label>
     <nz-card class="col-lg-7">
 
     </nz-card>
   </ng-container>
 
-  <ng-container *ngIf="isEditMode">
+  <ng-container *ngIf="false">
     <div class="row col-lg-7">
       <div class="col-lg-7 px-0">
         <nz-input-group class="mb-2 me-3 " nzSearch [nzAddOnAfter]="suffixIconButton">

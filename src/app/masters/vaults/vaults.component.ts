@@ -3,6 +3,7 @@ import { FormControl } from '@angular/forms';
 import { Data } from '@angular/router';
 import { differenceInCalendarDays } from 'date-fns';
 import { NzMessageService } from 'ng-zorro-antd/message';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
 
 @Component({
@@ -26,7 +27,7 @@ customRanges = {
   'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
   // d.setMonth(d.getMonth() - 3);
 };
-  constructor(private http: HttpService, private message: NzMessageService) { }
+  constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
   // modal
   isDeleteModalOpen: boolean = false;
   isModalOpen: boolean = false;
@@ -39,13 +40,6 @@ customRanges = {
     'button': false
   }
 
-  subVaultTableList : any = [
-    {id:1,name:'Rohit',uid:'C-00001',no_of_peice:'4',weight:'2',serial_number:'4234234', status:'Active', collaterals:'--'},
-    {id:2,name:'Ruchit',uid:'C-00001',no_of_peice:'1',weight:'6',serial_number:'4234234', status:'Inactive', collaterals:'--'},
-    {id:3,name:'Rohan',uid:'C-00001',no_of_peice:'7',weight:'1',serial_number:'4234234', status:'Active',  collaterals:'--'},
-    {id:4,name:'Rihan',uid:'C-00001',no_of_peice:'9',weight:'',serial_number:'4234234', status:'Inactive', collaterals:'--'}
-  ]
-
   //  Table attributes
   page: any = 1;
   globalPageSize: any = '30';
@@ -53,21 +47,37 @@ customRanges = {
   searchValue: any
   vaultsList: any = [];
   _currentId : any
+  globalBranchData: any;
   // Checked:
   checked: boolean = false;
   indeterminate: boolean = false;
   listOfCurrentPageData: readonly Data[] = [];
   setOfCheckedId = new Set<number>();
+  lenderId:any;
 
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
     this.getVaultsList()
+
+    this.global.globalBranchData.subscribe((res: any) => {
+      if (res) {
+        this.globalBranchData = res;
+        this.getVaultsList();
+      }
+      if(res == 0 || res == ''){
+        this.globalBranchData = null
+        this.getVaultsList();
+      }
+    })
   }
 
   getVaultsList(tableFilter?) {
     this.api_call_loader['listLoader'] = true;
     let data = {}
+    if (this.globalBranchData) {
+      data['branch'] = this.globalBranchData;
+    }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
@@ -83,7 +93,7 @@ customRanges = {
       data['keyword'] = this.searchValue;
     }
 
-    if (this.dateFilterValues) {
+    if (this.dateFilterValues && (this.dateFilterValues[0])) {
       let start_date = this.formatDate(this.dateFilterValues[0]);
       let end_date = this.formatDate(this.dateFilterValues[1]);
       data['page'] = 1
@@ -95,6 +105,11 @@ customRanges = {
       data['page'] = 1
       data['status'] = this.filterByStatus;
     }
+    if (this.lenderId) {
+      data['page'] = 1
+      data['lender'] = this.lenderId;
+    }
+
 
     this.http.getVaultList(data).subscribe((res: any) => {
       if (res?.success) {
@@ -113,6 +128,7 @@ customRanges = {
     this.searchValue = null;
     this.dateFilterValues = null;
     this.filterByStatus = null;
+    this.lenderId= null;
     this.getVaultsList();
   }
 
@@ -189,6 +205,18 @@ customRanges = {
 
   //filter by
   filterByStatus: any;
+
+  //getLenders
+  lendersList: any[] = [];
+  getLendersList() {
+    this.http.getChildLendersList(null).subscribe(res => {
+      if (res?.success) {
+        this.lendersList = res?.data?.results;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
+  }
 
  // Table Dropdowns functions
  expandSet = new Set<number>();

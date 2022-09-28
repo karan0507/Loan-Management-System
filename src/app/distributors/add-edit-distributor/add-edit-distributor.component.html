@@ -1,5 +1,5 @@
 <main>
-    <nz-card class="m-b-8">
+    <nz-card class="m-b-8" [nzLoading]="isEdit ? cardLoader : null">
         <h5 class="font-weight-bold">Firm Details</h5>
         <form nz-form [formGroup]="distributorForm">
             <div class="row mt-3">
@@ -8,11 +8,20 @@
                         <nz-form-label [nzSpan]="8" class="text-left" nzRequired nzFor="name">Firm
                             Name</nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please input your firm name!">
-                            <input type="text" nz-input formControlName="firmname" placeholder="Enter Firm Name" />
+                            <input type="text" nz-input formControlName="firm_name" placeholder="Enter Firm Name" />
                         </nz-form-control>
                     </nz-form-item>
                 </div>
-                <!-- <div class="col-md-2"></div> -->
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="8" class="text-left">Firm Code
+                            Name</nz-form-label>
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please input your firm code!">
+                            <input type="text" nz-input formControlName="firm_code" placeholder="You dont have firm code"  [disabled]="true" />
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
                 <div class="col-md-6">
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Firm Type
@@ -30,11 +39,26 @@
 
                 <div class="col-md-6">
                     <nz-form-item>
+                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Branch
+                        </nz-form-label>
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please select your branch!">
+                            <nz-select formControlName="branchId" (nzFocus)="getBranches()" class="w-100"
+                                nzPlaceHolder="Select Branch">
+                                <nz-option *ngFor="let option of branchList;" [nzLabel]="option.branch_name"
+                                    [nzValue]="option.id">
+                                </nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <div class="col-md-6">
+                    <nz-form-item>
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Address Line 1
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your  Address Line 1!">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="adddr_1"
+                                <input type="text" nz-input formControlName="address_line_1"
                                     placeholder="Enter Address Line 1" />
                             </nz-input-group>
                         </nz-form-control>
@@ -47,7 +71,7 @@
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your  Address Line 2!">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="addr_2"
+                                <input type="text" nz-input formControlName="address_line_2"
                                     placeholder="Enter Address Line 2" />
                             </nz-input-group>
                         </nz-form-control>
@@ -109,21 +133,6 @@
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your pincode!">
                             <button nz-button nzType="link" nzShape="round"><span nz-icon nzType="upload"
                                     class="mr-2"></span>Upload File</button>
-                        </nz-form-control>
-                    </nz-form-item>
-                </div>
-
-                <div class="col-md-6">
-                    <nz-form-item>
-                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Branch
-                        </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please select your branch!">
-                            <nz-select formControlName="branchId" (nzFocus)="getBranches()" class="w-100"
-                                nzPlaceHolder="Select Branch">
-                                <nz-option *ngFor="let option of branchList;" [nzLabel]="option.branch_name"
-                                    [nzValue]="option.id">
-                                </nz-option>
-                            </nz-select>
                         </nz-form-control>
                     </nz-form-item>
                 </div>

@@ -63,8 +63,8 @@
                             <a routerLink="/lenders/child-lenders/view-lender"
                             [queryParams]="{id: lender.id}">{{lender.display_name}}</a></td>
                         <td>{{lender.lender_code}}</td>
-                        <td>{{lender.lender_parent}}</td>
-                        <td>{{lender.created_at | date: "medium"}} </td>
+                        <td>{{lender.lender_parent}}</td> 
+                        <td>{{lender.created_at | date: "medium"}} </td> 
                         <td>{{lender.nbfc_line_given}}</td>
                         <td>₹ {{lender.amt_received ? global.amountFromatterFinction(lender.amt_received) : '0'}}</td>
                         <td>₹ {{lender.amt_disbursed_as_loan ? global.amountFromatterFinction(lender.amt_disbursed_as_loan) : '0'}}</td>

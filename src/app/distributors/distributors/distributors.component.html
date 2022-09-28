@@ -42,7 +42,7 @@
                         <th nzWidth="5rem">Sr no.</th>
                         <th nzWidth="10rem" class="text-left">Firm Name</th>
                         <th>Firm Code</th>
-                        <th>Branch name</th>
+                        <th nzWidth="10rem" class="text-left">Branch name</th>
                         <th>City</th>
                         <th>Pincode</th>
                         <th>#Loans</th>
@@ -60,9 +60,11 @@
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                         <td nzWidth="10rem" class="text-left">
                             <a [routerLink]="['view-distributor']" [queryParams]="{id:data.id}">
-                                {{ data.firm_name ? data.firm_name : '-' }} </a> </td>
+                                {{ data.firm_name ? data.firm_name : '-' }} </a>
+                        </td>
                         <td>{{data?.firm_code}}</td>
-                        <td>{{ data.branch_assigned ? data.branch_assigned : '-' }}</td>
+                        <td nzWidth="10rem" class="text-left">{{ data.branch_assigned ? data.branch_assigned : '-' }}
+                        </td>
                         <td>{{data?.city ? data?.city : '-'}}</td>
                         <td>{{data?.pincode ? data?.pincode : '-'}}</td>
                         <!-- <td>
@@ -73,20 +75,26 @@
                         </td> -->
                         <td>
                             <!-- (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.loans_disbursed; title = 'Disbursed Loans'" -->
-                            <div [ngClass]="data?.loans_assigned > 0 ? 'pointer' : ''" [style.pointer-events]="data?.loans_assigned > 0 ? 'auto' : 'none'" routerLink="/lms/loans">
+                            <div [ngClass]="data?.loans_assigned > 0 ? 'pointer' : ''"
+                                [style.pointer-events]="data?.loans_assigned > 0 ? 'auto' : 'none'"
+                                routerLink="/distributors/view-distributor" [queryParams]="{tabSection:4}">
                                 {{data?.loans_assigned > 0 ? data?.loans_assigned : '-' }}
                             </div>
                         </td>
                         <td>
                             <!-- (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.customers_assigned; title = 'Customers'" -->
-                            <div [ngClass]="data?.customers_assigned > 0 ? 'pointer' : ''" [style.pointer-events]="data?.customers_assigned > 0 ? 'auto' : 'none'" routerLink="/customer">
+                            <div [ngClass]="data?.customers_assigned > 0 ? 'pointer' : ''"
+                                [style.pointer-events]="data?.customers_assigned > 0 ? 'auto' : 'none'"
+                                routerLink="/distributors/view-distributor" [queryParams]="{tabSection:3}">
                                 {{data?.customers_assigned > 0 ? data?.customers_assigned : '-' }}
                             </div>
                         </td>
                         <td>
                             <!-- (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.lenders_assigned; title = 'Lenders'" -->
-                            <div [ngClass]="data?.lenders_assigned > 0 ? 'pointer' : ''" [style.pointer-events]="data?.lenders_assigned > 0 ? 'auto' : 'none'" routerLink="/lenders/child-lenders">
-                                {{data?.lenders_assigned > 0  ? data?. lenders_assigned : '-' }}
+                            <div [ngClass]="data?.lenders_assigned > 0 ? 'pointer' : ''"
+                                [style.pointer-events]="data?.lenders_assigned > 0 ? 'auto' : 'none'"
+                                routerLink="/distributors/view-distributor">
+                                {{data?.lenders_assigned > 0 ? data?. lenders_assigned : '-' }}
                             </div>
                         </td>
                         <td nzWidth="10rem">
@@ -103,18 +111,17 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item [routerLink]="['view-distributor']"
-                                            [queryParams]="{id:data.id}">
+                                        <li nz-menu-item [routerLink]="['view-distributor/'] + data.id">
                                             <span class="m-l-5">View</span>
                                         </li>
                                         <li nz-menu-item [routerLink]="['edit-distributor']"
                                             [queryParams]="{id:data.id}">
                                             <span class="m-l-5">Edit</span>
                                         </li>
-                                        <li nz-menu-item
+                                        <!-- <li nz-menu-item
                                             (click)="isModalOpen = true; isAuthorizeUser = false;isDeleteDistibutor = true; currentDistributorsDetail = data">
                                             <span class="m-l-5">Delete</span>
-                                        </li>
+                                        </li> -->
                                         <!-- <li nz-menu-item>
                                     <span class="m-l-5">Active</span>
                                 </li> -->

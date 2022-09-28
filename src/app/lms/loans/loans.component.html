@@ -1,32 +1,32 @@
-
 <section>
     <nz-card>
         <div class="row mb-3">
             <div class="col-xl-3 mb-xl-0 mb-2 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                    <input type="text"nz-input placeholder="Search by name, mobile"/>
+                    <input type="text" nz-input placeholder="Search by name, mobile" />
                 </nz-input-group>
                 <ng-template #suffixIconButton>
                     <button nz-button nzType="secondary" nzSearch><i nz-icon nzType="search"></i></button>
                 </ng-template>
-                <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter" (click)="resetFilters()" class="ml-2">
+                <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                    (click)="resetFilters()" class="ml-2">
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
             <div class="col-xl-9 mb-3 d-flex justify-content-xl-end flex-wrap">
-                <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" ></nz-range-picker>
+                <nz-range-picker  [(ngModel)]="dateFilterValues" (ngModelChange)="getLoansList()" [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;"></nz-range-picker>
                 <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear
-                    nzPlaceHolder="Filter By Distributor" [ngModel]="status">
+                    nzPlaceHolder="Filter By Distributor"  >
                     <!-- <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
                     <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option> -->
                 </nz-select>
                 <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear
-                    nzPlaceHolder="Filter By Customer" [ngModel]="status">
+                    nzPlaceHolder="Filter By Customer" >
                     <!-- <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
                     <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option> -->
                 </nz-select>
-                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzAllowClear
-                    nzPlaceHolder="Filter By Status" [ngModel]="status" (ngModelChange)="getLoansList()">
+                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Status"
+                [(ngModel)]="status" (ngModelChange)="getLoansList()">
                     <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
                     <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
                 </nz-select>
@@ -35,55 +35,57 @@
 
         <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
         [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
-       <div class="totalCount">
-        <nz-table #basicTable [nzData]="['']" [nzTotal]="total_count" 
-        [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize" [nzPageIndex]="page"
-         [nzShowTotal]="botTotalCount"
-        (nzQueryParams)="loansList[0] ? getLoansList($event) : ''" [nzScroll]="{ x: '1500px', y: '50vh' }">
-        <!-- [nzLoading]="api_call_loader['listLoader']" -->
-            <thead>
-                <tr>
-                    <th nzWidth="5rem">Sr no.</th>
-                    <!-- <th>Firm Name</th> -->
-                    <th nzWidth="10rem" class="text-left">Distributor Name</th>
-                    <th>Loan ID</th>
-                    <th>Customer Name</th>
-                    <th>Loan Amount</th>
-                    <th>Outstanding Amt</th>
-                    <th>Loan Date / Disbursement Date</th>
-                    <th>Due Date  </th>
-                    <th>Scheme Name</th>
-                    <th>Branch Name</th>
-                    <th>Loan Status</th>
-                    <th nzRight>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr >
-                    <td>1</td>
-                    <td nzWidth="10rem" class="text-left">Tanishq/992074324</td>
-                    <td>L-00001</td>
-                    <td>Rohan/992074324</td>
-                    <td>₹ {{global.amountFromatterFinction(200000)}}</td>
-                    <td>₹ {{global.amountFromatterFinction(100000)}}</td>
-                    <td>Mar 20, 2022 / Apr 20, 2022</td>
-                    <td>Dec 20, 2022 </td>
-                    <td class="pointer" (click)="isSchemeModalOpen=true">Scheme 1</td>
-                    <td>Wadi</td>
-                    <td>Document 
-                        Upload</td>
-                    <td nzRight>
-                        <div>
-                            <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
-                                [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown">
-                                <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                            </a>
-                            <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                <ul nz-menu>    
-                                    <li nz-menu-item routerLink="/lms/loans/view-loan/">
-                                        <span class="m-l-5" >View</span>
-                                    </li>
-                                    <!-- <li nz-menu-item routerLink="/lms/loans/edit-loan/">
+        <div class="totalCount">
+            <nz-table #basicTable [nzData]="loansList" [nzTotal]="total_count" [nzFrontPagination]="false"
+                [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize" [nzPageIndex]="page"
+                [nzShowTotal]="botTotalCount" (nzQueryParams)="loansList[0] ? getLoansList($event) : ''"
+                [nzScroll]="{ x: '1500px', y: '50vh' }" [nzLoading]="api_call_loader['listLoader']">
+                
+                <thead> 
+                    <tr>
+                        <th nzWidth="5rem">Sr no.</th>
+                        <!-- <th>Firm Name</th> -->
+                        <th nzWidth="10rem" class="text-left">Distributor Name</th>
+                        <th>Loan ID</th>
+                        <th>Customer Name</th>
+                        <th>Loan Amount</th>
+                        <th>Outstanding Amt</th>
+                        <th>Loan Date / Disbursement Date</th>
+                        <th>Due Date </th>
+                        <th>Scheme Name</th>
+                        <th>Branch Name</th>
+                        <th>Loan Status</th>
+                        <th nzRight>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let loan of loansList; index as i">
+                        <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                        <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                        <td nzWidth="10rem" class="text-left">{{loan.firm_name_contact? loan.firm_name_contact:'-'}}</td>
+                        <td>{{loan.loan_unique_id? loan.loan_unique_id:'-'}}</td>
+                        <td>{{loan.firm_name_contact? loan.firm_name_contact:'-'}}</td>
+                        <td>₹ {{global.amountFromatterFinction(loan.loan_amount? loan.loan_amount:0)}}</td>
+                        <td>₹ {{global.amountFromatterFinction(loan.outstanding_amount? loan.outstanding_amount:0)}}</td>
+                        <td>{{loan.loan_disbursement_date | date: "medium"}}</td>
+                        <td>{{loan.loan_due_date | date: "medium"}} </td>
+                        <td class="pointer" (click)="isSchemeModalOpen=true">{{loan.loan_scheme_name? loan.loan_scheme_name:'-'}}</td>
+                        <td>{{'-'}}</td>
+                        <td>Document
+                            Upload</td>
+                        <td nzRight>
+                            <div>
+                                <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
+                                    [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
+                                    [nzDropdownMenu]="latestUploadDropDown">
+                                    <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                                </a>
+                                <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                    <ul nz-menu>
+                                        <li nz-menu-item routerLink="/lms/loans/view-loan/">
+                                            <span class="m-l-5">View</span>
+                                        </li>
+                                        <!-- <li nz-menu-item routerLink="/lms/loans/edit-loan/">
                                         <span class="m-l-5" >Edit</span>
                                     </li>
                                     <li nz-menu-item>
@@ -104,63 +106,47 @@
                                     <li nz-menu-item>
                                         <span class="m-l-5">Add Repayment</span>
                                     </li> -->
-                                </ul>
-                            </nz-dropdown-menu>
-                        </div>
-                    </td>
-                </tr>
-            </tbody>
-        </nz-table>
-        <ng-template #botTotalCount>
-            <div class="font-weight-semibold">
-                <b>{{total_count}} Results Found </b>
-            </div>
-        </ng-template>
-       </div>
-    </nz-card>
-</section>
-
-<nz-modal [(nzVisible)]="deleteModalOpen" [nzWidth]="'600px'" nzClassName="titleContent" [nzTitle]="null"
-    [nzClosable]="false" (nzOnCancel)="deleteModalOpen = false" [nzFooter]="null">
-
-    <div class="d-flex flex-column justify-content-center">
-        <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-        <h3 class="text-center my-3">You are about to delete Loan details
-            with UID as L-00001</h3>
-        <p class="text-center">This action will delete the details permanently.
-            Are You Sure? </p>
-        <div class="d-flex justify-content-center">
-            <button nz-button class="text-black border-dark" nzType="default" nzGhost>Cancel</button>
-            <button nz-button nzType="primary" class="ml-3  text-white border-0">Ok</button>
-
-        </div>
-    </div>
-</nz-modal>
-<section class="wrapper">
-    <nz-modal [(nzVisible)]="isSchemeModalOpen" nzClassName="titleContent" [nzTitle]="null" [nzClosable]="false "
-        (nzOnCancel)="this.isSchemeModalOpen=false" [nzFooter]="null" [nzWidth]="1000">
-        <!-- for tables  -->
-            <nz-table #columnTable [nzData]="['']" [nzTotal]="total_count" [nzShowTotal]="total_count"
-                [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="1" [nzPageSize]="10"
-                [nzScroll]="{ x: '', y: '50vh' }">
-                <!-- Lender Table  -->
-                <thead>
-                    <tr>
-                        <th>Scheme Name</th>
-                        <th>Rate of Interest</th>
-                        <th>Min Day</th>
-                        <th>Max Day</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Scheme 1</td>
-                        <td>0.49% P.M.</td>
-                        <td>0</td>
-                        <td>30</td>
+                                    </ul>
+                                </nz-dropdown-menu>
+                            </div>
+                        </td>
                     </tr>
                 </tbody>
             </nz-table>
+            <ng-template #botTotalCount>
+                <div class="font-weight-semibold">
+                    <b>{{total_count}} Results Found </b>
+                </div>
+            </ng-template>
+        </div>
+    </nz-card>
+</section>
+
+<section class="wrapper">
+    <nz-modal [(nzVisible)]="isSchemeModalOpen" nzClassName="titleContent" [nzTitle]="null" [nzClosable]="false"
+         [nzFooter]="null" [nzWidth]="1000">
+        <!-- for tables  -->
+        <nz-table #columnTable [nzData]="['']"
+            [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="1" [nzPageSize]="10"
+            [nzScroll]="{ x: '', y: '50vh' }">
+            <!-- Lender Table  -->
+            <thead>
+                <tr>
+                    <th>Scheme Name</th>
+                    <th>Rate of Interest</th>
+                    <th>Min Day</th>
+                    <th>Max Day</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Scheme 1</td>
+                    <td>0.49% P.M.</td>
+                    <td>0</td>
+                    <td>30</td>
+                </tr>
+            </tbody>
+        </nz-table>
     </nz-modal>
 </section>
 

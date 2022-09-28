@@ -75,16 +75,17 @@ export class AddBranchComponent implements OnInit {
 
   editId: any;
   pincodeList:any[];
+  cardLoader:boolean=false;
   setValuesForEdit() {
     if (!this.isEditMode) {
       return;
     }
-    const loader = this.message.loading('Loading...', { nzDuration: 0 }).messageId;
+    this.cardLoader=true;
     this.acRoute.queryParams.subscribe((res: any) => {
       if (res?.id) this.editId = res.id;
     });
     this.http.getSpecificBranch(this.editId).subscribe(res => {
-      this.message.remove(loader);
+      this.cardLoader=false;
       if (res?.success) {
         const data = res?.data;
         this.addBranchForm.get('branchName').setValue(data.branch_name);

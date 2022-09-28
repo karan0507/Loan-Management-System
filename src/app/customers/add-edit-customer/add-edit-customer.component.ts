@@ -1,5 +1,9 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
+import { HttpService } from 'src/app/shared/services/http.service';
+import { Component, OnInit, SimpleChanges } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-add-edit-customer',
@@ -7,33 +11,181 @@ import { FormBuilder, FormGroup } from '@angular/forms';
   styleUrls: ['./add-edit-customer.component.css']
 })
 export class AddEditCustomerComponent implements OnInit {
+  // Aadhar boolean:
+  isAadhar = 'true'
+
+  //kyc documents:
+  identityDocArray:any = []
+  addressDocArray:any = []
   customerForm: FormGroup
-  firmNameList: any = []
+  distributorList: any = []
   addr_proof_list: any = []
   id_proof_list: any = []
-  constructor(private fb: FormBuilder) { }
+  isEdit: boolean = false;
+  _currCustomerId: any
+  _currCustomerData: any
 
+  // Loader
+  cardLoader: boolean = false
+  constructor(private fb: FormBuilder, private http: HttpService, public global: GlobalServicesService, private message: NzMessageService,
+    private acroute: ActivatedRoute, private route: Router) { }
+  states: any;
   ngOnInit(): void {
 
     this.customerForm = this.fb.group({
-      full_name: [null],
-      firm_name: [null],
-      adddr_1: [null],
-      addr_2: [null],
-      city: [null],
-      state: [null],
-      pincode: [null],
-      phone_no: [null],
-      email: [null],
-      alt_phone_no: [null],
-      bank_name: [null],
-      ac_number: [null],
-      ifsc_code: [null],
-      branch: [null],
-      upi_id: [null],
-      aadhar_no: [null],
-      addr_proof: [null],
-      id_proof: [null],
+      full_name: [null, [Validators.required, Validators.pattern('^[a-zA-Z \-\']+')]],
+      firm_name: [null, [Validators.required]],
+      adddr_1: [null, [Validators.required]],
+      addr_2: [null, [Validators.required]],
+      city: [null, [Validators.required]],
+      state: [null, [Validators.required]],
+      pincode: [null, [Validators.required]],
+      phone_no: [null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
+      email: ['', [Validators.required, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")],],
+      alt_phone_no: [null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
+      bank_name: [null, [Validators.required, Validators.pattern('^[a-zA-Z \-\']+')]],
+      ac_number: [null, [Validators.required]],
+      ifsc_code: [null, [Validators.required]],
+      branch: [null, [Validators.required]],
+      upi_id: [null, [Validators.required]],
+      aadhar_no: ["", [Validators.minLength(12), Validators.maxLength(12)]],
+      isAadhar: ["true", [Validators.required]]
+      // addr_proof: [null, [Validators.required]],
+      // id_proof: [null, [Validators.required]],
+    })
+
+    this.acroute.queryParams.subscribe((res: any) => {
+      if (res['id']) {
+        this._currCustomerId = res['id'];
+        this.isEdit = true
+        this.getCustomerDetails()
+      }
+    })
+    // this.ngOnChanges()
+  }
+
+
+  // Get Customer Details:
+  getCustomerDetails() {
+    this.cardLoader = true;
+    if (this.isEdit) {
+      this.getDistributotrsList();
+      this.getStates();
+    }
+    this.http.getCustomersDetails(this._currCustomerId).subscribe((res: any) => {
+      if (res) {
+        this._currCustomerData = res?.data;
+        this.customerForm.get('full_name').patchValue(this._currCustomerData?.first_name + ' ' + this._currCustomerData?.middle_name + ' ' + this._currCustomerData?.last_name)
+        this.customerForm.get('firm_name').patchValue(this._currCustomerData?.address_mapping?.address_1)
+        this.customerForm.get('adddr_1').patchValue(this._currCustomerData?.address_mapping?.address_1)
+        this.customerForm.get('addr_2').patchValue(this._currCustomerData?.address_mapping?.address_2)
+        this.customerForm.get('city').patchValue(this._currCustomerData?.address_mapping?.city)
+        this.customerForm.get('state').patchValue(this._currCustomerData?.address_mapping?.state?.id)
+        this.customerForm.get('pincode').patchValue(this._currCustomerData?.address_mapping?.pincode)
+        this.customerForm.get('email').patchValue(this._currCustomerData?.email)
+        this.customerForm.get('phone_no').patchValue(this._currCustomerData?.mobile_number)
+        this.customerForm.get('alt_phone_no').patchValue(this._currCustomerData?.alternate_mobile_number)
+
+
+        // Patch Bank Details:
+        this.customerForm.get('bank_name').patchValue(this._currCustomerData?.bank?.bank_name)
+        this.customerForm.get('ac_number').patchValue(this._currCustomerData?.bank?.account_number)
+        this.customerForm.get('ifsc_code').patchValue(this._currCustomerData?.bank?.ifsc_code)
+        this.customerForm.get('branch').patchValue(this._currCustomerData?.bank?.branch)
+        this.customerForm.get('upi_id').patchValue(this._currCustomerData?.bank?.primary_upi ? this._currCustomerData?.bank?.primary_upi : null)
+        this.customerForm.get('aadhar_no').patchValue(this._currCustomerData?.kycdetail?.aadhar_no)
+        this.cardLoader = false
+      } else {
+        this.message.error(res?.message)
+        this.cardLoader = false
+
+      }
+    })
+  }
+
+  ngOnChanges() {
+    this.customerForm.valueChanges.subscribe((res: any) => {
+      console.log(res);
+
+    })
+  }
+
+  // Submit Button API Call
+  submitCustomerDetails() {
+    if (this.isEdit) {
+      let formData = new FormData
+      formData.append('customer_id', this._currCustomerId)
+      formData.append('full_name', this.customerForm.get('full_name').value);
+      formData.append('firm_name', this.customerForm.get('firm_name').value);
+      formData.append('adddr_1', this.customerForm.get('adddr_1').value);
+      formData.append('addr_2', this.customerForm.get('addr_2').value);
+      formData.append('city', this.customerForm.get('city').value);
+      formData.append('state', this.customerForm.get('state').value)
+      formData.append('pincode', this.customerForm.get('pincode').value)
+      formData.append('email', this.customerForm.get('email').value)
+      formData.append('phone_no', this.customerForm.get('phone_no').value)
+      this.http.addEditCustomerDetails(formData).subscribe((res: any) => {
+        if (res?.success) {
+
+        } else {
+          this.message.error(res?.message)
+        }
+      })
+    } else {
+      let formData = new FormData
+      formData.append('full_name', this.customerForm.get('full_name').value);
+      formData.append('firm_name', this.customerForm.get('firm_name').value);
+      formData.append('adddr_1', this.customerForm.get('adddr_1').value);
+      formData.append('addr_2', this.customerForm.get('addr_2').value);
+      formData.append('city', this.customerForm.get('city').value);
+      formData.append('state', this.customerForm.get('state').value)
+      formData.append('pincode', this.customerForm.get('pincode').value)
+      formData.append('email', this.customerForm.get('email').value)
+      formData.append('phone_no', this.customerForm.get('phone_no').value)
+      this.http.addEditCustomerDetails(formData).subscribe((res: any) => {
+        if (res?.success) {
+
+        } else {
+          this.message.error(res?.message)
+        }
+      })
+    }
+  }
+
+
+  // List APIS
+  getStates() {
+    this.http.getStates().subscribe((res: any) => {
+      if (res?.success) {
+        this.states = res?.data
+      } else {
+        this.message.error(res?.message)
+      }
+    })
+  }
+
+  getDistributotrsList() {
+    this.http.getDistributorsList().subscribe((res: any) => {
+      this.distributorList = res?.data?.results
+    })
+  }
+
+
+  // Check if Aadhar required
+  checkIfAadharRequired() {
+    if(this.customerForm.get('isAadhar').value == "false"){
+        this.customerForm.get('aadhar_no').setValidators(null); 
+    }else{
+      this.customerForm.get('aadhar_no').setValidators([Validators.minLength(12), Validators.maxLength(12)])
+    }
+  }
+
+  getCustomerDocuments(){
+    this.http.getCustomerDocumentMaster().subscribe((res:any)=>{
+      if(res?.success){
+        this.identityDocArray = res?.data?.identity_proof
+        this.addressDocArray = res?.data?.address_proof
+      }
     })
   }
 

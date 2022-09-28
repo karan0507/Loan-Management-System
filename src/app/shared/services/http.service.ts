@@ -49,6 +49,15 @@ export class HttpService {
     return this.http.post((this.url + `internal-admin/internal-logout/`), data);
   }
 
+  public forgotPasswordSendOTP(data): any {
+    return this.http.post((this.url + `internal-admin/internal-forgot-password/`), data);
+  }
+
+  public verifyUserOtpPassword(data) {
+    return this.http.post((this.url + `internal-admin/internal-forgot-password-verify-otp/`), data);
+  }
+
+
   public changeUserInternalPassword(data): any{
     return this.http.post((this.url + `internal-admin/internal-change-password/`),data);
   }
@@ -77,7 +86,7 @@ export class HttpService {
     return this.http.get(this.url + 'platform_central/get-designations/')
   }
   public getRoles(): Observable<any> {
-    return this.http.get(this.url + 'platform_central/get-roles/')
+    return this.http.get(this.url + 'platform_central/get-roles/');
   }
   public getBranches(): Observable<any> {
     return this.http.get(this.url + 'platform_central/get-employees-branches/')
@@ -102,7 +111,7 @@ export class HttpService {
   }
 
   public getDistributorsDetails(id) {
-    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-distributor-details/' + id)
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-distributor-details/' + id + '/')
   }
 
   public deleteDistributor(id) {
@@ -127,7 +136,7 @@ export class HttpService {
   }
 
   public getCustomersDetails(id) {
-    return this.http.get(this.url + 'customer/customer_admin-detail/' + id)
+    return this.http.get(this.url + 'customer/customer_admin-detail_to_edit/' + id)
   }
 
   public deleteCustomerDetails(id) {
@@ -136,12 +145,21 @@ export class HttpService {
 
   public addEditCustomerDetails(data?) {
     return this.http.post(this.url + 'customer/customer_admin-post/', data)
-  }  
+  }
 
   public activeInActiveCustomer(id, data?) {
-    return this.http.put(this.url + ' customer/customer_admin-toggle_status/' + id, data)
+    return this.http.put(this.url + 'customer/customer_admin-toggle_status/' + id, data)
   }
- 
+
+  public addEditCustomerDocuments(data) {
+    return this.http.post(this.url + 'customer/upload-kyc-document', data)
+  }
+
+  public getCustomerDocumentMaster() {
+    return this.http.get(this.url + 'customer/customer_admin-get_kyc_document')
+  }
+
+
   //master -> employees
   public getEmployeeList(data): Observable<any> {
     return this.http.get(this.url + 'internal-admin/get-internal-admin-master-employee/', { params: data })
@@ -295,6 +313,14 @@ export class HttpService {
   public getRoleMapping(id): Observable<any> {
     return this.http.get(this.url + 'platform_central/get-role_controler_mapping/' + id)
   }
+  public addRole(formData): Observable<any> {
+    return this.http.post(this.url + 'platform_central/post-roles/',  formData)
+  }
+  public editRole(formData): Observable<any> {
+    return this.http.post(this.url + 'platform_central/edit-roles/',  formData)
+  }
+ 
+
 
   public getCollateralsList(data) {
     // console.log(data);

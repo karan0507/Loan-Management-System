@@ -16,7 +16,7 @@ export class AddLenderComponent implements OnInit {
 
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router,
     private acRoute: ActivatedRoute,
-    ) { 
+    ) {  
   }
 
   isEditMode: boolean;

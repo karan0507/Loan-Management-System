@@ -12,8 +12,8 @@
 }
 
 .ant-checkbox-input{
-    opacity: 1;
-    border: #267874 !important;
+   border: #267874 !important;
+
 }
 // .total_count_text {
 //     width: fit-content;
@@ -71,6 +71,12 @@
 .noOutlineTxtbox {
     outline: none;
     border: none;
+}
+
+.anticon-ellipsis{
+        background: #e0edef;
+        border-radius: 50% !important;
+        padding: 0.3rem;
 }
 
 .invalidInput {
@@ -148,28 +154,30 @@
     z-index: 9;
 }
 
+.slick-list{
+    height: 800px !important;
+}
+
 .slick-dots {
+   
     li {
         background-color: rgba(161, 1, 21, 0.2);
         border-radius: 50%;
         width: 0.5rem !important;
         height: 0.5rem !important;
-
         button {
-            background-color: rgba(161, 1, 21, 0.2);
+            background-color: #B9B9B9;
             border-radius: 50%;
             width: 0.5rem !important;
             height: 0.5rem !important;
         }
     }
-
     .slick-active {
-        background-color: #267874 !important;
+        background-color: #267874  !important;
         border-radius: 35% !important;
         width: 1.5rem !important;
-
         button {
-            background-color: #267874 !important;
+            background-color: #267874  !important;
             border-radius: 35% !important;
             width: 1.5rem !important;
         }
@@ -240,15 +248,15 @@ rotateimg180 {
     margin-left: -16px;
 }
 
-.ant-table-thead>tr>th {
-    overflow-wrap: initial;
-    right:auto
-}
+// .ant-table-thead>tr>th {
+//     overflow-wrap: break-word;
+//     right:auto
+// }
 
-.ant-table-tbody>tr>td{
-    overflow-wrap: break-word;
-    right:auto
-}
+// .ant-table-tbody>tr>td{
+//     overflow-wrap: break-word;
+//     right:auto
+// }
 
 .cursor_pointer {
     cursor: pointer !important;

@@ -21,19 +21,20 @@ export class CustomersComponent implements OnInit {
   filterByStatus: any
   stageStatusList: any = []
   customersDataset: any = []
-  _currCountData : any = []
+  _currCountData: any = []
   page2: any
   globalPageSize2: any
   totalCount2: any
-  title : any
-  
+  title: any
+
   globalDateRangeFilterData: any = ''
   status: any
-  globalBranchData:any;
+  globalBranchData: any;
   date: any
   currentCustomerData: any;
-
-  applicationStatusList : any = [{}]
+  currDistributor: any;
+  distributorList: any = []
+  applicationStatusList: any = [{}]
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
     differenceInCalendarDays(current, new Date()) > 0;
@@ -65,17 +66,21 @@ export class CustomersComponent implements OnInit {
   listOfCurrentPageData: readonly Data[] = [];
   setOfCheckedId = new Set<number>();
 
+  unsubscribeList = { 'branchId': null }
   constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
 
   ngOnInit(): void {
     this.page = 1
-     this.globalPageSize = '30';
-     this.getCustomersData()
-
-    this.global.globalBranchData.subscribe((res: any) => {
-      if (res?.id) {
+    this.globalPageSize = '30';
+    this.unsubscribeList['branchId'] = this.global.globalBranchData.subscribe((res: any) => {
+      if (res) {
         this.globalBranchData = res;
-        this.getCustomersData();
+        this.getCustomersData()
+      }
+      if (res == 0 || res == '') {
+        this.globalBranchData = null
+        this.getCustomersData()
+
       }
     })
   }
@@ -83,6 +88,12 @@ export class CustomersComponent implements OnInit {
   getCustomersData(tableFilter?) {
     this.api_call_loader['listLoader'] = true
     let data = {}
+    if (this.globalBranchData) {
+      data['branch'] = this.globalBranchData
+    }
+    if (this.currDistributor) {
+      data['distributor_firm'] = this.currDistributor
+    }
     if (this.searchValue) {
       this.page = 1;
       data['page'] = this.page
@@ -102,7 +113,7 @@ export class CustomersComponent implements OnInit {
       data['end_date'] = moment(this.globalDateRangeFilterData[1]).format("YYYY-MM-DD")
     }
     if (this.status) {
-      data['status'] = this.status
+      data['status_para'] = this.status
     }
     this.http.getCustomersList(data).subscribe((res: any) => {
       if (res?.success) {
@@ -117,10 +128,22 @@ export class CustomersComponent implements OnInit {
   }
 
   resetFilters() {
-
+    this.searchValue = null;
+    this.globalDateRangeFilterData = null;
+    this.currDistributor = null;
+    this.status = null;
+    this.getCustomersData();
   }
 
-  handleCancel(){
+  getDistributorList() {
+    this.http.getDistributorsList().subscribe((res: any) => {
+      if (res) {
+        this.distributorList = res?.data?.results
+      }
+    })
+  }
+
+  handleCancel() {
     this.isCountModal = false;
   }
 
@@ -174,4 +197,7 @@ export class CustomersComponent implements OnInit {
     }
   }
 
+  ngOnDestroy(): void {
+    this.unsubscribeList['branchId']?.unsubscribe()
+  }
 }

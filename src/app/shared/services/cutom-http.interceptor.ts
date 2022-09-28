@@ -18,8 +18,6 @@ export class CutomHttpInterceptor implements HttpInterceptor {
   token = ''
   private pendingHTTPRequests$ = new Subject<void>();
   constructor( private message: NzMessageService, private router : Router, private httpService: HttpService) {
-   console.log('In Constru');
-   
     router.events.subscribe(event => {
       if (event instanceof ActivationStart) {
         // Cancel pending calls
@@ -35,7 +33,7 @@ export class CutomHttpInterceptor implements HttpInterceptor {
     //   check_status = isOnline
     // })
     if (check_status) {
-      if (!(req.url.includes("internal-admin/internal-login/"))) {
+      if (!(req.url.includes("internal-admin/internal-login/") || req.url.includes("/internal-admin/internal-forgot-password/") || req.url.includes("internal-admin/internal-forgot-password-verify-otp/"))) {
 
         this.token = JSON.parse(localStorage.getItem('kvix_user_data'))?.token
        
