@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, Pipe } from '@angular/core';
 import { Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { NzModalService } from 'ng-zorro-antd/modal';
@@ -8,6 +8,7 @@ import { ThemeConstantService } from '../../services/theme-constant.service';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { BrowserTestingModule } from '@angular/platform-browser/testing';
 import { formatDate } from '@angular/common';
+import { SearchPipe } from '../../pipes/search.pipe';
 
 
 @Component({
@@ -22,17 +23,19 @@ export class QuickViewComponent {
     @Input()
     profileImage : string;
 
-    profileImage2 : string;
+    // profileImage2 : string;
 
-    getImage(){
-        if(this.profileImage2.length>0){
-            return this.profileImage2;
-        } 
-        return this.profileImage;
-    }
+    // getImage(){
+    //     if(this.profileImage2.length>0){
+    //         return this.profileImage2;
+    //     } 
+    //     return this.profileImage;
+    // }
     // drawer button close event pass to header component
     @Output() foldedDrawer = new EventEmitter<{ value: boolean }>();
-    @Output()  sendImage = new EventEmitter<{value : string}>();
+    //updated profile image pass to header component
+    @Output() updatedImage = new EventEmitter<{value:string}>();
+    
 
     profileDetails = [
         { label: 'First Name', data: '', mobile: '', email: '' },
@@ -48,11 +51,14 @@ export class QuickViewComponent {
     isSideNavDark: boolean;
     isFolded: boolean;
     isChangePassword: boolean = false;
+    isOkLoading : boolean = false;
     constructor(private themeService: ThemeConstantService, public globalFunction: GlobalServicesService,
         private modal: NzModalService, private http : HttpService, private router : Router, private message: NzMessageService) { }
 
     ngOnInit(): void {
-        this.profileImage2="";
+        // this.profileImage2="";
+
+
         this.globalFunction.globalUserData.subscribe(res => {
             this.profileDetails[0].data = res?.user_details?.first_name;
             this.profileDetails[1].data = res?.user_details?.last_name;
@@ -61,15 +67,13 @@ export class QuickViewComponent {
             this.profileDetails[4].data = res?.user_details?.email;
             //this.profileImage.data = res?.user_details?.profile_image;
         })
+
         this.changePasswordForm = new FormGroup({
             'new_password' : new FormControl(null,Validators.required),
             'retype_password': new FormControl(null,Validators.required)
 
         },
         );
-
-        
-
         this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);
         this.themeService.isSideNavDarkChanges.subscribe(isDark => this.isSideNavDark = isDark);
         this.themeService.selectedHeaderColor.subscribe(color => this.selectedHeaderColor = color);
@@ -93,11 +97,11 @@ export class QuickViewComponent {
        })
     }
 
-    onSendImage(){
-      this.sendImage.emit({
-        value : this.profileImage2
-      })
-    }
+    // onSendImage(){
+    //   this.sendImage.emit({
+    //     value : this.profileImage2
+    //   })
+    // }
 
     showLogoutModalConfirm(): void {
         this.modal.confirm({
@@ -135,10 +139,12 @@ export class QuickViewComponent {
 
    // change password     
     onClickSubmit(id: string){
+        this.isOkLoading=true;
         if(this.changePasswordForm.valid){
              console.log(this.changePasswordForm.value.new_password);
              if(this.changePasswordForm.value.new_password!=this.changePasswordForm.value.retype_password){
-                this.message.error("please Make sure both field are correct")
+                this.message.error("please Make sure both field are correct");
+                this.isOkLoading=false;
                 return;
              }
               let id1 ;
@@ -155,9 +161,11 @@ export class QuickViewComponent {
               this.http.changeUserInternalPassword(postData).subscribe((res)=>{
                 this._apiCallLoader=false;
                 this.message.success(res?.message);
+                this.isOkLoading=false;
               this.handleCancel();
          },(err)=>{
             this._apiCallLoader=false;
+            this.isOkLoading=false;
          })
         }  
       
@@ -177,9 +185,12 @@ export class QuickViewComponent {
            formData.append('image',this.SelectedFile);
            this.http.userImageChange(formData).subscribe((res)=>{
             console.log(res.data.admin_user_updated_profile_image);
-            this.profileImage2 = res.data.admin_user_updated_profile_image;
-            this.onSendImage()
              this.message.success(res?.message);
+             console.log(res);
+             this.profileImage=res?.data.admin_user_updated_profile_image;
+             this.updatedImage.emit({
+                value : this.profileImage
+             })
              this.handleCancel();        
               },(res,err)=>{
                 this.message.error(res?.message);
