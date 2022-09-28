@@ -49,6 +49,7 @@ export class RoleManagementComponent implements OnInit {
   showModal(isEdit, id?): void {
     this.isEditMode=isEdit;
     this.isRoleModalOpen = true;
+    this.roleForm.reset();
     if(this.isEditMode){
       this.api_call_loader['card'] = true;
       this.setValuesForEdit(id);
@@ -59,30 +60,36 @@ export class RoleManagementComponent implements OnInit {
     this.isOkLoading = true;
     let formData = new FormData();
     formData.append('role_name', this.roleForm.get('role').value);
-    this.http.addRole(formData).subscribe(res=> {
-      this.isOkLoading = false;
-      if (res?.success) {
-        this.getRoleList();
-        this.message.success(res?.message);
-        this.isRoleModalOpen = false;
-      } else {
-        this.message.error(res?.message);
-      }
-    })
-    
+    if(this.isEditMode){
+      formData.append('role_id', this.roleForEdit.id);
+      this.http.editRole(formData).subscribe(res=> {
+        this.isOkLoading = false;
+        if (res?.success) {
+          this.getRoleList();
+          this.message.success(res?.message);
+          this.isRoleModalOpen = false;
+        } else {
+          this.message.error(res?.message);
+        }
+      })
+    }
+    else{
+      this.http.addRole(formData).subscribe(res=> {
+        this.isOkLoading = false;
+        if (res?.success) {
+          this.getRoleList();
+          this.message.success(res?.message);
+          this.isRoleModalOpen = false;
+        } else {
+          this.message.error(res?.message);
+        }
+      })
+    }
   }
-
+  roleForEdit:any;
   setValuesForEdit(id){
-    this.http.getRoles().subscribe(res=> {
-      if (res?.success) {
-        this.roleForm.get('role').setValue(res?.data[0]?.name);
-        this.api_call_loader['card'] = false;
-      } else {
-        this.message.error(res?.message)
-        this.api_call_loader['card'] = false;
-      }
-    })
-    
+    this.roleForEdit=this.rolesList.filter(role=> role.id==id)[0];
+    this.roleForm.get('role').setValue(this.roleForEdit?.name);
   }
 
   handleCancel(): void {

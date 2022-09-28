@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { HttpService } from 'src/app/shared/services/http.service';
 
 @Component({
   selector: 'app-permission',
@@ -6,10 +8,14 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./permission.component.css']
 })
 export class PermissionComponent implements OnInit {
-  constructor() { }
-
-  roleName:string;
-  ngOnInit(): void { 
+  constructor(private http: HttpService, private message: NzMessageService) { }
+  api_call_loader = {
+    'listLoader': false,
+    'button': false,
+    'card': false
+  }
+  roleName: string;
+  ngOnInit(): void {
   }
 
   viewTabs = [
@@ -17,4 +23,31 @@ export class PermissionComponent implements OnInit {
     { id: 2, name: 'Role Management' },
   ]
 
+  rolesList: any[];
+  getRoleList() {
+
+    this.http.getRoles().subscribe((res: any) => {
+      if (res?.success) {
+        this.rolesList = res?.data;
+        // this.api_call_loader['listLoader'] = false;
+      } else {
+        this.message.error(res?.message)
+        // this.api_call_loader['listLoader'] = false;
+      }
+    })
+  }
+
+  roleMappings:any[];
+  getRoleMapping() {
+    this.api_call_loader['listLoader'] = true;
+    this.http.getRoleMapping(this.roleName).subscribe((res: any) => {
+      if (res?.success) {
+        this.roleMappings = res?.data?.role_controler_mapping;
+        this.api_call_loader['listLoader'] = false;
+      } else {
+        this.message.error(res?.message)
+        this.api_call_loader['listLoader'] = false;
+      }
+    })
+  }
 }
