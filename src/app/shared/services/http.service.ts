@@ -131,7 +131,7 @@ export class HttpService {
   }
 
   // Customers API's
-  public getCustomersList(data) {
+  public getCustomersList(data?) {
     return this.http.get(this.url + 'customer/customer_admin-list/', { params: data })
   }
 

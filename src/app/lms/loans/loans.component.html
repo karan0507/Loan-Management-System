@@ -16,14 +16,12 @@
             <div class="col-xl-9 mb-3 d-flex justify-content-xl-end flex-wrap">
                 <nz-range-picker  [(ngModel)]="dateFilterValues" (ngModelChange)="getLoansList()" [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;"></nz-range-picker>
                 <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear
-                    nzPlaceHolder="Filter By Distributor"  >
-                    <!-- <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
-                    <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option> -->
+                    nzPlaceHolder="Filter By Distributor"  [(ngModel)]="distributorFilter" (nzFocus)="getDistributors()" (ngModelChange)="getLoansList()">
+                    <nz-option *ngFor="let distributor of distributors; index as i" [nzValue]="distributor?.id" [nzLabel]="distributor?.firm_name"></nz-option>
                 </nz-select>
-                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear
+                <nz-select class="mb-xl-0 mb-2 me-2" [(ngModel)]="customerFilter" (nzFocus)="getCustomers()" (ngModelChange)="getLoansList()" style="min-width: 10rem;" nzAllowClear
                     nzPlaceHolder="Filter By Customer" >
-                    <!-- <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
-                    <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option> -->
+                    <nz-option *ngFor="let customer of customers; index as i" [nzValue]="customer?.id" [nzLabel]="customer?.first_name"></nz-option>
                 </nz-select>
                 <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Status"
                 [(ngModel)]="status" (ngModelChange)="getLoansList()">

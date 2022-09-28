@@ -45,18 +45,18 @@
             <thead>
                 <tr>
                     <th nzWidth="5rem">Sr no.</th>
-                    <th nzWidth="10rem">UID</th>
                     <th nzWidth="10rem">Customer</th>
                     <th nzWidth="7rem">Distributor</th>
+                    <th nzWidth="10rem">UID</th>
                     <th nzWidth="7rem">No. Pieces</th>
                     <th nzWidth="7rem">Gross weight</th>
                     <th nzWidth="7rem">Net weight</th>
                     <th nzWidth="7rem">Purity(1%)</th>
                     <th nzWidth="10rem">Pure Gold</th>
-                    <th nzWidth="10rem">Loan Gold rate</th>
-                    <th nzWidth="10rem">Eligible Computed Value</th>
-                    <th nzWidth="10rem">Current gold rate</th>
-                    <th nzWidth="10rem">Eligible Computed Value</th>
+                    <th nzWidth="10rem">Loan Gold rate/Eligible Computed Value</th>
+                    <!-- <th nzWidth="10rem"></th> -->
+                    <th nzWidth="10rem">Current gold rate/Eligible Computed Value</th>
+                    <!-- <th nzWidth="10rem"></th> -->
                     <th nzWidth="10rem">Serial No</th>
                     <th nzWidth="10rem">Current Asset Value</th>
                     <th nzWidth="10rem">Collateral Status</th>
@@ -71,24 +71,21 @@
                     <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                     <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                    <td nzWidth="7rem">{{item?.collateral_unique_id ? item?.collateral_unique_id : '-'}}</td>
                     <td nzWidth="10rem">{{item?.customer ? item?.customer : '-'}}</td>
-                    <!-- {{item?.name}} -->
                     <td nzWidth="10rem">{{item?.distributor ? item?.distributor : '-'}} </td>
-                    
-                    <!-- {{item?.uid}} -->
+                    <td nzWidth="7rem">{{item?.collateral_unique_id ? item?.collateral_unique_id : '-'}}</td>
                     <td nzWidth="7rem">{{item?.gold_number_of_pieces?item?.gold_number_of_pieces:'-'}}</td>
                     <td nzWidth="7rem">{{item?.gold_weight_in_grams?item?.gold_weight_in_grams:'-'}}</td>
                     <td nzWidth="7rem">{{item?.gold_estimated_net_weight_in_grams?item?.gold_estimated_net_weight_in_grams :'-'}}</td>
                     <td nzWidth="7rem">{{item?.gold_purity_percentage?item?.gold_purity_percentage:'-'}}</td>
                     <td nzWidth="10rem">{{item?.estimated_fine_gold_in_grams?item?.estimated_fine_gold_in_grams:'-'}}</td>
-                    <td nzWidth="10rem">{{item?.loan_gold_rate?.loan_gold_rate?item?.loan_gold_rate?.loan_gold_rate:'-'}}</td>
-                    <td nzWidth="10rem">{{item?.loan_gold_rate?.eligible_computed_value?item?.loan_gold_rate?.eligible_computed_value:'-'}}</td> 
-                    <td nzWidth="10rem">{{item?.current_gold_rate?.loan_gold_rate?item?.current_gold_rate?.loan_gold_rate:'-'}}</td>
-                    <td nzWidth="10rem">{{item?.current_gold_rate?.eligible_computed_value?item?.current_gold_rate?.eligible_computed_value:'-'}}</td>
+                    <td nzWidth="10rem">{{item?.loan_gold_rate?.loan_gold_rate?item?.loan_gold_rate?.loan_gold_rate:'-'}}/{{item?.loan_gold_rate?.eligible_computed_value?item?.loan_gold_rate?.eligible_computed_value:'-'}}</td>
+                    <!-- <td nzWidth="10rem"></td>  -->
+                    <td nzWidth="10rem">{{item?.current_gold_rate?.loan_gold_rate?item?.current_gold_rate?.loan_gold_rate:'-'}}/{{item?.current_gold_rate?.eligible_computed_value?item?.current_gold_rate?.eligible_computed_value:'-'}}</td>
+                    <!-- <td nzWidth="10rem"></td> -->
                     <td nzWidth="10rem">{{item?.sr_no?item?.sr_no : '-'}}</td>
                     
-                    <td nzWidth="10rem">{{'₹ '+ item?.asset_value ? item?.asset_value : '-'}}</td>
+                    <td nzWidth="10rem">₹ {{item?.asset_value ? global.amountFromatterFinction(item?.asset_value) : '-'}}</td>
                     <td nzWidth="10rem">{{item?.collateral_status ? item?.collateral_status : '-'}}</td>
                     <td nzWidth="10rem">{{item?.vault ? item?.vault : '-'}}</td>
                     
