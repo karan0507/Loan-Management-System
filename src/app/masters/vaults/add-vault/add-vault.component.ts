@@ -70,7 +70,7 @@ export class AddVaultComponent implements OnInit {
           this.route.navigate(['/masters/vaults'])
         } else {
           this.message.error(res?.message);
-        }
+        } 
       });
     }
     else{
@@ -78,10 +78,10 @@ export class AddVaultComponent implements OnInit {
         this.isOkLoading = false;
         if (res?.success) {
           this.message.success(res?.message);
-          this.route.navigate(['/masters/vaults'])
+          this.route.navigate(['/masters/vaults']) 
         } else {
-          this.message.error(res?.message);
-        }
+          this.message.error(res?.message); 
+        } 
       });
     }
     
@@ -94,10 +94,12 @@ export class AddVaultComponent implements OnInit {
   }
 
   editId: any;
+  cardLoader:boolean=false;
   setValuesForEdit() {
     if (!this.isEditMode) {
       return;
     }
+    this.cardLoader=true;
     this.acRoute.queryParams.subscribe((res: any) => {
       if (res?.id) this.editId = res.id;
     });
@@ -110,9 +112,10 @@ export class AddVaultComponent implements OnInit {
         this.addVaultForm.get('city').setValue(data.city);
         this.addVaultForm.get('state').setValue(data.state);
         this.addVaultForm.get('pinCode').setValue(data.pincode);
-        this.addVaultForm.get('assignBranch').setValue(data.branches_assigned[0]);
+        this.addVaultForm.get('assignBranch').setValue(data.branch[0]);
         this.addVaultForm.get('AuthorizedPersonMobile').setValue(data.authorized_person.mobile);
         this.addVaultForm.get('AuthorizedPersonName').setValue(data.authorized_person.name);
+        this.cardLoader=false;
       } else {
         this.message.error(res?.message);
       }

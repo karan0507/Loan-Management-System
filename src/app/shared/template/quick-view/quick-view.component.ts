@@ -1,40 +1,79 @@
-import { Component } from '@angular/core';
+import { Component, Input, Output, EventEmitter, Pipe } from '@angular/core';
 import { Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { NzModalService } from 'ng-zorro-antd/modal';
 import { GlobalServicesService } from '../../services/global-services.service';
 import { HttpService } from '../../services/http.service';
 import { ThemeConstantService } from '../../services/theme-constant.service';
+import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { BrowserTestingModule } from '@angular/platform-browser/testing';
+import { formatDate } from '@angular/common';
+import { SearchPipe } from '../../pipes/search.pipe';
+
 
 @Component({
     selector: 'app-quick-view',
-    templateUrl: './quick-view.component.html'
+    templateUrl: './quick-view.component.html',
+    styleUrls: ['./quick-view.component.css']
+    
 })
 
+
 export class QuickViewComponent {
+    @Input()
+    profileImage : string;
+
+    // profileImage2 : string;
+
+    // getImage(){
+    //     if(this.profileImage2.length>0){
+    //         return this.profileImage2;
+    //     } 
+    //     return this.profileImage;
+    // }
+    // drawer button close event pass to header component
+    @Output() foldedDrawer = new EventEmitter<{ value: boolean }>();
+    //updated profile image pass to header component
+    @Output() updatedImage = new EventEmitter<{value:string}>();
+    
+
     profileDetails = [
         { label: 'First Name', data: '', mobile: '', email: '' },
         { label: 'Last Name', data: '' },
         { label: 'Registered as', data: '' },
         { label: 'Mobile no.', data: '' },
-        { label: 'Email-ID', data: '' }
+        { label: 'Email-ID', data: '' },
     ]
+    SelectedFile  = null;
+    changePasswordForm : FormGroup;
     _apiCallLoader : boolean = false
-    selectedHeaderColor: string;
+    selectedHeaderColor: string;    
     isSideNavDark: boolean;
     isFolded: boolean;
     isChangePassword: boolean = false;
+    isOkLoading : boolean = false;
     constructor(private themeService: ThemeConstantService, public globalFunction: GlobalServicesService,
         private modal: NzModalService, private http : HttpService, private router : Router, private message: NzMessageService) { }
 
     ngOnInit(): void {
+        // this.profileImage2="";
+
+
         this.globalFunction.globalUserData.subscribe(res => {
             this.profileDetails[0].data = res?.user_details?.first_name;
             this.profileDetails[1].data = res?.user_details?.last_name;
             this.profileDetails[2].data = res?.user_details?.first_name;
             this.profileDetails[3].data = res?.user_details?.mobile;
             this.profileDetails[4].data = res?.user_details?.email;
+            //this.profileImage.data = res?.user_details?.profile_image;
         })
+
+        this.changePasswordForm = new FormGroup({
+            'new_password' : new FormControl(null,Validators.required),
+            'retype_password': new FormControl(null,Validators.required)
+
+        },
+        );
         this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);
         this.themeService.isSideNavDarkChanges.subscribe(isDark => this.isSideNavDark = isDark);
         this.themeService.selectedHeaderColor.subscribe(color => this.selectedHeaderColor = color);
@@ -50,7 +89,19 @@ export class QuickViewComponent {
 
     toggleFold() {
         this.themeService.toggleFold(this.isFolded);
+    }   
+
+    onCloseDrawer(){
+       this.foldedDrawer.emit({
+        value : false
+       })
     }
+
+    // onSendImage(){
+    //   this.sendImage.emit({
+    //     value : this.profileImage2
+    //   })
+    // }
 
     showLogoutModalConfirm(): void {
         this.modal.confirm({
@@ -79,6 +130,75 @@ export class QuickViewComponent {
             }
             this._apiCallLoader = false
         })
+    }
+
+
+    showChangePasswordModal(){
+        this.isChangePassword = true;
+    }
+
+   // change password     
+    onClickSubmit(id: string){
+        this.isOkLoading=true;
+        if(this.changePasswordForm.valid){
+             console.log(this.changePasswordForm.value.new_password);
+             if(this.changePasswordForm.value.new_password!=this.changePasswordForm.value.retype_password){
+                this.message.error("please Make sure both field are correct");
+                this.isOkLoading=false;
+                return;
+             }
+              let id1 ;
+             if (JSON.parse(localStorage.getItem('kvix_user_data'))){
+                 id1 = JSON.parse(localStorage.getItem('kvix_user_data')).user_details.id;
+               }
+              let postData = {
+                id : id1,
+                new_password : this.changePasswordForm.value.new_password,
+                confirm_password : this.changePasswordForm.value.retype_password
+              }
+              this.changePasswordForm.reset();
+              this._apiCallLoader=true;
+              this.http.changeUserInternalPassword(postData).subscribe((res)=>{
+                this._apiCallLoader=false;
+                this.message.success(res?.message);
+                this.isOkLoading=false;
+              this.handleCancel();
+         },(err)=>{
+            this._apiCallLoader=false;
+            this.isOkLoading=false;
+         })
+        }  
+      
+    }
+
+    handleCancel() : void{
+        this.isChangePassword=false;
+    }
+   
+
+  // select profile image and upload
+   
+    onFileSelected(event : Event){
+        if((<HTMLInputElement>event.target).files.length>0){
+           this.SelectedFile= (<HTMLInputElement>event.target).files[0];
+           const formData = new FormData();
+           formData.append('image',this.SelectedFile);
+           this.http.userImageChange(formData).subscribe((res)=>{
+            if(res?.success){
+            console.log(res.data.admin_user_updated_profile_image);
+             this.message.success(res?.message);
+             this.profileImage=res?.data.admin_user_updated_profile_image;
+             this.updatedImage.emit({
+                value : this.profileImage
+             })}else{
+                this.message.error(res?.message);
+             }
+             this.handleCancel();        
+              })
+    }
+    else{
+        this.message.error("please select a file first");
+    }
     }
 }
 

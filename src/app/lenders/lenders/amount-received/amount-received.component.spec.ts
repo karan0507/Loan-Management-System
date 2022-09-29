@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ManagePermissionsComponent } from './manage-permissions.component';
+import { AmountReceivedComponent } from './amount-received.component';
 
-describe('ManagePermissionsComponent', () => {
-  let component: ManagePermissionsComponent;
-  let fixture: ComponentFixture<ManagePermissionsComponent>;
+describe('AmountReceivedComponent', () => {
+  let component: AmountReceivedComponent;
+  let fixture: ComponentFixture<AmountReceivedComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ManagePermissionsComponent ]
+      declarations: [ AmountReceivedComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ManagePermissionsComponent);
+    fixture = TestBed.createComponent(AmountReceivedComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -13,7 +13,7 @@ export class ViewLoanComponent implements OnInit {
 
 
   // Customer Data Vars
-  custSearchValue: any
+  custSearchValue: any 
   custDateValue: any
   custFilterValue: any
   customerDataList: any = [

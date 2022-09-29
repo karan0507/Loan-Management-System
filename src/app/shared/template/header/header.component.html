@@ -85,13 +85,18 @@
                     </ul>
                 </nz-dropdown-menu>
             </li> -->
-            <li>
+            <li >
                 <a (click)="quickViewToggle()">
-                    <nz-avatar [nzIcon]="'user'"></nz-avatar>
-                </a>
+                    <nz-avatar *ngIf="profileImage.data.length==0" [nzIcon]="'user'"></nz-avatar>
+                   <div  *ngIf="profileImage.data.length>0" style="width:100%;height:100%;">
+                    <img [src]="profileImage.data"  style="border-radius: 50%; height: 2.2rem; width: 2.2rem;"/>
+                   </div>
+                    
+             
+            </a>
                 <nz-drawer [nzWidth]="350" [nzTitle]="null" [nzClosable]="false" [nzVisible]="quickViewVisible"
-                    nzPlacement="right" (nzOnClose)="quickViewToggle()">
-                    <app-quick-view></app-quick-view>
+                    nzPlacement="right" (nzOnClose)="quickViewToggle()" [nzCloseOnNavigation]="true" [nzCloseIcon]="true">
+                    <app-quick-view (foldedDrawer)=onDrawerCancel($event) [profileImage]="profileImage.data" (updatedImage)="updateImageAdded($event)"></app-quick-view>
                 </nz-drawer>
             </li>
         </ul>

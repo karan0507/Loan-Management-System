@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { Observable } from 'rxjs';
 import { HttpService } from 'src/app/shared/services/http.service';
+import { saveAs } from 'file-saver';
 
 @Component({
   selector: 'app-add-branch',
@@ -28,8 +29,8 @@ export class AddBranchComponent implements OnInit {
       state: ['', [Validators.required]],
       pinCode: ['', [Validators.required]],
       contactNum: ['', [Validators.required]],
-      branchCode: [{value: '', disabled: true}],
-      assignPincodes: [{value: ''}],
+      branchCode: [{ value: '', disabled: true }],
+      assignPincodes: [{ value: '' }],
       status: ['', [Validators.required]]
     });
 
@@ -53,8 +54,7 @@ export class AddBranchComponent implements OnInit {
     formData.append('branch_contact_number', this.addBranchForm.get('contactNum').value);
     formData.append('is_active', this.addBranchForm.get('status').value == "Active" ? 'active' : 'inActive');
 
-    this.isEditMode ? formData.append('id', this.editId) : '';
-
+    this.isEditMode ? formData.append('branch_id', this.editId) : '';
     this.http.addNewBranch(formData).subscribe(res => {
       if (res?.success) {
         this.isOkLoading = false;
@@ -68,23 +68,24 @@ export class AddBranchComponent implements OnInit {
   }
 
   onCancel(e: MouseEvent): void {
-   this.onReset(e);
+    this.onReset(e);
 
     this.route.navigate(['/masters/branches'])
   }
 
   editId: any;
-  pincodeList:any[];
+  pincodeList: any[];
+  cardLoader: boolean = false;
   setValuesForEdit() {
     if (!this.isEditMode) {
       return;
     }
-    const loader = this.message.loading('Loading...', { nzDuration: 0 }).messageId;
+    this.cardLoader = true;
     this.acRoute.queryParams.subscribe((res: any) => {
       if (res?.id) this.editId = res.id;
     });
     this.http.getSpecificBranch(this.editId).subscribe(res => {
-      this.message.remove(loader);
+      this.cardLoader = false;
       if (res?.success) {
         const data = res?.data;
         this.addBranchForm.get('branchName').setValue(data.branch_name);
@@ -96,7 +97,7 @@ export class AddBranchComponent implements OnInit {
         this.addBranchForm.get('contactNum').setValue(data.branch_contact_number);
         this.addBranchForm.get('status').setValue(data.status);
         this.addBranchForm.get('branchCode').setValue(data.branch_code);
-        this.pincodeList= data.pincodes_assigned;
+        this.pincodeList = data.pincodes_assigned;
       } else {
         this.message.error(res?.message);
       }
@@ -114,7 +115,7 @@ export class AddBranchComponent implements OnInit {
     })
   }
 
-  onReset(e:MouseEvent){
+  onReset(e: MouseEvent) {
     e.preventDefault();
     this.addBranchForm.reset();
     for (const key in this.addBranchForm.controls) {
@@ -124,4 +125,58 @@ export class AddBranchComponent implements OnInit {
       }
     }
   }
+
+  onDownloadSampleFile() {
+    const generateloader = this.message.loading('Generating File..', { nzDuration: 0 }).messageId;
+    this.http.downloadSampleFile().subscribe(data => {
+      saveAs(data, `Sample_file.xlsx`);
+      const generateloader = this.message.loading('Generating File..', { nzDuration: 0 }).messageId;
+      this.message.remove(generateloader);
+    })
+  }
+
+  onExportPincodes() {
+    const generateloader = this.message.loading('Generating File..', { nzDuration: 0 }).messageId;
+    this.http.exportPincodes(this.editId).subscribe(data => {
+      if (data?.success) {
+        saveAs(data, `Pincode_exported.xlsx`)
+        this.message.remove(generateloader);
+      } else {
+        this.message.remove(generateloader);
+        this.message.error(data?.message);
+      }
+     
+    })
+  }
+
+  fileToUpload: File = null;
+
+  onFileSelect(files: FileList) {
+    const verifyloader = this.message.loading('Verifying File..', { nzDuration: 0 }).messageId;
+    this.fileToUpload = files.item(0);
+    const formData: FormData = new FormData();
+    formData.append('file', this.fileToUpload, this.fileToUpload.name);
+    formData.append('branch_id', this.editId);
+    this.http.validatePincodesFile(formData).subscribe(res=>{
+      if (res?.success) {
+        this.message.remove(verifyloader);
+        this.message.success(res?.message);
+        const uploadFile = this.message.loading('Uploading File..', { nzDuration: 0 }).messageId;
+        this.http.uploadPincodesFile(formData).subscribe(res=>{
+          if (res?.success) {
+            this.message.remove(uploadFile);
+            this.message.success(res?.message);
+          } else {
+            this.message.remove(uploadFile);
+            this.message.error(res?.message);
+          }
+        })
+      } else {
+        this.message.remove(verifyloader);
+        this.message.error(res?.message);
+      }
+    })
+  }
+
+
 }

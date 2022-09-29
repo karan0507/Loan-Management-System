@@ -1,3 +1,4 @@
+import { NgxPermissionsModule } from 'ngx-permissions';
 import { NgModule } from '@angular/core';
 import { SharedModule } from '../shared/shared.module';
 import { DashboardRoutingModule } from "./dashboard-routing.module";
@@ -19,6 +20,7 @@ const antdModule = [
         DashboardRoutingModule,
         DemoNgZorroAntdModule,
         NgChartjsModule,
+        NgxPermissionsModule.forChild(),
         ...antdModule
     ],
     exports: [],

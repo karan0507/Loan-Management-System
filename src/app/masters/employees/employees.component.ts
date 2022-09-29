@@ -3,6 +3,7 @@ import { NzMessageService } from 'ng-zorro-antd/message';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { FormControl } from '@angular/forms';
 import { differenceInCalendarDays } from 'date-fns';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 
 @Component({
   selector: 'app-employees',
@@ -25,7 +26,7 @@ export class EmployeesComponent implements OnInit {
     'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
     // d.setMonth(d.getMonth() - 3);
   };
-  constructor(private http: HttpService, private message: NzMessageService) { }
+  constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
   // modal
   passwordModel: boolean = false;
   isDeleteModalOpen: boolean = false;
@@ -50,7 +51,7 @@ export class EmployeesComponent implements OnInit {
   employeesList: any = [];
   status: any;
   _currEmployeeDetails: any
-
+  globalBranchData: any;
   // Designation
   _currDesignation:any;
   deisgnationList:any = []
@@ -59,12 +60,25 @@ export class EmployeesComponent implements OnInit {
     this.page = 1;
     this.globalPageSize = '30';
     this.getEmployeeList()
-    this.getRoles();
+
+    this.global.globalBranchData.subscribe((res: any) => {
+      if (res) {
+        this.globalBranchData = res;
+        this.getEmployeeList();
+      }
+      if(res == 0 || res == ''){
+        this.globalBranchData = null
+        this.getEmployeeList();
+      }
+    })
   }
 
   getEmployeeList(tableFilter?) {
     this.api_call_loader['listLoader'] = true;
     let data = {}
+    if (this.globalBranchData) {
+      data['filter_by_branch'] = this.globalBranchData
+    }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;

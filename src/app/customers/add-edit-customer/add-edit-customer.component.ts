@@ -1,5 +1,9 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
+import { HttpService } from 'src/app/shared/services/http.service';
+import { Component, OnInit, SimpleChanges } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-add-edit-customer',
@@ -7,34 +11,267 @@ import { FormBuilder, FormGroup } from '@angular/forms';
   styleUrls: ['./add-edit-customer.component.css']
 })
 export class AddEditCustomerComponent implements OnInit {
+  //  Document Actions and Vars
+  isModalVisible: boolean = false;
+  modalAction : any;
+  // Aadhar boolean:
+  isAadharAvailable : boolean = false;
+  currAddrProof: any
+  currIdProof: any
+  aadharMaster:any = []
+  //kyc documents:
+  identityDocArray: any = []
+  addressDocArray: any = []
   customerForm: FormGroup
-  firmNameList: any = []
+  distributorList: any = []
   addr_proof_list: any = []
   id_proof_list: any = []
-  constructor(private fb: FormBuilder) { }
-
+  isEdit: boolean = false;
+  _currCustomerId: any
+  _currCustomerData: any
+  _currDocumentData: any = null;
+  _aadharMaster: any;
+  // Loader
+  cardLoader: boolean = false
+  constructor(private fb: FormBuilder, private http: HttpService, public global: GlobalServicesService, private message: NzMessageService,
+    private acroute: ActivatedRoute, private route: Router) { }
+  states: any;
   ngOnInit(): void {
 
     this.customerForm = this.fb.group({
-      full_name: [null],
-      firm_name: [null],
-      adddr_1: [null],
-      addr_2: [null],
-      city: [null],
-      state: [null],
-      pincode: [null],
-      phone_no: [null],
-      email: [null],
-      alt_phone_no: [null],
-      bank_name: [null],
-      ac_number: [null],
-      ifsc_code: [null],
-      branch: [null],
-      upi_id: [null],
-      aadhar_no: [null],
-      addr_proof: [null],
-      id_proof: [null],
+      full_name: [null, [Validators.required, Validators.pattern('^[a-zA-Z \-\']+')]],
+      firm_name: [null, [Validators.required]],
+      adddr_1: [null, [Validators.required]],
+      addr_2: [null, [Validators.required]],
+      city: [null, [Validators.required]],
+      state: [null, [Validators.required]],
+      pincode: [null, [Validators.minLength(6), Validators.maxLength(6), Validators.required]],
+      phone_no: [null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
+      email: ['', [Validators.required, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")],],
+      alt_phone_no: [null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
+
+      account_holder_name: [null, [Validators.required, Validators.pattern('^[a-zA-Z \-\']+')]],
+      bank_name: [null, [Validators.required, Validators.pattern('^[a-zA-Z \-\']+')]],
+      ac_number: [null, [Validators.required]],
+      ifsc_code: [null, [Validators.required]],
+      branch: [null, [Validators.required]],
+      upi_id: [null, [Validators.required]],
+      aadhar_no: ["", [Validators.minLength(12), Validators.maxLength(12), Validators.required]],
+      isAadhar: ["true", [Validators.required]],
+      addr_proof: [''],
+      id_proof: [''],
     })
+
+    this.acroute.queryParams.subscribe((res: any) => {
+      if (res['id']) {
+        this._currCustomerId = res['id'];
+        this.isEdit = true
+        this.getCustomerDetails()
+      }
+    })
+    // this.ngOnChanges()
+  }
+
+
+  // Get Customer Details:
+  getCustomerDetails() {
+    this.cardLoader = true;
+    if (this.isEdit) {
+      this.customerForm.markAllAsTouched()
+      this.getDistributotrsList();
+      this.getStates();
+      this.getCustomerDocuments();
+    }
+    this.http.getCustomersDetails(this._currCustomerId).subscribe((res: any) => {
+      if (res) {
+        this._currCustomerData = res?.data;
+        console.log(this._currCustomerData?.kycdocument.length);
+        
+        if(this._currCustomerData?.kycdocument.length > 0){
+          this._currDocumentData = this._currCustomerData?.kycdocument[0]
+        }else{
+          this._currDocumentData = null
+        }
+        // this.customerForm.get('full_name').setValue('')
+        this.customerForm.get('full_name').patchValue(this._currCustomerData?.first_name ? this._currCustomerData?.first_name + (this._currCustomerData?.middle_name ? this._currCustomerData?.middle_name + (this._currCustomerData?.last_name ? this._currCustomerData?.last_name : ' ') : ' ') : null)
+        this.customerForm.get('firm_name').patchValue(this._currCustomerData?.address_mapping?.address_1)
+        this.customerForm.get('adddr_1').patchValue(this._currCustomerData?.address_mapping?.address_1)
+        this.customerForm.get('addr_2').patchValue(this._currCustomerData?.address_mapping?.address_2)
+        this.customerForm.get('city').patchValue(this._currCustomerData?.address_mapping?.city)
+        this.customerForm.get('state').patchValue(this._currCustomerData?.address_mapping?.state?.id)
+        this.customerForm.get('pincode').patchValue(this._currCustomerData?.address_mapping?.pincode)
+        this.customerForm.get('email').patchValue(this._currCustomerData?.email)
+        this.customerForm.get('phone_no').patchValue(this._currCustomerData?.mobile_number)
+        this.customerForm.get('alt_phone_no').patchValue(this._currCustomerData?.alternate_mobile_number)
+
+
+        // Patch Bank Details:
+        this.customerForm.get('account_holder_name').patchValue(this._currCustomerData?.bank?.account_holder_name)
+        this.customerForm.get('bank_name').patchValue(this._currCustomerData?.bank?.bank_name)
+        this.customerForm.get('ac_number').patchValue(this._currCustomerData?.bank?.account_number)
+        this.customerForm.get('ifsc_code').patchValue(this._currCustomerData?.bank?.ifsc_code)
+        this.customerForm.get('branch').patchValue(this._currCustomerData?.bank?.branch)
+        this.customerForm.get('upi_id').patchValue(this._currCustomerData?.bank?.primary_upi ? this._currCustomerData?.bank?.primary_upi : null)
+
+
+        //  Check Aadhar card exist?
+        if (this._currCustomerData?.kycdetail?.aadhar_no?.length > 0) {
+          this.isAadharAvailable = true
+          this.customerForm.get('isAadhar').patchValue('true')
+          this.customerForm.get('aadhar_no').patchValue(this._currCustomerData?.kycdetail?.aadhar_no ? this._currCustomerData?.kycdetail?.aadhar_no : '')
+          this.updateValidators('true', 'aadhar', 'component')
+          // this.customerForm.get('aadhar_no').enable();
+          // this.customerForm.get('isAadhar').patchValue('true')
+          // this.customerForm.get('aadhar_no').patchValue(this._currCustomerData?.kycdetail?.aadhar_no)
+        } else {
+          // this.getCustomerDocuments();
+          this.isAadharAvailable = false
+          this.customerForm.get('isAadhar').patchValue('false')
+          this.updateValidators('false', 'aadhar', 'component')
+          // this.customerForm.controls['aadhar_no'].disable();
+          // this.customerForm.get('isAadhar').patchValue('false')
+          // this.customerForm.get('aadhar_no').patchValue(null)
+        }
+
+        this.cardLoader = false
+      } else {
+        this.message.error(res?.message)
+        this.cardLoader = false
+
+      }
+    })
+  }
+
+  updateValidators(check, type?, check2?) {
+    switch (type) {
+      case 'aadhar':
+        if (check == 'false') {
+          this.customerForm.get('aadhar_no').disable();
+          this.customerForm.get('aadhar_no').clearValidators();
+          // this.customerForm.get('addr_proof').setValidators(Validators.required)
+          // this.customerForm.get('id_proof').setValidators(Validators.required)
+          // this.customerForm.get('addr_proof').markAsUntouched()
+          // this.customerForm.get('id_proof').markAsUntouched()
+          this.customerForm.updateValueAndValidity();
+
+        } else if (check == 'true') {
+         
+          // this.customerForm.get('isAadhar').patchValue('true')
+          this.customerForm.get('aadhar_no').enable();
+          this.customerForm.get('aadhar_no').markAsUntouched()
+          this.customerForm.get('aadhar_no').setValidators([Validators.minLength(12), Validators.maxLength(12), Validators.required]);
+          this.customerForm.updateValueAndValidity();
+        }
+        break;
+
+      default:
+        break;
+    }
+
+    const invalid = [];
+    const controls = this.customerForm.controls;
+    for (const name in controls) {
+      if (controls[name].invalid) {
+        invalid.push(name);
+      }
+    }
+
+  }
+
+  // Submit Button API Call
+  submitCustomerDetails() {
+    if (this.isEdit) {
+      let formData = new FormData
+      formData.append('customer_id', this._currCustomerId)
+      formData.append('customer_full_name', this.customerForm.get('full_name').value);
+      formData.append('firm_name', this.customerForm.get('firm_name').value);
+      formData.append('address_line_1', this.customerForm.get('adddr_1').value);
+      formData.append('address_line_2', this.customerForm.get('addr_2').value);
+      formData.append('city', this.customerForm.get('city').value);
+      formData.append('state', this.customerForm.get('state').value)
+      formData.append('pincode', this.customerForm.get('pincode').value)
+      formData.append('email', this.customerForm.get('email').value)
+      formData.append('mobile', this.customerForm.get('phone_no').value)
+      formData.append('alternate_mobile_number', this.customerForm.get('alt_phone_no').value)
+
+      // bank data
+      formData.append('account_holder_name', this.customerForm.get('account_holder_name').value)
+      formData.append('bank_name', this.customerForm.get('bank_name').value)
+      formData.append('account_number', this.customerForm.get('ac_number').value)
+      formData.append('ifsc_code', this.customerForm.get('ifsc_code').value)
+      formData.append('branch', this.customerForm.get('branch').value)
+      formData.append('primary_upi', this.customerForm.get('upi_id').value)
+
+      this.http.addEditCustomerDetails(formData).subscribe((res: any) => {
+        if (res?.success) {
+
+        } else {
+          this.message.error(res?.message)
+        }
+      })
+    } else {
+      let formData = new FormData
+      formData.append('customer_full_name', this.customerForm.get('full_name').value);
+      formData.append('firm_name', this.customerForm.get('firm_name').value);
+      formData.append('address_line_1', this.customerForm.get('adddr_1').value);
+      formData.append('address_line_2', this.customerForm.get('addr_2').value);
+      formData.append('city', this.customerForm.get('city').value);
+      formData.append('state', this.customerForm.get('state').value)
+      formData.append('pincode', this.customerForm.get('pincode').value)
+      formData.append('email', this.customerForm.get('email').value)
+      formData.append('mobile', this.customerForm.get('phone_no').value)
+      formData.append('alternate_mobile_number', this.customerForm.get('alt_phone_no').value)
+
+      // bank data
+      formData.append('account_holder_name', this.customerForm.get('account_holder_name').value)
+      formData.append('bank_name', this.customerForm.get('bank_name').value)
+      formData.append('account_number', this.customerForm.get('ac_number').value)
+      formData.append('ifsc_code', this.customerForm.get('ifsc_code').value)
+      formData.append('branch', this.customerForm.get('branch').value)
+      formData.append('primary_upi', this.customerForm.get('upi_id').value)
+      this.http.addEditCustomerDetails(formData).subscribe((res: any) => {
+        if (res?.success) {
+
+        } else {
+          this.message.error(res?.message)
+        }
+      })
+    }
+  }
+
+
+  // List APIS
+  getStates() {
+    this.http.getStates().subscribe((res: any) => {
+      if (res?.success) {
+        this.states = res?.data
+      } else {
+        this.message.error(res?.message)
+      }
+    })
+  }
+
+  getDistributotrsList() {
+    this.http.getDistributorsList().subscribe((res: any) => {
+      this.distributorList = res?.data?.results
+    })
+  }
+
+  getCustomerDocuments() {
+    this.http.getCustomerDocumentMaster().subscribe((res: any) => {
+      if (res?.success) {
+        this.identityDocArray = res?.data['Identity Proof']
+        this.addressDocArray = res?.data['Address Proof']
+        // console.log(this.identityDocArray, '=>', this.addressDocArray);
+        this._aadharMaster = this.identityDocArray.find(element => element?.document_master_name == 'Aadhar Card');
+        console.log(this._aadharMaster, typeof(this._aadharMaster), '<= Aadahar Master');
+      }
+    })
+  }
+
+  documentAction(type) {
+    this.isModalVisible = true
+
   }
 
 }

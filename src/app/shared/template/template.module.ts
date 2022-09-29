@@ -1,3 +1,4 @@
+import { NgxPermissionsModule } from 'ngx-permissions';
 import { NgModule } from '@angular/core';
 import { CommonModule } from "@angular/common";
 import { RouterModule } from "@angular/router";
@@ -22,6 +23,8 @@ import { FooterComponent } from "./footer/footer.component";
 
 import { SideNavDirective } from "../directives/side-nav.directive";
 import { ThemeConstantService } from '../services/theme-constant.service';
+import { FormsModule, ReactiveFormsModule, FormGroup } from '@angular/forms';
+import { DemoNgZorroAntdModule } from '../../ng-zorro-antd.module';
 
 const antdModule = [
     NzAvatarModule,
@@ -50,7 +53,11 @@ const antdModule = [
         RouterModule,
         CommonModule,
         SharedModule,
-        ...antdModule
+        NgxPermissionsModule.forChild(),
+        ...antdModule,
+        FormsModule,
+        ReactiveFormsModule,
+        DemoNgZorroAntdModule
     ],
     declarations: [
         HeaderComponent,

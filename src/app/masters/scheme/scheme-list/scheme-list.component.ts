@@ -12,8 +12,8 @@ import { HttpService } from 'src/app/shared/services/http.service';
 })
 export class SchemeListComponent implements OnInit {
 
-  disabledDate = (current: Date): boolean =>
-    // Can not select days before today and today
+  disabledDate = (current: Date): boolean => 
+    // Can not select days before today and today 
     differenceInCalendarDays(current, new Date()) > 0;
   customRanges = {
     Today: [new Date(), new Date()],
@@ -29,10 +29,10 @@ export class SchemeListComponent implements OnInit {
   };
   constructor(private http: HttpService, private message: NzMessageService) { }
   //modal
-  isModalOpen: boolean = false;
+  isModalOpen: boolean = false; 
   switchValue: boolean = false;
   isCountModalOpen: boolean = false;
-
+ 
   // loader
   api_call_loader = {
     'listLoader': false,
@@ -71,7 +71,7 @@ export class SchemeListComponent implements OnInit {
       data['keyword'] = this.searchValue;
     }
 
-    if (this.dateFilterValues) {
+    if (this.dateFilterValues && (this.dateFilterValues[0])) {
       let start_date = this.formatDate(this.dateFilterValues[0]);
       let end_date = this.formatDate(this.dateFilterValues[1]);
       data['page'] = 1

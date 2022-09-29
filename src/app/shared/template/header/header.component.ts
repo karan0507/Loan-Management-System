@@ -12,7 +12,7 @@ import { ThemeConstantService } from '../../services/theme-constant.service';
 })
 
 export class HeaderComponent{
-
+     profileImage = {label : 'Profile_Image',data : ''};
     searchVisible : boolean = false;
     quickViewVisible : boolean = false;
     isFolded : boolean;
@@ -24,14 +24,16 @@ export class HeaderComponent{
         private router : Router, private modal: NzModalService) {}
 
     ngOnInit(): void {
-
         this.globalFunction.globalUserData.subscribe(res => {
             this.userDetails = res?.user_details;
+            this.profileImage.data = res?.user_details?.profile_image;
         })
         this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);
         this.themeService.isExpandChanges.subscribe(isExpand => this.isExpand = isExpand);
     }
+     setImage(){
 
+     }
     toggleFold() {
         this.isFolded = !this.isFolded;
         this.themeService.toggleFold(this.isFolded);
@@ -108,4 +110,13 @@ export class HeaderComponent{
             this._apiCallLoader = false
         })
     }
+   // close the Drawer
+    onDrawerCancel(eventData : {value : boolean}){
+       this.quickViewVisible = eventData.value;    
+    //    console.log(eventData.value);  
+    }
+   updateImageAdded(eventData :{value : string}){
+    this.profileImage.data=eventData.value;
+   }
+    
 }

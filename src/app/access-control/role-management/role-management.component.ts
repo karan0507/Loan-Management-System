@@ -13,54 +13,31 @@ export class RoleManagementComponent implements OnInit {
   constructor(private http: HttpService, private message: NzMessageService) { }
   api_call_loader = {
     'listLoader': false,
-    'button': false
+    'button': false,
+    'card': false
   }
   //  Table attributes
-  page: any 
-  globalPageSize: any;
-  total_count: any = 5;
-  rolesList: any = [
-    {id:1,name:'Rohit'},
-    {id:2,name:'Marketing Executive'},
-    {id:3,name:'Team-Lead'},
-    {id:4,name:'Manager'},
-    {id:5,name:'Senior Manager'},
-    {id:6,name:'BDO'},
-    {id:7,name:'Delivery Person'},
-  ];
-
+  rolesList: any[];
+  isOkLoading:boolean=false;
 
   ngOnInit(): void {
     this.roleForm = new FormGroup({
       role: new FormControl('', [Validators.required]),
     });
-    this.page = 1;
-    this.globalPageSize = '30';
     this.getRoleList()
   } 
 
-  getRoleList(tableFilter?) {
+  getRoleList() {
     this.api_call_loader['listLoader'] = true;
-    let data = {}
-    if (tableFilter) {
-      this.page = tableFilter?.pageIndex;
-      this.globalPageSize = tableFilter?.pageSize;
-      data['page'] = this.page
-      data['limit'] = this.globalPageSize
-    } else {
-      data['page'] = this.page
-      data['limit'] = this.globalPageSize
-    }
-    this.api_call_loader['listLoader'] = false
-    // this.http.getCollateralsList().subscribe((res: any) => {
-    //   if (res?.success) {
-    //     this.rolesList = res?.data
-    //     this.api_call_loader['listLoader'] = false
-    //   } else {
-    //     this.message.error(res?.message)
-    //     this.api_call_loader['listLoader'] = false
-    //   }
-    // })
+    this.http.getRoles().subscribe((res: any) => {
+      if (res?.success) {
+        this.rolesList = res?.data;
+        this.api_call_loader['listLoader'] = false;
+      } else {
+        this.message.error(res?.message)
+        this.api_call_loader['listLoader'] = false;
+      }
+    })
   }
 
   
@@ -69,13 +46,50 @@ export class RoleManagementComponent implements OnInit {
   isRoleModalOpen = false;
   roleForm: FormGroup;
   isEditMode:boolean=false;
-  showModal(isEdit): void {
+  showModal(isEdit, id?): void {
     this.isEditMode=isEdit;
     this.isRoleModalOpen = true;
+    this.roleForm.reset();
+    if(this.isEditMode){
+      this.api_call_loader['card'] = true;
+      this.setValuesForEdit(id);
+    }
   }
-
+  
   handleOk(): void {
-    this.isRoleModalOpen = false;
+    this.isOkLoading = true;
+    let formData = new FormData();
+    formData.append('role_name', this.roleForm.get('role').value);
+    if(this.isEditMode){
+      formData.append('role_id', this.roleForEdit.id);
+      this.http.editRole(formData).subscribe(res=> {
+        this.isOkLoading = false;
+        if (res?.success) {
+          this.getRoleList();
+          this.message.success(res?.message);
+          this.isRoleModalOpen = false;
+        } else {
+          this.message.error(res?.message);
+        }
+      })
+    }
+    else{
+      this.http.addRole(formData).subscribe(res=> {
+        this.isOkLoading = false;
+        if (res?.success) {
+          this.getRoleList();
+          this.message.success(res?.message);
+          this.isRoleModalOpen = false;
+        } else {
+          this.message.error(res?.message);
+        }
+      })
+    }
+  }
+  roleForEdit:any;
+  setValuesForEdit(id){
+    this.roleForEdit=this.rolesList.filter(role=> role.id==id)[0];
+    this.roleForm.get('role').setValue(this.roleForEdit?.name);
   }
 
   handleCancel(): void {

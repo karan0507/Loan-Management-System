@@ -119,6 +119,32 @@ const routes: Routes = [
                 hidGlobalButton: true,
               },
             }
+          },
+          { 
+            path: 'add-lender',
+            component: AddLenderComponent,
+            data: {
+              title: 'Add Lender',
+              parent: 'Lenders',
+              custom_url: 'add-lender',
+              globalCommonData: {
+                hideBranchFilter: true,
+                hidGlobalButton: true,
+              },
+            }
+          },
+          {
+            path: 'view-lender',
+            component: ViewLendersComponent,
+            data: {
+              title: 'View Lender',
+              parent: 'Lenders',
+              custom_url: 'view-lender',
+              globalCommonData: {
+                hideBranchFilter: true,
+                hidGlobalButton: true,
+              },
+            }
           }
         ]
       },

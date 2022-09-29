@@ -1,21 +1,21 @@
-<nz-card>
+<nz-card [nzLoading]="cardLoader">
     <div class="row">
         <div class="col-md-3">
             <div class="d-flex">
                 <i (click)="onBack()" nz-icon nzType="arrow-left" class="cursor-pointer mr-3 align-self-center"
                     nzTheme="outline"></i>
-                <h5 class="mb-0 align-self-center">NBFC</h5>
+                <h5 class="mb-0 align-self-center">{{lender?.display_name? lender?.display_name: 'Not Found'}}</h5>
             </div>
         </div>
         <div class="col-md-2">
             <div class="d-flex justify-content-center">
                 <h5 class="mb-0 align-self-center">Lender ID :     
-                </h5><label class="ml-3 text-muted">L-001</label>
+                </h5><label class="ml-3 text-muted">{{lender?.display_name? lender?.display_name: 'Not Found'}}</label>
             </div>
         </div>
         <div class="col-md-3">
             <div class="d-flex justify-content-center">
-                <h5 class="mb-0 align-self-center">Parent Lender :</h5><label class="ml-3 text-muted">NBFC</label>
+                <h5 class="mb-0 align-self-center">Parent Lender :</h5><label class="ml-3 text-muted">{{lender?.display_name? lender?.display_name: 'Not Found'}}</label>
             </div>
         </div>
         <div class="col-md-3 text-end">
@@ -25,7 +25,7 @@
 </nz-card>
 
 
-<nz-card>
+<nz-card [nzLoading]="cardLoader">
     <nz-tabset [nzTabPosition]="'top'">
         <nz-tab class="text-gray" *ngFor="let tab of viewDistTabs" [nzTitle]="tab?.name" [nzForceRender]="'true'">
 
@@ -47,16 +47,17 @@
                             <div class="col-md-6 d-flex flex-column">
                                 <label class="text-muted">Address</label>
                                 <h6>
-                                    Tanishq, near Benetton, Linking Rd, Santacruz West, Mumbai, Maharashtra 400052
+                                    <span>{{lender?.kyc_detail?.address_1}}<span *ngIf="lender?.kyc_detail?.address_1 && lender?.kyc_detail?.address_2">, </span>{{lender?.kyc_detail?.address_2}}</span>
+                                    <span *ngIf="!(lender?.kyc_detail?.address_1 && lender?.kyc_detail?.address_2)">Not Found</span>
                                 </h6>
                             </div>
                             <div class="col-md-3 d-flex flex-column">
                                 <label class="text-muted">City</label>
-                                <h6>Mumbai</h6>
+                                <h6 class=" text-capitalize">{{lender?.kyc_detail?.city? lender?.kyc_detail?.city :'Not Found'}}</h6>
                             </div>
                             <div class="col-md-3 d-flex flex-column">
                                 <label class="text-muted">Pincode</label>
-                                <h6>450012</h6>
+                                <h6>{{lender?.kyc_detail?.pincode? lender?.kyc_detail?.pincode :'Not Found'}}</h6>
                             </div>
 
                         </div>
@@ -77,19 +78,19 @@
                         <div class="row">
                             <div class="col-md-3 d-flex flex-column">
                                 <label class="text-muted">Bank Name</label>
-                                <h6>State Bank Of India</h6>
+                                <h6 class=" text-capitalize">{{lender?.bank?.bank_name? lender?.bank?.bank_name :'Not Found'}}</h6>
                             </div>
                             <div class="col-md-3 d-flex flex-column">
-                                <label class="text-muted">Account Name</label>
-                                <h6>2668500900</h6>
+                                <label class="text-muted">Account Number</label>
+                                <h6>{{lender?.bank?.account_number? lender?.bank?.account_number :'Not Found'}}</h6>
                             </div>
                             <div class="col-md-3 d-flex flex-column">
                                 <label class="text-muted">IFSC Code</label>
-                                <h6>SBIN90232</h6>
+                                <h6>{{lender?.bank?.ifsc_code? lender?.bank?.ifsc_code :'Not Found'}}</h6>
                             </div>
                             <div class="col-md-3 d-flex flex-column">
                                 <label class="text-muted">Branch Name</label>
-                                <h6>Sir PM Road</h6>
+                                <h6 class=" text-capitalize">{{lender?.bank?.branch? lender?.bank?.branch :'Not Found'}}</h6>
                             </div>
                         </div>
                     </nz-card>
@@ -107,17 +108,18 @@
                     </nz-page-header>
                     <nz-card class="card-bg-light">
                         <div class="row">
-                            <div class="col-md-4" *ngFor="let item of documentData">
+                            <div class="col-md-4" *ngFor="let document of lender?.kyc_document">
                                 <div class="d-block mb-5">
                                     <div class="d-flex">
                                         <h6>
-                                            {{item?.name}}
+                                            doument name
                                         </h6>
-                                        <span class="font-size-12 mx-3 text-muted">{{item?.status}}</span>
-                                        <i nz-icon class="pointer mb-1 " nzType="eye" nzTheme="outline"></i>
+                                        <span class="font-size-12 mx-3 text-muted">{{document?.document_status}}</span>
+                                        <i nz-icon class="pointer mb-1 " nzType="eye" nzTheme="outline" (click)="onViewDocuments(document)"></i>
                                     </div>
-                                    <div class="d-flex" *ngIf="item.id !== 4">
-                                        <h6>{{item?.name + item?.value}}</h6>
+                                    <div class="d-flex" >
+                                        <h6 *ngIf="document.document_name=='aadhar_card'">{{lender?.kyc_detail?.aadhar_no}}</h6> 
+                                        <h6 *ngIf="document.document_name=='pan_card'">{{lender?.kyc_detail?.pan_no}}</h6> 
                                     </div>
                                 </div>
                             </div>
@@ -139,19 +141,19 @@
                         <div class="row">
                             <div class="col-md-3 d-flex flex-column">
                                 <label class="text-muted">Amount Received</label>
-                                <h6>100000</h6>
+                                <h6>{{lender?.amt_received? lender?.amt_received: 'Not Found'}}</h6>
                             </div>
                             <div class="col-md-3 d-flex flex-column">
                                 <label class="text-muted">Amount Disbursed as Loans</label>
-                                <h6>100000</h6>
+                                <h6>{{lender?.amt_disbursed_as_loan? lender?.amt_disbursed_as_loan: 'Not Found'}}</h6>
                             </div>
                             <div class="col-md-3 d-flex flex-column">
                                 <label class="text-muted">Amount Outstanding 10000</label>
-                                <h6>100000</h6>
+                                <h6>10{{lender?.amt_outstanding? lender?.amt_outstanding: 'Not Found'}}0000</h6>
                             </div>
                             <div class="col-md-3 d-flex flex-column">
                                 <label class="text-muted">NBFC Line Given 4</label>
-                                <h6>4</h6>
+                                <h6>{{lender?.nbfc_line_given? lender?.nbfc_line_given: 'Not Found'}}</h6>
                             </div>
                         </div>
                     </nz-card>
@@ -161,39 +163,22 @@
     </nz-tabset>
 </nz-card>
 
-
 <section>
-    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="null"
-        [nzClosable]="isDeleteUser ? false : true " (nzOnCancel)="handleCancel()" [nzFooter]="null">
-
-        <section *ngIf="isInActiveUser">
-            <div class="d-flex flex-column justify-content-center">
-                <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-                <h3 class="text-center my-3">This action will deactivate this account</h3>
-                <p class="text-center">If required, you can activate this account after 15 days</p>
-                <h6 class="text-center my-3">Are you sure?</h6>
-                <div class="d-flex justify-content-center">
-                    <button nz-button class="text-black border-dark" (click)="handleCancel()" nzType="default"
-                        nzGhost>Cancel</button>
-                    <button nz-button nzType="primary" class="ml-3  text-white border-0">Ok</button>
-
-                </div>
-            </div>
-        </section>
-        <section *ngIf="isDeleteUser">
-            <div class="d-flex flex-column justify-content-center">
-                <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-                <h3 class="text-center my-3">You are about to delete Distributor details
-                    with UID as DIS-00001</h3>
-                <p class="text-center">This action will delete the details permanently.
-                    Are You Sure? </p>
-                <div class="d-flex justify-content-center">
-                    <button nz-button class="text-black border-dark" (click)="handleCancel()" nzType="default"
-                        nzGhost>Cancel</button>
-                    <button nz-button nzType="primary" class="ml-3  text-white border-0">Ok</button>
-
-                </div>
-            </div>
-        </section>
-    </nz-modal>
+    <nz-modal [(nzVisible)]="isDocumentModalOpen" [nzTitle]="" [nzWidth]="600"  [nzOkDisabled]="true" (nzOnCancel)="isDocumentModalOpen=false">
+        <ng-container *nzModalContent>
+          <div class="d-flex justify-center-around">
+              <img [src]="image" class="img-fluid w=100 h=50" alt="">
+              <!-- <img src="assets/images/others/Rectangle 3502.png" class="img-fluid w-100 h-100" alt=""> -->
+          </div>
+          <!-- src="assets/images/others/Rectangle 3501.png" -->
+          <!-- <div class="row">
+              <div class="col-lg-12">
+                  <img src="assets/images/others/Rectangle 3501.png" class="img-fluid" alt="">
+              </div>
+              <div class="col-lg-12">
+                  <img src="assets/images/others/Rectangle 3502.png" class="img-fluid" alt="">
+              </div>
+          </div> -->
+        </ng-container>
+      </nz-modal>
 </section>

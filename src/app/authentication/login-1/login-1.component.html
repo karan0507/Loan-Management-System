@@ -1,9 +1,8 @@
 <div class="container-fluid p-0 h-100">
     <div class="row no-gutters h-100 ">
-        <div class="col-lg-7 d-none d-lg-flex bg-white">
-            <div
-                class="d-flex  w-100 p-h-40 p-v-100 flex-column justify-content-between align-items-center">
-                <nz-carousel nzAutoPlay>
+        <div class="col-lg-7 d-none d-lg-flex">
+            <div class="d-flex bg-white w-100 p-h-40 p-v-15 flex-column justify-content-between align-items-center">
+                <nz-carousel class="mt-5">
                     <div nz-carousel-content *ngFor="let img of carousel_data">
                         <img [src]="img" alt="" class="mx-auto pt-md-5 mt-md-5">
                     </div>
@@ -14,7 +13,7 @@
             <div class="container h-100">
                 <div class="row no-gutters h-100 align-items-center ">
 
-                    <div class="col-md-9 col-lg-9 col-xl-8 mx-auto">
+                    <div class="col-md-12 col-lg-9 col-xl-8 mx-auto">
                         <nz-card class="shadow p-3 mb-5 bg-white rounded">
                             <div class="d-flex justify-content-start mb-5 p-b-10">
                                 <h4 *ngIf="is_forget" class="d-flex rounded-pill bg-white w-40 h-40">
@@ -29,16 +28,15 @@
                             </div>
                             <h1 *ngIf="!is_forget" class="font-weight-semibold my-3">Login</h1>
                             <div class="my-md-5" *ngIf="is_forget"></div>
-                            <h2>{{is_forget ? ( is_link_send ? 'OTP has been sent on your email id.' : 'Forgot
-                                Password?') : '' }} </h2>
+                            <h2>{{is_forget ? ( is_link_send ? 'OTP has been sent on your email id.' : 'Forgot Password?') : '' }} </h2>
                             <!-- <p class="m-b-30">Enter your credential to get access</p> -->
                             <form *ngIf="!is_forget" nz-form [formGroup]="loginForm" nzLayout="vertical"
                                 class="login-form" (ngSubmit)="submitForm(loginForm)">
                                 <nz-form-item>
-                                    <nz-form-label nzRequired nzFor="email">Enter Email ID</nz-form-label>
-                                    <nz-form-control nzErrorTip="Please input your registered email number!">
+                                    <nz-form-label nzRequired nzFor="email">Enter Username</nz-form-label>
+                                    <nz-form-control nzErrorTip="Please input your registered email/phone number!">
                                         <nz-input-group [nzPrefix]="prefixUser">
-                                            <input type="text" nz-input formControlName="email" placeholder="Email ID">
+                                            <input type="text" nz-input formControlName="email" placeholder="Email ID/Phone Number">
                                         </nz-input-group>
                                     </nz-form-control>
                                 </nz-form-item>
@@ -59,7 +57,7 @@
                                 </nz-form-item>
                                 <div>
                                     <div class="font-size-13 p-t-10 text-primary text-right w-100">
-                                        <a (click)="is_forget = true; is_link_send = false">Forgot
+                                        <a (click)="is_forget = true; is_link_send = false" routerLink="/authentication/login">Forgot
                                             Password?</a>
                                     </div>
                                     <button nz-button class="w-100 mb-5 mt-3 border-0"
@@ -69,9 +67,7 @@
                                     </div>
                                 </div>
                             </form>
-                            <p *ngIf="is_forget">{{ is_link_send ? 'Please check your Inbox and click in the received
-                                link to reset your password.' : 'Enter your registered email id below to receive ‘reset
-                                password’ link.'}}</p>
+                            <p *ngIf="is_forget">{{ is_link_send ? 'Please check your Inbox and click in the received link to reset your password.' : 'We will send you a One Time Password on this email address'}}</p>
                             <form *ngIf="is_forget" nz-form [formGroup]="forgetForm" nzLayout="vertical"
                                 class="login-form">
                                 <nz-form-item *ngIf="!is_link_send">
@@ -85,18 +81,23 @@
                                 <ng-template #prefixEmail>
                                     <i nz-icon class="text-primary" nzType="mail"></i>
                                 </ng-template>
-                                <button nz-button class="w-100 mb-5 mt-3 border-0" *ngIf="!is_link_send"
-                                    (click)="submitForm(forgetForm)" [nzLoading]="api_calling_loader"
+                                <button nz-button class="w-100 mb-5 mt-3 border-0" [disabled]="forgetForm.invalid" *ngIf="!is_link_send"
+                                    (click)="submitForm(forgetForm)" [nzLoading]="api_calling['getOTP']"
                                     [nzType]="'primary'">Send</button>
                             </form>
                             <form *ngIf="is_link_send" nz-form nzLayout="vertical" class="login-form">
                                 <nz-form-item *ngIf="is_link_send">
                                     <nz-form-label nzRequired>OTP</nz-form-label>
                                     <nz-form-control nzErrorTip="Please input your OTP!">
-                                        <nz-input-group [nzPrefix]="prefixLock">
-                                            <input type="number" nz-input [(ngModel)]="otp" name="otp" placeholder="OTP"
-                                                autocomplete="cc-number">
-                                        </nz-input-group>
+                                        <div class="otp_container mt-4">
+                                            <ng-otp-input (onInputChange)="onInputChange($event)"
+                                              [config]="{length : 4, btnClass : 'hide_otp_btn', allowNumbersOnly : true }"></ng-otp-input>
+                                          </div>
+                                        <!-- <nz-input-group [nzPrefix]="prefixLock"> -->
+                                            
+                                            <!-- <input type="number" nz-input [(ngModel)]="otp" name="otp" placeholder="OTP"
+                                                autocomplete="cc-number"> -->
+                                        <!-- </nz-input-group> -->
                                     </nz-form-control>
                                 </nz-form-item>
 
@@ -132,11 +133,11 @@
                                         <span class="text-primary">Resend</span></span>
                                 </div>
                                 <button nz-button class="w-100 mb-5 mt-3" *ngIf="is_forget && is_link_send"
-                                    (click)="VerifyOtp()" [nzLoading]="api_calling_loader" [nzType]="'primary'">Change
+                                    (click)="VerifyOtp()" [nzLoading]="api_calling['confirmOtp']" [nzType]="'primary'">Change
                                     password</button>
                             </form>
-                            <ng-template #prefixUser><i nz-icon class="text-primary rotateimg180 mr-2" nzType="mail"></i> </ng-template>
-                            <ng-template #prefixLock><i nz-icon nzType="lock"></i></ng-template>
+                            <ng-template #prefixUser><span nz-icon nzType="user" class="text-primary mr-2" nzTheme="outline"></span> </ng-template>
+                            <ng-template #prefixLock><i nz-icon nzType="lock"></i></ng-template> 
                         </nz-card>
                     </div>
 

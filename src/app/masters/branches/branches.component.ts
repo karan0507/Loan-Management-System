@@ -74,7 +74,7 @@ export class BranchesComponent implements OnInit {
       data['keyword'] = this.searchValue;
     }
 
-    if (this.dateFilterValues) {
+    if (this.dateFilterValues && (this.dateFilterValues[0])) {
       let start_date = this.formatDate(this.dateFilterValues[0]);
       let end_date = this.formatDate(this.dateFilterValues[1]);
       data['page'] = 1
@@ -193,19 +193,23 @@ export class BranchesComponent implements OnInit {
   onRedirection(i, redirectionName){
     switch (redirectionName) {
       case 'employee':
+        this.global.setBranchDetails(i?.id)
         this.router.navigate(['/masters/employee'])
         break;
       case 'distributor':
-        this.global.setBranchID(i)
+        this.global.setBranchDetails(i?.id)
         this.router.navigate(['/distributors'])
         break;
       case 'customer':
+        this.global.setBranchDetails(i?.id)
         this.router.navigate(['/customer'])
         break;
       case 'loan':
+        this.global.setBranchDetails(i?.id)
         this.router.navigate(['/lms/loans'])
         break;
       case 'vault':
+        this.global.setBranchDetails(i?.id)
         this.router.navigate(['/masters/vaults'])
         break;
     

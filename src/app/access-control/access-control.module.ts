@@ -6,10 +6,9 @@ import { PermissionComponent } from './permission/permission.component';
 import { DemoNgZorroAntdModule } from '../ng-zorro-antd.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RoleManagementComponent } from './role-management/role-management.component';
-import { ManagePermissionsComponent } from './permission/manage-permissions/manage-permissions.component';
 
 @NgModule({
-  declarations: [PermissionComponent, RoleManagementComponent, ManagePermissionsComponent],
+  declarations: [PermissionComponent, RoleManagementComponent],
   imports: [
     CommonModule,
     AccessControlRoutingModule,

@@ -45,8 +45,25 @@ export class HttpService {
   }
 
   public logoutUserAPI(): any {
-    let data
+    let data;
     return this.http.post((this.url + `internal-admin/internal-logout/`), data);
+  }
+
+  public forgotPasswordSendOTP(data): any {
+    return this.http.post((this.url + `internal-admin/internal-forgot-password/`), data);
+  }
+
+  public verifyUserOtpPassword(data) {
+    return this.http.post((this.url + `internal-admin/internal-forgot-password-verify-otp/`), data);
+  }
+
+
+  public changeUserInternalPassword(data): any{
+    return this.http.post((this.url + `internal-admin/internal-change-password/`),data);
+  }
+
+  public userImageChange(data) : any{
+    return this.http.post((this.url + `internal-admin/internal-change-profile-image/`),data);
   }
 
   //   public createOnline$() {
@@ -69,7 +86,7 @@ export class HttpService {
     return this.http.get(this.url + 'platform_central/get-designations/')
   }
   public getRoles(): Observable<any> {
-    return this.http.get(this.url + 'platform_central/get-roles/')
+    return this.http.get(this.url + 'platform_central/get-roles/');
   }
   public getBranches(): Observable<any> {
     return this.http.get(this.url + 'platform_central/get-employees-branches/')
@@ -94,7 +111,7 @@ export class HttpService {
   }
 
   public getDistributorsDetails(id) {
-    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-distributor-details/' + id)
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-distributor-details/' + id + '/')
   }
 
   public deleteDistributor(id) {
@@ -114,12 +131,12 @@ export class HttpService {
   }
 
   // Customers API's
-  public getCustomersList(data) {
+  public getCustomersList(data?) {
     return this.http.get(this.url + 'customer/customer_admin-list/', { params: data })
   }
 
   public getCustomersDetails(id) {
-    return this.http.get(this.url + 'customer/customer_admin-detail/' + id)
+    return this.http.get(this.url + 'customer/customer_admin-detail_to_edit/' + id)
   }
 
   public deleteCustomerDetails(id) {
@@ -128,12 +145,29 @@ export class HttpService {
 
   public addEditCustomerDetails(data?) {
     return this.http.post(this.url + 'customer/customer_admin-post/', data)
-  }  
+  }
 
   public activeInActiveCustomer(id, data?) {
-    return this.http.put(this.url + ' customer/customer_admin-toggle_status/' + id, data)
+    return this.http.put(this.url + 'customer/customer_admin-toggle_status/' + id, data)
   }
- 
+
+  public addEditCustomerDocuments(data) {
+    return this.http.post(this.url + 'customer/upload-kyc-document', data)
+  }
+
+  public getCustomerDocumentMaster() {
+    return this.http.get(this.url + 'customer/customer_admin-get_kyc_document/')
+  }
+
+  public uploadCustomerDocument(data) {
+    return this.http.post(this.url + 'customer/customer_admin-upload_kyc_document/', data)
+  }
+
+  public veryifyCustomerDocument(data) {
+    return this.http.put(this.url + 'customer/customer_admin-verify_document/', data)
+  }
+
+
   //master -> employees
   public getEmployeeList(data): Observable<any> {
     return this.http.get(this.url + 'internal-admin/get-internal-admin-master-employee/', { params: data })
@@ -185,6 +219,19 @@ export class HttpService {
   }
   public makeBranchActiveInactive(id): Observable<any> {
     return this.http.put(this.url + 'internal-admin/internal-admin-master-branch-activate-deactivate/' + id, {})
+  }
+  public downloadSampleFile(): Observable<any> {
+    return this.http.get('/assets/imports/assigned_pincodes_list.xlsx/', {responseType: 'blob'})
+  }
+  public exportPincodes(id): Observable<any> {
+    return this.http.get(this.url + 'internal-admin/export-pincode-file/' + id, {responseType: 'blob'})
+  }
+
+  public validatePincodesFile(formData): Observable<any> {
+    return this.http.post(this.url + 'internal-admin/validate-pincode-file/', formData)
+  }
+  public uploadPincodesFile(formData): Observable<any> {
+    return this.http.post(this.url + 'internal-admin/post-internal-admin-master-branch-pincode/', formData)
   }
 
 
@@ -270,8 +317,8 @@ export class HttpService {
   public editLender(): Observable<any> {
     return this.http.get(this.url + '')
   }
-  public viewLenderDetails(): Observable<any> {
-    return this.http.get(this.url + '')
+  public viewLenderDetails(id): Observable<any> {
+    return this.http.get(this.url + 'lender/lender_admin-detail/'+ id);
   }
   public makeLenderActiveInactive(): Observable<any> {
     return this.http.get(this.url + '')
@@ -282,22 +329,45 @@ export class HttpService {
   public showLenderAgreement(): Observable<any> {
     return this.http.get(this.url + '')
   }
+  public getAmountList(id): Observable<any> {
+    return this.http.get(this.url + 'lender/lender_admin-get_amount_received_list/'+id)
+  }
+
+  public getLenderLine(id) : Observable<any>{
+    return this.http.get(this.url+'lender/lender_admin-get_line/12');
+  }
+  public updateLenderLine(data) : Observable<any>{
+    return this.http.post((this.url + 'lender/lender_admin-add_line/'), data);
+  }
 
   // Access Control
   public getRoleMapping(id): Observable<any> {
     return this.http.get(this.url + 'platform_central/get-role_controler_mapping/' + id)
   }
+  public addRole(formData): Observable<any> {
+    return this.http.post(this.url + 'platform_central/post-roles/',  formData)
+  }
+  public editRole(formData): Observable<any> {
+    return this.http.post(this.url + 'platform_central/edit-roles/',  formData)
+  }
+ 
 
-  public getCollateralsList() {
-    return this.http.get(this.url + '')
+
+  public getCollateralsList(data) {
+    // console.log(data);
+    return this.http.get(this.url + 'collateral/collateral_admin-list/',{params:data})
+  
   }
 
-  public viewCollateralStatus() {
-    return this.http.get(this.url + '')
+  public viewCollateralStatus(id) {
+    return this.http.get(this.url + ''+id)
   }
 
-  public viewCollateralInvoice() {
-    return this.http.get(this.url + '')
+  public viewCollateralInvoice(id) {
+    return this.http.get(this.url + 'collateral/collateral_admin-collateral_invoice/'+id)
+  }
+  public viewCollateralPhotos(id){
+    return this.http.get(this.url+'collateral/collateral_admin-collateral_photos/'+id)
   }
 }
 

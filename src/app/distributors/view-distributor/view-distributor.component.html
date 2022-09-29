@@ -25,15 +25,15 @@
     </div>
 </nz-card>
 <nz-card>
-    <nz-tabset [nzTabBarExtraContent]="extraTemplate" [nzTabPosition]="'top'">
+    <nz-tabset [nzTabBarExtraContent]="extraTemplate" [nzTabPosition]="'top'" [(nzSelectedIndex)]="selectedIndex" (nzSelectChange)="onTabChange($event)">
         <nz-tab class="text-gray" *ngFor="let tab of viewDistTabs" [nzTitle]="tab?.name" [nzForceRender]="'true'">
 
-            <section *ngIf="tab?.name == 'Dashboard'">
+            <section *ngIf="selectedIndex == 0">
                 <div class="row my-3">
                     <div class="col-md-8">
                         <div class="row">
                             <div class="col-md-4 mt-3" *ngFor="let item of dashboardCardData; let i = index">
-                                <nz-card class="border  h-100">
+                                <nz-card class="border  h-100" [nzLoading]="cardLoader['dashboard']">
 
                                     <div class="d-flex">
                                         <label class="font-size-14 font-weight-semibold">
@@ -151,7 +151,7 @@
                     </div>
                 </div>
             </section>
-            <section *ngIf="tab?.name == 'Firm Details' || tab?.name == 'Dashboard'">
+            <section *ngIf="selectedIndex == 0 || selectedIndex == 1">
                 <nz-page-header class="header_bg_dark" [nzTitle]="firmDetails">
                     <ng-template #firmDetails>
                         <div class="d-flex px-3">
@@ -380,7 +380,7 @@
                     </nz-table>
                 </nz-card>
             </section>
-            <section *ngIf="tab?.name == 'Authorized Users' || tab?.name == 'Dashboard'">
+            <section *ngIf="selectedIndex == 0 || selectedIndex == 2">
                 <nz-page-header class="w-100 header_bg_dark" [nzTitle]="authUsers">
                     <nz-page-header-extra>
                         <button nz-button nzSize="small" nzType="primary"
@@ -432,11 +432,8 @@
                                         </a>
                                         <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                             <ul nz-menu>
-                                                <li nz-menu-item [routerLink]="['/distributors/edit-auth-user']">
+                                                <li nz-menu-item [routerLink]="['/distributors/view-distributor/edit-auth-user']">
                                                     <span class="m-l-5">Edit</span>
-                                                </li>
-                                                <li nz-menu-item (click)="isModalOpen = true; isDeleteUser = true">
-                                                    <span class="m-l-5">Delete</span>
                                                 </li>
                                                 <li nz-menu-item (click)="isModalOpen = true; isInActiveUser = true">
                                                     <span class="m-l-5">Inactive</span>
@@ -454,7 +451,7 @@
                 </nz-card>
             </section>
             <!-- Customer Section -->
-            <section *ngIf="tab?.name == 'Customers' || tab?.name == 'Dashboard'">
+            <section *ngIf="selectedIndex == 0 || selectedIndex == 3">
                 <nz-page-header class="w-100 header_bg_dark" [nzTitle]="custDetails">
                     <ng-template #custDetails>
                         <div class="d-flex justify-content-between px-3">
@@ -550,7 +547,7 @@
             </section>
 
             <!-- Loans Section -->
-            <section *ngIf="tab?.name == 'Loans' || tab?.name == 'Dashboard'">
+            <section *ngIf="selectedIndex == 0 || selectedIndex == 4">
                 <nz-page-header class="w-100 header_bg_dark" [nzTitle]="loanDetails">
                     <ng-template #loanDetails>
                         <div class="d-flex justify-content-between px-3">
@@ -648,7 +645,7 @@
             </section>
 
             <!-- Collaterals Section -->
-            <section *ngIf="tab?.name == 'Collaterals' || tab?.name == 'Dashboard'">
+            <section *ngIf="selectedIndex == 0 || selectedIndex == 5">
                 <nz-page-header class="w-100 header_bg_dark" [nzTitle]="collateralDetails">
                     <ng-template #collateralDetails>
                         <div class="d-flex justify-content-between px-3">
@@ -742,8 +739,8 @@
 
 
             </section>
-            <section *ngIf="tab?.name == 'Bar Codes' || tab?.name == 'Dashboard'"></section>
-            <section *ngIf="tab?.name == 'Payout' || tab?.name == 'Dashboard'"></section>
+            <section *ngIf="selectedIndex == 0 || selectedIndex == 6"></section>
+            <section *ngIf="selectedIndex == 0 || selectedIndex == 7"></section>
 
 
 

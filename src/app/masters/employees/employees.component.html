@@ -24,7 +24,7 @@
                 <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="dateFilterValues"
                     [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" (ngModelChange)="getEmployeeList()">
                 </nz-range-picker>
-                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="filterByValue"
+                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" (nzFocus)="getRoles()" [(ngModel)]="filterByValue"
                     (ngModelChange)="getEmployeeList()" nzAllowClear nzPlaceHolder="Filter By Role">
                     <nz-option *ngFor="let role of roleList" [nzValue]="role.id" [nzLabel]="role.name"></nz-option>
                 </nz-select>
@@ -35,7 +35,7 @@
                     <nz-option *ngFor="let item of deisgnationList" [nzValue]="item.id" [nzLabel]="item.name">
                     </nz-option>
                 </nz-select>
-                <nz-select class="mb-xl-2 mb-2" style="min-width: 10rem;" [(ngModel)]="status" nzAllowClear
+                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="status" nzAllowClear
                     (ngModelChange)="getEmployeeList()" nzPlaceHolder="Filter By Status">
                     <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
                     <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
@@ -216,4 +216,6 @@
                         {{role.display_name}}</nz-tag>
         </nz-card>
     </nz-modal>
+
+    <app-password [isVisible]="passwordModel" [employeeDetail]="employeeDetail" (modalVisible)="passwordModel=$event" (passwordChanged)="passwordModel=false"></app-password>
 </section>

@@ -11,23 +11,23 @@ import { differenceInCalendarDays } from 'date-fns/esm';
   styleUrls: ['./distributors.component.css']
 })
 export class DistributorsComponent implements OnInit {
-//  Date Filters
-disabledDate = (current: Date): boolean =>
-// Can not select days before today and today
-differenceInCalendarDays(current, new Date()) > 0;
-customRanges = {
-Today: [new Date(), new Date()],
-'Last 7 days': [new Date().setDate(new Date().getDate() - 7), new Date()],
-'This Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1), new Date()],
-'Last Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 1), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
-'Last 3 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 3), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
-'Last 6 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 6), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
-'This Year': [new Date(new Date().getFullYear(), 0, 1), new Date()],
-// 'Last Year': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 12), new Date(new Date().getFullYear(), new Date().getMonth(), 1)],
-'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
-// d.setMonth(d.getMonth() - 3);
-};
- 
+  //  Date Filters
+  disabledDate = (current: Date): boolean =>
+    // Can not select days before today and today
+    differenceInCalendarDays(current, new Date()) > 0;
+  customRanges = {
+    Today: [new Date(), new Date()],
+    'Last 7 days': [new Date().setDate(new Date().getDate() - 7), new Date()],
+    'This Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1), new Date()],
+    'Last Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 1), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'Last 3 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 3), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'Last 6 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 6), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'This Year': [new Date(new Date().getFullYear(), 0, 1), new Date()],
+    // 'Last Year': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 12), new Date(new Date().getFullYear(), new Date().getMonth(), 1)],
+    'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
+    // d.setMonth(d.getMonth() - 3);
+  };
+
   //  Modal Actions
   api_call_loader = {
     'listLoader': false,
@@ -38,11 +38,11 @@ Today: [new Date(), new Date()],
   isAuthorizeUser: boolean = false
   isDeleteDistibutor: boolean = false;
   isCountModal: boolean = false;
-  _currCountData : any = []
+  _currCountData: any = []
   page2: any
   globalPageSize2: any
   totalCount2: any
-  title : any
+  title: any
   //  Table attributes
   page: any
   globalPageSize: any;
@@ -54,19 +54,23 @@ Today: [new Date(), new Date()],
   globalDateRangeFilterData: any = '';
   switchValue: boolean = false;
   currentDistributorsDetail: any
+  unsubscribeList = {'branchId':null}
 
   constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
 
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
-    this.getDistributorsList()
 
-    this.global.globalBranchData.subscribe((res: any) => {
+    this.unsubscribeList['branchId'] = this.global.globalBranchData.subscribe((res: any) => {
+      console.log(res);
+      
       if (res) {
-        console.log(res?.id);
-        
         this.globalBranchData = res;
+        this.getDistributorsList();
+      }
+      if(res == 0 || res == ''){
+        this.globalBranchData = null
         this.getDistributorsList();
       }
     })
@@ -78,13 +82,13 @@ Today: [new Date(), new Date()],
     this.isCountModal = false;
     this._currCountData = null;
     this.isModalOpen = false
-  }
+  } 
 
   getDistributorsList(tableFilter?) {
     this.api_call_loader['listLoader'] = true
     let data = {}
-    if(this.globalBranchData){
-      data['id'] = this.globalBranchData?.id
+    if (this.globalBranchData) {
+      data['filter_by_branch'] = this.globalBranchData
     }
     if (this.searchValue) {
       this.page = 1;
@@ -138,8 +142,6 @@ Today: [new Date(), new Date()],
 
     } else if (type == 'ac_dc') {
       this.api_call_loader['button'] = true;
-      console.log(this.currentDistributorsDetail);
-
       this.http.activeInActiveDistributor(this.currentDistributorsDetail?.id).subscribe((res: any) => {
         if (res?.success) {
           this.message.success(res?.message);
@@ -152,8 +154,6 @@ Today: [new Date(), new Date()],
   }
 
   getSwitchValue(data) {
-    console.log(data);
-
     if (data?.status == 'Inactive') {
       this.switchValue = false;
     } else if (data?.status == 'Active') {
@@ -169,5 +169,9 @@ Today: [new Date(), new Date()],
     this.status = null
     this.page = 1;
     this.getDistributorsList()
+  }
+
+  ngOnDestroy(): void {
+    this.unsubscribeList['branchId']?.unsubscribe()
   }
 }

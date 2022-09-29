@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl } from '@angular/forms';
+import { FormControl, FormGroup, Validators, FormBuilder } from '@angular/forms';
 import { differenceInCalendarDays } from 'date-fns';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
@@ -26,13 +26,13 @@ customRanges = {
   'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
   // d.setMonth(d.getMonth() - 3);
 };
-  constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
+  constructor(private formBuilder: FormBuilder,private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
   // modal
-  isDeleteModalOpen: boolean = false; 
+  isDeleteModalOpen: boolean = false;  
   isModalOpen: boolean = false;
   isUpdateLineModalOpen: boolean = false; 
   isUpdateAmountModalOpen: boolean = false;
-  isOkLoading: boolean = false;
+  isOkLoading: boolean = false; 
   switchValue: boolean = false;
 
   // loader
@@ -43,16 +43,22 @@ customRanges = {
 
   //  Table attributes
   page: any = 1;
-  globalPageSize: any = '30';
+  globalPageSize: any = '30'; 
   total_count: any
   searchValue: any
   lendersList: any = [];
-
+  updateLineForm : FormGroup;
   //search
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
     this.getLendersList();
+    this.updateLineForm = this.formBuilder.group({
+      'updateLineDate' : [null,Validators.required],
+      'updateLineNewAmount': [null,Validators.required],
+      'updateLineRemarks' : [null,Validators.required]
+    },
+    );
   }
 
   getLendersList(tableFilter?) {
@@ -61,7 +67,7 @@ customRanges = {
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
-      data['page'] = this.page
+      data['page'] = this.page 
       data['limit'] = this.globalPageSize
     }
     else {
@@ -73,7 +79,7 @@ customRanges = {
       data['keyword'] = this.searchValue;
     }
 
-    if (this.dateFilterValues) {
+    if (this.dateFilterValues && (this.dateFilterValues[0])) {
       let start_date = this.formatDate(this.dateFilterValues[0]);
       let end_date = this.formatDate(this.dateFilterValues[1]);
       data['page'] = 1
@@ -159,6 +165,47 @@ customRanges = {
     })
   }
 
+  // open line model
+  LineData : any;
+  totalLineValue : number;
+  LenderLineId;
+  openLineModel(id ){
+    this.LenderLineId=id;
+    this.http.getLenderLine(id).subscribe((res)=>{
+       this.LineData = res?.data?.line;
+       let total : number=0;
+       for(let element of this.LineData){
+           total=total+element.amount;
+       }
+      //  console.log(this.totalLineValue);
+      console.log(total);
+      this.totalLineValue=total;
+       this.isUpdateLineModalOpen=true;
+    })
+    // this.isUpdateLineModalOpen=true;
+    console.log(id);
+  }
+  
+  onUpdateLineModal(){
+    this.api_call_loader['button']=true;
+    let formData = new FormData();
+    console.log(this.formatDate(this.updateLineForm.get('updateLineDate').value));
+    formData.append('lender_id','12');
+    formData.append('amount', this.updateLineForm.get('updateLineNewAmount').value);
+    formData.append('commitment_date',this.formatDate(this.updateLineForm.get('updateLineDate').value));
+    formData.append('remarks',this.updateLineForm.get('updateLineRemarks').value);
+    console.log(formData);
+     this.http.updateLenderLine(formData).subscribe((res)=>{
+        if(res?.success){
+        this.message.success(res?.message);
+        this.api_call_loader['button']=false;
+      }
+        else{
+          this.message.error(res?.message);
+          this.api_call_loader['button']=false;
+        }
+    },)
+  }
   //date filter
   dateFilterValues: any;
 
