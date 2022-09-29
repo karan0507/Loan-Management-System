@@ -131,7 +131,7 @@ export class HttpService {
   }
 
   // Customers API's
-  public getCustomersList(data) {
+  public getCustomersList(data?) {
     return this.http.get(this.url + 'customer/customer_admin-list/', { params: data })
   }
 
@@ -220,6 +220,19 @@ export class HttpService {
   public makeBranchActiveInactive(id): Observable<any> {
     return this.http.put(this.url + 'internal-admin/internal-admin-master-branch-activate-deactivate/' + id, {})
   }
+  public downloadSampleFile(): Observable<any> {
+    return this.http.get('/assets/imports/assigned_pincodes_list.xlsx/', {responseType: 'blob'})
+  }
+  public exportPincodes(id): Observable<any> {
+    return this.http.get(this.url + 'internal-admin/export-pincode-file/' + id, {responseType: 'blob'})
+  }
+
+  public validatePincodesFile(formData): Observable<any> {
+    return this.http.post(this.url + 'internal-admin/validate-pincode-file/', formData)
+  }
+  public uploadPincodesFile(formData): Observable<any> {
+    return this.http.post(this.url + 'internal-admin/post-internal-admin-master-branch-pincode/', formData)
+  }
 
 
   //master -> Vaults
@@ -304,8 +317,8 @@ export class HttpService {
   public editLender(): Observable<any> {
     return this.http.get(this.url + '')
   }
-  public viewLenderDetails(): Observable<any> {
-    return this.http.get(this.url + '')
+  public viewLenderDetails(id): Observable<any> {
+    return this.http.get(this.url + 'lender/lender_admin-detail/'+ id);
   }
   public makeLenderActiveInactive(): Observable<any> {
     return this.http.get(this.url + '')
@@ -316,6 +329,10 @@ export class HttpService {
   public showLenderAgreement(): Observable<any> {
     return this.http.get(this.url + '')
   }
+  public getAmountList(id): Observable<any> {
+    return this.http.get(this.url + 'lender/lender_admin-get_amount_received_list/'+id)
+  }
+
 
   // Access Control
   public getRoleMapping(id): Observable<any> {

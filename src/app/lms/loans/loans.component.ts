@@ -40,7 +40,8 @@ customRanges = {
   globalPageSize: any = 30;
   total_count: any
   searchValue: any
-
+  distributorFilter:any;
+  customerFilter:any;
 
   ngOnInit(): void {
     this.page = 1;
@@ -73,6 +74,12 @@ customRanges = {
     }
     if (this.status) {
       data['status'] = this.status
+    }
+    if(this.distributorFilter){
+      data['status'] = this.distributorFilter;
+    }
+    if(this.customerFilter){
+      data['status'] = this.customerFilter;
     }
 
     this.http.getLMSLoansList(data).subscribe((res: any) => {
@@ -110,5 +117,29 @@ customRanges = {
     this.dateFilterValues = null;
     this.status = null;
     this.getLoansList();
+  }
+
+  //get distributors
+  distributors:any[];
+  getDistributors(){
+    this.http.getDistributorsList().subscribe((res:any)=>{
+      if (res?.success) {
+        this.distributors = res?.data?.results;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
+  }
+
+  //get customers
+  customers:any[];
+  getCustomers(){
+    this.http.getCustomersList().subscribe((res:any)=>{
+      if (res?.success) {
+        this.customers = res?.data?.results;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
   }
 }

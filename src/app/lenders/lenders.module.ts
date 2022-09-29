@@ -8,10 +8,11 @@ import { AddLenderComponent } from './lenders/add-lender/add-lender.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ViewLendersComponent } from './view-lenders/view-lenders.component';
 import { ParentLenderComponent } from './parent-lender/parent-lender.component';
+import { AmountReceivedComponent } from './lenders/amount-received/amount-received.component';
 
 
 @NgModule({
-  declarations: [LendersComponent, AddLenderComponent, ViewLendersComponent, ParentLenderComponent],
+  declarations: [LendersComponent, AddLenderComponent, ViewLendersComponent, ParentLenderComponent, AmountReceivedComponent],
   imports: [
     CommonModule,
     LendersRoutingModule,

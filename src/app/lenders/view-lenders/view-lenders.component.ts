@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { ThemeConstantService } from 'src/app/shared/services/theme-constant.service';
+import { ActivatedRoute, Router } from '@angular/router';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { HttpService } from 'src/app/shared/services/http.service';
 
 @Component({
   selector: 'app-view-lenders',
@@ -8,137 +9,43 @@ import { ThemeConstantService } from 'src/app/shared/services/theme-constant.ser
   styleUrls: ['./view-lenders.component.css']
 })
 export class ViewLendersComponent implements OnInit {
-// Chart Data Sets For Dummy 
-themeColors = this.colorConfig.get().colors;
-gray = this.themeColors.limeLight;
-blue = this.themeColors.blue;
-blueLight = this.themeColors.blueLight;
-cyan = this.themeColors.cyan;
-cyanLight = this.themeColors.cyanLight;
-gold = this.themeColors.gold;
-purple = this.themeColors.purple;
-purpleLight = this.themeColors.purpleLight;
-red = this.themeColors.red;
-pink = this.themeColors.pink
-yellow = this.themeColors.yellow;
-skyblue = this.themeColors.skyblue;
-orange = this.themeColors.orange;
-applicationStatusList : any = [{}]
-documentData : any = [
-  {id:1, name:'Aadhar Card',status:'pending', label:'Aadhar No.', value:'****7067'},
-  {id:2, name:'PAN Card',status:'pending',label:'PAN No.', value:'****3067M'},
-  {id:3, name:'GST Certificate',status:'pending', label:'GST number', value:'****7067'},
-  {id:4, name:'Memorandum of Agreement',status:'pending', label:'Aadhar No.', value:'****7067'},
-
-] 
-
-dummyData: number[] = [1];
-dummyDataLabels: string[] = ['No Data To Show'];
-dummyDataColors: Array<any> = [{
-    backgroundColor: [this.gray],
-    pointBackgroundColor: [this.gray]
-}];
-customersChartType = 'doughnut';
-
-  constructor(private router: Router, public colorConfig : ThemeConstantService) { }
- 
-  authorizedUserData: any = [
-    {
-      "name": "Romin Irani",
-      "uid": "C-00001",
-      "regd_on": "Mar 20, 2022 6:05 PM",
-      "autherization_status": "Authorized",
-      "status": "Pending",
-    },
-  ]
-
-  // Customer Data Vars
-  custSearchValue: any
-  custDateValue: any
-  custFilterValue: any
-  customerDataList: any = [
-    {
-      "name": "Vansh Mehta",
-      "uid": "C-00001",
-      "loans": "3",
-      "total_disb_amt": "3,00,000",
-      "outstanding_amt": "3,00,000",
-      "regd_on": "Mar 20, 2022 6:05 PM",
-      "autherization_status": "Authorized",
-      "status": "Active",
-    },
-  ]
-
-  // Loan Data Vars
-  loanSearchValue: any
-  loanDateValue: any
-  loanFilterValue: any
-  loanDataList: any = [
-    {
-      "name": "Vansh Mehta",
-      "uid": "C-00001",
-      "loans": "3",
-      "total_disb_amt": "3,00,000",
-      "outstanding_amt": "3,00,000",
-      "regd_on": "Mar 20, 2022 6:05 PM",
-      "tenor_month": "6",
-      "autherization_status": "Authorized",
-      "status": "Active",
-    },
-  ]
-
-
-
-  // Collateral Data Vars
-  collateralSearchValue: any
-  collateralDateValue: any
-  collateralFilterValue: any
-  collateralDataList: any = [
-    {
-      "name": "Vansh Mehta",
-      "uid": "Repaymetns",
-      "no_of_pieces": "UPI",
-      "net_weight": "3,00,000",
-      "serial_no": "3,00,000",
-      "colat_status": "Authorized",
-      "status": "Active",
-    }
-  ]
-
-
   viewDistTabs = [
-    { id: 1, name: 'General' }]
-
-
-  dashboardCardData: any = [
-    { name: 'Total Active Loans', value: 5 },
-    { name: 'Total Collaterals', value: 8 },
-    { name: 'Total Distributors', value: 9 },
+    { id: 1, name: 'General' }
   ]
-
-  recenTransactionData: any = [
-    { date_time: '2022-06-03 11:00am', cust_name: 'Rohit Ghosh', payment_type: 'Cheque', amount: '₹ 22,820' },
-    { date_time: '2022-06-03 11:00am', cust_name: 'Rohit Ghosh', payment_type: 'Cheque', amount: '₹ 22,820' },
-    { date_time: '2022-06-03 11:00am', cust_name: 'Rohit Ghosh', payment_type: 'Cheque', amount: '₹ 22,820' },
-    { date_time: '2022-06-03 11:00am', cust_name: 'Rohit Ghosh', payment_type: 'Cheque', amount: '₹ 22,820' },
-    { date_time: '2022-06-03 11:00am', cust_name: 'Rohit Ghosh', payment_type: 'Cheque', amount: '₹ 22,820' }
-  ]
-
-  paymentOpt: any = 'today'
-  // Modal Actions
-  isModalOpen: boolean = false
-  isDeleteUser: boolean = false
-  isInActiveUser: boolean = false
-
+  constructor(private router: Router, private acRoute : ActivatedRoute, private http: HttpService,  private message: NzMessageService) { }
+  //modal
+  isDocumentModalOpen:boolean=false;
   ngOnInit(): void {
+    this.getLenderDetails();
   }
 
-  handleCancel() {
-    this.isDeleteUser = false;
-    this.isModalOpen = false;
-    this.isInActiveUser = false
+  //get Lenders Details
+  lender:any;
+  viewId:any;
+  cardLoader:boolean;
+  getLenderDetails(){
+    this.cardLoader= true;
+    this.acRoute.queryParams.subscribe((res: any) => {
+      if (res?.id) this.viewId = res.id;
+    });
+
+    this.http.viewLenderDetails(this.viewId).subscribe(res => {
+      this.cardLoader=false;
+      if (res?.success) {
+       this.lender = res?.data;
+        
+      } else {
+        this.message.error(res?.message);
+      }
+    })
   }
 
+  documentDetails:any;
+  onViewDocuments(documentDetails){
+    this.documentDetails= documentDetails;
+    this.isDocumentModalOpen=true;
+  }
+  
   onBack(){
     this.router.navigateByUrl('/lenders')
   }
