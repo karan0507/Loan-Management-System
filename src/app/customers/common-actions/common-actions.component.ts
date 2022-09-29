@@ -8,13 +8,17 @@ import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 export class CommonActionsComponent implements OnInit {
   @Input() isModalOpen: boolean = false;
   @Input() action: any;
-  @Input() customerData: any;
+  @Input() _currDocumentData: any;
   @Output() close = new EventEmitter<any>();
+
+  // Document Type:
+  isDoubleSide : boolean = false;
+  currentDocumentType : any = 1
+
   constructor() { }
 
   ngOnInit(): void {
-console.log(this.isModalOpen, this.action);
-
+      console.log(this.isModalOpen, this.action);
   }
 
   handleCancel() {

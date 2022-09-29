@@ -1,22 +1,21 @@
 <section>
-    <nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="action == 'delete' ? null : modalTitle"
-    [nzClosable]="action == 'delete' ? false : true "   [nzFooter]="action == 'delete' ? null : footerModal">
-
-        <section *ngIf="action == 'delete'">
-            <div class="d-flex flex-column justify-content-center">
-                <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-                <h3 class="text-center my-3">You are about to delete Distributor details
-                    with UID as DIS-00001</h3>
-                    <p class="text-center">This action will delete the details permanently.
-                        Are You Sure? </p>
-           <div class="d-flex justify-content-center">
-            <button nz-button class="text-black border-dark" (click)="handleCancel()" nzType="default" nzGhost>Cancel</button>
-            <button nz-button nzType="primary" class="ml-3  text-white border-0">Ok</button>
-           </div>
+    <nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="modalTitle" [nzClosable]="true" [nzFooter]="footerModal">
+        <section *ngIf="action == 'view'">
+            <div class="col-md-12 mb-3" *ngIf="isDoubleSide">
+                <h6> {{ documentData?.document_master?.name }}</h6>
+                <nz-radio-group [(ngModel)]="currentDocumentType" nzButtonStyle="solid">
+                    <label class="mb-3 mb-md-0" nz-radio [nzValue]="1">Front View</label>
+                    <label class="mb-3 mx-3 mb-md-0" nz-radio [nzValue]="2">Back View</label>
+                </nz-radio-group>
             </div>
         </section>
+
+
     </nz-modal>
     <ng-template #modalTitle>
+        <label *ngIf="action == 'view'" class="font-weight-semibold">View Document </label>
+        <label *ngIf="action == 'verify'" class="font-weight-semibold">View Document </label>
+        <label *ngIf="action == 'upload'" class="font-weight-semibold">Upload Document </label>
     </ng-template>
     <ng-template #footerModal>
 

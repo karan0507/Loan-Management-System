@@ -14,8 +14,7 @@
                 </div>
                 <div class="col-md-6">
                     <nz-form-item>
-                        <nz-form-label [nzSpan]="8" class="text-left">Firm Code
-                            Name</nz-form-label>
+                        <nz-form-label [nzSpan]="8" class="text-left">Firm Code</nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please input your firm code!">
                             <input type="text" nz-input formControlName="firm_code" placeholder="You dont have firm code"  [disabled]="true" />
                         </nz-form-control>
@@ -243,9 +242,6 @@
             </div>
 
             <nz-divider></nz-divider>
-            <h5 class="font-weight-bold">Firm Documents</h5>
-            <button nz-button class="text-primary font-weight-semibold" nzType="default" nzGhost>+ Add Document</button>
-            <nz-divider></nz-divider>
             <h5 class="font-weight-bold">Other Details</h5>
             <div class="row">
                 <div class="col-md-6">
@@ -295,6 +291,10 @@
             </div>
 
         </form>
+
+        <nz-divider></nz-divider>
+            <h5 class="font-weight-bold">Firm Documents</h5>
+            <button nz-button class="text-primary font-weight-semibold" nzType="default" nzGhost>+ Add Document</button>
         <!-- <div class="d-flex justify-content-md-end">
            
         </div> -->

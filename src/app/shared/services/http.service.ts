@@ -159,6 +159,14 @@ export class HttpService {
     return this.http.get(this.url + 'customer/customer_admin-get_kyc_document/')
   }
 
+  public uploadCustomerDocument(data) {
+    return this.http.post(this.url + 'customer/customer_admin-upload_kyc_document/', data)
+  }
+
+  public veryifyCustomerDocument(data) {
+    return this.http.put(this.url + 'customer/customer_admin-verify_document/', data)
+  }
+
 
   //master -> employees
   public getEmployeeList(data): Observable<any> {
