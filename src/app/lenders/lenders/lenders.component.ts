@@ -187,16 +187,24 @@ customRanges = {
   }
   
   onUpdateLineModal(){
+    this.api_call_loader['button']=true;
     let formData = new FormData();
     console.log(this.formatDate(this.updateLineForm.get('updateLineDate').value));
     formData.append('lender_id','12');
-    formData.append('amount', this.formatDate(this.updateLineForm.get('updateLineNewAmount').value));
-    formData.append('commitment_date',this.updateLineForm.get('updateLineDate').value);
+    formData.append('amount', this.updateLineForm.get('updateLineNewAmount').value);
+    formData.append('commitment_date',this.formatDate(this.updateLineForm.get('updateLineDate').value));
     formData.append('remarks',this.updateLineForm.get('updateLineRemarks').value);
     console.log(formData);
      this.http.updateLenderLine(formData).subscribe((res)=>{
-        
-    })
+        if(res?.success){
+        this.message.success(res?.message);
+        this.api_call_loader['button']=false;
+      }
+        else{
+          this.message.error(res?.message);
+          this.api_call_loader['button']=false;
+        }
+    },)
   }
   //date filter
   dateFilterValues: any;

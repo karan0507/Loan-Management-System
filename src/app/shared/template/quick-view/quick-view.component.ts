@@ -184,16 +184,16 @@ export class QuickViewComponent {
            const formData = new FormData();
            formData.append('image',this.SelectedFile);
            this.http.userImageChange(formData).subscribe((res)=>{
+            if(res?.success){
             console.log(res.data.admin_user_updated_profile_image);
              this.message.success(res?.message);
-             console.log(res);
              this.profileImage=res?.data.admin_user_updated_profile_image;
              this.updatedImage.emit({
                 value : this.profileImage
-             })
-             this.handleCancel();        
-              },(res,err)=>{
+             })}else{
                 this.message.error(res?.message);
+             }
+             this.handleCancel();        
               })
     }
     else{

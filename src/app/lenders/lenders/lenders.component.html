@@ -82,15 +82,11 @@
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
                                         <li nz-menu-item routerLink="/lenders/child-lenders/view-lender"
-<<<<<<< HEAD
-                                           [queryParams]="{lenderAdminId: lender.id}" >
-=======
-                                        [queryParams]="{id: lender.id}">
->>>>>>> cf9fdaab443d13fce0776e3d8b60fb08fcbf6a44
+                                        [queryParams]="{id: lender.id}"> 
                                             <span class="m-l-5">View</span>
                                         </li>
                                         <li nz-menu-item routerLink="/lenders/child-lenders/edit-lender"
-                                        [queryParams]="{lendrAdminId: lender.id}" >
+                                        [queryParams]="{id: lender.id}" >
                                             <span class="m-l-5">Edit</span>
                                         </li>
                                         <li nz-menu-item (click)="openAcDcModal(lender.id)">
@@ -220,7 +216,7 @@
         </ng-template>
         <ng-template #modalFooter>
             <button nz-button nzType="default" (click)="this.isUpdateLineModalOpen=false">Cancel</button>
-            <button nz-button nzType="primary" (click)="onUpdateLineModal(lender)">Save</button>
+            <button nz-button nzType="primary" (click)="onUpdateLineModal(lender)" [nzLoading]="api_call_loader['button']">Save</button>
         </ng-template>
 
     </nz-modal>
