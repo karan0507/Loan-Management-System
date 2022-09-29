@@ -1,8 +1,17 @@
 <section>
     <nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="modalTitle" [nzClosable]="true" [nzFooter]="footerModal">
         <section *ngIf="action == 'view'">
-            <div class="col-md-12 mb-3" *ngIf="isDoubleSide">
-                <h6> {{ documentData?.document_master?.name }}</h6>
+            <div class="col-md-12 mb-3" *ngIf="_currDocumentData?.require_front_back == 'true'? true : false">
+                <h6> {{ _currDocumentData?.document_master_name }}</h6>
+                <nz-radio-group [(ngModel)]="currentDocumentType" nzButtonStyle="solid">
+                    <label class="mb-3 mb-md-0" nz-radio [nzValue]="1">Front View</label>
+                    <label class="mb-3 mx-3 mb-md-0" nz-radio [nzValue]="2">Back View</label>
+                </nz-radio-group>
+            </div>
+        </section>
+        <section *ngIf="action == 'upload'">
+            <div class="col-md-12 mb-3" *ngIf="_currDocumentData?.require_front_back">
+                <!-- <h6> {{ _currDocumentData?.document_master_name }}</h6> -->
                 <nz-radio-group [(ngModel)]="currentDocumentType" nzButtonStyle="solid">
                     <label class="mb-3 mb-md-0" nz-radio [nzValue]="1">Front View</label>
                     <label class="mb-3 mx-3 mb-md-0" nz-radio [nzValue]="2">Back View</label>
@@ -10,12 +19,11 @@
             </div>
         </section>
 
-
     </nz-modal>
     <ng-template #modalTitle>
-        <label *ngIf="action == 'view'" class="font-weight-semibold">View Document </label>
-        <label *ngIf="action == 'verify'" class="font-weight-semibold">View Document </label>
-        <label *ngIf="action == 'upload'" class="font-weight-semibold">Upload Document </label>
+        <label *ngIf="action == 'view'" class="font-weight-semibold">View {{_currDocumentData?.document_master_name }} Document </label>
+        <label *ngIf="action == 'verify'" class="font-weight-semibold">Verify {{_currDocumentData?.document_master_name }} Document </label>
+        <label *ngIf="action == 'upload'" class="font-weight-semibold">Upload {{_currDocumentData?.document_master_name }} Document </label>
     </ng-template>
     <ng-template #footerModal>
 

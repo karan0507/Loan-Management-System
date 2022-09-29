@@ -5,10 +5,15 @@
     <div class="row my-md-4" >
         <div class="col-12 justify-content-center d-flex" >
 
-            <div class="profile-pic" style="background: url('{{getImage()}}');">
-                  <!-- <span nz-icon nzType="camera" nzTheme="fill" class="upload-button" (click)="openImage()"></span> -->
-                  <!-- <img [src]="profileImage" id="output"   /> -->
-                  <input class="my_file" type="file" name="file1" id="file1" accept="image/*" (change)="onFileSelected($event)"><br> 
+            <div class="profile-pic" >
+                  <!-- <span nz-icon nzType="camera" nzTheme="fill" class="upload-button" ></span> -->
+                  <i  *ngIf="profileImage.length==0" nz-icon nzType="user"  style=" border-radius: 50%; font-size: 75px;" id="output" ></i>
+                  <img *ngIf="profileImage.length>0" [src]="profileImage"  id="output"   />
+                  <div class="round">
+                    <input class="my_file" type="file" name="file1" id="file1" accept="image/*" (change)="onFileSelected($event)">
+                    <i nz-icon nzType="camera" nzTheme="fill" class="upload-button"></i>
+                  </div>
+                  <!-- <input class="my_file" type="file" name="file1" id="file1" accept="image/*" (change)="onFileSelected($event)"><br>  -->
                   <!-- <span nz-icon nzType="camera" nzTheme="fill" class="upload-button"></span> -->
               </div>
               
@@ -51,8 +56,10 @@
         </div>
     </div>
        <!-- password change MOdal -->
-    <nz-modal [(nzVisible)]="isChangePassword" id="custom-modal-1"  [nzFooter]="modalFooter" (nzOnClose)="handleCancel()" >
-       <form nz-form [formGroup]="changePasswordForm"  >
+    <nz-modal  
+    [(nzVisible)]="isChangePassword" [nzContent]="modalContent" [nzFooter]="modalFooter"  (nzOnCancel)="handleCancel()" >      
+     <ng-template #modalContent>   
+        <form nz-form [formGroup]="changePasswordForm"   >     
         <div class="row">
            <div class="col-md-12">
                <nz-form-item>
@@ -76,11 +83,13 @@
         
         </div>
            </div>
-           <ng-template #modalFooter>
+        </form>
+    </ng-template> 
+        <ng-template #modalFooter>
             <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
             <button [disabled]="!changePasswordForm.valid" nz-button nzType="primary" (click)="onClickSubmit()" type="submit"  [nzLoading]="isOkLoading">Update</button>
         </ng-template>
-            </form>  
+            
     </nz-modal>
     <!-- profile picture upload modal -->
     <!-- <nz-modal  [(nzVisible)]="isProfileChanged" [nzFooter]="modalFooterImage" >

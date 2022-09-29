@@ -18,7 +18,7 @@ export class CommonActionsComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
-      console.log(this.isModalOpen, this.action);
+      console.log(this.isModalOpen, this.action, this._currDocumentData);
   }
 
   handleCancel() {

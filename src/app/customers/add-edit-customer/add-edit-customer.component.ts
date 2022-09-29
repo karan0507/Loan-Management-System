@@ -264,7 +264,7 @@ export class AddEditCustomerComponent implements OnInit {
         this.addressDocArray = res?.data['Address Proof']
         // console.log(this.identityDocArray, '=>', this.addressDocArray);
         this._aadharMaster = this.identityDocArray.find(element => element?.document_master_name == 'Aadhar Card');
-        console.log(this._aadharMaster, '<= Aadahar Master');
+        console.log(this._aadharMaster, typeof(this._aadharMaster), '<= Aadahar Master');
       }
     })
   }

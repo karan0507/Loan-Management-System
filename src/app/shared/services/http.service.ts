@@ -333,6 +333,12 @@ export class HttpService {
     return this.http.get(this.url + 'lender/lender_admin-get_amount_received_list/'+id)
   }
 
+  public getLenderLine(id) : Observable<any>{
+    return this.http.get(this.url+'lender/lender_admin-get_line/12');
+  }
+  public updateLenderLine(data) : Observable<any>{
+    return this.http.post((this.url + 'lender/lender_admin-add_line/'), data);
+  }
 
   // Access Control
   public getRoleMapping(id): Observable<any> {

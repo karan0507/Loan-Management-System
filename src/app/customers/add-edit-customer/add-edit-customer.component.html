@@ -379,7 +379,7 @@
                                         <i nz-icon nzType="check-circle" nzTheme="outline"></i></a>
                                     <a class="text-primary mr-3" *ngIf="_currDocumentData?.length > 0" nz-tooltip nzTooltipTitle="Download Document" (click)="isModalVisible = true; modalAction = 'download'; documentAction()">
                                         <i nz-icon nzType="download" nzTheme="outline"></i></a>
-                                    <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="Upload Document" (click)="isModalVisible = true; modalAction = 'upload'; documentAction()">
+                                    <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="Upload Document" (click)="_currDocumentData = _aadharMaster; isModalVisible = true; modalAction = 'upload'; documentAction()">
                                         <i nz-icon nzType="upload" nzTheme="outline"></i></a>
 
 
