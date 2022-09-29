@@ -321,6 +321,10 @@ export class HttpService {
   public showLenderAgreement(): Observable<any> {
     return this.http.get(this.url + '')
   }
+  public getAmountList(id): Observable<any> {
+    return this.http.get(this.url + 'lender/lender_admin-get_amount_received_list/'+id)
+  }
+
 
   // Access Control
   public getRoleMapping(id): Observable<any> {

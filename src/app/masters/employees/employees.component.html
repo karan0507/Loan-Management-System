@@ -216,4 +216,6 @@
                         {{role.display_name}}</nz-tag>
         </nz-card>
     </nz-modal>
+
+    <app-password [isVisible]="passwordModel" [employeeDetail]="employeeDetail" (modalVisible)="passwordModel=$event" (passwordChanged)="passwordModel=false"></app-password>
 </section>

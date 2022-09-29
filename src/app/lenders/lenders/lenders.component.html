@@ -200,33 +200,5 @@
 
     </nz-modal>
 
-    <nz-modal [(nzVisible)]="isUpdateAmountModalOpen" nzTitle="Update Amount Received"
-        [nzContent]="modalUpdateAmountContent" [nzFooter]="modalUpdateAmountFooter"
-        (nzOnCancel)="this.isUpdateAmountModalOpen=false" [nzClosable]="true">
-
-        <ng-template #modalUpdateAmountContent>
-            <nz-form-item>
-                <nz-form-label [nzSpan]="24" class=" text-left">Date</nz-form-label>
-                <nz-form-control [nzSpan]="24" nzHasFeedback>
-                    <nz-date-picker class="w-100" formControlName="activate_date" nz-input></nz-date-picker>
-                </nz-form-control>
-                <nz-form-label [nzSpan]="24" class=" text-left">Amount</nz-form-label>
-                <nz-form-control [nzSpan]="24" nzHasFeedback>
-                    <input type="text" nz-input formControlName="newValue" placeholder="Enter Amount" />
-                </nz-form-control>
-                <nz-form-label [nzSpan]="24" class=" text-left">Transaction Reference Number</nz-form-label>
-                <nz-form-control [nzSpan]="24" nzHasFeedback>
-                    <input type="text" nz-input formControlName="newValue"
-                        placeholder="Enter Transaction Reference Number" />
-                </nz-form-control>
-            </nz-form-item>
-        </ng-template>
-        <ng-template #modalUpdateAmountFooter>
-            <div class="text-center">
-                <button nz-button nzType="default" (click)="this.isUpdateAmountModalOpen=false">Cancel</button>
-                <button nz-button nzType="primary" (click)="this.isUpdateAmountModalOpen=false">Update</button>
-            </div>
-        </ng-template>
-
-    </nz-modal>
+    <app-amount-received [isUpdateAmountModalOpen]="isUpdateAmountModalOpen"></app-amount-received>
 </section>
