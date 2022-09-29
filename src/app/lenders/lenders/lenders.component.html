@@ -61,7 +61,7 @@
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
                         <td nzWidth="10rem" class="text-left">
                             <a routerLink="/lenders/child-lenders/view-lender"
-                            [queryParams]="{id: lender.id}">{{lender.display_name}}</a></td>
+                            [queryParams]="{lenderAdminId: lender.id}">{{lender.display_name}}</a></td>
                         <td>{{lender.lender_code}}</td>
                         <td>{{lender.lender_parent}}</td> 
                         <td>{{lender.created_at | date: "medium"}} </td> 
@@ -81,10 +81,12 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item routerLink="/lenders/child-lenders/view-lender">
+                                        <li nz-menu-item routerLink="/lenders/child-lenders/view-lender"
+                                           [queryParams]="{lenderAdminId: lender.id}" >
                                             <span class="m-l-5">View</span>
                                         </li>
-                                        <li nz-menu-item routerLink="/lenders/child-lenders/edit-lender">
+                                        <li nz-menu-item routerLink="/lenders/child-lenders/edit-lender"
+                                        [queryParams]="{lendrAdminId: lender.id}" >
                                             <span class="m-l-5">Edit</span>
                                         </li>
                                         <li nz-menu-item (click)="openAcDcModal(lender.id)">
@@ -92,7 +94,7 @@
                                             <nz-switch [(ngModel)]="switchValue"></nz-switch>
                                             <span class="font-size-12 ml-2">Active</span>
                                         </li>
-                                        <li nz-menu-item (click)="isUpdateLineModalOpen=true">
+                                        <li nz-menu-item (click)="openLineModel(lender.id)">
                                             <span class="m-l-5">Update Line</span>
                                         </li>
                                         <li nz-menu-item (click)="isUpdateAmountModalOpen=true">
@@ -150,12 +152,12 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td nzWidth="5rem">1</td>
-                        <td>12/4/21</td>
-                        <td>₹ 50,000</td>
+                    <tr *ngFor="let data of LineData ; index as i">
+                        <td nzWidth="5rem">{{i+1}}</td>
+                        <td>{{data?.commitment_date}}</td>
+                        <td>{{data?.amount}}</td>
                     </tr>
-                    <tr>
+                    <!-- <tr>
                         <td nzWidth="5rem">2</td>
                         <td>12/4/21</td>
                         <td>₹ 50,000</td>
@@ -169,32 +171,52 @@
                         <td nzWidth="5rem">4</td>
                         <td>12/4/21</td>
                         <td>₹ 50,000</td>
-                    </tr>
-                    <tr>
+                    </tr>--> 
+                     <tr>
                         <td nzWidth="5rem"></td>
                         <td>Total</td>
-                        <td>₹ 2,00,000</td>
-                    </tr>
+                        <td>{{totalLineValue}}</td>
+                    </tr> 
                 </tbody>
             </nz-table>
 
             <nz-form-item>
                 <nz-form-label [nzSpan]="8" class="text-left">Current Value</nz-form-label>
                 <nz-form-control [nzSpan]="13">
-                    ₹ 2,00,000
+                    {{totalLineValue}}
+                </nz-form-control>
+            </nz-form-item>
+            <form nz-form [formGroup]="updateLineForm"   > 
+            <nz-form-item>
+                <nz-form-label [nzSpan]="8" class=" text-left">Date</nz-form-label>
+                <nz-form-control [nzSpan]="13" nzHasFeedback>
+                    <nz-date-picker class="w-100" formControlName="updateLineDate" nz-input></nz-date-picker>
                 </nz-form-control>
             </nz-form-item>
 
             <nz-form-item>
                 <nz-form-label [nzSpan]="8" class=" text-left">Type New Value</nz-form-label>
                 <nz-form-control [nzSpan]="13" nzHasFeedback>
-                    <input type="text" nz-input formControlName="newValue" placeholder="Type New Value" />
+                    <input type="text" nz-input formControlName="updateLineNewAmount" placeholder="Type New Value" />
                 </nz-form-control>
             </nz-form-item>
+
+            <nz-form-item>
+                <nz-form-label [nzSpan]="8" class=" text-left">Remarks</nz-form-label>
+                <nz-form-control [nzSpan]="13" nzHasFeedback>
+                    <textarea
+                    nz-input
+                    placeholder="Autosize height with minimum and maximum number of lines"
+                    [nzAutosize]="{ minRows: 3, maxRows: 6 }" formControlName="updateLineRemarks"
+                  ></textarea>
+                </nz-form-control>
+            </nz-form-item>
+            </form>
+           
         </ng-template>
         <ng-template #modalFooter>
             <button nz-button nzType="default" (click)="this.isUpdateLineModalOpen=false">Cancel</button>
-            <button nz-button nzType="primary" (click)="this.isUpdateLineModalOpen=false">Save</button>
+            <button nz-button nzType="primary" (click)="onUpdateLineModal(lender)">Save</button>
         </ng-template>
 
     </nz-modal>
