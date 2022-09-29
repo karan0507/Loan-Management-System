@@ -4,6 +4,7 @@ import { NzMessageService } from 'ng-zorro-antd/message';
 import { promise } from 'protractor';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { differenceInCalendarDays } from 'date-fns/esm';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 
 @Component({
   selector: 'app-collaterals',
@@ -12,7 +13,7 @@ import { differenceInCalendarDays } from 'date-fns/esm';
 })
 export class CollateralsComponent implements OnInit {
 
-constructor(private http: HttpService, private message: NzMessageService) { }
+constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
 
 disabledDate = (current: Date): boolean =>
 // Can not select days before today and today

@@ -20,9 +20,10 @@
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your firm name!">
                             <!-- (nzFocus)="" (keyup)="" -->
-                            <nz-select class="w-100" (nzFocus)="getDistributotrsList()" nzPlaceHolder="Select firm name" formControlName="firm_name"
-                                nzShowSearch nzAllowClear>
-                                <nz-option *ngFor="let item of distributorList" [nzValue]="item?.id" [nzLabel]="item?.firm_name"></nz-option>
+                            <nz-select class="w-100" (nzFocus)="getDistributotrsList()" nzPlaceHolder="Select firm name"
+                                formControlName="firm_name" nzShowSearch nzAllowClear>
+                                <nz-option *ngFor="let item of distributorList" [nzValue]="item?.id"
+                                    [nzLabel]="item?.firm_name"></nz-option>
                             </nz-select>
                         </nz-form-control>
                     </nz-form-item>
@@ -136,6 +137,18 @@
             <div class="row">
                 <div class="col-md-6">
                     <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" nzRequired>Acc Holder Name
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your name!">
+                            <nz-input-group>
+                                <input type="text" nz-input formControlName="account_holder_name"
+                                    placeholder="Enter Acc holder name" />
+                            </nz-input-group>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div class="col-md-6">
+                    <nz-form-item>
                         <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" nzRequired>Bank Name
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your bank name!">
@@ -197,7 +210,9 @@
                 <div class="row">
                     <div class="col-md-6">
                         <nz-form-item>
-                            <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired="(customerForm.get('isAadhar').value == 'false') ? false : true">Aadhar Card no
+                            <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left"
+                                [nzRequired]="(customerForm.get('isAadhar').value == 'false') ? null : true">Aadhar Card
+                                no
                             </nz-form-label>
                             <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your aadhar no!">
                                 <nz-input-group>
@@ -214,10 +229,11 @@
                             </nz-form-label>
                             <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your aadhar no!">
                                 <nz-input-group>
-                                    <nz-radio-group formControlName="isAadhar" (ngModelChange)="checkIfAadharRequired()">
+                                    <nz-radio-group formControlName="isAadhar"
+                                        (ngModelChange)="checkIfAadharRequired()">
                                         <label nz-radio nzValue="true">Yes</label>
                                         <label nz-radio nzValue="false">No</label>
-                                      </nz-radio-group>
+                                    </nz-radio-group>
                                 </nz-input-group>
                             </nz-form-control>
                         </nz-form-item>
@@ -227,7 +243,7 @@
             </section>
             <section *ngIf="isEdit">
                 <h5 class="font-weight-bold">KYC Document Upload</h5>
-               
+
                 <div class="row">
                     <!-- <div class="col-md-6">
                     <nz-form-item>
@@ -241,39 +257,51 @@
                         </nz-form-control>
                     </nz-form-item>
                 </div> -->
-                    <div class="col-md-6">
-                        <nz-form-item>
-                            <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Address Proof
-                            </nz-form-label>
-                            <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please enter your pincode!">
-                                <div class="d-flex">
-                                    <nz-select class="w-100" nzPlaceHolder="Select address proof"
-                                        formControlName="addr_proof" nzShowSearch nzAllowClear>
-                                        <nz-option *ngFor="let item of addr_proof_list" [nzValue]="item?.id"
-                                            [nzLabel]="item?.first_name + item?.last_name"></nz-option>
-                                    </nz-select>
-                                    <i nz-icon nzType="upload" class="ml-3 align-self-center" nzTheme="outline"></i>
-                                </div>
-                            </nz-form-control>
-                        </nz-form-item>
-                    </div>
-                    <div class="col-md-6">
-                        <nz-form-item>
-                            <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Identity Proof
-                            </nz-form-label>
-                            <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please enter your pincode!">
-                                <div class="d-flex">
-                                    <nz-select class="w-100" nzPlaceHolder="Select identity proof"
-                                        formControlName="id_proof" nzShowSearch nzAllowClear>
-                                        <nz-option *ngFor="let item of id_proof_list" [nzValue]="item?.id"
-                                            [nzLabel]="item?.first_name + item?.last_name"></nz-option>
-                                    </nz-select>
-                                    <i nz-icon nzType="upload" class="ml-3 align-self-center" nzTheme="outline"></i>
-                                </div>
-                            </nz-form-control>
-                        </nz-form-item>
+                    <section *ngIf="customerForm.get('isAadhar').value == 'false'; else showAadharUpload">
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Address Proof
+                                </nz-form-label>
+                                <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please enter your pincode!">
+                                    <div class="d-flex">
+                                        <nz-select class="w-100" nzPlaceHolder="Select address proof"
+                                            formControlName="addr_proof" nzShowSearch nzAllowClear>
+                                            <nz-option *ngFor="let item of addressDocArray" [nzValue]="item?.id"
+                                                [nzLabel]="item?.first_name + item?.last_name"></nz-option>
+                                        </nz-select>
+                                        <i nz-icon nzType="upload" class="ml-3 align-self-center" nzTheme="outline"></i>
+                                    </div>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Identity Proof
+                                </nz-form-label>
+                                <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please enter your pincode!">
+                                    <div class="d-flex">
+                                        <nz-select class="w-100" nzPlaceHolder="Select identity proof"
+                                            formControlName="id_proof" nzShowSearch nzAllowClear>
+                                            <nz-option *ngFor="let item of identityDocArray" [nzValue]="item?.id"
+                                                [nzLabel]="item?.first_name + item?.last_name"></nz-option>
+                                        </nz-select>
+                                        <i nz-icon nzType="upload" class="ml-3 align-self-center" nzTheme="outline"></i>
+                                    </div>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                    </section>
 
-                    </div>
+                    <ng-template #showAadharUpload>
+                        <section>
+                            <div class="col-md-6">
+                                Aadhar Card
+                            </div>
+                        </section>
+                    </ng-template>
+
+
+
                 </div>
             </section>
         </form>
