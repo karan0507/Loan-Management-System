@@ -114,50 +114,22 @@ customRanges = {
     this.getLendersList();
   }
 
-  //delete modal
-  branchId: number;
-  branch_code: string;
-  openDeleteModal(id: number, branch_code: string) {
-    this.branchId = id;
-    this.isDeleteModalOpen = true;
-    this.branch_code = branch_code;
-  }
-  closeDeleteModal(id: number) {
-    this.branchId = null;
-    this.isDeleteModalOpen = false;
-  } 
 
-  // delete 
-  onDelete() {
-    this.isOkLoading = true;
-    this.http.deleteBranch(this.branchId).subscribe((res: any) => {
-      if (res?.success) {
-        this.isOkLoading = false;
-        this.isDeleteModalOpen = false;
-        this.branchId = null;
-        this.message.success(res?.message);
-        this.getLendersList();
-      } else {
-        this.message.error(res?.message);
-        this.isOkLoading = false;
-      }
-    })
-  }
 
   //status toggle
   openAcDcModal(id: number) {
-    this.branchId = id;
+    this.lenderId = id;
     this.isModalOpen = true;
   }
   closeAcDcModal() {
-    this.branchId = null;
+    this.lenderId = null;
     this.isModalOpen = false;
   }
   onMakeActiveInactive() {
-    this.http.makeBranchActiveInactive(this.branchId).subscribe(res => {
+    this.http.makeBranchActiveInactive(this.lenderId).subscribe(res => {
       if (res?.success) {
         this.isModalOpen = false;
-        this.branchId = null;
+        this.lenderId = null;
         this.message.success(res?.message);
         this.getLendersList();
       } else {
@@ -206,10 +178,16 @@ customRanges = {
   }
 
   amountDetails:any;
+  lenderId:any;
   openAmountModal(id){
+    this.lenderId=id;
     this.isUpdateAmountModalOpen=true;
+    this.getAmountList()
+  }
+
+  getAmountList(){
     this.api_call_loader['amount'] = true;
-    this.http.getAmountList(12).subscribe(res=>{
+    this.http.getAmountList(this.lenderId).subscribe(res=>{
       if(res?.success){
         this.amountDetails=res?.data;
         this.api_call_loader['amount'] = false;
@@ -220,7 +198,6 @@ customRanges = {
       }
     })
   }
-
   closeAmountModal(data){
     this.isUpdateAmountModalOpen= data['modal'];
   }

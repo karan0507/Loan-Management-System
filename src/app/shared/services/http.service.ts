@@ -337,8 +337,8 @@ export class HttpService {
   public getAmountList(id): Observable<any> {
     return this.http.get(this.url + 'lender/lender_admin-get_amount_received_list/'+id)
   }
-  public updateAmount(data) : Observable<any>{
-    return this.http.post((this.url + 'lender/lender_admin-add_line/'), data);
+  public updateAmount(formData) : Observable<any>{
+    return this.http.post(this.url + 'lender/lender_admin-add_amount_received_list/', formData);
   }
   public getLenderLine(id) : Observable<any>{
     return this.http.get(this.url+'lender/lender_admin-get_line/12');

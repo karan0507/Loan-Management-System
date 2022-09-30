@@ -221,5 +221,5 @@
 
     </nz-modal>
 
-    <app-amount-received [isUpdateAmountModalOpen]="isUpdateAmountModalOpen" [amountDetails]="amountDetails" [api_call_loader]="api_call_loader" (closeModal)="closeAmountModal($event)"></app-amount-received>
+    <app-amount-received [isUpdateAmountModalOpen]="isUpdateAmountModalOpen" [amountDetails]="amountDetails" [api_call_loader]="api_call_loader" (closeModal)="closeAmountModal($event)" (addAmount)="getAmountList()"></app-amount-received>
 </section>
