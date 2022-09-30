@@ -12,9 +12,7 @@ import { ThemeConstantService } from '../../services/theme-constant.service';
 })
 
 export class HeaderComponent{
-    // profileImage = {label : 'Profile_Image',data : ''};
-    profileImage = "";
-    profileImage2 ="";
+     profileImage = {label : 'Profile_Image',data : ''};
     searchVisible : boolean = false;
     quickViewVisible : boolean = false;
     isFolded : boolean;
@@ -26,11 +24,9 @@ export class HeaderComponent{
         private router : Router, private modal: NzModalService) {}
 
     ngOnInit(): void {
-        this.profileImage2="";
-
         this.globalFunction.globalUserData.subscribe(res => {
             this.userDetails = res?.user_details;
-            this.profileImage = res?.user_details?.profile_image;
+            this.profileImage.data = res?.user_details?.profile_image;
         })
         this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);
         this.themeService.isExpandChanges.subscribe(isExpand => this.isExpand = isExpand);
@@ -114,23 +110,13 @@ export class HeaderComponent{
             this._apiCallLoader = false
         })
     }
-
-    onDrawerAdded(eventData : {value : boolean}){
+   // close the Drawer
+    onDrawerCancel(eventData : {value : boolean}){
        this.quickViewVisible = eventData.value;    
     //    console.log(eventData.value);  
     }
-    onImageChange(eventData : {value : string}){
-    //   return eventData.value;
-    //   profileImage1(eventData.value);
-       this.profileImage2=eventData.value;
-       this.getImage();
-    }
-
-    getImage(){
-        if(this.profileImage2.length>0){
-            return this.profileImage2;
-        }
-        return this.profileImage;
-    }
+   updateImageAdded(eventData :{value : string}){
+    this.profileImage.data=eventData.value;
+   }
     
 }

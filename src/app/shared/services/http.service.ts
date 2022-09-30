@@ -159,6 +159,14 @@ export class HttpService {
     return this.http.get(this.url + 'customer/customer_admin-get_kyc_document/')
   }
 
+  public uploadCustomerDocument(data) {
+    return this.http.post(this.url + 'customer/customer_admin-upload_kyc_document/', data)
+  }
+
+  public veryifyCustomerDocument(data) {
+    return this.http.put(this.url + 'customer/customer_admin-verify_document/', data)
+  }
+
 
   //master -> employees
   public getEmployeeList(data): Observable<any> {
@@ -325,6 +333,12 @@ export class HttpService {
     return this.http.get(this.url + 'lender/lender_admin-get_amount_received_list/'+id)
   }
 
+  public getLenderLine(id) : Observable<any>{
+    return this.http.get(this.url+'lender/lender_admin-get_line/12');
+  }
+  public updateLenderLine(data) : Observable<any>{
+    return this.http.post((this.url + 'lender/lender_admin-add_line/'), data);
+  }
 
   // Access Control
   public getRoleMapping(id): Observable<any> {

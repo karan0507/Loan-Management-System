@@ -211,100 +211,196 @@
                     <div class="col-md-6">
                         <nz-form-item>
                             <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left"
-                                [nzRequired]="(customerForm.get('isAadhar').value == 'false') ? null : true">Aadhar Card
+                                [nzRequired]="(customerForm.get('isAadhar').value == true) ? null : true">Aadhar Card
                                 no
                             </nz-form-label>
                             <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your aadhar no!">
                                 <nz-input-group>
-                                    <input type="text" max="10" nz-input formControlName="aadhar_no"
+                                    <input type="text" [attr.disabled]="customerForm.get('isAadhar').value == 'false' ? true : false" max="10" nz-input formControlName="aadhar_no"
                                         placeholder="Enter aadhar no" />
                                 </nz-input-group>
                             </nz-form-control>
                         </nz-form-item>
                     </div>
-                    <div class="col-md-6">
-
+                    <div class="col-md-6" *ngIf="(customerForm.get('aadhar_no').value?.length == 11)  ? true : false">
                         <nz-form-item>
                             <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left"> Do you have Aadhar Card?
                             </nz-form-label>
                             <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your aadhar no!">
                                 <nz-input-group>
-                                    <nz-radio-group formControlName="isAadhar"
-                                        (ngModelChange)="checkIfAadharRequired()">
-                                        <label nz-radio nzValue="true">Yes</label>
-                                        <label nz-radio nzValue="false">No</label>
+                                    <nz-radio-group formControlName="isAadhar" (ngModelChange)="updateValidators($event,'aadhar', 'event')">
+                                        <label nz-radio [nzValue]="'true'">Yes</label>
+                                        <label nz-radio [nzValue]="'false'">No</label>
                                     </nz-radio-group>
                                 </nz-input-group>
                             </nz-form-control>
                         </nz-form-item>
                     </div>
+                   
                 </div>
                 <nz-divider></nz-divider>
             </section>
-            <section *ngIf="isEdit">
-                <h5 class="font-weight-bold">KYC Document Upload</h5>
+        </form>
 
-                <div class="row">
-                    <!-- <div class="col-md-6">
-                    <nz-form-item>
-                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Aadhar Card no
-                        </nz-form-label>
-                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your aadhar no!">
-                            <nz-input-group>
-                                <input type="text" max="10" nz-input formControlName="aadhar_no"
-                                    placeholder="Enter aadhar no" />
-                            </nz-input-group>
-                        </nz-form-control>
-                    </nz-form-item>
-                </div> -->
-                    <section *ngIf="customerForm.get('isAadhar').value == 'false'; else showAadharUpload">
-                        <div class="col-md-6">
-                            <nz-form-item>
-                                <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Address Proof
-                                </nz-form-label>
-                                <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please enter your pincode!">
-                                    <div class="d-flex">
-                                        <nz-select class="w-100" nzPlaceHolder="Select address proof"
-                                            formControlName="addr_proof" nzShowSearch nzAllowClear>
-                                            <nz-option *ngFor="let item of addressDocArray" [nzValue]="item?.id"
-                                                [nzLabel]="item?.first_name + item?.last_name"></nz-option>
-                                        </nz-select>
-                                        <i nz-icon nzType="upload" class="ml-3 align-self-center" nzTheme="outline"></i>
-                                    </div>
-                                </nz-form-control>
-                            </nz-form-item>
+        <section *ngIf="isEdit">
+            <h5 class="font-weight-bold">KYC Document Upload</h5>
+
+            <!-- <div class="col-md-6">
+                <nz-form-item>
+                    <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Aadhar Card no
+                    </nz-form-label>
+                    <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your aadhar no!">
+                        <nz-input-group>
+                            <input type="text" max="10" nz-input formControlName="aadhar_no"
+                                placeholder="Enter aadhar no" />
+                        </nz-input-group>
+                    </nz-form-control>
+                </nz-form-item>
+            </div> -->
+            <section *ngIf="customerForm.get('isAadhar').value == 'false'; else showAadharUpload">
+                <div class="d-flex justify-content-between flex-wrap mb-5">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+                        <label class="font-weight-semibold mr-3">Address Proof :</label>
+                        <nz-select class="select mr-3" nzPlaceHolder="Select address proof" [(ngModel)]="currAddrProof"
+                            nzShowSearch nzAllowClear>
+                            <nz-option *ngFor="let item of addressDocArray" [nzValue]="item?.document_master_id"
+                                [nzLabel]="item?.document_master_name"></nz-option>
+                        </nz-select>
+                        <!-- <label for="">{{_currDocumentData?.status}}</label> -->
+                        <div class="d-flex">
+                            <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document" (click)="documentAction('view')">
+                                <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a>
+                            <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document">
+                                <i nz-icon nzType="check-circle" nzTheme="outline"></i></a>
+                            <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document">
+                                <i nz-icon nzType="download" nzTheme="outline"></i></a>
+                            <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document">
+                                <i nz-icon nzType="upload" nzTheme="outline"></i></a>
+
                         </div>
-                        <div class="col-md-6">
-                            <nz-form-item>
-                                <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Identity Proof
-                                </nz-form-label>
-                                <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please enter your pincode!">
+                    </div>
+                    <div class="d-flex justify-content-between  align-items-center">
+                        <label class="font-weight-semibold mr-3">Identity Proof :</label>
+                        <nz-select class="select mr-3" nzPlaceHolder="Select identity proof" [(ngModel)]="currIdProof"
+                            nzShowSearch nzAllowClear>
+                            <nz-option *ngFor="let item of identityDocArray" [nzValue]="item?.document_master_id"
+                                [nzLabel]="item?.document_master_name"></nz-option>
+                        </nz-select>
+                        <!-- <label for="">{{_currDocumentData?.status}}</label> -->
+                        <div class="d-flex">
+                            <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document">
+                                <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a>
+                            <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document">
+                                <i nz-icon nzType="check-circle" nzTheme="outline"></i></a>
+                            <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document">
+                                <i nz-icon nzType="download" nzTheme="outline"></i></a>
+                            <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document">
+                                <i nz-icon nzType="upload" nzTheme="outline"></i></a>
+
+                        </div>
+                    </div>
+                    <!-- <div class="col-md-6"> -->
+                       
+                        <!-- <nz-form-item>
+                            <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>
+                            </nz-form-label>
+                            <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please enter your pincode!">
+                                <div class="d-flex justify-content-between">
+                                    <nz-select class="w-100" nzPlaceHolder="Select address proof"
+                                        formControlName="addr_proof" nzShowSearch nzAllowClear>
+                                        <nz-option *ngFor="let item of addressDocArray"
+                                            [nzValue]="item?.document_master_id"
+                                            [nzLabel]="item?.document_master_name"></nz-option>
+                                    </nz-select>
                                     <div class="d-flex">
+                                        <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document">
+                                            <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a>
+                                        <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document">
+                                            <i nz-icon nzType="check-circle" nzTheme="outline"></i></a>
+                                        <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document">
+                                            <i nz-icon nzType="download" nzTheme="outline"></i
+                                                ></a>
+                                        <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document">
+                                            <i nz-icon nzType="upload" nzTheme="outline"></i></a>
+
+                                    </div>
+                                </div>
+                            </nz-form-control>
+                        </nz-form-item> -->
+                    <!-- </div> -->
+                    <!-- <div class="col-md-6"> -->
+                       
+                        <!-- <nz-form-item>
+                            <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Identity Proof
+                            </nz-form-label>
+                            <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please enter your pincode!">
+                                <div class="d-flex justify-content-between">
+                                    <div>
                                         <nz-select class="w-100" nzPlaceHolder="Select identity proof"
                                             formControlName="id_proof" nzShowSearch nzAllowClear>
-                                            <nz-option *ngFor="let item of identityDocArray" [nzValue]="item?.id"
-                                                [nzLabel]="item?.first_name + item?.last_name"></nz-option>
+                                            <nz-option *ngFor="let item of identityDocArray"
+                                                [nzValue]="item?.document_master_id"
+                                                [nzLabel]="item?.document_master_name"></nz-option>
                                         </nz-select>
-                                        <i nz-icon nzType="upload" class="ml-3 align-self-center" nzTheme="outline"></i>
                                     </div>
-                                </nz-form-control>
-                            </nz-form-item>
-                        </div>
-                    </section>
 
-                    <ng-template #showAadharUpload>
-                        <section>
-                            <div class="col-md-6">
-                                Aadhar Card
-                            </div>
-                        </section>
-                    </ng-template>
+                                    <div class="d-flex">
+                                        <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document">
+                                            <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a>
+                                        <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document">
+                                            <i nz-icon nzType="check-circle" nzTheme="outline"></i></a>
+                                        <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document">
+                                            <i nz-icon nzType="download" nzTheme="outline"></i></a>
+                                        <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document">
+                                            <i nz-icon nzType="upload" nzTheme="outline"></i></a>
 
-
-
+                                    </div>
+                                </div>
+                            </nz-form-control>
+                        </nz-form-item> -->
+                    <!-- </div> -->
                 </div>
             </section>
-        </form>
+
+            <ng-template #showAadharUpload>
+                <section>
+                    <div class="row my-3">
+                        <div class="col-md-4">
+                            <div class="d-flex justify-content-start align-items-center">
+                                <label for="" class="mr-5">Aadhar Card</label>
+                                <label for="" class="text-muted mr-5">{{_currDocumentData?.status ?
+                                    _currDocumentData?.status : 'No document'}}</label>
+                                <div class="d-flex justify-content-between">
+                                    <!-- *ngIf="_currDocumentData?.document_master?.require_front_back == 1 ? _currDocumentData?.front_file_url : _currDocumentData?.file_url" -->
+                                    <!-- (click)="_isViewDocument = true; _currentModalData = _currDocumentData" -->
+                                    <a class="text-primary mr-3" *ngIf="_currDocumentData?.length > 0" nz-tooltip nzTooltipTitle="View Document" (click)="isModalVisible = true; modalAction = 'view'; documentAction()">
+                                        <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a>
+                                    <a class="text-primary mr-3" *ngIf="_currDocumentData?.length > 0" nz-tooltip nzTooltipTitle="Verify Document" (click)="isModalVisible = true; modalAction = 'verify'; documentAction()">
+                                        <i nz-icon nzType="check-circle" nzTheme="outline"></i></a>
+                                    <a class="text-primary mr-3" *ngIf="_currDocumentData?.length > 0" nz-tooltip nzTooltipTitle="Download Document" (click)="isModalVisible = true; modalAction = 'download'; documentAction()">
+                                        <i nz-icon nzType="download" nzTheme="outline"></i></a>
+                                    <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="Upload Document" (click)="_currDocumentData = _aadharMaster; isModalVisible = true; modalAction = 'upload'; documentAction()">
+                                        <i nz-icon nzType="upload" nzTheme="outline"></i></a>
+
+
+                                    <!-- <span nz-icon nzType="eye" nz-tooltip nzTooltipTitle="View {{'Aadhar'}}"
+                                        class="text-primary mr-3" nzTheme="outline"></span>
+                                    <span nz-icon nzType="check-circle" nz-tooltip
+                                        nzTooltipTitle="Verify {{'Aadhar'}}" class="text-primary mr-3"
+                                        nzTheme="outline"></span>
+                                    <span nz-icon nzType="upload" nz-tooltip nzTooltipTitle="Upload {{'Aadhar'}}"
+                                        class="text-primary mr-3" nzTheme="outline"></span>
+                                    <span nz-icon nzType="download" nz-tooltip
+                                        nzTooltipTitle="Download {{'Aadhar'}}" class="text-primary mr-3"
+                                        nzTheme="outline"></span> -->
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </ng-template>
+        </section>
         <!-- <div class="d-flex justify-content-md-end">
            
         </div> -->
@@ -317,3 +413,9 @@
         </div>
     </div>
 </main>
+
+<section *ngIf="isModalVisible">
+    <app-common-actions *ngIf="modalAction == 'view'" [isModalOpen]="isModalVisible" [action]="modalAction" [_currDocumentData]="_currDocumentData"></app-common-actions>
+    <app-common-actions *ngIf="modalAction == 'verify'" [isModalOpen]="isModalVisible" [action]="modalAction" [_currDocumentData]="_currDocumentData"></app-common-actions>
+    <app-common-actions *ngIf="modalAction == 'upload'" [isModalOpen]="isModalVisible" [action]="modalAction" [_currDocumentData]="_currDocumentData"></app-common-actions>
+</section>
