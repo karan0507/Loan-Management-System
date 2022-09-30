@@ -17,6 +17,10 @@ export class CustomersComponent implements OnInit {
     'listLoader': false,
     'accordian': false
   }
+  currStatus: any
+  statusList: any = []
+
+
   searchValue: any
   filterByStatus: any
   stageStatusList: any = []
@@ -85,6 +89,7 @@ export class CustomersComponent implements OnInit {
     })
   }
 
+
   getCustomersData(tableFilter?) {
     this.api_call_loader['listLoader'] = true
     let data = {}
@@ -112,8 +117,8 @@ export class CustomersComponent implements OnInit {
       data['start_date'] = moment(this.globalDateRangeFilterData[0]).format("YYYY-MM-DD")
       data['end_date'] = moment(this.globalDateRangeFilterData[1]).format("YYYY-MM-DD")
     }
-    if (this.status) {
-      data['status_para'] = this.status
+    if (this.currStatus) {
+      data['status_para'] = this.currStatus
     }
     this.http.getCustomersList(data).subscribe((res: any) => {
       if (res?.success) {
