@@ -28,7 +28,7 @@
             <nz-option *ngFor="let item of distributorList" [nzValue]="item?.id" [nzLabel]="item?.firm_name"></nz-option>
         </nz-select>
         <nz-select name="value" class="mb-2" [(ngModel)]="currStatus" style="min-width: 10rem;"  (nzFocus)="statusList = global.getStatus('for_customer')" (ngModelChange)="getCustomersData()" nzPlaceHolder="Choose status" nzAllowClear>
-            <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.name">
+            <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
             </nz-option>
         </nz-select>
         </div>

@@ -24,7 +24,7 @@
                     [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" (ngModelChange)="getDistributorsList()"
                     [(ngModel)]="globalDateRangeFilterData" class="mb-xl-0 mb-2 me-2"></nz-range-picker>
                     <nz-select name="value" class="mb-2" [(ngModel)]="status" style="min-width: 10rem;"  (nzFocus)="global.getStatus('for_distributor')" (ngModelChange)="getDistributorsList()" nzPlaceHolder="Choose status" nzAllowClear>
-                        <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.name">
+                        <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
                         </nz-option>
                     </nz-select>
             </div>
