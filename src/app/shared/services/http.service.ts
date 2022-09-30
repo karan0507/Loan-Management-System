@@ -58,12 +58,12 @@ export class HttpService {
   }
 
 
-  public changeUserInternalPassword(data): any{
-    return this.http.post((this.url + `internal-admin/internal-change-password/`),data);
+  public changeUserInternalPassword(data): any {
+    return this.http.post((this.url + `internal-admin/internal-change-password/`), data);
   }
 
-  public userImageChange(data) : any{
-    return this.http.post((this.url + `internal-admin/internal-change-profile-image/`),data);
+  public userImageChange(data): any {
+    return this.http.post((this.url + `internal-admin/internal-change-profile-image/`), data);
   }
 
   //   public createOnline$() {
@@ -221,10 +221,10 @@ export class HttpService {
     return this.http.put(this.url + 'internal-admin/internal-admin-master-branch-activate-deactivate/' + id, {})
   }
   public downloadSampleFile(): Observable<any> {
-    return this.http.get('/assets/imports/assigned_pincodes_list.xlsx/', {responseType: 'blob'})
+    return this.http.get('/assets/imports/assigned_pincodes_list.xlsx/', { responseType: 'blob' })
   }
   public exportPincodes(id): Observable<any> {
-    return this.http.get(this.url + 'internal-admin/export-pincode-file/' + id, {responseType: 'blob'})
+    return this.http.get(this.url + 'internal-admin/export-pincode-file/' + id, { responseType: 'blob' })
   }
 
   public validatePincodesFile(formData): Observable<any> {
@@ -318,7 +318,7 @@ export class HttpService {
     return this.http.get(this.url + '')
   }
   public viewLenderDetails(id): Observable<any> {
-    return this.http.get(this.url + 'lender/lender_admin-detail/'+ id);
+    return this.http.get(this.url + 'lender/lender_admin-detail/' + id);
   }
   public makeLenderActiveInactive(): Observable<any> {
     return this.http.get(this.url + '')
@@ -330,13 +330,13 @@ export class HttpService {
     return this.http.get(this.url + '')
   }
   public getAmountList(id): Observable<any> {
-    return this.http.get(this.url + 'lender/lender_admin-get_amount_received_list/'+id)
+    return this.http.get(this.url + 'lender/lender_admin-get_amount_received_list/' + id)
   }
 
-  public getLenderLine(id) : Observable<any>{
-    return this.http.get(this.url+'lender/lender_admin-get_line/12');
+  public getLenderLine(id): Observable<any> {
+    return this.http.get(this.url + 'lender/lender_admin-get_line/12');
   }
-  public updateLenderLine(data) : Observable<any>{
+  public updateLenderLine(data): Observable<any> {
     return this.http.post((this.url + 'lender/lender_admin-add_line/'), data);
   }
 
@@ -345,29 +345,31 @@ export class HttpService {
     return this.http.get(this.url + 'platform_central/get-role_controler_mapping/' + id)
   }
   public addRole(formData): Observable<any> {
-    return this.http.post(this.url + 'platform_central/post-roles/',  formData)
+    return this.http.post(this.url + 'platform_central/post-roles/', formData)
   }
   public editRole(formData): Observable<any> {
-    return this.http.post(this.url + 'platform_central/edit-roles/',  formData)
+    return this.http.post(this.url + 'platform_central/edit-roles/', formData)
   }
- 
 
+  getStatusForActions(data) {
+    return this.http.get(this.url + 'platform_central/get-status/', { params: data })
+  }
 
   public getCollateralsList(data) {
     // console.log(data);
-    return this.http.get(this.url + 'collateral/collateral_admin-list/',{params:data})
-  
+    return this.http.get(this.url + 'collateral/collateral_admin-list/', { params: data })
+
   }
 
   public viewCollateralStatus(id) {
-    return this.http.get(this.url + ''+id)
+    return this.http.get(this.url + '' + id)
   }
 
   public viewCollateralInvoice(id) {
-    return this.http.get(this.url + 'collateral/collateral_admin-collateral_invoice/'+id)
+    return this.http.get(this.url + 'collateral/collateral_admin-collateral_invoice/' + id)
   }
-  public viewCollateralPhotos(id){
-    return this.http.get(this.url+'collateral/collateral_admin-collateral_photos/'+id)
+  public viewCollateralPhotos(id) {
+    return this.http.get(this.url + 'collateral/collateral_admin-collateral_photos/' + id)
   }
 }
 
