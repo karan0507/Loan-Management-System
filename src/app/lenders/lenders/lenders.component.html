@@ -97,7 +97,7 @@
                                         <li nz-menu-item (click)="openLineModel(lender.id)">
                                             <span class="m-l-5">Update Line</span>
                                         </li>
-                                        <li nz-menu-item (click)="isUpdateAmountModalOpen=true">
+                                        <li nz-menu-item (click)="openAmountModal(lender.id)">
                                             <span class="m-l-5">Update Amount Received</span>
                                         </li>
                                     </ul>
@@ -221,5 +221,5 @@
 
     </nz-modal>
 
-    <app-amount-received [isUpdateAmountModalOpen]="isUpdateAmountModalOpen"></app-amount-received>
+    <app-amount-received [isUpdateAmountModalOpen]="isUpdateAmountModalOpen" [amountDetails]="amountDetails" [api_call_loader]="api_call_loader" (closeModal)="closeAmountModal($event)"></app-amount-received>
 </section>
