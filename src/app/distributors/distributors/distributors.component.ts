@@ -61,10 +61,7 @@ export class DistributorsComponent implements OnInit {
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
-
     this.unsubscribeList['branchId'] = this.global.globalBranchData.subscribe((res: any) => {
-      console.log(res);
-      
       if (res) {
         this.globalBranchData = res;
         this.getDistributorsList();

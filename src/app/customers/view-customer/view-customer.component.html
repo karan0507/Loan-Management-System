@@ -5,15 +5,15 @@
                 nzTheme="outline"></i>
             <h5 class="mb-0 align-self-center">Rohit Thakur</h5>
         </div>
-        <div class="d-flex">
+        <div class="d-flex align-items-center">
             <h5 class="mb-0 align-self-center">Mobile no:</h5><label class="ml-3 text-muted">9800099009 /
                 78999882300</label>
         </div>
-        <div class="d-flex">
+        <div class="d-flex align-items-center">
             <h5 class="mb-0 align-self-center">Email:</h5><label class="ml-3 text-muted">ghanekar84@gmail.in</label>
         </div>
-        <nz-select name="value" [(ngModel)]="currStatus" (nzFocus)="statusList = global.getStatus()" nzPlaceHolder="Choose status" nzAllowClear class="">
-            <nz-option *ngFor="let item of statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
+        <nz-select name="value" class="mb-2" [(ngModel)]="currStatus" style="min-width: 10rem;"  (nzFocus)="global.getStatus('for_customer')" (ngModelChange)="updateCustomerStatus($event)" nzPlaceHolder="Choose status" nzAllowClear>
+            <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
             </nz-option>
         </nz-select>
     </div>
@@ -626,7 +626,7 @@
         </nz-tab>
     </nz-tabset>
     <ng-template #extraTemplate>
-        <button class="px-5" nzType="primary" nz-button>Edit</button>
+        <button class="px-5" nzType="link" nzSize="small" nz-button>Edit</button>
     </ng-template>
 </nz-card>
 

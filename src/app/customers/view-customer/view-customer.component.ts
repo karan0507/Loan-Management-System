@@ -150,4 +150,8 @@ customersChartType = 'doughnut';
     this.router.navigateByUrl('/customer')
   }
 
+  updateCustomerStatus(data){
+    console.log(data);
+    
+  }
 }
