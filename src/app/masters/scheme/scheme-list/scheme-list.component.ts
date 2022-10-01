@@ -27,7 +27,7 @@ export class SchemeListComponent implements OnInit {
     'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
     // d.setMonth(d.getMonth() - 3);
   };
-  constructor(private http: HttpService, private message: NzMessageService) { }
+  constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
   //modal
   isModalOpen: boolean = false; 
   switchValue: boolean = false;
@@ -79,9 +79,9 @@ export class SchemeListComponent implements OnInit {
       data['end_date'] = end_date;
     }
 
-    if (this.filterByStatus) {
+    if (this.status) {
       data['page'] = 1
-      data['status'] = this.filterByStatus;
+      data['status'] = this.status;
     }
 
     this.http.getSchemesList(data).subscribe((res: any) => {
@@ -101,7 +101,7 @@ export class SchemeListComponent implements OnInit {
   resetFilters() {
     this.searchValue = null;
     this.dateFilterValues = null;
-    this.filterByStatus = null;
+    this.status = null;
     this.getSchemeList();
   }
 
@@ -146,7 +146,7 @@ export class SchemeListComponent implements OnInit {
   }
 
   //filter by
-  filterByStatus: any;
+  status: any;
 
   countDataList:any[];
   openCountModal(index){

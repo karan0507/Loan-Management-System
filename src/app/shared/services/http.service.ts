@@ -315,14 +315,14 @@ export class HttpService {
   }
 
   // Lenders
-  public getParentLendersList(data): Observable<any> {
+  public getParentLendersList(data?): Observable<any> {
     return this.http.get(this.url + 'lender/lender_admin-parent_list/', { params: data })
   }
-  public getChildLendersList(data): Observable<any> {
+  public getChildLendersList(data?): Observable<any> {
     return this.http.get(this.url + 'lender/lender_admin-child_list/', { params: data })
   }
   public addNewLender(formData): Observable<any> {
-    return this.http.get(this.url + 'lender/lender_admin-post/', formData)
+    return this.http.post(this.url + 'lender/lender_admin-post/', formData)
   }
   public editLender(): Observable<any> {
     return this.http.get(this.url + '')
@@ -342,8 +342,8 @@ export class HttpService {
   public getAmountList(id): Observable<any> {
     return this.http.get(this.url + 'lender/lender_admin-get_amount_received_list/'+id)
   }
-  public updateAmount(data) : Observable<any>{
-    return this.http.post((this.url + 'lender/lender_admin-add_line/'), data);
+  public updateAmount(formData) : Observable<any>{
+    return this.http.post(this.url + 'lender/lender_admin-add_amount_received_list/', formData);
   }
   public getLenderLine(id) : Observable<any>{
     return this.http.get(this.url+'lender/lender_admin-get_line/12');

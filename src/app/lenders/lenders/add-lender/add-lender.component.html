@@ -65,8 +65,7 @@
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">State</nz-form-label>
       <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="stateErrorTpl">
         <nz-select formControlName="state" nzPlaceHolder="Select State">
-          <nz-option nzValue="male" nzLabel="male"></nz-option>
-          <nz-option nzValue="female" nzLabel="female"></nz-option>
+          <nz-option *ngFor="let state of statesList" [nzValue]="state?.id" [nzLabel]="state?.name"></nz-option>
         </nz-select>
         <ng-template #stateErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please Select your State!</ng-container>
@@ -87,7 +86,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Lender Type</nz-form-label>
       <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="lenderTypeErrorTpl">
-        <nz-select formControlName="lenderType" nzPlaceHolder="Select Lender Type">
+        <nz-select formControlName="lenderType" [(ngModel)]="lenderType" (ngModelChange)="onSelectLenders()" nzPlaceHolder="Select Lender Type">
           <nz-option nzValue="Parent" nzLabel="Parent"></nz-option>
           <nz-option nzValue="Child" nzLabel="Child"></nz-option>
         </nz-select>
@@ -97,12 +96,11 @@
       </nz-form-control>
     </nz-form-item>
 
-    <nz-form-item class="col-lg-6">
+    <nz-form-item class="col-lg-6" *ngIf="lenderType=='Child'">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Select Lender</nz-form-label>
       <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="lenderErrorTpl">
         <nz-select formControlName="lender" nzPlaceHolder="Select Lender">
-          <nz-option nzValue="male" nzLabel="male"></nz-option>
-          <nz-option nzValue="female" nzLabel="female"></nz-option>
+          <nz-option *ngFor="let lender of parentLenderList" [nzValue]="lender?.id" [nzLabel]="lender?.display_name"></nz-option>
         </nz-select>
         <ng-template #lenderErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please Select Lender!</ng-container>

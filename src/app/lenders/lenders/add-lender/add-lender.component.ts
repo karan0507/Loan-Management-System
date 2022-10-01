@@ -21,6 +21,9 @@ export class AddLenderComponent implements OnInit {
 
   isEditMode: boolean;
   ngOnInit(): void {
+    // checking lender type
+    this.route.url.includes('child-lenders/')? this.lenderType='Child': this.lenderType='Parent';
+    
     this.addLenderForm = this.fb.group({
       nbfcName: ['', [Validators.required]],
       addressLine1: ['', [Validators.required]],
@@ -53,7 +56,12 @@ export class AddLenderComponent implements OnInit {
 
     this.getStates();
 
-    this.route.url.includes('/edit-branch') ? this.isEditMode = true : this.isEditMode = false;
+    this.acRoute.queryParams.subscribe((res: any) => {
+      if (res?.id) {
+        this.editId = res.id;
+        this.isEditMode = true;
+      } else this.isEditMode = false;
+    });
     this.setValuesForEdit();
   }
 
@@ -64,35 +72,27 @@ export class AddLenderComponent implements OnInit {
     console.log(this.fileList)
     this.isOkLoading = true; 
     let formData = new FormData();
-    formData.append('nbfc_name', this.addLenderForm.get('nbfcName').value);
-    formData.append('address_1', this.addLenderForm.get('addressLine1').value);
-    formData.append('address_2', this.addLenderForm.get('addressLine2').value);
-    formData.append('address_3', '');
-    formData.append('landmark', '');
-    formData.append('city', this.addLenderForm.get('city').value);
-    formData.append('state', this.addLenderForm.get('state').value);
-    formData.append('pincode', this.addLenderForm.get('pinCode').value);
+    formData.append('name', this.addLenderForm.get('nbfcName').value);
     formData.append('display_name', this.addLenderForm.get('displayName').value);
     formData.append('phone_number', this.addLenderForm.get('contactNum').value);
     formData.append('lender_personal_name', this.addLenderForm.get('personal').get('name').value);
     formData.append('lender_personal_phone_no', this.addLenderForm.get('personal').get('phoneNum').value);
     formData.append('lender_personal_email', this.addLenderForm.get('personal').get('email').value);
-    formData.append('bank_name', this.addLenderForm.get('bank').get('bankName').value);
     formData.append('account_holder_name', this.addLenderForm.get('bank').get('acHolderName').value);
+    formData.append('bank_name', this.addLenderForm.get('bank').get('bankName').value);
     formData.append('account_number', this.addLenderForm.get('bank').get('acNum').value);
     formData.append('ifsc_code', this.addLenderForm.get('bank').get('ifscCode').value);
     formData.append('branch', this.addLenderForm.get('bank').get('branch').value);
     formData.append('primary_upi', this.addLenderForm.get('bank').get('upiID').value);
     formData.append('adhar_number', this.addLenderForm.get('kyc').get('aadharNum').value);
     formData.append('pan_number', this.addLenderForm.get('kyc').get('panNum').value);
-    formData.append('total_commitment', this.addLenderForm.get('other').get('totalCommit').value);
-    formData.append('fldg', this.addLenderForm.get('other').get('fldg').value);
-    formData.append('roi_utilized', this.addLenderForm.get('other').get('roiUtilized').value);
-    formData.append('roi_unutilized', this.addLenderForm.get('other').get('roiUnUtilized').value);
-    this.fileList.forEach((file: any) => {
-      formData.append('documents', file);
-    });
-
+    formData.append('address_1', this.addLenderForm.get('addressLine1').value);
+    formData.append('address_2', this.addLenderForm.get('addressLine2').value);
+    formData.append('city', this.addLenderForm.get('city').value);
+    formData.append('state', this.addLenderForm.get('state').value);
+    formData.append('pincode', this.addLenderForm.get('pinCode').value);
+    formData.append('lender_type', this.addLenderForm.get('lenderType').value);
+    this.lenderType=='Child'?  formData.append('lender_parent', this.addLenderForm.get('lender').value):'';
     this.isEditMode ? formData.append('id', this.editId) : '';
 
     this.http.addNewLender(formData).subscribe(res => {
@@ -118,25 +118,55 @@ export class AddLenderComponent implements OnInit {
     if (!this.isEditMode) {
       return;
     }
-    this.acRoute.queryParams.subscribe((res: any) => {
-      if (res?.id) this.editId = res.id;
-    });
-    this.http.getSpecificBranch(this.editId).subscribe(res => {
+   
+    this.http.viewLenderDetails(this.editId).subscribe(res => {
       if (res?.success) {
         const data = res?.data;
-        this.addLenderForm.get('branchName').setValue(data.branch_name);
+        this.addLenderForm.get('nbfcName').setValue(data.branch_name);
         this.addLenderForm.get('addressLine1').setValue(data.address_line_1);
         this.addLenderForm.get('addressLine2').setValue(data.address_line_2);
         this.addLenderForm.get('city').setValue(data.city);
         this.addLenderForm.get('state').setValue(data.state.id);
         this.addLenderForm.get('pinCode').setValue(data.pincode);
         this.addLenderForm.get('contactNum').setValue(data.branch_contact_number);
-        this.addLenderForm.get('status').setValue(data.status);
+        this.addLenderForm.get('displayName').setValue(data.status);
+        this.addLenderForm.get('personal').get('name').setValue(data.status);
+        this.addLenderForm.get('personal').get('phoneNum').setValue(data.status);
+        this.addLenderForm.get('personal').get('email').setValue(data.status);
+        this.addLenderForm.get('bank').get('bankName').setValue(data.status);
+        this.addLenderForm.get('bank').get('acNum').setValue(data.status);
+        this.addLenderForm.get('bank').get('acHolderName').setValue(data.status);
+        this.addLenderForm.get('bank').get('ifscCode').setValue(data.status);
+        this.addLenderForm.get('bank').get('branch').setValue(data.status);
+        this.addLenderForm.get('bank').get('upiID').setValue(data.status);
+        this.addLenderForm.get('kyc').get('aadharNum').setValue(data.status);
+        this.addLenderForm.get('kyc').get('panNum').setValue(data.status);
         this.addLenderForm.get('branchCode').setValue(data.branch_code);
       } else {
         this.message.error(res?.message);
       }
     });
+  }
+
+  //get parent lender
+  parentLenderList:any[];
+  lenderType:string;
+  onSelectLenders(){
+    if(this.lenderType=='Parent'){
+      this.addLenderForm.get('lender').clearValidators();
+      this.addLenderForm.get('lender').updateValueAndValidity();
+      this.parentLenderList=null;
+      return;
+    }
+    this.addLenderForm.get('lender').setValidators([Validators.required]);
+    this.addLenderForm.get('lender').updateValueAndValidity();
+    this.http.getParentLendersList().subscribe(res=>{
+      if (res?.success) {
+        this.parentLenderList = res?.data?.results;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
   }
 
   statesList: any[];
