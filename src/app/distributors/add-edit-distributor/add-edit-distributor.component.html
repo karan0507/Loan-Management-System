@@ -7,7 +7,7 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class="text-left" nzRequired nzFor="name">Firm
                             Name</nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please input your firm name!">
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your firm name">
                             <input type="text" nz-input formControlName="firm_name" placeholder="Enter Firm Name" />
                         </nz-form-control>
                     </nz-form-item>
@@ -16,7 +16,8 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class="text-left">Firm Code</nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please input your firm code!">
-                            <input type="text" nz-input formControlName="firm_code" placeholder="You dont have firm code"  [disabled]="true" />
+                            <input type="text" nz-input formControlName="firm_code"
+                                placeholder="You dont have firm code" [disabled]="true" />
                         </nz-form-control>
                     </nz-form-item>
                 </div>
@@ -25,7 +26,7 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Firm Type
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please input your firm name!">
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your firm type">
                             <!-- (nzFocus)="" (keyup)="" -->
                             <nz-select class="w-100" nzPlaceHolder="Select Firm Type" formControlName="firm_type"
                                 nzShowSearch nzAllowClear (nzFocus)="getFirmType()">
@@ -40,7 +41,7 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Branch
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please select your branch!">
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please select your branch">
                             <nz-select formControlName="branchId" (nzFocus)="getBranches()" class="w-100"
                                 nzPlaceHolder="Select Branch">
                                 <nz-option *ngFor="let option of branchList;" [nzLabel]="option.branch_name"
@@ -55,7 +56,7 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Address Line 1
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your  Address Line 1!">
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your  Address Line 1">
                             <nz-input-group>
                                 <input type="text" nz-input formControlName="address_line_1"
                                     placeholder="Enter Address Line 1" />
@@ -68,7 +69,7 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Address Line 2
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your  Address Line 2!">
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your  Address Line 2">
                             <nz-input-group>
                                 <input type="text" nz-input formControlName="address_line_2"
                                     placeholder="Enter Address Line 2" />
@@ -81,7 +82,7 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>City
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your city!">
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your city">
                             <input type="text" nz-input formControlName="city" placeholder="Enter City" />
                         </nz-form-control>
                     </nz-form-item>
@@ -91,7 +92,7 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>State
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please select your state!">
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please select your state">
                             <nz-select class="w-100" nzPlaceHolder="Select State" formControlName="state" nzShowSearch
                                 nzAllowClear (nzFocus)="getStates()">
                                 <nz-option *ngFor="let item of states" [nzValue]="item?.id" [nzLabel]="item?.name">
@@ -105,7 +106,7 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Pincode
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your pincode!">
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your pincode">
                             <nz-input-group>
                                 <input type="text" nz-input formControlName="pincode" placeholder="Enter pincode" />
                             </nz-input-group>
@@ -117,7 +118,7 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>License Number
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your pincode!">
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your license number">
                             <nz-input-group>
                                 <input type="text" nz-input formControlName="license" placeholder="Enter pincode" />
                             </nz-input-group>
@@ -129,18 +130,26 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>License Copy
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your pincode!">
-                            <button nz-button nzType="link" nzShape="round"><span nz-icon nzType="upload"
-                                    class="mr-2"></span>Upload File</button>
+                        <nz-form-control [nzSpan]="14">
+                            <div class="d-flex justify-content-between">
+                                <nz-upload [nzAccept]="'.pdf, .img, .jpeg, .png, .jpg'"
+                                    [nzBeforeUpload]="beforeUploadName" [nzMultiple]="false" [(nzFileList)]="fileList">
+                                    <button nz-button nzType="link" nzShape="round"><span nz-icon nzType="upload"
+                                            class="mr-2"></span>Upload File</button>
+                                </nz-upload>
+                                <!-- <label class="align-self-center" nz-tooltip [nzTooltipTitle]="_currentFileName"
+                                    *ngIf="_currentFileName" for="">{{_currentFileName?.length >= 16 ? (_currentFileName
+                                    | slice:'0:16') : _currentFileName }}</label> -->
+                            </div>
                         </nz-form-control>
                     </nz-form-item>
                 </div>
 
-                <div class="col-md-6">
+                <!-- <div class="col-md-6">
                     <span class=" mr-3">Inactive</span>
                     <nz-switch formControlName="switch"></nz-switch>
                     <span class=" ml-3">Active</span>
-                </div>
+                </div> -->
             </div>
             <nz-divider></nz-divider>
             <!-- <h5 class="font-weight-bold">Contact Details</h5> -->
@@ -172,7 +181,7 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class="text-left" nzRequired>Acc Holder Name
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check Acc holders name!">
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check Acc holders name">
                             <nz-input-group>
                                 <input type="text" nz-input formControlName="acc_name"
                                     placeholder="Enter Acc holder name" />
@@ -184,7 +193,7 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class="text-left" nzRequired>Bank Name
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your bank name!">
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your bank name">
                             <nz-input-group>
                                 <input type="text" nz-input formControlName="bank_name" placeholder="Enter Bank Name" />
                             </nz-input-group>
@@ -195,7 +204,7 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class="text-left" nzRequired>IFSC Code
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your IFSC Code!">
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your IFSC Code">
                             <nz-input-group>
                                 <input type="text" nz-input formControlName="ifsc_code" placeholder="Enter IFSC Code" />
                             </nz-input-group>
@@ -206,7 +215,7 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class="text-left" nzRequired>A/C Number
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your A/C number!">
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your A/C number">
                             <nz-input-group>
                                 <input type="text" nz-input formControlName="ac_number"
                                     placeholder="Enter A/C number" />
@@ -219,7 +228,7 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Branch
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your branch!">
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your branch">
                             <nz-input-group>
                                 <input type="text" nz-input formControlName="branch" placeholder="Enter branch name" />
                             </nz-input-group>
@@ -230,14 +239,19 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Upload Cheque
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your pincode!">
-                            <button nz-button nzType="link" nzShape="round"><span nz-icon nzType="upload"
-                                    class="mr-2"></span>Upload</button>
+                        <nz-form-control [nzSpan]="14">
+                            <nz-upload [nzAccept]="'.pdf, .img, .jpeg, .png, .jpg'" [nzBeforeUpload]="beforeUpload"
+                                [nzMultiple]="false" [(nzFileList)]="fileListSecond">
+                                <button nz-button nzType="link" nzShape="round"><span nz-icon nzType="upload"
+                                        class="mr-2"></span>Upload File</button>
+                            </nz-upload>
+
                         </nz-form-control>
                     </nz-form-item>
                 </div>
                 <div class="col-md-6">
-                    <button nz-button class="text-primary font-weight-semibold" nzType="default" nzGhost>+ Add New Bank Acc</button>
+                    <button nz-button class="text-primary font-weight-semibold" nzType="default" nzGhost>+ Add New Bank
+                        Acc</button>
                 </div>
             </div>
 
@@ -248,7 +262,7 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Daily Credit Limit
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your branch!">
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your branch">
                             <nz-input-group>
                                 <input type="text" nz-input formControlName="branch" placeholder="Enter branch name" />
                             </nz-input-group>
@@ -257,11 +271,12 @@
                 </div>
                 <div class="col-md-6">
                     <nz-form-item>
-                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>No of Disbursement/Day 
+                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>No of Disbursement/Day
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your branch!">
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your branch">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="no_disbursement" placeholder="Enter branch name" />
+                                <input type="text" nz-input formControlName="no_disbursement"
+                                    placeholder="Enter branch name" />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -272,7 +287,8 @@
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please check your branch!">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="overall_credit" placeholder="Enter branch name" />
+                                <input type="text" nz-input formControlName="overall_credit"
+                                    placeholder="Enter branch name" />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -281,7 +297,7 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Max Approval Limit
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your branch!">
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your branch">
                             <nz-input-group>
                                 <input type="text" nz-input formControlName="branch" placeholder="Enter branch name" />
                             </nz-input-group>
@@ -292,11 +308,82 @@
 
         </form>
 
-        <nz-divider></nz-divider>
-            <h5 class="font-weight-bold">Firm Documents</h5>
-            <button nz-button class="text-primary font-weight-semibold" nzType="default" nzGhost>+ Add Document</button>
-        <!-- <div class="d-flex justify-content-md-end">
-           
+
+        <section *ngIf="isEdit">
+            <h5 class="font-weight-bold">KYC Documents</h5>
+
+            <section *ngIf="finalDocMaster ; else noDocumentMasterAvailable">
+                <div class="row my-3">
+                    <div *ngFor="let item of finalDocMaster" class="col-md-4 my-5">
+                        <div class="d-flex justify-space-around align-items-center">
+                            <label class="font-weight-semibold  mr-5">{{item?.document_master_name ?
+                                item?.document_master_name + ' :' : 'Document Name' + ' :'}} <span
+                                    class="text-muted font-size-12 font-weight-normal">({{item?.document_status
+                                    ? item?.document_status :
+                                    'Status'}})</span></label>
+
+                            <div class="d-flex align-items-center mr-3">
+                                <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document"
+                                    *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file"
+                                    (click)="_currDocumentData = item; isModalVisible = true; modalAction = 'view';">
+                                    <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a>
+                                <a class="text-primary mr-3"
+                                    *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file"
+                                    (click)="_currDocumentData = item; _currDocumentData['distributor_user']=currentDistributorID ;_currDocumentData['distributor_firm']=distributorForm.get('firm_type').value; isModalVisible = true; modalAction = 'verify';"
+                                    nz-tooltip nzTooltipTitle="Verify Document">
+                                    <i nz-icon nzType="check-circle" nzTheme="outline"></i></a>
+                                <a class="text-primary mr-3"
+                                    *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file"
+                                    (click)="_currDocumentData = item; isModalVisible = true; modalAction = 'download';"
+                                    nz-tooltip nzTooltipTitle="Download Document">
+                                    <i nz-icon nzType="download" nzTheme="outline"></i></a>
+                                <a class="text-primary mr-3"
+                                    (click)="_currDocumentData = item;_currDocumentData['distributor_user']=currentDistributorID ;_currDocumentData['distributor_firm']=distributorForm.get('firm_type').value ; isModalVisible = true; modalAction = 'upload';"
+                                    nz-tooltip nzTooltipTitle="Upload Document">
+                                    <i nz-icon nzType="upload" nzTheme="outline"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <ng-template #noDocumentMasterAvailable>
+                <label class="d-flex font-weight-semibold text-primary">No Documents Available</label>
+            </ng-template>
+
+
+
+        </section>
+
+        <!-- <nz-divider></nz-divider>
+        <h5 class="font-weight-bold">Firm Documents</h5>
+        <div class="row">
+            <div *ngFor="let item of finalDocMaster" class="col-md-4 my-5">
+                <div class="d-flex justify-content-between align-items-center">
+                    <label class="font-weight-semibold  mr-5">{{item?.document_master_name ?
+                        item?.document_master_name : 'Document Name'}} <span
+                            class="text-muted font-size-14 font-weight-normal ml-3">{{item?.document_master_status ?
+                            item?.document_master_status :
+                            'Status'}}</span></label>
+
+                    <div class="d-flex align-items-center">
+                        <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document" *ngIf="item?.isUpload"
+                            (click)="_currDocumentData = item; isModalVisible = true; modalAction = 'view';">
+                            <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a>
+                        <a class="text-primary mr-3" *ngIf="item?.isUpload"
+                            (click)="_currDocumentData = item; isModalVisible = true; modalAction = 'verify';"
+                            nz-tooltip nzTooltipTitle="Verify Document">
+                            <i nz-icon nzType="check-circle" nzTheme="outline"></i></a>
+                        <a class="text-primary mr-3" *ngIf="item?.isUpload"
+                            (click)="_currDocumentData = item; isModalVisible = true; modalAction = 'download';"
+                            nz-tooltip nzTooltipTitle="Download Document">
+                            <i nz-icon nzType="download" nzTheme="outline"></i></a>
+                        <a class="text-primary mr-3"
+                            (click)="_currDocumentData = item; isModalVisible = true; modalAction = 'upload';"
+                            nz-tooltip nzTooltipTitle="Upload Document">
+                            <i nz-icon nzType="upload" nzTheme="outline"></i></a>
+                    </div>
+                </div>
+            </div>
         </div> -->
     </nz-card>
     <div class="total-section text-center">
@@ -308,3 +395,44 @@
         </div>
     </div>
 </main>
+
+
+<!-- <section>
+    <nz-modal [(nzVisible)]="showModal" [nzTitle]="modalTitle" [nzClosable]="true" [nzFooter]="footerModal">
+        <nz-upload [nzAccept]="'.pdf, .img, .jpeg, .png, .jpg'" nzType="drag"
+        [nzBeforeUpload]="beforeUpload" [nzMultiple]="false" [(nzFileList)]="fileListSecond">
+        <p class="ant-upload-text">Drag and Drop file here</p>
+        <p class="ant-upload-text">or</p>
+        <button class="mt-md-2" nz-button nzType="primary">{{fileListSecond[0] ? 'Re-Upload' :
+            'Upload'}} </button>
+        </nz-upload>
+    </nz-modal>
+    <ng-template #modalTitle>
+        <label *ngIf="action == 'view'" class="font-weight-semibold">View {{_currDocumentData?.document_master_name }}
+            Document </label>
+        <label *ngIf="action == 'verify'" class="font-weight-semibold">Verify {{_currDocumentData?.document_master_name
+            }} Document </label>
+        <label *ngIf="action == 'upload'" class="font-weight-semibold">Upload {{_currDocumentData?.document_master_name
+            }} Document </label>
+    </ng-template>
+    <ng-template #footerModal>
+        <button (click)="showModal = false;" nz-button nzType="primary">Save</button>
+    </ng-template>
+</section> -->
+
+<!-- <nz-upload nzListType="picture" nzType="drag" [nzAccept]="'.pdf, .img, .jpeg, .png, .jpg'"
+    [nzBeforeUpload]="beforeUploadName" [nzMultiple]="false" [(nzFileList)]="fileList">
+    <p class="ant-upload-text">Drag and Drop file here</p>
+    <p class="ant-upload-text">or</p>
+    <button class="mt-md-4" nz-button nzType="primary">Upload</button>
+</nz-upload> -->
+<section *ngIf="isModalVisible">
+    <app-common-actions *ngIf="modalAction == 'view'" [isModalOpen]="isModalVisible" [action]="modalAction"
+        [_currDocumentData]="_currDocumentData"></app-common-actions>
+    <app-common-actions *ngIf="modalAction == 'verify'" [isModalOpen]="isModalVisible" [action]="modalAction"
+        [_currDocumentData]="_currDocumentData"></app-common-actions>
+    <app-common-actions *ngIf="modalAction == 'upload'" [isModalOpen]="isModalVisible" [action]="modalAction"
+        [_currDocumentData]="_currDocumentData"
+        (close)="modalAction = null;_currDocumentData = null; isModalVisible = false; getDistributorsDetaisl()">
+    </app-common-actions>
+</section>

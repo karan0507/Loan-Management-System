@@ -23,11 +23,10 @@
                 <nz-range-picker style="min-width: 10rem;" [(ngModel)]="globalDateRangeFilterData"
                     [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" (ngModelChange)="getDistributorsList()"
                     [(ngModel)]="globalDateRangeFilterData" class="mb-xl-0 mb-2 me-2"></nz-range-picker>
-                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="status" nzAllowClear
-                    (ngModelChange)="getDistributorsList()" nzPlaceHolder="Filter By Status">
-                    <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
-                    <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
-                </nz-select>
+                    <nz-select name="value" class="mb-2" [(ngModel)]="status" style="min-width: 10rem;"  (nzFocus)="global.getStatus('for_distributor')" (ngModelChange)="getDistributorsList()" nzPlaceHolder="Choose status" nzAllowClear>
+                        <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
+                        </nz-option>
+                    </nz-select>
             </div>
         </div>
         <!-- [nzScroll]="{ x: '2200px', y: '45vh' }"  -->
@@ -125,11 +124,11 @@
                                         <!-- <li nz-menu-item>
                                     <span class="m-l-5">Active</span>
                                 </li> -->
-                                        <li nz-menu-item (click)="isModalOpen = true; isAuthorizeUser = true">
+                                        <!-- <li nz-menu-item (click)="isModalOpen = true; isAuthorizeUser = true">
                                             <span class="font-size-12 mr-2">Inactive</span>
                                             <nz-switch [(ngModel)]="switchValue"></nz-switch>
                                             <span class="font-size-12 ml-2">Active</span>
-                                        </li>
+                                        </li> -->
                                         <!-- <li nz-menu-item>
                                             <span class="m-l-5">Assign Bar Code - List</span>
                                         </li> -->

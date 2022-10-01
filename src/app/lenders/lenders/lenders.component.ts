@@ -38,7 +38,9 @@ customRanges = {
   // loader
   api_call_loader = {
     'listLoader': false,
-    'button': false
+    'button': false,
+    'amount': false,
+    'line': false
   }
 
   //  Table attributes
@@ -177,13 +179,10 @@ customRanges = {
        for(let element of this.LineData){
            total=total+element.amount;
        }
-      //  console.log(this.totalLineValue);
-      console.log(total);
       this.totalLineValue=total;
        this.isUpdateLineModalOpen=true;
     })
-    // this.isUpdateLineModalOpen=true;
-    console.log(id);
+
   }
   
   onUpdateLineModal(){
@@ -194,7 +193,6 @@ customRanges = {
     formData.append('amount', this.updateLineForm.get('updateLineNewAmount').value);
     formData.append('commitment_date',this.formatDate(this.updateLineForm.get('updateLineDate').value));
     formData.append('remarks',this.updateLineForm.get('updateLineRemarks').value);
-    console.log(formData);
      this.http.updateLenderLine(formData).subscribe((res)=>{
         if(res?.success){
         this.message.success(res?.message);
@@ -205,6 +203,26 @@ customRanges = {
           this.api_call_loader['button']=false;
         }
     },)
+  }
+
+  amountDetails:any;
+  openAmountModal(id){
+    this.isUpdateAmountModalOpen=true;
+    this.api_call_loader['amount'] = true;
+    this.http.getAmountList(12).subscribe(res=>{
+      if(res?.success){
+        this.amountDetails=res?.data;
+        this.api_call_loader['amount'] = false;
+      }
+      else{
+        this.api_call_loader['amount'] = false;
+        this.message.error(res?.message);
+      }
+    })
+  }
+
+  closeAmountModal(data){
+    this.isUpdateAmountModalOpen= data['modal'];
   }
   //date filter
   dateFilterValues: any;

@@ -18,6 +18,8 @@ import { ViewEmployeeComponent } from './employees/view-employee/view-employee.c
 import { ViewBranchComponent } from './branches/view-branch/view-branch.component';
 import { ViewVaultComponent } from './vaults/view-vault/view-vault.component';
 import { ViewSchemeComponent } from './scheme/view-scheme/view-scheme.component';
+import { Ng2SearchPipeModule } from 'ng2-search-filter';
+import { SharedModule } from '../shared/shared.module';
 
 
 @NgModule({
@@ -27,7 +29,8 @@ import { ViewSchemeComponent } from './scheme/view-scheme/view-scheme.component'
     MastersRoutingModule,
     ReactiveFormsModule,
     FormsModule,
-    DemoNgZorroAntdModule
+    DemoNgZorroAntdModule,
+    SharedModule  
   ] 
 })
 export class MastersModule { }

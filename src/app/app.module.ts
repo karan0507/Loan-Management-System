@@ -22,7 +22,7 @@ import { NgxPermissionsModule } from 'ngx-permissions';
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { CutomHttpInterceptor } from './shared/services/cutom-http.interceptor';
 import { AgmCoreModule } from '@agm/core';
-import { NzModalService } from 'ng-zorro-antd/modal';
+import { Ng2SearchPipeModule } from 'ng2-search-filter';
 
 registerLocaleData(en);
 
@@ -41,6 +41,7 @@ registerLocaleData(en);
         SharedModule,
         NgChartjsModule,
         DemoNgZorroAntdModule,
+        Ng2SearchPipeModule,
         NgxPermissionsModule.forRoot(),
         AgmCoreModule.forRoot({
             apiKey: '',

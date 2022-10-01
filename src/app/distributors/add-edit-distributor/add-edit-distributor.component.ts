@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
+import { NzUploadFile } from 'ng-zorro-antd/upload';
 import { HttpService } from 'src/app/shared/services/http.service';
 
 @Component({
@@ -10,6 +11,18 @@ import { HttpService } from 'src/app/shared/services/http.service';
   styleUrls: ['./add-edit-distributor.component.css']
 })
 export class AddEditDistributorComponent implements OnInit {
+// Document Vars
+finalDocMaster : any = [];
+_currDocumentData : any 
+isModalVisible : boolean = false;
+modalAction : any
+showModal : boolean = false
+// Internal docs:
+fileList: any = [];
+fileListSecond: any = []
+_currentFileName
+_currentFileName2
+
   distributorForm: FormGroup
   firmType: []
   loadBtn: boolean = false;
@@ -58,7 +71,7 @@ export class AddEditDistributorComponent implements OnInit {
       max_appr_limit: [null],
       no_disbursement: [null],
       overall_credit: [null],
-      switch: [false, [Validators.required]]
+      // switch: [false, [Validators.required]]
     })
   }
 
@@ -122,8 +135,9 @@ export class AddEditDistributorComponent implements OnInit {
     this.getBranches()
     this.http.getDistributorsDetails(this.currentDistributorID).subscribe((res: any) => {
       if (res?.success) {
+        this.distributorForm.markAllAsTouched()
         this.currentDistributorDetials = res?.data
-        console.log(this.currentDistributorDetials);
+        this.finalDocMaster = this.currentDistributorDetials?.documents
         this.distributorForm.get('firm_code').patchValue(this.currentDistributorDetials.firm_code ? this.currentDistributorDetials.firm_code : '')
         this.distributorForm.get('firm_name').patchValue(this.currentDistributorDetials.firm_name ? this.currentDistributorDetials.firm_name : '')
         this.distributorForm.get('firm_type').patchValue(this.currentDistributorDetials?.firm_type ? this.currentDistributorDetials?.firm_type : '')
@@ -159,4 +173,32 @@ export class AddEditDistributorComponent implements OnInit {
       }
     })
   }
+
+  beforeUploadName = (file: NzUploadFile): boolean => {
+
+    if (!((file?.type == 'pdf') || (file?.type == 'application/pdf') || (file?.type == 'img') || (file?.type == 'jpeg') || (file?.type == 'png') || (file?.type == 'jpg') || (file?.type == 'image/png'))) {
+      this.fileList = [];
+      this._currentFileName = null;
+      this.message.error('Please check the file type')
+      return false
+    }
+    this.fileList = [];
+    this.fileList = this.fileList.concat(file);
+    this._currentFileName = file;
+    return false;
+  };
+
+  beforeUpload = (file: NzUploadFile): boolean => {
+    if (!((file?.type == 'pdf') || (file?.type == 'application/pdf') || (file?.type == 'img') || (file?.type == 'jpeg') || (file?.type == 'png') || (file?.type == 'jpg') || (file?.type == 'image/png'))) {
+      this.fileListSecond = [];
+      this._currentFileName2 = null;
+      this.message.error('Please check the file type')
+      return false
+    }
+    this.fileListSecond = [];
+    this.fileListSecond = this.fileListSecond.concat(file);
+    this._currentFileName2 = file;
+    // this.generateBase64View(file)
+    return false;
+  };
 }

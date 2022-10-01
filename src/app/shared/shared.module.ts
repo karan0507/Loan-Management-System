@@ -12,6 +12,7 @@ import { DemoNgZorroAntdModule } from '../ng-zorro-antd.module';
 import { NzFormModule } from 'ng-zorro-antd/form';
 import { NzBadgeModule } from 'ng-zorro-antd/badge';
 import { NzModalService } from 'ng-zorro-antd/modal';
+import { FilterPipe } from './pipes/filter.pipe';
 
 @NgModule({
     exports: [
@@ -22,7 +23,8 @@ import { NzModalService } from 'ng-zorro-antd/modal';
         NzIconModule,
         PerfectScrollbarModule,
         SearchPipe,
-        DemoNgZorroAntdModule
+        DemoNgZorroAntdModule,
+        FilterPipe
     ],
     imports: [
         RouterModule,
@@ -38,7 +40,8 @@ import { NzModalService } from 'ng-zorro-antd/modal';
         // DemoNgZorroAntdModule
     ],
     declarations: [
-        SearchPipe
+        SearchPipe,
+        FilterPipe
     ],
     providers: [
         ThemeConstantService

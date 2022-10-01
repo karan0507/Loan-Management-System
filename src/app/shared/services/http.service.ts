@@ -130,6 +130,11 @@ export class HttpService {
     return this.http.put(this.url + 'internal-admin/upload-internal-admin-distributor-agreement/', data)
   }
 
+  public uploadDistributorKycDocuments(data?) {
+    return this.http.post(this.url + 'internal-admin/upload-internal-admin-distributor-kyc-doc/', data)
+  }
+  
+
   // Customers API's
   public getCustomersList(data?) {
     return this.http.get(this.url + 'customer/customer_admin-list/', { params: data })
@@ -269,6 +274,11 @@ export class HttpService {
   public getSchemesList(data): Observable<any> {
     return this.http.get(this.url + 'loan_scheme/loan_admin-scheme_list/', { params: data })
   }
+  
+  public getStatusForActions(data): Observable<any> {
+    return this.http.get(this.url + 'platform_central/get-status/', { params: data })
+  }
+
   public getSpecificScheme(id): Observable<any> {
     return this.http.get(this.url + 'loan/master-loan-scheme-admin-get-detail/' + id)
   }
@@ -332,7 +342,9 @@ export class HttpService {
   public getAmountList(id): Observable<any> {
     return this.http.get(this.url + 'lender/lender_admin-get_amount_received_list/'+id)
   }
-
+  public updateAmount(data) : Observable<any>{
+    return this.http.post((this.url + 'lender/lender_admin-add_line/'), data);
+  }
   public getLenderLine(id) : Observable<any>{
     return this.http.get(this.url+'lender/lender_admin-get_line/12');
   }

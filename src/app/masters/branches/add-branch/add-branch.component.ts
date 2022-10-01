@@ -127,25 +127,19 @@ export class AddBranchComponent implements OnInit {
   }
 
   onDownloadSampleFile() {
-    const generateloader = this.message.loading('Generating File..', { nzDuration: 0 }).messageId;
+    const downloadloader = this.message.loading('Downloading File..', { nzDuration: 0 }).messageId;
     this.http.downloadSampleFile().subscribe(data => {
-      saveAs(data, `Sample_file.xlsx`);
-      const generateloader = this.message.loading('Generating File..', { nzDuration: 0 }).messageId;
-      this.message.remove(generateloader);
+        saveAs(data, `Sample_file.xlsx`);
+        this.message.remove(downloadloader);
     })
   }
 
   onExportPincodes() {
     const generateloader = this.message.loading('Generating File..', { nzDuration: 0 }).messageId;
     this.http.exportPincodes(this.editId).subscribe(data => {
-      if (data?.success) {
-        saveAs(data, `Pincode_exported.xlsx`)
-        this.message.remove(generateloader);
-      } else {
-        this.message.remove(generateloader);
-        this.message.error(data?.message);
-      }
-     
+      saveAs(data, `Pincode_exported.xlsx`)
+      this.message.remove(generateloader);
+
     })
   }
 
@@ -157,12 +151,12 @@ export class AddBranchComponent implements OnInit {
     const formData: FormData = new FormData();
     formData.append('file', this.fileToUpload, this.fileToUpload.name);
     formData.append('branch_id', this.editId);
-    this.http.validatePincodesFile(formData).subscribe(res=>{
+    this.http.validatePincodesFile(formData).subscribe(res => {
       if (res?.success) {
         this.message.remove(verifyloader);
         this.message.success(res?.message);
         const uploadFile = this.message.loading('Uploading File..', { nzDuration: 0 }).messageId;
-        this.http.uploadPincodesFile(formData).subscribe(res=>{
+        this.http.uploadPincodesFile(formData).subscribe(res => {
           if (res?.success) {
             this.message.remove(uploadFile);
             this.message.success(res?.message);
