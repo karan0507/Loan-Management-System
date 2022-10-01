@@ -101,9 +101,9 @@ customRanges = {
       data['end_date'] = end_date;
     }
 
-    if (this.filterByStatus) {
+    if (this.status) {
       data['page'] = 1
-      data['status'] = this.filterByStatus;
+      data['status'] = this.status;
     }
     if (this.lenderId) {
       data['page'] = 1
@@ -127,7 +127,7 @@ customRanges = {
   resetFilters() {
     this.searchValue = null;
     this.dateFilterValues = null;
-    this.filterByStatus = null;
+    this.status = null;
     this.lenderId= null;
     this.getVaultsList();
   }
@@ -204,7 +204,7 @@ customRanges = {
   }
 
   //filter by
-  filterByStatus: any;
+  status: any;
 
   //getLenders
   lendersList: any[] = [];

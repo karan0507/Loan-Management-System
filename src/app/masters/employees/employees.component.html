@@ -35,10 +35,9 @@
                     <nz-option *ngFor="let item of deisgnationList" [nzValue]="item.id" [nzLabel]="item.name">
                     </nz-option>
                 </nz-select>
-                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="status" nzAllowClear
-                    (ngModelChange)="getEmployeeList()" nzPlaceHolder="Filter By Status">
-                    <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
-                    <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
+                <nz-select name="value" class="mb-xl-0 mb-2" [(ngModel)]="status" style="min-width: 10rem;"  (nzFocus)="global.getStatus('for_employee')" (ngModelChange)="getEmployeeList()" nzPlaceHolder="Choose status" nzAllowClear>
+                    <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
+                    </nz-option>
                 </nz-select>
             </div>
         </div>

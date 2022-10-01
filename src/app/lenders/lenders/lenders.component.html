@@ -22,10 +22,9 @@
                 <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [nzDisabledDate]="disabledDate"
                     [nzRanges]="customRanges" [(ngModel)]="dateFilterValues" (ngModelChange)="getLendersList()">
                 </nz-range-picker>
-                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByValue"
-                    (ngModelChange)="getLendersList()" nzAllowClear nzPlaceHolder="Filter By ">
-                    <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
-                    <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
+                <nz-select name="value" class="mb-xl-0 mb-2" [(ngModel)]="status" style="min-width: 10rem;"  (nzFocus)="global.getStatus('for_lender')" (ngModelChange)="getLendersList()" nzPlaceHolder="Choose status" nzAllowClear>
+                    <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
+                    </nz-option>
                 </nz-select>
             </div>
         </div>
@@ -157,21 +156,6 @@
                         <td>{{data?.commitment_date}}</td>
                         <td>{{data?.amount}}</td>
                     </tr>
-                    <!-- <tr>
-                        <td nzWidth="5rem">2</td>
-                        <td>12/4/21</td>
-                        <td>₹ 50,000</td>
-                    </tr>
-                    <tr>
-                        <td nzWidth="5rem">3</td>
-                        <td>12/4/21</td>
-                        <td>₹ 50,000</td>
-                    </tr>
-                    <tr>
-                        <td nzWidth="5rem">4</td>
-                        <td>12/4/21</td>
-                        <td>₹ 50,000</td>
-                    </tr>--> 
                      <tr>
                         <td nzWidth="5rem"></td>
                         <td>Total</td>

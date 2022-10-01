@@ -83,9 +83,9 @@ export class BranchesComponent implements OnInit {
       data['end_date'] = end_date;
     }
 
-    if (this.filterByValue) {
+    if (this.status) {
       data['page'] = 1
-      data['status'] = this.filterByValue;
+      data['status'] = this.status;
     }
 
     this.http.getBranchList(data).subscribe((res: any) => {
@@ -104,7 +104,7 @@ export class BranchesComponent implements OnInit {
   resetFilters() {
     this.searchValue = null;
     this.dateFilterValues = null;
-    this.filterByValue = null;
+    this.status = null;
     this.getBranchList();
   }
 
@@ -180,7 +180,7 @@ export class BranchesComponent implements OnInit {
   }
 
   //filter by
-  filterByValue:any;
+  status:any;
 
   countModalTitle:string;
   isPincodeModal:boolean;

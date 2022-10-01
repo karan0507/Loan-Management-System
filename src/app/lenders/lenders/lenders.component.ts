@@ -89,9 +89,9 @@ customRanges = {
       data['end_date'] = end_date;
     }
 
-    if (this.filterByValue) {
+    if (this.status) {
       data['page'] = 1
-      data['status'] = this.filterByValue;
+      data['status'] = this.status;
     }
 
     this.http.getChildLendersList(data).subscribe((res: any) => {
@@ -110,7 +110,7 @@ customRanges = {
   resetFilters() {
     this.searchValue = null;
     this.dateFilterValues = null;
-    this.filterByValue = null;
+    this.status = null;
     this.getLendersList();
   }
 
@@ -219,6 +219,6 @@ customRanges = {
   }
 
   //filter by
-  filterByValue: any;
+  status: any;
 
 }
