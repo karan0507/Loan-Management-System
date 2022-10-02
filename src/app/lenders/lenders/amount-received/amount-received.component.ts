@@ -1,5 +1,9 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
+import { Output, EventEmitter } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { NzMessageService } from 'ng-zorro-antd/message';
 
 @Component({
   selector: 'app-amount-received',
@@ -9,14 +13,69 @@ import { HttpService } from 'src/app/shared/services/http.service';
 export class AmountReceivedComponent implements OnInit {
 
   @Input() isUpdateAmountModalOpen:boolean;
-  constructor(private http:HttpService) { }
+  @Input() amountDetails:any;
+  @Input() api_call_loader:any;
+  @Output() closeModal= new EventEmitter<any>();
+  @Output() addAmount= new EventEmitter<any>();
+  constructor(private http:HttpService, public global: GlobalServicesService, private message: NzMessageService, private fb: FormBuilder) { }
 
+  addAmountForm:FormGroup;
+  amountText:any;
   ngOnInit(): void {
+    this.addAmountForm = this.fb.group({
+      date: ['', [Validators.required]],
+      amount: ['', [Validators.required]],
+      transactionNum: ['', [Validators.required]],
+      remark: ['', [Validators.required]],
+    })
   }
 
-  getAmountList(){
-    // this.http.getAmountList(){
-
-    // }
+  onCancel(){
+    this.addAmountForm.reset();
+    let data= {
+      modal: false,
+    }
+    this.closeModal.emit(data);
   }
+
+  isOkLoading: boolean = false;
+  handleOk(id): void {
+    this.isOkLoading = true;
+    let formData = new FormData();
+    formData.append('received_date', this.formatDate(this.addAmountForm.get('date').value));
+    formData.append('amount', this.addAmountForm.get('amount').value);
+    formData.append('remarks', this.addAmountForm.get('remark').value);
+    formData.append('transaction_number', this.addAmountForm.get('transactionNum').value);
+    formData.append('lender_id', id);
+
+    this.http.updateAmount(formData).subscribe(res=>{
+      if(res?.success){
+        this.isOkLoading=false;
+        this.addAmount.emit();
+        this.addAmountForm.reset();
+        this.message.success(res?.message);
+      }
+      else{
+        this.isOkLoading=false;
+        this.api_call_loader['amount'] = false;
+        this.message.error(res?.message);
+      }
+    })
+  }
+
+  
+  formatDate(date) {
+    var d = new Date(date),
+      month = '' + (d.getMonth() + 1),
+      day = '' + d.getDate(),
+      year = d.getFullYear();
+
+    if (month.length < 2)
+      month = '0' + month;
+    if (day.length < 2)
+      day = '0' + day;
+
+    return [year, month, day].join('-');
+  }
+
 }

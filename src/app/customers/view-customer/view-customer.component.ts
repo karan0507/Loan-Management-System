@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
+import { HttpService } from 'src/app/shared/services/http.service';
 import { ThemeConstantService } from 'src/app/shared/services/theme-constant.service';
 
 @Component({
@@ -8,6 +10,8 @@ import { ThemeConstantService } from 'src/app/shared/services/theme-constant.ser
   styleUrls: ['./view-customer.component.css']
 })
 export class ViewCustomerComponent implements OnInit {
+statusList:any = []
+currStatus : any;
 // Chart Data Sets For Dummy 
 themeColors = this.colorConfig.get().colors;
 gray = this.themeColors.limeLight;
@@ -40,7 +44,7 @@ dummyDataColors: Array<any> = [{
 }];
 customersChartType = 'doughnut';
 
-  constructor(private router: Router, public colorConfig : ThemeConstantService) { }
+  constructor(private router: Router, public colorConfig : ThemeConstantService, public global : GlobalServicesService, public http: HttpService) { }
  
   authorizedUserData: any = [
     {

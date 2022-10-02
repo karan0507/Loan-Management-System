@@ -12,14 +12,8 @@
         <div class="d-flex">
             <h5 class="mb-0 align-self-center">Email:</h5><label class="ml-3 text-muted">ghanekar84@gmail.in</label>
         </div>
-        <nz-select name="value" nzPlaceHolder="Choose status" nzAllowClear class="">
-            <nz-option nzLabel="Approved" [nzValue]="1">
-            </nz-option>
-            <nz-option nzLabel="Block" [nzValue]="2">
-            </nz-option>
-            <nz-option nzLabel="Verified" [nzValue]="3">
-            </nz-option>
-            <nz-option nzLabel="Unverified" [nzValue]="4">
+        <nz-select name="value" [(ngModel)]="currStatus" (nzFocus)="statusList = global.getStatus()" nzPlaceHolder="Choose status" nzAllowClear class="">
+            <nz-option *ngFor="let item of statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
             </nz-option>
         </nz-select>
     </div>

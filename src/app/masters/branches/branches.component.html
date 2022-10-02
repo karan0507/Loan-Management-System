@@ -22,10 +22,9 @@
                 <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="dateFilterValues"
                     [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" (ngModelChange)="getBranchList()">
                 </nz-range-picker>
-                <nz-select class=" mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByValue"
-                    (ngModelChange)="getBranchList()" nzAllowClear nzPlaceHolder="Filter By Status">
-                    <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
-                    <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
+                <nz-select name="value" class="mb-xl-0 mb-2" [(ngModel)]="status" style="min-width: 10rem;"  (nzFocus)="global.getStatus('for_branch')" (ngModelChange)="getBranchList()" nzPlaceHolder="Choose status" nzAllowClear>
+                    <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
+                    </nz-option>
                 </nz-select>
             </div>
         </div>
@@ -159,13 +158,13 @@
         [nzClosable]="true " (nzOnCancel)="this.isCountModalOpen=false" [nzFooter]="null" [nzWidth]="1000">
 
         <!-- for tags  -->
-            <nz-input-group class="mb-2" nzSearch [nzAddOnAfter]="suffixIconButton">
-                <input type="text" nz-input placeholder="Search by name, mobile" (change)="this.getBranchList()"
-                    [(ngModel)]="searchValue" />
+            <nz-input-group class="mb-2" nzSearch [nzAddOnAfter]="suffixSearchPincodeButton">
+                <input type="text" nz-input placeholder="Search by name, mobile"
+                [(ngModel)]="searchText" autocomplete="off"/>
             </nz-input-group>
             <nz-card>
                 <div *ngIf="countDataList?.length>0">
-                    <nz-tag *ngFor="let pincode of countDataList" [nzColor]="'#66A5AE33'" style="min-width: 7rem;"
+                    <nz-tag *ngFor="let pincode of countDataList | appFilter: searchText" [nzColor]="'#66A5AE33'" style="min-width: 7rem;"
                         class="text-dark font-size-14 text-center">
                         {{pincode}}</nz-tag>
                 </div>
@@ -173,5 +172,9 @@
                     No Pincode Assigned!
                 </div>
             </nz-card>
+            <ng-template #suffixSearchPincodeButton>
+                <button nz-button nzType="secondary" nzSearch
+                    ><i nz-icon nzType="search"></i></button>
+            </ng-template>
     </nz-modal>
 </section>

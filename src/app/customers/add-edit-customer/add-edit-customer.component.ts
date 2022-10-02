@@ -13,15 +13,19 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 export class AddEditCustomerComponent implements OnInit {
   //  Document Actions and Vars
   isModalVisible: boolean = false;
-  modalAction : any;
+  modalAction: any;
+
   // Aadhar boolean:
-  isAadharAvailable : boolean = false;
+  isAadharAvailable: boolean = false;
   currAddrProof: any
   currIdProof: any
-  aadharMaster:any = []
+  // aadharMaster: any = []
+
   //kyc documents:
-  identityDocArray: any = []
-  addressDocArray: any = []
+  // identityDocArray: any = []
+  // addressDocArray: any = []
+  finalDocMaster = []
+
   customerForm: FormGroup
   distributorList: any = []
   addr_proof_list: any = []
@@ -56,10 +60,10 @@ export class AddEditCustomerComponent implements OnInit {
       ifsc_code: [null, [Validators.required]],
       branch: [null, [Validators.required]],
       upi_id: [null, [Validators.required]],
-      aadhar_no: ["", [Validators.minLength(12), Validators.maxLength(12), Validators.required]],
-      isAadhar: ["true", [Validators.required]],
-      addr_proof: [''],
-      id_proof: [''],
+      aadhar_no: ["", [Validators.minLength(12), Validators.maxLength(12)]],
+      // isAadhar: ["true", [Validators.required]],
+      // addr_proof: [''],
+      // id_proof: [''],
     })
 
     this.acroute.queryParams.subscribe((res: any) => {
@@ -80,20 +84,15 @@ export class AddEditCustomerComponent implements OnInit {
       this.customerForm.markAllAsTouched()
       this.getDistributotrsList();
       this.getStates();
-      this.getCustomerDocuments();
+      // this.getCustomerDocumentsMaster();
     }
     this.http.getCustomersDetails(this._currCustomerId).subscribe((res: any) => {
-      if (res) {
+      if (res?.success) {
         this._currCustomerData = res?.data;
-        console.log(this._currCustomerData?.kycdocument.length);
+        this.finalDocMaster = res?.data?.kycdocument;
+        console.log(this.finalDocMaster);
         
-        if(this._currCustomerData?.kycdocument.length > 0){
-          this._currDocumentData = this._currCustomerData?.kycdocument[0]
-        }else{
-          this._currDocumentData = null
-        }
-        // this.customerForm.get('full_name').setValue('')
-        this.customerForm.get('full_name').patchValue(this._currCustomerData?.first_name ? this._currCustomerData?.first_name + (this._currCustomerData?.middle_name ? this._currCustomerData?.middle_name + (this._currCustomerData?.last_name ? this._currCustomerData?.last_name : ' ') : ' ') : null)
+        this.customerForm.get('full_name').patchValue(this._currCustomerData?.first_name ? this._currCustomerData?.first_name + ' ' + (this._currCustomerData?.middle_name ? this._currCustomerData?.middle_name + ' ' + (this._currCustomerData?.last_name ? this._currCustomerData?.last_name : ' ') : ' ') : null)
         this.customerForm.get('firm_name').patchValue(this._currCustomerData?.address_mapping?.address_1)
         this.customerForm.get('adddr_1').patchValue(this._currCustomerData?.address_mapping?.address_1)
         this.customerForm.get('addr_2').patchValue(this._currCustomerData?.address_mapping?.address_2)
@@ -106,77 +105,24 @@ export class AddEditCustomerComponent implements OnInit {
 
 
         // Patch Bank Details:
-        this.customerForm.get('account_holder_name').patchValue(this._currCustomerData?.bank?.account_holder_name)
-        this.customerForm.get('bank_name').patchValue(this._currCustomerData?.bank?.bank_name)
-        this.customerForm.get('ac_number').patchValue(this._currCustomerData?.bank?.account_number)
-        this.customerForm.get('ifsc_code').patchValue(this._currCustomerData?.bank?.ifsc_code)
-        this.customerForm.get('branch').patchValue(this._currCustomerData?.bank?.branch)
+        this.customerForm.get('account_holder_name').patchValue(this._currCustomerData?.bank?.account_holder_name ? this._currCustomerData?.bank?.account_holder_name : '')
+        this.customerForm.get('bank_name').patchValue(this._currCustomerData?.bank?.bank_name ? this._currCustomerData?.bank?.bank_name : '')
+        this.customerForm.get('ac_number').patchValue(this._currCustomerData?.bank?.account_number ? this._currCustomerData?.bank?.account_number : '')
+        this.customerForm.get('ifsc_code').patchValue(this._currCustomerData?.bank?.ifsc_code ? this._currCustomerData?.bank?.ifsc_code : '')
+        this.customerForm.get('branch').patchValue(this._currCustomerData?.bank?.branch ? this._currCustomerData?.bank?.branch : '')
         this.customerForm.get('upi_id').patchValue(this._currCustomerData?.bank?.primary_upi ? this._currCustomerData?.bank?.primary_upi : null)
-
-
-        //  Check Aadhar card exist?
-        if (this._currCustomerData?.kycdetail?.aadhar_no?.length > 0) {
-          this.isAadharAvailable = true
-          this.customerForm.get('isAadhar').patchValue('true')
-          this.customerForm.get('aadhar_no').patchValue(this._currCustomerData?.kycdetail?.aadhar_no ? this._currCustomerData?.kycdetail?.aadhar_no : '')
-          this.updateValidators('true', 'aadhar', 'component')
-          // this.customerForm.get('aadhar_no').enable();
-          // this.customerForm.get('isAadhar').patchValue('true')
-          // this.customerForm.get('aadhar_no').patchValue(this._currCustomerData?.kycdetail?.aadhar_no)
-        } else {
-          // this.getCustomerDocuments();
-          this.isAadharAvailable = false
-          this.customerForm.get('isAadhar').patchValue('false')
-          this.updateValidators('false', 'aadhar', 'component')
-          // this.customerForm.controls['aadhar_no'].disable();
-          // this.customerForm.get('isAadhar').patchValue('false')
-          // this.customerForm.get('aadhar_no').patchValue(null)
-        }
-
+        this.customerForm.get('aadhar_no').patchValue(this._currCustomerData?.kycdetail?.aadhar_no ? this._currCustomerData?.kycdetail?.aadhar_no : '')
         this.cardLoader = false
       } else {
         this.message.error(res?.message)
         this.cardLoader = false
 
       }
+
     })
   }
 
-  updateValidators(check, type?, check2?) {
-    switch (type) {
-      case 'aadhar':
-        if (check == 'false') {
-          this.customerForm.get('aadhar_no').disable();
-          this.customerForm.get('aadhar_no').clearValidators();
-          // this.customerForm.get('addr_proof').setValidators(Validators.required)
-          // this.customerForm.get('id_proof').setValidators(Validators.required)
-          // this.customerForm.get('addr_proof').markAsUntouched()
-          // this.customerForm.get('id_proof').markAsUntouched()
-          this.customerForm.updateValueAndValidity();
-
-        } else if (check == 'true') {
-         
-          // this.customerForm.get('isAadhar').patchValue('true')
-          this.customerForm.get('aadhar_no').enable();
-          this.customerForm.get('aadhar_no').markAsUntouched()
-          this.customerForm.get('aadhar_no').setValidators([Validators.minLength(12), Validators.maxLength(12), Validators.required]);
-          this.customerForm.updateValueAndValidity();
-        }
-        break;
-
-      default:
-        break;
-    }
-
-    const invalid = [];
-    const controls = this.customerForm.controls;
-    for (const name in controls) {
-      if (controls[name].invalid) {
-        invalid.push(name);
-      }
-    }
-
-  }
+ 
 
   // Submit Button API Call
   submitCustomerDetails() {
@@ -257,17 +203,17 @@ export class AddEditCustomerComponent implements OnInit {
     })
   }
 
-  getCustomerDocuments() {
-    this.http.getCustomerDocumentMaster().subscribe((res: any) => {
-      if (res?.success) {
-        this.identityDocArray = res?.data['Identity Proof']
-        this.addressDocArray = res?.data['Address Proof']
-        // console.log(this.identityDocArray, '=>', this.addressDocArray);
-        this._aadharMaster = this.identityDocArray.find(element => element?.document_master_name == 'Aadhar Card');
-        console.log(this._aadharMaster, typeof(this._aadharMaster), '<= Aadahar Master');
-      }
-    })
-  }
+  // getCustomerDocumentsMaster() {
+  //   this.http.getCustomerDocumentMaster().subscribe((res: any) => {
+  //     if (res?.success) {
+  //       this.finalDocMaster = res?.data['Identity Proof']
+  //       this.addressDocArray = res?.data['Address Proof']
+  //       this.addressDocArray.forEach(element => {
+  //         this.finalDocMaster.push(element)
+  //       });
+  //     }
+  //   })
+  // }
 
   documentAction(type) {
     this.isModalVisible = true
@@ -275,3 +221,63 @@ export class AddEditCustomerComponent implements OnInit {
   }
 
 }
+
+
+
+
+
+
+
+
+
+
+ //  Check Aadhar card exist? After patching the values of bank in  get customer method
+//  if (this._currCustomerData?.kycdetail?.aadhar_no?.length > 0) {
+//   this.isAadharAvailable = true
+//   this.customerForm.get('isAadhar').patchValue('true')
+//   this.customerForm.get('aadhar_no').patchValue(this._currCustomerData?.kycdetail?.aadhar_no ? this._currCustomerData?.kycdetail?.aadhar_no : '')
+//   this.updateValidators('true', 'aadhar', 'component')
+// } else {
+//   this.isAadharAvailable = false
+//   this.customerForm.get('isAadhar').patchValue('false')
+//   this.updateValidators('false', 'aadhar', 'component')
+// }
+
+// 
+
+
+ // updateValidators(check, type?, check2?) {
+  //   switch (type) {
+  //     case 'aadhar':
+  //       if (check == 'false') {
+  //         this.customerForm.get('aadhar_no').disable();
+  //         this.customerForm.get('aadhar_no').clearValidators();
+          // this.customerForm.get('addr_proof').setValidators(Validators.required)
+          // this.customerForm.get('id_proof').setValidators(Validators.required)
+          // this.customerForm.get('addr_proof').markAsUntouched()
+          // this.customerForm.get('id_proof').markAsUntouched()
+    //       this.customerForm.updateValueAndValidity();
+
+    //     } else if (check == 'true') {
+
+    //       // this.customerForm.get('isAadhar').patchValue('true')
+    //       this.customerForm.get('aadhar_no').enable();
+    //       this.customerForm.get('aadhar_no').markAsUntouched()
+    //       this.customerForm.get('aadhar_no').setValidators([Validators.minLength(12), Validators.maxLength(12), Validators.required]);
+    //       this.customerForm.updateValueAndValidity();
+    //     }
+    //     break;
+
+    //   default:
+    //     break;
+    // }
+
+  //   const invalid = [];
+  //   const controls = this.customerForm.controls;
+  //   for (const name in controls) {
+  //     if (controls[name].invalid) {
+  //       invalid.push(name);
+  //     }
+  //   }
+
+  // }

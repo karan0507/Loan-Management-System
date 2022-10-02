@@ -38,7 +38,9 @@ customRanges = {
   // loader
   api_call_loader = {
     'listLoader': false,
-    'button': false
+    'button': false,
+    'amount': false,
+    'line': false
   }
 
   //  Table attributes
@@ -89,9 +91,9 @@ customRanges = {
       data['end_date'] = end_date;
     }
 
-    if (this.filterByValue) {
+    if (this.status) {
       data['page'] = 1
-      data['status'] = this.filterByValue;
+      data['status'] = this.status;
     }
 
     this.http.getChildLendersList(data).subscribe((res: any) => {
@@ -110,54 +112,26 @@ customRanges = {
   resetFilters() {
     this.searchValue = null;
     this.dateFilterValues = null;
-    this.filterByValue = null;
+    this.status = null;
     this.getLendersList();
   }
 
-  //delete modal
-  branchId: number;
-  branch_code: string;
-  openDeleteModal(id: number, branch_code: string) {
-    this.branchId = id;
-    this.isDeleteModalOpen = true;
-    this.branch_code = branch_code;
-  }
-  closeDeleteModal(id: number) {
-    this.branchId = null;
-    this.isDeleteModalOpen = false;
-  } 
 
-  // delete 
-  onDelete() {
-    this.isOkLoading = true;
-    this.http.deleteBranch(this.branchId).subscribe((res: any) => {
-      if (res?.success) {
-        this.isOkLoading = false;
-        this.isDeleteModalOpen = false;
-        this.branchId = null;
-        this.message.success(res?.message);
-        this.getLendersList();
-      } else {
-        this.message.error(res?.message);
-        this.isOkLoading = false;
-      }
-    })
-  }
 
   //status toggle
   openAcDcModal(id: number) {
-    this.branchId = id;
+    this.lenderId = id;
     this.isModalOpen = true;
   }
   closeAcDcModal() {
-    this.branchId = null;
+    this.lenderId = null;
     this.isModalOpen = false;
   }
   onMakeActiveInactive() {
-    this.http.makeBranchActiveInactive(this.branchId).subscribe(res => {
+    this.http.makeBranchActiveInactive(this.lenderId).subscribe(res => {
       if (res?.success) {
         this.isModalOpen = false;
-        this.branchId = null;
+        this.lenderId = null;
         this.message.success(res?.message);
         this.getLendersList();
       } else {
@@ -217,13 +191,10 @@ customRanges = {
        for(let element of this.LineData){
            total=total+element.amount;
        }
-      //  console.log(this.totalLineValue);
-      console.log(total);
       this.totalLineValue=total;
        this.isUpdateLineModalOpen=true;
     })
-    // this.isUpdateLineModalOpen=true;
-    console.log(id);
+
   }
   
   onUpdateLineModal(){
@@ -234,7 +205,6 @@ customRanges = {
     formData.append('amount', this.updateLineForm.get('updateLineNewAmount').value);
     formData.append('commitment_date',this.formatDate(this.updateLineForm.get('updateLineDate').value));
     formData.append('remarks',this.updateLineForm.get('updateLineRemarks').value);
-    console.log(formData);
      this.http.updateLenderLine(formData).subscribe((res)=>{
         if(res?.success){
         this.message.success(res?.message);
@@ -246,6 +216,31 @@ customRanges = {
           this.api_call_loader['button']=false;
         }
     },)
+  }
+
+  amountDetails:any;
+  lenderId:any;
+  openAmountModal(id){
+    this.lenderId=id;
+    this.isUpdateAmountModalOpen=true;
+    this.getAmountList()
+  }
+
+  getAmountList(){
+    this.api_call_loader['amount'] = true;
+    this.http.getAmountList(this.lenderId).subscribe(res=>{
+      if(res?.success){
+        this.amountDetails=res?.data;
+        this.api_call_loader['amount'] = false;
+      }
+      else{
+        this.api_call_loader['amount'] = false;
+        this.message.error(res?.message);
+      }
+    })
+  }
+  closeAmountModal(data){
+    this.isUpdateAmountModalOpen= data['modal'];
   }
   //date filter
   dateFilterValues: any;
@@ -265,6 +260,6 @@ customRanges = {
   }
 
   //filter by
-  filterByValue: any;
+  status: any;
 
 }

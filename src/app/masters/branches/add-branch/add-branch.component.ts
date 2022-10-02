@@ -127,47 +127,42 @@ export class AddBranchComponent implements OnInit {
   }
 
   onDownloadSampleFile() {
-    const generateloader = this.message.loading('Generating File..', { nzDuration: 0 }).messageId;
+    const downloadloader = this.message.loading('Downloading File..', { nzDuration: 0 }).messageId;
     this.http.downloadSampleFile().subscribe(data => {
-      saveAs(data, `Sample_file.xlsx`);
-      const generateloader = this.message.loading('Generating File..', { nzDuration: 0 }).messageId;
-      this.message.remove(generateloader);
+        saveAs(data, `Sample_file.xlsx`);
+        this.message.remove(downloadloader);
     })
   }
 
   onExportPincodes() {
     const generateloader = this.message.loading('Generating File..', { nzDuration: 0 }).messageId;
     this.http.exportPincodes(this.editId).subscribe(data => {
-      if (data?.success) {
-        saveAs(data, `Pincode_exported.xlsx`)
-        this.message.remove(generateloader);
-      } else {
-        this.message.remove(generateloader);
-        this.message.error(data?.message);
-      }
-     
+      saveAs(data, `Pincode_exported.xlsx`)
+      this.message.remove(generateloader);
+
     })
   }
 
   fileToUpload: File = null;
 
   onFileSelect(files: FileList) {
-    const verifyloader = this.message.loading('Verifying File..', { nzDuration: 0 }).messageId;
+    if(!(files[0].type=='xlsx' || files[0].type == 'csv')){
+      this.message.error('Please upload XLSX or CSV file!');
+      return;
+    }
+    const verifyloader = this.message.loading('Uploading File..', { nzDuration: 0 }).messageId;
     this.fileToUpload = files.item(0);
     const formData: FormData = new FormData();
     formData.append('file', this.fileToUpload, this.fileToUpload.name);
     formData.append('branch_id', this.editId);
-    this.http.validatePincodesFile(formData).subscribe(res=>{
+    this.http.validatePincodesFile(formData).subscribe(res => {
       if (res?.success) {
-        this.message.remove(verifyloader);
-        this.message.success(res?.message);
-        const uploadFile = this.message.loading('Uploading File..', { nzDuration: 0 }).messageId;
-        this.http.uploadPincodesFile(formData).subscribe(res=>{
+        this.http.uploadPincodesFile(formData).subscribe(res => {
           if (res?.success) {
-            this.message.remove(uploadFile);
+            this.message.remove(verifyloader);
             this.message.success(res?.message);
           } else {
-            this.message.remove(uploadFile);
+            this.message.remove(verifyloader);
             this.message.error(res?.message);
           }
         })

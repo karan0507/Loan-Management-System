@@ -2,7 +2,7 @@ import { HttpService } from 'src/app/shared/services/http.service';
 import { Injectable } from '@angular/core';
 import * as FileSaver from 'file-saver';
 import { NzMessageService } from 'ng-zorro-antd/message';
-import { BehaviorSubject, ReplaySubject } from 'rxjs';
+import { BehaviorSubject, ReplaySubject, Observable } from 'rxjs';
 
 @Injectable({
       providedIn: 'root'
@@ -10,7 +10,7 @@ import { BehaviorSubject, ReplaySubject } from 'rxjs';
 export class GlobalServicesService {
       public globalUserData = new ReplaySubject<any>();
       public globalBranchData = new BehaviorSubject<any>('')
-
+      public statusList : any = []
       constructor(private message: NzMessageService, private  http: HttpService) { }
 
       public amountFromatterFinction(value) {
@@ -88,5 +88,14 @@ export class GlobalServicesService {
                         break;
             }
       }
+
+      getStatus(gateway?){
+            let data = {status:gateway}
+            this.http.getStatusForActions(data).subscribe((res:any)=>{
+              if(res?.success){
+                  this.statusList = res?.data
+              }
+            })
+          }
 
 }
