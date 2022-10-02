@@ -51,6 +51,7 @@ export class UpdateLineComponent implements OnInit {
     }
       else{
         this.message.error(res?.message);
+        this.api_call_loader['line']=false;
         this.isOkLoading=false;
       }
   },)

@@ -4,8 +4,8 @@
         <ng-template #modalTitle>Update Line</ng-template>
         <ng-template #modalContent>
             <p class=" font-size-18">History</p>
-            <nz-table #columnTable [nzData]="LineList? LineList : null"  [nzShowSizeChanger]="false" [nzFrontPagination]="false" nzBordered
-                [nzScroll]="{ x: '', y: '60vh' }" [nzFrontPagination]="false">
+            <nz-table #columnTable [nzData]="LineList"  [nzShowSizeChanger]="false" [nzFrontPagination]="false" nzBordered
+              [nzLoading]="api_call_loader['loader']"  [nzScroll]="{ x: '', y: '60vh' }" [nzFrontPagination]="false">
                 <!-- Lender Table  -->
                 <thead>
                     <tr>

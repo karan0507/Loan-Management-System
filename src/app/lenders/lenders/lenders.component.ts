@@ -174,6 +174,7 @@ customRanges = {
     this.isUpdateLineModalOpen= data['modal'];
     this.total=0;
     this.lenderId=null;
+    this.LineList=null;
   }
   
 

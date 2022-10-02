@@ -205,7 +205,8 @@ export class QuickViewComponent {
    
     onFileSelected(event : Event){
         let file = <HTMLInputElement>event.target;
-        if(file.files[0].type.substring(0,6)=='image'){
+        console.log(file.files[0].type.substring(0,5));
+        if(file.files[0].type.substring(0,5)!=='image'){
             alert("please upload an Image File");
           return;
         }
@@ -214,7 +215,7 @@ export class QuickViewComponent {
            return;
         }
            this.SelectedFile= file.files[0];
-           file.files[0]=null;
+        //    file.files[0]=null;
            const formData = new FormData();
            formData.append('image',this.SelectedFile);
            this.http.userImageChange(formData).subscribe((res)=>{

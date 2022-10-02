@@ -5,6 +5,7 @@ import { promise } from 'protractor';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { differenceInCalendarDays } from 'date-fns/esm';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
+import { Data } from '@angular/router';
 
 @Component({
   selector: 'app-collaterals',
@@ -143,35 +144,41 @@ Today: [new Date(), new Date()],
   }
 
   //modal
-  isVisible = false;
+  isVisibleImages = false;
+  isVisibleInvoice = false;
   // showModal(): void {
   //   this.isVisible = true;
   // }
-  image : any;
+  imageArray : any;
+  invoiceArray : any;
    
   showModalInvoice(id) : void{
+    this.isVisibleInvoice=true;
     this.fetchAdminCollateralInvoice(id);
   }
 
   showModalPhoto(id): void {
+    this.isVisibleImages=true;
     this.fetchAdminCollateralPhotos(id);// this.isVisible = true;
-    console.log(id);
+    
   }
 
-  handleOk(): void {
-    this.isVisible = false;
+  closeModalImage(data){
+    this.isVisibleImages=false;
+    this.imageArray=null;
+  }
+  closeModalInvoice(data){
+    this.isVisibleInvoice=false;
+    this.invoiceArray=null;
   }
 
-  handleCancel(): void {
-    this.isVisible = false;
-  }
   /// fetch admin photos
   fetchAdminCollateralPhotos(id){
     this.api_call_loader['button']=true;
     this.http.viewCollateralPhotos(id).subscribe((res : any)=>{
-      this.isVisible=true;
+      
       if(res?.data){
-       this.image = res?.data;
+       this.imageArray = res?.data;
       }
       this.api_call_loader['button']=false;
     },(err)=>{
@@ -182,9 +189,8 @@ Today: [new Date(), new Date()],
   // fetch collateralInvoice
   fetchAdminCollateralInvoice(id){
     this.http.viewCollateralInvoice(id).subscribe((res : any)=>{
-      this.isVisible=true;
       if(res?.data){
-       this.image = res?.data;
+       this.invoiceArray = res?.data;
       }
     },(err)=>{
         this.message.error(err.value);
