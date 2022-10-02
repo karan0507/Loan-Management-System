@@ -1,11 +1,11 @@
 <nz-modal [(nzVisible)]="isUpdateLineModalOpen" [nzTitle]="modalTitle" [nzContent]="modalContent"
-        [nzFooter]="modalFooter" (nzOnCancel)="this.isUpdateLineModalOpen=false" [nzClosable]="true">
+        [nzFooter]="modalFooter"  [nzClosable]="true" [nzWidth]="600" (nzOnCancel)="handlecancel()" >
 
         <ng-template #modalTitle>Update Line</ng-template>
         <ng-template #modalContent>
             <p class=" font-size-18">History</p>
-            <nz-table #columnTable [nzData]="['']" [nzShowSizeChanger]="false" [nzFrontPagination]="false" nzBordered
-                [nzScroll]="{ x: '', y: '30vh' }">
+            <nz-table #columnTable [nzData]="LineList? LineList : null"  [nzShowSizeChanger]="false" [nzFrontPagination]="false" nzBordered
+                [nzScroll]="{ x: '', y: '60vh' }" [nzFrontPagination]="false">
                 <!-- Lender Table  -->
                 <thead>
                     <tr>
@@ -15,7 +15,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let data of LineData ; index as i">
+                    <tr *ngFor="let data of LineList ; index as i">
                         <td nzWidth="5rem">{{i+1}}</td>
                         <td>{{data?.commitment_date}}</td>
                         <td>{{data?.amount}}</td>
@@ -23,7 +23,7 @@
                      <tr>
                         <td nzWidth="5rem"></td>
                         <td>Total</td>
-                        <td>{{totalLineValue}}</td>
+                        <td>{{total}}</td>
                     </tr> 
                 </tbody>
             </nz-table>
@@ -31,26 +31,32 @@
             <nz-form-item>
                 <nz-form-label [nzSpan]="8" class="text-left">Current Value</nz-form-label>
                 <nz-form-control [nzSpan]="13">
-                    {{'₹'+totalLineValue}}
+                    {{'₹'+total}}
                 </nz-form-control>
             </nz-form-item>
             <form nz-form [formGroup]="updateLineForm"   > 
             <nz-form-item>
                 <nz-form-label [nzSpan]="8" class=" text-left">Date</nz-form-label>
-                <nz-form-control [nzSpan]="13" nzHasFeedback>
+                <nz-form-control [nzSpan]="13" nzHasFeedback nzHasFeedback [nzErrorTip]="dateErrorTpl" >
                     <nz-date-picker class="w-100" formControlName="updateLineDate" nz-input></nz-date-picker>
+                    <span></span>
+                    <ng-template #dateErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please input date!</ng-container>
+                    </ng-template>
                 </nz-form-control>
             </nz-form-item>
-
+            <!-- #inputElement [ngModel]="value" (ngModelChange)="onChange($event)" -->
             <nz-form-item>
                 <nz-form-label [nzSpan]="8" class=" text-left" >Type New Value</nz-form-label>
-                <nz-form-control [nzSpan]="13"  >
-                <nz-input-group nzPrefix="₹">
-                    <input type="text" #inputElement [ngModel]="value" (ngModelChange)="onChange($event)" nz-input formControlName="updateLineNewAmount" placeholder="Type New Value" />
-                </nz-input-group> 
-                <div>
+                <nz-form-control [nzSpan]="13" nzHasFeedback nzHasFeedback [nzErrorTip]="amountErrorTpl" >
+                    <input #inputElement type="text" [ngModel]="value" (ngModelChange)="onChange($event)" nz-input formControlName="updateLineNewAmount"  placeholder="Type New Value" />
+                 <span class="text-primary" *ngIf="rupeesValue.length>0">{{'₹'+global.amountFromatterFinction(rupeesValue)}}</span>
+                <!-- <div>
                     <span *ngIf="rupeesValue.length>0" class="text-center" style="color: rgb(15, 104, 15);">{{'₹'+rupeesValue}}</span>
-                </div> 
+                </div>  -->
+                <ng-template #amountErrorTpl let-control>
+                    <ng-container *ngIf="control.hasError('required')">Please input amount!</ng-container>
+                </ng-template>
                 </nz-form-control>
             </nz-form-item>
              
@@ -68,8 +74,8 @@
             </form> 
         </ng-template>
         <ng-template #modalFooter>
-            <button nz-button nzType="default" (click)="this.isUpdateLineModalOpen=false">Cancel</button>
-            <button nz-button [disabled]="!updateLineForm.valid" nzType="primary" (click)="onUpdateLineModal(lender)" [nzLoading]="api_call_loader['button']">Save</button>
+            <button nz-button nzType="default" (click)="handlecancel()">Cancel</button>
+            <button nz-button [disabled]="!updateLineForm.valid" nzType="primary" (click)="onUpdateLineModal(LenderLineId)" [nzLoading]="isOkLoading">Save</button>
         </ng-template>
 
     </nz-modal>

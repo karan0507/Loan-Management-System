@@ -1,6 +1,7 @@
 import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators, FormBuilder } from '@angular/forms';
 import { differenceInCalendarDays } from 'date-fns';
+import { valueFunctionProp } from 'ng-zorro-antd/core/util';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
@@ -49,18 +50,13 @@ customRanges = {
   total_count: any
   searchValue: any
   lendersList: any = [];
-  updateLineForm : FormGroup;
+  
   //search
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
     this.getLendersList();
-    this.updateLineForm = this.formBuilder.group({
-      'updateLineDate' : [null,Validators.required],
-      'updateLineNewAmount': [null,[Validators.required, Validators.pattern("^[0-9]*$")]],
-      'updateLineRemarks' : [null,Validators.required]
-    },
-    );
+   
   }
 
    
@@ -142,81 +138,72 @@ customRanges = {
   }
 
   // open line model
-   rupeesValue='';
-   value ='';
 
-  @ViewChild('inputElement', { static: false }) inputElement?: ElementRef;
-  onChange(value: string): void {
-    console.log(value);
-    if(value.length<1 || value.length==3){
-      this.rupeesValue='';
-    }
-    this.updateValue(value);
-  }
-  onBlur(): void {
-    if (this.value.charAt(this.value.length - 1) === '.' || this.value === '-') {
-      this.updateValue(this.value.slice(0, -1));
-    }
-  }
-  updateValue(value: string): void {
-    const reg = /^-?(0|[1-9][0-9]*)(\.[0-9]*)?$/;
-    if ((!isNaN(+value) && reg.test(value)) || value === '' || value === '-') {
-      this.value = value;
-    }
-    this.inputElement!.nativeElement.value = this.value;
-    // this.numDifferentiation(this.value);
-    this.rupeesValue= this.globalService.amountFromatterFinction(this.value);
-    
-  }
-  //  numDifferentiation (val) {
-  //   if (val >= 10000000) {
-  //     this.rupeesValue = (val / 10000000).toFixed(2) + ' Cr';
-  //   } else if (val >= 100000) {
-  //     this.rupeesValue = (val / 100000).toFixed(2) + ' Lac';
+  //  rupeesValue='';
+  //  value ='';
+
+  // @ViewChild('inputElement', { static: false }) inputElement?: ElementRef;
+  // onChange(value: string): void {
+  //   console.log(value);
+  //   if(value.length<1 || value.length==3){
+  //     this.rupeesValue='';
   //   }
-  //   else if(val >= 1000){
-  //     this.rupeesValue = (val/1000).toFixed(2) + ' K';
-  //   }   
-  //   this.rupeesValue=val;
+  //   this.updateValue(value);
   // }
-
-  LineData : any;
-  totalLineValue : number;
-  LenderLineId;
+  // onBlur(): void {
+  //   if (this.value.charAt(this.value.length - 1) === '.' || this.value === '-') {
+  //     this.updateValue(this.value.slice(0, -1));
+  //   }
+  // }
+  // updateValue(value: string): void {
+  //   const reg = /^-?(0|[1-9][0-9]*)(\.[0-9]*)?$/;
+  //   if ((!isNaN(+value) && reg.test(value)) || value === '' || value === '-') {
+  //     this.value = value;
+  //   }
+  //   this.inputElement!.nativeElement.value = this.value;
+  //   // this.numDifferentiation(this.value);
+  //   this.rupeesValue= this.globalService.amountFromatterFinction(this.value);
+    
+  // }
+  
+//Line update
+  LineList : any;
+  LenderLineId: any;
+  total ;
   openLineModel(id ){
     this.LenderLineId=id;
-    this.http.getLenderLine(id).subscribe((res)=>{
-       this.LineData = res?.data?.line;
-       let total : number=0;
-       for(let element of this.LineData){
-           total=total+element.amount;
-       }
-      this.totalLineValue=total;
-       this.isUpdateLineModalOpen=true;
-    })
+    this.isUpdateLineModalOpen=true;
+    this.getLineList();
+  }
 
+  getLineList(){
+    this.api_call_loader['line'] = true;
+    console.log(this.LenderLineId);
+    this.http.getLenderLine(this.LenderLineId).subscribe((res)=>{
+      if(res?.success){
+        this.LineList = res?.data?.line;
+        let sum =0;
+        for(let i of this.LineList){
+          sum=sum+i.amount;
+        }
+        this.total = sum;
+        console.log(sum);
+
+        this.api_call_loader['line']=false;
+      }else{
+        this.api_call_loader['line']=false;
+        this.message.error(res?.message);
+      }
+      
+   })
+  }
+
+  closeLineModal(data){
+    this.isUpdateLineModalOpen= data['modal'];
+    this.total=0;
+    this.lenderId=null;
   }
   
-  onUpdateLineModal(){
-    this.api_call_loader['button']=true;
-    let formData = new FormData();
-    console.log(this.formatDate(this.updateLineForm.get('updateLineDate').value));
-    formData.append('lender_id','12');
-    formData.append('amount', this.updateLineForm.get('updateLineNewAmount').value);
-    formData.append('commitment_date',this.formatDate(this.updateLineForm.get('updateLineDate').value));
-    formData.append('remarks',this.updateLineForm.get('updateLineRemarks').value);
-     this.http.updateLenderLine(formData).subscribe((res)=>{
-        if(res?.success){
-        this.message.success(res?.message);
-        this.api_call_loader['button']=false;
-
-      }
-        else{
-          this.message.error(res?.message);
-          this.api_call_loader['button']=false;
-        }
-    },)
-  }
 
   amountDetails:any;
   lenderId:any;
