@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators, FormBuilder } from '@angular/forms';
 import { differenceInCalendarDays } from 'date-fns';
 import { NzMessageService } from 'ng-zorro-antd/message';
@@ -26,7 +26,7 @@ customRanges = {
   'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
   // d.setMonth(d.getMonth() - 3);
 };
-  constructor(private formBuilder: FormBuilder,private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
+  constructor(private globalService :GlobalServicesService,private formBuilder: FormBuilder,private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
   // modal
   isDeleteModalOpen: boolean = false;  
   isModalOpen: boolean = false;
@@ -55,11 +55,13 @@ customRanges = {
     this.getLendersList();
     this.updateLineForm = this.formBuilder.group({
       'updateLineDate' : [null,Validators.required],
-      'updateLineNewAmount': [null,Validators.required],
+      'updateLineNewAmount': [null,[Validators.required, Validators.pattern("^[0-9]*$")]],
       'updateLineRemarks' : [null,Validators.required]
     },
     );
   }
+
+   
 
   getLendersList(tableFilter?) {
     this.api_call_loader['listLoader'] = true;
@@ -166,6 +168,44 @@ customRanges = {
   }
 
   // open line model
+   rupeesValue='';
+   value ='';
+
+  @ViewChild('inputElement', { static: false }) inputElement?: ElementRef;
+  onChange(value: string): void {
+    console.log(value);
+    if(value.length<1 || value.length==3){
+      this.rupeesValue='';
+    }
+    this.updateValue(value);
+  }
+  onBlur(): void {
+    if (this.value.charAt(this.value.length - 1) === '.' || this.value === '-') {
+      this.updateValue(this.value.slice(0, -1));
+    }
+  }
+  updateValue(value: string): void {
+    const reg = /^-?(0|[1-9][0-9]*)(\.[0-9]*)?$/;
+    if ((!isNaN(+value) && reg.test(value)) || value === '' || value === '-') {
+      this.value = value;
+    }
+    this.inputElement!.nativeElement.value = this.value;
+    // this.numDifferentiation(this.value);
+    this.rupeesValue= this.globalService.amountFromatterFinction(this.value);
+    
+  }
+  //  numDifferentiation (val) {
+  //   if (val >= 10000000) {
+  //     this.rupeesValue = (val / 10000000).toFixed(2) + ' Cr';
+  //   } else if (val >= 100000) {
+  //     this.rupeesValue = (val / 100000).toFixed(2) + ' Lac';
+  //   }
+  //   else if(val >= 1000){
+  //     this.rupeesValue = (val/1000).toFixed(2) + ' K';
+  //   }   
+  //   this.rupeesValue=val;
+  // }
+
   LineData : any;
   totalLineValue : number;
   LenderLineId;
@@ -199,6 +239,7 @@ customRanges = {
         if(res?.success){
         this.message.success(res?.message);
         this.api_call_loader['button']=false;
+
       }
         else{
           this.message.error(res?.message);

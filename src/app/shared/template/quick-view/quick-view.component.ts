@@ -5,7 +5,7 @@ import { NzModalService } from 'ng-zorro-antd/modal';
 import { GlobalServicesService } from '../../services/global-services.service';
 import { HttpService } from '../../services/http.service';
 import { ThemeConstantService } from '../../services/theme-constant.service';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { FormGroup, FormControl, Validators, FormBuilder } from '@angular/forms';
 import { BrowserTestingModule } from '@angular/platform-browser/testing';
 import { formatDate } from '@angular/common';
 import { SearchPipe } from '../../pipes/search.pipe';
@@ -52,7 +52,9 @@ export class QuickViewComponent {
     isFolded: boolean;
     isChangePassword: boolean = false;
     isOkLoading : boolean = false;
-    constructor(private themeService: ThemeConstantService, public globalFunction: GlobalServicesService,
+    passwordVisible: boolean = false;
+    confirmPasswordVisible: boolean = false;
+    constructor(private formBuilder: FormBuilder,private themeService: ThemeConstantService, public globalFunction: GlobalServicesService,
         private modal: NzModalService, private http : HttpService, private router : Router, private message: NzMessageService) { }
 
     ngOnInit(): void {
@@ -68,12 +70,14 @@ export class QuickViewComponent {
             //this.profileImage.data = res?.user_details?.profile_image;
         })
 
-        this.changePasswordForm = new FormGroup({
-            'new_password' : new FormControl(null,Validators.required),
-            'retype_password': new FormControl(null,Validators.required)
+        this.changePasswordForm = this.formBuilder.group({
+            'new_password' : [null,Validators.required],
+            'retype_password': [null,this.confirmValidator]
 
         },
         );
+        this.changePasswordForm.reset();
+        this.isOkLoading=false;
         this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);
         this.themeService.isSideNavDarkChanges.subscribe(isDark => this.isSideNavDark = isDark);
         this.themeService.selectedHeaderColor.subscribe(color => this.selectedHeaderColor = color);
@@ -141,46 +145,76 @@ export class QuickViewComponent {
     onClickSubmit(id: string){
         this.isOkLoading=true;
         if(this.changePasswordForm.valid){
-             console.log(this.changePasswordForm.value.new_password);
              if(this.changePasswordForm.value.new_password!=this.changePasswordForm.value.retype_password){
                 this.message.error("please Make sure both field are correct");
                 this.isOkLoading=false;
                 return;
              }
+             let formData = new FormData();
               let id1 ;
              if (JSON.parse(localStorage.getItem('kvix_user_data'))){
                  id1 = JSON.parse(localStorage.getItem('kvix_user_data')).user_details.id;
                }
-              let postData = {
-                id : id1,
-                new_password : this.changePasswordForm.value.new_password,
-                confirm_password : this.changePasswordForm.value.retype_password
-              }
+               formData.append('id',id1);
+               formData.append('new_password',this.changePasswordForm.get('new_password').value);
+               formData.append('confirm_password',this.changePasswordForm.get('retype_password').value);
+            //   let postData = {
+            //     id : id1,
+            //     new_password : this.changePasswordForm.value.new_password,
+            //     confirm_password : this.changePasswordForm.value.retype_password
+            //   }
               this.changePasswordForm.reset();
               this._apiCallLoader=true;
-              this.http.changeUserInternalPassword(postData).subscribe((res)=>{
+              this.http.changeUserInternalPassword(formData).subscribe((res)=>{
+                if(res?.success){
                 this._apiCallLoader=false;
+                this.isOkLoading=false;
                 this.message.success(res?.message);
                 this.isOkLoading=false;
-              this.handleCancel();
-         },(err)=>{
-            this._apiCallLoader=false;
-            this.isOkLoading=false;
+                this.handleCancel();
+                } else{
+                    this.message.error(res?.message);
+                    this.isOkLoading=false;
+                    this._apiCallLoader=false;
+                }
          })
         }  
       
     }
 
+    validateConfirmPassword(){
+        setTimeout(()=>this.changePasswordForm.controls.confirm.updateValueAndValidity())
+    }
+    
+    confirmValidator = (control: FormControl): { [s: string]: boolean } => {
+        if (!control.value) {
+          return { error: true, required: true };
+        } else if (control.value !== this.changePasswordForm.controls.new_password.value) {
+          return { confirm: true, error: true };
+        }
+        return {};
+      };
+
     handleCancel() : void{
         this.isChangePassword=false;
+        this.changePasswordForm.reset();
     }
    
 
   // select profile image and upload
    
     onFileSelected(event : Event){
-        if((<HTMLInputElement>event.target).files.length>0){
-           this.SelectedFile= (<HTMLInputElement>event.target).files[0];
+        let file = <HTMLInputElement>event.target;
+        if(file.files[0].type.substring(0,6)=='image'){
+            alert("please upload an Image File");
+          return;
+        }
+        if(file.files.length<0){
+           this.message.error("please select an Image File first");
+           return;
+        }
+           this.SelectedFile= file.files[0];
+           file.files[0]=null;
            const formData = new FormData();
            formData.append('image',this.SelectedFile);
            this.http.userImageChange(formData).subscribe((res)=>{
@@ -193,12 +227,11 @@ export class QuickViewComponent {
              })}else{
                 this.message.error(res?.message);
              }
-             this.handleCancel();        
+             this.handleCancel(); 
+             
               })
     }
-    else{
-        this.message.error("please select a file first");
-    }
-    }
+    
+    
 }
 

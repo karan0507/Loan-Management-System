@@ -20,18 +20,24 @@
                 <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="dateFilterValues"  [nzDisabledDate]="disabledDate"
                 (ngModelChange)="getCollatralsList()" [nzRanges]="customRanges"
                 ></nz-range-picker>
-                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Vault ">
-                    <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
-                    <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
+                <!-- <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Vault "> -->
+                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Vault"
+                [(ngModel)]="vaultsFilter" (nzFocus)="getVaults()" (ngModelChange)="getCollatralsList()">
+                    <nz-option *ngFor="let vault of vaults; index as i" [nzValue]="vault?.id" [nzLabel]="vault?.vault_name"></nz-option>
+                    <!-- <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
+                    <nz-option [nzValue]="'no'" nzLabel="No"></nz-option> -->
                 </nz-select>
-                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Distributor">
-                    <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
-                    <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
+                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Distributor"
+                [(ngModel)]="distributorFilter" (nzFocus)="getDistributors()" (ngModelChange)="getCollatralsList()">
+                    <nz-option *ngFor="let distributor of distributors; index as i" [nzValue]="distributor?.id" [nzLabel]="distributor?.firm_name"></nz-option>
+                    <!-- <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
+                    <nz-option [nzValue]="'no'" nzLabel="No"></nz-option> -->
                 </nz-select>
                 <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Status">
                     <nz-option [nzValue]="'yes'" nzLabel="Active"></nz-option>
                     <nz-option [nzValue]="'no'" nzLabel="Inactive"></nz-option>
                 </nz-select>
+            <!-- </nz-select> -->
             </div>
         </div>
 

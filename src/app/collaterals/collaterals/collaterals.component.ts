@@ -44,6 +44,9 @@ Today: [new Date(), new Date()],
   total_count: any ;
   searchValue: any
   collatralsList : any =[];
+  distributorFilter:any;
+  vaultsFilter : any;
+
 
   // collatralsList: any = [
   //   {id:1,name:'Rohit', firm_name:'PGNP',uid:'0231',no_of_peices:'9',gross_weight:'10',net_weight:'11',purity:'100',loan_rate:'209230',asset_value:'8,32,100',computed_value:'32122',current_value:'643311', pure_gold:'10',sr_no:'02122',gold_price:'52121',collateral_status:'Active', vault:'Vault 1'},
@@ -83,10 +86,15 @@ Today: [new Date(), new Date()],
       data['start_date'] = start_date;
       data['end_date'] = end_date;
     }
+    if(this.distributorFilter){
+      data['status']=this.distributorFilter;
+    }
+    if(this.vaultsFilter){
+      data['status']=this.vaultsFilter;
+    }
     this.api_call_loader['listLoader'] = true;
     this.http.getCollateralsList(data).subscribe((res: any) => {
       if (res?.success) {
-        console.log(res?.data.results);
         this.total_count = res?.data.total_count;
         this.collatralsList = res?.data.results;
         this.api_call_loader['listLoader'] = false
@@ -110,6 +118,29 @@ Today: [new Date(), new Date()],
     return isValid ? null : { 'whitespace': true };
   }
   
+  // get distributors
+  distributors:any[];
+  getDistributors(){
+    this.http.getDistributorsList().subscribe((res:any)=>{
+      if (res?.success) {
+        this.distributors = res?.data?.results;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
+  }
+
+  // get vaults
+  vaults : any[]
+  getVaults(){
+    this.http.getVaultList(null).subscribe((res)=>{
+     if(res?.success){
+      this.vaults = res?.data?.results;
+     }else{
+      this.message.error(res?.message);
+     }
+    })
+  }
 
   //modal
   isVisible = false;
