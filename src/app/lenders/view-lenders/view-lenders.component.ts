@@ -26,7 +26,7 @@ export class ViewLendersComponent implements OnInit {
   getLenderDetails(){
     this.cardLoader= true;
     this.acRoute.queryParams.subscribe((res: any) => {
-      if (res?.lenderAdminId) this.viewId = res.lenderAdminId;
+      if (res?.id) this.viewId = res.id;
     });
 
     this.http.viewLenderDetails(this.viewId).subscribe(res => {
