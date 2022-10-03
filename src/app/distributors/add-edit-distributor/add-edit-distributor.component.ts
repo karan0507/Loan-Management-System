@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, HostListener } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
@@ -11,6 +11,17 @@ import { HttpService } from 'src/app/shared/services/http.service';
   styleUrls: ['./add-edit-distributor.component.css']
 })
 export class AddEditDistributorComponent implements OnInit {
+
+  // canDeactivate(): boolean;
+
+
+
+  // @HostListener('window:beforeunload', ['$event'])
+  // unloadNotification($event: any) {
+  //     if (!this.canDeactivate()) {
+  //         $event.returnValue =true;
+  //     }
+  // }
 // Document Vars
 finalDocMaster : any = [];
 _currDocumentData : any 
@@ -33,7 +44,8 @@ _currentFileName2
   isEdit: boolean = false;
   currentDistributorDetials
   switchValue: boolean = false;
-  branchList: any = []
+  branchList: any = [];
+  isAddNewBankAcc : boolean = false;
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
     private ac_route: ActivatedRoute) { }
 
@@ -67,6 +79,13 @@ _currentFileName2
       ac_number: [null, [Validators.required]],
       ifsc_code: [null, [Validators.required]],
       branch: [null, [Validators.required]],
+
+      acc_name2: [null],
+      bank_name2: [null],
+      ac_number2: [null],
+      ifsc_code2: [null],
+      branch2: [null],
+
       daily_credit_limit: [null],
       max_appr_limit: [null],
       no_disbursement: [null],
@@ -156,6 +175,14 @@ _currentFileName2
         this.distributorForm.get('ac_number').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.account_number : null)
         this.distributorForm.get('ifsc_code').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.ifsc_code : null)
         this.distributorForm.get('branch').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.branch : null)
+
+
+        // Other Details 
+        this.distributorForm.get('daily_credit_limit').patchValue(this.currentDistributorDetials?.credit_limits?.credit_limits ? this.currentDistributorDetials?.credit_limits?.credit_limits?.daily_credit_limit : null)
+        this.distributorForm.get('max_appr_limit').patchValue(this.currentDistributorDetials?.credit_limits?.credit_limits ? this.currentDistributorDetials?.credit_limits?.credit_limits?.maximum_loan_amount_per_customer : null)
+        this.distributorForm.get('no_disbursement').patchValue(this.currentDistributorDetials?.credit_limits?.credit_limits ? this.currentDistributorDetials?.credit_limits?.credit_limits?.number_of_disbursements_per_day : null)
+        this.distributorForm.get('overall_credit').patchValue(this.currentDistributorDetials?.credit_limits?.credit_limits ? this.currentDistributorDetials?.credit_limits?.credit_limits?.overall_credit_limit : null)
+
         this.cardLoader = false
       }else{
         this.cardLoader = false

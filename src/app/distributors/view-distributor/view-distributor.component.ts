@@ -211,7 +211,7 @@ applicationStatusList: any = [{}]
         private sanitize: DomSanitizer, public global: GlobalServicesService, private router : Router) { }
 
     ngOnInit(): void {
-        this.cardLoader['dashboard'] = false
+        this.cardLoader['dashboard'] = true
         setTimeout(() => {
             this.cardLoader['dashboard'] = false
         }, 400);
