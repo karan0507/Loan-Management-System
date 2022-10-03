@@ -122,26 +122,26 @@ export class AddLenderComponent implements OnInit {
     this.http.viewLenderDetails(this.editId).subscribe(res => {
       if (res?.success) {
         const data = res?.data;
-        this.addLenderForm.get('nbfcName').setValue(data.branch_name);
-        this.addLenderForm.get('addressLine1').setValue(data.address_line_1);
-        this.addLenderForm.get('addressLine2').setValue(data.address_line_2);
-        this.addLenderForm.get('city').setValue(data.city);
-        this.addLenderForm.get('state').setValue(data.state.id);
-        this.addLenderForm.get('pinCode').setValue(data.pincode);
-        this.addLenderForm.get('contactNum').setValue(data.branch_contact_number);
-        this.addLenderForm.get('displayName').setValue(data.status);
-        this.addLenderForm.get('personal').get('name').setValue(data.status);
-        this.addLenderForm.get('personal').get('phoneNum').setValue(data.status);
-        this.addLenderForm.get('personal').get('email').setValue(data.status);
-        this.addLenderForm.get('bank').get('bankName').setValue(data.status);
-        this.addLenderForm.get('bank').get('acNum').setValue(data.status);
-        this.addLenderForm.get('bank').get('acHolderName').setValue(data.status);
-        this.addLenderForm.get('bank').get('ifscCode').setValue(data.status);
-        this.addLenderForm.get('bank').get('branch').setValue(data.status);
-        this.addLenderForm.get('bank').get('upiID').setValue(data.status);
-        this.addLenderForm.get('kyc').get('aadharNum').setValue(data.status);
-        this.addLenderForm.get('kyc').get('panNum').setValue(data.status);
-        this.addLenderForm.get('branchCode').setValue(data.branch_code);
+        this.addLenderForm.get('nbfcName').setValue(data?.name);
+        this.addLenderForm.get('addressLine1').setValue(data?.kyc_detail?.address_1);
+        this.addLenderForm.get('addressLine2').setValue(data?.kyc_detail?.address_2);
+        this.addLenderForm.get('city').setValue(data?.city);
+        this.addLenderForm.get('state').setValue(data?.kyc_detail.state.state_id);
+        this.addLenderForm.get('pinCode').setValue(data?.kyc_detail.pincode);
+        this.addLenderForm.get('contactNum').setValue(data?.phone_number);
+        this.addLenderForm.get('displayName').setValue(data?.display_name);
+        this.addLenderForm.get('personal').get('name').setValue(data?.status);
+        this.addLenderForm.get('personal').get('phoneNum').setValue(data?.status);
+        this.addLenderForm.get('personal').get('email').setValue(data?.status);
+        this.addLenderForm.get('bank').get('bankName').setValue(data?.status);
+        this.addLenderForm.get('bank').get('acNum').setValue(data?.status);
+        this.addLenderForm.get('bank').get('acHolderName').setValue(data?.status);
+        this.addLenderForm.get('bank').get('ifscCode').setValue(data?.status);
+        this.addLenderForm.get('bank').get('branch').setValue(data?.status);
+        this.addLenderForm.get('bank').get('upiID').setValue(data?.status);
+        this.addLenderForm.get('kyc').get('aadharNum').setValue(data?.status);
+        this.addLenderForm.get('kyc').get('panNum').setValue(data?.status);
+        this.addLenderForm.get('branchCode').setValue(data?.branch_code);
       } else {
         this.message.error(res?.message);
       }
