@@ -1,1 +1,93 @@
-<p>upload-document works!</p>
+<section>
+    <nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="modalTitle" [nzWidth]="action == 'view' ? '1000px' : '600px'"
+        (nzOnCancel)="handleCancel()" [nzFooter]="footerModal">
+
+        <!-- front/back switch for upload/view  -->
+        <section *ngIf="currDocumentData?.require_front_back && action !== 'verify'">
+            <nz-radio-group [(ngModel)]="currentDocumentType" nzButtonStyle="solid">
+                <label class="mb-3 mb-md-0" nz-radio [nzValue]="1">Front View</label>
+                <label class="mb-3 mx-3 mb-md-0" nz-radio [nzValue]="2">Back View</label>
+            </nz-radio-group>
+        </section>
+
+        <!-- View Action  -->
+        <section *ngIf="action == 'view'">
+            <!-- front/back  -->
+            <div class="my-5" *ngIf="currDocumentData?.require_front_back">
+                <div *ngIf="currentDocumentType == 1">
+                    <embed [src]="src1" class="w-100 h-100">
+                </div>
+                <div *ngIf="currentDocumentType == 2">
+                    <embed [src]="src2" class="w-100 h-100">
+                </div>
+            </div>
+            <!-- single  -->
+            <div class="my-5" *ngIf="!(currDocumentData?.require_front_back)">
+                <embed [src]="src1" class="w-100 h-100">
+            </div>
+        </section>
+
+        <!-- Upload Action  -->
+        <section *ngIf="action == 'upload'">
+            <!-- front/back  -->
+            <div class="col-md-12 mb-3" *ngIf="currDocumentData?.require_front_back; else uploadSingleFile">
+                <div class="my-5" *ngIf="currentDocumentType == 1">
+                    <nz-upload nzListType="picture" nzType="drag" [nzAccept]="'.pdf, .img, .jpeg, .png, .jpg'"
+                        [nzBeforeUpload]="beforeUploadName" [nzMultiple]="false" [(nzFileList)]="fileList">
+                        <p class="ant-upload-text">Upload {{ currDocumentData?.document_master_name }} front document</p>
+
+                        <button class="mt-md-4" nz-button nzType="primary">Upload</button>
+                    </nz-upload>
+                </div>
+                <div class="my-5" *ngIf="currentDocumentType == 2">
+                    <nz-upload nzListType="picture" nzType="drag" [nzAccept]="'.pdf, .img, .jpeg, .png, .jpg'"
+                        [nzBeforeUpload]="beforeUpload" [nzMultiple]="false" [(nzFileList)]="fileListSecond">
+                        <p class="ant-upload-text">Upload {{ currDocumentData?.document_master_name }} back document</p>
+                        <button class="mt-md-4" nz-button nzType="primary">Upload</button>
+                    </nz-upload>
+                </div>
+            </div>
+            <!-- single  -->
+            <ng-template #uploadSingleFile>
+                <nz-upload nzListType="picture" nzType="drag" [nzAccept]="'.pdf, .img, .jpeg, .png, .jpg'"
+                    [nzBeforeUpload]="beforeUploadName" [nzMultiple]="false" [(nzFileList)]="fileList">
+                    <p class="ant-upload-text">Drag and Drop {{ currDocumentData?.document_master_name }} file here</p>
+                    <p class="ant-upload-text">or</p>
+                    <button class="mt-md-4" nz-button nzType="primary">Upload</button>
+                </nz-upload>
+            </ng-template>
+        </section>
+
+        <!-- Verify Action  -->
+        <section *ngIf="action == 'verify'">
+            <div class="d-flex flex-column mb-3">
+                <nz-radio-group [(ngModel)]="verifyStatus" nzButtonStyle="solid">
+                    <label class="mb-3 mb-md-0" nz-radio [nzValue]="1">Approve</label>
+                    <label class="mb-3 mx-3 mb-md-0" nz-radio [nzValue]="2">Reject</label>
+                </nz-radio-group>
+                <h6 class="mt-5"><span class="text-danger">*</span> Remarks</h6>
+                <textarea [(ngModel)]="remarks" nz-input placeholder="Enter Remarks"
+                    [nzAutosize]="{ minRows: 3, maxRows: 5 }"></textarea>
+            </div>
+        </section>
+    </nz-modal>
+
+    <!-- title  -->
+    <ng-template #modalTitle>
+        <label *ngIf="action == 'view'" class="font-weight-semibold">View {{currDocumentData?.document_master_name}}</label>
+        <label *ngIf="action == 'verify'" class="font-weight-semibold">Verify {{currDocumentData?.document_master_name}}
+        </label>
+        <label *ngIf="action == 'upload'" class="font-weight-semibold">Upload {{currDocumentData?.document_master_name}}
+        </label>
+    </ng-template>
+
+    <!-- footer actions  -->
+    <ng-template #footerModal>
+        <button class="mt-md-4" nz-button nzType="link" (click)="handleCancel()">Cancel</button>
+        <button *ngIf="(action == 'upload')" class="mt-md-4" nz-button
+            [disabled]="!(_currentFileName && _currentFileName?.status !== 'removed')" (click)="handleSubmit(action)"
+            [nzLoading]="btnLoader" nzType="primary">Save</button>
+        <button *ngIf="(action == 'verify')" class="mt-md-4" nz-button [disabled]="!(verifyStatus && remarks)"
+            (click)="handleSubmit(action)" [nzLoading]="btnLoader" nzType="primary">Submit</button>
+    </ng-template>
+</section>

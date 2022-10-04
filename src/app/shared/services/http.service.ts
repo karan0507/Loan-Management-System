@@ -336,6 +336,9 @@ export class HttpService {
   public uploadLenderAgreement(): Observable<any> {
     return this.http.get(this.url + '')
   }
+  public uploadLenderKYCDocument(data) {
+    return this.http.post(this.url + 'lender/lender_admin-upload_kyc_document/', data)
+  }
   public showLenderAgreement(): Observable<any> {
     return this.http.get(this.url + '')
   }

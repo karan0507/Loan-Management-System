@@ -69,7 +69,6 @@ export class AddLenderComponent implements OnInit {
   isOkLoading: boolean = false;
   isKycDocumentsAdded:boolean= false;
   handleOk(): void {
-    console.log(this.fileList)
     this.isOkLoading = true; 
     let formData = new FormData();
     formData.append('name', this.addLenderForm.get('nbfcName').value);
@@ -114,6 +113,7 @@ export class AddLenderComponent implements OnInit {
   }
 
   editId: any;
+  kycDocuments:any[];
   setValuesForEdit() {
     if (!this.isEditMode) {
       return;
@@ -141,7 +141,7 @@ export class AddLenderComponent implements OnInit {
         this.addLenderForm.get('bank').get('upiID').setValue(data?.status);
         this.addLenderForm.get('kyc').get('aadharNum').setValue(data?.status);
         this.addLenderForm.get('kyc').get('panNum').setValue(data?.status);
-        this.addLenderForm.get('branchCode').setValue(data?.branch_code);
+        this.kycDocuments= data.kyc_document;
       } else {
         this.message.error(res?.message);
       }
@@ -191,11 +191,13 @@ export class AddLenderComponent implements OnInit {
     }
   }
 
-
-  fileList: NzUploadFile[] = [];
-  beforeUpload = (file: NzUploadFile): boolean => {
-    this.fileList = this.fileList.concat(file);
-    return false;
-  };
+  isDocumentModalOpen:boolean=false;
+  documentAction:string;
+  currentDocument:any;
+  onDocumentAction(action, documentData){
+    this.isDocumentModalOpen=true;
+    this.documentAction=action;
+    this.currentDocument=documentData;
+  }
 
 }
