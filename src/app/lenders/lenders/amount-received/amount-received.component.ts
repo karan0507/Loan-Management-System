@@ -4,6 +4,7 @@ import { HttpService } from 'src/app/shared/services/http.service';
 import { Output, EventEmitter } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NzMessageService } from 'ng-zorro-antd/message';
+import { differenceInCalendarDays } from 'date-fns';
 
 @Component({
   selector: 'app-amount-received',
@@ -11,7 +12,9 @@ import { NzMessageService } from 'ng-zorro-antd/message';
   styleUrls: ['./amount-received.component.css']
 })
 export class AmountReceivedComponent implements OnInit {
-
+  disabledDate = (current: Date): boolean =>
+  // Can not select days before today and today
+  differenceInCalendarDays(current, new Date()) > 0;
   @Input() isUpdateAmountModalOpen:boolean;
   @Input() amountDetails:any;
   @Input() api_call_loader:any;

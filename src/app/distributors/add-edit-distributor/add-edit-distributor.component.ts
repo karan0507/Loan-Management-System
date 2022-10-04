@@ -135,7 +135,9 @@ _currentFileName2
     this.getBranches()
     this.http.getDistributorsDetails(this.currentDistributorID).subscribe((res: any) => {
       if (res?.success) {
+        this.distributorForm.markAllAsTouched()
         this.currentDistributorDetials = res?.data
+        this.finalDocMaster = this.currentDistributorDetials?.documents
         this.distributorForm.get('firm_code').patchValue(this.currentDistributorDetials.firm_code ? this.currentDistributorDetials.firm_code : '')
         this.distributorForm.get('firm_name').patchValue(this.currentDistributorDetials.firm_name ? this.currentDistributorDetials.firm_name : '')
         this.distributorForm.get('firm_type').patchValue(this.currentDistributorDetials?.firm_type ? this.currentDistributorDetials?.firm_type : '')
@@ -173,18 +175,26 @@ _currentFileName2
   }
 
   beforeUploadName = (file: NzUploadFile): boolean => {
-    
-    this.fileListSecond = [];
-    // this.fileListSecond = this.fileListSecond.concat(file);
-    // console.log(typeof( this.fileList),  this.fileList[0]?.type);
-    this._currentFileName = file?.name;
-    console.log(this._currentFileName);
-    
-    // this.generateBase64View(file)
+
+    if (!((file?.type == 'pdf') || (file?.type == 'application/pdf') || (file?.type == 'img') || (file?.type == 'jpeg') || (file?.type == 'png') || (file?.type == 'jpg') || (file?.type == 'image/png'))) {
+      this.fileList = [];
+      this._currentFileName = null;
+      this.message.error('Please check the file type')
+      return false
+    }
+    this.fileList = [];
+    this.fileList = this.fileList.concat(file);
+    this._currentFileName = file;
     return false;
   };
 
   beforeUpload = (file: NzUploadFile): boolean => {
+    if (!((file?.type == 'pdf') || (file?.type == 'application/pdf') || (file?.type == 'img') || (file?.type == 'jpeg') || (file?.type == 'png') || (file?.type == 'jpg') || (file?.type == 'image/png'))) {
+      this.fileListSecond = [];
+      this._currentFileName2 = null;
+      this.message.error('Please check the file type')
+      return false
+    }
     this.fileListSecond = [];
     this.fileListSecond = this.fileListSecond.concat(file);
     this._currentFileName2 = file;

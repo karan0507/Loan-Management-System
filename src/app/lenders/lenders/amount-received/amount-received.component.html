@@ -29,7 +29,7 @@
                 <!-- date  -->
                 <nz-form-label [nzSpan]="24" class=" text-left">Date</nz-form-label>
                 <nz-form-control [nzSpan]="24" nzHasFeedback [nzErrorTip]="dateErrorTpl">
-                    <nz-date-picker class="w-100" formControlName="date" nz-input></nz-date-picker>
+                    <nz-date-picker class="w-100"  [nzDisabledDate]="disabledDate" formControlName="date" nz-input></nz-date-picker>
                     <ng-template #dateErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please select date!</ng-container>
                     </ng-template>
@@ -40,11 +40,11 @@
                 <nz-form-label [nzSpan]="24" class=" text-left">Amount</nz-form-label>
                 <nz-form-control [nzSpan]="24" nzHasFeedback [nzErrorTip]="amountErrorTpl">
                     <input type="text" nz-input formControlName="amount" [(ngModel)]="amountText" placeholder="Enter Amount" />
-                    <span class="text-primary">₹ {{amountText ? global.amountFromatterFinction(amountText) : '0'}}</span>
                     <ng-template #amountErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input amount!</ng-container>
                     </ng-template>
                 </nz-form-control>
+                <span class="text-primary">₹ {{amountText ? global.amountFromatterFinction(amountText) : '0'}}</span>
             </nz-form-item>
             <nz-form-item>
                 <!-- Transaction  -->
