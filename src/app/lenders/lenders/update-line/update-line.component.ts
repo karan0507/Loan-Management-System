@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
+import { NzDatePickerComponent } from 'ng-zorro-antd/date-picker';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from '../../../shared/services/http.service';
@@ -48,11 +49,13 @@ export class UpdateLineComponent implements OnInit {
       this.addLine.emit();
       this.updateLineForm.reset();
       this.message.success(res?.message);
+      this.rupeesValue="";
     }
       else{
         this.message.error(res?.message);
         this.api_call_loader['line']=false;
         this.isOkLoading=false;
+        this.rupeesValue="";
       }
   },)
     
@@ -88,7 +91,10 @@ export class UpdateLineComponent implements OnInit {
   @ViewChild ('inputElement', { static: false }) inputElement?: ElementRef;
   onChange(value: string): void {
     console.log(value);
-    if(value.length<1 || value.length==3){
+    if(value==null){
+      this.rupeesValue='';
+    }
+    else if(value.length<1 || value.length==3){
       this.rupeesValue='';
     }
     this.updateValue(value);
@@ -108,6 +114,14 @@ export class UpdateLineComponent implements OnInit {
     
     
   }
+
+  endValue: Date | null = null;
+
+  
+  disabledEndDate = (endValue: Date) => {
+    return  endValue.valueOf() > Date.now();
+  };
+  
 
 }
 

@@ -13,6 +13,7 @@ export class ImagesComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
+    this.expandedImage=null;
   }
   handleCancel(){
     
@@ -20,10 +21,14 @@ export class ImagesComponent implements OnInit {
         modal: false,
       }
       this.closeModal.emit(data);
-    
+     this.expandedImage=null;    
   }
   
   handleOk(){
-
+   
+  }
+  expandedImage : any;
+  onChangeImage(s){
+   this.expandedImage = s;
   }
 }
