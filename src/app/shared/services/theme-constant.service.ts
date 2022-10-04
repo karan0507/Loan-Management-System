@@ -39,7 +39,10 @@ export class ThemeConstantService {
             border: '#edf2f9',
             white: '#ffffff',
             dark: '#2a2a2a',
-            transparent: 'rgba(255, 255, 255, 0)'
+            transparent: 'rgba(255, 255, 255, 0)',
+            yellow : '#FAD337',
+            pink:'#F2637B',
+            skyblue:'#36CBCB'
         }
     };
 

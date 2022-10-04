@@ -176,7 +176,7 @@
                         </nz-form-control>
                     </nz-form-item>
                 </div> -->
-                <h5 class="font-weight-bold mb-3">Bank Details</h5>
+                <h5 class="font-weight-bold mb-3">Primary Bank Details</h5>
                 <div class="col-md-6">
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class="text-left" nzRequired>Acc Holder Name
@@ -249,10 +249,88 @@
                         </nz-form-control>
                     </nz-form-item>
                 </div>
-                <div class="col-md-6">
-                    <button nz-button class="text-primary font-weight-semibold" nzType="default" nzGhost>+ Add New Bank
+                <div class="col-md-6" *ngIf="!isAddNewBankAcc">
+                    <button nz-button (click)="isAddNewBankAcc = true;" class="text-primary font-weight-semibold" nzType="default" nzGhost>+ Add New Bank
                         Acc</button>
                 </div>
+
+                <section class="mt-3" *ngIf="isAddNewBankAcc">
+                    <h5 class="font-weight-bold mb-3">Secondary Bank Details</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" class="text-left" nzRequired>Acc Holder Name
+                                </nz-form-label>
+                                <nz-form-control [nzSpan]="14" nzErrorTip="Please check Acc holders name">
+                                    <nz-input-group>
+                                        <input type="text" nz-input formControlName="acc_name2"
+                                            placeholder="Enter Acc holder name" />
+                                    </nz-input-group>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" class="text-left" nzRequired>Bank Name
+                                </nz-form-label>
+                                <nz-form-control [nzSpan]="14" nzErrorTip="Please check your bank name">
+                                    <nz-input-group>
+                                        <input type="text" nz-input formControlName="bank_name2" placeholder="Enter Bank Name" />
+                                    </nz-input-group>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" class="text-left" nzRequired>IFSC Code
+                                </nz-form-label>
+                                <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your IFSC Code">
+                                    <nz-input-group>
+                                        <input type="text" nz-input formControlName="ifsc_code2" placeholder="Enter IFSC Code" />
+                                    </nz-input-group>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" class="text-left" nzRequired>A/C Number
+                                </nz-form-label>
+                                <nz-form-control [nzSpan]="14" nzErrorTip="Please check your A/C number">
+                                    <nz-input-group>
+                                        <input type="text" nz-input formControlName="ac_number2"
+                                            placeholder="Enter A/C number" />
+                                    </nz-input-group>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+        
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Branch
+                                </nz-form-label>
+                                <nz-form-control [nzSpan]="14" nzErrorTip="Please check your branch">
+                                    <nz-input-group>
+                                        <input type="text" nz-input formControlName="branch2" placeholder="Enter branch name" />
+                                    </nz-input-group>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Upload Cheque
+                                </nz-form-label>
+                                <nz-form-control [nzSpan]="14">
+                                    <nz-upload [nzAccept]="'.pdf, .img, .jpeg, .png, .jpg'" [nzBeforeUpload]="beforeUpload"
+                                        [nzMultiple]="false" [(nzFileList)]="fileListSecond">
+                                        <button nz-button nzType="link" nzShape="round"><span nz-icon nzType="upload"
+                                                class="mr-2"></span>Upload File</button>
+                                    </nz-upload>
+        
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                    </div>
+                </section>
             </div>
 
             <nz-divider></nz-divider>
@@ -262,9 +340,9 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Daily Credit Limit
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your branch">
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check credit limit">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="branch" placeholder="Enter branch name" />
+                                <input type="number" nz-input formControlName="daily_credit_limit" placeholder="Enter credit limit/day" />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -273,10 +351,10 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>No of Disbursement/Day
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your branch">
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check Disbursement/day">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="no_disbursement"
-                                    placeholder="Enter branch name" />
+                                <input type="number" nz-input formControlName="no_disbursement"
+                                    placeholder="Enter disbursement/day" />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -285,10 +363,10 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Overall Credit Limit
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your branch!">
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check overall credit limit">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="overall_credit"
-                                    placeholder="Enter branch name" />
+                                <input type="number" nz-input formControlName="overall_credit"
+                                    placeholder="Enter overall credit limit" />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -297,9 +375,9 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Max Approval Limit
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your branch">
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check max approval limit">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="branch" placeholder="Enter branch name" />
+                                <input type="number" nz-input formControlName="max_appr_limit" placeholder="Enter max approval limit" />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
