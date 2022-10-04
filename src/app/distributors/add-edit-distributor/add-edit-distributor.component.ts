@@ -70,6 +70,7 @@ _currentFileName2
       address_line_2: [null, [Validators.required]],
       city: [null, [Validators.required]],
       state: [null, [Validators.required]],
+      tan_number : [null, [Validators.required]],
       pincode: [null, [Validators.required]],
       license: [null, [Validators.required]],
       license_copy: [null, [Validators.required]],
@@ -98,6 +99,10 @@ _currentFileName2
     console.log(this.distributorForm.value.firm_name);
     this.loadBtn = true;
     let data = new FormData();
+
+    if(this.isEdit){
+      data['distributor_firm'] = this.currentDistributorID
+    }
     data.append('firm_name', this.distributorForm.get('firm_name').value);
     data.append('firm_type', this.distributorForm.get('firm_type').value);
     data.append('address_line_1', this.distributorForm.get('adddr_1').value);
@@ -105,6 +110,8 @@ _currentFileName2
     data.append('city', this.distributorForm.get('city').value);
     data.append('state', this.distributorForm.get('state').value);
     data.append('pincode', this.distributorForm.get('pincode').value);
+    data.append('tan_number', this.distributorForm.get('pincode').value);
+    
     data.append('license', this.distributorForm.get('pincode').value);
     data.append('license_copy', this.distributorForm.get('pincode').value);
     data.append('branchId', this.distributorForm.get('pincode').value);
@@ -113,9 +120,7 @@ _currentFileName2
     data.append('account_number', this.distributorForm.get('ac_number').value);
     data.append('ifsc', this.distributorForm.get('ifsc_code').value);
     data.append('branch', this.distributorForm.get('branch').value);
-    data.append('is_active', this.distributorForm.get('switch').value ? 'Active' : 'Inactive')
-
-    console.log(data);
+    // data.append('is_active', this.distributorForm.get('switch').value ? 'Active' : 'Inactive')
 
     this.http.addEditDistributor(data).subscribe((res: any) => {
       if (res?.success) {
@@ -170,6 +175,7 @@ _currentFileName2
         this.distributorForm.get('branchId').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address?.state : null)
       
         this.distributorForm.get('pincode').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address?.pincode : null)
+        this.distributorForm.get('tan_number').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address?.pincode : null)
         this.distributorForm.get('acc_name').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.account_holder_name : null)
         this.distributorForm.get('bank_name').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.bank_name : null)
         this.distributorForm.get('ac_number').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.account_number : null)
