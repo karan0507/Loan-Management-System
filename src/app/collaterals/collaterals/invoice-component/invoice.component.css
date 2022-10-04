@@ -1,0 +1,18 @@
+.wrapper h1{
+    font-size: 30px;
+    text-align: center;
+}
+.img-area{
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+.single-img{
+    padding: 0 20px 20px;
+}
+img:hover{
+    opacity: 5;
+    transition: 5s;
+}

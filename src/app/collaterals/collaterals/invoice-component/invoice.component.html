@@ -13,13 +13,12 @@
                 <img src="assets/images/others/Rectangle 3502.png" class="img-fluid" alt="">
             </div>
         </div> -->
-   <div nz-row class="" >
-    <div *ngFor="let item of invoiceArray">
-    <div  nz-col class="col" >
-        <img src="item" alt="" >
-    </div>
-    </div>
-   </div>
+      <div class="wrapper">
+        <h1>Invoice</h1>
+        <div class="img-area" *ngFor="let item of invoiceArray">
+            <div class="single-img"><img [src]="item"></div>
+        </div>
+      </div>
 
       </ng-container>
      </nz-modal> 
