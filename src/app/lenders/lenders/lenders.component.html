@@ -132,17 +132,20 @@
                 </div>
             </div>
         </section>
+
+     
+
     </nz-modal>
 
-    <nz-modal [(nzVisible)]="isUpdateLineModalOpen" [nzTitle]="modalTitle" [nzContent]="modalContent"
+    <!-- <nz-modal [(nzVisible)]="isUpdateLineModalOpen" [nzTitle]="modalTitle" [nzContent]="modalContent"
         [nzFooter]="modalFooter" (nzOnCancel)="this.isUpdateLineModalOpen=false" [nzClosable]="true">
 
         <ng-template #modalTitle>Update Line</ng-template>
         <ng-template #modalContent>
             <p class=" font-size-18">History</p>
             <nz-table #columnTable [nzData]="['']" [nzShowSizeChanger]="false" [nzFrontPagination]="false" nzBordered
-                [nzScroll]="{ x: '', y: '50vh' }">
-                <!-- Lender Table  -->
+                [nzScroll]="{ x: '', y: '30vh' }">
+                Lender Table 
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
@@ -157,6 +160,21 @@
                         <td>{{data?.amount}}</td>
                     </tr>
                      <tr>
+                        <td nzWidth="5rem">2</td>
+                        <td>12/4/21</td>
+                        <td>₹ 50,000</td>
+                    </tr>
+                    <tr>
+                        <td nzWidth="5rem">3</td>
+                        <td>12/4/21</td>
+                        <td>₹ 50,000</td>
+                    </tr>
+                    <tr>
+                        <td nzWidth="5rem">4</td>
+                        <td>12/4/21</td>
+                        <td>₹ 50,000</td>
+                    </tr>--> 
+                     <!-- <tr>
                         <td nzWidth="5rem"></td>
                         <td>Total</td>
                         <td>{{totalLineValue}}</td>
@@ -167,7 +185,7 @@
             <nz-form-item>
                 <nz-form-label [nzSpan]="8" class="text-left">Current Value</nz-form-label>
                 <nz-form-control [nzSpan]="13">
-                    {{totalLineValue}}
+                    {{'₹'+totalLineValue}}
                 </nz-form-control>
             </nz-form-item>
             <form nz-form [formGroup]="updateLineForm"   > 
@@ -179,11 +197,17 @@
             </nz-form-item>
 
             <nz-form-item>
-                <nz-form-label [nzSpan]="8" class=" text-left">Type New Value</nz-form-label>
-                <nz-form-control [nzSpan]="13" nzHasFeedback>
-                    <input type="text" nz-input formControlName="updateLineNewAmount" placeholder="Type New Value" />
+                <nz-form-label [nzSpan]="8" class=" text-left" >Type New Value</nz-form-label>
+                <nz-form-control [nzSpan]="13"  >
+                <nz-input-group nzPrefix="₹">
+                    <input type="text" #inputElement [ngModel]="value" (ngModelChange)="onChange($event)" nz-input formControlName="updateLineNewAmount" placeholder="Type New Value" />
+                </nz-input-group> 
+                <div>
+                    <span *ngIf="rupeesValue.length>0" class="text-center" style="color: rgb(15, 104, 15);">{{'₹'+rupeesValue}}</span>
+                </div> 
                 </nz-form-control>
             </nz-form-item>
+             
 
             <nz-form-item>
                 <nz-form-label [nzSpan]="8" class=" text-left">Remarks</nz-form-label>
@@ -195,15 +219,15 @@
                   ></textarea>
                 </nz-form-control>
             </nz-form-item>
-            </form>
-           
+            </form> 
         </ng-template>
         <ng-template #modalFooter>
             <button nz-button nzType="default" (click)="this.isUpdateLineModalOpen=false">Cancel</button>
-            <button nz-button nzType="primary" (click)="onUpdateLineModal(lender)" [nzLoading]="api_call_loader['button']">Save</button>
+            <button nz-button [disabled]="!updateLineForm.valid" nzType="primary" (click)="onUpdateLineModal(lender)" [nzLoading]="api_call_loader['button']">Save</button>
         </ng-template>
 
-    </nz-modal>
-
+    </nz-modal> -->
+    <app-update-line [isUpdateLineModalOpen]="isUpdateLineModalOpen" [LenderLineId]="LenderLineId" [LineList]="LineList" [total]="total" [api_call_loader]="api_call_loader" (closeLine)="closeLineModal($event)" (addLine)="getLineList()"></app-update-line>
+    <!-- <app-amount-received [isUpdateAmountModalOpen]="isUpdateAmountModalOpen"></app-amount-received> -->
     <app-amount-received [isUpdateAmountModalOpen]="isUpdateAmountModalOpen" [amountDetails]="amountDetails" [api_call_loader]="api_call_loader" (closeModal)="closeAmountModal($event)" (addAmount)="getAmountList()"></app-amount-received>
 </section>

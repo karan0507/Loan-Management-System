@@ -136,7 +136,7 @@ export class CustomersComponent implements OnInit {
     this.searchValue = null;
     this.globalDateRangeFilterData = null;
     this.currDistributor = null;
-    this.status = null;
+    this.currStatus = null;
     this.getCustomersData();
   }
 

@@ -5,6 +5,7 @@ import { promise } from 'protractor';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { differenceInCalendarDays } from 'date-fns/esm';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
+import { Data } from '@angular/router';
 
 @Component({
   selector: 'app-collaterals',
@@ -44,6 +45,9 @@ Today: [new Date(), new Date()],
   total_count: any ;
   searchValue: any
   collatralsList : any =[];
+  distributorFilter:any;
+  vaultsFilter : any;
+
 
   // collatralsList: any = [
   //   {id:1,name:'Rohit', firm_name:'PGNP',uid:'0231',no_of_peices:'9',gross_weight:'10',net_weight:'11',purity:'100',loan_rate:'209230',asset_value:'8,32,100',computed_value:'32122',current_value:'643311', pure_gold:'10',sr_no:'02122',gold_price:'52121',collateral_status:'Active', vault:'Vault 1'},
@@ -83,10 +87,15 @@ Today: [new Date(), new Date()],
       data['start_date'] = start_date;
       data['end_date'] = end_date;
     }
+    if(this.distributorFilter){
+      data['status']=this.distributorFilter;
+    }
+    if(this.vaultsFilter){
+      data['status']=this.vaultsFilter;
+    }
     this.api_call_loader['listLoader'] = true;
     this.http.getCollateralsList(data).subscribe((res: any) => {
       if (res?.success) {
-        console.log(res?.data.results);
         this.total_count = res?.data.total_count;
         this.collatralsList = res?.data.results;
         this.api_call_loader['listLoader'] = false
@@ -110,37 +119,66 @@ Today: [new Date(), new Date()],
     return isValid ? null : { 'whitespace': true };
   }
   
+  // get distributors
+  distributors:any[];
+  getDistributors(){
+    this.http.getDistributorsList().subscribe((res:any)=>{
+      if (res?.success) {
+        this.distributors = res?.data?.results;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
+  }
+
+  // get vaults
+  vaults : any[]
+  getVaults(){
+    this.http.getVaultList(null).subscribe((res)=>{
+     if(res?.success){
+      this.vaults = res?.data?.results;
+     }else{
+      this.message.error(res?.message);
+     }
+    })
+  }
 
   //modal
-  isVisible = false;
+  isVisibleImages = false;
+  isVisibleInvoice = false;
   // showModal(): void {
   //   this.isVisible = true;
   // }
-  image : any;
+  imageArray : any;
+  invoiceArray : any;
    
   showModalInvoice(id) : void{
+    this.isVisibleInvoice=true;
     this.fetchAdminCollateralInvoice(id);
   }
 
   showModalPhoto(id): void {
+    this.isVisibleImages=true;
     this.fetchAdminCollateralPhotos(id);// this.isVisible = true;
-    console.log(id);
+    
   }
 
-  handleOk(): void {
-    this.isVisible = false;
+  closeModalImage(data){
+    this.isVisibleImages=false;
+    this.imageArray=null;
+  }
+  closeModalInvoice(data){
+    this.isVisibleInvoice=false;
+    this.invoiceArray=null;
   }
 
-  handleCancel(): void {
-    this.isVisible = false;
-  }
   /// fetch admin photos
   fetchAdminCollateralPhotos(id){
     this.api_call_loader['button']=true;
     this.http.viewCollateralPhotos(id).subscribe((res : any)=>{
-      this.isVisible=true;
+      
       if(res?.data){
-       this.image = res?.data;
+       this.imageArray = res?.data;
       }
       this.api_call_loader['button']=false;
     },(err)=>{
@@ -151,9 +189,8 @@ Today: [new Date(), new Date()],
   // fetch collateralInvoice
   fetchAdminCollateralInvoice(id){
     this.http.viewCollateralInvoice(id).subscribe((res : any)=>{
-      this.isVisible=true;
       if(res?.data){
-       this.image = res?.data;
+       this.invoiceArray = res?.data;
       }
     },(err)=>{
         this.message.error(err.value);

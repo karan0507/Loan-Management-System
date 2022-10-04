@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { ThemeConstantService } from 'src/app/shared/services/theme-constant.service';
@@ -10,42 +10,73 @@ import { ThemeConstantService } from 'src/app/shared/services/theme-constant.ser
   styleUrls: ['./view-customer.component.css']
 })
 export class ViewCustomerComponent implements OnInit {
-statusList:any = []
-currStatus : any;
-// Chart Data Sets For Dummy 
-themeColors = this.colorConfig.get().colors;
-gray = this.themeColors.limeLight;
-blue = this.themeColors.blue;
-blueLight = this.themeColors.blueLight;
-cyan = this.themeColors.cyan;
-cyanLight = this.themeColors.cyanLight;
-gold = this.themeColors.gold;
-purple = this.themeColors.purple;
-purpleLight = this.themeColors.purpleLight;
-red = this.themeColors.red;
-pink = this.themeColors.pink
-yellow = this.themeColors.yellow;
-skyblue = this.themeColors.skyblue;
-orange = this.themeColors.orange;
-applicationStatusList : any = [{}]
-documentData : any = [
-  {id:1, name:'Aadhar Card',status:'pending', label:'Aadhar No.', value:'****7067'},
-  {id:2, name:'PAN Card',status:'pending',label:'PAN No.', value:'****3067M'},
-  {id:3, name:'GST Certificate',status:'pending', label:'GST number', value:'****7067'},
-  {id:4, name:'Memorandum of Agreement',status:'pending', label:'Aadhar No.', value:'****7067'},
+  statusList: any = []
+  currStatus: any;
+  selectedIndex = 0;
+  cardLoader={
+    'dashboard':false
+  }
+  _currCustomerId : any
 
-] 
 
-dummyData: number[] = [1];
-dummyDataLabels: string[] = ['No Data To Show'];
-dummyDataColors: Array<any> = [{
+  applicationStatusList: any = [{}]
+  documentData: any = [
+    { id: 1, name: 'Aadhar Card', status: 'pending', label: 'Aadhar No.', value: '****7067' },
+    { id: 2, name: 'PAN Card', status: 'pending', label: 'PAN No.', value: '****3067M' },
+    { id: 3, name: 'GST Certificate', status: 'pending', label: 'GST number', value: '****7067' },
+    { id: 4, name: 'Memorandum of Agreement', status: 'pending', label: 'Aadhar No.', value: '****7067' },
+
+  ]
+
+
+  constructor(private router: Router, public colorConfig: ThemeConstantService, public global: GlobalServicesService, public http: HttpService, private acroute: ActivatedRoute) { 
+   
+  }
+  // Chart Data Sets For Dummy 
+  themeColors = this.colorConfig.get().colors;
+  gray = this.themeColors.limeLight;
+  blue = this.themeColors.blue;
+  blueLight = this.themeColors.blueLight;
+  cyan = this.themeColors.cyan;
+  cyanLight = this.themeColors.cyanLight;
+  gold = this.themeColors.gold;
+  purple = this.themeColors.purple;
+  purpleLight = this.themeColors.purpleLight;
+  red = this.themeColors.red;
+  pink = this.themeColors.pink
+  yellow = this.themeColors.yellow;
+  skyblue = this.themeColors.skyblue;
+  orange = this.themeColors.orange;
+
+  dummyData: number[] = [1];
+  dummyDataLabels: string[] = ['No Data To Show'];
+  dummyDataColors: Array<any> = [{
     backgroundColor: [this.gray],
     pointBackgroundColor: [this.gray]
-}];
-customersChartType = 'doughnut';
+  }];
+  customersChartLabels: string[] = ['Disbursed Amount', 'Interest', 'Penalty', 'Fees'];
+  customersChartData: Array<Number> = [2312321, 3221123, 1213221,3221322];
+  customersChartColors: Array<any> = [{
+    backgroundColor: [this.red, this.yellow, this.skyblue, this.purple],
+    pointBackgroundColor: [ this.red, this.yellow, this.skyblue, this.purple,]
+  }];
+  customersChartOptions: any = {
+    cutoutPercentage: 75,
+    maintainAspectRatio: false,
+    //     title: {
+    //       display: true,
+    //       position: "center",
+    //       text: 'Upcoming Meetings'
+    //   },
+    //   legend: {
+    //       display: false
+    //   },
+    //   centertext: "123"
+  }
+  customersChartType = 'doughnut';
 
-  constructor(private router: Router, public colorConfig : ThemeConstantService, public global : GlobalServicesService, public http: HttpService) { }
- 
+
+
   authorizedUserData: any = [
     {
       "name": "Romin Irani",
@@ -118,9 +149,9 @@ customersChartType = 'doughnut';
 
 
   dashboardCardData: any = [
-    { name: 'Total Active Loans', value: 5,src:'../../../assets/images/icons/Group 147222.svg' },
-    { name: 'Total Collaterals', value: 8,src:'../../../assets/images/icons/Group 147194.svg' },
-    { name: 'Total Distributors', value: 9, src:'../../../assets/images/icons/Group 147218.svg' },
+    { name: 'Total Active Loans', value: 5, src: '../../../assets/images/icons/Group 147222.svg' },
+    { name: 'Total Collaterals', value: 8, src: '../../../assets/images/icons/Group 147194.svg' },
+    { name: 'Total Distributors', value: 9, src: '../../../assets/images/icons/Group 147218.svg' },
   ]
 
   recenTransactionData: any = [
@@ -138,6 +169,20 @@ customersChartType = 'doughnut';
   isInActiveUser: boolean = false
 
   ngOnInit(): void {
+    this.cardLoader['dashboard'] = true
+    setTimeout(() => {
+        this.cardLoader['dashboard'] = false
+    }, 400);
+    this.acroute.queryParams.subscribe((params: any) => {
+        if (params['id']) {
+            this._currCustomerId = params['id']
+        }
+        if(params['tabSection']){
+            this.selectedIndex = params['tabSection']
+        }else{
+            this.selectedIndex = 0
+        }
+    });
   }
 
   handleCancel() {
@@ -146,12 +191,17 @@ customersChartType = 'doughnut';
     this.isInActiveUser = false
   }
 
-  onBack(){
+  onBack() {
     this.router.navigateByUrl('/customer')
   }
 
-  updateCustomerStatus(data){
+  updateCustomerStatus(data) {
     console.log(data);
-    
+
   }
+
+  onTabChange(tab){
+    this.selectedIndex = tab?.index
+    this.router.navigate([this.router.url.split('?')[0]], { queryParams: { id: this._currCustomerId, tabSection: this.selectedIndex } }); 
+}
 }

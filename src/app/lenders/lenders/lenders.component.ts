@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators, FormBuilder } from '@angular/forms';
 import { differenceInCalendarDays } from 'date-fns';
+import { valueFunctionProp } from 'ng-zorro-antd/core/util';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
@@ -26,7 +27,7 @@ customRanges = {
   'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
   // d.setMonth(d.getMonth() - 3);
 };
-  constructor(private formBuilder: FormBuilder,private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
+  constructor(private globalService :GlobalServicesService,private formBuilder: FormBuilder,private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
   // modal
   isDeleteModalOpen: boolean = false;  
   isModalOpen: boolean = false;
@@ -49,19 +50,16 @@ customRanges = {
   total_count: any
   searchValue: any
   lendersList: any = [];
-  updateLineForm : FormGroup;
+  
   //search
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
     this.getLendersList();
-    this.updateLineForm = this.formBuilder.group({
-      'updateLineDate' : [null,Validators.required],
-      'updateLineNewAmount': [null,Validators.required],
-      'updateLineRemarks' : [null,Validators.required]
-    },
-    );
+   
   }
+
+   
 
   getLendersList(tableFilter?) {
     this.api_call_loader['listLoader'] = true;
@@ -139,43 +137,46 @@ customRanges = {
     })
   }
 
-  // open line model
-  LineData : any;
-  totalLineValue : number;
-  LenderLineId;
+  
+//Line update
+  LineList : any;
+  LenderLineId: any;
+  total ;
   openLineModel(id ){
     this.LenderLineId=id;
-    this.http.getLenderLine(id).subscribe((res)=>{
-       this.LineData = res?.data?.line;
-       let total : number=0;
-       for(let element of this.LineData){
-           total=total+element.amount;
-       }
-      this.totalLineValue=total;
-       this.isUpdateLineModalOpen=true;
-    })
+    this.isUpdateLineModalOpen=true;
+    this.getLineList();
+  }
 
+  getLineList(){
+    this.api_call_loader['line'] = true;
+    console.log(this.LenderLineId);
+    this.http.getLenderLine(this.LenderLineId).subscribe((res)=>{
+      if(res?.success){
+        this.LineList = res?.data?.line;
+        let sum =0;
+        for(let i of this.LineList){
+          sum=sum+i.amount;
+        }
+        this.total = sum;
+        console.log(sum);
+
+        this.api_call_loader['line']=false;
+      }else{
+        this.api_call_loader['line']=false;
+        this.message.error(res?.message);
+      }
+      
+   })
+  }
+
+  closeLineModal(data){
+    this.isUpdateLineModalOpen= data['modal'];
+    this.total=0;
+    this.lenderId=null;
+    this.LineList=null;
   }
   
-  onUpdateLineModal(){
-    this.api_call_loader['button']=true;
-    let formData = new FormData();
-    console.log(this.formatDate(this.updateLineForm.get('updateLineDate').value));
-    formData.append('lender_id','12');
-    formData.append('amount', this.updateLineForm.get('updateLineNewAmount').value);
-    formData.append('commitment_date',this.formatDate(this.updateLineForm.get('updateLineDate').value));
-    formData.append('remarks',this.updateLineForm.get('updateLineRemarks').value);
-     this.http.updateLenderLine(formData).subscribe((res)=>{
-        if(res?.success){
-        this.message.success(res?.message);
-        this.api_call_loader['button']=false;
-      }
-        else{
-          this.message.error(res?.message);
-          this.api_call_loader['button']=false;
-        }
-    },)
-  }
 
   amountDetails:any;
   lenderId:any;
