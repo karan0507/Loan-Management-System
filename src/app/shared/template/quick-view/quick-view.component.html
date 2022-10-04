@@ -65,8 +65,13 @@
                <nz-form-item>
                <nz-form-label [nzSm]="24" [nzXs]="24" nzFor="new_password" class="text-left" nzRequired>New Password
                </nz-form-label>
-               <nz-form-control [nzSm]="24" [nzXs]="24" nzErrorTip="Please input New Password!">
-                   <input nz-input type="text" formControlName="new_password" required />
+               <nz-form-control [nzSm]="24" [nzXs]="24" nzHasFeedback nzErrorTip="Please input New Password!">
+                 <nz-input-group [nzSuffix]="suffixTemplate">
+                   <input nz-input [type]="passwordVisible ? 'text' : 'password'" formControlName="new_password" (ngModelChange)="validateConfirmPassword()" />
+                </nz-input-group>
+                <ng-template #suffixTemplate>
+                    <i nz-icon [nzType]="passwordVisible ? 'eye-invisible' : 'eye'" (click)="passwordVisible = !passwordVisible"></i>
+                  </ng-template>
                </nz-form-control>
                </nz-form-item>
                <!-- <span *ngIf="!changePasswordForm.get('new_password' ).valid && changePasswordForm.get('new_password').touched" > Please enter a valid Password!</span> -->
@@ -76,8 +81,17 @@
             <nz-form-item>
                 <nz-form-label [nzSm]="24" [nzXs]="24" nzFor="retype_password" class="text-left" nzRequired>Confirm new Password
                 </nz-form-label>
-                <nz-form-control [nzSm]="24" [nzXs]="24" nzErrorTip="Please input Confirm new Password!">
-                    <input nz-input type="text" formControlName="retype_password" />
+                <nz-form-control [nzSm]="24" [nzXs]="24"  nzHasFeedback [nzErrorTip]="passwordErrorTpl">
+                    <nz-input-group [nzSuffix]="suffixTemplate1">
+                    <input nz-input [type]="confirmPasswordVisible ? 'text' : 'password'" formControlName="retype_password" />
+                </nz-input-group>
+                <ng-template #suffixTemplate1>
+                    <i nz-icon [nzType]="confirmPasswordVisible ? 'eye-invisible' : 'eye'" (click)="confirmPasswordVisible = !confirmPasswordVisible"></i>
+                  </ng-template>
+                  <ng-template #passwordErrorTpl let-control>
+                    <ng-container *ngIf="control.hasError('required')">Please confirm your password!</ng-container>
+                    <ng-container *ngIf="control.hasError('confirm')">Password is inconsistent!</ng-container>
+                  </ng-template>
                 </nz-form-control>
             </nz-form-item>
         
