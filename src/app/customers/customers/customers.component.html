@@ -79,13 +79,13 @@
                         <td >{{data?.branch ? data?.branch?.branch_name : '--'}}</td>
                         <td>
                             <!-- isCountModal = true; _currCountData = data?.loans; title = 'Loans' -->
-                            <div [ngClass]="data?.loans?.length > 0 ? 'pointer' : ''" [style.pointer-events]="data?.loans?.length > 0 ? 'auto' : 'none'" routerLink=" /lms/loans">
+                            <div [ngClass]="data?.loans?.length > 0 ? 'pointer' : ''" [style.pointer-events]="data?.loans?.length > 0 ? 'auto' : 'none'" [routerLink]="['view-customer']" [queryParams]="{id:data.id, tabSection:1}">
                                 {{data?.loans?.length > 0 ? (data?.loans?.length) : '-' }}
                             </div>
                         </td>
                         <td >
                             <!-- (click)="isCountModal = true; _currCountData = data?.distributor; title = 'Distributors'" -->
-                            <div [ngClass]="data?.distributor?.length > 0 ? 'pointer' : ''" [style.pointer-events]="data?.distributor?.length > 0 ? 'auto' : 'none'" routerLink="/distributors">
+                            <div [ngClass]="data?.distributor?.length > 0 ? 'pointer' : ''" [style.pointer-events]="data?.distributor?.length > 0 ? 'auto' : 'none'" [routerLink]="['view-customer']" [queryParams]="{id:data.id, tabSection:3}">
                                 {{data?.distributor?.length > 0 ? (data?.distributor?.length) : '-' }}
                             </div>
                         </td>

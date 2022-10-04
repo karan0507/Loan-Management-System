@@ -1,3 +1,4 @@
+import { ThemeConstantService } from './../shared/services/theme-constant.service';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -19,6 +20,9 @@ import { NgChartjsModule } from 'ng-chartjs';
     ReactiveFormsModule,
     DemoNgZorroAntdModule,
     NgChartjsModule
-  ]
+  ],
+  providers: [
+    ThemeConstantService,
+],
 })
 export class CustomersModule { }

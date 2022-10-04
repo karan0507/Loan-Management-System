@@ -1,0 +1,24 @@
+ <nz-modal [(nzVisible)]="isVisibleImages" nzTitle="Images" [nzWidth]="600"  [nzOkDisabled]="true" (nzOnCancel)="handleCancel()" (nzOnOk)="handleOk()" >
+      <ng-container *nzModalContent>
+        <!-- <div class="d-flex justify-center-around">
+            <img [src]="imageArray[0]" class="img-fluid w=100 h=50" alt="" [nzLoading]="api_call_loader['button']">
+            <<img src="assets/images/others/Rectangle 3502.png" class="img-fluid w-100 h-100" alt=""> -->
+        <!-- </div>  -->
+        <!-- < src="assets/images/others/Rectangle 3501.png" --> 
+        <!-- <div class="row">
+            <div class="col-lg-12">
+                <img src="assets/images/others/Rectangle 3501.png" class="img-fluid" alt="">
+            </div>
+            <div class="col-lg-12">
+                <img src="assets/images/others/Rectangle 3502.png" class="img-fluid" alt="">
+            </div>
+        </div> -->
+        <nz-card nzTitle="Cart Title">
+            <div nz-card-grid [ngStyle]="gridStyle" [nzCover]="coverTemplate">Content</div>
+          </nz-card>
+            <ng-template #coverTemplate>
+                <img alt="example" [src]="imageArray[0]" />
+              </ng-template>
+        
+      </ng-container>
+    </nz-modal> 

@@ -61,10 +61,11 @@ export class GlobalServicesService {
       }
 
 
-      getDataForKeyEvent(type){
+      getDataForKeyEvent(type, search?){
             let data = {}
             data['page'] = 1;
-            data['limit'] = '30'
+            data['limit'] = '30',
+            data['search'] = search;
             switch (type) {
                   case 'customer':
                         data['keyword']
