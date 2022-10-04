@@ -14,6 +14,7 @@ export class UploadDocumentComponent implements OnInit {
   @Input() isModalOpen: boolean = false;
   @Input() action: any;
   @Input() currDocumentData: any;
+  @Input() lenderId: any;
   @Output() close = new EventEmitter<any>();
 
   verifyStatus = 1
@@ -32,7 +33,7 @@ export class UploadDocumentComponent implements OnInit {
   constructor(public http: HttpService, public message: NzMessageService, public sanitize: DomSanitizer) { }
 
   ngOnInit(): void {
-    console.log(this.isModalOpen, this.action, this.currDocumentData);
+    console.log(this.isModalOpen, this.action, this.currDocumentData, this.lenderId);
     if (this.currDocumentData?.require_front_back) {
       this.isDoubleSide = true;
     } else {
@@ -90,7 +91,7 @@ export class UploadDocumentComponent implements OnInit {
       this.btnLoader = true;
       let formData = new FormData();
 
-      formData.append('lender_id', this.currDocumentData?.customerId)
+      formData.append('lender_id', this.lenderId)
       formData.append('document_master_id', this.currDocumentData?.document_master)
 
       if (this.currDocumentData?.require_front_back) {
