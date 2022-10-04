@@ -10,10 +10,11 @@ import { ViewLendersComponent } from './view-lenders/view-lenders.component';
 import { ParentLenderComponent } from './parent-lender/parent-lender.component';
 import { AmountReceivedComponent } from './lenders/amount-received/amount-received.component';
 import { UpdateLineComponent } from './lenders/update-line/update-line.component';
+import { UploadDocumentComponent } from './lenders/upload-document/upload-document.component';
 
 
 @NgModule({
-  declarations: [LendersComponent, AddLenderComponent, ViewLendersComponent, ParentLenderComponent, AmountReceivedComponent,UpdateLineComponent],
+  declarations: [LendersComponent, AddLenderComponent, ViewLendersComponent, ParentLenderComponent, AmountReceivedComponent,UpdateLineComponent, UploadDocumentComponent],
   imports: [
     CommonModule,
     LendersRoutingModule,
