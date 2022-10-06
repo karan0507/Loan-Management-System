@@ -39,7 +39,7 @@ export class CommonLayoutComponent {
     // Status 
     isShowStatus: boolean = false;
     constructor(private router: Router, private activatedRoute: ActivatedRoute, private themeService: ThemeConstantService, private message: NzMessageService,
-        private http: HttpService, private permissionsService: NgxPermissionsService, private globaldata: GlobalServicesService) {
+        private http: HttpService, private permissionsService: NgxPermissionsService, public globaldata: GlobalServicesService) {
         this.router.events.pipe(
             filter(event => event instanceof NavigationEnd),
             map(() => {
