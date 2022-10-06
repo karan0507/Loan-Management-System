@@ -158,6 +158,7 @@ Today: [new Date(), new Date()],
   //   this.isVisible = true;
   // }
   imageArray : any;
+  blockImage:any;
   invoiceArray : any;
    
   showModalInvoice(id) : void{
@@ -187,6 +188,8 @@ Today: [new Date(), new Date()],
       
       if(res?.data){
        this.imageArray = res?.data;
+       if(this.imageArray){
+       this.blockImage = this.imageArray[0];}
       }
       this.api_call_loader['button']=false;
     },(err)=>{
