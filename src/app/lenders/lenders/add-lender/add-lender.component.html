@@ -287,5 +287,6 @@
 </div>
 
 <section *ngIf="isDocumentModalOpen">
-  <app-upload-document [isModalOpen]="isDocumentModalOpen" [action]="documentAction" [currDocumentData]="currentDocument" [lenderId]="editId"></app-upload-document>
+  <app-upload-document [isModalOpen]="isDocumentModalOpen" [action]="documentAction" [currDocumentData]="currentDocument" [lenderId]="editId"
+  (close)="documentAction = null; currentDocument = null; isDocumentModalOpen = false; setValuesForEdit()"></app-upload-document>
 </section>

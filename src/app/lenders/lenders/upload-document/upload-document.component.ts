@@ -3,6 +3,8 @@ import { NzMessageService } from 'ng-zorro-antd/message';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NzUploadFile } from 'ng-zorro-antd/upload';
+import { saveAs } from 'file-saver';
+import { Observable, Observer } from 'rxjs';
 
 @Component({
   selector: 'app-upload-document',
@@ -114,19 +116,44 @@ export class UploadDocumentComponent implements OnInit {
       })
     }
     else if(type == 'verify'){
-      // this.btnLoader = true;
-      // let formData = new FormData();
-      // formData.append('lender_id', this.currDocumentData?.customerId)
-      // formData.append('document_master', this.currDocumentData?.document_master)
-      // formData.append('document_status', (this.verifyStatus == 1 ? 'Approved' : 'Rejected'))
-      // console.log(this.verifyStatus, this.currDocumentData?.customerId, this.currDocumentData?.document_master);
-      // this.http.veryifyCustomerDocument(formData).subscribe((res:any)=>{
-      //   if(res?.success){
-      //     this.message.success(res?.message);
-      //     this.btnLoader = false;
-      //     this.handleCancel();
-      //   }
-      // })
+      this.btnLoader = true;
+      let formData = new FormData();
+      formData.append('lender_id', this.lenderId);
+      formData.append('document_master', this.currDocumentData?.document_master);
+      formData.append('document_status', (this.verifyStatus == 1 ? 'Approved' : 'Rejected'));
+      formData.append('remarks', this.remarks);
+      this.http.veryifyLenderDocument(formData).subscribe((res:any)=>{
+        if(res?.success){
+          this.message.success(res?.message);
+          this.btnLoader = false;
+          this.handleCancel();
+        }
+      })
     }
+  }
+
+  base64Image: any;
+  onDownload(imageSide){
+    const generateloader = this.message.loading('Downloading File..', { nzDuration: 0 }).messageId;
+    let imageUrl:string;
+    switch (imageSide) {
+      case 1:
+        imageUrl=this.src1;
+        break;
+    
+      case 2:
+        imageUrl=this.src2;
+        break;
+
+      case '':
+        imageUrl=this.src1;
+        break;
+    
+      default:
+        break;
+    }
+   
+    this.message.remove(generateloader);
+
   }
 }
