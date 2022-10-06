@@ -13,7 +13,15 @@
                         </nz-form-control>
                     </nz-form-item>
                 </div>
-
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired nzFor="name">Firm Code
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your full name!">
+                            <input type="text" [readonly]="true" nz-input formControlName="firm_code" placeholder="Enter Full Name" />
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
                 <div class="col-md-6">
                     <nz-form-item>
                         <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Firm Name

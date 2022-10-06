@@ -324,8 +324,8 @@ export class HttpService {
   public addNewLender(formData): Observable<any> {
     return this.http.post(this.url + 'lender/lender_admin-post/', formData)
   }
-  public editLender(): Observable<any> {
-    return this.http.get(this.url + '')
+  public editLender(formData): Observable<any> {
+    return this.http.post(this.url + 'lender/lender_admin-edit/', formData)
   }
   public viewLenderDetails(id): Observable<any> {
     return this.http.get(this.url + 'lender/lender_admin-detail/'+ id);
@@ -335,6 +335,9 @@ export class HttpService {
   }
   public uploadLenderAgreement(): Observable<any> {
     return this.http.get(this.url + '')
+  }
+  public uploadLenderKYCDocument(data) {
+    return this.http.post(this.url + 'lender/lender_admin-upload_kyc_document/', data)
   }
   public showLenderAgreement(): Observable<any> {
     return this.http.get(this.url + '')
@@ -351,6 +354,10 @@ export class HttpService {
   public updateLenderLine(data) : Observable<any>{
     return this.http.post((this.url + 'lender/lender_admin-add_line/'), data);
   }
+  public veryifyLenderDocument(data) {
+    return this.http.put(this.url + 'lender/lender_admin-verify_kyc_document/', data)
+  }
+
 
   // Access Control
   public getRoleMapping(id): Observable<any> {

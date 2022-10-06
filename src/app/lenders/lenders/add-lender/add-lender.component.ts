@@ -69,7 +69,6 @@ export class AddLenderComponent implements OnInit {
   isOkLoading: boolean = false;
   isKycDocumentsAdded:boolean= false;
   handleOk(): void {
-    console.log(this.fileList)
     this.isOkLoading = true; 
     let formData = new FormData();
     formData.append('name', this.addLenderForm.get('nbfcName').value);
@@ -93,27 +92,37 @@ export class AddLenderComponent implements OnInit {
     formData.append('pincode', this.addLenderForm.get('pinCode').value);
     formData.append('lender_type', this.addLenderForm.get('lenderType').value);
     this.lenderType=='Child'?  formData.append('lender_parent', this.addLenderForm.get('lender').value):'';
-    this.isEditMode ? formData.append('id', this.editId) : '';
+    this.isEditMode ? formData.append('lender_id', this.editId) : '';
 
-    this.http.addNewLender(formData).subscribe(res => {
-      if (res?.success) {
-        this.isOkLoading = false;
-        this.message.success(res?.message);
-        this.route.navigate(['/masters/lenders'])
-      } else {
-        this.message.error(res?.message);
-        this.isOkLoading = false;
-      }
-    });
-  }
-
-  onCancel(e: MouseEvent): void {
-   this.onReset(e);
-
-    this.route.navigate(['/masters/lenders'])
+    let routerLink:string= this.lenderType=='Child'? '/child-lenders':'/parent-lenders';
+    if(this.isEditMode){
+      this.http.editLender(formData).subscribe(res => {
+        if (res?.success) {
+          this.isOkLoading = false;
+          this.message.success(res?.message);
+          this.route.navigate([`/lenders${routerLink}`]);
+        } else {
+          this.message.error(res?.message);
+          this.isOkLoading = false;
+        }
+      });   
+    }
+    else{
+      this.http.addNewLender(formData).subscribe(res => {
+        if (res?.success) {
+          this.isOkLoading = false;
+          this.message.success(res?.message);
+          this.route.navigate([`/lenders${routerLink}`]);
+        } else {
+          this.message.error(res?.message);
+          this.isOkLoading = false;
+        }
+      });
+    }
   }
 
   editId: any;
+  kycDocuments:any[];
   setValuesForEdit() {
     if (!this.isEditMode) {
       return;
@@ -122,26 +131,26 @@ export class AddLenderComponent implements OnInit {
     this.http.viewLenderDetails(this.editId).subscribe(res => {
       if (res?.success) {
         const data = res?.data;
-        this.addLenderForm.get('nbfcName').setValue(data.branch_name);
-        this.addLenderForm.get('addressLine1').setValue(data.address_line_1);
-        this.addLenderForm.get('addressLine2').setValue(data.address_line_2);
-        this.addLenderForm.get('city').setValue(data.city);
-        this.addLenderForm.get('state').setValue(data.state.id);
-        this.addLenderForm.get('pinCode').setValue(data.pincode);
-        this.addLenderForm.get('contactNum').setValue(data.branch_contact_number);
-        this.addLenderForm.get('displayName').setValue(data.status);
-        this.addLenderForm.get('personal').get('name').setValue(data.status);
-        this.addLenderForm.get('personal').get('phoneNum').setValue(data.status);
-        this.addLenderForm.get('personal').get('email').setValue(data.status);
-        this.addLenderForm.get('bank').get('bankName').setValue(data.status);
-        this.addLenderForm.get('bank').get('acNum').setValue(data.status);
-        this.addLenderForm.get('bank').get('acHolderName').setValue(data.status);
-        this.addLenderForm.get('bank').get('ifscCode').setValue(data.status);
-        this.addLenderForm.get('bank').get('branch').setValue(data.status);
-        this.addLenderForm.get('bank').get('upiID').setValue(data.status);
-        this.addLenderForm.get('kyc').get('aadharNum').setValue(data.status);
-        this.addLenderForm.get('kyc').get('panNum').setValue(data.status);
-        this.addLenderForm.get('branchCode').setValue(data.branch_code);
+        this.addLenderForm.get('nbfcName').setValue(data?.name);
+        this.addLenderForm.get('addressLine1').setValue(data?.kyc_detail?.address_1);
+        this.addLenderForm.get('addressLine2').setValue(data?.kyc_detail?.address_2);
+        this.addLenderForm.get('city').setValue(data?.kyc_detail.city);
+        this.addLenderForm.get('state').setValue(data?.kyc_detail.state.state_id);
+        this.addLenderForm.get('pinCode').setValue(data?.kyc_detail.pincode);
+        this.addLenderForm.get('contactNum').setValue(data?.phone_number);
+        this.addLenderForm.get('displayName').setValue(data?.display_name);
+        this.addLenderForm.get('personal').get('name').setValue(data?.status);
+        this.addLenderForm.get('personal').get('phoneNum').setValue(data?.status);
+        this.addLenderForm.get('personal').get('email').setValue(data?.status);
+        this.addLenderForm.get('bank').get('bankName').setValue(data?.bank.bank_name);
+        this.addLenderForm.get('bank').get('acNum').setValue(data?.bank.account_number);
+        this.addLenderForm.get('bank').get('acHolderName').setValue(data?.bank.account_holder_name);
+        this.addLenderForm.get('bank').get('ifscCode').setValue(data?.bank.ifsc_code);
+        this.addLenderForm.get('bank').get('branch').setValue(data?.bank.branch);
+        this.addLenderForm.get('bank').get('upiID').setValue(data?.bank.primary_upi);
+        this.addLenderForm.get('kyc').get('aadharNum').setValue(data?.kyc_detail.aadhar_no);
+        this.addLenderForm.get('kyc').get('panNum').setValue(data?.kyc_detail?.status);
+        this.kycDocuments= data.kyc_document;
       } else {
         this.message.error(res?.message);
       }
@@ -191,11 +200,13 @@ export class AddLenderComponent implements OnInit {
     }
   }
 
-
-  fileList: NzUploadFile[] = [];
-  beforeUpload = (file: NzUploadFile): boolean => {
-    this.fileList = this.fileList.concat(file);
-    return false;
-  };
+  isDocumentModalOpen:boolean=false;
+  documentAction:string;
+  currentDocument:any;
+  onDocumentAction(action, documentData){
+    this.isDocumentModalOpen=true;
+    this.documentAction=action;
+    this.currentDocument=documentData;
+  }
 
 }
