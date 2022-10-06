@@ -33,9 +33,10 @@
                     <!-- <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
                     <nz-option [nzValue]="'no'" nzLabel="No"></nz-option> -->
                 </nz-select>
-                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Status">
-                    <nz-option [nzValue]="'yes'" nzLabel="Active"></nz-option>
-                    <nz-option [nzValue]="'no'" nzLabel="Inactive"></nz-option>
+                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Status"
+                [(ngModel)]="status" (ngModelChange)="getCollatralsList()" (nzFocus)="global.getStatus('for_collaterals')">
+                <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id"></nz-option>
+        
                 </nz-select>
             <!-- </nz-select> -->
             </div>

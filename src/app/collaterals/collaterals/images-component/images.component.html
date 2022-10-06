@@ -30,15 +30,34 @@
           </div>
         </nz-list> -->
 
-        <div *ngIf="imageArray.length>0" class="container">
-          <img id="expandedImg" [src]="expandedImage" style="width:100%">
-        </div>
+        <!-- <div  class="container"> -->
+          <!-- <nz-card  [nzHeight]="'7rem'" [nzBorderless]="true">
+          <img id="expandedImg" [src]="expandedImage" [height]="'100%'"
+          width="100%"
+          class="img-fluid"
 
-        <div class="row">
-          <div   class="column" *ngFor="let item of imageArray">
-            <img [src]="item" alt="Nature" (click)="onChangeImage(item)">
-          </div>          
-        </div>
+          >
+        </nz-card>
+         </div> -->
+
+        <!-- <div class="row"> -->
+          <!-- <div   class="column" *ngFor="let item of imageArray"> -->
+            <!-- <img [src]="item"  (click)="onChangeImage(item)"> -->
+          <!-- </div>           -->
+        <!-- </div> --> 
+        <div class="container-fluid">
+          <h1 class="mt-5">Bootstrap 4 Horizontal Scrolling</h1>
+          <p class="subtitle">Horizontal scrolling without CSS. Just copy scrolling wrapper classes</p>
+          <div class="scrolling-wrapper row flex-row flex-nowrap mt-4 pb-4 pt-2" *ngFor="let item of imageArray">
+            
+            <div class="col-5">
+              <div class="card card-block card-5">
+                <img [src]="item" alt="" srcset="">
+              </div>
+            </div>
+            
+          </div>
+      </div>
     
       </ng-container>
     </nz-modal> 

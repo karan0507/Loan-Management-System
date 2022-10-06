@@ -14,6 +14,7 @@ export class ImagesComponent implements OnInit {
 
   ngOnInit(): void {
     this.expandedImage=null;
+    this.status=false;
   }
   handleCancel(){
     
@@ -27,8 +28,10 @@ export class ImagesComponent implements OnInit {
   handleOk(){
    
   }
+  status : boolean=false;
   expandedImage : any;
   onChangeImage(s){
    this.expandedImage = s;
+   this.status=true;
   }
 }

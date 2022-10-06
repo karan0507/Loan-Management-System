@@ -13,6 +13,8 @@ export class InvoiceComponent implements OnInit {
   constructor() { }
 
   ngOnInit(): void {
+    this.expandedImage=null;
+    this.status=false;
   }
   handleCancel(){
     
@@ -25,5 +27,11 @@ export class InvoiceComponent implements OnInit {
   handleOk(){
 
   }
-
+expandedImage ;
+status = false;
+onChangeImage(item){
+this.expandedImage=item;
+this.status=true;
+console.log("ok");
+}
 }
