@@ -17,7 +17,7 @@
                         <nz-form-label [nzSpan]="8" class="text-left">Firm Code</nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please input your firm code!">
                             <input type="text" nz-input formControlName="firm_code"
-                                placeholder="You dont have firm code" [disabled]="true" />
+                                placeholder="You dont have firm code" [disabled]="'true'" />
                         </nz-form-control>
                     </nz-form-item>
                 </div>
@@ -114,13 +114,25 @@
                     </nz-form-item>
                 </div>
 
-                   <div class="col-md-6">
+                <div class="col-md-6">
                     <nz-form-item>
-                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Tan Number
+                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Mobile
                         </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your tan number">
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your mobile">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="tan_number" placeholder="Enter TAN" />
+                                <input type="text" nz-input formControlName="mobile" placeholder="Enter Mobile" />
+                            </nz-input-group>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Email
+                        </nz-form-label>
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your email">
+                            <nz-input-group>
+                                <input type="text" nz-input formControlName="email" placeholder="Enter email" />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -132,7 +144,7 @@
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your license number">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="license" placeholder="Enter pincode" />
+                                <input type="text" nz-input formControlName="license" placeholder="Enter license no." />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>

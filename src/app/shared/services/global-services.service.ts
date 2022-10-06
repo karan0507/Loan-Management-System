@@ -62,6 +62,8 @@ export class GlobalServicesService {
 
 
       getDataForKeyEvent(type, search?){
+            console.log(search);
+            
             let data = {}
             data['page'] = 1;
             data['limit'] = '30',

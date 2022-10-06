@@ -111,10 +111,11 @@ export class Login1Component {
                                           // var check_token_exists = JSON.parse(localStorage.getItem('kvix_user_data')).permissions;
                                           // check_token_exists.push('')
                                     }
-                                    this.UserPermissionDataSubscription = this.http.globalUserPermissionsData.subscribe((value) => {
-                                          value.push('')
-                                    });
-                                    this.message.success('Welcome to Kvix');
+                                    this.http.setPermissionValue(this.mappingData);
+                                    // this.UserPermissionDataSubscription = this.http.globalUserPermissionsData.subscribe((value) => {
+                                    //       value.push(this.mappingData)
+                                    // });
+                                    this.message.success('Welcome to KVIX');
                                     this.router.navigate(['/dashboard/home']);
 
                               }

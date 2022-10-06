@@ -63,7 +63,7 @@ _currentFileName2
     })
 
     this.distributorForm = this.fb.group({
-      firm_code : [null],
+      firm_code : [null, {disabled:true}],
       firm_name: [null, [Validators.required]],
       firm_type: [null, [Validators.required]],
       address_line_1: [null, [Validators.required]],
@@ -72,6 +72,8 @@ _currentFileName2
       state: [null, [Validators.required]],
       tan_number : [null, [Validators.required]],
       pincode: [null, [Validators.required]],
+      mobile:[null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
+      email: ['', [Validators.required, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")],],
       license: [null, [Validators.required]],
       license_copy: [null, [Validators.required]],
       branchId: [null, [Validators.required]],
@@ -110,6 +112,8 @@ _currentFileName2
     data.append('city', this.distributorForm.get('city').value);
     data.append('state', this.distributorForm.get('state').value);
     data.append('pincode', this.distributorForm.get('pincode').value);
+    data.append('mobile', this.distributorForm.get('pincode').value);
+    data.append('email', this.distributorForm.get('pincode').value);
     data.append('tan_number', this.distributorForm.get('pincode').value);
     
     data.append('license', this.distributorForm.get('pincode').value);
@@ -165,16 +169,18 @@ _currentFileName2
         this.distributorForm.get('firm_code').patchValue(this.currentDistributorDetials.firm_code ? this.currentDistributorDetials.firm_code : '')
         this.distributorForm.get('firm_name').patchValue(this.currentDistributorDetials.firm_name ? this.currentDistributorDetials.firm_name : '')
         this.distributorForm.get('firm_type').patchValue(this.currentDistributorDetials?.firm_type ? this.currentDistributorDetials?.firm_type : '')
-        this.distributorForm.get('address_line_1').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address?.address_line_1 : null)
-        this.distributorForm.get('address_line_2').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address?.address_line_2 : null)
-        this.distributorForm.get('city').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address?.city : null)
-        this.distributorForm.get('state').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address?.state : null)
+        this.distributorForm.get('address_line_1').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address[0]?.address_line_1 : null)
+        this.distributorForm.get('address_line_2').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address[0]?.address_line_2 : null)
+        this.distributorForm.get('city').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address[0]?.city : null)
+        this.distributorForm.get('state').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address[0]?.state : null)
 
         this.distributorForm.get('license').patchValue(this.currentDistributorDetials?.firm_license_number ? this.currentDistributorDetials?.firm_license_number : null)
         this.distributorForm.get('license_copy').patchValue(this.currentDistributorDetials?.firm_license_copy ? this.currentDistributorDetials?.firm_license_copy : null)
         this.distributorForm.get('branchId').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address?.state : null)
       
-        this.distributorForm.get('pincode').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address?.pincode : null)
+        this.distributorForm.get('pincode').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address[0]?.pincode : null)
+        this.distributorForm.get('mobile').patchValue(this.currentDistributorDetials?.firm_contact_details ? this.currentDistributorDetials?.firm_contact_details : null)
+        this.distributorForm.get('email').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address?.pincode : null)
         this.distributorForm.get('tan_number').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address?.pincode : null)
         this.distributorForm.get('acc_name').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.account_holder_name : null)
         this.distributorForm.get('bank_name').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.bank_name : null)
