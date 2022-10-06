@@ -44,6 +44,7 @@ export class AddEditCustomerComponent implements OnInit {
 
     this.customerForm = this.fb.group({
       full_name: [null, [Validators.required, Validators.pattern('^[a-zA-Z \-\']+')]],
+      firm_code:[null],
       firm_name: [null, [Validators.required]],
       adddr_1: [null, [Validators.required]],
       addr_2: [null, [Validators.required]],
@@ -93,7 +94,8 @@ export class AddEditCustomerComponent implements OnInit {
         console.log(this.finalDocMaster);
         
         this.customerForm.get('full_name').patchValue(this._currCustomerData?.first_name ? this._currCustomerData?.first_name + ' ' + (this._currCustomerData?.middle_name ? this._currCustomerData?.middle_name + ' ' + (this._currCustomerData?.last_name ? this._currCustomerData?.last_name : ' ') : ' ') : null)
-        this.customerForm.get('firm_name').patchValue(this._currCustomerData?.address_mapping?.address_1)
+        // this.customerForm.get('firm').patchValue(this._currCustomerData?.address_mapping?.address_1)
+        this.customerForm.get('firm_code').patchValue(this._currCustomerData?.customer_code)
         this.customerForm.get('adddr_1').patchValue(this._currCustomerData?.address_mapping?.address_1)
         this.customerForm.get('addr_2').patchValue(this._currCustomerData?.address_mapping?.address_2)
         this.customerForm.get('city').patchValue(this._currCustomerData?.address_mapping?.city)
