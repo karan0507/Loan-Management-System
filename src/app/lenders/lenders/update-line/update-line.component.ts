@@ -62,7 +62,9 @@ export class UpdateLineComponent implements OnInit {
 }
   
   handlecancel(){
+    this.rupeesValue="";
     this.updateLineForm.reset();
+    this.value='';
     let data ={
       modal : false
     }

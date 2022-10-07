@@ -1,5 +1,5 @@
  <nz-modal [(nzVisible)]="isVisibleImages" nzTitle="Images" [nzWidth]="600"  [nzOkDisabled]="true" (nzOnCancel)="handleCancel()" (nzOnOk)="handleOk()" >
-      <ng-container *nzModalContent>
+      <ng-container   *nzModalContent>
         <!-- <div class="d-flex justify-center-around">
             <img [src]="imageArray[0]" class="img-fluid w=100 h=50" alt="" [nzLoading]="api_call_loader['button']">
             <<img src="assets/images/others/Rectangle 3502.png" class="img-fluid w-100 h-100" alt=""> -->
@@ -45,8 +45,9 @@
             <!-- <img [src]="item"  (click)="onChangeImage(item)"> -->
           <!-- </div>           -->
         <!-- </div> --> 
-
-         <img [src]="expandedImage.length>0 ? expandedImage : blockImage" class="img-fluid img-thumbnail mx-auto d-block" style="height: 10rem;" alt="" srcset="">
+        <div *ngIf="imageArray.length==0"> <h2 class="text-center text-muted">Photos are not available </h2></div>
+         <div *ngIf="imageArray.length>0"> 
+         <img  style="cursor: pointer;" (click)="zoomImage()" [src]="expandedImage.length>0 ? expandedImage : blockImage" class="img-fluid img-thumbnail mx-auto d-block" style="height: 10rem;" alt="" srcset="">
          <br>
          <br> 
          <div class="row"> 
@@ -54,6 +55,11 @@
              <img [src]="item"  (click)="onChangeImage(item)"> 
           </div>           
         </div> 
+        <div class="popup" [ngStyle]="{'display': status==true ? 'block' : 'none' }">
+          <span (click)="status=false">&times;</span>
+          <img [src]="expandedImage.length>0?expandedImage : blockImage" alt="" srcset="">
+      </div>
+        </div>
          <!-- <div class="container">
           <div class="row col-xs-2">
           <img style= "width: 25%; height: 25%" src="https://image.ibb.co/ckA7ka/mr_marbles.png" alt="Mister Marbles head tilt">

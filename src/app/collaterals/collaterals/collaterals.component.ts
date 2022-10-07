@@ -157,9 +157,9 @@ Today: [new Date(), new Date()],
   // showModal(): void {
   //   this.isVisible = true;
   // }
-  imageArray : any;
+  imageArray =[];
   blockImage:any;
-  invoiceArray : any;
+  invoiceArray =[];
    
   showModalInvoice(id) : void{
     this.isVisibleInvoice=true;
@@ -174,38 +174,45 @@ Today: [new Date(), new Date()],
 
   closeModalImage(data){
     this.isVisibleImages=false;
-    this.imageArray=null;
+    this.imageArray=[];
+    this.blockImage="";
   }
   closeModalInvoice(data){
     this.isVisibleInvoice=false;
-    this.invoiceArray=null;
+    this.invoiceArray=[];
+    
   }
 
   /// fetch admin photos
   fetchAdminCollateralPhotos(id){
     this.api_call_loader['button']=true;
     this.http.viewCollateralPhotos(id).subscribe((res : any)=>{
-      
-      if(res?.data){
-       this.imageArray = res?.data;
-       if(this.imageArray){
-       this.blockImage = this.imageArray[0];}
+      if(res.success){
+        if(res?.data){
+          this.imageArray = res?.data;
+          if(this.imageArray){
+          this.blockImage = this.imageArray[0];}
+         }
+      } else{
+        this.message.error(res.message);
+        // this.isVisibleImages=false;
       }
       this.api_call_loader['button']=false;
-    },(err)=>{
-        this.message.error(err.value);
-        this.api_call_loader['button']=false;
-    })
+    } 
+    )
   }
   // fetch collateralInvoice
   fetchAdminCollateralInvoice(id){
     this.http.viewCollateralInvoice(id).subscribe((res : any)=>{
+      if(res?.success){
       if(res?.data){
        this.invoiceArray = res?.data;
       }
-    },(err)=>{
-        this.message.error(err.value);
-    })
+    } else{
+      this.message.error(res.message);
+    }
+  }
+    )
   }
 // format the date
   formatDate(date) {
