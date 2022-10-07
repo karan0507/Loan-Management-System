@@ -59,16 +59,25 @@ export class QuickViewComponent {
 
     ngOnInit(): void {
         // this.profileImage2="";
+        if(localStorage.getItem('kvix_user_data')){
+          let  localstorageData=  JSON.parse(localStorage.getItem('kvix_user_data')).user_details;
+           console.log(localstorageData); 
+          this.profileDetails[0].data = localstorageData?.first_name;
+            this.profileDetails[1].data = localstorageData?.last_name;
+            this.profileDetails[2].data = localstorageData?.first_name;
+            this.profileDetails[3].data = localstorageData?.mobile;
+            this.profileDetails[4].data = localstorageData?.email;
+        }
 
+        // this.globalFunction.globalUserData.subscribe(res => {
+        //     this.profileDetails[0].data = res?.user_details?.first_name;
+        //     this.profileDetails[1].data = res?.user_details?.last_name;
+        //     this.profileDetails[2].data = res?.user_details?.first_name;
+        //     this.profileDetails[3].data = res?.user_details?.mobile;
+        //     this.profileDetails[4].data = res?.user_details?.email;
+        //     //this.profileImage.data = res?.user_details?.profile_image;
+        // })
 
-        this.globalFunction.globalUserData.subscribe(res => {
-            this.profileDetails[0].data = res?.user_details?.first_name;
-            this.profileDetails[1].data = res?.user_details?.last_name;
-            this.profileDetails[2].data = res?.user_details?.first_name;
-            this.profileDetails[3].data = res?.user_details?.mobile;
-            this.profileDetails[4].data = res?.user_details?.email;
-            //this.profileImage.data = res?.user_details?.profile_image;
-        })
 
         this.changePasswordForm = this.formBuilder.group({
             'new_password' : [null,Validators.required],
@@ -127,6 +136,7 @@ export class QuickViewComponent {
             // this.globalFunction.sendUserData(null);
             this.router.navigate(['/authentication/login']);
             this._apiCallLoader = false
+            localStorage.clear();
             this.message.success(res?.message)
         }, (err) => {
             if (JSON.parse(localStorage.getItem('kvix_user_data'))) {
@@ -223,14 +233,26 @@ export class QuickViewComponent {
             console.log(res.data.admin_user_updated_profile_image);
              this.message.success(res?.message);
              this.profileImage=res?.data.admin_user_updated_profile_image;
+
+              this.changePhoto();
              this.updatedImage.emit({
                 value : this.profileImage
-             })}else{
+             })}
+            
+            else{
                 this.message.error(res?.message);
              }
              this.handleCancel(); 
              
               })
+    }
+
+     changePhoto(){
+        let  localData=  JSON.parse(localStorage.getItem('kvix_user_data'));
+          localStorage.clear();
+            localData.user_details.profile_image=this.profileImage;
+            localStorage.setItem('kvix_user_data',JSON.stringify(localData));
+           
     }
     
     

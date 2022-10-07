@@ -38,7 +38,9 @@
             <nz-form-item>
                 <nz-form-label [nzSpan]="8" class=" text-left">Date</nz-form-label>
                 <nz-form-control [nzSpan]="13" nzHasFeedback nzHasFeedback [nzErrorTip]="dateErrorTpl" >
-                    <nz-date-picker class="w-100" formControlName="updateLineDate" nz-input></nz-date-picker>
+                    <nz-date-picker class="w-100" formControlName="updateLineDate" nz-input [nzDisabledDate]="disabledEndDate"  [(ngModel)]="endValue"
+
+                    ></nz-date-picker>
                     <span></span>
                     <ng-template #dateErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input date!</ng-container>

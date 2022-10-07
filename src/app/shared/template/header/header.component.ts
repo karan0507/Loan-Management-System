@@ -24,10 +24,17 @@ export class HeaderComponent{
         private router : Router, private modal: NzModalService) {}
 
     ngOnInit(): void {
-        this.globalFunction.globalUserData.subscribe(res => {
-            this.userDetails = res?.user_details;
-            this.profileImage.data = res?.user_details?.profile_image;
-        })
+        // this.globalFunction.globalUserData.subscribe(res => {
+        //     this.userDetails = res?.user_details;
+        //     this.profileImage.data = res?.user_details?.profile_image;
+        // })
+        if(localStorage.getItem('kvix_user_data')){
+            let  localstorageData=  JSON.parse(localStorage.getItem('kvix_user_data')).user_details;
+             console.log(localstorageData); 
+            // this.profileDetails[0].data = localstorageData?.first_name;
+            this.userDetails=localstorageData;
+            this.profileImage.data=localstorageData?.profile_image;
+          }
         this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);
         this.themeService.isExpandChanges.subscribe(isExpand => this.isExpand = isExpand);
     }
