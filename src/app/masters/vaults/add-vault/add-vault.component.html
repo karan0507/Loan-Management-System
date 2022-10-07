@@ -3,7 +3,7 @@
     <!-- Vault Name -->
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Vault Name</nz-form-label>
-      <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="vaultNameErrorTpl">
+      <nz-form-control [nzSpan]="14"  [nzErrorTip]="vaultNameErrorTpl">
         <input nz-input formControlName="vaultName" />
         <ng-template #vaultNameErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your Vault Name!</ng-container>
@@ -14,7 +14,7 @@
       <!-- Address 1 -->
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Address Line 1</nz-form-label>
-        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="addressLine1ErrorTpl">
+        <nz-form-control [nzSpan]="14"  [nzErrorTip]="addressLine1ErrorTpl">
           <input nz-input formControlName="addressLine1" />
           <ng-template #addressLine1ErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your Address Line 1!</ng-container>
@@ -25,7 +25,7 @@
       <!-- Address 2 -->
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Address Line 2</nz-form-label>
-        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="addressLine2ErrorTpl">
+        <nz-form-control [nzSpan]="14"  [nzErrorTip]="addressLine2ErrorTpl">
           <input nz-input formControlName="addressLine2" />
           <ng-template #addressLine2ErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your Address Line 2!</ng-container>
@@ -47,9 +47,8 @@
       <!-- State -->
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">State</nz-form-label>
-        <nz-form-control [nzSpan]="14" [nzErrorTip]="stateErrorTpl">
-          <nz-select class="w-100" nzPlaceHolder="Select State" formControlName="state" nzShowSearch nzAllowClear
-            (nzFocus)="getStates()">
+        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="stateErrorTpl">
+          <nz-select class="w-100"  nzPlaceHolder="Select State" formControlName="state" nzShowSearch nzAllowClear>
             <nz-option *ngFor="let item of states" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
           </nz-select>
           <ng-template #stateErrorTpl let-control>
@@ -73,19 +72,19 @@
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Select</nz-form-label>
         <nz-form-control [nzSpan]="14" [nzErrorTip]="pinCodeErrorTpl">
           <div class="grid gap-3">
-            <nz-radio-group formControlName="branch_lender">
+            <nz-radio-group formControlName="branchLenderToggle">
               <label nz-radio [nzValue]="1">Assign Branch</label>
               <label nz-radio [nzValue]="2">Assign Lender</label>
             </nz-radio-group>
             <div class="my-3">
-              <nz-select *ngIf="addVaultForm.get('branch_lender').value == 1" formControlName="branch_lender_value"
-                (nzFocus)="getBranches()" nzPlaceHolder="Select Branch">
+              <nz-select *ngIf="this.addVaultForm.get('branchLenderToggle').value=='1'" formControlName="branch_lender_value"
+                 nzPlaceHolder="Select Branch">
                 <nz-option *ngFor="let branch of branchList" [nzValue]="branch.id" [nzLabel]="branch.branch_name">
                 </nz-option>
               </nz-select>
-              <nz-select *ngIf="addVaultForm.get('branch_lender').value == 2" (nzFocus)="getLenderList()"
-                formControlName="branch_lender_value" nzPlaceHolder="Select Lender" [nzSuffixIcon]="null">
-                <nz-option *ngFor="let item of lenderList" [nzValue]="item.id" [nzLabel]="item.branch_name">
+              <nz-select *ngIf="this.addVaultForm.get('branchLenderToggle').value=='2'"
+                formControlName="branch_lender_value" nzPlaceHolder="Select Lender">
+                <nz-option *ngFor="let item of lenderList" [nzValue]="item.id" [nzLabel]="item.display_name">
                 </nz-option>
               </nz-select>
             </div>
@@ -95,7 +94,7 @@
 
 
       <!-- status -->
-      <nz-form-item class="col-lg-6" *ngIf="!isEditMode">
+      <!-- <nz-form-item class="col-lg-6" *ngIf="!isEditMode">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Status</nz-form-label>
         <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="statusErrorTpl">
           <nz-select formControlName="status" nzPlaceHolder="Select Status">
@@ -106,7 +105,7 @@
             <ng-container *ngIf="control.hasError('required')">Please input your employee code!</ng-container>
           </ng-template>
         </nz-form-control>
-      </nz-form-item>
+      </nz-form-item> -->
 
       <div class="col-md-12">
         <h6>Authorised Person:</h6>
@@ -116,7 +115,7 @@
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Name</nz-form-label>
         <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="AuthorizedPersonName">
-          <input nz-input formControlName="AuthorizedPersonName" />
+          <input nz-input formControlName="authorizedPersonName" />
           <ng-template #AuthorizedPersonName let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your Authorized Person name!
             </ng-container>
@@ -128,7 +127,7 @@
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left"> Mobile</nz-form-label>
         <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="AuthorizedPersonMobile">
-          <input nz-input formControlName="AuthorizedPersonMobile" />
+          <input nz-input formControlName="authorizedPersonMobile" />
           <ng-template #AuthorizedPersonMobile let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your Authorized Person mobile!
             </ng-container>

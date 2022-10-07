@@ -152,7 +152,7 @@ export class UploadDocumentComponent implements OnInit {
       default:
         break;
     }
-   
+    // saveAs(imageUrl)
     this.message.remove(generateloader);
 
   }
