@@ -94,7 +94,7 @@ export class EmployeesComponent implements OnInit {
       data['keyword'] = this.searchValue
     }
     if (this.status) {
-      data['status'] = this.status
+      data['status_id'] = this.status
     }
 
     if (this.dateFilterValues && (this.dateFilterValues[0])) {

@@ -28,7 +28,7 @@ const routes: Routes = [
           title: 'Employees',
           parent: 'Masters',
           globalCommonData: {
-            hideBranchFilter: false,
+            hideBranchFilter: true,
             hidGlobalButton: false,
             btn_name: '+ Add Employee',
             btn_url: '/masters/employee/add-employee'

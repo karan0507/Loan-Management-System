@@ -45,9 +45,4 @@ export class ViewLendersComponent implements OnInit {
     this.documentDetails= documentDetails;
     this.isDocumentModalOpen=true;
   }
-  
-  onBack(){
-    this.router.navigateByUrl('/lenders')
-  }
-
 }

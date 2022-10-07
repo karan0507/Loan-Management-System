@@ -32,11 +32,11 @@
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">City/State</label>
-                        <h6> {{details?.city_state}}</h6>
+                        <h6>{{details?.city? details?.city: '-'}}/{{details?.state? details?.state:'-'}}</h6>
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">Pincode</label>
-                        <h6> {{details?.pincode}}</h6>
+                        <h6>{{details?.pincode? details?.pincode:'-'}}</h6>
                     </div>
 
                 </div>
