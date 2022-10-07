@@ -23,6 +23,7 @@ import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { CutomHttpInterceptor } from './shared/services/cutom-http.interceptor';
 import { AgmCoreModule } from '@agm/core';
 import { Ng2SearchPipeModule } from 'ng2-search-filter';
+import { privacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 
 registerLocaleData(en);
 
@@ -30,7 +31,8 @@ registerLocaleData(en);
     declarations: [
         AppComponent,
         CommonLayoutComponent,
-        FullLayoutComponent
+        FullLayoutComponent,
+        privacyPolicyComponent
     ],
     imports: [
         BrowserModule,
