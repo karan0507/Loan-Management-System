@@ -34,7 +34,7 @@ export class AddEmployeComponent implements OnInit {
       email: ['', [Validators.email, Validators.required]],
       password: ['', [!this.isEditMode ? Validators.required : Validators.nullValidator]],
       confirm: ['', [!this.isEditMode ? this.confirmValidator : Validators.nullValidator]],
-      status: ['', [Validators.required]]
+      // status: ['', [Validators.required]]
     });
 
     this.getTeamDepartments()
@@ -61,7 +61,7 @@ export class AddEmployeComponent implements OnInit {
     formData.append('role', this.addEmployeeForm.get('role').value);
     // let branch:any[]=[this.addEmployeeForm.get('branch').value];JSON.stringify(this.branches)
     formData.append('branches_assigned', this.addEmployeeForm.get('branch').value);
-    formData.append('is_active', this.addEmployeeForm.get('status').value == "Active" ? 'active' : 'inactive');
+    // formData.append('is_active', this.addEmployeeForm.get('status').value == "Active" ? 'active' : 'inactive');
     if (!this.isEditMode) {
       formData.append('password', this.addEmployeeForm.get('password').value);
       formData.append('confirm_password', this.addEmployeeForm.get('confirm').value);
@@ -114,7 +114,7 @@ export class AddEmployeComponent implements OnInit {
         this.addEmployeeForm.get('reportingManager').setValue(data.reporting_manager);
         this.addEmployeeForm.get('role').setValue(data.role.id);
         this.addEmployeeForm.get('branch').setValue(data.branches_assigned);
-        this.addEmployeeForm.get('status').setValue(data.status);
+        // this.addEmployeeForm.get('status').setValue(data.status);
         this.cardLoader=false;
       } else {
         this.message.error(res?.message);
