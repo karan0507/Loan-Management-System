@@ -78,12 +78,12 @@
             </nz-radio-group>
             <div class="my-3">
               <nz-select *ngIf="this.addVaultForm.get('branchLenderToggle').value=='1'" formControlName="branch_lender_value"
-                 nzPlaceHolder="Select Branch">
+              nzMode="multiple"  nzPlaceHolder="Select Branch">
                 <nz-option *ngFor="let branch of branchList" [nzValue]="branch.id" [nzLabel]="branch.branch_name">
                 </nz-option>
               </nz-select>
               <nz-select *ngIf="this.addVaultForm.get('branchLenderToggle').value=='2'"
-                formControlName="branch_lender_value" nzPlaceHolder="Select Lender">
+              nzMode="multiple" formControlName="branch_lender_value" nzPlaceHolder="Select Lender">
                 <nz-option *ngFor="let item of lenderList" [nzValue]="item.id" [nzLabel]="item.display_name">
                 </nz-option>
               </nz-select>

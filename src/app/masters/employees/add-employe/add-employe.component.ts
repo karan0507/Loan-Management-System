@@ -60,8 +60,8 @@ export class AddEmployeComponent implements OnInit {
     formData.append('designation', this.addEmployeeForm.get('designation').value);
     formData.append('reporting_manager', this.addEmployeeForm.get('reportingManager').value);
     formData.append('role', this.addEmployeeForm.get('role').value);
-    // let branch:any[]=[this.addEmployeeForm.get('branch').value];JSON.stringify(this.branches)
-    formData.append('branches_assigned', this.addEmployeeForm.get('branch').value);
+    // let branch:any[]=[this.addEmployeeForm.get('branch').value];
+    formData.append('branches_assigned',JSON.stringify(this.addEmployeeForm.get('branch').value));
     // formData.append('is_active', this.addEmployeeForm.get('status').value == "Active" ? 'active' : 'inactive');
     if (!this.isEditMode) {
       formData.append('password', this.addEmployeeForm.get('password').value);
@@ -114,7 +114,11 @@ export class AddEmployeComponent implements OnInit {
         this.addEmployeeForm.get('designation').setValue(data.designation.id);
         this.addEmployeeForm.get('reportingManager').setValue(data.reporting_manager);
         this.addEmployeeForm.get('role').setValue(data.role.id);
-        this.addEmployeeForm.get('branch').setValue(data.branches_assigned);
+        let selectedBranches:any[]= [];
+        data.branches_assigned.forEach(branch => {
+          selectedBranches.push(branch.branch_id);
+        });
+        this.addEmployeeForm.get('branch').setValue(selectedBranches);
         // this.addEmployeeForm.get('status').setValue(data.status);
         this.cardLoader=false;
       } else {

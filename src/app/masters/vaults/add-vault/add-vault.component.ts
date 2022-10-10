@@ -49,8 +49,7 @@ export class AddVaultComponent implements OnInit {
     this.isOkLoading = true;
     let formData = new FormData();
     formData.append('vault_name', this.addVaultForm.get('vaultName').value);
-    let branch_lender:any[]=[this.addVaultForm.get('branch_lender_value').value];
-    formData.append(this.addVaultForm.get('branchLenderToggle')? 'branch':'lender_obj', JSON.stringify(branch_lender));
+    formData.append(this.addVaultForm.get('branchLenderToggle')? 'branch':'lender_obj', JSON.stringify(this.addVaultForm.get('branch_lender_value').value));
     if(!this.isEditMode){
       formData.append('address_line_1', this.addVaultForm.get('addressLine1').value);
       formData.append('address_line_2', this.addVaultForm.get('addressLine2').value);
@@ -112,7 +111,14 @@ export class AddVaultComponent implements OnInit {
         this.addVaultForm.get('authorizedPersonMobile').setValue(data.authorized_person.mobile);
         this.addVaultForm.get('authorizedPersonName').setValue(data.authorized_person.name);
         this.addVaultForm.get('branchLenderToggle').setValue(data.branch?.length>0? 1:2);
-        this.addVaultForm.get('branch_lender_value').setValue(data.branch?.length>0? data.branch[0].branch_id:data.lender[0]);
+        let selectedLender_Branch:any[]=[];
+        if(data.branch?.length>0){
+          data.branch.forEach(branch => {
+            selectedLender_Branch.push(branch.branch_id);
+          });
+        }
+       
+        this.addVaultForm.get('branch_lender_value').setValue(selectedLender_Branch);
         this.cardLoader=false;
       } else {
         this.message.error(res?.message);
