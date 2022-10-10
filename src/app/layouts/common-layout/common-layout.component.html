@@ -28,12 +28,12 @@
                             Status - <span class="text-dark mr-3">{{'Active'}}</span> <img src="../../../assets/images/icons/Vectoractive.svg">
                         </label> 
                         <nz-select *ngIf="!globalCommonData?.hideBranchFilter" nzDropdownMatchSelectWidth="true"
-                            style="min-width: 14rem;" (keyup.enter)="globaldata.getDataForKeyEvent('branch', $event)" nzShowSearch class="mr-3 mb-3 mb-md-0"
+                            style="min-width: 14rem;" (nzOnSearch)="debounceMethod($event)" nzShowSearch class="mr-3 mb-3 mb-md-0"
                             nzPlaceHolder="Filter By Branch" [(ngModel)]="selectedBranch"
                             (nzFocus)="getBranchList()" (ngModelChange)="onBranchValueChange()" >
                             <nz-option [nzValue]="0" [nzLabel]="'All'"></nz-option>
                             <nz-option *ngFor="let a_branch of branchData;" [nzLabel]="a_branch.branch_name"
-                                [nzValue]="a_branch?.id"></nz-option>
+                                [nzValue]="a_branch"></nz-option>
                         </nz-select>
                         <button nz-button nzType="primary" [routerLink]="'/' + globalCommonData?.btn_url" *ngIf="!globalCommonData?.hidGlobalButton"
                             class=" text-white border-0">{{globalCommonData?.btn_name}}</button>

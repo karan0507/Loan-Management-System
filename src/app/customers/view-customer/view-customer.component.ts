@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { NzMessageService } from 'ng-zorro-antd/message';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { ThemeConstantService } from 'src/app/shared/services/theme-constant.service';
@@ -13,10 +14,10 @@ export class ViewCustomerComponent implements OnInit {
   statusList: any = []
   currStatus: any;
   selectedIndex = 0;
-  cardLoader={
-    'dashboard':false
+  cardLoader = {
+    'dashboard': false
   }
-  _currCustomerId : any
+  _currCustomerId: any
 
 
   applicationStatusList: any = [{}]
@@ -29,8 +30,9 @@ export class ViewCustomerComponent implements OnInit {
   ]
 
 
-  constructor(private router: Router, public colorConfig: ThemeConstantService, public global: GlobalServicesService, public http: HttpService, private acroute: ActivatedRoute) { 
-   
+  constructor(private router: Router, public colorConfig: ThemeConstantService, public global: GlobalServicesService,
+    public http: HttpService, private message: NzMessageService, private acroute: ActivatedRoute) {
+
   }
   // Chart Data Sets For Dummy 
   themeColors = this.colorConfig.get().colors;
@@ -55,10 +57,10 @@ export class ViewCustomerComponent implements OnInit {
     pointBackgroundColor: [this.gray]
   }];
   customersChartLabels: string[] = ['Disbursed Amount', 'Interest', 'Penalty', 'Fees'];
-  customersChartData: Array<Number> = [2312321, 3221123, 1213221,3221322];
+  customersChartData: Array<Number> = [2312321, 3221123, 1213221, 3221322];
   customersChartColors: Array<any> = [{
     backgroundColor: [this.red, this.yellow, this.skyblue, this.purple],
-    pointBackgroundColor: [ this.red, this.yellow, this.skyblue, this.purple,]
+    pointBackgroundColor: [this.red, this.yellow, this.skyblue, this.purple,]
   }];
   customersChartOptions: any = {
     cutoutPercentage: 75,
@@ -171,17 +173,17 @@ export class ViewCustomerComponent implements OnInit {
   ngOnInit(): void {
     this.cardLoader['dashboard'] = true
     setTimeout(() => {
-        this.cardLoader['dashboard'] = false
+      this.cardLoader['dashboard'] = false
     }, 400);
     this.acroute.queryParams.subscribe((params: any) => {
-        if (params['id']) {
-            this._currCustomerId = params['id']
-        }
-        if(params['tabSection']){
-            this.selectedIndex = params['tabSection']
-        }else{
-            this.selectedIndex = 0
-        }
+      if (params['id']) {
+        this._currCustomerId = params['id']
+      }
+      if (params['tabSection']) {
+        this.selectedIndex = params['tabSection']
+      } else {
+        this.selectedIndex = 0
+      }
     });
   }
 
@@ -196,12 +198,19 @@ export class ViewCustomerComponent implements OnInit {
   }
 
   updateCustomerStatus(data) {
-    console.log(data);
-
+    let params = {}
+    params['status_id'] = data
+    this.http.activeInActiveCustomer(this._currCustomerId, params).subscribe((res: any) => {
+      if (res?.success) {
+        this.message.success(res?.message);
+      } else {
+        this.message.error(res?.message)
+      }
+    })
   }
 
-  onTabChange(tab){
+  onTabChange(tab) {
     this.selectedIndex = tab?.index
-    this.router.navigate([this.router.url.split('?')[0]], { queryParams: { id: this._currCustomerId, tabSection: this.selectedIndex } }); 
-}
+    this.router.navigate([this.router.url.split('?')[0]], { queryParams: { id: this._currCustomerId, tabSection: this.selectedIndex } });
+  }
 }

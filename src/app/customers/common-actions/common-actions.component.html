@@ -10,18 +10,18 @@
 
         <section *ngIf="action == 'view'">
            <div class="container-fluid" style="height: 60vh;">
-            <div class="my-5" *ngIf="_currDocumentData?.require_front_back">
+            <div class="my-5 h-100" *ngIf="_currDocumentData?.require_front_back">
                 <!-- <h6> {{ _currDocumentData?.document_master_name }}</h6> -->
 
                 <div *ngIf="currentDocumentType == 1">
-                    <embed [src]="src1" class="w-100">
+                    <embed [src]="src1" class="w-100 h-100">
                 </div>
                 <div *ngIf="currentDocumentType == 2">
                     <embed [src]="src2" class="w-100">
                 </div>
             </div>
-            <div class="my-5" *ngIf="!(_currDocumentData?.require_front_back)">
-                <embed [src]="src1" class="w-100">
+            <div class="my-5 h-100" *ngIf="!(_currDocumentData?.require_front_back)">
+                <embed [src]="src1" class="w-100 h-100">
             </div>
            </div>
         </section>
