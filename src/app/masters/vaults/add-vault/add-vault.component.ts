@@ -56,9 +56,9 @@ export class AddVaultComponent implements OnInit {
       formData.append('address_line_2', this.addVaultForm.get('addressLine2').value);
       formData.append('city', this.addVaultForm.get('city').value);
       formData.append('state', this.addVaultForm.get('state').value);
-      formData.append('pincode', this.addVaultForm.get('pinCode').value);
-      formData.append('authorizedPersonName', this.addVaultForm.get('authorized_person_name').value);
-      formData.append('authorizedPersonMobile', this.addVaultForm.get('authorized_person_mobile').value);
+      formData.append('pincode', this.addVaultForm.get('pinCode').value); 
+      formData.append('authorized_person_name', this.addVaultForm.get('authorizedPersonName').value);
+      formData.append('authorized_person_mobile', this.addVaultForm.get('authorizedPersonMobile').value);
       // formData.append('status', this.addVaultForm.get('status').value == "Active" ? 'active' : 'inactive');
       this.http.addNewVault(formData).subscribe(res => {
         this.isOkLoading = false;
@@ -109,9 +109,10 @@ export class AddVaultComponent implements OnInit {
         this.addVaultForm.get('city').setValue(data.city);
         this.addVaultForm.get('state').setValue(data.state);
         this.addVaultForm.get('pinCode').setValue(data.pincode);
-        this.addVaultForm.get('assignBranch').setValue(data.branch[0]);
-        this.addVaultForm.get('AuthorizedPersonMobile').setValue(data.authorized_person.mobile);
-        this.addVaultForm.get('AuthorizedPersonName').setValue(data.authorized_person.name);
+        this.addVaultForm.get('authorizedPersonMobile').setValue(data.authorized_person.mobile);
+        this.addVaultForm.get('authorizedPersonName').setValue(data.authorized_person.name);
+        this.addVaultForm.get('branchLenderToggle').setValue(data.branch?.length>0? 1:2);
+        this.addVaultForm.get('branch_lender_value').setValue(data.branch?.length>0? data.branch[0]:data.lender[0]);
         this.cardLoader=false;
       } else {
         this.message.error(res?.message);
