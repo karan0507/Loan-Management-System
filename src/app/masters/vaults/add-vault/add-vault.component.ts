@@ -13,9 +13,6 @@ export class AddVaultComponent implements OnInit {
 
   
   addVaultForm: FormGroup;
-
-  // Select Lists 
-  lenderList :any = []
   states : any = []
 
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router,
@@ -23,26 +20,25 @@ export class AddVaultComponent implements OnInit {
   }
 
   isEditMode: boolean;
-
+  // branchLenderToggle:boolean=t; //true for branch; false for lender
   ngOnInit(): void {
     this.route.url.includes('/edit-vault') ? this.isEditMode = true : this.isEditMode = false;
-
+    this.getStates();
+    this.getBranches();
+    this.getLenderList();
     this.addVaultForm = this.fb.group({
-      vaultName: ['', [Validators.required]],
-      addressLine1: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]],
-      addressLine2: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]],
-      city: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]],
-      state: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]],
-      pinCode: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]],
-      assignBranch: ['', [Validators.required]],
-      branch_lender : [1],
+      vaultName: [null, [Validators.required]],
+      addressLine1: [null, [!this.isEditMode? Validators.required: Validators.nullValidator]],
+      addressLine2: [null, [!this.isEditMode? Validators.required: Validators.nullValidator]],
+      city: [null, [!this.isEditMode? Validators.required: Validators.nullValidator]],
+      state: [null, [!this.isEditMode? Validators.required: Validators.nullValidator]],
+      pinCode: [null, [!this.isEditMode? Validators.required: Validators.nullValidator]],
+      branchLenderToggle: [1],
       branch_lender_value:[null, [Validators.required]],
-      AuthorizedPersonMobile: ['',  [!this.isEditMode? Validators.required: Validators.nullValidator]],
-      AuthorizedPersonName: ['',  [!this.isEditMode? Validators.required: Validators.nullValidator]],
-      status: ['', [!this.isEditMode? Validators.required: Validators.nullValidator]]
+      authorizedPersonMobile: [null,  [!this.isEditMode? Validators.required: Validators.nullValidator]],
+      authorizedPersonName: [null,  [!this.isEditMode? Validators.required: Validators.nullValidator]],
     });
 
-    this.getBranches();
     this.setValuesForEdit();
   }
 
@@ -53,16 +49,17 @@ export class AddVaultComponent implements OnInit {
     this.isOkLoading = true;
     let formData = new FormData();
     formData.append('vault_name', this.addVaultForm.get('vaultName').value);
-    let branch:any[]=[this.addVaultForm.get('assignBranch').value];
-    formData.append('branches_assigned', JSON.stringify(branch));
+    let branch_lender:any[]=[this.addVaultForm.get('branch_lender_value').value];
+    formData.append(this.addVaultForm.get('branchLenderToggle')? 'branch':'lender_obj', JSON.stringify(branch_lender));
     if(!this.isEditMode){
       formData.append('address_line_1', this.addVaultForm.get('addressLine1').value);
       formData.append('address_line_2', this.addVaultForm.get('addressLine2').value);
       formData.append('city', this.addVaultForm.get('city').value);
       formData.append('state', this.addVaultForm.get('state').value);
       formData.append('pincode', this.addVaultForm.get('pinCode').value);
-      formData.append('status', this.addVaultForm.get('status').value == "Active" ? 'active' : 'inactive');
-
+      formData.append('authorizedPersonName', this.addVaultForm.get('authorized_person_name').value);
+      formData.append('authorizedPersonMobile', this.addVaultForm.get('authorized_person_mobile').value);
+      // formData.append('status', this.addVaultForm.get('status').value == "Active" ? 'active' : 'inactive');
       this.http.addNewVault(formData).subscribe(res => {
         this.isOkLoading = false;
         if (res?.success) {
@@ -146,9 +143,16 @@ export class AddVaultComponent implements OnInit {
     }
    }
 
-   getLenderList(){
-    // this.http.getLendersList
-   }
+   lenderList: any[] = [];
+  getLenderList() {
+    this.http.getChildLendersList(null).subscribe(res => {
+      if (res?.success) {
+        this.lenderList = res?.data?.results;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
+  }
 
    getStates(){
     this.http.getStates().subscribe((res:any)=>{

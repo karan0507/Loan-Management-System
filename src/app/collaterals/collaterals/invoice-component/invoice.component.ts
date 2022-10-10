@@ -32,6 +32,6 @@ status = false;
 onChangeImage(item){
 this.expandedImage=item;
 this.status=true;
-console.log("ok");
+
 }
 }

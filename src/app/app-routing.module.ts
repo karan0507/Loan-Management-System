@@ -6,6 +6,7 @@ import { CommonLayoutComponent } from "./layouts/common-layout/common-layout.com
 
 import { FullLayout_ROUTES } from "./shared/routes/full-layout.routes";
 import { CommonLayout_ROUTES } from "./shared/routes/common-layout.routes";
+import { privacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 
 const appRoutes: Routes = [
     {
@@ -22,6 +23,9 @@ const appRoutes: Routes = [
         path: '', 
         component: FullLayoutComponent, 
         children: FullLayout_ROUTES
+    },{
+        path:'privacy-policy',
+        component:privacyPolicyComponent
     }
 ];
 

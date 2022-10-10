@@ -29,7 +29,8 @@ export class ImagesComponent implements OnInit {
         modal: false,
       }
       this.closeModal.emit(data);
-      this.expandedImage="";    
+      this.expandedImage="";
+      this.blockImage="";    
   }
   
   handleOk(){
@@ -39,12 +40,15 @@ export class ImagesComponent implements OnInit {
   expandedImage : string="";
   onChangeImage(s){
    this.expandedImage = s;
-   this.status=true;
    this.blockImage="";
   }
   getimage(){
     if(this.expandedImage==''){
     this.expandedImage=this.blockImage;}
     return this.expandedImage;
+  }
+  zoomImage(){
+      this.status=true;
+
   }
 }
