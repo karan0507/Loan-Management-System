@@ -107,12 +107,12 @@ export class AddVaultComponent implements OnInit {
         this.addVaultForm.get('addressLine1').setValue(data.address_line_1);
         this.addVaultForm.get('addressLine2').setValue(data.address_line_2);
         this.addVaultForm.get('city').setValue(data.city);
-        this.addVaultForm.get('state').setValue(data.state);
+        this.addVaultForm.get('state').setValue(data.state?.state_id);
         this.addVaultForm.get('pinCode').setValue(data.pincode);
         this.addVaultForm.get('authorizedPersonMobile').setValue(data.authorized_person.mobile);
         this.addVaultForm.get('authorizedPersonName').setValue(data.authorized_person.name);
         this.addVaultForm.get('branchLenderToggle').setValue(data.branch?.length>0? 1:2);
-        this.addVaultForm.get('branch_lender_value').setValue(data.branch?.length>0? data.branch[0]:data.lender[0]);
+        this.addVaultForm.get('branch_lender_value').setValue(data.branch?.length>0? data.branch[0].branch_id:data.lender[0]);
         this.cardLoader=false;
       } else {
         this.message.error(res?.message);
