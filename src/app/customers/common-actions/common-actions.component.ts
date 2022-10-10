@@ -119,7 +119,7 @@ export class CommonActionsComponent implements OnInit {
       formData.append('customer_id', this._currDocumentData?.customerId)
       formData.append('document_master', this._currDocumentData?.document_master)
       formData.append('document_status', (this.verifyStatus == 1 ? 'Approved' : 'Rejected'))
-      formData.append('remarks',this.remarks)
+      formData.append('remark',this.remarks)
       console.log(this.verifyStatus, this._currDocumentData?.customerId, this._currDocumentData?.document_master);
       this.http.veryifyCustomerDocument(formData).subscribe((res:any)=>{
         if(res?.success){

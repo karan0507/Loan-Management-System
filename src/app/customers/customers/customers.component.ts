@@ -113,8 +113,6 @@ export class CustomersComponent implements OnInit {
       data['page'] = this.page
       data['limit'] = this.globalPageSize
     }
-    console.log(this.globalDateRangeFilterData);
-    
     if (this.globalDateRangeFilterData?.length > 0) {
       data['from_date'] = moment(this.globalDateRangeFilterData[0]).format("YYYY-MM-DD")
       data['to_date'] = moment(this.globalDateRangeFilterData[1]).format("YYYY-MM-DD")

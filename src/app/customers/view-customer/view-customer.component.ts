@@ -11,6 +11,11 @@ import { ThemeConstantService } from 'src/app/shared/services/theme-constant.ser
   styleUrls: ['./view-customer.component.css']
 })
 export class ViewCustomerComponent implements OnInit {
+  api_call_loader = {
+    'collateraltlistLoader': false,
+    'loan_list': false,
+    'dist_list': false
+  }
   statusList: any = []
   currStatus: any;
   selectedIndex = 0;
@@ -130,17 +135,10 @@ export class ViewCustomerComponent implements OnInit {
   collateralSearchValue: any
   collateralDateValue: any
   collateralFilterValue: any
-  collateralDataList: any = [
-    {
-      "name": "Vansh Mehta",
-      "uid": "C-00001",
-      "no_of_pieces": "3",
-      "net_weight": "3,00,000",
-      "serial_no": "3,00,000",
-      "colat_status": "Authorized",
-      "status": "Active",
-    }
-  ]
+  collateralPage: any = 1;
+  collateralPageLimit: any = '30';
+  cust_total_count: any
+  collateralDataList: any = []
 
 
   viewDistTabs = [
@@ -171,6 +169,8 @@ export class ViewCustomerComponent implements OnInit {
   isInActiveUser: boolean = false
 
   ngOnInit(): void {
+    this.collateralPage = 1
+    this.collateralPageLimit = '30'
     this.cardLoader['dashboard'] = true
     setTimeout(() => {
       this.cardLoader['dashboard'] = false
@@ -185,6 +185,7 @@ export class ViewCustomerComponent implements OnInit {
         this.selectedIndex = 0
       }
     });
+    this.multipleAPICall()
   }
 
   handleCancel() {
@@ -213,4 +214,83 @@ export class ViewCustomerComponent implements OnInit {
     this.selectedIndex = tab?.index
     this.router.navigate([this.router.url.split('?')[0]], { queryParams: { id: this._currCustomerId, tabSection: this.selectedIndex } });
   }
+
+  multipleAPICall() {
+    console.log(this.selectedIndex);
+    
+    if (this.selectedIndex == 0) {
+      this.getCustomerData();
+      this.getGraphData();
+      this.getApplicationStatus();
+      this.getLoansList();
+      this.getCollateralsList();
+      this.getDistributorsList();
+    } else if (this.selectedIndex) {
+      this.getLoansList();
+    } else if (this.selectedIndex) {
+      this.getCollateralsList();
+    } else if (this.selectedIndex) {
+      this.getDistributorsList();
+    }
+  }
+
+
+  // Customer Data
+  getCustomerData() {
+
+  }
+
+
+  // Graph Data
+  getGraphData() {
+
+  }
+
+
+  // Application Status
+  getApplicationStatus() {
+
+  }
+
+
+  // List Data
+  getLoansList() {
+
+  }
+
+
+  // List Data
+  getCollateralsList(tableFilter?) {
+   this.api_call_loader['collateraltlistLoader'] = true
+    let data = {}
+    if (tableFilter) {
+      console.log(tableFilter?.length > 0);
+      
+      this.collateralPage = tableFilter?.pageIndex;
+      this.collateralPageLimit = tableFilter?.pageSize;
+      data['page'] = this.collateralPage
+      data['limit'] = this.collateralPageLimit
+    } else {
+      data['page'] = this.collateralPage
+      data['limit'] = this.collateralPageLimit
+    }
+    this.http.getCollateralsList(data).subscribe((res: any) => {
+      if (res?.success) {
+        this.collateralDataList = res?.data?.results
+        this.cust_total_count = res?.data?.total_count
+        this.api_call_loader['collateraltlistLoader'] = false
+      }else{
+        this.api_call_loader['collateraltlistLoader'] = false;
+        this.message.error(res?.message)
+      }
+    })
+  }
+
+
+  // List Data
+  getDistributorsList() {
+
+  }
+
+
 }
