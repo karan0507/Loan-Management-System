@@ -77,8 +77,29 @@
                     </div>
                 </ng-template>
             </nz-page-header>
-            <nz-card class="card-bg-light">
-                <div class="row">
+            <nz-table #basicTable [nzData]="details?.branch"  [nzFrontPagination]="false"
+                [nzShowSizeChanger]="false" class="p-0"
+                [nzScroll]="{ x: '', y: '50vh' }">
+                    <thead>
+                        <tr>
+                            <th>Branch Name</th>
+                            <th>Branch Code </th>
+                            <th>Address</th> 
+                            <th>City/State</th>
+                            <th>Pincode</th> 
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let branch of details?.branch; index as i">
+                            <td>{{branch?.branch_name}}</td>
+                            <td>{{branch?.branch_code}} </td>
+                            <td>{{branch?.address_line_1}} {{branch?.address_line_2}}</td>
+                            <td>{{branch?.city}}/{{branch?.state}}</td>
+                            <td>{{branch?.pincode}}</td>
+                        </tr>
+                    </tbody>
+                </nz-table>
+            <!-- <nz-card class="card-bg-light">
                     <div class="col-md-4 d-flex flex-column">
                         <label class="text-muted">Branch Name</label>
                         <h6> {{details?.branch?.branch_name}}</h6>
@@ -99,8 +120,7 @@
                         <label class="text-muted">Pincode</label>
                         <h6> {{details?.branch?.pincode}}</h6>
                     </div>
-                </div>
-            </nz-card>
+            </nz-card> -->
         </div>
     </section>
     <!-- <ng-template #extraTemplate>

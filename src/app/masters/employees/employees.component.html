@@ -41,7 +41,7 @@
                 </nz-select>
             </div>
         </div>
-
+ 
         <div class="totalCount">
             <nz-table #basicTable [nzData]="employeesList" [nzTotal]="total_count" [nzFrontPagination]="false"
                 [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize"
@@ -123,12 +123,12 @@
                                         <!-- <li nz-menu-item (click)="openDeleteModal(employee.id, employee.employee_code)">
                                         <span class="m-l-5">Delete</span>
                                     </li> -->
-                                        <!-- <li nz-menu-item
+                                        <li nz-menu-item
                                             (click)="_currEmployeeDetails = employee; openAcDcModal(employee.id, employee)">
-                                            <span class="font-size-12 mr-2">Inactive</span>
+                                            <!-- <span class="font-size-12 mr-2">Inactive</span> -->
                                             <nz-switch [(ngModel)]="switchValue"></nz-switch>
-                                            <span class="font-size-12 ml-2">Active</span>
-                                        </li> -->
+                                            <!-- <span class="font-size-12 ml-2">Active</span> -->
+                                        </li>
                                     </ul>
                                 </nz-dropdown-menu>
                             </div>
