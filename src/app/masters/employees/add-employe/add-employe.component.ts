@@ -12,7 +12,8 @@ import { HttpService } from 'src/app/shared/services/http.service';
 export class AddEmployeComponent implements OnInit {
   addEmployeeForm: FormGroup;
   branches: any
-  branchList: any = [];
+  branchList:Array<any>;
+  branchData: string[] = [];
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router,
     private acRoute: ActivatedRoute) {
   }
@@ -20,7 +21,13 @@ export class AddEmployeComponent implements OnInit {
   isEditMode: boolean;
   ngOnInit(): void {
     this.route.url.includes('/edit-employee') ? this.isEditMode = true : this.isEditMode = false;
-
+ 
+    this.getTeamDepartments()
+    this.getRoles()
+    this.getDesignations()
+    this.getBranches()
+    this.getReportingManagers()
+    this.setValuesForEdit();
     this.addEmployeeForm = this.fb.group({
       firstName: ['', [Validators.required]],
       lastName: ['', [Validators.required]],
@@ -29,7 +36,7 @@ export class AddEmployeComponent implements OnInit {
       designation: ['', [Validators.required]],
       role: ['', [Validators.required]],
       reportingManager: ['', [Validators.required]],
-      branch: ['', [Validators.required]],
+      branch: [null, [Validators.required]],
       mobileNum: ['', [Validators.required, Validators.pattern("^[7-9][0-9]{9}$")]],
       email: ['', [Validators.email, Validators.required]],
       password: ['', [!this.isEditMode ? Validators.required : Validators.nullValidator]],
@@ -37,12 +44,6 @@ export class AddEmployeComponent implements OnInit {
       status: ['', [Validators.required]]
     });
 
-    this.getTeamDepartments()
-    this.getRoles()
-    this.getDesignations()
-    this.getBranches()
-    this.getReportingManagers()
-    this.setValuesForEdit();
   }
 
   isOkLoading = false;
@@ -186,10 +187,11 @@ export class AddEmployeComponent implements OnInit {
   //get branches
  
   getBranches() {
+   
     this.http.getBranchList().subscribe(( res:any) => {
       if (res?.success) {
-        this.branchList = res?.data?.results;
-        console.log(this.branchList);
+        this.branchList=res?.data?.results
+        console.log(typeof(this.branchList));
 
       } else {
         this.message.error(res?.message);

@@ -3,7 +3,7 @@ import { NzMessageService } from 'ng-zorro-antd/message';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { Component, OnInit, SimpleChanges } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-add-edit-customer',
@@ -65,7 +65,9 @@ export class AddEditCustomerComponent implements OnInit {
       // isAadhar: ["true", [Validators.required]],
       // addr_proof: [''],
       // id_proof: [''],
-    })
+
+      addrPrrof:this.fb.array([])
+    },{ updateOn: 'blur' })
 
     this.acroute.queryParams.subscribe((res: any) => {
       if (res['id']) {
@@ -78,11 +80,56 @@ export class AddEditCustomerComponent implements OnInit {
   }
 
 
+  addNewAddress(data?) {
+    this.addrPrrof.push(this.addAddressControls(data))
+  }
+
+  get addrPrrof(): FormArray {
+    return <FormArray>this.customerForm.get('addrPrrof');
+  }
+
+  private addAddressControls(data?): FormGroup {
+    if (data) {
+      if (this.isEdit) {
+        return this.fb.group({
+          addr1: [data.address_mapping?.address_1, [Validators.required, Validators.min(1)]],
+          addr2: [data.address_mapping?.address_2, [Validators.required, Validators.min(1)]],
+          state: [data.address_mapping?.state?.id , [Validators.min(1)]],
+          city: [data.address_mapping?.city, [Validators.required, Validators.min(0)]],
+          pincode: [data.address_mapping?.id, [Validators.required]],
+          id: [data.id]
+        });
+      } else {
+        return this.fb.group({
+          addr1: [data.address_mapping?.address_1, [Validators.required, Validators.min(1)]],
+          addr2: [data.address_mapping?.address_2, [Validators.required, Validators.min(1)]],
+          state: [data.address_mapping?.state?.id , [Validators.min(1)]],
+          city: [data.address_mapping?.city, [Validators.required, Validators.min(0)]],
+          pincode: [data.address_mapping?.id, [Validators.required]],
+          id: [data.id]
+        });
+      }
+    } else {
+      return this.fb.group({
+          addr1: [null, [Validators.required, Validators.min(1)]],
+          addr2: [null, [Validators.required, Validators.min(1)]],
+          state: [null, [Validators.min(1)]],
+          city: [null, [Validators.required, Validators.min(0)]],
+          pincode: [null, [Validators.required]],
+      });
+    }
+  }
+
+
+
+
+
+
   // Get Customer Details:
   getCustomerDetails() {
     this.cardLoader = true;
     if (this.isEdit) {
-      this.customerForm.markAllAsTouched()
+      // this.customerForm.markAllAsTouched()
       this.getDistributotrsList();
       this.getStates();
       // this.getCustomerDocumentsMaster();
