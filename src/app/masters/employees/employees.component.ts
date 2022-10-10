@@ -96,7 +96,7 @@ export class EmployeesComponent implements OnInit {
     if (this.status) {
       data['status_id'] = this.status
     }
-
+ 
     if (this.dateFilterValues && (this.dateFilterValues[0])) {
       let start_date = this.formatDate(this.dateFilterValues[0]);
       let end_date = this.formatDate(this.dateFilterValues[1]);

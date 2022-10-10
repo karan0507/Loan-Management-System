@@ -33,7 +33,7 @@ export class AddBranchComponent implements OnInit {
       assignPincodes: [{ value: '' }],
       // status: ['', [Validators.required]]
     });
-
+ 
     this.getStates();
 
     this.route.url.includes('/edit-branch') ? this.isEditMode = true : this.isEditMode = false;
