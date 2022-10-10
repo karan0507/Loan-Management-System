@@ -1,17 +1,29 @@
- <nz-modal [(nzVisible)]="isVisibleInvoice" nzTitle="Invoice" [nzWidth]="600"  [nzOkDisabled]="true" (nzOnCancel)="handleCancel()" (nzOnOk)="handleOk()" >
-      <ng-container *nzModalContent>
-        <div class="d-flex justify-center-around">
+<nz-modal [(nzVisible)]="isVisibleInvoice" nzTitle="Invoice" [nzWidth]="600" [nzOkDisabled]="true"
+    (nzOnCancel)="handleCancel()" (nzOnOk)="handleOk()">
+    <ng-container *nzModalContent>
+        <!-- <div class="d-flex justify-center-around">
             <img [src]="invoiceArray[0]" class="img-fluid w=100 h=50" alt="" [nzLoading]="api_call_loader['button']">
-            <!-- <img src="assets/images/others/Rectangle 3502.png" class="img-fluid w-100 h-100" alt=""> -->
-        </div>
-        <!-- < src="assets/images/others/Rectangle 3501.png" --> -->
+             <img src="assets/images/others/Rectangle 3502.png" class="img-fluid w-100 h-100" alt=""> -->
+        <!-- </div>  -->
+        <!-- < src="assets/images/others/Rectangle 3501.png" -->
         <!-- <div class="row">
             <div class="col-lg-12">
-                <img src="assets/images/others/Rectangle 3501.png" class="img-fluid" alt="">
+                <img src="assets/images/othersI/Rectangle 3501.png" class="img-fluid" alt="">
             </div>
             <div class="col-lg-12">
                 <img src="assets/images/others/Rectangle 3502.png" class="img-fluid" alt="">
             </div>
         </div> -->
-      </ng-container>
-     </nz-modal> 
+        <div *ngIf="invoiceArray.length==0"><h2 class="text-center text-muted">No data found</h2></div>
+        <div class="wrapper" *ngIf="invoiceArray.length>0">
+            <div class="img-area" *ngFor="let item of invoiceArray">
+                <div class="single-img" (click)="onChangeImage(item)"><img [src]="item"></div>
+            </div>
+            <div class="popup" [ngStyle]="{'display': status==true ? 'block' : 'none' }">
+                <span (click)="status=false">&times;</span>
+                <img [src]="expandedImage" alt="" srcset="">
+            </div>
+        </div>
+
+    </ng-container>
+</nz-modal>

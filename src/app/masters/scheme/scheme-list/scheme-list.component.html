@@ -63,8 +63,8 @@
                         <td>{{ data.loan_scheme_code ? data.loan_scheme_code : '-' }}</td>
                         <td>
                             <div *ngFor="let schemeDetail of data.loan_schemes">
-                                {{schemeDetail.minimum_day+' - '+
-                                schemeDetail.maximum_day+' : '+ schemeDetail.interest_rate_monthly+'% P.M (' +schemeDetail.interest_rate_yearly+'% P.A)'}}
+                                {{schemeDetail.minimum_value +' - '+
+                                schemeDetail.maximum_value +' : '+ schemeDetail.interest_rate_monthly+'% P.M (' +schemeDetail.interest_rate_yearly+'% P.A)'}}
                             </div>
                         </td>
                         <td>{{ data.activate_date ? data?.activate_date : '-' }}</td>
@@ -93,11 +93,11 @@
                                             [queryParams]="{id:data.id}">
                                             <span class="m-l-5">Edit</span>
                                         </li>
-                                        <li nz-menu-item (click)="openAcDcModal(data.id)">
+                                        <!-- <li nz-menu-item (click)="openAcDcModal(data.id)">
                                             <span class="font-size-12 mr-2">Inactive</span>
                                             <nz-switch [(ngModel)]="switchValue"></nz-switch>
                                             <span class="font-size-12 ml-2">Active</span>
-                                        </li>
+                                        </li> -->
                                     </ul>
                                 </nz-dropdown-menu>
                             </div>

@@ -103,7 +103,7 @@ customRanges = {
 
     if (this.status) {
       data['page'] = 1
-      data['status'] = this.status;
+      data['status_id'] = this.status;
     }
     if (this.lenderId) {
       data['page'] = 1

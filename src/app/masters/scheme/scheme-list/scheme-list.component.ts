@@ -81,7 +81,7 @@ export class SchemeListComponent implements OnInit {
 
     if (this.status) {
       data['page'] = 1
-      data['status'] = this.status;
+      data['status_id'] = this.status;
     }
 
     this.http.getSchemesList(data).subscribe((res: any) => {

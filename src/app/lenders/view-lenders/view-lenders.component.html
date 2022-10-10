@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-md-3">
             <div class="d-flex">
-                <i (click)="onBack()" nz-icon nzType="arrow-left" class="cursor-pointer mr-3 align-self-center"
+                <i routerLink="/lenders/child-lenders" nz-icon nzType="arrow-left" class="cursor-pointer mr-3 align-self-center"
                     nzTheme="outline"></i>
                 <h5 class="mb-0 align-self-center">{{lender?.display_name? lender?.display_name: 'Not Found'}}</h5>
             </div>
@@ -10,16 +10,17 @@
         <div class="col-md-2">
             <div class="d-flex justify-content-center">
                 <h5 class="mb-0 align-self-center">Lender ID :     
-                </h5><label class="ml-3 text-muted">{{lender?.display_name? lender?.display_name: 'Not Found'}}</label>
+                </h5><label class="ml-3 text-muted">{{lender?.lender_code? lender?.lender_code: 'Not Found'}}</label>
             </div>
         </div>
         <div class="col-md-3">
             <div class="d-flex justify-content-center">
-                <h5 class="mb-0 align-self-center">Parent Lender :</h5><label class="ml-3 text-muted">{{lender?.display_name? lender?.display_name: 'Not Found'}}</label>
+                <h5 class="mb-0 align-self-center">Parent Lender :</h5><label class="ml-3 text-muted">{{lender?.lender_parent_id?.lender_name? lender?.lender_parent_id?.lender_name: 'Not Found'}}</label>
             </div>
         </div>
         <div class="col-md-3 text-end">
-            <button class="px-5" nzType="primary" nz-button>Edit</button>
+            <button class="px-5" nzType="primary" nz-button routerLink="/lenders/child-lenders/edit-lender"
+            [queryParams]="{id: lender?.id}">Edit</button>
         </div>
     </div>
 </nz-card>

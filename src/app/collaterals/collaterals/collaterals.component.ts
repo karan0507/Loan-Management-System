@@ -6,6 +6,7 @@ import { HttpService } from 'src/app/shared/services/http.service';
 import { differenceInCalendarDays } from 'date-fns/esm';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { Data } from '@angular/router';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-collaterals',
@@ -47,6 +48,7 @@ Today: [new Date(), new Date()],
   collatralsList : any =[];
   distributorFilter:any;
   vaultsFilter : any;
+  status : any;
 
 
   // collatralsList: any = [
@@ -81,17 +83,17 @@ Today: [new Date(), new Date()],
       data['search'] = this.searchValue
     }
     if (this.dateFilterValues) {
-      let start_date = this.formatDate(this.dateFilterValues[0]);
-      let end_date = this.formatDate(this.dateFilterValues[1]);
-      data['page'] = 1
-      data['start_date'] = start_date;
-      data['end_date'] = end_date;
+      data['start_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
+      data['end_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
     }
     if(this.distributorFilter){
-      data['status']=this.distributorFilter;
+      data['distributor_firm']=this.distributorFilter;
     }
     if(this.vaultsFilter){
-      data['status']=this.vaultsFilter;
+      data['vault']=this.vaultsFilter;
+    }
+    if(this.status){
+      data['status']=this.status;
     }
     this.api_call_loader['listLoader'] = true;
     this.http.getCollateralsList(data).subscribe((res: any) => {
@@ -108,6 +110,12 @@ Today: [new Date(), new Date()],
 
   resetFilters() {
     this.searchValue = null;
+    this.dateFilterValues = null;
+    this.status = null
+    this.page = 1;
+    this.searchValue = null;
+    this.vaultsFilter=null;
+    this.distributorFilter=null;
     this.page = 1;
     this.getCollatralsList();
   }
@@ -149,8 +157,9 @@ Today: [new Date(), new Date()],
   // showModal(): void {
   //   this.isVisible = true;
   // }
-  imageArray : any;
-  invoiceArray : any;
+  imageArray =[];
+  blockImage:any;
+  invoiceArray =[];
    
   showModalInvoice(id) : void{
     this.isVisibleInvoice=true;
@@ -165,36 +174,45 @@ Today: [new Date(), new Date()],
 
   closeModalImage(data){
     this.isVisibleImages=false;
-    this.imageArray=null;
+    this.imageArray=[];
+    this.blockImage="";
   }
   closeModalInvoice(data){
     this.isVisibleInvoice=false;
-    this.invoiceArray=null;
+    this.invoiceArray=[];
+    
   }
 
   /// fetch admin photos
   fetchAdminCollateralPhotos(id){
     this.api_call_loader['button']=true;
     this.http.viewCollateralPhotos(id).subscribe((res : any)=>{
-      
-      if(res?.data){
-       this.imageArray = res?.data;
+      if(res.success){
+        if(res?.data){
+          this.imageArray = res?.data;
+          if(this.imageArray){
+          this.blockImage = this.imageArray[0];}
+         }
+      } else{
+        this.message.error(res.message);
+        // this.isVisibleImages=false;
       }
       this.api_call_loader['button']=false;
-    },(err)=>{
-        this.message.error(err.value);
-        this.api_call_loader['button']=false;
-    })
+    } 
+    )
   }
   // fetch collateralInvoice
   fetchAdminCollateralInvoice(id){
     this.http.viewCollateralInvoice(id).subscribe((res : any)=>{
+      if(res?.success){
       if(res?.data){
        this.invoiceArray = res?.data;
       }
-    },(err)=>{
-        this.message.error(err.value);
-    })
+    } else{
+      this.message.error(res.message);
+    }
+  }
+    )
   }
 // format the date
   formatDate(date) {

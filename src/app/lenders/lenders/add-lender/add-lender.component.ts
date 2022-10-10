@@ -139,9 +139,10 @@ export class AddLenderComponent implements OnInit {
         this.addLenderForm.get('pinCode').setValue(data?.kyc_detail.pincode);
         this.addLenderForm.get('contactNum').setValue(data?.phone_number);
         this.addLenderForm.get('displayName').setValue(data?.display_name);
-        this.addLenderForm.get('personal').get('name').setValue(data?.status);
-        this.addLenderForm.get('personal').get('phoneNum').setValue(data?.status);
-        this.addLenderForm.get('personal').get('email').setValue(data?.status);
+        this.addLenderForm.get('lender').setValue(data?.lender_parent_id.lender_parent_id);
+        this.addLenderForm.get('personal').get('name').setValue(data?.personal_detail.personal_name);
+        this.addLenderForm.get('personal').get('phoneNum').setValue(data?.personal_detail.personal_phone_no);
+        this.addLenderForm.get('personal').get('email').setValue(data?.personal_detail.personal_email);
         this.addLenderForm.get('bank').get('bankName').setValue(data?.bank.bank_name);
         this.addLenderForm.get('bank').get('acNum').setValue(data?.bank.account_number);
         this.addLenderForm.get('bank').get('acHolderName').setValue(data?.bank.account_holder_name);
@@ -149,7 +150,7 @@ export class AddLenderComponent implements OnInit {
         this.addLenderForm.get('bank').get('branch').setValue(data?.bank.branch);
         this.addLenderForm.get('bank').get('upiID').setValue(data?.bank.primary_upi);
         this.addLenderForm.get('kyc').get('aadharNum').setValue(data?.kyc_detail.aadhar_no);
-        this.addLenderForm.get('kyc').get('panNum').setValue(data?.kyc_detail?.status);
+        this.addLenderForm.get('kyc').get('panNum').setValue(data?.kyc_detail?.pan_no);
         this.kycDocuments= data.kyc_document;
       } else {
         this.message.error(res?.message);
