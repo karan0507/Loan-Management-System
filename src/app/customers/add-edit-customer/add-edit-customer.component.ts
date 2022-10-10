@@ -88,6 +88,10 @@ export class AddEditCustomerComponent implements OnInit {
     return <FormArray>this.customerForm.get('addrPrrof');
   }
 
+  get_addressList(form){
+    return form.controls.addrPrrof.controls;
+  }
+
   private addAddressControls(data?): FormGroup {
     if (data) {
       if (this.isEdit) {

@@ -172,7 +172,6 @@ export class HttpService {
     return this.http.put(this.url + 'customer/customer_admin-verify_document/', data)
   }
 
-
   //master -> employees
   public getEmployeeList(data): Observable<any> {
     return this.http.get(this.url + 'internal-admin/get-internal-admin-master-employee/', { params: data })

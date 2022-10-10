@@ -79,7 +79,7 @@ export class Login1Component {
                         },
                         error=>{
                               this.api_calling['getOTP'] = false
-                              this.message.error(error?.error?.detail)
+                              // this.message.error(error?.error?.detail)
                         })
                   }
 

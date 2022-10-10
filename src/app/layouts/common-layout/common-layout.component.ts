@@ -26,11 +26,12 @@ export class CommonLayoutComponent {
     UserPermissionDataSubscription: any
     isSlash: boolean = false
     mappingData = [];
+    debounce : any
     // Global Route Data:
     globalCommonData: any = [];
 
     // Branch List API:
-    branchData: any = []
+    branchData: any[]
     selectedBranch: any = 0;
     hideBranchFilter: boolean;
 
@@ -183,11 +184,29 @@ export class CommonLayoutComponent {
         }
     }
 
-    getBranchList() {
-        this.http.getBranchList().subscribe((res: any) => {
+    debounceMethod(search?) {
+        clearTimeout(this.debounce);
+        this.debounce = setTimeout(() => {
+              this.getBranchList(search);
+        }, 500);
+  }
+
+    getBranchList(search?) {
+        let data = {}
+        data['page'] = 1;
+        data['limit'] = '30';
+        if(search){
+            data['keyword'] = search;
+        }
+        this.http.getBranchList(data).subscribe((res: any) => {
             if (res?.success) {
-                this.branchData = (res?.data?.results)
+                this.branchData = res?.data?.results
             }
         })
     }
+
+    // getBranchData(data){
+    //     this.branchData = this.globaldata.getDataForKeyEvent('branch',data)
+    //     console.log(this.branchData);
+    // }
 }

@@ -10,9 +10,10 @@ import { BehaviorSubject, ReplaySubject, Observable } from 'rxjs';
 export class GlobalServicesService {
       public globalUserData = new ReplaySubject<any>();
       public globalBranchData = new BehaviorSubject<any>('')
-      public statusList : any = []
-      constructor(private message: NzMessageService, private  http: HttpService) { }
-
+      public statusList: any = []
+      constructor(private message: NzMessageService, private http: HttpService) { }
+      public searchList: any = [];
+      debounce: any;
       public amountFromatterFinction(value) {
             var val: any
             val = Math.abs(value)
@@ -39,13 +40,13 @@ export class GlobalServicesService {
       }
 
       setBranchID(data) {
-            this.globalBranchData.next(data)            
+            this.globalBranchData.next(data)
       }
 
       exportMasterSectionModuleImg(res, section, file_formate) {
             var data = new Blob([res], { type: 'text/plain;charset=utf-8' });
             const generateloader = this.message.loading('Generating File..', { nzDuration: 0 }).messageId;
-           
+
             FileSaver.saveAs(data, (section + '.' + file_formate));
             this.message.success('File Downloaded');
             this.message.remove(generateloader);
@@ -53,7 +54,7 @@ export class GlobalServicesService {
 
       exportMasterSectionModule(res, section, file_formate?) {
             const pdfBlob = new Blob([res], { type: "application/pdf" })
-            const blob = new Blob([res], {type: 'application/pdf'});
+            const blob = new Blob([res], { type: 'application/pdf' });
             const link = document.createElement('a');
             link.download = section + '.pdf';
             link.href = URL.createObjectURL(blob);
@@ -61,44 +62,57 @@ export class GlobalServicesService {
       }
 
 
-      getDataForKeyEvent(type, search?){
-            console.log(search);
-            
+      debounceMethod(type?, search?) {
+            clearTimeout(this.debounce);
+            this.debounce = setTimeout(() => {
+                  this.getDataForKeyEvent(type, search);
+            }, 500);
+      }
+      getDataForKeyEvent(type, search?) {
+            // console.log(search);
+
             let data = {}
             data['page'] = 1;
-            data['limit'] = '30',
-            data['search'] = search;
-            switch (type) {
-                  case 'customer':
-                        data['keyword']
-                        this.http.getCustomersList(data).subscribe((res:any)=>{
-                              return res?.data?.results
-                        })
-                        break;
-                  case 'distributor':
-                        data['keyword']
-                        this.http.getDistributorsList(data).subscribe((res:any)=>{
-                              return res?.data?.results
-                        })
-                              break;
-                  case 'branch':
-                        data['keyword']
-                        this.http.getBranchList(data).subscribe((res:any)=>{
-                              return res?.data?.results
-                        })
-                                    break;
-                  default:
-                        break;
+            data['limit'] = '30';
+            // data['keyword'] = search;
+            if (type == 'branch') {
+                  data['keyword'] = search;
+                  this.http.getBranchList(data).subscribe((res: any) => {
+                        this.searchList = res?.data?.results
+                  })
+                  return this.searchList
             }
+            // switch (type) {
+            //       case 'customer':
+            //             data['keyword']  = search;
+            //             this.http.getCustomersList(data).subscribe((res:any)=>{
+            //                   return res?.data?.results
+            //             })
+            //             break;
+            //       case 'distributor':
+            //             data['keyword']  = search;
+            //             this.http.getDistributorsList(data).subscribe((res:any)=>{
+            //                   return res?.data?.results
+            //             })
+            //                   break;
+            //       case 'branch':
+            //             data['keyword'] = search;
+            //             this.http.getBranchList(data).subscribe((res:any)=>{
+            //                   return res?.data?.results
+            //             })
+            //                         break;
+            //       default:
+            //             break;
+            // }
       }
 
-      getStatus(gateway?){
-            let data = {status:gateway}
-            this.http.getStatusForActions(data).subscribe((res:any)=>{
-              if(res?.success){
-                  this.statusList = res?.data
-              }
+      getStatus(gateway?) {
+            let data = { status: gateway }
+            this.http.getStatusForActions(data).subscribe((res: any) => {
+                  if (res?.success) {
+                        this.statusList = res?.data
+                  }
             })
-          }
+      }
 
 }

@@ -98,8 +98,8 @@
 }
 
 .ant-table-cell-fix-right {
-    right: 0 !important;
-    position: relative !important;
+    right: 2 !important;
+    position: sticky !important;
 }
 
 .pointer {
@@ -244,18 +244,8 @@ rotateimg180 {
     border-radius: 10px !important;
 }
 
-.ant-table-tbody>tr>td>.ant-table-wrapper:only-child .ant-table {
-    margin-left: -16px;
-}
-
-// .ant-table-thead>tr>th {
-//     overflow-wrap: break-word;
-//     right:auto
-// }
-
-// .ant-table-tbody>tr>td{
-//     overflow-wrap: break-word;
-//     right:auto
+// .ant-table-tbody>tr>td>.ant-table-wrapper:only-child .ant-table {
+//     margin-left: -16px;
 // }
 
 .cursor_pointer {
