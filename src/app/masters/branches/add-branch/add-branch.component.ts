@@ -31,7 +31,7 @@ export class AddBranchComponent implements OnInit {
       contactNum: ['', [Validators.required]],
       branchCode: [{ value: '', disabled: true }],
       assignPincodes: [{ value: '' }],
-      status: ['', [Validators.required]]
+      // status: ['', [Validators.required]]
     });
 
     this.getStates();
@@ -52,7 +52,7 @@ export class AddBranchComponent implements OnInit {
     formData.append('state', this.addBranchForm.get('state').value);
     formData.append('pincode', this.addBranchForm.get('pinCode').value);
     formData.append('branch_contact_number', this.addBranchForm.get('contactNum').value);
-    formData.append('is_active', this.addBranchForm.get('status').value == "Active" ? 'active' : 'inActive');
+    // formData.append('is_active', this.addBranchForm.get('status').value == "Active" ? 'active' : 'inActive');
 
     this.isEditMode ? formData.append('branch_id', this.editId) : '';
     this.http.addNewBranch(formData).subscribe(res => {
@@ -95,7 +95,7 @@ export class AddBranchComponent implements OnInit {
         this.addBranchForm.get('state').setValue(data.state.id);
         this.addBranchForm.get('pinCode').setValue(data.pincode);
         this.addBranchForm.get('contactNum').setValue(data.branch_contact_number);
-        this.addBranchForm.get('status').setValue(data.status);
+        // this.addBranchForm.get('status').setValue(data.status);
         this.addBranchForm.get('branchCode').setValue(data.branch_code);
         this.pincodeList = data.pincodes_assigned;
       } else {
