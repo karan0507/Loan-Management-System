@@ -49,16 +49,15 @@ export class AddVaultComponent implements OnInit {
     this.isOkLoading = true;
     let formData = new FormData();
     formData.append('vault_name', this.addVaultForm.get('vaultName').value);
-    let branch_lender:any[]=[this.addVaultForm.get('branch_lender_value').value];
-    formData.append(this.addVaultForm.get('branchLenderToggle')? 'branch':'lender_obj', JSON.stringify(branch_lender));
+    formData.append(this.addVaultForm.get('branchLenderToggle')? 'branch':'lender_obj', JSON.stringify(this.addVaultForm.get('branch_lender_value').value));
     if(!this.isEditMode){
       formData.append('address_line_1', this.addVaultForm.get('addressLine1').value);
       formData.append('address_line_2', this.addVaultForm.get('addressLine2').value);
       formData.append('city', this.addVaultForm.get('city').value);
       formData.append('state', this.addVaultForm.get('state').value);
-      formData.append('pincode', this.addVaultForm.get('pinCode').value);
-      formData.append('authorizedPersonName', this.addVaultForm.get('authorized_person_name').value);
-      formData.append('authorizedPersonMobile', this.addVaultForm.get('authorized_person_mobile').value);
+      formData.append('pincode', this.addVaultForm.get('pinCode').value); 
+      formData.append('authorized_person_name', this.addVaultForm.get('authorizedPersonName').value);
+      formData.append('authorized_person_mobile', this.addVaultForm.get('authorizedPersonMobile').value);
       // formData.append('status', this.addVaultForm.get('status').value == "Active" ? 'active' : 'inactive');
       this.http.addNewVault(formData).subscribe(res => {
         this.isOkLoading = false;
@@ -107,11 +106,19 @@ export class AddVaultComponent implements OnInit {
         this.addVaultForm.get('addressLine1').setValue(data.address_line_1);
         this.addVaultForm.get('addressLine2').setValue(data.address_line_2);
         this.addVaultForm.get('city').setValue(data.city);
-        this.addVaultForm.get('state').setValue(data.state);
+        this.addVaultForm.get('state').setValue(data.state?.state_id);
         this.addVaultForm.get('pinCode').setValue(data.pincode);
-        this.addVaultForm.get('assignBranch').setValue(data.branch[0]);
-        this.addVaultForm.get('AuthorizedPersonMobile').setValue(data.authorized_person.mobile);
-        this.addVaultForm.get('AuthorizedPersonName').setValue(data.authorized_person.name);
+        this.addVaultForm.get('authorizedPersonMobile').setValue(data.authorized_person.mobile);
+        this.addVaultForm.get('authorizedPersonName').setValue(data.authorized_person.name);
+        this.addVaultForm.get('branchLenderToggle').setValue(data.branch?.length>0? 1:2);
+        let selectedLender_Branch:any[]=[];
+        if(data.branch?.length>0){
+          data.branch.forEach(branch => {
+            selectedLender_Branch.push(branch.branch_id);
+          });
+        }
+       
+        this.addVaultForm.get('branch_lender_value').setValue(selectedLender_Branch);
         this.cardLoader=false;
       } else {
         this.message.error(res?.message);

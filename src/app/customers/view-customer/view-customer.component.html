@@ -449,62 +449,72 @@
                             </nz-select>
                         </div>
                     </div>
-                    <nz-table #basicTable [nzFrontPagination]="false" [nzData]="collateralDataList">
-                        <thead>
-                            <tr>
-                                <th nzWidth="5rem">Sr no.</th>
-                                <th>Name</th>
-                                <th>UID</th>
-                                <th>No. Pieces </th>
-                                <th>Net weight</th>
-                                <th>Serial number</th>
-                                <th>Collateral Status</th>
-                                <th>Status</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr *ngFor="let data of loanDataList; index as i">
-                                <td nzWidth="5rem" *ngIf="page === 1 else collateralSrno">{{i+1}}</td>
-                                <ng-template #collateralSrno>
-                                    <td>{{i+1}}</td>
-                                </ng-template>
-                                <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                                <td> {{ data.name ? data.name : '-' }}</td>
-                                <td>{{ data.uid ? data.uid : '-' }}</td>
-                                <td>{{ data.no_of_pieces }}</td>
-                                <td>{{ data.net_weight }}</td>
-                                <td>{{ data.serial_no }}</td>
-                                <td>{{data?.colat_status}}</td>
-                                <td>{{ data.status }}</td>
-                                <td>
-                                    <div>
-                                        <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
-                                            [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
-                                            [nzDropdownMenu]="latestUploadDropDown">
-                                            <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                                        </a>
-                                        <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                            <ul nz-menu>
-                                                <li nz-menu-item>
-                                                    <span class="m-l-5">Edit</span>
-                                                </li>
-                                                <li nz-menu-item (click)="isModalOpen = true; isDeleteUser = true">
-                                                    <span class="m-l-5">Delete</span>
-                                                </li>
-                                                <li nz-menu-item (click)="isModalOpen = true; isInActiveUser = true">
-                                                    <span class="m-l-5">Inactive</span>
-                                                </li>
-                                                <!-- <li nz-menu-item (click)="isModalOpen = true; isAuthorizeUser = true">
-                                                    <span class="m-l-5">Authorize User</span>
-                                                </li> -->
-                                            </ul>
-                                        </nz-dropdown-menu>
-                                    </div>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </nz-table>
+               <div class="totalCount">
+                <nz-table #basicTable [nzData]="collateralDataList" [nzTotal]="cust_total_count" [nzFrontPagination]="false"
+                [nzShowSizeChanger]="true" [nzPageIndex]="collateralPage" [nzPageSize]="collateralPageLimit"
+                (nzQueryParams)="collateralDataList?.length > 0 ? getCollateralsList($event) : null" [nzShowTotal]="botTotalCount"
+                [nzLoading]="api_call_loader['collateraltlistLoader']" [nzScroll]="{ x: '1500px', y: '50vh' }">
+                    <thead>
+                        <tr>
+                            <th nzWidth="5rem">Sr no.</th>
+                            <th>Name</th>
+                            <th>UID</th>
+                            <th>No. Pieces </th>
+                            <th>Net weight</th>
+                            <th>Serial number</th>
+                            <th>Collateral Status</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let data of collateralDataList; index as i">
+                            <td nzWidth="5rem" *ngIf="customerPage === 1 else collateralSrno">{{i+1}}</td>
+                            <ng-template #collateralSrno>
+                                <td>{{i+1}}</td>
+                            </ng-template>
+                            <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*customerPageLimit)+(i+1)}}</td>
+                            <td> {{ data.name ? data.name : '-' }}</td>
+                            <td>{{ data.uid ? data.uid : '-' }}</td>
+                            <td>{{ data.no_of_pieces }}</td>
+                            <td>{{ data.net_weight }}</td>
+                            <td>{{ data.serial_no }}</td>
+                            <td>{{data?.colat_status}}</td>
+                            <td>{{ data.status }}</td>
+                            <td>
+                                <div>
+                                    <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
+                                        [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
+                                        [nzDropdownMenu]="latestUploadDropDown">
+                                        <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                                    </a>
+                                    <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                        <ul nz-menu>
+                                            <li nz-menu-item>
+                                                <span class="m-l-5">Edit</span>
+                                            </li>
+                                            <li nz-menu-item (click)="isModalOpen = true; isDeleteUser = true">
+                                                <span class="m-l-5">Delete</span>
+                                            </li>
+                                            <li nz-menu-item (click)="isModalOpen = true; isInActiveUser = true">
+                                                <span class="m-l-5">Inactive</span>
+                                            </li>
+                                            <!-- <li nz-menu-item (click)="isModalOpen = true; isAuthorizeUser = true">
+                                                <span class="m-l-5">Authorize User</span>
+                                            </li> -->
+                                        </ul>
+                                    </nz-dropdown-menu>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </nz-table>
+                <ng-template #botTotalCount>
+                    <div class="font-weight-semibold">
+                        <b>{{cust_total_count ? cust_total_count : '0'}} Results Found </b>
+                    </div>
+                </ng-template>
+               </div>
                 </nz-card>
 
 
