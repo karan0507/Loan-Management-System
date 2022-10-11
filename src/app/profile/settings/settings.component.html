@@ -16,7 +16,7 @@
             </div>
 
             <p *ngIf="!editfirstName">Hozefa</p>
-            <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="firstNameErrorTpl" *ngIf="editfirstName">
+            <nz-form-control [nzSpan]="14"  [nzErrorTip]="firstNameErrorTpl" *ngIf="editfirstName">
                 <nz-input-group [nzSuffix]="suffixTemplate">
                     <input nz-input [value]="'Hozefa'"/>                  
                 </nz-input-group>

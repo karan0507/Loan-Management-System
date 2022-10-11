@@ -82,7 +82,7 @@
                         <td nzWidth="10rem" class="text-left">{{employee.email}}</td>
                         <td>
                             {{employee.role?.role}}
-                            <span nz-icon nzType="info-circle" *ngIf="employee.role?.role" class="cursor-pointer" (click)="openRoleModal(employee.role?.id)"
+                            <span nz-icon nzType="info-circle" *ngIf="employee.role?.role" class="cursor-pointer ms-1" (click)="openRoleModal(employee.role)"
                                 nzTheme="outline"></span>
                         </td>
                         <td>{{employee.designation?.designation}}</td>
@@ -124,10 +124,10 @@
                                         <span class="m-l-5">Delete</span>
                                     </li> -->
                                         <li nz-menu-item
-                                            (click)="_currEmployeeDetails = employee; openAcDcModal(employee.id, employee)">
-                                            <!-- <span class="font-size-12 mr-2">Inactive</span> -->
+                                            (click)="_currEmployeeDetails = employee; openAcDcModal(employee.id, employee)" *ngIf="false">
+                                            <span class="font-size-12 mr-2">Inactive</span>
                                             <nz-switch [(ngModel)]="switchValue"></nz-switch>
-                                            <!-- <span class="font-size-12 ml-2">Active</span> -->
+                                            <span class="font-size-12 ml-2">Active</span>
                                         </li>
                                     </ul>
                                 </nz-dropdown-menu>
@@ -207,9 +207,9 @@
         </nz-card>
     </nz-modal>
 
-    <nz-modal [(nzVisible)]="isRoleModalOpen" nzClassName="titleContent" [nzTitle]="'Work Roles'" [nzClosable]="true "
+    <nz-modal [(nzVisible)]="isRoleModalOpen" nzClassName="titleContent" [nzTitle]="roleName" [nzClosable]="true "
         (nzOnCancel)="this.isRoleModalOpen=false" [nzFooter]="null" [nzWidth]="1000">
-        <nz-card>
+        <nz-card [nzLoading]="cardLoader" [nzBorderless]="true">
             <nz-tag *ngFor="let role of roleMappings" [nzColor]="'#66A5AE33'" style="min-width: 7rem;"
                         class="text-dark font-size-14 text-center">
                         {{role.display_name}}</nz-tag>
