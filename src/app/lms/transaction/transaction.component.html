@@ -33,7 +33,8 @@
 
         <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
         [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
-        <nz-table #basicTable [nzFrontPagination]="false" [nzData]="['']" [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize" [nzTotal]="1" [nzScroll]="{ x: '1500px', y: '50vh' }" [nzShowTotal]="botTotalCount" [nzLoading]="api_loader['listLoader']">
+        <div class="totalCount">
+        <nz-table #basicTable [nzFrontPagination]="false" [nzData]="tableData" [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize" [nzTotal]="1" [nzScroll]="{ x: '1500px', y: '50vh' }" [nzShowTotal]="botTotalCount" [nzLoading]="api_loader['listLoader']" (nzQueryParams)="tableData[0] ? getTransactionList($event) : ''">
             <thead>
                 <tr>
                     <th nzWidth="5rem">Sr no.</th>
@@ -106,6 +107,7 @@
                 </tr>
             </tbody>
         </nz-table>
+        </div>
         <!-- <div class="total_count_text" *ngIf="total_count">
             <b>Total Count : </b>{{total_count}}
         </div> -->

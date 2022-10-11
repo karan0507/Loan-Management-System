@@ -31,7 +31,7 @@
         <div class="totalCount">
             <nz-table #basicTable [nzData]="tableData" [nzFrontPagination]="false" [nzShowSizeChanger]="true"
                 [nzPageIndex]="page" [nzPageSize]="globalPageSize" [nzTotal]="1" [nzScroll]="{ x: '1500px', y: '50vh' }" [nzShowTotal]="botTotalCount"
-                [nzLoading]="api_loader['listLoader']">
+                [nzLoading]="api_loader['listLoader']" (nzQueryParams)="tableData[0] ? getRepaymentsList($event) : ''">
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>

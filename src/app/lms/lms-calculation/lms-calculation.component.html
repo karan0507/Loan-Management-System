@@ -25,8 +25,10 @@
         </div>
 
         <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
-        [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
-        <nz-table #basicTable [nzFrontPagination]="false" [nzData]="['']" [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize" [nzTotal]="1" [nzScroll]="{ x: '', y: '50vh' }" [nzShowTotal]="botTotalCount" [nzLoading]="api_loader['listLoader']">
+            [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
+         <div class="totalCount">
+            <nz-table #basicTable [nzFrontPagination]="false" [nzData]="tableData" [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize" [nzTotal]="1" [nzScroll]="{ x: '', y: '50vh' }" [nzShowTotal]="botTotalCount" [nzLoading]="api_loader['listLoader']"
+            (nzQueryParams)="tableData[0] ? lmsCalculationList($event) : ''">
             <thead>
                 <tr>
                     <th nzWidth="5rem">Sr no.</th>
@@ -78,6 +80,7 @@
                 </tr>
             </tbody>
         </nz-table>
+        </div>
         <ng-template #botTotalCount>
             <div class="font-weight-semibold">
                 <b>{{total_count}} Results Found </b>
