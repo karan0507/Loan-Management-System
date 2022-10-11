@@ -511,36 +511,6 @@
     </div>
 </main>
 
-
-<!-- <section>
-    <nz-modal [(nzVisible)]="showModal" [nzTitle]="modalTitle" [nzClosable]="true" [nzFooter]="footerModal">
-        <nz-upload [nzAccept]="'.pdf, .img, .jpeg, .png, .jpg'" nzType="drag"
-        [nzBeforeUpload]="beforeUpload" [nzMultiple]="false" [(nzFileList)]="fileListSecond">
-        <p class="ant-upload-text">Drag and Drop file here</p>
-        <p class="ant-upload-text">or</p>
-        <button class="mt-md-2" nz-button nzType="primary">{{fileListSecond[0] ? 'Re-Upload' :
-            'Upload'}} </button>
-        </nz-upload>
-    </nz-modal>
-    <ng-template #modalTitle>
-        <label *ngIf="action == 'view'" class="font-weight-semibold">View {{_currDocumentData?.document_master_name }}
-            Document </label>
-        <label *ngIf="action == 'verify'" class="font-weight-semibold">Verify {{_currDocumentData?.document_master_name
-            }} Document </label>
-        <label *ngIf="action == 'upload'" class="font-weight-semibold">Upload {{_currDocumentData?.document_master_name
-            }} Document </label>
-    </ng-template>
-    <ng-template #footerModal>
-        <button (click)="showModal = false;" nz-button nzType="primary">Save</button>
-    </ng-template>
-</section> -->
-
-<!-- <nz-upload nzListType="picture" nzType="drag" [nzAccept]="'.pdf, .img, .jpeg, .png, .jpg'"
-    [nzBeforeUpload]="beforeUploadName" [nzMultiple]="false" [(nzFileList)]="fileList">
-    <p class="ant-upload-text">Drag and Drop file here</p>
-    <p class="ant-upload-text">or</p>
-    <button class="mt-md-4" nz-button nzType="primary">Upload</button>
-</nz-upload> -->
 <section *ngIf="isModalVisible">
     <app-common-actions *ngIf="modalAction == 'view'" [isModalOpen]="isModalVisible" [action]="modalAction"
         [_currDocumentData]="_currDocumentData"></app-common-actions>

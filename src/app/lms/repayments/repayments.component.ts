@@ -1,3 +1,4 @@
+import { HttpService } from 'src/app/shared/services/http.service';
 import { Component, OnInit } from '@angular/core';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 
@@ -7,7 +8,9 @@ import { GlobalServicesService } from 'src/app/shared/services/global-services.s
   styleUrls: ['./repayments.component.css']
 })
 export class RepaymentsComponent implements OnInit {
-
+api_loader={
+  'listLoader':false
+}
   isModalOpen: boolean = false;
   isDeleteRepayment: boolean = false;
   isAddRepayment: boolean = false;
@@ -50,9 +53,27 @@ export class RepaymentsComponent implements OnInit {
       "pay_status": "Approved"
     },
   ]
-  constructor(public global: GlobalServicesService) { }
+  constructor(public global: GlobalServicesService, private http: HttpService) { }
 
   ngOnInit(): void {
+    this.getRepaymentsList()
+  }
+
+  getRepaymentsList(){
+    this.api_loader['listLoader'] = true;
+    let data = {}
+    data['page']=''
+    data['limit'] = '';
+
+    this.http.getRepaymentsList(data).subscribe((res:any)=>{
+      if(res?.success){
+        this.tableData = []
+        this.api_loader['listLoader'] = false;
+        this.tableData = res?.data?.results
+      }else{
+        this.api_loader['listLoader'] = false;
+      }
+    })
   }
 
   handleCancel() {
