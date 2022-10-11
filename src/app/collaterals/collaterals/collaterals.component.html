@@ -69,7 +69,7 @@
                     <th nzWidth="10rem">Collateral Status</th>
                     <th nzWidth="10rem">Vault</th>
                     <th nzWidth="10rem">Images</th>
-                    <th nzWidth="10rem" >Invoices</th>
+                    <th nzWidth="10rem" nzRight>Invoices</th>
                 </tr>
             </thead>
             <tbody>
@@ -98,7 +98,7 @@
                     
         
                     <td nzWidth="10rem"><a (click)="showModalPhoto(item?.id)" class=" text-decoration-underline text-dark">View</a></td>
-                    <td nzWidth="10rem"><a (click)="showModalInvoice(item?.id)" class=" text-decoration-underline text-dark">View</a></td>
+                    <td nzRight nzWidth="10rem"><a (click)="showModalInvoice(item?.id)" class=" text-decoration-underline text-dark">View</a></td>
                 </tr>
             </tbody>
         </nz-table>

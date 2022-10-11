@@ -113,12 +113,12 @@ export class CustomersComponent implements OnInit {
       data['page'] = this.page
       data['limit'] = this.globalPageSize
     }
-    if (this.globalDateRangeFilterData) {
-      data['start_date'] = moment(this.globalDateRangeFilterData[0]).format("YYYY-MM-DD")
-      data['end_date'] = moment(this.globalDateRangeFilterData[1]).format("YYYY-MM-DD")
+    if (this.globalDateRangeFilterData?.length > 0) {
+      data['from_date'] = moment(this.globalDateRangeFilterData[0]).format("YYYY-MM-DD")
+      data['to_date'] = moment(this.globalDateRangeFilterData[1]).format("YYYY-MM-DD")
     }
     if (this.currStatus) {
-      data['status_para'] = this.currStatus
+      data['status_id'] = this.currStatus
     }
     this.http.getCustomersList(data).subscribe((res: any) => {
       if (res?.success) {

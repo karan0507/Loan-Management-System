@@ -37,6 +37,7 @@ export class AddEditCustomerComponent implements OnInit {
   _aadharMaster: any;
   // Loader
   cardLoader: boolean = false
+  saveBtnLoader : boolean = false;
   constructor(private fb: FormBuilder, private http: HttpService, public global: GlobalServicesService, private message: NzMessageService,
     private acroute: ActivatedRoute, private route: Router) { }
   states: any;
@@ -46,11 +47,11 @@ export class AddEditCustomerComponent implements OnInit {
       full_name: [null, [Validators.required, Validators.pattern('^[a-zA-Z \-\']+')]],
       firm_code:[null],
       firm_name: [null, [Validators.required]],
-      adddr_1: [null, [Validators.required]],
-      addr_2: [null, [Validators.required]],
-      city: [null, [Validators.required]],
-      state: [null, [Validators.required]],
-      pincode: [null, [Validators.minLength(6), Validators.maxLength(6), Validators.required]],
+      // adddr_1: [null, [Validators.required]],
+      // addr_2: [null, [Validators.required]],
+      // city: [null, [Validators.required]],
+      // state: [null, [Validators.required]],
+      // pincode: [null, [Validators.minLength(6), Validators.maxLength(6), Validators.required]],
       phone_no: [null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
       email: ['', [Validators.required, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")],],
       alt_phone_no: [null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
@@ -67,7 +68,7 @@ export class AddEditCustomerComponent implements OnInit {
       // id_proof: [''],
 
       addrPrrof:this.fb.array([])
-    },{ updateOn: 'blur' })
+    },)
 
     this.acroute.queryParams.subscribe((res: any) => {
       if (res['id']) {
@@ -86,6 +87,10 @@ export class AddEditCustomerComponent implements OnInit {
 
   get addrPrrof(): FormArray {
     return <FormArray>this.customerForm.get('addrPrrof');
+  }
+
+  get_addressList(form){
+    return form.controls.addrPrrof.controls;
   }
 
   private addAddressControls(data?): FormGroup {
@@ -143,11 +148,16 @@ export class AddEditCustomerComponent implements OnInit {
         this.customerForm.get('full_name').patchValue(this._currCustomerData?.first_name ? this._currCustomerData?.first_name + ' ' + (this._currCustomerData?.middle_name ? this._currCustomerData?.middle_name + ' ' + (this._currCustomerData?.last_name ? this._currCustomerData?.last_name : ' ') : ' ') : null)
         // this.customerForm.get('firm').patchValue(this._currCustomerData?.address_mapping?.address_1)
         this.customerForm.get('firm_code').patchValue(this._currCustomerData?.customer_code)
-        this.customerForm.get('adddr_1').patchValue(this._currCustomerData?.address_mapping?.address_1)
-        this.customerForm.get('addr_2').patchValue(this._currCustomerData?.address_mapping?.address_2)
-        this.customerForm.get('city').patchValue(this._currCustomerData?.address_mapping?.city)
-        this.customerForm.get('state').patchValue(this._currCustomerData?.address_mapping?.state?.id)
-        this.customerForm.get('pincode').patchValue(this._currCustomerData?.address_mapping?.pincode)
+        if(this._currCustomerData?.address_mapping?.length > 0){
+          this._currCustomerData?.address_mapping.forEach(element => {
+            this.addNewAddress(element)
+          });
+        }
+        // this.customerForm.get('adddr_1').patchValue(this._currCustomerData?.address_mapping?.address_1)
+        // this.customerForm.get('addr_2').patchValue(this._currCustomerData?.address_mapping?.address_2)
+        // this.customerForm.get('city').patchValue(this._currCustomerData?.address_mapping?.city)
+        // this.customerForm.get('state').patchValue(this._currCustomerData?.address_mapping?.state?.id)
+        // this.customerForm.get('pincode').patchValue(this._currCustomerData?.address_mapping?.pincode)
         this.customerForm.get('email').patchValue(this._currCustomerData?.email)
         this.customerForm.get('phone_no').patchValue(this._currCustomerData?.mobile_number)
         this.customerForm.get('alt_phone_no').patchValue(this._currCustomerData?.alternate_mobile_number)
@@ -175,16 +185,18 @@ export class AddEditCustomerComponent implements OnInit {
 
   // Submit Button API Call
   submitCustomerDetails() {
+    console.log(this.customerForm.value);
+    
     if (this.isEdit) {
       let formData = new FormData
       formData.append('customer_id', this._currCustomerId)
       formData.append('customer_full_name', this.customerForm.get('full_name').value);
       formData.append('firm_name', this.customerForm.get('firm_name').value);
-      formData.append('address_line_1', this.customerForm.get('adddr_1').value);
-      formData.append('address_line_2', this.customerForm.get('addr_2').value);
-      formData.append('city', this.customerForm.get('city').value);
-      formData.append('state', this.customerForm.get('state').value)
-      formData.append('pincode', this.customerForm.get('pincode').value)
+      // formData.append('address_line_1', this.customerForm.get('adddr_1').value);
+      // formData.append('address_line_2', this.customerForm.get('addr_2').value);
+      // formData.append('city', this.customerForm.get('city').value);
+      // formData.append('state', this.customerForm.get('state').value)
+      // formData.append('pincode', this.customerForm.get('pincode').value)
       formData.append('email', this.customerForm.get('email').value)
       formData.append('mobile', this.customerForm.get('phone_no').value)
       formData.append('alternate_mobile_number', this.customerForm.get('alt_phone_no').value)
@@ -196,23 +208,24 @@ export class AddEditCustomerComponent implements OnInit {
       formData.append('ifsc_code', this.customerForm.get('ifsc_code').value)
       formData.append('branch', this.customerForm.get('branch').value)
       formData.append('primary_upi', this.customerForm.get('upi_id').value)
-
+      this.saveBtnLoader = true
       this.http.addEditCustomerDetails(formData).subscribe((res: any) => {
         if (res?.success) {
-
+          this.saveBtnLoader = false
         } else {
           this.message.error(res?.message)
+          this.saveBtnLoader = false
         }
       })
     } else {
       let formData = new FormData
       formData.append('customer_full_name', this.customerForm.get('full_name').value);
       formData.append('firm_name', this.customerForm.get('firm_name').value);
-      formData.append('address_line_1', this.customerForm.get('adddr_1').value);
-      formData.append('address_line_2', this.customerForm.get('addr_2').value);
-      formData.append('city', this.customerForm.get('city').value);
-      formData.append('state', this.customerForm.get('state').value)
-      formData.append('pincode', this.customerForm.get('pincode').value)
+      // formData.append('address_line_1', this.customerForm.get('adddr_1').value);
+      // formData.append('address_line_2', this.customerForm.get('addr_2').value);
+      // formData.append('city', this.customerForm.get('city').value);
+      // formData.append('state', this.customerForm.get('state').value)
+      // formData.append('pincode', this.customerForm.get('pincode').value)
       formData.append('email', this.customerForm.get('email').value)
       formData.append('mobile', this.customerForm.get('phone_no').value)
       formData.append('alternate_mobile_number', this.customerForm.get('alt_phone_no').value)
@@ -224,11 +237,14 @@ export class AddEditCustomerComponent implements OnInit {
       formData.append('ifsc_code', this.customerForm.get('ifsc_code').value)
       formData.append('branch', this.customerForm.get('branch').value)
       formData.append('primary_upi', this.customerForm.get('upi_id').value)
+      this.saveBtnLoader = true
       this.http.addEditCustomerDetails(formData).subscribe((res: any) => {
         if (res?.success) {
-
+          this.saveBtnLoader = false;
+          this.message.success(res?.message);
         } else {
-          this.message.error(res?.message)
+          this.message.error(res?.message);
+          this.saveBtnLoader = false
         }
       })
     }

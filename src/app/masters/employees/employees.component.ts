@@ -96,7 +96,7 @@ export class EmployeesComponent implements OnInit {
     if (this.status) {
       data['status_id'] = this.status
     }
-
+ 
     if (this.dateFilterValues && (this.dateFilterValues[0])) {
       let start_date = this.formatDate(this.dateFilterValues[0]);
       let end_date = this.formatDate(this.dateFilterValues[1]);
@@ -266,10 +266,15 @@ export class EmployeesComponent implements OnInit {
   }
 
   roleMappings:any[];
-  openRoleModal(id){
+  roleName:string;
+  cardLoader:boolean;
+  openRoleModal(role){
     this.isRoleModalOpen=true;
-    this.http.getRoleMapping(id).subscribe((res)=>{
+    this.cardLoader=true;
+    this.roleName=role?.role;
+    this.http.getRoleMapping(role?.id).subscribe((res)=>{
       if (res?.success) {
+        this.cardLoader=false;
         this.roleMappings = res?.data?.role_controler_mapping.find(elem=> elem.module=='Master-Employee').controller_function;
       } else {
         this.message.error(res?.message);

@@ -57,8 +57,9 @@ export class CommonActionsComponent implements OnInit {
   }
 
   beforeUploadName = (file: NzUploadFile): boolean => {
-
-    if (!((file?.type == 'pdf') || (file?.type == 'application/pdf') || (file?.type == 'img') || (file?.type == 'jpeg') || (file?.type == 'png') || (file?.type == 'jpg') || (file?.type == 'image/png'))) {
+    console.log(file?.type);
+    
+    if (!((file?.type == 'pdf') || (file?.type == 'application/pdf') || (file?.type == 'img') || (file?.type == 'jpeg') || (file?.type == 'png') || (file?.type == 'image/jpeg') || (file?.type == 'image/png'))) {
       this.fileList = [];
       this._currentFileName = null;
       this.message.error('Please check the file type')
@@ -71,7 +72,7 @@ export class CommonActionsComponent implements OnInit {
   };
 
   beforeUpload = (file: NzUploadFile): boolean => {
-    if (!((file?.type == 'pdf') || (file?.type == 'application/pdf') || (file?.type == 'img') || (file?.type == 'jpeg') || (file?.type == 'png') || (file?.type == 'jpg') || (file?.type == 'image/png'))) {
+    if (!((file?.type == 'pdf') || (file?.type == 'application/pdf') || (file?.type == 'img') || (file?.type == 'jpeg') || (file?.type == 'png') || (file?.type == 'image/jpeg') || (file?.type == 'image/png'))) {
       this.fileListSecond = [];
       this._currentFileName2 = null;
       this.message.error('Please check the file type')
@@ -118,7 +119,7 @@ export class CommonActionsComponent implements OnInit {
       formData.append('customer_id', this._currDocumentData?.customerId)
       formData.append('document_master', this._currDocumentData?.document_master)
       formData.append('document_status', (this.verifyStatus == 1 ? 'Approved' : 'Rejected'))
-      formData.append('remarks',this.remarks)
+      formData.append('remark',this.remarks)
       console.log(this.verifyStatus, this._currDocumentData?.customerId, this._currDocumentData?.document_master);
       this.http.veryifyCustomerDocument(formData).subscribe((res:any)=>{
         if(res?.success){

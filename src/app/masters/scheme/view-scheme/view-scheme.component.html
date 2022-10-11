@@ -1,5 +1,25 @@
 
-<nz-card>
+<nz-card  [nzLoading]="cardLoader">
+    <div class="text-right mb-3">
+        <button nzType="primary" [nzTrigger]="'click'" [nzClickHide]="false" nz-button nz-dropdown
+            [nzDropdownMenu]="editMenu">
+            Edit Scheme
+            <span nz-icon nzType="down"></span>
+        </button>
+    
+        <nz-dropdown-menu #editMenu="nzDropdownMenu">
+            <ul nz-menu>
+                <li nz-menu-item [routerLink]="['/masters/scheme/add-scheme']"
+                [queryParams]="{id: details?.id}">Edit</li>
+                <!-- <li nz-menu-item (click)="openAcDcModal()"
+                    >
+                    <span class="font-size-12 mr-2">Inactive</span>
+                    <nz-switch [(ngModel)]="switchValue"></nz-switch>
+                    <span class="font-size-12 ml-2">Active</span>
+                </li> -->
+            </ul>
+        </nz-dropdown-menu>
+    </div>
     <!-- [nzTabBarExtraContent]="extraTemplate" -->
    
     <section>
@@ -48,23 +68,23 @@
                             Scheme Details
                         </h6>
                     </div>
-                </ng-template>
+                </ng-template> 
             </nz-page-header>
             <nz-table #basicTable [nzData]="schemeList" [nzTotal]="total_count" [nzFrontPagination]="false"
                 [nzShowSizeChanger]="false" class="p-0"
                 [nzScroll]="{ x: '', y: '50vh' }">
                     <thead>
                         <tr>
-                            <th>Minimum Day</th>
-                            <th>Maximum Day </th>
+                            <th>Minimum Value</th>
+                            <th>Maximum Value </th>
                             <th>Rate of Interest</th> 
                             <th>Minimum Gold Weight</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr *ngFor="let item of schemeList; index as i">
-                            <td>{{item?.minimum_day}}</td>
-                            <td>{{item?.maximum_day}} </td>
+                            <td>{{item?.minimum_value}}</td>
+                            <td>{{item?.maximum_value}} </td>
                             <td>{{item?.interest_rate_monthly}}%</td>
                             <td>{{item?.interest_rate_yearly}}</td>
                         </tr>

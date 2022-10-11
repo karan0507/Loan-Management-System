@@ -3,7 +3,7 @@
     <!-- Branch Name -->
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">NBFC Name</nz-form-label>
-      <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="nbfcNameErrorTpl">
+      <nz-form-control [nzSpan]="14"  [nzErrorTip]="nbfcNameErrorTpl">
         <input nz-input formControlName="nbfcName" />
         <ng-template #nbfcNameErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your NBFC name!</ng-container>
@@ -13,7 +13,7 @@
 
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Address Line 1</nz-form-label>
-      <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="addressLine1ErrorTpl">
+      <nz-form-control [nzSpan]="14"  [nzErrorTip]="addressLine1ErrorTpl">
         <input nz-input formControlName="addressLine1" />
         <ng-template #addressLine1ErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your last name!</ng-container>
@@ -23,7 +23,7 @@
 
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Address Line 2</nz-form-label>
-      <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="addressLine2ErrorTpl">
+      <nz-form-control [nzSpan]="14"  [nzErrorTip]="addressLine2ErrorTpl">
         <input nz-input formControlName="addressLine2" />
         <ng-template #addressLine2ErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your employee code!</ng-container>
@@ -33,7 +33,7 @@
 
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Display Name</nz-form-label>
-      <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="displayNameErrorTpl">
+      <nz-form-control [nzSpan]="14"  [nzErrorTip]="displayNameErrorTpl">
         <input nz-input formControlName="displayName" />
         <ng-template #displayNameErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your display name!</ng-container>
@@ -43,7 +43,7 @@
 
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">City</nz-form-label>
-      <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="cityNameErrorTpl">
+      <nz-form-control [nzSpan]="14"  [nzErrorTip]="cityNameErrorTpl">
         <input nz-input formControlName="city" />
         <ng-template #cityNameErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your city name!</ng-container>
@@ -53,7 +53,7 @@
 
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Pin Code</nz-form-label>
-      <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="pinCodeErrorTpl">
+      <nz-form-control [nzSpan]="14"  [nzErrorTip]="pinCodeErrorTpl">
         <input nz-input formControlName="pinCode" />
         <ng-template #pinCodeErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your Pin Code!</ng-container>
@@ -63,7 +63,7 @@
 
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">State</nz-form-label>
-      <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="stateErrorTpl">
+      <nz-form-control [nzSpan]="14"  [nzErrorTip]="stateErrorTpl">
         <nz-select formControlName="state" nzPlaceHolder="Select State">
           <nz-option *ngFor="let state of statesList" [nzValue]="state?.id" [nzLabel]="state?.name"></nz-option>
         </nz-select>
@@ -75,7 +75,7 @@
 
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Phone no</nz-form-label>
-      <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="mobileNumErrorTpl">
+      <nz-form-control [nzSpan]="14"  [nzErrorTip]="mobileNumErrorTpl">
         <input nz-input formControlName="contactNum" />
         <ng-template #mobileNumErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your phone no!</ng-container>
@@ -85,7 +85,7 @@
 
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Lender Type</nz-form-label>
-      <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="lenderTypeErrorTpl">
+      <nz-form-control [nzSpan]="14"  [nzErrorTip]="lenderTypeErrorTpl">
         <nz-select formControlName="lenderType" [(ngModel)]="lenderType" (ngModelChange)="onSelectLenders()" nzPlaceHolder="Select Lender Type">
           <nz-option nzValue="Parent" nzLabel="Parent"></nz-option>
           <nz-option nzValue="Child" nzLabel="Child"></nz-option>
@@ -98,7 +98,7 @@
 
     <nz-form-item class="col-lg-6" *ngIf="lenderType=='Child'">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Select Lender</nz-form-label>
-      <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="lenderErrorTpl">
+      <nz-form-control [nzSpan]="14"  [nzErrorTip]="lenderErrorTpl">
         <nz-select formControlName="lender" nzPlaceHolder="Select Lender">
           <nz-option *ngFor="let lender of parentLenderList" [nzValue]="lender?.id" [nzLabel]="lender?.display_name"></nz-option>
         </nz-select>
@@ -112,7 +112,7 @@
     <div formGroupName="personal" class="row">
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Name</nz-form-label>
-        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="nameErrorTpl">
+        <nz-form-control [nzSpan]="14"  [nzErrorTip]="nameErrorTpl">
           <input nz-input formControlName="name" />
           <ng-template #nameErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your name!</ng-container>
@@ -122,7 +122,7 @@
 
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Phone no</nz-form-label>
-        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="phoneNumErrorTpl">
+        <nz-form-control [nzSpan]="14"  [nzErrorTip]="phoneNumErrorTpl">
           <input nz-input formControlName="phoneNum" />
           <ng-template #phoneNumErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your phone no!</ng-container>
@@ -132,7 +132,7 @@
 
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Email ID</nz-form-label>
-        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="emailErrorTpl">
+        <nz-form-control [nzSpan]="14"  [nzErrorTip]="emailErrorTpl">
           <input nz-input formControlName="email" placeholder="xyz@gmail.com" type="email" />
           <ng-template #emailErrorTpl let-control>
             <ng-container *ngIf="control.hasError('email')">The input is not valid E-mail!</ng-container>
@@ -146,7 +146,7 @@
     <div formGroupName="bank" class="row">
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Bank Name</nz-form-label>
-        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="bankNameErrorTpl">
+        <nz-form-control [nzSpan]="14"  [nzErrorTip]="bankNameErrorTpl">
           <input nz-input formControlName="bankName" />
           <ng-template #bankNameErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your bank name!</ng-container>
@@ -156,7 +156,7 @@
 
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Ac. Holder Name</nz-form-label>
-        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="acHolderNameErrorTpl">
+        <nz-form-control [nzSpan]="14"  [nzErrorTip]="acHolderNameErrorTpl">
           <input nz-input formControlName="acHolderName" />
           <ng-template #acHolderNameErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your Ac. Holder Name!</ng-container>
@@ -166,7 +166,7 @@
 
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">A/C number</nz-form-label>
-        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="acNumErrorTpl">
+        <nz-form-control [nzSpan]="14"  [nzErrorTip]="acNumErrorTpl">
           <input nz-input formControlName="acNum" />
           <ng-template #acNumErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your A/C number!</ng-container>
@@ -176,7 +176,7 @@
 
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">IFSC Code</nz-form-label>
-        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="ifscCodeErrorTpl">
+        <nz-form-control [nzSpan]="14"  [nzErrorTip]="ifscCodeErrorTpl">
           <input nz-input formControlName="ifscCode" />
           <ng-template #ifscCodeErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your IFSC code!</ng-container>
@@ -186,7 +186,7 @@
 
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Branch</nz-form-label>
-        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="branchErrorTpl">
+        <nz-form-control [nzSpan]="14"  [nzErrorTip]="branchErrorTpl">
           <input nz-input formControlName="branch" />
           <ng-template #branchErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your branch!</ng-container>
@@ -196,7 +196,7 @@
 
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">UPI ID</nz-form-label>
-        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="upiIDErrorTpl">
+        <nz-form-control [nzSpan]="14"  [nzErrorTip]="upiIDErrorTpl">
           <input nz-input formControlName="upiID" />
           <ng-template #upiIDErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your UPI ID!</ng-container>
@@ -209,7 +209,7 @@
     <div formGroupName="kyc" class="row">
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Aadhar Card no</nz-form-label>
-        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="aadharNumErrorTpl">
+        <nz-form-control [nzSpan]="14"  [nzErrorTip]="aadharNumErrorTpl">
           <input nz-input formControlName="aadharNum" />
           <ng-template #aadharNumErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your aadhar card no!</ng-container>
@@ -219,7 +219,7 @@
 
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">PAN no</nz-form-label>
-        <nz-form-control [nzSpan]="14" nzHasFeedback [nzErrorTip]="panNumErrorTpl">
+        <nz-form-control [nzSpan]="14"  [nzErrorTip]="panNumErrorTpl">
           <input nz-input formControlName="panNum" />
           <ng-template #panNumErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your PAN no!</ng-container>

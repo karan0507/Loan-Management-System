@@ -20,14 +20,15 @@ export class ViewSchemeComponent implements OnInit {
    
   details:any;
   schemeList:any[];
+  cardLoader:boolean;
   getVaultDetails(){
-    const loader = this.message.loading('Loading...', { nzDuration: 0 }).messageId;
+    this.cardLoader=true;    
     let id:any=null;
     this.acRoute.queryParams.subscribe((res: any) => {
       if (res?.id) id = res.id;
     });
     this.http.getShowScheme(id).subscribe(res => {
-      this.message.remove(loader);
+      this.cardLoader=false;
       if (res?.success) {
         this.details = res?.data;
         this.schemeList= this.details.loan_schemes;

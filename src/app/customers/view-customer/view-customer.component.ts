@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { NzMessageService } from 'ng-zorro-antd/message';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { ThemeConstantService } from 'src/app/shared/services/theme-constant.service';
@@ -10,13 +11,18 @@ import { ThemeConstantService } from 'src/app/shared/services/theme-constant.ser
   styleUrls: ['./view-customer.component.css']
 })
 export class ViewCustomerComponent implements OnInit {
+  api_call_loader = {
+    'collateraltlistLoader': false,
+    'loan_list': false,
+    'dist_list': false
+  }
   statusList: any = []
   currStatus: any;
   selectedIndex = 0;
-  cardLoader={
-    'dashboard':false
+  cardLoader = {
+    'dashboard': false
   }
-  _currCustomerId : any
+  _currCustomerId: any
 
 
   applicationStatusList: any = [{}]
@@ -29,8 +35,9 @@ export class ViewCustomerComponent implements OnInit {
   ]
 
 
-  constructor(private router: Router, public colorConfig: ThemeConstantService, public global: GlobalServicesService, public http: HttpService, private acroute: ActivatedRoute) { 
-   
+  constructor(private router: Router, public colorConfig: ThemeConstantService, public global: GlobalServicesService,
+    public http: HttpService, private message: NzMessageService, private acroute: ActivatedRoute) {
+
   }
   // Chart Data Sets For Dummy 
   themeColors = this.colorConfig.get().colors;
@@ -55,10 +62,10 @@ export class ViewCustomerComponent implements OnInit {
     pointBackgroundColor: [this.gray]
   }];
   customersChartLabels: string[] = ['Disbursed Amount', 'Interest', 'Penalty', 'Fees'];
-  customersChartData: Array<Number> = [2312321, 3221123, 1213221,3221322];
+  customersChartData: Array<Number> = [2312321, 3221123, 1213221, 3221322];
   customersChartColors: Array<any> = [{
     backgroundColor: [this.red, this.yellow, this.skyblue, this.purple],
-    pointBackgroundColor: [ this.red, this.yellow, this.skyblue, this.purple,]
+    pointBackgroundColor: [this.red, this.yellow, this.skyblue, this.purple,]
   }];
   customersChartOptions: any = {
     cutoutPercentage: 75,
@@ -128,17 +135,10 @@ export class ViewCustomerComponent implements OnInit {
   collateralSearchValue: any
   collateralDateValue: any
   collateralFilterValue: any
-  collateralDataList: any = [
-    {
-      "name": "Vansh Mehta",
-      "uid": "C-00001",
-      "no_of_pieces": "3",
-      "net_weight": "3,00,000",
-      "serial_no": "3,00,000",
-      "colat_status": "Authorized",
-      "status": "Active",
-    }
-  ]
+  collateralPage: any = 1;
+  collateralPageLimit: any = '30';
+  cust_total_count: any
+  collateralDataList: any = []
 
 
   viewDistTabs = [
@@ -169,20 +169,23 @@ export class ViewCustomerComponent implements OnInit {
   isInActiveUser: boolean = false
 
   ngOnInit(): void {
+    this.collateralPage = 1
+    this.collateralPageLimit = '30'
     this.cardLoader['dashboard'] = true
     setTimeout(() => {
-        this.cardLoader['dashboard'] = false
+      this.cardLoader['dashboard'] = false
     }, 400);
     this.acroute.queryParams.subscribe((params: any) => {
-        if (params['id']) {
-            this._currCustomerId = params['id']
-        }
-        if(params['tabSection']){
-            this.selectedIndex = params['tabSection']
-        }else{
-            this.selectedIndex = 0
-        }
+      if (params['id']) {
+        this._currCustomerId = params['id']
+      }
+      if (params['tabSection']) {
+        this.selectedIndex = params['tabSection']
+      } else {
+        this.selectedIndex = 0
+      }
     });
+    this.multipleAPICall()
   }
 
   handleCancel() {
@@ -196,12 +199,98 @@ export class ViewCustomerComponent implements OnInit {
   }
 
   updateCustomerStatus(data) {
-    console.log(data);
+    let params = {}
+    params['status_id'] = data
+    this.http.activeInActiveCustomer(this._currCustomerId, params).subscribe((res: any) => {
+      if (res?.success) {
+        this.message.success(res?.message);
+      } else {
+        this.message.error(res?.message)
+      }
+    })
+  }
+
+  onTabChange(tab) {
+    this.selectedIndex = tab?.index
+    this.router.navigate([this.router.url.split('?')[0]], { queryParams: { id: this._currCustomerId, tabSection: this.selectedIndex } });
+  }
+
+  multipleAPICall() {
+    console.log(this.selectedIndex);
+    
+    if (this.selectedIndex == 0) {
+      this.getCustomerData();
+      this.getGraphData();
+      this.getApplicationStatus();
+      this.getLoansList();
+      this.getCollateralsList();
+      this.getDistributorsList();
+    } else if (this.selectedIndex) {
+      this.getLoansList();
+    } else if (this.selectedIndex) {
+      this.getCollateralsList();
+    } else if (this.selectedIndex) {
+      this.getDistributorsList();
+    }
+  }
+
+
+  // Customer Data
+  getCustomerData() {
 
   }
 
-  onTabChange(tab){
-    this.selectedIndex = tab?.index
-    this.router.navigate([this.router.url.split('?')[0]], { queryParams: { id: this._currCustomerId, tabSection: this.selectedIndex } }); 
-}
+
+  // Graph Data
+  getGraphData() {
+
+  }
+
+
+  // Application Status
+  getApplicationStatus() {
+
+  }
+
+
+  // List Data
+  getLoansList() {
+
+  }
+
+
+  // List Data
+  getCollateralsList(tableFilter?) {
+   this.api_call_loader['collateraltlistLoader'] = true
+    let data = {}
+    if (tableFilter) {
+      console.log(tableFilter?.length > 0);
+      
+      this.collateralPage = tableFilter?.pageIndex;
+      this.collateralPageLimit = tableFilter?.pageSize;
+      data['page'] = this.collateralPage
+      data['limit'] = this.collateralPageLimit
+    } else {
+      data['page'] = this.collateralPage
+      data['limit'] = this.collateralPageLimit
+    }
+    this.http.getCollateralsList(data).subscribe((res: any) => {
+      if (res?.success) {
+        this.collateralDataList = res?.data?.results
+        this.cust_total_count = res?.data?.total_count
+        this.api_call_loader['collateraltlistLoader'] = false
+      }else{
+        this.api_call_loader['collateraltlistLoader'] = false;
+        this.message.error(res?.message)
+      }
+    })
+  }
+
+
+  // List Data
+  getDistributorsList() {
+
+  }
+
+
 }

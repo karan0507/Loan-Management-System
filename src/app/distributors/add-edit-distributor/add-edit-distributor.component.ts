@@ -30,7 +30,9 @@ modalAction : any
 showModal : boolean = false
 // Internal docs:
 fileList: any = [];
-fileListSecond: any = []
+fileListSecond: any = [];
+fileListthird : any = []
+_currentFile3:any
 _currentFileName
 _currentFileName2
 
@@ -75,7 +77,7 @@ _currentFileName2
       mobile:[null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
       email: ['', [Validators.required, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")],],
       license: [null, [Validators.required]],
-      license_copy: [null, [Validators.required]],
+      // license_copy: [null, [Validators.required]],
       branchId: [null, [Validators.required]],
       acc_name: [null, [Validators.required]],
       bank_name: [null, [Validators.required]],
@@ -112,14 +114,16 @@ _currentFileName2
     data.append('city', this.distributorForm.get('city').value);
     data.append('state', this.distributorForm.get('state').value);
     data.append('pincode', this.distributorForm.get('pincode').value);
-    data.append('mobile', this.distributorForm.get('pincode').value);
-    data.append('email', this.distributorForm.get('pincode').value);
-    data.append('tan_number', this.distributorForm.get('pincode').value);
+    data.append('mobile', this.distributorForm.get('mobile').value);
+    data.append('email', this.distributorForm.get('email').value);
+    data.append('tan_number', this.distributorForm.get('tan_number').value);
     
-    data.append('license', this.distributorForm.get('pincode').value);
-    data.append('license_copy', this.distributorForm.get('pincode').value);
-    data.append('branchId', this.distributorForm.get('pincode').value);
-    data.append('acc_name', this.distributorForm.get('pincode').value);
+    data.append('license', this.distributorForm.get('license').value);
+    data.append('license_copy', this._currentFileName);
+    data.append('branchId', this.distributorForm.get('branchId').value);
+    // let bankAccData = {};
+
+    // data.append('add_bank_account', JSON.stringify(['8','23']));
     data.append('bank_name', this.distributorForm.get('bank_name').value);
     data.append('account_number', this.distributorForm.get('ac_number').value);
     data.append('ifsc', this.distributorForm.get('ifsc_code').value);
@@ -169,24 +173,24 @@ _currentFileName2
         this.distributorForm.get('firm_code').patchValue(this.currentDistributorDetials.firm_code ? this.currentDistributorDetials.firm_code : '')
         this.distributorForm.get('firm_name').patchValue(this.currentDistributorDetials.firm_name ? this.currentDistributorDetials.firm_name : '')
         this.distributorForm.get('firm_type').patchValue(this.currentDistributorDetials?.firm_type ? this.currentDistributorDetials?.firm_type : '')
-        this.distributorForm.get('address_line_1').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address[0]?.address_line_1 : null)
-        this.distributorForm.get('address_line_2').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address[0]?.address_line_2 : null)
-        this.distributorForm.get('city').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address[0]?.city : null)
-        this.distributorForm.get('state').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address[0]?.state : null)
+        this.distributorForm.get('address_line_1').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.address_line_1 : null)
+        this.distributorForm.get('address_line_2').patchValue(this.currentDistributorDetials?.full_address  ? this.currentDistributorDetials?.full_address?.address_line_2 : null)
+        this.distributorForm.get('city').patchValue(this.currentDistributorDetials?.full_address  ? this.currentDistributorDetials?.full_address?.city : null)
+        this.distributorForm.get('state').patchValue(this.currentDistributorDetials?.full_address  ? this.currentDistributorDetials?.full_address?.state : null)
 
         this.distributorForm.get('license').patchValue(this.currentDistributorDetials?.firm_license_number ? this.currentDistributorDetials?.firm_license_number : null)
-        this.distributorForm.get('license_copy').patchValue(this.currentDistributorDetials?.firm_license_copy ? this.currentDistributorDetials?.firm_license_copy : null)
-        this.distributorForm.get('branchId').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address?.state : null)
+        // this.distributorForm.get('license_copy').patchValue(this.currentDistributorDetials?.firm_license_copy ? this.currentDistributorDetials?.firm_license_copy : null)
+        this.distributorForm.get('branchId').patchValue(this.currentDistributorDetials?.full_address  ? this.currentDistributorDetials?.full_address ?.state : null)
       
-        this.distributorForm.get('pincode').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address[0]?.pincode : null)
-        this.distributorForm.get('mobile').patchValue(this.currentDistributorDetials?.firm_contact_details ? this.currentDistributorDetials?.firm_contact_details : null)
-        this.distributorForm.get('email').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address?.pincode : null)
-        this.distributorForm.get('tan_number').patchValue(this.currentDistributorDetials?.full_address?.full_address ? this.currentDistributorDetials?.full_address?.full_address?.pincode : null)
-        this.distributorForm.get('acc_name').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.account_holder_name : null)
-        this.distributorForm.get('bank_name').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.bank_name : null)
-        this.distributorForm.get('ac_number').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.account_number : null)
-        this.distributorForm.get('ifsc_code').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.ifsc_code : null)
-        this.distributorForm.get('branch').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.branch : null)
+        this.distributorForm.get('pincode').patchValue(this.currentDistributorDetials?.full_address  ? this.currentDistributorDetials?.full_address?.pincode : null)
+        this.distributorForm.get('mobile').patchValue(this.currentDistributorDetials?.mobile ? this.currentDistributorDetials?.mobile : null)
+        this.distributorForm.get('email').patchValue(this.currentDistributorDetials?.email  ? this.currentDistributorDetials?.email : null)
+        this.distributorForm.get('tan_number').patchValue(this.currentDistributorDetials?.tan_number  ? this.currentDistributorDetials?.tan_number ?.pincode : null)
+        // this.distributorForm.get('acc_name').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.account_holder_name : null)
+        // this.distributorForm.get('bank_name').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.bank_name : null)
+        // this.distributorForm.get('ac_number').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.account_number : null)
+        // this.distributorForm.get('ifsc_code').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.ifsc_code : null)
+        // this.distributorForm.get('branch').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.branch : null)
 
 
         // Other Details 
@@ -215,7 +219,7 @@ _currentFileName2
 
   beforeUploadName = (file: NzUploadFile): boolean => {
 
-    if (!((file?.type == 'pdf') || (file?.type == 'application/pdf') || (file?.type == 'img') || (file?.type == 'jpeg') || (file?.type == 'png') || (file?.type == 'jpg') || (file?.type == 'image/png'))) {
+    if (!((file?.type == 'pdf') || (file?.type == 'application/pdf') || (file?.type == 'img') || (file?.type == 'jpeg') || (file?.type == 'image/jpeg') || (file?.type == 'jpg') || (file?.type == 'image/png'))) {
       this.fileList = [];
       this._currentFileName = null;
       this.message.error('Please check the file type')
@@ -228,7 +232,7 @@ _currentFileName2
   };
 
   beforeUpload = (file: NzUploadFile): boolean => {
-    if (!((file?.type == 'pdf') || (file?.type == 'application/pdf') || (file?.type == 'img') || (file?.type == 'jpeg') || (file?.type == 'png') || (file?.type == 'jpg') || (file?.type == 'image/png'))) {
+    if (!((file?.type == 'pdf') || (file?.type == 'application/pdf') || (file?.type == 'img') || (file?.type == 'jpeg') || (file?.type == 'png') || (file?.type == 'image/jpeg') || (file?.type == 'image/png'))) {
       this.fileListSecond = [];
       this._currentFileName2 = null;
       this.message.error('Please check the file type')
@@ -237,6 +241,20 @@ _currentFileName2
     this.fileListSecond = [];
     this.fileListSecond = this.fileListSecond.concat(file);
     this._currentFileName2 = file;
+    // this.generateBase64View(file)
+    return false;
+  };
+
+  beforeUpload2 = (file: NzUploadFile): boolean => {
+    if (!((file?.type == 'pdf') || (file?.type == 'application/pdf') || (file?.type == 'img') || (file?.type == 'jpeg') || (file?.type == 'png') || (file?.type == 'image/jpeg') || (file?.type == 'image/png'))) {
+      this.fileListthird = [];
+      this._currentFile3 = null;
+      this.message.error('Please check the file type')
+      return false
+    }
+    this.fileListthird = [];
+    this.fileListthird = this.fileListthird.concat(file);
+    this._currentFile3 = file;
     // this.generateBase64View(file)
     return false;
   };

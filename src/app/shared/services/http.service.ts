@@ -172,7 +172,6 @@ export class HttpService {
     return this.http.put(this.url + 'customer/customer_admin-verify_document/', data)
   }
 
-
   //master -> employees
   public getEmployeeList(data): Observable<any> {
     return this.http.get(this.url + 'internal-admin/get-internal-admin-master-employee/', { params: data })
@@ -388,6 +387,10 @@ export class HttpService {
   public viewCollateralPhotos(id){
     return this.http.get(this.url+'collateral/collateral_admin-collateral_photos/'+id)
   }
+
+  public getRepaymentsList(data){
+    return this.http.get(this.url+'repayments/list',data)
+  }
 }
 
 function merge<T>(arg0: any, arg1: any, arg2: any) {
@@ -401,4 +404,6 @@ function fromEvent(window: Window & typeof globalThis, arg1: string) {
 function map(arg0: () => boolean): any {
   throw new Error('Function not implemented.');
 }
+
+
 

@@ -116,6 +116,8 @@ customRanges = {
     this.searchValue = null;
     this.dateFilterValues = null;
     this.status = null;
+    this.distributorFilter = null;
+    this.customerFilter = null;
     this.getLoansList();
   }
 

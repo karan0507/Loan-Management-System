@@ -19,14 +19,15 @@ export class ViewBranchComponent implements OnInit {
   }
    
   details:any;
+  cardLoader:boolean;
   getBranchDetails(){
-    const loader = this.message.loading('Loading...', { nzDuration: 0 }).messageId;
+    this.cardLoader=true;
     let id:any=null;
     this.acRoute.queryParams.subscribe((res: any) => {
       if (res?.id) id = res.id;
     });
     this.http.getShowBranch(id).subscribe(res => {
-      this.message.remove(loader);
+      this.cardLoader=false;
       if (res?.success) {
         this.details = res?.data;
       } else {

@@ -18,14 +18,15 @@ export class ViewEmployeeComponent implements OnInit {
   }
    
   details:any;
+  cardLoader:boolean;
   getVaultDetails(){
-    const loader = this.message.loading('Loading...', { nzDuration: 0 }).messageId;
     let id:any=null;
+    this.cardLoader=true;
     this.acRoute.queryParams.subscribe((res: any) => {
       if (res?.id) id = res.id;
     });
     this.http.getShowEmployee(id).subscribe(res => {
-      this.message.remove(loader);
+      this.cardLoader=false;
       if (res?.success) {
         this.details = res?.data;
       } else {
