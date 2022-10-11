@@ -8,7 +8,7 @@
                         <nz-form-item>
                             <nz-form-label [nzSpan]="9" class="text-left">Select Preferred Role
                             </nz-form-label>
-                            <nz-form-control [nzSpan]="14" nzHasFeedback>
+                            <nz-form-control [nzSpan]="14" >
                                 <nz-select class="mb-lg-0 mb-2" style="min-width: 10rem;" [(ngModel)]="roleName"
                                     nzAllowClear (nzFocus)="getRoleList()" (ngModelChange)="getRoleMapping()" nzPlaceHolder="Select Role">
                                     <nz-option *ngFor="let role of rolesList; index as i" [nzValue]="role?.id" [nzLabel]="role?.name"></nz-option>
@@ -20,7 +20,7 @@
                         <nz-form-item>
                             <nz-form-label [nzSpan]="9" class="text-left">Select Section
                             </nz-form-label>
-                            <nz-form-control [nzSpan]="14" nzHasFeedback>
+                            <nz-form-control [nzSpan]="14" >
                                 <nz-select nzPlaceHolder="Select Section" nzAllowClear>
                                     <nz-option nzValue="Master-Branch" nzLabel="Master-Branch"></nz-option>
                                     <nz-option nzValue="Distributor" nzLabel="Distributor"></nz-option>

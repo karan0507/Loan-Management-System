@@ -65,7 +65,7 @@
                <nz-form-item>
                <nz-form-label [nzSm]="24" [nzXs]="24" nzFor="new_password" class="text-left" nzRequired>New Password
                </nz-form-label>
-               <nz-form-control [nzSm]="24" [nzXs]="24" nzHasFeedback nzErrorTip="Please input New Password!">
+               <nz-form-control [nzSm]="24" [nzXs]="24"  nzErrorTip="Please input New Password!">
                  <nz-input-group [nzSuffix]="suffixTemplate">
                    <input nz-input [type]="passwordVisible ? 'text' : 'password'" formControlName="new_password" (ngModelChange)="validateConfirmPassword()" />
                 </nz-input-group>
@@ -81,7 +81,7 @@
             <nz-form-item>
                 <nz-form-label [nzSm]="24" [nzXs]="24" nzFor="retype_password" class="text-left" nzRequired>Confirm new Password
                 </nz-form-label>
-                <nz-form-control [nzSm]="24" [nzXs]="24"  nzHasFeedback [nzErrorTip]="passwordErrorTpl">
+                <nz-form-control [nzSm]="24" [nzXs]="24"   [nzErrorTip]="passwordErrorTpl">
                     <nz-input-group [nzSuffix]="suffixTemplate1">
                     <input nz-input [type]="confirmPasswordVisible ? 'text' : 'password'" formControlName="retype_password" />
                 </nz-input-group>

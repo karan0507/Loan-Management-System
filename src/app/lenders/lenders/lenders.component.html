@@ -30,7 +30,7 @@
         [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
             <nz-table #columnTable [nzLoading]="api_call_loader['listLoader']" [nzData]="lendersList"
                 [nzTotal]="total_count" (nzQueryParams)="lendersList[0] ? getLendersList($event) : null"
-                [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="page"
+                [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="page" [nzShowTotal]="botTotalCount"
                 [nzPageSize]="globalPageSize" [nzScroll]="{ x: '1500px', y: '50vh' }">
                 <!-- [nzScroll]="{ x: '1500px', y: '' }" -->
                 <thead>
@@ -102,6 +102,11 @@
                         </td>
                     </tr>
                 </tbody>
+                <ng-template #botTotalCount>
+                    <div class="font-weight-semibold">
+                        <b>{{total_count}} Results Found </b>
+                    </div>
+                </ng-template>
             </nz-table>
         </div>
     </nz-card>
