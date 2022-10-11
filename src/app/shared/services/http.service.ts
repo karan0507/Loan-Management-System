@@ -279,13 +279,13 @@ export class HttpService {
   }
 
   public getSpecificScheme(id): Observable<any> {
-    return this.http.get(this.url + 'loan/master-loan-scheme-admin-get-detail/' + id)
+    return this.http.get(this.url + 'loan_scheme/loan_admin-scheme_detail/' + id)
   }
   public getShowScheme(id): Observable<any> {
     return this.http.get(this.url + 'loan_scheme/loan_admin-scheme_detail/' + id)
   }
   public addEditNewScheme(formData): Observable<any> {
-    return this.http.post(this.url + 'loan/master-loan-scheme-admin-add-edit/', formData)
+    return this.http.post(this.url + 'loan_scheme/loan_admin-scheme_add_edit/', formData)
   }
   public makeSchemeAcitiveInactive(id): Observable<any> {
     return this.http.put(this.url + 'loan/master-loan-scheme-admin-activate-deactivate/' + id, {})
