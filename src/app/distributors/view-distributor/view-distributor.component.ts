@@ -1,3 +1,4 @@
+import { NzMessageService } from 'ng-zorro-antd/message';
 import { Component, OnInit } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -12,7 +13,7 @@ import { ThemeConstantService } from 'src/app/shared/services/theme-constant.ser
     styleUrls: ['./view-distributor.component.css']
 })
 export class ViewDistributorComponent implements OnInit {
-    
+    currStatus : any;
     selectedIndex = 0;
     cardLoader = {'dashboard':false,} 
     //Stacked Area Chart
@@ -208,7 +209,7 @@ applicationStatusList: any = [{}]
     // File Upload:
     fileList: NzUploadFile[] = [];
     constructor(private colorConfig: ThemeConstantService, public http: HttpService, private ac_route: ActivatedRoute,
-        private sanitize: DomSanitizer, public global: GlobalServicesService, private router : Router) { }
+        private sanitize: DomSanitizer, public global: GlobalServicesService, private router : Router, public message: NzMessageService) { }
 
     ngOnInit(): void {
         this.cardLoader['dashboard'] = true
@@ -258,5 +259,17 @@ applicationStatusList: any = [{}]
     onTabChange(tab){
         this.selectedIndex = tab?.index
         this.router.navigate([this.router.url.split('?')[0]], { queryParams: { id: this._currDistributorId, tabSection: this.selectedIndex } }); 
+    }
+
+    updateDistributorStatus(event){
+        let data = {}
+        data['status_id'] = event
+        this.http.activeInActiveDistributor(this._currDistributorId,data).subscribe((res:any)=>{
+            if(res?.success){
+                this.message.success(res?.message)
+            }else{
+                this.message.error(res?.message)
+            }
+        })
     }
 }

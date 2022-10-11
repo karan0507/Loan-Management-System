@@ -12,6 +12,15 @@
         <div class="d-flex align-items-center">
             <h5 class="mb-0 align-self-center">Email:</h5><label class="ml-3 text-muted">ghanekar84@gmail.in</label>
         </div>
+        <div class="d-flex align-items-center">
+            <nz-select name="value" class="mb-2" [(ngModel)]="currStatus" style="min-width: 10rem;"
+            (nzFocus)="global.getStatus('for_for_distributor')" (ngModelChange)="updateDistributorStatus($event)"
+            nzPlaceHolder="Choose status" nzAllowClear>
+            <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
+            </nz-option>
+        </nz-select>
+        </div>
+        
         <!-- <nz-select name="value" nzPlaceHolder="Choose status" nzAllowClear class="">
             <nz-option nzLabel="Approved" [nzValue]="1">
             </nz-option>
@@ -748,6 +757,7 @@
     </nz-tabset>
     <ng-template #extraTemplate>
         <div class="d-flex justify-content-between">
+            
             <a nz-dropdown [nzDropdownMenu]="menu" class="align-self-center ml-3">
                 Actions
                 <i nz-icon nzType="down"></i>
