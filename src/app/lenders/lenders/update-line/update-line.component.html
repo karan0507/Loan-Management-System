@@ -37,7 +37,7 @@
             <form nz-form [formGroup]="updateLineForm"   > 
             <nz-form-item>
                 <nz-form-label [nzSpan]="8" class=" text-left">Date</nz-form-label>
-                <nz-form-control [nzSpan]="13" nzHasFeedback nzHasFeedback [nzErrorTip]="dateErrorTpl" >
+                <nz-form-control [nzSpan]="13"   [nzErrorTip]="dateErrorTpl" >
                     <nz-date-picker class="w-100" formControlName="updateLineDate" nz-input [nzDisabledDate]="disabledEndDate"  [(ngModel)]="endValue"
 
                     ></nz-date-picker>
@@ -50,7 +50,7 @@
             <!-- #inputElement [ngModel]="value" (ngModelChange)="onChange($event)" -->
             <nz-form-item>
                 <nz-form-label [nzSpan]="8" class=" text-left" >Type New Value</nz-form-label>
-                <nz-form-control [nzSpan]="13" nzHasFeedback nzHasFeedback [nzErrorTip]="amountErrorTpl" >
+                <nz-form-control [nzSpan]="13"   [nzErrorTip]="amountErrorTpl" >
                     <input #inputElement type="text" [ngModel]="value" (ngModelChange)="onChange($event)" nz-input formControlName="updateLineNewAmount"  placeholder="Type New Value" />
                  <span class="text-primary" *ngIf="rupeesValue.length>0">{{'₹'+global.amountFromatterFinction(rupeesValue)}}</span>
                 <!-- <div>
@@ -65,7 +65,7 @@
 
             <nz-form-item>
                 <nz-form-label [nzSpan]="8" class=" text-left">Remarks</nz-form-label>
-                <nz-form-control [nzSpan]="13" nzHasFeedback>
+                <nz-form-control [nzSpan]="13" >
                     <textarea
                     nz-input
                     placeholder="Autosize height with minimum and maximum number of lines"

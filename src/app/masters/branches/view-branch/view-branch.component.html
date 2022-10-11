@@ -1,5 +1,25 @@
 
-<nz-card>
+<nz-card  [nzLoading]="cardLoader">
+    <div class="text-right mb-3">
+        <button nzType="primary" [nzTrigger]="'click'" [nzClickHide]="false" nz-button nz-dropdown
+            [nzDropdownMenu]="editMenu">
+            Edit Branch
+            <span nz-icon nzType="down"></span>
+        </button>
+    
+        <nz-dropdown-menu #editMenu="nzDropdownMenu">
+            <ul nz-menu>
+                <li nz-menu-item [routerLink]="['/masters/branches/edit-branch']"
+                [queryParams]="{id: details?.id}">Edit</li>
+                <!-- <li nz-menu-item (click)="openAcDcModal()"
+                    >
+                    <span class="font-size-12 mr-2">Inactive</span>
+                    <nz-switch [(ngModel)]="switchValue"></nz-switch>
+                    <span class="font-size-12 ml-2">Active</span>
+                </li> -->
+            </ul>
+        </nz-dropdown-menu>
+    </div>
     <!-- [nzTabBarExtraContent]="extraTemplate" -->
 
     <section>

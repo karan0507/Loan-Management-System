@@ -15,7 +15,7 @@
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
-            <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
+            <!-- <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap" *ngIf="false">
                 <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [nzDisabledDate]="disabledDate" [nzRanges]="customRanges"
                     [(ngModel)]="dateFilterValues" (ngModelChange)="getLendersList()"></nz-range-picker>
                 <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="filterByValue"
@@ -23,14 +23,14 @@
                     <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
                     <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
                 </nz-select>
-            </div>
+            </div> -->
         </div>
         <div class="totalCount">
             <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
         [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
             <nz-table #columnTable [nzLoading]="api_call_loader['listLoader']" [nzData]="lendersList"
                 [nzTotal]="total_count" (nzQueryParams)="lendersList[0] ? getLendersList($event) : null"
-                [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="page"
+                [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="page" [nzShowTotal]="botTotalCount"
                 [nzPageSize]="globalPageSize" [nzScroll]="{ x: '', y: '50vh' }">
                 <!-- [nzScroll]="{ x: '1500px', y: '' }" -->
                 <thead>
@@ -50,6 +50,12 @@
                         <td>{{lender.display_name}}</td>
                     </tr>
                 </tbody>
+
+                <ng-template #botTotalCount>
+                    <div class="font-weight-semibold">
+                        <b>{{total_count}} Results Found </b>
+                    </div>
+                </ng-template>
             </nz-table>
         </div>
     </nz-card>

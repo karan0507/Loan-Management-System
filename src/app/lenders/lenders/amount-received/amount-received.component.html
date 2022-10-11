@@ -28,7 +28,7 @@
             <nz-form-item>
                 <!-- date  -->
                 <nz-form-label [nzSpan]="24" class=" text-left">Date</nz-form-label>
-                <nz-form-control [nzSpan]="24" nzHasFeedback [nzErrorTip]="dateErrorTpl">
+                <nz-form-control [nzSpan]="24"  [nzErrorTip]="dateErrorTpl">
                     <nz-date-picker class="w-100"  [nzDisabledDate]="disabledDate" formControlName="date" nz-input></nz-date-picker>
                     <ng-template #dateErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please select date!</ng-container>
@@ -38,7 +38,7 @@
             <nz-form-item>
                 <!-- Amount  -->
                 <nz-form-label [nzSpan]="24" class=" text-left">Amount</nz-form-label>
-                <nz-form-control [nzSpan]="24" nzHasFeedback [nzErrorTip]="amountErrorTpl">
+                <nz-form-control [nzSpan]="24"  [nzErrorTip]="amountErrorTpl">
                     <input type="text" nz-input formControlName="amount" [(ngModel)]="amountText" placeholder="Enter Amount" />
                     <ng-template #amountErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input amount!</ng-container>
@@ -49,7 +49,7 @@
             <nz-form-item>
                 <!-- Transaction  -->
                 <nz-form-label [nzSpan]="24" class=" text-left">Transaction Reference Number</nz-form-label>
-                <nz-form-control [nzSpan]="24" nzHasFeedback [nzErrorTip]="refNumErrorTpl">
+                <nz-form-control [nzSpan]="24"  [nzErrorTip]="refNumErrorTpl">
                     <input type="text" nz-input formControlName="transactionNum"
                         placeholder="Enter Transaction Reference Number" />
                     <ng-template #refNumErrorTpl let-control>
@@ -61,7 +61,7 @@
             <nz-form-item>
                 <!-- Remarks  -->
                 <nz-form-label [nzSpan]="24" class=" text-left">Remarks</nz-form-label>
-                <nz-form-control [nzSpan]="24" nzHasFeedback>
+                <nz-form-control [nzSpan]="24" >
                     <textarea nz-input formControlName="remark"></textarea>
                 </nz-form-control>
             </nz-form-item>
