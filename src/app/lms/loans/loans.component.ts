@@ -73,7 +73,7 @@ customRanges = {
       data['end_date'] = end_date;
     }
     if (this.status) {
-      data['status'] = this.status
+      data['status_id'] = this.status;
     }
     if(this.distributorFilter){
       data['status'] = this.distributorFilter;
