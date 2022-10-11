@@ -10,7 +10,7 @@
         <nz-dropdown-menu #editMenu="nzDropdownMenu">
             <ul nz-menu>
                 <li nz-menu-item [routerLink]="['/masters/scheme/add-scheme']"
-                [queryParams]="{id: details.id}">Edit</li>
+                [queryParams]="{id: details?.id}">Edit</li>
                 <!-- <li nz-menu-item (click)="openAcDcModal()"
                     >
                     <span class="font-size-12 mr-2">Inactive</span>
