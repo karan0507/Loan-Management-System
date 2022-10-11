@@ -96,7 +96,7 @@
   </form> 
 </nz-card>
 
-<nz-card *ngIf="isEditMode">
+<nz-card *ngIf="isEditMode" >
   <div class="d-flex flex-wrap mb-3">
     <label for="" class="me-3">Assign Pincodes :</label>
 
@@ -118,17 +118,15 @@
         nzTheme="outline" class="me-2"></span> Download Sample File</a>
   </div>
 
-  <ng-container>
-    <label for="" class="mb-3">Total number of Pincodes : <span class="ms-1 fw-bold">{{pincodeList?.length}}</span>
-    </label>
-    <nz-card class=" col-lg-7">
+  <label for="" class="mb-3">Total number of Pincodes : <span class="ms-1 fw-bold">{{pincodeList?.length}}</span>
+  </label>
+    <nz-card class=" col-lg-7"  *ngIf="pincodeList?.length>0" >
       <div>
         <nz-tag *ngFor="let pincode of pincodeList" [nzColor]="'#66A5AE33'" style="min-width: 7rem;"
           class="text-dark font-size-14 text-center">
           {{pincode}}</nz-tag>
       </div>
     </nz-card>
-  </ng-container>
 </nz-card>
 
 <div class="total-section text-center">

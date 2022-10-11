@@ -85,8 +85,8 @@ export class AddBranchComponent implements OnInit {
       if (res?.id) this.editId = res.id;
     });
     this.http.getSpecificBranch(this.editId).subscribe(res => {
-      this.cardLoader = false;
       if (res?.success) {
+        this.cardLoader = false;
         const data = res?.data;
         this.addBranchForm.get('branchName').setValue(data.branch_name);
         this.addBranchForm.get('addressLine1').setValue(data.address_line_1);

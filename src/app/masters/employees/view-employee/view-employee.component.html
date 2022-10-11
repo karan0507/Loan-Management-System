@@ -1,8 +1,27 @@
+<div class="text-right mb-3">
+    <button nzType="primary" [nzTrigger]="'click'" [nzClickHide]="false" nz-button nz-dropdown
+        [nzDropdownMenu]="editMenu">
+        Edit Employee
+        <span nz-icon nzType="down"></span>
+    </button>
 
-<nz-card  [nzLoading]="cardLoader">
+    <nz-dropdown-menu #editMenu="nzDropdownMenu">
+        <ul nz-menu>
+            <li nz-menu-item routerLink="/masters/employee/edit-employee"
+            [queryParams]="{id: details.id}">Edit</li>
+            <!-- <li nz-menu-item (click)="openAcDcModal()"
+                >
+                <span class="font-size-12 mr-2">Inactive</span>
+                <nz-switch [(ngModel)]="switchValue"></nz-switch>
+                <span class="font-size-12 ml-2">Active</span>
+            </li> -->
+        </ul>
+    </nz-dropdown-menu>
+</div>
+<nz-card [nzLoading]="cardLoader">
     <!-- [nzTabBarExtraContent]="extraTemplate" -->
     <!-- *ngIf="tab?.name == 'General'" -->
-    <section >
+    <section>
         <div class="row mb-3">
 
             <nz-page-header class="header_bg_dark" [nzTitle]="firmDetails">
@@ -29,15 +48,16 @@
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">Associated team</label>
-                        <h6>  {{details?.associated_team?.associated_team? details?.associated_team?.associated_team:'-'}}</h6>
+                        <h6> {{details?.associated_team?.associated_team?
+                            details?.associated_team?.associated_team:'-'}}</h6>
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">Designation</label>
-                        <h6>  {{details?.designation? details?.designation?.designation:'-'}}</h6>
+                        <h6> {{details?.designation? details?.designation?.designation:'-'}}</h6>
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">Work Role</label>
-                        <h6>  {{details?.role? details?.role?.role:'-'}}</h6>
+                        <h6> {{details?.role? details?.role?.role:'-'}}</h6>
                     </div>
 
                 </div>

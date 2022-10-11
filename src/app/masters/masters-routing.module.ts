@@ -28,7 +28,7 @@ const routes: Routes = [
           title: 'Employees',
           parent: 'Masters',
           globalCommonData: {
-            hideBranchFilter: true,
+            hideBranchFilter: false,
             hidGlobalButton: false,
             btn_name: '+ Add Employee',
             btn_url: '/masters/employee/add-employee'
@@ -138,7 +138,7 @@ const routes: Routes = [
               custom_url: 'view-employee',
               globalCommonData: {
                 hideBranchFilter: true,
-                hidGlobalButton: false,
+                hidGlobalButton: true,
                 showStatus:true,
                 btn_name: 'Edit Employee',
                 btn_url:'/masters/employee/edit-employee'
