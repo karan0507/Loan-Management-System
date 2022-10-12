@@ -63,7 +63,7 @@ const routes: Routes = [
           title: 'Disbursement',
           parent: 'LMS',
           globalCommonData:{
-            hideBranchFilter : true,
+            hideBranchFilter : false,
             hidGlobalButton : true,
             },
         }
