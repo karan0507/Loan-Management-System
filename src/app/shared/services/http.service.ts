@@ -391,6 +391,18 @@ export class HttpService {
   public getRepaymentsList(data){
     return this.http.get(this.url+'repayments/list',data)
   }
+  public getDisbursementList(data){
+    return this.http.get(this.url+'disbursement/list',data);
+  }
+  public getEscrowStatementList(data){
+    return this.http.get(this.url+'esrow-statement/list',data);
+  }
+  public getTransactionList(data){
+    return this.http.get(this.url+'transaction/list',data);
+  }
+  public getlmsCalculationList(data){
+    return this.http.get(this.url+'lms-calculation/list',data);
+  }
 }
 
 function merge<T>(arg0: any, arg1: any, arg2: any) {
