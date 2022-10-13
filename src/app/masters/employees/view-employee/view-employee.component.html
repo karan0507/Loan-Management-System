@@ -1,15 +1,15 @@
 <nz-card [nzLoading]="cardLoader">
     <div class="text-right mb-3">
-        <button nzType="primary" [nzTrigger]="'click'" [nzClickHide]="false" nz-button nz-dropdown
+        <button  class="text-muted" [nzTrigger]="'click'" [nzClickHide]="false" nz-button nz-dropdown
             [nzDropdownMenu]="editMenu">
-            Edit Employee
+            Select Actions
             <span nz-icon nzType="down"></span>
         </button>
-    
+
         <nz-dropdown-menu #editMenu="nzDropdownMenu">
             <ul nz-menu>
-                <li nz-menu-item routerLink="/masters/employee/edit-employee"
-                [queryParams]="{id: details?.id}">Edit</li>
+                <li nz-menu-item routerLink="/masters/employee/edit-employee" [queryParams]="{id: details?.id}">Edit
+                </li>
                 <!-- <li nz-menu-item (click)="openAcDcModal()"
                     >
                     <span class="font-size-12 mr-2">Inactive</span>
@@ -58,6 +58,10 @@
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">Work Role</label>
                         <h6> {{details?.role? details?.role?.role:'-'}}</h6>
+                    </div>
+                    <div class="col-md-4 mb-3 d-flex flex-column">
+                        <label class="text-muted">Branch Assigned</label>
+                        <h6> <span *ngFor="let branch of details?.branches_assigned; let last = last">{{branch?.branch_name}} <span *ngIf="!last">,</span><br></span></h6>
                     </div>
 
                 </div>
