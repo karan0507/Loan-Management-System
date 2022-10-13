@@ -37,12 +37,13 @@
                         <th nzWidth="5rem">Sr no.</th>
                         <th nzWidth="10rem" class="text-left">Cust Name</th>
                         <th>Loan ID</th>
-                        <th>Firm Name</th>
+                        <th>Distributor</th>
                         <th>Principal Amount</th>
                         <th>Outstanding Amt</th>
                         <th>Due date</th>
                         <th>Amount Paid</th>
                         <th>Branch Name</th>
+                        <th>Repayment Type</th>
                         <th>Payment Status</th>
                         <th nzRight>Action</th>
                     </tr>
@@ -64,6 +65,7 @@
                         <td>{{ data.due_date }}</td>
                         <td>₹ {{data.amount_paid ? global.amountFromatterFinction(data.amount_paid) : '0'}}</td>
                         <td>{{data?.branch_name ? data?.branch_name : 'Pune'}}</td>
+                        <td>{{data?.repayment_type ? data?.repayment_type : '-'}}</td>
                         <td>{{ data.pay_status ? data?.pay_status : '-'}}</td>
                         <td nzRight>
                             <div>
@@ -74,11 +76,8 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item (click)="isModalOpen = true; isDeleteRepayment = true;">
-                                            <span class="m-l-5">Delete</span>
-                                        </li>
-                                        <li nz-menu-item (click)="isModalOpen = true; isAddRepayment = true;">
-                                            <span class="m-l-5">Approve Payment</span>
+                                        <li nz-menu-item >
+                                            <span class="m-l-5">View</span>
                                         </li>
                                     </ul>
                                 </nz-dropdown-menu>
@@ -94,42 +93,4 @@
             </ng-template>
         </div>
     </nz-card>
-</section>
-
-
-
-<section>
-    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="null" [nzClosable]="false"
-        (nzOnCancel)="handleCancel()" [nzFooter]="null">
-        <section *ngIf="isDeleteRepayment">
-            <div class="d-flex flex-column justify-content-center">
-                <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-                <h3 class="text-center my-3">You are about to delete Repayment details
-                    with UID as DIS-00001</h3>
-                <p class="text-center">This action will delete the details permanently.
-                    Are You Sure? </p>
-                <div class="d-flex justify-content-center">
-                    <button nz-button class="text-black border-dark" (click)="handleCancel()" nzType="default"
-                        nzGhost>Cancel</button>
-                    <button nz-button nzType="primary" class="ml-3  text-white border-0">Ok</button>
-
-                </div>
-            </div>
-        </section>
-        <section *ngIf="isAddRepayment">
-            <div class="d-flex flex-column justify-content-center">
-                <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-                <h3 class="text-center my-3">You are about to Approve Repayment details
-                    with UID as DIS-00001</h3>
-                <!-- <p class="text-center">This action will delete the details permanently.
-                    Are You Sure? </p> -->
-                <div class="d-flex justify-content-center">
-                    <button nz-button class="text-black border-dark" (click)="handleCancel()" nzType="default"
-                        nzGhost>Cancel</button>
-                    <button nz-button nzType="primary" class="ml-3  text-white border-0">Ok</button>
-
-                </div>
-            </div>
-        </section>
-    </nz-modal>
 </section>

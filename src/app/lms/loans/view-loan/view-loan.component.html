@@ -1,9 +1,9 @@
 <nz-card>
     <nz-tabset [nzTabBarExtraContent]="extraTemplate" [nzTabPosition]="'top'">
-        <nz-tab class="text-gray" *ngFor="let tab of viewDistTabs" [nzTitle]="tab?.name" [nzForceRender]="'true'">
+        <nz-tab class="text-gray" *ngFor="let tab of viewDistTabs" [nzTitle]="tab?.name" [nzForceRender]="'true'" (nzSelectChange)="onTabChange($event)">
 
             <section *ngIf="tab?.name == 'Dashboard'">
-                <nz-card class="bg-light-gray">
+                <nz-card >
                     <div class="row">
                         <div class="col-md-3 d-flex flex-nowrap">
                             <i nz-icon nzType="user" nzTheme="outline" class="me-2 font-size-20"></i>
@@ -24,93 +24,122 @@
                     </div>
                 </nz-card>
 
-                <div class="row">
-                    <div class="col-md-6">
-                        <nz-card class="bg-light-gray">
-                            <div class="d-flex">
+                <div class="row mb-3">
+
+                    <div class="col-lg-6 col-12">
+                        <nz-card class="border">
+                            <div class="d-flex mb-2">
                                 <div class="d-flex flex-nowrap justify-content-between">
                                     <i nz-icon nzType="user" nzTheme="outline" class="me-2 font-size-20"></i>
                                     <h5>Total Amount</h5>
                                 </div>
 
-                                <h6 class="text-gray ml-auto">Disbursed Date - <span class=" fw-bold">20th June
-                                        2022</span></h6>
+                                <h6 class="text-gray ml-auto">As on Date - <span class=" fw-bold">5th October 2022</span></h6>
                             </div>
-                            <div class="row mt-3">
-                                <div class="col-md-6 row">
-                                    <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                                        <nz-badge nzStatus="default" [nzColor]="'#36CBCB'"
-                                            class="h-100 rounded dashboard-badge">
-                                        </nz-badge>
-                                        <div class="ml-3 d-flex flex-column">
-                                            <label class="text-muted font-size-14">Disbursed Amount</label>
-                                            <h3>₹ 2,00,000</h3>
+
+
+                            <div class="d-flex justify-content-between">
+                                <div class="row col-lg-8">
+                                    <div class="row mb-3 col-lg-6">
+                                        <div class="col-1 skyblue "></div>
+                                        <div style="margin-left:15px;" class="col p-0">
+                                            <p>Total Outstanding</p>
+                                            <b style="color: black;">{{customerChartData?.active_employees ?
+                                                customerChartData?.active_employees : '₹ 2,00,000'}} +</b>
                                         </div>
                                     </div>
-                                    <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                                        <nz-badge nzStatus="default" [nzColor]="'#3AA0FF'"
-                                            class="h-100 dashboard-badge">
-                                        </nz-badge>
-                                        <div class="ml-3 d-flex flex-column">
-                                            <label class="text-muted font-size-14">Interest</label>
-                                            <h3>₹ 5,000</h3>
+                                    <div class="row mb-3 col-lg-6">
+                                        <div class="col-1 purple"></div>
+                                        <div style="margin-left:15px;" class="col p-0">
+                                            <p>Total Disbursed</p>
+                                            <b style="color: black;">{{customerChartData?.active_employees ?
+                                                customerChartData?.active_employees : '₹ 2,00,000'}} +</b>
                                         </div>
                                     </div>
-                                    <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                                        <nz-badge nzStatus="default" [nzColor]="'#FAD337'"
-                                            class="h-100 dashboard-badge">
-                                        </nz-badge>
-                                        <div class="ml-3 d-flex flex-column">
-                                            <label class="text-muted font-size-14">Penalty</label>
-                                            <h3>₹ 1,000</h3>
+                                    <div class="row mb-3 col-lg-6">
+                                        <div class="col-1  yellow"></div>
+                                        <div style="margin-left:15px;" class="col p-0">
+                                            <p>Total Interest</p>
+                                            <b style="color: black;">{{customerChartData?.active_employees ?
+                                                customerChartData?.active_employees : '₹ 2,00,000'}} +</b>
                                         </div>
                                     </div>
-                                    <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                                        <nz-badge nzStatus="default" [nzColor]="'#F2637B'"
-                                            class="h-100 dashboard-badge">
-                                        </nz-badge>
-                                        <div class="ml-3 d-flex flex-column">
-                                            <label class="text-muted font-size-14">Fees</label>
-                                            <h3>₹ 500</h3>
+                                    <div class="row mb-3 col-lg-6">
+                                        <div class="col-1 pink"></div>
+                                        <div style="margin-left:15px;" class="col p-0">
+                                            <p>Total Fees</p>
+                                            <b style="color: black;">{{customerChartData?.active_employees ?
+                                                customerChartData?.active_employees : '₹ 2,00,000'}} +</b>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3 col-lg-6">
+                                        <div class="col-1 red"></div>
+                                        <div style="margin-left:15px;" class="col p-0">
+                                            <p>Total Delayed</p>
+                                            <b style="color: black;">{{customerChartData?.active_employees ?
+                                                customerChartData?.active_employees : '₹ 2,00,000'}} +</b>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3 col-lg-6">
+                                        <div class="col-1 grey"></div>
+                                        <div style="margin-left:15px;" class="col p-0">
+                                            <p>Other Charges</p>
+                                            <b style="color: black;">{{customerChartData?.active_employees ?
+                                                customerChartData?.active_employees : '₹ 2,00,000'}} +</b>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-md-6"></div>
+                                <div class="col-lg-4">
+                                    <div class="text-center chart-container ml-auto"
+                                        style="width:220px;height:220px;position:relative;">
+                                        <div class="col-md-7 d-flex justify-content-center">
+                                            <div class="text-center chart-container"
+                                                style="width: 250px; height: 250px; position: absolute;">
+                                                <b class="text-center title text-dark font-size-16 p-3">{{customerChartData?.total_employees
+                                                    ? customerChartData?.total_employees : '₹ 5,26,000'}}
+                                                </b>
+                                                <canvas ngChartjs [data]="loanChartData"
+                                                    [labels]="loanChartLabels" [chartType]="loanChartType"
+                                                    [colors]="loanChartColors"
+                                                    [options]="loanChartOptions" [legend]="false">
+                                                </canvas>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
+
                         </nz-card>
                     </div>
-
-                    <div class="col-md-6">
+                    <div class="col-lg-6 col-12">
                         <div class="row mb-3">
-                            <div class="col-md-4" *ngFor="let item of dashboardCardData; let i = index">
-                                <nz-card class="bg-light-gray h-100">
+                            <div class="col-md-4 mb-3" *ngFor="let item of dashboardCardData; let i = index">
+                                <nz-card class="border h-100">
 
-                                    <div class="d-flex">
-                                        <label class="text-muted font-size-14">
-                                            {{item?.name}}</label> <i nz-icon class="align-self-center ml-3"
-                                            nzType="info-circle" nzTheme="outline"></i>
+                                    <div class="d-flex justify-content-between align-items-center ">
+                                        <h6 class="font-size-14 mb-0">
+                                            {{item?.name}}</h6>
+                                        <!-- <i nz-icon class="align-self-center"
+                                            nzType="info-circle" nzTheme="outline"></i> -->
                                     </div>
-                                    <h4 class="font-weight-semibold my-3">
-                                        {{item?.value}}
-                                    </h4>
+                                    <h3 class="font-weight-semibold font-size-20 mt-3">
+                                        <img [src]="item?.src" alt=""> {{item?.value}}
+                                    </h3>
                                 </nz-card>
                             </div>
                         </div>
-
-                        <nz-card class="bg-light-gray">
-
+                        <nz-card class="border">
                             <div class="d-flex">
-                                <h3 class="text-muted font-size-20">
-                                    Outstanding Amount</h3> <i nz-icon class="align-self-center ml-3 mt-2 mb-auto"
+                                <label class="text-muted font-size-20">
+                                    Utilized/ Total Eligible</label> <i nz-icon class="align-self-center ml-3"
                                     nzType="info-circle" nzTheme="outline"></i>
-
-                                <button class="bg-gray text-white ml-auto" nz-button>Repay Today</button>
                             </div>
-                            <h3 class="font-weight-semibold font-size-30 my-3">
-                                ₹ 1,00,000
-                            </h3>
+                            <label class="font-weight-semibold font-size-21 my-3"><span>₹</span>1,00,000
+                            </label> / <label
+                                class="font-weight-semibold text-muted font-size-16 my-3 ml-1"><span>₹</span>2,00,000
+                            </label>
                             <div class="w-100">
-                                <nz-progress [nzStrokeColor]="'light-blue'" nzStrokeLinecap="square" [nzPercent]="50">
+                                <nz-progress nzStrokeLinecap="square" class="text-danger" [nzPercent]="20000 / 1000">
                                 </nz-progress>
                             </div>
                         </nz-card>
@@ -135,7 +164,7 @@
                     <div class="row">
                         <div class="col-md-4 mb-3 d-flex">
                             <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                                <input type="text" nz-input [(ngModel)]="custSearchValue" placeholder="Search text" />
+                                <input type="text" nz-input [(ngModel)]="transSearchValue" placeholder="Search text" />
                             </nz-input-group>
                             <ng-template #suffixIconButton>
                                 <button nz-button nzType="secondary" nzSearch><i nz-icon nzType="search"></i></button>
@@ -146,7 +175,7 @@
                             </button>
                         </div>
                         <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
-                            <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="custDateValue">
+                            <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="transDateValue">
                             </nz-range-picker>
                             <nz-select class="mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By "
                                 [(ngModel)]="custFilterValue">
@@ -155,7 +184,7 @@
                             </nz-select>
                         </div>
                     </div>
-                    <nz-table #basicTable [nzFrontPagination]="false" [nzData]="customerDataList">
+                    <nz-table #basicTable [nzFrontPagination]="false" [nzData]="transDataList">
                         <thead>
                             <tr>
                                 <th nzWidth="5rem">Sr no.</th>
@@ -171,7 +200,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let data of customerDataList; index as i">
+                            <tr *ngFor="let data of transDataList; index as i">
                                 <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                     <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                                 <td>{{ data.name ? data.name : '-' }}</td>
@@ -307,13 +336,11 @@
 
 
             </section>
-            <section *ngIf="tab?.name == 'Bar Codes' || tab?.name == 'Dashboard'"></section>
-            <section *ngIf="tab?.name == 'Payout' || tab?.name == 'Dashboard'"></section>
 
             <!-- Packages Section -->
             <section *ngIf="tab?.name == 'Loans' || tab?.name == 'Dashboard'">
-                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="loanDetails">
-                    <ng-template #loanDetails>
+                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="packageDetails">
+                    <ng-template #packageDetails>
                         <div class="d-flex justify-content-between px-3">
                             <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
                             <h6 class="mb-0 text-white align-self-center font-weight-semmibold">
@@ -326,7 +353,7 @@
                     <div class="row">
                         <div class="col-md-4 mb-3 d-flex">
                             <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                                <input type="text" nz-input [(ngModel)]="loanSearchValue" placeholder="Search text" />
+                                <input type="text" nz-input [(ngModel)]="packageSearchValue" placeholder="Search text" />
                             </nz-input-group>
                             <ng-template #suffixIconButton>
                                 <button nz-button nzType="secondary" nzSearch><i nz-icon nzType="search"></i></button>
@@ -337,16 +364,16 @@
                             </button>
                         </div>
                         <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
-                            <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="loanDateValue">
+                            <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="packageDateValue">
                             </nz-range-picker>
                             <nz-select class="mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By "
-                                [(ngModel)]="loanFilterValue">
+                                [(ngModel)]="packageFilterValue">
                                 <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
                                 <nz-option [nzValue]="'no'" nzLabel="No"></nz-option>
                             </nz-select>
                         </div>
                     </div>
-                    <nz-table #basicTable [nzFrontPagination]="false" [nzData]="loanDataList">
+                    <nz-table #basicTable [nzFrontPagination]="false" [nzData]="packageDataList">
                         <thead>
                             <tr>
                                 <th nzWidth="5rem">Sr no.</th>
@@ -363,7 +390,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let data of loanDataList; index as i">
+                            <tr *ngFor="let data of packageDataList; index as i">
                                 <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                     <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                                 <td>{{ data.name ? data.name : '-' }}</td>
@@ -411,8 +438,20 @@
     <ng-template #extraTemplate>
         <div class="d-flex py-2 align-items-center">
             <h5 class="me-3">Loan Status - <span class="text-gray">Approved</span></h5>
-            <button class="bg-gray text-white me-3" nz-button>View Agreement</button>
-            <button class="bg-gray text-white" nz-button>Edit</button>
+                <button [nzTrigger]="'click'" class="text-muted" [nzClickHide]="false" nz-button nz-dropdown
+                    [nzDropdownMenu]="editMenu">
+                    Select Actions
+                    <span nz-icon nzType="down"></span>
+                </button>
+            
+                <nz-dropdown-menu #editMenu="nzDropdownMenu">
+                    <ul nz-menu>
+                        <li nz-menu-item routerLink="/masters/employee/edit-employee"
+                        [queryParams]="{id: details?.id}">Edit</li>
+                        <li nz-menu-item>Upload Agreement</li>
+                        <li nz-menu-item>View Agreement</li>
+                    </ul>
+                </nz-dropdown-menu>
         </div>
 
     </ng-template>

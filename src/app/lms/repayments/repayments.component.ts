@@ -49,6 +49,7 @@ api_loader={
       "due_date": "Dec 20, 2022 ",
       "amount_paid": "25000",
       "branch_name": "Wadi",
+      "repayment_type": "Cash",
       "pay_status": "Approved"
     },
     {
@@ -60,6 +61,7 @@ api_loader={
       "due_date": "Dec 20, 2022 ",
       "amount_paid": "25000",
       "branch_name": "Wadi",
+      "repayment_type": "QR Code",
       "pay_status": "Approved"
     },
     {
@@ -71,6 +73,7 @@ api_loader={
       "due_date": "Dec 20, 2022 ",
       "amount_paid": "25000",
       "branch_name": "Wadi",
+      "repayment_type": "Manual Entry",
       "pay_status": "Approved"
     },
   ]

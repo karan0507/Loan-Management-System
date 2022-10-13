@@ -48,13 +48,15 @@ api_loader={
   //   "emailAddress":"romin.k.irani@gmail.com"
   //   },
   // ]
-   tableData=[{
+   tableData=[
+    {
         "userId" : 1,
         "filename" : "FileName1",
         "date" : "Dec 20, 2022 2:00 PM",
          "added_by" : "Rohan"
 
-   },{
+   },
+   {
     "userId" : 2,
     "filename" : "FileName1",
     "date" : "Dec 20, 2022 2:00 PM",
@@ -68,7 +70,7 @@ api_loader={
    }
   ]
   total_count = this.tableData.length;
-  status:string='pending';
+  status:string='All';
   page:any;
   globalPageSize: any ;
 
