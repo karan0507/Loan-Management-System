@@ -33,7 +33,7 @@
                             (nzFocus)="getBranchList()" (ngModelChange)="onBranchValueChange()" >
                             <nz-option [nzValue]="0" [nzLabel]="'All'"></nz-option>
                             <nz-option *ngFor="let a_branch of branchData;" [nzLabel]="a_branch.branch_name"
-                                [nzValue]="a_branch"></nz-option>
+                                [nzValue]="a_branch?.id"></nz-option>
                         </nz-select>
                         <button nz-button nzType="primary" [routerLink]="'/' + globalCommonData?.btn_url" *ngIf="!globalCommonData?.hidGlobalButton"
                             class=" text-white border-0">{{globalCommonData?.btn_name}}</button>
