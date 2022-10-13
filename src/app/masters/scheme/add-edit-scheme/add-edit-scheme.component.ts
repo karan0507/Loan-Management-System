@@ -28,9 +28,8 @@ export class AddEditSchemeComponent implements OnInit {
   };
 
   schemeForm: FormGroup
-  btnLoader: false;
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService,
-    private route: Router, private ac_route: ActivatedRoute) { }
+    private route: Router, private acRoute: ActivatedRoute) { }
 
   isEditMode: boolean = false;
   ngOnInit(): void {
@@ -39,20 +38,26 @@ export class AddEditSchemeComponent implements OnInit {
       scheme_name: [null, [Validators.required]],
       activate_date: [null, [Validators.required]],
       deactivate_date: [null, [Validators.required]],
-      status: [null, [Validators.required]],
+      // status: [null, [Validators.required]],
       schemeDetails: this.fb.array([this.createScheme()], Validators.required)
 
     })
-
+    this.acRoute.queryParams.subscribe((res: any) => {
+      if (res?.id) {
+        this.editId = res.id;
+        this.isEditMode = true;
+      } else this.isEditMode = false;
+    });
+    this.setValuesForEdit();
   }
 
   createScheme(): FormGroup {
 
     return this.fb.group({
-      min_values: [null, [Validators.required]],
-      max_values: [null, [Validators.required]],
+      min_value: [null, [Validators.required]],
+      max_value: [null, [Validators.required]],
       rate_of_interest: [null, [Validators.required]],
-      compoundedBy: [null, [Validators.required]],
+      compounded_by: [null, [Validators.required]],
     })
   }
 
@@ -67,34 +72,42 @@ export class AddEditSchemeComponent implements OnInit {
     return <FormArray>this.schemeForm.get('schemeDetails');
   }
 
+  onCheckboxLender(){
+
+  }
+
+  isOkLoading: boolean;
   handleOkSubmit() {
-    let isLenderAssigned = false;
+    this.isOkLoading = true;
+
     let lenderAssigned: any[] = [];
     for (let i in this.lenderCheckbox) {
       if (this.lenderCheckbox[i] === true) {
-        isLenderAssigned = true;
         lenderAssigned.push(parseInt(i));
       }
     }
 
-    // this.message.success("New Scheme has been added successfully")
-    // this.route.navigateByUrl('/masters/scheme')
-    console.log('sheme', this.schemeForm.value)
 
-    //  this.isOkLoading = true;
     let formData = new FormData();
     formData.append('loan_scheme_name', this.schemeForm.get('scheme_name').value);
-    // formData.append('branches_assigned', JSON.stringify(branch));
     formData.append('activate_date', this.formatDate(this.schemeForm.get('activate_date').value));
     formData.append('deactivate_date', this.formatDate(this.schemeForm.get('deactivate_date').value));
-    formData.append('is_active', this.schemeForm.get('status').value);
-    formData.append('loan_scheme_detail', this.schemeForm.get('schemeDetails').value);
+    // formData.append('is_active', this.schemeForm.get('status').value);
+
+    const schemeDetailsArray: any[] = this.schemeForm.get('schemeDetails').value;
+    schemeDetailsArray.forEach(scheme => {
+      scheme.min_value = parseInt(scheme.min_value);
+      scheme.max_value = parseInt(scheme.max_value);
+      scheme.rate_of_interest = parseFloat(scheme.rate_of_interest);
+    })
+    formData.append('loan_scheme_detail', JSON.stringify(schemeDetailsArray));
+    formData.append('lenders_assigned', JSON.stringify(lenderAssigned));
 
     this.http.addEditNewScheme(formData).subscribe(res => {
-      //  this.isOkLoading = false;
+       this.isOkLoading = false;
       if (res?.success) {
         this.message.success(res?.message);
-        this.route.navigate(['/masters/vaults'])
+        this.route.navigate(['/masters/scheme'])
       } else {
         this.message.error(res?.message);
       }
@@ -115,7 +128,42 @@ export class AddEditSchemeComponent implements OnInit {
       }
     })
   }
- 
+
+  editId:any;
+  setValuesForEdit() {
+    if (!this.isEditMode) {
+      return;
+    }
+   
+    this.http.getSpecificScheme(this.editId).subscribe(res => {
+      if (res?.success) {
+        const data = res?.data;
+        this.schemeForm.get('scheme_name').setValue(data?.scheme_name);
+        this.schemeForm.get('activate_date').setValue(data?.activate_date);
+        this.schemeForm.get('deactivate_date').setValue(data?.deactivate_date);
+        this.setValueToSchemeDetailArray(data?.loan_schemes)
+        data?.lenders_assigned.forEach(lender=>{
+          this.lenderCheckbox[lender.lender_id]=true;
+        })
+      } else {
+        this.message.error(res?.message);
+      }
+    });
+  }
+
+  setValueToSchemeDetailArray(schemeDetailsArray) {
+    const formArray = new FormArray([]);
+    for (let scheme of schemeDetailsArray) {
+      formArray.push(this.fb.group({
+        min_value: scheme.minimum_value,
+        max_value: scheme.maximum_value,
+        rate_of_interest: scheme.interest_rate_monthly,
+        compounded_by: scheme.compounded_by
+      }));
+    }
+    this.schemeForm.setControl('schemeDetails', formArray);
+  }
+
   // date Format
   dateFilterValues: any;
 

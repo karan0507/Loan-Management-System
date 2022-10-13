@@ -25,6 +25,94 @@
     </div>
 </nz-card>
 
+<section class="table-responsive">
+    <table  class="table table-borderless">
+        <tbody>
+          <tr>
+            <td>
+                <nz-card [nzLoading]="cardLoader">
+                    <h4 class="">
+                        NBFC Line Given </h4> 
+                    <div class="d-flex align-items-center flex-wrap">
+                        <img src="assets/images/icons/icon2.svg" class="img-fluid me-3" alt="">
+                        <h4 class="font-weight-semibold my-3">{{lender?.nbfc_line_given}}</h4>
+                    </div>
+                </nz-card>
+            </td>
+            <td>
+                <nz-card [nzLoading]="cardLoader">
+                    <h4 class="">
+                        Amount Received </h4> 
+                    <div class="d-flex align-items-center flex-wrap">
+                        <img src="assets/images/icons/icon1.svg" class="img-fluid me-3" alt="">
+                        <h4 class="font-weight-semibold my-3">₹ {{lender?.amt_received}}</h4>
+                    </div>
+                </nz-card>
+            </td>
+            <td>
+                <nz-card [nzLoading]="cardLoader">
+                    <h4 class="">
+                        Amount Disbursed as Loans </h4> 
+                    <div class="d-flex align-items-center flex-wrap">
+                        <img src="assets/images/icons/icon1.svg" class="img-fluid me-3" alt="">
+                        <h4 class="font-weight-semibold my-3">₹ {{lender?.amt_disbursed_as_loan}}</h4>
+                    </div>
+                </nz-card>
+            </td>
+            <td>
+                <nz-card [nzLoading]="cardLoader">
+                    <h4 class="">
+                        Amount Outstanding </h4> 
+                    <div class="d-flex align-items-center flex-wrap">
+                        <img src="assets/images/icons/icon1.svg" class="img-fluid me-3" alt="">
+                        <h4 class="font-weight-semibold my-3">₹ {{lender?.amt_outstanding}}</h4>
+                    </div>
+                </nz-card>
+            </td>
+          </tr>
+          <tr>
+            <td><nz-card [nzLoading]="cardLoader">
+                <h4 class="">
+                    Total Commitment </h4> 
+                <div class="d-flex align-items-center flex-wrap">
+                    <img src="assets/images/icons/icon1.svg" class="img-fluid me-3" alt="">
+                    <h4 class="font-weight-semibold my-3">₹ 0</h4>
+                </div>
+            </nz-card></td>
+            <td>
+                <nz-card [nzLoading]="cardLoader">
+                    <h4 class="">
+                        Fund Transferred in Escrow</h4> 
+                    <div class="d-flex align-items-center flex-wrap">
+                        <img src="assets/images/icons/icon1.svg" class="img-fluid me-3" alt="">
+                        <h4 class="font-weight-semibold my-3">₹ 0</h4>
+                    </div>
+                </nz-card>
+            </td>
+            <td>
+                <nz-card [nzLoading]="cardLoader">
+                    <h4 class="">
+                        Total Funds in Escrow</h4> 
+                    <div class="d-flex align-items-center flex-wrap">
+                        <img src="assets/images/icons/icon1.svg" class="img-fluid me-3" alt="">
+                        <h4 class="font-weight-semibold my-3">₹ 0</h4>
+                    </div>
+                </nz-card>
+            </td>
+            <td>
+                <nz-card [nzLoading]="cardLoader">
+                    <h4 class="">
+                        Total Credit Line </h4> 
+                    <div class="d-flex align-items-center flex-wrap">
+                        <img src="assets/images/icons/icon1.svg" class="img-fluid me-3" alt="">
+                        <h4 class="font-weight-semibold my-3">₹ 0</h4>
+                    </div>
+                </nz-card>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+</section>
 
 <nz-card [nzLoading]="cardLoader">
     <nz-tabset [nzTabPosition]="'top'">
@@ -113,14 +201,14 @@
                                 <div class="d-block mb-5">
                                     <div class="d-flex">
                                         <h6>
-                                            doument name
+                                            {{document?.document_name}}
                                         </h6>
                                         <span class="font-size-12 mx-3 text-muted">{{document?.document_status}}</span>
                                         <i nz-icon class="pointer mb-1 " nzType="eye" nzTheme="outline" (click)="onViewDocuments(document)"></i>
                                     </div>
                                     <div class="d-flex" >
-                                        <h6 *ngIf="document.document_name=='aadhar_card'">{{lender?.kyc_detail?.aadhar_no}}</h6> 
-                                        <h6 *ngIf="document.document_name=='pan_card'">{{lender?.kyc_detail?.pan_no}}</h6> 
+                                        <h6 *ngIf="document.document_master=='1'">Aadhar No: {{lender?.kyc_detail?.aadhar_no}}</h6> 
+                                        <h6 *ngIf="document.document_master=='3'">PAN No: {{lender?.kyc_detail?.pan_no}}</h6> 
                                     </div>
                                 </div>
                             </div>
@@ -165,21 +253,26 @@
 </nz-card>
 
 <section>
-    <nz-modal [(nzVisible)]="isDocumentModalOpen" [nzTitle]="" [nzWidth]="600"  [nzOkDisabled]="true" (nzOnCancel)="isDocumentModalOpen=false">
-        <ng-container *nzModalContent>
-          <div class="d-flex justify-center-around">
-              <img [src]="image" class="img-fluid w=100 h=50" alt="">
-              <!-- <img src="assets/images/others/Rectangle 3502.png" class="img-fluid w-100 h-100" alt=""> -->
-          </div>
-          <!-- src="assets/images/others/Rectangle 3501.png" -->
-          <!-- <div class="row">
-              <div class="col-lg-12">
-                  <img src="assets/images/others/Rectangle 3501.png" class="img-fluid" alt="">
-              </div>
-              <div class="col-lg-12">
-                  <img src="assets/images/others/Rectangle 3502.png" class="img-fluid" alt="">
-              </div>
-          </div> -->
+    <nz-modal [(nzVisible)]="isDocumentModalOpen" [nzTitle]="documentTitle" [nzWidth]="'1000px'"  [nzOkDisabled]="true" (nzOnCancel)="isDocumentModalOpen=false" [nzFooter]="null">
+         <!-- front/back switch for upload/view  -->
+         <ng-container *nzModalContent>
+            <nz-radio-group *ngIf="isDoubleSide" [(ngModel)]="currentDocumentType" nzButtonStyle="solid">
+                <label class="mb-3 mb-md-0" nz-radio [nzValue]="1">Front View</label>
+                <label class="mb-3 mx-3 mb-md-0" nz-radio [nzValue]="2">Back View</label>
+            </nz-radio-group>
+           <!-- front/back  -->
+           <div class="my-5" *ngIf="isDoubleSide">
+                <div *ngIf="currentDocumentType == 1">
+                    <embed [src]="src1" class="w-100 h-100">
+                </div>
+                <div *ngIf="currentDocumentType == 2">
+                    <embed [src]="src2" class="w-100 h-100">
+                </div>
+            </div>
+        <!-- single  -->
+            <div class="my-5" *ngIf="!isDoubleSide">
+                <embed [src]="src1" class="w-100 h-100">
+            </div>
         </ng-container>
       </nz-modal>
 </section>

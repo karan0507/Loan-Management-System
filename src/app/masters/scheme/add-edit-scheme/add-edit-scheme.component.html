@@ -11,7 +11,7 @@
                                 <th>Scheme Name</th>
                                 <th>Activate Date</th>
                                 <th>Deactivate Date</th>
-                                <th>Status</th>
+                                <!-- <th>Status</th> -->
                             </tr>
                         </thead>
                         <tbody>
@@ -34,14 +34,14 @@
                                         <nz-date-picker [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" formControlName="deactivate_date" nz-input></nz-date-picker>
                                     </nz-form-control>
                                 </td>
-                                <td>
+                                <!-- <td>
                                     <nz-form-control>
                                         <nz-select nzAllowClear nzPlaceHolder="Status" class="w-100" formControlName="status">
                                             <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
                                             <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
                                         </nz-select>
                                     </nz-form-control>
-                                </td>
+                                </td> -->
 
                             </tr>
                         </tbody>
@@ -64,13 +64,13 @@
                                 <ng-container [formGroupName]="i">
                                     <td>
                                         <nz-form-control>
-                                            <input nz-input formControlName="min_values" 
+                                            <input nz-input formControlName="min_value" 
                                                 placeholder="Min Values" />
                                         </nz-form-control>
                                     </td>
                                     <td>
                                         <nz-form-control>
-                                            <input nz-input formControlName="max_values" 
+                                            <input nz-input formControlName="max_value" 
                                                 placeholder="Max Values" />
                                         </nz-form-control>
                                     </td>
@@ -82,11 +82,11 @@
                                     </td>
                                     <td>
                                         <nz-form-control class="w-100">
-                                            <nz-select nzAllowClear nzPlaceHolder="Select" class="w-100" formControlName="compoundedBy">
-                                                <nz-option [nzValue]="'daily'" nzLabel="Daily"></nz-option>
-                                                <nz-option [nzValue]="'monthly'" nzLabel="Monthly"></nz-option>
-                                                <nz-option [nzValue]="'quaterly'" nzLabel="Quaterly"></nz-option>
-                                                <nz-option [nzValue]="'yearly'" nzLabel="Yearly"></nz-option>
+                                            <nz-select nzAllowClear nzPlaceHolder="Select" class="w-100" formControlName="compounded_by">
+                                                <nz-option [nzValue]="'Daily'" nzLabel="Daily"></nz-option>
+                                                <nz-option [nzValue]="'Monthly'" nzLabel="Monthly"></nz-option>
+                                                <nz-option [nzValue]="'Quarterly'" nzLabel="Quarterly"></nz-option>
+                                                <nz-option [nzValue]="'Yearly'" nzLabel="Yearly"></nz-option>
                                             </nz-select>
                                         </nz-form-control>
                                     </td>
@@ -133,6 +133,6 @@
         <button nz-button nzType="default" class="px-5 text-black border-dark"
             (click)="schemeForm.reset()">Reset</button>
         <button nz-button nzType="primary" class="ml-3  px-5 text-white border-0" (click)="handleOkSubmit()"
-            [nzLoading]="btnLoader" [disabled]="schemeForm.invalid">Save</button>
+            [nzLoading]="isOkLoading" [disabled]="schemeForm.invalid">Save</button>
     </div>
 </div>

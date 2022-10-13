@@ -279,13 +279,13 @@ export class HttpService {
   }
 
   public getSpecificScheme(id): Observable<any> {
-    return this.http.get(this.url + 'loan/master-loan-scheme-admin-get-detail/' + id)
+    return this.http.get(this.url + 'loan_scheme/loan_admin-scheme_detail/' + id)
   }
   public getShowScheme(id): Observable<any> {
     return this.http.get(this.url + 'loan_scheme/loan_admin-scheme_detail/' + id)
   }
   public addEditNewScheme(formData): Observable<any> {
-    return this.http.post(this.url + 'loan/master-loan-scheme-admin-add-edit/', formData)
+    return this.http.post(this.url + 'loan_scheme/loan_admin-scheme_add_edit/', formData)
   }
   public makeSchemeAcitiveInactive(id): Observable<any> {
     return this.http.put(this.url + 'loan/master-loan-scheme-admin-activate-deactivate/' + id, {})
@@ -390,6 +390,18 @@ export class HttpService {
 
   public getRepaymentsList(data){
     return this.http.get(this.url+'repayments/list',data)
+  }
+  public getDisbursementList(data){
+    return this.http.get(this.url+'disbursement/list',data);
+  }
+  public getEscrowStatementList(data){
+    return this.http.get(this.url+'esrow-statement/list',data);
+  }
+  public getTransactionList(data){
+    return this.http.get(this.url+'transaction/list',data);
+  }
+  public getlmsCalculationList(data){
+    return this.http.get(this.url+'lms-calculation/list',data);
   }
 }
 
