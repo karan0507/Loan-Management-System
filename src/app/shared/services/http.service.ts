@@ -403,6 +403,12 @@ export class HttpService {
   public getlmsCalculationList(data){
     return this.http.get(this.url+'lms-calculation/list',data);
   }
+  public getCashRemittanceList(data){
+    return this.http.get(this.url+'cash-remittance/list',data);
+  }
+  public getViewCashRemittanceList(data){
+   return this.http.get(this.url+"cash-remittance/view-cash-remittance/list");
+  }
 }
 
 function merge<T>(arg0: any, arg1: any, arg2: any) {
