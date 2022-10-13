@@ -1,7 +1,7 @@
-.ant-steps { 
+.ant-steps {
     font-family: $font-family-base;
     line-height: $line-height-base;
-}    
+}
 
 .ant-steps-item-icon {
     border: $step-line-width solid $border-color;
@@ -13,8 +13,8 @@
     font-size: 16px;
     font-family: $font-family-base;
 
-    > .ant-steps-icon {
-        top: 0px;
+    >.ant-steps-icon {
+        top: -2px;
     }
 }
 
@@ -22,7 +22,7 @@
     color: $gray-dark;
 }
 
-.ant-steps-item-description, 
+.ant-steps-item-description,
 .ant-steps-item-subtitle {
     color: $gray-light;
 }
@@ -32,18 +32,19 @@
     .ant-steps-item-icon {
         border-color: $border-color;
 
-        > .ant-steps-icon {
+        >.ant-steps-icon {
             color: $gray-light;
         }
     }
-    >.ant-steps-item-container {
-        > .ant-steps-item-content {
 
-            > .ant-steps-item-description {
+    >.ant-steps-item-container {
+        >.ant-steps-item-content {
+
+            >.ant-steps-item-description {
                 color: $gray-light;
             }
 
-            > .ant-steps-item-title {
+            >.ant-steps-item-title {
                 color: $gray-light;
             }
         }
@@ -53,11 +54,13 @@
 .ant-steps-item-process {
 
     .ant-steps-item-icon {
-        background-color: $step-theme-colors;
+        background-color: #ffff !important;
         background: $step-theme-colors;
         border-color: $step-theme-colors;
+        color: #267874 !important;
 
-        > .ant-steps-icon {
+        >.ant-steps-icon {
+            color: #267874 !important;
 
             .ant-steps-icon-dot {
                 background: $step-theme-colors;
@@ -65,9 +68,9 @@
         }
     }
 
-    > .ant-steps-item-content {
+    >.ant-steps-item-content {
 
-        > .ant-steps-item-title {
+        >.ant-steps-item-title {
             color: $gray-dark;
 
             &:after {
@@ -75,34 +78,35 @@
             }
         }
 
-        > .ant-steps-item-tail {
+        >.ant-steps-item-tail {
             &:after {
                 background-color: $border-color;
             }
         }
 
-        > .ant-steps-item-description {
+        >.ant-steps-item-description {
             color: $gray;
         }
     }
-    
+
     >.ant-steps-item-container {
+
         >.ant-steps-item-content>.ant-steps-item-title:after,
         >.ant-steps-item-tail:after {
             background-color: $border-color;
         }
     }
-} 
+}
 
 .ant-steps-item-finish {
 
     .ant-steps-item-icon {
         border-color: $step-theme-colors;
         border-color: $step-theme-colors;
-        background-color: transparent;
+        background-color: #267874;
 
-        > .ant-steps-icon {
-            color: $step-theme-colors;
+        >.ant-steps-icon {
+            color: #ffff;
 
             .ant-steps-icon-dot {
                 background: $step-theme-colors;
@@ -112,7 +116,7 @@
 
     >.ant-steps-item-container {
 
-        > .ant-steps-item-content {
+        >.ant-steps-item-content {
 
             .ant-steps-item-title {
                 color: $gray-dark;
@@ -123,7 +127,7 @@
             }
         }
 
-        > .ant-steps-item-tail {
+        >.ant-steps-item-tail {
             &:after {
                 background-color: $step-theme-colors;
             }
@@ -137,21 +141,21 @@
         border-color: $brand-danger;
         background-color: transparent;
 
-        > .ant-steps-icon {
+        >.ant-steps-icon {
             color: $brand-danger;
         }
     }
 
     >.ant-steps-item-container {
-        > .ant-steps-item-content {
+        >.ant-steps-item-content {
 
-            > .ant-steps-item-description,
-            > .ant-steps-item-title {
-                color:$brand-danger;
+            >.ant-steps-item-description,
+            >.ant-steps-item-title {
+                color: $brand-danger;
             }
         }
     }
-}    
+}
 
 .ant-steps-item {
 
@@ -164,7 +168,7 @@
             }
         }
     }
-}   
+}
 
 .ant-steps-item-tail,
 .ant-steps-item-title {
