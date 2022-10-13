@@ -158,7 +158,7 @@ globalPageSize: any ;
     {id:5,name:'Debit-in progress'}
     ];
     onTabChange(tab){
-      this.selectedIndex = tab?.index
+      this.selectedIndex = tab;
       this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.selectedIndex } }); 
   }
     
