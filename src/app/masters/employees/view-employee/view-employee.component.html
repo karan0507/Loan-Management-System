@@ -59,6 +59,10 @@
                         <label class="text-muted">Work Role</label>
                         <h6> {{details?.role? details?.role?.role:'-'}}</h6>
                     </div>
+                    <div class="col-md-4 mb-3 d-flex flex-column">
+                        <label class="text-muted">Branch Assigned</label>
+                        <h6> <span *ngFor="let branch of details?.branches_assigned; let last = last">{{branch?.branch_name}} <span *ngIf="!last">,</span><br></span></h6>
+                    </div>
 
                 </div>
             </nz-card>

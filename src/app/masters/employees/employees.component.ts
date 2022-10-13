@@ -78,7 +78,7 @@ export class EmployeesComponent implements OnInit {
     this.api_call_loader['listLoader'] = true;
     let data = {}
     if (this.globalBranchData) {
-      data['branch'] = this.globalBranchData;
+      data['filter_by_branch'] = this.globalBranchData;
     }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
@@ -101,7 +101,6 @@ export class EmployeesComponent implements OnInit {
     if (this.dateFilterValues && (this.dateFilterValues[0])) {
       let start_date = this.formatDate(this.dateFilterValues[0]);
       let end_date = this.formatDate(this.dateFilterValues[1]);
-      data['page'] = 1
       data['start_date'] = start_date;
       data['end_date'] = end_date;
     }

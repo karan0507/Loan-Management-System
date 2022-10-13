@@ -82,7 +82,6 @@ customRanges = {
     if (this.dateFilterValues && (this.dateFilterValues[0])) {
       let start_date = this.formatDate(this.dateFilterValues[0]);
       let end_date = this.formatDate(this.dateFilterValues[1]);
-      data['page'] = 1
       data['from_date'] = start_date;
       data['to_date'] = end_date;
     }
