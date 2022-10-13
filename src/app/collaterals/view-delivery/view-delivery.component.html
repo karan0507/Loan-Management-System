@@ -19,20 +19,40 @@
 </section>
 
 <section>
-    <div class="row my-3">
+    <div class="row mt-3 mb-5">
         <div class="col-md-6">
-            <agm-map [latitude]="lat" [longitude]="lng">
-                <agm-marker [latitude]="lat" [longitude]="lng"></agm-marker>
-              </agm-map>
-              
+            <agm-map #gm [latitude]="lat" [longitude]="lng" class="h-100" [zoom]="14" [backgroundColor]="'transparent'">
+                <agm-marker [latitude]="lat" [longitude]="lng" [title]="'Agent'" [iconUrl]="agent"> </agm-marker>
+            </agm-map>
         </div>
         <div class="col-md-6">
-            <nz-card>
-                <h4>Delivery Tracking</h4>
-                <nz-steps [nzCurrent]="deliveryStatus.length" nzProgressDot nzDirection="vertical">
-                    <nz-step *ngFor="let item of deliveryStatus" [nzTitle]="item?.status"></nz-step>
+            <nz-card class="h-100">
+                <h4 class="mb-5 font-weight-semibold">Delivery Tracking</h4>
+
+                <nz-steps [nzCurrent]="deliveryStatus.length - 1" nzDirection="vertical" nzSize="small" class="my-3">
+                    <nz-step *ngFor="let item of deliveryStatus" [nzTitle]="statusDefined">
+                        <ng-template #statusDefined>
+                            <div class="d-flex justify-content-between">
+                                <label class="font-size-16 mr-3">{{item?.status}}</label>
+                                <label class="text-muted font-size-14 mx-auto">{{item?.time}}</label>
+                            </div>
+                        </ng-template>
+                    </nz-step>
                 </nz-steps>
+
+                <!-- <nz-steps [nzCurrent]="deliveryStatus.length" nzProgressDot nzDirection="vertical">
+                    <nz-step *ngFor="let item of deliveryStatus" [nzTitle]="statusDefined">
+                        <ng-template #statusDefined>
+                            <div class="d-flex justify-content-between">
+                                <label class="font-size-16">{{item?.status}}</label>
+                                <label class="text-muted font-size-14">{{item?.time}}</label>
+                            </div>
+                        </ng-template>
+                    </nz-step>
+                </nz-steps> -->
             </nz-card>
+
+
         </div>
 
     </div>
@@ -41,7 +61,12 @@
 <section>
     <div class="accordianLoanApp">
         <!-- (nzCurrentPageDataChange)="onCurrentPageDataChange($event)" -->
-
+        <ng-template #pickupDetails>
+            <h6 class="w-100 text-white font-weight-semibold">Pickup Details</h6>
+        </ng-template>
+        
+        <nz-page-header class="site-page-header header_bg_dark w-100" [nzTitle]="pickupDetails">
+        </nz-page-header>
         <nz-table #rowSelectionTable [nzData]="deliveryDataList" [nzTotal]="total_count" [nzFrontPagination]="false"
             [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
             (nzQueryParams)="deliveryDataList[0] ? getStatusData($event) : null" [nzScroll]="{ x: '1500px', y: '60vh' }"
@@ -72,8 +97,9 @@
                             (nzCheckedChange)="onItemChecked(data.id, $event)"></td>
                         <td *ngIf="page == 1">{{i+1}}</td>
                         <td *ngIf="page > 1">{{( (page-1) * globalPageSize) + (i+1)}}</td>
-                        <td>{{ data?.name }}</td>
+                        <td>{{ data?.first_name }}</td>
                         <td>
+                            {{data?.address}}
                             <!-- <div class="d-flex flex-column">
                                 <div>{{ data?.user?.first_name ? data?.user?.first_name + ' ' +
                                     (data?.user?.last_name ? data?.user?.last_name : '') : '' }}
@@ -85,69 +111,64 @@
                         </td>
                         <td>
                             <div class="d-flex flex-column">
-                                <div>{{ data?.created_at | date:'shortDate' }}</div>
-                                <div>{{ data?.created_at | date:'shortTime' }}</div>
+                                <div>{{ data?.collaterals}}</div>
+                                <!-- <div>{{ data?.created_at | date:'shortTime' }}</div> -->
                             </div>
                         </td>
-                        <td>{{data?.master_partner ? data?.master_partner?.name : '--'}}</td>
-                        <td>{{data?.source_id ? data?.source_id : '--'}}</td>
-                        <td>{{ data?.partner?.name ? data?.partner?.name : '--' }}</td>
-                        <td><span nz-tooltip nzTooltipTitle="{{data?.remarks}}">
+                        <td>{{data?.loanId ? data?.loanId : '--'}}</td>
+                        <td>{{data?.sr_no ? data?.sr_no : '--'}}</td>
+                        <td>{{ data?.pickupTime ? data?.pickupTime : '--' }}</td>
+                        <td>
+                            <!-- <span nz-tooltip nzTooltipTitle="{{data?.remarks}}">
                                 {{data?.remarks?.length >=18 ? (data?.remarks | slice : 0:18) :
                                 (data?.remarks ? data?.remarks : '--')}}
-                            </span></td>
-                        <td>{{data?.status}}</td>
+                            </span>-->
+                            {{data?.status}}
+                        </td>
+                        <!-- <td>{{data?.status}}</td> -->
                     </tr>
                     <tr [nzExpand]="expandSet.has(data.id)">
                         <div class="justify-content-center">
-                            <nz-page-header class="site-page-header header_bg_dark" [nzTitle]="personalDetail">
+                            <nz-page-header class="site-page-header header_bg_dark" [nzTitle]="loanDetails">
                             </nz-page-header>
                             <nz-card class="mb-md-0 border"
                                 [nzLoading]="_currentId == data.id ? api_calling_loader['accordian'] : null">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="d-flex flex-column">
-                                            <span class="text-muted">
-                                                Email
-                                            </span>
-                                            <div>
-                                                {{data?.expanddata?.user?.email ?
-                                                data?.user?.email : '--'}}
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="d-flex flex-column">
-                                            <span class="text-muted">
-                                                D.O.B
-                                            </span>
-                                            <div>
-                                                {{data?.expanddata?.user?.dob ?
-                                                (data?.user?.dob
-                                                | date:'dd MMM, yyyy' ): '--'}}
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="d-flex flex-column">
-                                            <span class="text-muted">
-                                                Monthly Income
-                                            </span>
-                                            <div>
-                                                {{
-                                                data?.expanddata?.income_details?.results[0]?.income_range_id
-                                                ?
-                                                data?.expanddata?.income_details?.results[0]?.income_range_id?.name
-                                                : '--'}}
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
+                                <nz-table #rowSelectionTable [nzData]="deliveryDataList?.loanDetails" [nzFrontPagination]="false">
+                                    <thead>
+                                        <tr>
+                                            <th nzWidth="2rem">#</th>
+                                            <th>UID</th>
+                                            <th>#Collaterals</th>
+                                            <th>Disbursed Date</th>
+                                            <th>Disbursed Amt</th>
+                                            <th>Outstanding Amt</th>
+                                            <th>Due Date</th>
+                                            <th>Tenor(Months)</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                            <ng-container *ngFor="let data of deliveryDataList?.loanDetails; index as i">
+                                                <tr>
+                                                    <td>1</td>
+                                                    <td>L-00001</td>
+                                                    <td>4</td>
+                                                    <td>Jan 20, 2022</td>
+                                                    <td>200000</td>
+                                                    <td>200000</td>
+                                                    <td>Mar 20, 2022</td>
+                                                    <td>6</td>
+                                                </tr>
+                                            </ng-container>
+                                        </tbody>
+
+                                </nz-table>
                             </nz-card>
-                            <ng-template #personalDetail>
+                            <ng-template #loanDetails>
                                 <div class="ml-md-2">
-                                    <h6 class="mb-0"><i nz-icon class="mr-2" nzType="user" nzTheme="outline"></i>
-                                        Personal Details</h6>
+                                    <h6 class="mb-0 text-white">
+                                        <!-- <i nz-icon class="mr-2" nzType="user" nzTheme="outline"></i> -->
+                                        Loans
+                                    </h6>
                                 </div>
                             </ng-template>
                         </div>

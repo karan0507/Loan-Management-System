@@ -1,5 +1,5 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import { forwardRef, NgModule } from '@angular/core';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NZ_I18N, en_US } from 'ng-zorro-antd/i18n';
 import { NzBreadCrumbModule } from 'ng-zorro-antd/breadcrumb';
@@ -21,7 +21,7 @@ import { DemoNgZorroAntdModule } from './ng-zorro-antd.module';
 import { NgxPermissionsModule } from 'ngx-permissions';
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { CutomHttpInterceptor } from './shared/services/cutom-http.interceptor';
-import { AgmCoreModule } from '@agm/core';
+import { AgmCoreModule, AgmMarker, FitBoundsAccessor } from '@agm/core';
 import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import { privacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 
@@ -46,7 +46,7 @@ registerLocaleData(en);
         Ng2SearchPipeModule,
         NgxPermissionsModule.forRoot(),
         AgmCoreModule.forRoot({
-            apiKey: '',
+            apiKey: 'AIzaSyB-eXSG1k-1DwlcKkti_W1rH2dTQIaCrJc',
         })
     ],
     providers: [
@@ -54,6 +54,7 @@ registerLocaleData(en);
             provide: NZ_I18N,
             useValue: en_US, 
         },
+        { provide: FitBoundsAccessor, useExisting: forwardRef(() => AgmMarker) },
         {
             provide: LocationStrategy, 
             useClass: PathLocationStrategy
