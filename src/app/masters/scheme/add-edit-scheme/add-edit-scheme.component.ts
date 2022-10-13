@@ -111,7 +111,7 @@ export class AddEditSchemeComponent implements OnInit {
       } else {
         this.message.error(res?.message);
       }
-    });
+    }, err=> this.isOkLoading = false);
   }
 
   cardLoader: boolean = false;

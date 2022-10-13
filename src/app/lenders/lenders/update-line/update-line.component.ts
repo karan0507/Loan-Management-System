@@ -57,7 +57,7 @@ export class UpdateLineComponent implements OnInit {
         this.isOkLoading=false;
         this.rupeesValue="";
       }
-  },)
+  }, err=> this.isOkLoading = false)
     
 }
   

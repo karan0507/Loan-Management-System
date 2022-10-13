@@ -113,7 +113,7 @@ export class UploadDocumentComponent implements OnInit {
           this.btnLoader = false;
           this.message.error(res?.message)
         }
-      })
+      }, err=> this.btnLoader=false)
     }
     else if(type == 'verify'){
       this.btnLoader = true;
@@ -128,7 +128,7 @@ export class UploadDocumentComponent implements OnInit {
           this.btnLoader = false;
           this.handleCancel();
         }
-      })
+      }, err=> this.btnLoader=false)
     }
   }
 
