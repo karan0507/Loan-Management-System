@@ -41,8 +41,8 @@
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
                         <!-- <th>Firm Name</th> -->
-                        <th nzWidth="10rem" class="text-left">Distributor Name</th>
                         <th>Loan ID</th>
+                        <th nzWidth="10rem" class="text-left">Distributor Name</th>
                         <th>Customer Name</th>
                         <th>Loan Amount</th>
                         <th>Outstanding Amt</th>
@@ -58,15 +58,15 @@
                     <tr *ngFor="let loan of loansList; index as i">
                         <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                        <td nzWidth="10rem" class="text-left">{{loan.firm_name_contact? loan.firm_name_contact:'-'}}</td>
                         <td>{{loan.loan_unique_id? loan.loan_unique_id:'-'}}</td>
-                        <td>{{loan.firm_name_contact? loan.firm_name_contact:'-'}}</td>
+                        <td nzWidth="10rem" class="text-left">{{loan.firm_name_contact? loan.firm_name_contact:'-'}}</td>
+                        <td>{{loan.customer_name_mobile? loan.customer_name_mobile:'-'}}</td>
                         <td>₹ {{global.amountFromatterFinction(loan.loan_amount? loan.loan_amount:0)}}</td>
                         <td>₹ {{global.amountFromatterFinction(loan.outstanding_amount? loan.outstanding_amount:0)}}</td>
                         <td>{{loan.loan_disbursement_date | date: "medium"}}</td>
                         <td>{{loan.loan_due_date | date: "medium"}} </td>
                         <td class="pointer" (click)="isSchemeModalOpen=true">{{loan.loan_scheme_name? loan.loan_scheme_name:'-'}}</td>
-                        <td>{{'-'}}</td>
+                        <td>-</td>
                         <td>{{loan.loan_status? loan.loan_status:'-'}}</td>
                         <td nzRight>
                             <div>
