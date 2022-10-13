@@ -11,12 +11,105 @@
 <nz-card class="bg-light-gray mb-0">
     <div class="d-flex justify-content-between">
         <h6 class="my-2">Maximum Auto Approved Loan Amount</h6>
-        <h6 class="my-2">₹ {{global.amountFromatterFinction(200000)}}</h6>
+        <div class="d-flex">
+            <h6 class="my-2">₹ {{global.amountFromatterFinction(200000)}}</h6>
+            <a class="text-dark font-size-20 ms-4" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
+                [nzPlacement]="'bottomRight'" [nzDropdownMenu]="editDropDown1">
+                <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+            </a>
+            <nz-dropdown-menu #editDropDown1="nzDropdownMenu">
+                <ul nz-menu>
+                    <li nz-menu-item (click)="openModal(1)">
+                        <span class="m-l-5">Edit</span>
+                    </li>
+                </ul>
+            </nz-dropdown-menu>
+        </div>
+
     </div>
 </nz-card>
 <nz-card class="bg-light-gray">
     <div class="d-flex justify-content-between">
         <h6 class="my-2">Maximum number of loans per Customer</h6>
-        <h6 class="my-2">6</h6>
+
+        <div class="d-flex">
+            <h6 class="my-2">6</h6>
+            <a class="text-dark font-size-20 ms-4" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
+                [nzPlacement]="'bottomRight'" [nzDropdownMenu]="editDropDown2">
+                <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+            </a>
+            <nz-dropdown-menu #editDropDown2="nzDropdownMenu">
+                <ul nz-menu>
+                    <li nz-menu-item  (click)="openModal(2)">
+                        <span class="m-l-5">Edit</span>
+                    </li>
+                </ul>
+            </nz-dropdown-menu>
+        </div>
     </div>
 </nz-card>
+
+<nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="formValue==1? modalTitle1: modalTitle2" [nzContent]="modalContent" [nzFooter]="modalFooter"
+    [nzClosable]="true" [nzWidth]="600" (nzOnCancel)="handlecancel()">
+
+    <ng-template #modalTitle1>Edit Maximum Loan Amount</ng-template>
+    <ng-template #modalTitle2>
+        <div>Edit Maximum No. of Loans</div>
+        <p class=" font-size-12">Maximum No. of Loans Per Cusomer</p>
+    </ng-template>
+    <ng-template #modalContent>
+        <!-- loan amount form  -->
+        <form nz-form [formGroup]="loanAmountForm" *ngIf="formValue==1">
+            <nz-form-item>
+                <nz-form-label [nzSpan]="24" class=" text-left">Current Maximum Loan Amount</nz-form-label>
+                <nz-form-control [nzSpan]="24" [nzErrorTip]="amountErrorTpl">
+                    <input type="text" nz-input formControlName="currentLoanAmount" placeholder="Type New Value" />
+                    <!-- <span class="text-primary" *ngIf="rupeesValue.length>0">{{'₹'+global.amountFromatterFinction(rupeesValue)}}</span> -->
+                    <ng-template #amountErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please input amount!</ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+            <nz-form-item>
+                <nz-form-label [nzSpan]="24" class=" text-left">New Maximum Loan Amount</nz-form-label>
+                <nz-form-control [nzSpan]="24" [nzErrorTip]="amountErrorTpl">
+                    <input type="text" nz-input formControlName="newLoanAmount" placeholder="Type New Value" />
+                    <!-- <span class="text-primary" *ngIf="rupeesValue.length>0">{{'₹'+global.amountFromatterFinction(rupeesValue)}}</span> -->
+                    <ng-template #amountErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please input amount!</ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+
+        <!-- No. of loans form  -->
+        <form nz-form [formGroup]="NumOfloanForm" *ngIf="formValue==2">
+            <nz-form-item>
+                <nz-form-label [nzSpan]="24" class=" text-left">Current Maximum No. of Loans</nz-form-label>
+                <nz-form-control [nzSpan]="24" [nzErrorTip]="amountErrorTpl">
+                    <input type="text" nz-input formControlName="currentNumOFLoan" placeholder="Type New Value" />
+                    <!-- <span class="text-primary" *ngIf="rupeesValue.length>0">{{'₹'+global.amountFromatterFinction(rupeesValue)}}</span> -->
+                    <ng-template #amountErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please input No. of loan!</ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+            <nz-form-item>
+                <nz-form-label [nzSpan]="24" class=" text-left">New Maximum No. of Loans</nz-form-label>
+                <nz-form-control [nzSpan]="24" [nzErrorTip]="amountErrorTpl">
+                    <input type="text" nz-input formControlName="newNumOFLoan" placeholder="Type New Value" />
+                    <!-- <span class="text-primary" *ngIf="rupeesValue.length>0">{{'₹'+global.amountFromatterFinction(rupeesValue)}}</span> -->
+                    <ng-template #amountErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please input No. of loan!</ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+    </ng-template>
+    <ng-template #modalFooter>
+        <button nz-button nzType="default" (click)="handlecancel()">Cancel</button>
+        <button nz-button [disabled]="!loanAmountForm.valid" nzType="primary" (click)="onSave()"
+            [nzLoading]="isOkLoading">Save</button>
+    </ng-template>
+
+</nz-modal>

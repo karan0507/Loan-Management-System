@@ -1,5 +1,6 @@
 <section>
     <nz-radio-group class="mb-2" [(ngModel)]="status">
+        <label nz-radio-button nzValue="All"><span>All</span></label>
         <label nz-radio-button nzValue="pending"><span>Pending</span></label>
         <label nz-radio-button nzValue="approved"><span>Approved</span></label>
         <label nz-radio-button nzValue="reject"><span>Reject</span></label>
@@ -8,74 +9,228 @@
         <div class="row mb-3">
             <div class="col-xl-4  mb-xl-0 mb-2 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                    <input type="text"nz-input placeholder="Search text"/>
+                    <input type="text" nz-input placeholder="Search text" [(ngModel)]="searchValue"
+                        (keyup.enter)="getDisbursment()" />
                 </nz-input-group>
                 <ng-template #suffixIconButton>
-                    <button nz-button nzType="secondary" nzSearch><i nz-icon nzType="search"></i></button>
+                    <button nz-button nzType="secondary" nzSearch (click)="getDisbursment()"><i nz-icon
+                            nzType="search"></i></button>
                 </ng-template>
-                <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"  class="ml-2">
+                <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                    class="ml-2" (click)="resetFilters()">
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
             <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
-                <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" ></nz-range-picker>
-                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Payment Status">
-                    <nz-option [nzValue]="'approve'" nzLabel="Approved"></nz-option>
-                    <nz-option [nzValue]="'pending'" nzLabel="Pending"></nz-option>
-                    <nz-option [nzValue]="'reject'" nzLabel="Reject"></nz-option>
-                </nz-select>
+                <nz-range-picker [(ngModel)]="dateFilterValues" [nzRanges]="customRanges"
+                    (ngModelChange)="getDisbursment()" [nzDisabledDate]="disabledDate" class="mb-xl-0 mb-2"
+                    style="min-width: 10rem;"></nz-range-picker>
             </div>
         </div>
 
-        <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
-        [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
-        <nz-table #basicTable [nzFrontPagination]="false" [nzData]="tableData" [nzShowSizeChanger]="true" [nzPageIndex]="1" [nzTotal]="1" [nzScroll]="{ x: '', y: '50vh' }">
-            <thead>
-                <tr>
-                    <th nzWidth="5rem">Sr no.</th>
-                    <th>File Name</th>
-                    <th>Date & Time</th>
-                    <th>Added By</th>
-                    <th nzWidth="5rem" nzRight>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr *ngFor="let data of tableData; index as i">
-                    <td  nzWidth="5rem" >1</td>
-                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                    <!-- <td *ngIf="page === 1">{{i+1}}</td>
-                    <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                    <td>FileName1</td>
-                    <td>Dec 20, 2022 2:00 PM</td>
-                    <td>Rohan</td>
-                    
-                    <td nzRight>
-                        <div>
-                            <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
-                                [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown">
-                                <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                            </a>
-                            <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                <ul nz-menu>    
-                                    <li nz-menu-item *ngIf="status=='pending'">
-                                        <span class="m-l-5" >View</span>
-                                    </li>
-                                    <li nz-menu-item>
-                                        <span class="m-l-5">Download</span>
-                                    </li>
-                                    <li nz-menu-item *ngIf="status=='pending'">
-                                        <span class="m-l-5" >Approve</span>
-                                    </li>
-                                    <li nz-menu-item *ngIf="status=='pending'">
-                                        <span class="m-l-5" >Reject</span>
-                                    </li>
-                                </ul>
-                            </nz-dropdown-menu>
-                        </div>
-                    </td>
-                </tr>
-            </tbody>
-        </nz-table>
+        <div class="totalCount">
+            <nz-table #basicTable [nzFrontPagination]="false" [nzData]="tableData" [nzShowSizeChanger]="true"
+                [nzPageIndex]="page" [nzPageSize]="globalPageSize" [nzTotal]="1" [nzScroll]="{ x: '2500px', y: '50vh' }"
+                [nzShowTotal]="botTotalCount" [nzLoading]="api_loader['listLoader']"
+                (nzQueryParams)="tableData[0] ? getDisbursment($event) : ''">
+                <thead>
+                    <tr>
+                        <th nzWidth="5rem">Sr no.</th>
+                        <th>Loan ID</th>
+                        <th>Customer</th>
+                        <th>Customer ID</th>
+                        <th>Distributor</th>
+                        <th>DIstributor ID</th>
+                        <th>Eligible Loan Value</th>
+                        <th>Requested Loan Value</th>
+                        <th>Approved Loan Value</th>
+                        <th>Fees</th>
+                        <th>Disbursed Amount</th>
+                        <th>Disbursed At</th>
+                        <th>Added By</th>
+                        <th>Status</th>
+                        <th>Approved At/By</th>
+                        <th nzWidth="5rem" nzRight>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td nzWidth="5rem" *ngIf="page === 1">1</td>
+                        <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                        <td>L-00001</td>
+                        <td>Rahul</td>
+                        <td>CUS-00001</td>
+                        <td>Tanishq</td>
+                        <td>DIS-00001</td>
+                        <td>₹ 1,10,000</td>
+                        <td>₹ 1,10,000</td>
+                        <td>₹ 1,10,000</td>
+                        <td>₹ 5,000</td>
+                        <td>₹ 1,10,000</td>
+                        <td>Mar 20, 2022 6:05 PM</td>
+                        <td>Rohan</td>
+                        <td>Approved</td>
+                        <td>Mar 20, 2022 6:05 PM/ Rohan</td>
+                        <td nzRight>
+                            <div>
+                                <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
+                                    [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
+                                    [nzDropdownMenu]="latestUploadDropDown">
+                                    <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                                </a>
+                                <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                    <ul nz-menu>
+                                        <li nz-menu-item >
+                                            <span class="m-l-5">View</span>
+                                        </li>
+                                        <li nz-menu-item>
+                                            <span class="m-l-5">Approve</span>
+                                        </li>
+                                        <li nz-menu-item>
+                                            <span class="m-l-5">Reject</span>
+                                        </li>
+                                    </ul>
+                                </nz-dropdown-menu>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td nzWidth="5rem" *ngIf="page === 1">1</td>
+                        <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                        <td>L-00001</td>
+                        <td>Rahul</td>
+                        <td>CUS-00001</td>
+                        <td>Tanishq</td>
+                        <td>DIS-00001</td>
+                        <td>₹ 1,10,000</td>
+                        <td>₹ 1,10,000</td>
+                        <td>₹ 1,10,000</td>
+                        <td>₹ 5,000</td>
+                        <td>₹ 1,10,000</td>
+                        <td>Mar 20, 2022 6:05 PM</td>
+                        <td>Rohan</td>
+                        <td>Approved</td>
+                        <td>Mar 20, 2022 6:05 PM/ Rohan</td>
+                        <td nzRight>
+                            <div>
+                                <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
+                                    [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
+                                    [nzDropdownMenu]="latestUploadDropDown">
+                                    <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                                </a>
+                                <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                    <ul nz-menu>
+                                        <li nz-menu-item *ngIf="status=='pending'">
+                                            <span class="m-l-5">View</span>
+                                        </li>
+                                        <li nz-menu-item>
+                                            <span class="m-l-5">Download</span>
+                                        </li>
+                                        <li nz-menu-item *ngIf="status=='pending'">
+                                            <span class="m-l-5">Approve</span>
+                                        </li>
+                                        <li nz-menu-item *ngIf="status=='pending'">
+                                            <span class="m-l-5">Reject</span>
+                                        </li>
+                                    </ul>
+                                </nz-dropdown-menu>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td nzWidth="5rem" *ngIf="page === 1">1</td>
+                        <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                        <td>L-00001</td>
+                        <td>Rahul</td>
+                        <td>CUS-00001</td>
+                        <td>Tanishq</td>
+                        <td>DIS-00001</td>
+                        <td>₹ 1,10,000</td>
+                        <td>₹ 1,10,000</td>
+                        <td>₹ 1,10,000</td>
+                        <td>₹ 5,000</td>
+                        <td>₹ 1,10,000</td>
+                        <td>Mar 20, 2022 6:05 PM</td>
+                        <td>Rohan</td>
+                        <td>Approved</td>
+                        <td>Mar 20, 2022 6:05 PM/ Rohan</td>
+                        <td nzRight>
+                            <div>
+                                <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
+                                    [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
+                                    [nzDropdownMenu]="latestUploadDropDown">
+                                    <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                                </a>
+                                <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                    <ul nz-menu>
+                                        <li nz-menu-item *ngIf="status=='pending'">
+                                            <span class="m-l-5">View</span>
+                                        </li>
+                                        <li nz-menu-item>
+                                            <span class="m-l-5">Download</span>
+                                        </li>
+                                        <li nz-menu-item *ngIf="status=='pending'">
+                                            <span class="m-l-5">Approve</span>
+                                        </li>
+                                        <li nz-menu-item *ngIf="status=='pending'">
+                                            <span class="m-l-5">Reject</span>
+                                        </li>
+                                    </ul>
+                                </nz-dropdown-menu>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td nzWidth="5rem" *ngIf="page === 1">1</td>
+                        <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                        <td>L-00001</td>
+                        <td>Rahul</td>
+                        <td>CUS-00001</td>
+                        <td>Tanishq</td>
+                        <td>DIS-00001</td>
+                        <td>₹ 1,10,000</td>
+                        <td>₹ 1,10,000</td>
+                        <td>₹ 1,10,000</td>
+                        <td>₹ 5,000</td>
+                        <td>₹ 1,10,000</td>
+                        <td>Mar 20, 2022 6:05 PM</td>
+                        <td>Rohan</td>
+                        <td>Approved</td>
+                        <td>Mar 20, 2022 6:05 PM/ Rohan</td>
+                        <td nzRight>
+                            <div>
+                                <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
+                                    [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
+                                    [nzDropdownMenu]="latestUploadDropDown">
+                                    <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                                </a>
+                                <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                    <ul nz-menu>
+                                        <li nz-menu-item *ngIf="status=='pending'">
+                                            <span class="m-l-5">View</span>
+                                        </li>
+                                        <li nz-menu-item>
+                                            <span class="m-l-5">Download</span>
+                                        </li>
+                                        <li nz-menu-item *ngIf="status=='pending'">
+                                            <span class="m-l-5">Approve</span>
+                                        </li>
+                                        <li nz-menu-item *ngIf="status=='pending'">
+                                            <span class="m-l-5">Reject</span>
+                                        </li>
+                                    </ul>
+                                </nz-dropdown-menu>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </nz-table>
+        </div>
+        <ng-template #botTotalCount>
+            <div class="font-weight-semibold">
+                <b>{{total_count}} Results Found </b>
+            </div>
+        </ng-template>
         <!-- <div class="total_count_text" *ngIf="total_count">
             <b>Total Count : </b>{{total_count}}
         </div> -->
