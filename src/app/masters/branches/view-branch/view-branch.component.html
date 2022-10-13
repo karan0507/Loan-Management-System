@@ -1,11 +1,11 @@
 
 <nz-card  [nzLoading]="cardLoader">
     <div class="text-right mb-3">
-        <button nzType="primary" [nzTrigger]="'click'" [nzClickHide]="false" nz-button nz-dropdown
-            [nzDropdownMenu]="editMenu">
-            Edit Branch
-            <span nz-icon nzType="down"></span>
-        </button>
+        <button  class="text-muted" [nzTrigger]="'click'" [nzClickHide]="false" nz-button nz-dropdown
+        [nzDropdownMenu]="editMenu">
+        Select Actions
+        <span nz-icon nzType="down"></span>
+    </button>
     
         <nz-dropdown-menu #editMenu="nzDropdownMenu">
             <ul nz-menu>

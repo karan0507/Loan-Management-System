@@ -59,14 +59,15 @@ export class EmployeesComponent implements OnInit {
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
-    this.getEmployeeList()
+    // this.getEmployeeList()
 
     this.global.globalBranchData.subscribe((res: any) => {
       if (res) {
+        console.log('res', res)
         this.globalBranchData = res;
         this.getEmployeeList();
       }
-      if(res == 0 || res == ''){
+      else if(res == 0 || res == ''){
         this.globalBranchData = null
         this.getEmployeeList();
       }
@@ -77,7 +78,7 @@ export class EmployeesComponent implements OnInit {
     this.api_call_loader['listLoader'] = true;
     let data = {}
     if (this.globalBranchData) {
-      data['filter_by_branch'] = this.globalBranchData
+      data['branch'] = this.globalBranchData;
     }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
