@@ -1,3 +1,4 @@
+import { NgChartjsModule } from 'ng-chartjs';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
@@ -13,6 +14,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ViewLoanComponent } from './loans/view-loan/view-loan.component';
 import { TransactionComponent } from './transaction/transaction.component';
 import { LmsCalculationComponent } from './lms-calculation/lms-calculation.component';
+import { ThemeConstantService } from '../shared/services/theme-constant.service';
 
 
 @NgModule({
@@ -22,7 +24,9 @@ import { LmsCalculationComponent } from './lms-calculation/lms-calculation.compo
     LmsRoutingModule,
     ReactiveFormsModule,
     FormsModule,
-    DemoNgZorroAntdModule
-  ]
+    DemoNgZorroAntdModule,
+    NgChartjsModule
+  ],
+  providers:[ThemeConstantService]
 })
 export class LmsModule { }
