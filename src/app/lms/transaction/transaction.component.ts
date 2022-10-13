@@ -5,6 +5,8 @@ import { HttpService } from 'src/app/shared/services/http.service';
 import { differenceInCalendarDays } from 'date-fns';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import * as moment from 'moment';
+import { ActivatedRoute, Router } from '@angular/router';
+
 
 
 @Component({
@@ -37,10 +39,10 @@ tableData=[
     },
     "firm_name" : "Tanishq",
      "transaction_id" : "16516641",
-     "transaction_status" : "Shambhu",
+    //  "transaction_status" : "Shambhu",
      "transaction_type" : "Expense Speed",
      "manual_upload" : false,
-     "details" : "",
+    //  "details" : "",
      "transaction_date":"May 18, 2022, 12:45:51 PM",
      "amount_paid" : "25000",
      "reason" :"N/A",
@@ -54,10 +56,10 @@ tableData=[
     },
     "firm_name" : "Tanishq",
      "transaction_id" : "16516641",
-     "transaction_status" : "Shambhu",
+    //  "transaction_status" : "Shambhu",
      "transaction_type" : "Expense Speed",
      "manual_upload" : false,
-     "details" : "",
+    //  "details" : "",
      "transaction_date":"May 18, 2022, 12:45:51 PM",
      "amount_paid" : "50000",
      "reason" :"N/A",
@@ -76,7 +78,7 @@ status:any;
 page: any ;
 globalPageSize: any ;
 
-  constructor(public global: GlobalServicesService,private http: HttpService) { }
+  constructor(public global: GlobalServicesService,private http: HttpService,private ac_route: ActivatedRoute,private router : Router) { }
   //modal
   isModalOpen: boolean = false;
   isDeleteTransaction: boolean = false;
@@ -85,11 +87,20 @@ globalPageSize: any ;
   selectedIndex = 0;
 
   tableRadio:string='all';
+
   ngOnInit(): void {
     this.page=1;
     this.globalPageSize=30;
     this.getTransactionList();
+    this.ac_route.queryParams.subscribe((params: any) => {
+      if(params['tabSection']){
+          this.selectedIndex = params['tabSection']
+      }else{
+          this.selectedIndex = 0
+      }
+  });
   }
+
   getTransactionList(tableFilter?){
     this.api_loader['listLoader'] = true;
     let data={};
@@ -138,4 +149,17 @@ globalPageSize: any ;
     this.status = null;
     this.getTransactionList();
   }
+
+  viewDistTabs = [
+    { id: 1, name: 'All' },
+    { id: 2, name: 'Credit' },
+    { id: 3, name: 'Debit' },
+    {id:4,name:'credit-in progress'},
+    {id:5,name:'Debit-in progress'}
+    ];
+    onTabChange(tab){
+      this.selectedIndex = tab?.index
+      this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.selectedIndex } }); 
+  }
+    
 }
