@@ -403,6 +403,11 @@ export class HttpService {
   public getlmsCalculationList(data){
     return this.http.get(this.url+'lms-calculation/list',data);
   }
+
+  public getPickUpList(data){
+    return this.http.get(this.url+'',data);
+
+  }
 }
 
 function merge<T>(arg0: any, arg1: any, arg2: any) {
