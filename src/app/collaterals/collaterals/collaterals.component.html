@@ -53,18 +53,20 @@
                 <tr>
                     <th nzWidth="5rem">Sr no.</th>
                     <th nzWidth="10rem">Customer</th>
-                    <th nzWidth="7rem">Distributor</th>
+                    <th nzWidth="7rem">Firm Name</th>
                     <th nzWidth="10rem">UID</th>
                     <th nzWidth="7rem">No. Pieces</th>
                     <th nzWidth="7rem">Gross weight</th>
                     <th nzWidth="7rem">Net weight</th>
                     <th nzWidth="7rem">Purity(1%)</th>
                     <th nzWidth="10rem">Pure Gold</th>
-                    <th nzWidth="10rem">Loan Gold rate/Eligible Computed Value</th>
+                    <th nzWidth="10rem">Gold rate on Date of Loan</th>
+                    <th nzWidth="10rem">Current Gold Rate</th>
+                    <th nzWidth="10rem">Eligible Value on Date of Loan</th>
                     <!-- <th nzWidth="10rem"></th> -->
-                    <th nzWidth="10rem">Current gold rate/Eligible Computed Value</th>
+                    <th nzWidth="10rem">Eligible Value Today</th>
                     <!-- <th nzWidth="10rem"></th> -->
-                    <th nzWidth="10rem">Serial No</th>
+                    <th nzWidth="10rem">Serial Number</th>
                     <th nzWidth="10rem">Current Asset Value</th>
                     <th nzWidth="10rem">Collateral Status</th>
                     <th nzWidth="10rem">Vault</th>
@@ -73,6 +75,7 @@
                 </tr>
             </thead>
             <tbody>
+               
                 <tr *ngFor="let item of collatralsList; index as i">
                     <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                     <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
@@ -86,9 +89,11 @@
                     <td nzWidth="7rem">{{item?.gold_estimated_net_weight_in_grams?item?.gold_estimated_net_weight_in_grams :'-'}}</td>
                     <td nzWidth="7rem">{{item?.gold_purity_percentage?item?.gold_purity_percentage:'-'}}</td>
                     <td nzWidth="10rem">{{item?.estimated_fine_gold_in_grams?item?.estimated_fine_gold_in_grams:'-'}}</td>
-                    <td nzWidth="10rem">{{item?.loan_gold_rate?.loan_gold_rate?item?.loan_gold_rate?.loan_gold_rate:'-'}}/{{item?.loan_gold_rate?.eligible_computed_value?item?.loan_gold_rate?.eligible_computed_value:'-'}}</td>
+                    <td nzWidth="10rem">₹{{item?.loan_gold_rate?.loan_gold_rate?item?.loan_gold_rate?.loan_gold_rate:'-'}}</td>
+                    <td nzWidth="10rem">₹{{item?.loan_gold_rate?.eligible_computed_value?item?.loan_gold_rate?.eligible_computed_value:'-'}}</td>
                     <!-- <td nzWidth="10rem"></td>  -->
-                    <td nzWidth="10rem">{{item?.current_gold_rate?.loan_gold_rate?item?.current_gold_rate?.loan_gold_rate:'-'}}/{{item?.current_gold_rate?.eligible_computed_value?item?.current_gold_rate?.eligible_computed_value:'-'}}</td>
+                    <td nzWidth="10rem">₹{{item?.current_gold_rate?.loan_gold_rate?item?.current_gold_rate?.loan_gold_rate:'-'}}</td>
+                    <td nzWidth="10rem">₹{{item?.current_gold_rate?.eligible_computed_value?item?.current_gold_rate?.eligible_computed_value:'-'}}</td>
                     <!-- <td nzWidth="10rem"></td> -->
                     <td nzWidth="10rem">{{item?.sr_no?item?.sr_no : '-'}}</td>
                     
