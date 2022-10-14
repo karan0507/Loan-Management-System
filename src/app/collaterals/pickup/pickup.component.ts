@@ -18,7 +18,7 @@ export class PickupComponent implements OnInit {
   }
   // TabIndex 
   selectedIndex = 0;
-
+  status:string ='All';
   isModalOpen: boolean = false
   isCheckPakage: boolean = false
   isDeletePickUp: boolean = false
@@ -92,10 +92,10 @@ export class PickupComponent implements OnInit {
 
   ngOnInit(): void {
     this.getPickupData()
+    
   }
 
   getPickupData(tableFilter?) {
-    // let data = {}
   }
 
   resetFilters() {
@@ -153,10 +153,10 @@ export class PickupComponent implements OnInit {
     }
   }
 
-  onTabChange(tab) {
-    this.selectedIndex = tab?.index
-    this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.selectedIndex } });
-  }
+  // onTabChange(tab) {
+  //   this.selectedIndex = tab?.index
+  //   this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.selectedIndex } });
+  // }
 
 }
 
