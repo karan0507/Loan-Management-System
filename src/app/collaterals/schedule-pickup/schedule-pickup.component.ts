@@ -16,7 +16,6 @@ export class SchedulePickupComponent implements OnInit {
   distributorFilter:any;
   branchList: any = [];
 
-
   distributorList:any[] = [
     {label: 'andheri', value: 'RS'},
     {label: 'goregaon', value: 'GS'}
@@ -44,6 +43,8 @@ export class SchedulePickupComponent implements OnInit {
       starttime: ['',[Validators.required]],
       endtime: ['',[Validators.required]],
     })
+
+  
   }
   getCollatralsList(tableFilter?) {
     this.api_call_loader['listLoader'] = true
@@ -122,17 +123,12 @@ export class SchedulePickupComponent implements OnInit {
     }
 
   saveDetails(){
-    console.log(this.scheduclePickUpForm.value, "formValues");
-    // console.log(this.branchList);
-    console.log(this.branchList);
-    this.scheduleList.push(this.scheduclePickUpForm.value);
-
-    //  let mybranchName =  this.branchList.find(item => item.value == this.branchList[0].branch_name)
-      // this.scheduleList.push({...this.scheduclePickUpForm.value, branchName: mybranchName.nzLabel});
-
+    //find branch name from branch list in getbranches api
     let mybranchName =  this.branchList.find(item => item.id == this.scheduclePickUpForm.value.branch)
-    console.log(mybranchName, "scheduleList");
     this.scheduleList.push({...this.scheduclePickUpForm.value, branchName: mybranchName.branch_name});
+    console.log(this.scheduleList);
+    
+     
 
   }
  
