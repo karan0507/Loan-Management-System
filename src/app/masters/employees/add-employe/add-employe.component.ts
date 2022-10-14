@@ -37,8 +37,8 @@ export class AddEmployeComponent implements OnInit {
       role: ['', [Validators.required]],
       reportingManager: ['', [Validators.required]],
       branch: [null, [Validators.required]],
-      mobileNum: ['', [Validators.required, Validators.pattern("^[7-9][0-9]{9}$")]],
-      email: ['', [Validators.email, Validators.required]],
+      mobileNum: ['', [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
+      email: ['', [Validators.required, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")]],
       password: ['', [!this.isEditMode ? Validators.required : Validators.nullValidator]],
       confirm: ['', [!this.isEditMode ? this.confirmValidator : Validators.nullValidator]],
       // status: ['', [Validators.required]]

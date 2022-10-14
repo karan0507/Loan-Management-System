@@ -31,7 +31,6 @@ export class CommonActionsComponent implements OnInit {
   constructor(public http: HttpService, public message: NzMessageService, public sanitize: DomSanitizer) { }
 
   ngOnInit(): void {
-    console.log(this.isModalOpen, this.action, this._currDocumentData);
     if (this._currDocumentData?.require_front_back) {
       this.isDoubleSide = true;
     } else {
@@ -57,8 +56,6 @@ export class CommonActionsComponent implements OnInit {
   }
 
   beforeUploadName = (file: NzUploadFile): boolean => {
-    console.log(file?.type);
-    
     if (!((file?.type == 'pdf') || (file?.type == 'application/pdf') || (file?.type == 'img') || (file?.type == 'jpeg') || (file?.type == 'png') || (file?.type == 'image/jpeg') || (file?.type == 'image/png'))) {
       this.fileList = [];
       this._currentFileName = null;
@@ -120,7 +117,6 @@ export class CommonActionsComponent implements OnInit {
       formData.append('document_master', this._currDocumentData?.document_master)
       formData.append('document_status', (this.verifyStatus == 1 ? 'Approved' : 'Rejected'))
       formData.append('remark',this.remarks)
-      console.log(this.verifyStatus, this._currDocumentData?.customerId, this._currDocumentData?.document_master);
       this.http.veryifyCustomerDocument(formData).subscribe((res:any)=>{
         if(res?.success){
           this.message.success(res?.message);
