@@ -13,6 +13,7 @@ export class DropComponent implements OnInit {
   'listLoader': false,
   'accordian': false
 }
+status:string ='All';
 isModalOpen: boolean = false
 isCheckPakage: boolean = false
 isDeletePickUp: boolean = false
