@@ -122,4 +122,8 @@ constructor(private http: HttpService, private message: NzMessageService, public
     this.status = null;
     this.getCashRemittanceList();
   }
+
+//////MODAl-approve///
+approveModal:boolean=false;
+
 }
