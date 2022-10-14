@@ -194,6 +194,14 @@ Today: [new Date(), new Date()],
           this.blockImage = this.imageArray[0];}
          }
       } else{
+        this.imageArray=[
+          "../../../../assets/images/others/Rectangle 3590.svg",
+          "../../../../assets/images/others/Rectangle 3591.svg",
+          "../../../../assets/images/others/Rectangle 3592.svg",
+          "../../../../assets/images/others/Rectangle 3593.svg",
+          "../../../../assets/images/others/Rectangle 3594.svg",
+        ]
+        this.blockImage=this.imageArray[0];
         this.message.error(res.message);
         // this.isVisibleImages=false;
       }

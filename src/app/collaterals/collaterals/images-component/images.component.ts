@@ -10,11 +10,15 @@ export class ImagesComponent implements OnInit {
   @Input() imageArray : any;
   @Input() blockImage : any;
   @Output() closeModal = new EventEmitter<any>();
+  imageArray2:any;
+
+   
 
   constructor() {
     console.log("hello");
    }
   ngOnInit(){
+    
     this.expandedImage='';
     this.status=false;
     console.log(this.imageArray);

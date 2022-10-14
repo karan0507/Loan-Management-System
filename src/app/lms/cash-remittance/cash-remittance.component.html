@@ -67,10 +67,10 @@
                                         <span class="m-l-5"  >View</span>
                                     </li>
                                     
-                                    <li nz-menu-item *ngIf="status=='pending'">
+                                    <li nz-menu-item *ngIf="status=='pending'" (click)="approveModal=true">
                                         <span class="m-l-5" >Approve</span>
                                     </li> 
-                                    <li nz-menu-item *ngIf="status=='pending'">
+                                    <li nz-menu-item *ngIf="status=='pending'" (click)="rejectModal=true">
                                         <span class="m-l-5" >Reject</span>
                                     </li>
                                 </ul>
@@ -91,3 +91,11 @@
         </div> -->
     </nz-card>
 </section>
+
+<nz-modal  
+[(nzVisible)]="approveModal" [nzContent]="" [nzFooter]="modalFooter"   >
+<ng-template #modalFooter>
+    <button nz-button nzType="default" >Cancel</button>
+    <!-- <button [disabled]="!changePasswordForm.valid" nz-button nzType="primary" (click)="onClickSubmit()" type="submit"  [nzLoading]="isOkLoading">Update</button> -->
+</ng-template>      
+</nz-modal>

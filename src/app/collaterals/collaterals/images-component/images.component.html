@@ -1,4 +1,4 @@
- <nz-modal [(nzVisible)]="isVisibleImages" nzTitle="Images" [nzWidth]="600"  [nzOkDisabled]="true" (nzOnCancel)="handleCancel()" (nzOnOk)="handleOk()" >
+ <nz-modal [(nzVisible)]="isVisibleImages" nzTitle="Images" [nzWidth]="900" [nzFooter]="modalFooter"  (nzOnCancel)="handleCancel()"  >
       <ng-container   *nzModalContent>
         <!-- <div class="d-flex justify-center-around">
             <img [src]="imageArray[0]" class="img-fluid w=100 h=50" alt="" [nzLoading]="api_call_loader['button']">
@@ -16,38 +16,14 @@
 
         
 
-        <!-- <nz-list nzGrid>
-          <div nz-row [nzGutter]="0">
-            <div nz-col [nzSpan]="6" *ngFor="let item of imageArray">
-              <nz-list-item>
-                <nz-card  [nzCover]="coverTemplate">
-                </nz-card>
-                <ng-template #coverTemplate>
-                  <img alt="example" [src]="item" />
-                </ng-template>
-              </nz-list-item>
-            </div>
-          </div>
-        </nz-list> -->
-
-        <!-- <div  class="container"> -->
-          <!-- <nz-card  [nzHeight]="'7rem'" [nzBorderless]="true">
-          <img id="expandedImg" [src]="expandedImage" [height]="'100%'"
-          width="100%"
-          class="img-fluid"
-
-          >
-        </nz-card>
-         </div> -->
-
-        <!-- <div class="row"> -->
-          <!-- <div   class="column" *ngFor="let item of imageArray"> -->
-            <!-- <img [src]="item"  (click)="onChangeImage(item)"> -->
-          <!-- </div>           -->
-        <!-- </div> --> 
-        <div *ngIf="imageArray.length==0"> <h2 class="text-center text-muted">Photos are not available </h2></div>
+       
+        
          <div *ngIf="imageArray.length>0"> 
-         <img  style="cursor: pointer;" (click)="zoomImage()" [src]="expandedImage.length>0 ? expandedImage : blockImage" class="img-fluid img-thumbnail mx-auto d-block" style="height: 10rem;" alt="" srcset="">
+         
+
+          <div class="landscape">
+         <img [src]="expandedImage.length>0 ? expandedImage : blockImage"  alt="" srcset="">
+         </div>
          <br>
          <br> 
          <div class="row"> 
@@ -73,4 +49,8 @@
         </div> -->
 
         </ng-container>
+        <ng-template #modalFooter>
+          <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
+          <!-- <button [disabled]="!changePasswordForm.valid" nz-button nzType="primary" (click)="onClickSubmit()" type="submit"  [nzLoading]="isOkLoading">Update</button> -->
+      </ng-template>
     </nz-modal> 

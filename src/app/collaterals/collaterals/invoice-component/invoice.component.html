@@ -1,5 +1,5 @@
-<nz-modal [(nzVisible)]="isVisibleInvoice" nzTitle="Invoice" [nzWidth]="600" [nzOkDisabled]="true"
-    (nzOnCancel)="handleCancel()" (nzOnOk)="handleOk()">
+<nz-modal [(nzVisible)]="isVisibleInvoice" nzTitle="Invoice" [nzWidth]="600" [nzFooter]="modalFooter" 
+    (nzOnCancel)="handleCancel()" >
     <ng-container *nzModalContent>
         <!-- <div class="d-flex justify-center-around">
             <img [src]="invoiceArray[0]" class="img-fluid w=100 h=50" alt="" [nzLoading]="api_call_loader['button']">
@@ -26,4 +26,8 @@
         </div>
 
     </ng-container>
+    <ng-template #modalFooter>
+        <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
+        <!-- <button [disabled]="!changePasswordForm.valid" nz-button nzType="primary" (click)="onClickSubmit()" type="submit"  [nzLoading]="isOkLoading">Update</button> -->
+    </ng-template>
 </nz-modal>
