@@ -61,7 +61,6 @@ export class QuickViewComponent {
         // this.profileImage2="";
         if(localStorage.getItem('kvix_user_data')){
           let  localstorageData=  JSON.parse(localStorage.getItem('kvix_user_data')).user_details;
-           console.log(localstorageData); 
           this.profileDetails[0].data = localstorageData?.first_name;
             this.profileDetails[1].data = localstorageData?.last_name;
             this.profileDetails[2].data = localstorageData?.first_name;
@@ -215,7 +214,6 @@ export class QuickViewComponent {
    
     onFileSelected(event : Event){
         let file = <HTMLInputElement>event.target;
-        console.log(file.files[0].type.substring(0,5));
         if(file.files[0].type.substring(0,5)!=='image'){
             alert("please upload an Image File");
           return;
@@ -230,7 +228,6 @@ export class QuickViewComponent {
            formData.append('image',this.SelectedFile);
            this.http.userImageChange(formData).subscribe((res)=>{
             if(res?.success){
-            console.log(res.data.admin_user_updated_profile_image);
              this.message.success(res?.message);
              this.profileImage=res?.data.admin_user_updated_profile_image;
 

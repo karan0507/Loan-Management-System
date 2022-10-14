@@ -1,10 +1,10 @@
 <section>
     <nz-radio-group class="mb-2" [(ngModel)]="tableRadio">
-        <label nz-radio-button nzValue="all"><span>All</span></label>
-        <label nz-radio-button nzValue="credit"><span>Credit</span></label>
-        <label nz-radio-button nzValue="debit"><span>Debit</span></label>
-        <label nz-radio-button nzValue="credit-progress"><span>Credit-in Progress</span></label>
-        <label nz-radio-button nzValue="debit-progress"><span>Debit-in Progress</span></label>
+        <label nz-radio-button nzValue="all"(click)="onTabChange(0)"><span>All</span></label>
+        <label nz-radio-button nzValue="credit" (click)="onTabChange(1)"><span>Credit</span></label>
+        <label nz-radio-button nzValue="debit"(click)="onTabChange(2)"><span>Debit</span></label>
+        <label nz-radio-button nzValue="credit-progress" (click)="onTabChange(3)"><span>Credit-in Progress</span></label>
+        <label nz-radio-button nzValue="debit-progress" (click)="onTabChange(4)"><span>Debit-in Progress</span></label>
     </nz-radio-group>
     <nz-card>
         <div class="row mb-3">
@@ -34,17 +34,19 @@
         <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
         [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
         <div class="totalCount">
+            <nz-tabset [nzTabBarExtraContent]="" [nzTabPosition]="'top'" [(nzSelectedIndex)]="selectedIndex" >
+                <nz-tab class="text-gray" *ngFor="let tab of viewDistTabs" [nzTitle]="" [nzForceRender]="'true'">
         <nz-table #basicTable [nzFrontPagination]="false" [nzData]="tableData" [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize" [nzTotal]="1" [nzScroll]="{ x: '1500px', y: '50vh' }" [nzShowTotal]="botTotalCount" [nzLoading]="api_loader['listLoader']" (nzQueryParams)="tableData[0] ? getTransactionList($event) : ''">
             <thead>
                 <tr>
                     <th nzWidth="5rem">Sr no.</th>
                     <th nzWidth="10rem" class="text-left">User Details</th>
-                    <th nzWidth="10rem" class="text-left">Firm Name</th>
+                    <th nzWidth="10rem" class="text-left">Distributor</th>
                     <th>Transaction ID</th>
-                    <th>Transaction Status</th>
+                    <!-- <th>Transaction Status</th> -->
                     <th>Transaction type</th>
                     <th>Manual Upload</th>
-                    <th>Details</th>
+                    <!-- <th>Details</th> -->
                     <th>Transaction Date</th>
                     <th>Amount Paid</th>
                     <th>Reason</th>
@@ -66,10 +68,10 @@
                     </td>
                     <td nzWidth="10rem" class="text-left">{{data.firm_name}}</td>
                      <td>{{data.transaction_id}}</td>
-                     <td>{{data.transaction_status}}</td>
+                     <!-- <td>{{data.transaction_status}}</td> -->
                      <td>{{data.transaction_type}}</td>
                      <td><span nz-icon nzType="close-circle" nzTheme="outline"></span></td>
-                     <td>-</td>
+                     <!-- <td>-</td> -->
                      <td>{{data.transaction_date}}</td>
                      <td>{{global.amountFromatterFinction(data.amount_paid)}}</td>
                      <td>{{data.reason}}</td>
@@ -107,6 +109,8 @@
                 </tr>
             </tbody>
         </nz-table>
+        </nz-tab>
+        </nz-tabset>
         </div>
         <!-- <div class="total_count_text" *ngIf="total_count">
             <b>Total Count : </b>{{total_count}}

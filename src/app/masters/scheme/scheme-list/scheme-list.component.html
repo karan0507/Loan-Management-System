@@ -78,7 +78,7 @@
                         <td nzRight>
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
-                                    [nzTrigger]="'click'" (click)="getSwitchValue(data)" [nzPlacement]="'bottomRight'"
+                                    [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
                                     [nzDropdownMenu]="latestUploadDropDown"
                                     (click)="data.status=='Active'? this.switchValue = true:this.switchValue = false;">
                                     <i nz-icon nzType="ellipsis" nzTheme="outline"></i>

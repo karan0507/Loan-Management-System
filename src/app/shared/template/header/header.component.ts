@@ -30,7 +30,6 @@ export class HeaderComponent{
         // })
         if(localStorage.getItem('kvix_user_data')){
             let  localstorageData=  JSON.parse(localStorage.getItem('kvix_user_data')).user_details;
-             console.log(localstorageData); 
             // this.profileDetails[0].data = localstorageData?.first_name;
             this.userDetails=localstorageData;
             this.profileImage.data=localstorageData?.profile_image;

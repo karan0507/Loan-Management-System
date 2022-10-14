@@ -50,7 +50,7 @@ export class PasswordComponent implements OnInit {
         this.message.error(res?.message);
         this.isOkLoading = false;
       }
-    })
+    }, err=> this.isOkLoading = false)
   }
 
   // Validators

@@ -1,0 +1,183 @@
+<nz-card [nzLoading]="">
+    <div class="text-left">
+        <label class="font-size-14 align-self-center text-muted mr-5 mb-3 mb-md-0">General</label>
+    </div>
+    <div class="text-right mb-3">
+        <!-- <button nzType="primary" [nzTrigger]="'click'" [nzClickHide]="false" nz-button nz-dropdown
+            [nzDropdownMenu]="editMenu">
+            Edit Employee
+            <span nz-icon nzType="down"></span>
+        </button> -->
+    
+        <!-- <nz-dropdown-menu #editMenu="nzDropdownMenu">
+            <ul nz-menu>
+                <li nz-menu-item >Edit</li>
+                 <li nz-menu-item (click)="openAcDcModal()"
+                    >
+                    <span class="font-size-12 mr-2">Inactive</span>
+                    <nz-switch [(ngModel)]="switchValue"></nz-switch>
+                    <span class="font-size-12 ml-2">Active</span>
+                </li> -->
+            <!-- </ul>
+        </nz-dropdown-menu> -->
+        <label class="font-size-14 align-self-center text-muted mr-5 mb-3 mb-md-0 "> Status - 
+            <span class="text-dark mr-3">Active</span>
+            <img src="../../../../assets/images/icons/Vectoractive.svg"></label>
+    </div>
+    <!-- [nzTabBarExtraContent]="extraTemplate" -->
+    <!-- *ngIf="tab?.name == 'General'" -->
+    <section>
+        <div class="row mb-3">
+
+            <nz-page-header class="header_bg_dark" [nzTitle]="firmDetails">
+                <ng-template #firmDetails>
+                    <div class="d-flex px-3">
+                        <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                        <h6 class="mb-0 align-self-center font-weight-semmibold text-white">
+                            Cash Remittance Details
+                        </h6>
+                    </div>
+                </ng-template>
+            </nz-page-header>
+            <nz-card class="card-bg-light">
+                <div class="row">
+                    <div class="col-md-4 mb-3 d-flex flex-column">
+                        <label class="text-muted">Distributor</label>
+                        <h6>
+                            Tanishq
+                        </h6>
+                    </div>
+                    <div class="col-md-4 mb-3 d-flex flex-column">
+                        <label class="text-muted">Distributor Id</label>
+                        <h6> 123456</h6>
+                    </div>
+                    <div class="col-md-4 mb-3 d-flex flex-column">
+                        <label class="text-muted">Distributor Mobile No</label>
+                        <h6> 8596258789</h6>
+                    </div>
+                    <div class="col-md-4 mb-3 d-flex flex-column">
+                        <label class="text-muted">No of Loans</label>
+                        <h6>2</h6>
+                    </div>
+                    <div class="col-md-4 mb-3 d-flex flex-column">
+                        <label class="text-muted">Total Amount</label>
+                        <h6> 150000</h6>
+                    </div>
+                    <div class="col-md-4 mb-3 d-flex flex-column">
+                        <label class="text-muted">Date & Time</label>
+                        <h6> Nov 20,2022,10.28 AM</h6>
+                    </div>
+                    <div class="col-md-4 mb-3 d-flex flex-column">
+                        <label class="text-muted">Transaction ID</label>
+                        <h6>1112345</h6>
+                    </div>
+                    <div class="col-md-4 mb-3 d-flex flex-column">
+                        <label class="text-muted">remarks</label>
+                        <textarea rows="4" nz-input></textarea>
+                    </div>
+
+                </div>
+            </nz-card>
+
+            <!-- Bank Details -->
+            <nz-page-header class="header_bg_dark" [nzTitle]="bankDetails">
+                <ng-template #bankDetails>
+                    <div class="d-flex px-3">
+                        <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                        <h6 class="mb-0 text-white align-self-center font-weight-semmibold text-white">
+                            No Of Loans
+                        </h6>
+                    </div>
+                </ng-template>
+            </nz-page-header>
+            <nz-card>
+                <div class="row mb-3">
+                    <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
+                        <nz-input-group nzSearch [nzAddOnAfter]="searchButton">
+                            <input type="text" [(ngModel)]="searchValue" nz-input placeholder="Search by firm name"
+                                (keyup.enter)="getViewCashRemittanceList()" />
+                        </nz-input-group>
+                        <ng-template #searchButton>
+                            <button nz-button nzType="secondary" (click)="getViewCashRemittanceList()" nzSearch><i nz-icon
+                                    nzType="search"></i></button>
+                        </ng-template>
+                        <button nz-button nzType="primary" nzShape="circle" (click)="resetFilters()" nz-tooltip
+                            nzTooltipTitle="Reset Filter" class="ml-2">
+                            <i nz-icon nzType="undo"></i>
+                        </button>
+                    </div>
+                    <div class="col-xl-8 mb-3  d-flex justify-content-xl-end flex-wrap">
+                        <nz-range-picker style="min-width: 10rem;" [(ngModel)]="dateFilterValues"
+                            [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" (ngModelChange)="getViewCashRemittanceList()"
+                             class="mb-xl-0 mb-2 me-2"></nz-range-picker>
+                            <nz-select name="value" class="mb-2" [(ngModel)]="status" style="min-width: 10rem;"   nzPlaceHolder="Choose status" nzAllowClear>
+                                <nz-option [nzValue]="'approve'" nzLabel="Approved"></nz-option>
+                    <nz-option [nzValue]="'pending'" nzLabel="Pending"></nz-option>
+                    <nz-option [nzValue]="'reject'" nzLabel="Reject"></nz-option>
+                            </nz-select>
+                    </div>
+                </div>
+                <!-- [nzScroll]="{ x: '2200px', y: '45vh' }"  -->
+                <div class="totalCount">
+                    <nz-table #basicTable [nzData]="viewCashRemittanceData" [nzTotal]="total_count" [nzFrontPagination]="false"
+                        [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize"
+                        [nzLoading]="api_loader['listLoader']" [nzShowTotal]="botTotalCount"
+                        (nzQueryParams)="viewCashRemittanceData?.length>0 ? getViewCashRemittanceList($event) : ''"
+                        [nzScroll]="{ x: '1500px', y: '50vh' }">
+                        <thead>
+                            <tr>
+                                <th nzWidth="5rem">Sr no.</th>
+                                <th nzWidth="10rem" class="text-left">Cust Name</th>
+                                <th>Loan Id</th>
+                                <th nzWidth="10rem" class="text-left">Principle Amount</th>
+                                <th>Outstanding Amount</th>
+                                <th>Due Date</th>
+                                <th>Amount Paid</th>
+                                <th>Branch Name</th>
+                                <th nzRight>Repayment Type</th>
+                                
+                               
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let data of viewCashRemittanceData; index as i">
+                                <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                                <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                                <td nzWidth="10rem" class="text-left">
+                                   {{customer_name}}
+                                </td>
+                                <td>{{data.loan_id}}</td>
+                                <td>{{data.principle_amount}}</td>
+                                <td>{{data.outstanding_amount}}</td>
+                                <td>{{data.due_date}}</td>
+                                <td>{{data.amount_paid}}</td>
+                                <td>{{data.branch_name}}</td>
+                                <td nzRight> {{data.repayment_type}}</td>
+                                
+                               
+                            </tr>
+                        </tbody>
+                    </nz-table>
+                    <ng-template #botTotalCount>
+                        <div  class="font-weight-semibold">
+                            <b>1 Results Found </b>
+                        </div>
+                        
+                    </ng-template>
+                </div>
+        
+        
+            </nz-card>
+            
+        </div>
+    </section>
+    <!-- <nz-tabset [nzTabPosition]="'top'">
+        <nz-tab class="text-gray" *ngFor="let tab of viewDistTabs" [nzTitle]="tab?.name" [nzForceRender]="'true'">
+
+          
+        </nz-tab>
+    </nz-tabset> -->
+    <!-- <ng-template #extraTemplate>
+        <button class="px-5" nzType="primary" nz-button>Edit</button>
+    </ng-template> -->
+</nz-card>

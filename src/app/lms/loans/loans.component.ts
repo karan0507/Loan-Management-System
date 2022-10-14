@@ -42,16 +42,31 @@ customRanges = {
   searchValue: any
   distributorFilter:any;
   customerFilter:any;
-
+  globalBranchData: any;
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
-    this.getLoansList()
+    // this.getLoansList();
+
+    this.global.globalBranchData.subscribe((res: any) => {
+      if (res) {
+        console.log('res', res)
+        this.globalBranchData = res;
+        this.getLoansList();
+      }
+      else if(res == 0 || res == ''){
+        this.globalBranchData = null
+        this.getLoansList();
+      }
+    })
   }
 
   getLoansList(tableFilter?) {
     this.api_call_loader['listLoader'] = true
     let data = {}
+    if (this.globalBranchData) {
+      data['filter_by_branch'] = this.globalBranchData;
+    }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
@@ -68,11 +83,11 @@ customRanges = {
     if (this.dateFilterValues && (this.dateFilterValues[0])) {
       let start_date = this.formatDate(this.dateFilterValues[0]);
       let end_date = this.formatDate(this.dateFilterValues[1]);
-      data['page'] = 1
       data['start_date'] = start_date;
       data['end_date'] = end_date;
     }
     if (this.status) {
+      data['page'] = 1;
       data['status_id'] = this.status;
     }
     if(this.distributorFilter){

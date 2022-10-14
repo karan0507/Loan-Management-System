@@ -37,7 +37,7 @@ export class AddEditCustomerComponent implements OnInit {
   _aadharMaster: any;
   // Loader
   cardLoader: boolean = false
-  saveBtnLoader : boolean = false;
+  saveBtnLoader: boolean = false;
   constructor(private fb: FormBuilder, private http: HttpService, public global: GlobalServicesService, private message: NzMessageService,
     private acroute: ActivatedRoute, private route: Router) { }
   states: any;
@@ -45,7 +45,7 @@ export class AddEditCustomerComponent implements OnInit {
 
     this.customerForm = this.fb.group({
       full_name: [null, [Validators.required, Validators.pattern('^[a-zA-Z \-\']+')]],
-      firm_code:[null],
+      firm_code: [null],
       firm_name: [null, [Validators.required]],
       // adddr_1: [null, [Validators.required]],
       // addr_2: [null, [Validators.required]],
@@ -67,7 +67,7 @@ export class AddEditCustomerComponent implements OnInit {
       // addr_proof: [''],
       // id_proof: [''],
 
-      addrPrrof:this.fb.array([])
+      addrPrrof: this.fb.array([])
     },)
 
     this.acroute.queryParams.subscribe((res: any) => {
@@ -84,12 +84,12 @@ export class AddEditCustomerComponent implements OnInit {
   addNewAddress(data?) {
     this.addrPrrof.push(this.addAddressControls(data))
   }
-
+  firm_name
   get addrPrrof(): FormArray {
     return <FormArray>this.customerForm.get('addrPrrof');
   }
 
-  get_addressList(form){
+  get_addressList(form) {
     return form.controls.addrPrrof.controls;
   }
 
@@ -97,30 +97,34 @@ export class AddEditCustomerComponent implements OnInit {
     if (data) {
       if (this.isEdit) {
         return this.fb.group({
-          addr1: [data.address_mapping?.address_1, [Validators.required, Validators.min(1)]],
-          addr2: [data.address_mapping?.address_2, [Validators.required, Validators.min(1)]],
-          state: [data.address_mapping?.state?.id , [Validators.min(1)]],
-          city: [data.address_mapping?.city, [Validators.required, Validators.min(0)]],
-          pincode: [data.address_mapping?.id, [Validators.required]],
+          addr1: [data?.address_1, [Validators.required, Validators.min(1)]],
+          addr2: [data?.address_2, [Validators.required, Validators.min(1)]],
+          state: [data?.state?.id, [Validators.min(1)]],
+          city: [data?.city, [Validators.required, Validators.min(0)]],
+          confirm_address: true,
+          pincode: [data?.pincode, [Validators.required]],
           id: [data.id]
         });
       } else {
         return this.fb.group({
-          addr1: [data.address_mapping?.address_1, [Validators.required, Validators.min(1)]],
-          addr2: [data.address_mapping?.address_2, [Validators.required, Validators.min(1)]],
-          state: [data.address_mapping?.state?.id , [Validators.min(1)]],
-          city: [data.address_mapping?.city, [Validators.required, Validators.min(0)]],
-          pincode: [data.address_mapping?.id, [Validators.required]],
+          addr1: [data?.address_1, [Validators.required, Validators.min(1)]],
+          addr2: [data?.address_2, [Validators.required, Validators.min(1)]],
+          state: [data?.state?.id, [Validators.min(1)]],
+          city: [data?.city, [Validators.required, Validators.min(0)]],
+          confirm_address: true,
+          pincode: [data?.pincode, [Validators.required]],
           id: [data.id]
         });
       }
     } else {
       return this.fb.group({
-          addr1: [null, [Validators.required, Validators.min(1)]],
-          addr2: [null, [Validators.required, Validators.min(1)]],
-          state: [null, [Validators.min(1)]],
-          city: [null, [Validators.required, Validators.min(0)]],
-          pincode: [null, [Validators.required]],
+        addr1: [null, [Validators.required, Validators.min(1)]],
+        addr2: [null, [Validators.required, Validators.min(1)]],
+        state: [null, [Validators.min(1)]],
+        city: [null, [Validators.required, Validators.min(0)]],
+        pincode: [null, [Validators.required]],
+        confirm_address: false,
+        id: [null]
       });
     }
   }
@@ -144,11 +148,11 @@ export class AddEditCustomerComponent implements OnInit {
         this._currCustomerData = res?.data;
         this.finalDocMaster = res?.data?.kycdocument;
         console.log(this.finalDocMaster);
-        
+
         this.customerForm.get('full_name').patchValue(this._currCustomerData?.first_name ? this._currCustomerData?.first_name + ' ' + (this._currCustomerData?.middle_name ? this._currCustomerData?.middle_name + ' ' + (this._currCustomerData?.last_name ? this._currCustomerData?.last_name : ' ') : ' ') : null)
-        // this.customerForm.get('firm').patchValue(this._currCustomerData?.address_mapping?.address_1)
+        this.customerForm.get('firm_name').patchValue(this._currCustomerData?.distributor[0]?.distributor_firm_id)
         this.customerForm.get('firm_code').patchValue(this._currCustomerData?.customer_code)
-        if(this._currCustomerData?.address_mapping?.length > 0){
+        if (this._currCustomerData?.address_mapping?.length > 0) {
           this._currCustomerData?.address_mapping.forEach(element => {
             this.addNewAddress(element)
           });
@@ -181,17 +185,19 @@ export class AddEditCustomerComponent implements OnInit {
     })
   }
 
- 
+
 
   // Submit Button API Call
   submitCustomerDetails() {
     console.log(this.customerForm.value);
-    
+
     if (this.isEdit) {
       let formData = new FormData
       formData.append('customer_id', this._currCustomerId)
       formData.append('customer_full_name', this.customerForm.get('full_name').value);
       formData.append('firm_name', this.customerForm.get('firm_name').value);
+      console.log(this.customerForm.get('addrPrrof').value)
+      formData.append('addr_proof', JSON.stringify(this.customerForm.get('addrPrrof').value));
       // formData.append('address_line_1', this.customerForm.get('adddr_1').value);
       // formData.append('address_line_2', this.customerForm.get('addr_2').value);
       // formData.append('city', this.customerForm.get('city').value);
@@ -208,6 +214,7 @@ export class AddEditCustomerComponent implements OnInit {
       formData.append('ifsc_code', this.customerForm.get('ifsc_code').value)
       formData.append('branch', this.customerForm.get('branch').value)
       formData.append('primary_upi', this.customerForm.get('upi_id').value)
+      formData.append('adhar_number', this.customerForm.get('aadhar_no').value ? this.customerForm.get('aadhar_no').value : '');
       this.saveBtnLoader = true
       this.http.addEditCustomerDetails(formData).subscribe((res: any) => {
         if (res?.success) {
@@ -216,6 +223,8 @@ export class AddEditCustomerComponent implements OnInit {
           this.message.error(res?.message)
           this.saveBtnLoader = false
         }
+      },error=>{
+        this.saveBtnLoader = false
       })
     } else {
       let formData = new FormData
@@ -236,7 +245,8 @@ export class AddEditCustomerComponent implements OnInit {
       formData.append('account_number', this.customerForm.get('ac_number').value)
       formData.append('ifsc_code', this.customerForm.get('ifsc_code').value)
       formData.append('branch', this.customerForm.get('branch').value)
-      formData.append('primary_upi', this.customerForm.get('upi_id').value)
+      formData.append('primary_upi', this.customerForm.get('upi_id').value);
+      formData.append('adhar_number', this.customerForm.get('aadhar_no').value ? this.customerForm.get('aadhar_no').value : '');
       this.saveBtnLoader = true
       this.http.addEditCustomerDetails(formData).subscribe((res: any) => {
         if (res?.success) {
@@ -246,6 +256,8 @@ export class AddEditCustomerComponent implements OnInit {
           this.message.error(res?.message);
           this.saveBtnLoader = false
         }
+      }, error => {
+        this.saveBtnLoader = false
       })
     }
   }
