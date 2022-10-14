@@ -105,22 +105,7 @@
 .ant-tabs-tab-btn-disabled {
     cursor: not-allowed;
 }
-.custom-tab{
 
-    .ant-tabs-nav{
-
-        .ant-tabs-tab{
-            color: $tabs-card-light-color;
-            background: $white;
-            margin:0rem;
-            border: 1px solid $tabs-card-light-color;
-            padding:  $custom-tabs-toggler-padding-y $custom-tabs-toggler-padding-x
-        }
-        .ant-tabs-tab-active{
-            border:2px solid $brand-primary;
-        }
-    }
-}
 .ant-tabs-nav {
 
     .ant-tabs-tab {

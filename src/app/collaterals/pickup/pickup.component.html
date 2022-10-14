@@ -2,7 +2,6 @@
     <button nz-button nzType="primary" [routerLink]="['schedule-pickup']" class="ml-auto  text-white">+ Schedule
         Pickup</button>
 </div> -->
-<div class="custom-tab">
 <nz-tabset [(nzSelectedIndex)]="selectedIndex" (nzSelectChange)="onTabChange($event)">
     <nz-tab nzTitle="All" *ngFor="let tab of viewDistTabs" [nzTitle]="tab?.name">
         <section *ngIf="selectedIndex == 0">
@@ -170,7 +169,6 @@
         <section *ngIf="tab?.name == 'Cancelled'"></section>
     </nz-tab>
   </nz-tabset>
-</div>
 
 
 <section>

@@ -191,7 +191,7 @@ const routes: Routes = [
               title: 'View Cash Remittance',
               parent: 'LMS',
               globalCommonData:{
-                hideBranchFilter : true,
+                hideBranchFilter : false,
                 hidGlobalButton : true,
                 },
             }
