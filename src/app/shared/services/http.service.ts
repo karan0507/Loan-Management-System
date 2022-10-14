@@ -134,7 +134,9 @@ export class HttpService {
     return this.http.post(this.url + 'internal-admin/upload-internal-admin-distributor-kyc-doc/', data)
   }
   
-
+  public getAuthUserDetails(data){
+    return this.http.get(this.url+'',data);
+  }
   // Customers API's
   public getCustomersList(data?) {
     return this.http.get(this.url + 'customer/customer_admin-list/', { params: data })
@@ -403,6 +405,7 @@ export class HttpService {
   public getlmsCalculationList(data){
     return this.http.get(this.url+'lms-calculation/list',data);
   }
+  
 }
 
 function merge<T>(arg0: any, arg1: any, arg2: any) {
