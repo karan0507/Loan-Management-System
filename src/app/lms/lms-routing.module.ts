@@ -9,6 +9,8 @@ import { LoansComponent } from './loans/loans.component';
 import { ViewLoanComponent } from './loans/view-loan/view-loan.component';
 import { RepaymentsComponent } from './repayments/repayments.component';
 import { TransactionComponent } from './transaction/transaction.component';
+import { CashRemittanceComponent } from './cash-remittance/cash-remittance.component';
+import { ViewCashRemittanceComponent } from './cash-remittance/view-cash-remittance/view-cash-remittance.component';
 
 const routes: Routes = [
   {
@@ -61,6 +63,18 @@ const routes: Routes = [
         component: DisbursementComponent,
         data: {
           title: 'Disbursement',
+          parent: 'LMS',
+          globalCommonData:{
+            hideBranchFilter : false,
+            hidGlobalButton : true,
+            },
+        }
+      },
+      {
+        path: 'cash-remittance',
+        component: CashRemittanceComponent,
+        data: {
+          title: 'Cash Remittance',
           parent: 'LMS',
           globalCommonData:{
             hideBranchFilter : false,
@@ -160,7 +174,33 @@ const routes: Routes = [
             }
           },
         ]
+      },
+
+      {
+        path: 'cash-remittance',
+        data: {
+          title: 'Cash Remittance',
+          parent: 'LMS',
+          custom_url: 'lms/cash-remittance'
+        },
+        children: [
+          {
+            path: 'view-cash-remittance',
+            component: ViewCashRemittanceComponent,
+            data: {
+              title: 'View Cash Remittance',
+              parent: 'LMS',
+              globalCommonData:{
+                hideBranchFilter : true,
+                hidGlobalButton : true,
+                },
+            }
+          }
+          
+         
+        ]
       }
+
     ]
   }
   
