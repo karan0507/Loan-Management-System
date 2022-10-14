@@ -103,25 +103,25 @@ globalPageSize: any ;
 
   getTransactionList(tableFilter?){
     this.api_loader['listLoader'] = true;
-    let data={};
+    let data = new FormData();
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
-      data['page'] = this.page
-      data['limit'] = this.globalPageSize
+      data.append('page',this.page)
+      data.append('limit',this.globalPageSize)
     }
     else {
-      data['page'] = this.page
-      data['limit'] = this.globalPageSize
+      data.append('page',this.page)
+      data.append('limit',this.globalPageSize)
     }
     if (this.dateFilterValues?.length > 0) {
-      data['from_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
-      data['to_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
+      data.append('from_date',moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
+      data.append('to_date',moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
     }
     if (this.searchValue) {
       this.page = 1;
-      data['page'] = this.page
-      data['keyword'] = this.searchValue
+      data.append('page',this.page)
+      data.append('keyword',this.searchValue)
     }
    this.http.getTransactionList(data).subscribe((res:any)=>{
     if(res?.success){

@@ -400,7 +400,7 @@ export class HttpService {
     return this.http.get(this.url+'esrow-statement/list',data);
   }
   public getTransactionList(data){
-    return this.http.get(this.url+'transaction/list',data);
+    return this.http.get(this.url+'internal-admin/admin-global-transactions-list/',data);
   }
   public getlmsCalculationList(data){
     return this.http.get(this.url+'lms-calculation/list',data);

@@ -96,7 +96,9 @@ export class ViewLoanComponent implements OnInit {
     },
   ]
 
-
+loanDetails : any = [
+  {title:'',value:''}
+]
 
   // Collateral Data Vars
   collateralSearchValue: any
