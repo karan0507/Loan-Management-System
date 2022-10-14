@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { Data } from '@angular/router';
 import { differenceInCalendarDays } from 'date-fns';
+import {  Router } from '@angular/router';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
+import { HttpService } from 'src/app/shared/services/http.service';
 
 @Component({
   selector: 'app-pickup',
@@ -13,6 +16,9 @@ export class PickupComponent implements OnInit {
     'listLoader': false,
     'accordian': false
   }
+  // TabIndex 
+  selectedIndex = 0;
+  status:string ='All';
   isModalOpen: boolean = false
   isCheckPakage: boolean = false
   isDeletePickUp: boolean = false
@@ -66,7 +72,7 @@ export class PickupComponent implements OnInit {
   listOfCurrentPageData: readonly Data[] = [];
   setOfCheckedId = new Set<number>();
 
-  constructor() { }
+  constructor(private router: Router, private globalService:GlobalServicesService, private _http:HttpService) { }
 
   handleCancel() {
     this.isModalOpen = false
@@ -74,12 +80,22 @@ export class PickupComponent implements OnInit {
     this.isDeletePickUp = false
   }
 
+  viewDistTabs = [
+    { id: 1, name: 'All' },
+    { id: 2, name: 'In Transit' },
+    { id: 3, name: 'Pending' },
+    { id: 4, name: 'Scheduled' },
+    { id: 5, name: 'Completed' },
+    { id: 6, name: 'Cancelled' },
+
+  ]
+
   ngOnInit(): void {
     this.getPickupData()
+    
   }
 
   getPickupData(tableFilter?) {
-
   }
 
   resetFilters() {
@@ -136,6 +152,11 @@ export class PickupComponent implements OnInit {
       this.currentCustomerData = data
     }
   }
+
+  // onTabChange(tab) {
+  //   this.selectedIndex = tab?.index
+  //   this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.selectedIndex } });
+  // }
 
 }
 

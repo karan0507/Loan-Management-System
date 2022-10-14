@@ -99,9 +99,11 @@
                         <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Designation
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your Designation">
-                            <nz-input-group>
-                                <input type="text" nz-input formControlName="phone_no" placeholder="Select designation" />
-                            </nz-input-group>
+                            <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" formControlName="designation"
+                            (nzFocus)="getDesignations()" nzAllowClear nzPlaceHolder="Select your Designation">
+                            <nz-option *ngFor="let item of deisgnationList" [nzValue]="item.id" [nzLabel]="item.name">
+                            </nz-option>
+                        </nz-select>
                         </nz-form-control>
                     </nz-form-item>
                 </div>
@@ -109,7 +111,43 @@
             <nz-divider></nz-divider>
             <h5 class="font-weight-bold">KYC Details</h5>
             <div class="row">
-                <div class="col-md-6">
+
+                <section *ngIf="finalDocMaster; else noDocs">
+                    <div class="row my-3">
+                        <div *ngFor="let item of finalDocMaster" class="col-md-4 my-5">
+                            <div class="d-flex justify-space-around align-items-center">
+                                <label class="font-weight-semibold  mr-5">{{item?.document_master_name ?
+                                    item?.document_master_name + ' :' : 'Document Name' + ' :'}} <span
+                                        class="text-muted font-size-12 font-weight-normal">({{item?.document_status
+                                        ? item?.document_status :
+                                        'Status'}})</span></label>
+
+                                <div class="d-flex align-items-center mr-3">
+                                    <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document"
+                                        *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file"
+                                        (click)="_currDocumentData = item; isModalVisible = true; modalAction = 'view';">
+                                        <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a>
+                                    <a class="text-primary mr-3"  *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file"
+                                        (click)="_currDocumentData = item; _currDocumentData['customerId']=_currCustomerId; isModalVisible = true; modalAction = 'verify';"
+                                        nz-tooltip nzTooltipTitle="Verify Document">
+                                        <i nz-icon nzType="check-circle" nzTheme="outline"></i></a>
+                                    <a class="text-primary mr-3"  *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file"
+                                        (click)="_currDocumentData = item; isModalVisible = true; modalAction = 'download';"
+                                        nz-tooltip nzTooltipTitle="Download Document">
+                                        <i nz-icon nzType="download" nzTheme="outline"></i></a>
+                                    <a class="text-primary mr-3"
+                                        (click)="_currDocumentData = item;_currDocumentData['customerId']=_currCustomerId ; isModalVisible = true; modalAction = 'upload';"
+                                        nz-tooltip nzTooltipTitle="Upload Document">
+                                        <i nz-icon nzType="upload" nzTheme="outline"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <ng-template #noDocs>
+                        <label class="d-flex font-weight-semibold text-primary">No Documents Available</label>
+                    </ng-template>
+                </section>
+                <!-- <div class="col-md-6">
 
                     <nz-form-item>
                         <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Address Proof
@@ -144,9 +182,11 @@
                         </nz-form-control>
                     </nz-form-item>
 
-                </div>
+                </div> -->
             </div>
         </form>
+
+
         <!-- <div class="d-flex justify-content-md-end">
            
         </div> -->

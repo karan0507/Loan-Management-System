@@ -210,7 +210,7 @@
     <nz-modal [(nzVisible)]="isRoleModalOpen" nzClassName="titleContent" [nzTitle]="roleName" [nzClosable]="true "
         (nzOnCancel)="this.isRoleModalOpen=false" [nzFooter]="null" [nzWidth]="1000">
         <nz-card [nzLoading]="cardLoader" [nzBorderless]="true">
-            <nz-tag *ngFor="let role of roleMappings" [nzColor]="'#66A5AE33'" style="min-width: 7rem;"
+            <nz-tag *ngFor="let role of roleMappings" [nzColor]="'#66A5AE33'" style="min-width: 7rem; height: max-content;"
                         class="text-dark font-size-14 text-center">
                         {{role.display_name}}</nz-tag>
         </nz-card>

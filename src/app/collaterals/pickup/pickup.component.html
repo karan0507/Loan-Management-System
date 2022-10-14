@@ -2,162 +2,978 @@
     <button nz-button nzType="primary" [routerLink]="['schedule-pickup']" class="ml-auto  text-white">+ Schedule
         Pickup</button>
 </div> -->
-<nz-card>
-    <div class="row mb-3">
-        <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
-            <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                <input type="text" [(ngModel)]="searchValue" (keyup.enter)="getPickupData()" nz-input
-                    placeholder="Search text" />
-            </nz-input-group>
-            <ng-template #suffixIconButton>
-                <button nz-button nzType="secondary" (click)="getFormLoanData()" nzSearch><i nz-icon
-                        nzType="search"></i></button>
-            </ng-template>
-            <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
-                (click)="resetFilters()" class="ml-2">
-                <i nz-icon nzType="undo"></i>
-            </button>
-        </div>
-        <div class="col-xl-8 mb-0 d-flex justify-content-xl-end flex-wrap">
-            <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="date" [nzDisabledDate]="disabledDate" (ngModelChange)="getPickupData()"
-                [nzRanges]="customRanges"></nz-range-picker>
-            <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getPickupData()" nzAllowClear -->
-            <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
-            <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="_currPartner"
-                nzPlaceHolder="Select by Pickup Partner">
-                <nz-option *ngFor="let item of pickupPartner" [nzValue]="item.id" [nzLabel]="item.name">
-                </nz-option>
-            </nz-select>
-        </div>
-    </div>
-    <div class="totalCount">
-        <nz-table #rowSelectionTable [nzData]="pickupDataset" [nzTotal]="total_count" [nzFrontPagination]="false"
-            [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
-            (nzCurrentPageDataChange)="onCurrentPageDataChange($event)" [nzShowTotal]="botTotalCount"
-            (nzQueryParams)="pickupDataset[0] ? getPickupData($event) : null"
-            [nzLoading]="api_call_loader['listLoader']">
-            <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
-            <thead>
-                <tr>
-                    <!-- <th nzWidth="2rem"></th>
-                    <th nzWidth="3rem" [nzChecked]=" pickupDataset[0] ? checked : false"
-                        [nzIndeterminate]=" pickupDataset[0] ? indeterminate : false"
-                        (nzCheckedChange)="pickupDataset[0] ? onAllChecked($event) : false">
-                    </th> -->
-                    <th nzWidth="100px">Sr. no</th>
-                    <th>Pickup ID</th>
-                    <th>No. of Distributor</th>
-                    <th>Loans</th>
-                    <th>Branch name</th>
-                    <th>Scheduled Date / Time</th>
-                    <th>Pickup Status</th>
-                    <th>Pickup Person</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                <ng-container *ngFor="let data of pickupDataset; index as i">
-                    <tr>
-                        <!-- <td nzWidth="2rem" [nzExpand]="expandSet.has(data.id)"
-                            (nzExpandChange)="onExpandChange(data.id, $event, i)"></td>
-                        <td nzWidth="3rem" [nzChecked]="setOfCheckedId.has(data.id)" [nzDisabled]="data.disabled"
-                            (nzCheckedChange)="onItemChecked(data.id, $event)"></td> -->
-                        <td *ngIf="page == 1">{{i+1}}</td>
-                        <td *ngIf="page > 1">{{( (page-1) * globalPageSize) + (i+1)}}</td>
-                        <td> {{data?.pickup_id}} </td>
-                        <td> {{data?.no_distributor}}</td>
-                        <td>{{data?.loans ? data?.loans : '--'}}</td>
-                        <td>{{ data?.branch_name }}</td>
-                        <td>{{data?.schedule_date ? data?.schedule_date : '--'}}</td>
-                        <td>{{ data?.pickup_status ? data?.pickup_status : '--' }}</td>
-                        <td>{{ data?.pickup_person ? data?.pickup_person : '--' }}</td>
-                        <td nzRight [nzWidth]="'5rem'">
-                            <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
-                                [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown">
-                                <i nz-icon nzType="ellipsis" theme="outline"></i>
-                            </a>
-                            <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                <ul nz-menu>
-                                    <li nz-menu-item [routerLink]="['view-pickup']">
-                                        <span class="m-l-5">View</span>
-                                    </li>
-                                    <li nz-menu-item>
-                                        <span class="m-l-5">Edit</span>
-                                    </li>
-                                    <li nz-menu-item >
-                                        <span class="m-l-5">Delete</span>
-                                    </li>
-                                    <!-- <li nz-menu-item (click)="isModalOpen = true; isCheckPakage = true">
-                                        <span class="m-l-5">Check Package</span>
-                                    </li> -->
-                                </ul>
-                            </nz-dropdown-menu>
-                        </td>
-                    </tr>
-                    <tr [nzExpand]="expandSet.has(data.id)">
-                        <div class="justify-content-center">
-                            <nz-page-header class="site-page-header header_bg_dark" [nzTitle]="personalDetail">
-                            </nz-page-header>
-                            <nz-card class="mb-md-0 border"
-                                [nzLoading]="_currentId == data.id ? api_call_loader['accordian'] : null">
-                                <div class="row">
-                                    <div class="col-md-4">
-                                        <div class="d-flex flex-column">
-                                            <span class="text-muted">
-                                                Email
-                                            </span>
-                                            <div>
-                                                {{data?.expanddata?.user?.email ?
-                                                data?.user?.email : '--'}}
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="d-flex flex-column">
-                                            <span class="text-muted">
-                                                D.O.B
-                                            </span>
-                                            <div>
-                                                {{data?.expanddata?.user?.dob ?
-                                                (data?.user?.dob
-                                                | date:'dd MMM, yyyy' ): '--'}}
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <div class="d-flex flex-column">
-                                            <span class="text-muted">
-                                                Monthly Income
-                                            </span>
-                                            <div>
-                                                {{
-                                                data?.expanddata?.income_details?.results[0]?.income_range_id
-                                                ?
-                                                data?.expanddata?.income_details?.results[0]?.income_range_id?.name
-                                                : '--'}}
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </nz-card>
-                            <ng-template #personalDetail>
-                                <div class="ml-md-2">
-                                    <h6 class="mb-0"><i nz-icon class="mr-2" nzType="user" nzTheme="outline"></i>
-                                        Personal Details</h6>
-                                </div>
-                            </ng-template>
-                        </div>
-                    </tr>
-                </ng-container>
-            </tbody>
-        </nz-table>
-        <ng-template #botTotalCount>
-            <div class="font-weight-semibold">
-                <b>{{total_count}} Results Found </b>
+<nz-radio-group class="mb-2" [(ngModel)]="status">
+    <label nz-radio-button nzValue="All"><span>All</span></label>
+    <label nz-radio-button nzValue="In Transit"><span>In Transit</span></label>
+    <label nz-radio-button nzValue="Pending"><span>Pending</span></label>
+    <label nz-radio-button nzValue="Scheduled"><span>Scheduled</span></label>
+    <label nz-radio-button nzValue="Completed"><span>Completed</span></label>
+    <label nz-radio-button nzValue="Cancelled"><span>Cancelled</span></label>
+</nz-radio-group>
+
+    <section *ngIf="status=='All'">
+        <nz-card>
+            <div class="row mb-3">
+                <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
+                    <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                        <input type="text" [(ngModel)]="searchValue" (keyup.enter)="getPickupData()" nz-input
+                            placeholder="Search text" />
+                    </nz-input-group>
+                    <ng-template #suffixIconButton>
+                        <button nz-button nzType="secondary" (click)="getFormLoanData()" nzSearch><i nz-icon
+                                nzType="search"></i></button>
+                    </ng-template>
+                    <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                        (click)="resetFilters()" class="ml-2">
+                        <i nz-icon nzType="undo"></i>
+                    </button>
+                </div>
+                <div class="col-xl-8 mb-0 d-flex justify-content-xl-end flex-wrap">
+                    <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="date" [nzDisabledDate]="disabledDate" (ngModelChange)="getPickupData()"
+                        [nzRanges]="customRanges"></nz-range-picker>
+                    <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getPickupData()" nzAllowClear -->
+                    <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
+                    <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="_currPartner"
+                        nzPlaceHolder="Select by Pickup Partner">
+                        <nz-option *ngFor="let item of pickupPartner" [nzValue]="item.id" [nzLabel]="item.name">
+                        </nz-option>
+                    </nz-select>
+                </div>
             </div>
-        </ng-template>
-    </div>
-</nz-card>
+            <div class="totalCount">
+                <nz-table #rowSelectionTable [nzData]="pickupDataset" [nzTotal]="total_count" [nzFrontPagination]="false"
+                    [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
+                    (nzCurrentPageDataChange)="onCurrentPageDataChange($event)" [nzShowTotal]="botTotalCount"
+                    (nzQueryParams)="pickupDataset[0] ? getPickupData($event) : null"
+                    [nzLoading]="api_call_loader['listLoader']">
+                    <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
+                    <thead>
+                        <tr>
+                            <!-- <th nzWidth="2rem"></th>
+                            <th nzWidth="3rem" [nzChecked]=" pickupDataset[0] ? checked : false"
+                                [nzIndeterminate]=" pickupDataset[0] ? indeterminate : false"
+                                (nzCheckedChange)="pickupDataset[0] ? onAllChecked($event) : false">
+                            </th> -->
+                            <th nzWidth="100px">Sr. no</th>
+                            <th>Pickup ID</th>
+                            <th>No. of Distributor</th>
+                            <th>Loans</th>
+                            <th>Branch name</th>
+                            <th>Scheduled Date / Time</th>
+                            <th>Delivery Status</th>
+                            <th>Delivery Person</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container *ngFor="let data of pickupDataset; index as i">
+                            <tr>
+                                <!-- <td nzWidth="2rem" [nzExpand]="expandSet.has(data.id)"
+                                    (nzExpandChange)="onExpandChange(data.id, $event, i)"></td>
+                                <td nzWidth="3rem" [nzChecked]="setOfCheckedId.has(data.id)" [nzDisabled]="data.disabled"
+                                    (nzCheckedChange)="onItemChecked(data.id, $event)"></td> -->
+                                <td *ngIf="page == 1">{{i+1}}</td>
+                                <td *ngIf="page > 1">{{( (page-1) * globalPageSize) + (i+1)}}</td>
+                                <td> {{data?.pickup_id}} </td>
+                                <td> {{data?.no_distributor}}</td>
+                                <td>{{data?.loans ? data?.loans : '--'}}</td>
+                                <td>{{ data?.branch_name }}</td>
+                                <td>{{data?.schedule_date ? data?.schedule_date : '--'}}</td>
+                                <td>{{ data?.pickup_status ? data?.pickup_status : '--' }}</td>
+                                <td>{{ data?.pickup_person ? data?.pickup_person : '--' }}</td>
+                                <td nzRight [nzWidth]="'5rem'">
+                                    <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
+                                        [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown">
+                                        <i nz-icon nzType="ellipsis" theme="outline"></i>
+                                    </a>
+                                    <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                        <ul nz-menu>
+                                            <li nz-menu-item [routerLink]="['view-pickup']">
+                                                <span class="m-l-5">View</span>
+                                            </li>
+                                            <li nz-menu-item>
+                                                <span class="m-l-5">Edit</span>
+                                            </li>
+                                            <!-- <li nz-menu-item >
+                                                <span class="m-l-5">Delete</span>
+                                            </li> -->
+                                            <!-- <li nz-menu-item (click)="isModalOpen = true; isCheckPakage = true">
+                                                <span class="m-l-5">Check Package</span>
+                                            </li> -->
+                                        </ul>
+                                    </nz-dropdown-menu>
+                                </td>
+                            </tr>
+                            <tr [nzExpand]="expandSet.has(data.id)">
+                                <div class="justify-content-center">
+                                    <nz-page-header class="site-page-header header_bg_dark" [nzTitle]="personalDetail">
+                                    </nz-page-header>
+                                    <nz-card class="mb-md-0 border"
+                                        [nzLoading]="_currentId == data.id ? api_call_loader['accordian'] : null">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="d-flex flex-column">
+                                                    <span class="text-muted">
+                                                        Email
+                                                    </span>
+                                                    <div>
+                                                        {{data?.expanddata?.user?.email ?
+                                                        data?.user?.email : '--'}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="d-flex flex-column">
+                                                    <span class="text-muted">
+                                                        D.O.B
+                                                    </span>
+                                                    <div>
+                                                        {{data?.expanddata?.user?.dob ?
+                                                        (data?.user?.dob
+                                                        | date:'dd MMM, yyyy' ): '--'}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="d-flex flex-column">
+                                                    <span class="text-muted">
+                                                        Monthly Income
+                                                    </span>
+                                                    <div>
+                                                        {{
+                                                        data?.expanddata?.income_details?.results[0]?.income_range_id
+                                                        ?
+                                                        data?.expanddata?.income_details?.results[0]?.income_range_id?.name
+                                                        : '--'}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </nz-card>
+                                    <ng-template #personalDetail>
+                                        <div class="ml-md-2">
+                                            <h6 class="mb-0"><i nz-icon class="mr-2" nzType="user" nzTheme="outline"></i>
+                                                Personal Details</h6>
+                                        </div>
+                                    </ng-template>
+                                </div>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </nz-table>
+                <ng-template #botTotalCount>
+                    <div class="font-weight-semibold">
+                        <b>{{total_count}} Results Found </b>
+                    </div>
+                </ng-template>
+            </div>
+        </nz-card>
+    </section>
+    <section *ngIf="status=='In Transit'">
+        <nz-card>
+            <div class="row mb-3">
+                <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
+                    <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                        <input type="text" [(ngModel)]="searchValue" (keyup.enter)="getPickupData()" nz-input
+                            placeholder="Search text" />
+                    </nz-input-group>
+                    <ng-template #suffixIconButton>
+                        <button nz-button nzType="secondary" (click)="getFormLoanData()" nzSearch><i nz-icon
+                                nzType="search"></i></button>
+                    </ng-template>
+                    <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                        (click)="resetFilters()" class="ml-2">
+                        <i nz-icon nzType="undo"></i>
+                    </button>
+                </div>
+                <div class="col-xl-8 mb-0 d-flex justify-content-xl-end flex-wrap">
+                    <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="date" [nzDisabledDate]="disabledDate" (ngModelChange)="getPickupData()"
+                        [nzRanges]="customRanges"></nz-range-picker>
+                    <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getPickupData()" nzAllowClear -->
+                    <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
+                    <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="_currPartner"
+                        nzPlaceHolder="Select by Pickup Partner">
+                        <nz-option *ngFor="let item of pickupPartner" [nzValue]="item.id" [nzLabel]="item.name">
+                        </nz-option>
+                    </nz-select>
+                </div>
+            </div>
+            <div class="totalCount">
+                <nz-table #rowSelectionTable [nzData]="pickupDataset" [nzTotal]="total_count" [nzFrontPagination]="false"
+                    [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
+                    (nzCurrentPageDataChange)="onCurrentPageDataChange($event)" [nzShowTotal]="botTotalCount"
+                    (nzQueryParams)="pickupDataset[0] ? getPickupData($event) : null"
+                    [nzLoading]="api_call_loader['listLoader']">
+                    <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
+                    <thead>
+                        <tr>
+                            <!-- <th nzWidth="2rem"></th>
+                            <th nzWidth="3rem" [nzChecked]=" pickupDataset[0] ? checked : false"
+                                [nzIndeterminate]=" pickupDataset[0] ? indeterminate : false"
+                                (nzCheckedChange)="pickupDataset[0] ? onAllChecked($event) : false">
+                            </th> -->
+                            <th nzWidth="100px">Sr. no</th>
+                            <th>Pickup ID</th>
+                            <th>No. of Distributor</th>
+                            <th>Loans</th>
+                            <th>Branch name</th>
+                            <th>Scheduled Date / Time</th>
+                            <th>Delivery Status</th>
+                            <th>Delivery Person</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container *ngFor="let data of pickupDataset; index as i">
+                            <tr>
+                                <!-- <td nzWidth="2rem" [nzExpand]="expandSet.has(data.id)"
+                                    (nzExpandChange)="onExpandChange(data.id, $event, i)"></td>
+                                <td nzWidth="3rem" [nzChecked]="setOfCheckedId.has(data.id)" [nzDisabled]="data.disabled"
+                                    (nzCheckedChange)="onItemChecked(data.id, $event)"></td> -->
+                                <td *ngIf="page == 1">{{i+1}}</td>
+                                <td *ngIf="page > 1">{{( (page-1) * globalPageSize) + (i+1)}}</td>
+                                <td> {{data?.pickup_id}} </td>
+                                <td> {{data?.no_distributor}}</td>
+                                <td>{{data?.loans ? data?.loans : '--'}}</td>
+                                <td>{{ data?.branch_name }}</td>
+                                <td>{{data?.schedule_date ? data?.schedule_date : '--'}}</td>
+                                <td>{{ data?.pickup_status ? data?.pickup_status : '--' }}</td>
+                                <td>{{ data?.pickup_person ? data?.pickup_person : '--' }}</td>
+                                <td nzRight [nzWidth]="'5rem'">
+                                    <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
+                                        [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown">
+                                        <i nz-icon nzType="ellipsis" theme="outline"></i>
+                                    </a>
+                                    <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                        <ul nz-menu>
+                                            <li nz-menu-item [routerLink]="['view-pickup']">
+                                                <span class="m-l-5">View</span>
+                                            </li>
+                                            <li nz-menu-item>
+                                                <span class="m-l-5">Edit</span>
+                                            </li>
+                                            <!-- <li nz-menu-item >
+                                                <span class="m-l-5">Delete</span>
+                                            </li> -->
+                                            <!-- <li nz-menu-item (click)="isModalOpen = true; isCheckPakage = true">
+                                                <span class="m-l-5">Check Package</span>
+                                            </li> -->
+                                        </ul>
+                                    </nz-dropdown-menu>
+                                </td>
+                            </tr>
+                            <tr [nzExpand]="expandSet.has(data.id)">
+                                <div class="justify-content-center">
+                                    <nz-page-header class="site-page-header header_bg_dark" [nzTitle]="personalDetail">
+                                    </nz-page-header>
+                                    <nz-card class="mb-md-0 border"
+                                        [nzLoading]="_currentId == data.id ? api_call_loader['accordian'] : null">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="d-flex flex-column">
+                                                    <span class="text-muted">
+                                                        Email
+                                                    </span>
+                                                    <div>
+                                                        {{data?.expanddata?.user?.email ?
+                                                        data?.user?.email : '--'}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="d-flex flex-column">
+                                                    <span class="text-muted">
+                                                        D.O.B
+                                                    </span>
+                                                    <div>
+                                                        {{data?.expanddata?.user?.dob ?
+                                                        (data?.user?.dob
+                                                        | date:'dd MMM, yyyy' ): '--'}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="d-flex flex-column">
+                                                    <span class="text-muted">
+                                                        Monthly Income
+                                                    </span>
+                                                    <div>
+                                                        {{
+                                                        data?.expanddata?.income_details?.results[0]?.income_range_id
+                                                        ?
+                                                        data?.expanddata?.income_details?.results[0]?.income_range_id?.name
+                                                        : '--'}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </nz-card>
+                                    <ng-template #personalDetail>
+                                        <div class="ml-md-2">
+                                            <h6 class="mb-0"><i nz-icon class="mr-2" nzType="user" nzTheme="outline"></i>
+                                                Personal Details</h6>
+                                        </div>
+                                    </ng-template>
+                                </div>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </nz-table>
+                <ng-template #botTotalCount>
+                    <div class="font-weight-semibold">
+                        <b>{{total_count}} Results Found </b>
+                    </div>
+                </ng-template>
+            </div>
+        </nz-card>
+    </section>
+    <section *ngIf="status=='Pending'">
+        <nz-card>
+            <div class="row mb-3">
+                <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
+                    <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                        <input type="text" [(ngModel)]="searchValue" (keyup.enter)="getPickupData()" nz-input
+                            placeholder="Search text" />
+                    </nz-input-group>
+                    <ng-template #suffixIconButton>
+                        <button nz-button nzType="secondary" (click)="getFormLoanData()" nzSearch><i nz-icon
+                                nzType="search"></i></button>
+                    </ng-template>
+                    <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                        (click)="resetFilters()" class="ml-2">
+                        <i nz-icon nzType="undo"></i>
+                    </button>
+                </div>
+                <div class="col-xl-8 mb-0 d-flex justify-content-xl-end flex-wrap">
+                    <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="date" [nzDisabledDate]="disabledDate" (ngModelChange)="getPickupData()"
+                        [nzRanges]="customRanges"></nz-range-picker>
+                    <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getPickupData()" nzAllowClear -->
+                    <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
+                    <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="_currPartner"
+                        nzPlaceHolder="Select by Pickup Partner">
+                        <nz-option *ngFor="let item of pickupPartner" [nzValue]="item.id" [nzLabel]="item.name">
+                        </nz-option>
+                    </nz-select>
+                </div>
+            </div>
+            <div class="totalCount">
+                <nz-table #rowSelectionTable [nzData]="pickupDataset" [nzTotal]="total_count" [nzFrontPagination]="false"
+                    [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
+                    (nzCurrentPageDataChange)="onCurrentPageDataChange($event)" [nzShowTotal]="botTotalCount"
+                    (nzQueryParams)="pickupDataset[0] ? getPickupData($event) : null"
+                    [nzLoading]="api_call_loader['listLoader']">
+                    <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
+                    <thead>
+                        <tr>
+                            <!-- <th nzWidth="2rem"></th>
+                            <th nzWidth="3rem" [nzChecked]=" pickupDataset[0] ? checked : false"
+                                [nzIndeterminate]=" pickupDataset[0] ? indeterminate : false"
+                                (nzCheckedChange)="pickupDataset[0] ? onAllChecked($event) : false">
+                            </th> -->
+                            <th nzWidth="100px">Sr. no</th>
+                            <th>Pickup ID</th>
+                            <th>No. of Distributor</th>
+                            <th>Loans</th>
+                            <th>Branch name</th>
+                            <th>Scheduled Date / Time</th>
+                            <th>Delivery Status</th>
+                            <th>Delivery Person</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container *ngFor="let data of pickupDataset; index as i">
+                            <tr>
+                                <!-- <td nzWidth="2rem" [nzExpand]="expandSet.has(data.id)"
+                                    (nzExpandChange)="onExpandChange(data.id, $event, i)"></td>
+                                <td nzWidth="3rem" [nzChecked]="setOfCheckedId.has(data.id)" [nzDisabled]="data.disabled"
+                                    (nzCheckedChange)="onItemChecked(data.id, $event)"></td> -->
+                                <td *ngIf="page == 1">{{i+1}}</td>
+                                <td *ngIf="page > 1">{{( (page-1) * globalPageSize) + (i+1)}}</td>
+                                <td> {{data?.pickup_id}} </td>
+                                <td> {{data?.no_distributor}}</td>
+                                <td>{{data?.loans ? data?.loans : '--'}}</td>
+                                <td>{{ data?.branch_name }}</td>
+                                <td>{{data?.schedule_date ? data?.schedule_date : '--'}}</td>
+                                <td>{{ data?.pickup_status ? data?.pickup_status : '--' }}</td>
+                                <td>{{ data?.pickup_person ? data?.pickup_person : '--' }}</td>
+                                <td nzRight [nzWidth]="'5rem'">
+                                    <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
+                                        [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown">
+                                        <i nz-icon nzType="ellipsis" theme="outline"></i>
+                                    </a>
+                                    <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                        <ul nz-menu>
+                                            <li nz-menu-item [routerLink]="['view-pickup']">
+                                                <span class="m-l-5">View</span>
+                                            </li>
+                                            <li nz-menu-item>
+                                                <span class="m-l-5">Edit</span>
+                                            </li>
+                                            <!-- <li nz-menu-item >
+                                                <span class="m-l-5">Delete</span>
+                                            </li> -->
+                                            <!-- <li nz-menu-item (click)="isModalOpen = true; isCheckPakage = true">
+                                                <span class="m-l-5">Check Package</span>
+                                            </li> -->
+                                        </ul>
+                                    </nz-dropdown-menu>
+                                </td>
+                            </tr>
+                            <tr [nzExpand]="expandSet.has(data.id)">
+                                <div class="justify-content-center">
+                                    <nz-page-header class="site-page-header header_bg_dark" [nzTitle]="personalDetail">
+                                    </nz-page-header>
+                                    <nz-card class="mb-md-0 border"
+                                        [nzLoading]="_currentId == data.id ? api_call_loader['accordian'] : null">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="d-flex flex-column">
+                                                    <span class="text-muted">
+                                                        Email
+                                                    </span>
+                                                    <div>
+                                                        {{data?.expanddata?.user?.email ?
+                                                        data?.user?.email : '--'}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="d-flex flex-column">
+                                                    <span class="text-muted">
+                                                        D.O.B
+                                                    </span>
+                                                    <div>
+                                                        {{data?.expanddata?.user?.dob ?
+                                                        (data?.user?.dob
+                                                        | date:'dd MMM, yyyy' ): '--'}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="d-flex flex-column">
+                                                    <span class="text-muted">
+                                                        Monthly Income
+                                                    </span>
+                                                    <div>
+                                                        {{
+                                                        data?.expanddata?.income_details?.results[0]?.income_range_id
+                                                        ?
+                                                        data?.expanddata?.income_details?.results[0]?.income_range_id?.name
+                                                        : '--'}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </nz-card>
+                                    <ng-template #personalDetail>
+                                        <div class="ml-md-2">
+                                            <h6 class="mb-0"><i nz-icon class="mr-2" nzType="user" nzTheme="outline"></i>
+                                                Personal Details</h6>
+                                        </div>
+                                    </ng-template>
+                                </div>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </nz-table>
+                <ng-template #botTotalCount>
+                    <div class="font-weight-semibold">
+                        <b>{{total_count}} Results Found </b>
+                    </div>
+                </ng-template>
+            </div>
+        </nz-card>
+    </section>
+    <section *ngIf="status=='Scheduled'">
+        <nz-card>
+            <div class="row mb-3">
+                <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
+                    <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                        <input type="text" [(ngModel)]="searchValue" (keyup.enter)="getPickupData()" nz-input
+                            placeholder="Search text" />
+                    </nz-input-group>
+                    <ng-template #suffixIconButton>
+                        <button nz-button nzType="secondary" (click)="getFormLoanData()" nzSearch><i nz-icon
+                                nzType="search"></i></button>
+                    </ng-template>
+                    <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                        (click)="resetFilters()" class="ml-2">
+                        <i nz-icon nzType="undo"></i>
+                    </button>
+                </div>
+                <div class="col-xl-8 mb-0 d-flex justify-content-xl-end flex-wrap">
+                    <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="date" [nzDisabledDate]="disabledDate" (ngModelChange)="getPickupData()"
+                        [nzRanges]="customRanges"></nz-range-picker>
+                    <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getPickupData()" nzAllowClear -->
+                    <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
+                    <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="_currPartner"
+                        nzPlaceHolder="Select by Pickup Partner">
+                        <nz-option *ngFor="let item of pickupPartner" [nzValue]="item.id" [nzLabel]="item.name">
+                        </nz-option>
+                    </nz-select>
+                </div>
+            </div>
+            <div class="totalCount">
+                <nz-table #rowSelectionTable [nzData]="pickupDataset" [nzTotal]="total_count" [nzFrontPagination]="false"
+                    [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
+                    (nzCurrentPageDataChange)="onCurrentPageDataChange($event)" [nzShowTotal]="botTotalCount"
+                    (nzQueryParams)="pickupDataset[0] ? getPickupData($event) : null"
+                    [nzLoading]="api_call_loader['listLoader']">
+                    <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
+                    <thead>
+                        <tr>
+                            <!-- <th nzWidth="2rem"></th>
+                            <th nzWidth="3rem" [nzChecked]=" pickupDataset[0] ? checked : false"
+                                [nzIndeterminate]=" pickupDataset[0] ? indeterminate : false"
+                                (nzCheckedChange)="pickupDataset[0] ? onAllChecked($event) : false">
+                            </th> -->
+                            <th nzWidth="100px">Sr. no</th>
+                            <th>Pickup ID</th>
+                            <th>No. of Distributor</th>
+                            <th>Loans</th>
+                            <th>Branch name</th>
+                            <th>Scheduled Date / Time</th>
+                            <th>Delivery Status</th>
+                            <th>Delivery Person</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container *ngFor="let data of pickupDataset; index as i">
+                            <tr>
+                                <!-- <td nzWidth="2rem" [nzExpand]="expandSet.has(data.id)"
+                                    (nzExpandChange)="onExpandChange(data.id, $event, i)"></td>
+                                <td nzWidth="3rem" [nzChecked]="setOfCheckedId.has(data.id)" [nzDisabled]="data.disabled"
+                                    (nzCheckedChange)="onItemChecked(data.id, $event)"></td> -->
+                                <td *ngIf="page == 1">{{i+1}}</td>
+                                <td *ngIf="page > 1">{{( (page-1) * globalPageSize) + (i+1)}}</td>
+                                <td> {{data?.pickup_id}} </td>
+                                <td> {{data?.no_distributor}}</td>
+                                <td>{{data?.loans ? data?.loans : '--'}}</td>
+                                <td>{{ data?.branch_name }}</td>
+                                <td>{{data?.schedule_date ? data?.schedule_date : '--'}}</td>
+                                <td>{{ data?.pickup_status ? data?.pickup_status : '--' }}</td>
+                                <td>{{ data?.pickup_person ? data?.pickup_person : '--' }}</td>
+                                <td nzRight [nzWidth]="'5rem'">
+                                    <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
+                                        [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown">
+                                        <i nz-icon nzType="ellipsis" theme="outline"></i>
+                                    </a>
+                                    <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                        <ul nz-menu>
+                                            <li nz-menu-item [routerLink]="['view-pickup']">
+                                                <span class="m-l-5">View</span>
+                                            </li>
+                                            <li nz-menu-item>
+                                                <span class="m-l-5">Edit</span>
+                                            </li>
+                                            <!-- <li nz-menu-item >
+                                                <span class="m-l-5">Delete</span>
+                                            </li> -->
+                                            <!-- <li nz-menu-item (click)="isModalOpen = true; isCheckPakage = true">
+                                                <span class="m-l-5">Check Package</span>
+                                            </li> -->
+                                        </ul>
+                                    </nz-dropdown-menu>
+                                </td>
+                            </tr>
+                            <tr [nzExpand]="expandSet.has(data.id)">
+                                <div class="justify-content-center">
+                                    <nz-page-header class="site-page-header header_bg_dark" [nzTitle]="personalDetail">
+                                    </nz-page-header>
+                                    <nz-card class="mb-md-0 border"
+                                        [nzLoading]="_currentId == data.id ? api_call_loader['accordian'] : null">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="d-flex flex-column">
+                                                    <span class="text-muted">
+                                                        Email
+                                                    </span>
+                                                    <div>
+                                                        {{data?.expanddata?.user?.email ?
+                                                        data?.user?.email : '--'}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="d-flex flex-column">
+                                                    <span class="text-muted">
+                                                        D.O.B
+                                                    </span>
+                                                    <div>
+                                                        {{data?.expanddata?.user?.dob ?
+                                                        (data?.user?.dob
+                                                        | date:'dd MMM, yyyy' ): '--'}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="d-flex flex-column">
+                                                    <span class="text-muted">
+                                                        Monthly Income
+                                                    </span>
+                                                    <div>
+                                                        {{
+                                                        data?.expanddata?.income_details?.results[0]?.income_range_id
+                                                        ?
+                                                        data?.expanddata?.income_details?.results[0]?.income_range_id?.name
+                                                        : '--'}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </nz-card>
+                                    <ng-template #personalDetail>
+                                        <div class="ml-md-2">
+                                            <h6 class="mb-0"><i nz-icon class="mr-2" nzType="user" nzTheme="outline"></i>
+                                                Personal Details</h6>
+                                        </div>
+                                    </ng-template>
+                                </div>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </nz-table>
+                <ng-template #botTotalCount>
+                    <div class="font-weight-semibold">
+                        <b>{{total_count}} Results Found </b>
+                    </div>
+                </ng-template>
+            </div>
+        </nz-card>
+    </section>
+    <section *ngIf="status=='Completed'">
+        <nz-card>
+            <div class="row mb-3">
+                <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
+                    <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                        <input type="text" [(ngModel)]="searchValue" (keyup.enter)="getPickupData()" nz-input
+                            placeholder="Search text" />
+                    </nz-input-group>
+                    <ng-template #suffixIconButton>
+                        <button nz-button nzType="secondary" (click)="getFormLoanData()" nzSearch><i nz-icon
+                                nzType="search"></i></button>
+                    </ng-template>
+                    <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                        (click)="resetFilters()" class="ml-2">
+                        <i nz-icon nzType="undo"></i>
+                    </button>
+                </div>
+                <div class="col-xl-8 mb-0 d-flex justify-content-xl-end flex-wrap">
+                    <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="date" [nzDisabledDate]="disabledDate" (ngModelChange)="getPickupData()"
+                        [nzRanges]="customRanges"></nz-range-picker>
+                    <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getPickupData()" nzAllowClear -->
+                    <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
+                    <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="_currPartner"
+                        nzPlaceHolder="Select by Pickup Partner">
+                        <nz-option *ngFor="let item of pickupPartner" [nzValue]="item.id" [nzLabel]="item.name">
+                        </nz-option>
+                    </nz-select>
+                </div>
+            </div>
+            <div class="totalCount">
+                <nz-table #rowSelectionTable [nzData]="pickupDataset" [nzTotal]="total_count" [nzFrontPagination]="false"
+                    [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
+                    (nzCurrentPageDataChange)="onCurrentPageDataChange($event)" [nzShowTotal]="botTotalCount"
+                    (nzQueryParams)="pickupDataset[0] ? getPickupData($event) : null"
+                    [nzLoading]="api_call_loader['listLoader']">
+                    <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
+                    <thead>
+                        <tr>
+                            <!-- <th nzWidth="2rem"></th>
+                            <th nzWidth="3rem" [nzChecked]=" pickupDataset[0] ? checked : false"
+                                [nzIndeterminate]=" pickupDataset[0] ? indeterminate : false"
+                                (nzCheckedChange)="pickupDataset[0] ? onAllChecked($event) : false">
+                            </th> -->
+                            <th nzWidth="100px">Sr. no</th>
+                            <th>Pickup ID</th>
+                            <th>No. of Distributor</th>
+                            <th>Loans</th>
+                            <th>Branch name</th>
+                            <th>Scheduled Date / Time</th>
+                            <th>Delivery Status</th>
+                            <th>Delivery Person</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container *ngFor="let data of pickupDataset; index as i">
+                            <tr>
+                                <!-- <td nzWidth="2rem" [nzExpand]="expandSet.has(data.id)"
+                                    (nzExpandChange)="onExpandChange(data.id, $event, i)"></td>
+                                <td nzWidth="3rem" [nzChecked]="setOfCheckedId.has(data.id)" [nzDisabled]="data.disabled"
+                                    (nzCheckedChange)="onItemChecked(data.id, $event)"></td> -->
+                                <td *ngIf="page == 1">{{i+1}}</td>
+                                <td *ngIf="page > 1">{{( (page-1) * globalPageSize) + (i+1)}}</td>
+                                <td> {{data?.pickup_id}} </td>
+                                <td> {{data?.no_distributor}}</td>
+                                <td>{{data?.loans ? data?.loans : '--'}}</td>
+                                <td>{{ data?.branch_name }}</td>
+                                <td>{{data?.schedule_date ? data?.schedule_date : '--'}}</td>
+                                <td>{{ data?.pickup_status ? data?.pickup_status : '--' }}</td>
+                                <td>{{ data?.pickup_person ? data?.pickup_person : '--' }}</td>
+                                <td nzRight [nzWidth]="'5rem'">
+                                    <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
+                                        [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown">
+                                        <i nz-icon nzType="ellipsis" theme="outline"></i>
+                                    </a>
+                                    <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                        <ul nz-menu>
+                                            <li nz-menu-item [routerLink]="['view-pickup']">
+                                                <span class="m-l-5">View</span>
+                                            </li>
+                                            <li nz-menu-item>
+                                                <span class="m-l-5">Edit</span>
+                                            </li>
+                                            <!-- <li nz-menu-item >
+                                                <span class="m-l-5">Delete</span>
+                                            </li> -->
+                                            <!-- <li nz-menu-item (click)="isModalOpen = true; isCheckPakage = true">
+                                                <span class="m-l-5">Check Package</span>
+                                            </li> -->
+                                        </ul>
+                                    </nz-dropdown-menu>
+                                </td>
+                            </tr>
+                            <tr [nzExpand]="expandSet.has(data.id)">
+                                <div class="justify-content-center">
+                                    <nz-page-header class="site-page-header header_bg_dark" [nzTitle]="personalDetail">
+                                    </nz-page-header>
+                                    <nz-card class="mb-md-0 border"
+                                        [nzLoading]="_currentId == data.id ? api_call_loader['accordian'] : null">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="d-flex flex-column">
+                                                    <span class="text-muted">
+                                                        Email
+                                                    </span>
+                                                    <div>
+                                                        {{data?.expanddata?.user?.email ?
+                                                        data?.user?.email : '--'}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="d-flex flex-column">
+                                                    <span class="text-muted">
+                                                        D.O.B
+                                                    </span>
+                                                    <div>
+                                                        {{data?.expanddata?.user?.dob ?
+                                                        (data?.user?.dob
+                                                        | date:'dd MMM, yyyy' ): '--'}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="d-flex flex-column">
+                                                    <span class="text-muted">
+                                                        Monthly Income
+                                                    </span>
+                                                    <div>
+                                                        {{
+                                                        data?.expanddata?.income_details?.results[0]?.income_range_id
+                                                        ?
+                                                        data?.expanddata?.income_details?.results[0]?.income_range_id?.name
+                                                        : '--'}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </nz-card>
+                                    <ng-template #personalDetail>
+                                        <div class="ml-md-2">
+                                            <h6 class="mb-0"><i nz-icon class="mr-2" nzType="user" nzTheme="outline"></i>
+                                                Personal Details</h6>
+                                        </div>
+                                    </ng-template>
+                                </div>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </nz-table>
+                <ng-template #botTotalCount>
+                    <div class="font-weight-semibold">
+                        <b>{{total_count}} Results Found </b>
+                    </div>
+                </ng-template>
+            </div>
+        </nz-card>
+    </section>
+    <section *ngIf="status=='Cancelled'">
+        <nz-card>
+            <div class="row mb-3">
+                <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
+                    <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                        <input type="text" [(ngModel)]="searchValue" (keyup.enter)="getPickupData()" nz-input
+                            placeholder="Search text" />
+                    </nz-input-group>
+                    <ng-template #suffixIconButton>
+                        <button nz-button nzType="secondary" (click)="getFormLoanData()" nzSearch><i nz-icon
+                                nzType="search"></i></button>
+                    </ng-template>
+                    <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                        (click)="resetFilters()" class="ml-2">
+                        <i nz-icon nzType="undo"></i>
+                    </button>
+                </div>
+                <div class="col-xl-8 mb-0 d-flex justify-content-xl-end flex-wrap">
+                    <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="date" [nzDisabledDate]="disabledDate" (ngModelChange)="getPickupData()"
+                        [nzRanges]="customRanges"></nz-range-picker>
+                    <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getPickupData()" nzAllowClear -->
+                    <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
+                    <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="_currPartner"
+                        nzPlaceHolder="Select by Pickup Partner">
+                        <nz-option *ngFor="let item of pickupPartner" [nzValue]="item.id" [nzLabel]="item.name">
+                        </nz-option>
+                    </nz-select>
+                </div>
+            </div>
+            <div class="totalCount">
+                <nz-table #rowSelectionTable [nzData]="pickupDataset" [nzTotal]="total_count" [nzFrontPagination]="false"
+                    [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
+                    (nzCurrentPageDataChange)="onCurrentPageDataChange($event)" [nzShowTotal]="botTotalCount"
+                    (nzQueryParams)="pickupDataset[0] ? getPickupData($event) : null"
+                    [nzLoading]="api_call_loader['listLoader']">
+                    <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
+                    <thead>
+                        <tr>
+                            <!-- <th nzWidth="2rem"></th>
+                            <th nzWidth="3rem" [nzChecked]=" pickupDataset[0] ? checked : false"
+                                [nzIndeterminate]=" pickupDataset[0] ? indeterminate : false"
+                                (nzCheckedChange)="pickupDataset[0] ? onAllChecked($event) : false">
+                            </th> -->
+                            <th nzWidth="100px">Sr. no</th>
+                            <th>Pickup ID</th>
+                            <th>No. of Distributor</th>
+                            <th>Loans</th>
+                            <th>Branch name</th>
+                            <th>Scheduled Date / Time</th>
+                            <th>Delivery Status</th>
+                            <th>Delivery Person</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container *ngFor="let data of pickupDataset; index as i">
+                            <tr>
+                                <!-- <td nzWidth="2rem" [nzExpand]="expandSet.has(data.id)"
+                                    (nzExpandChange)="onExpandChange(data.id, $event, i)"></td>
+                                <td nzWidth="3rem" [nzChecked]="setOfCheckedId.has(data.id)" [nzDisabled]="data.disabled"
+                                    (nzCheckedChange)="onItemChecked(data.id, $event)"></td> -->
+                                <td *ngIf="page == 1">{{i+1}}</td>
+                                <td *ngIf="page > 1">{{( (page-1) * globalPageSize) + (i+1)}}</td>
+                                <td> {{data?.pickup_id}} </td>
+                                <td> {{data?.no_distributor}}</td>
+                                <td>{{data?.loans ? data?.loans : '--'}}</td>
+                                <td>{{ data?.branch_name }}</td>
+                                <td>{{data?.schedule_date ? data?.schedule_date : '--'}}</td>
+                                <td>{{ data?.pickup_status ? data?.pickup_status : '--' }}</td>
+                                <td>{{ data?.pickup_person ? data?.pickup_person : '--' }}</td>
+                                <td nzRight [nzWidth]="'5rem'">
+                                    <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
+                                        [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown">
+                                        <i nz-icon nzType="ellipsis" theme="outline"></i>
+                                    </a>
+                                    <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                        <ul nz-menu>
+                                            <li nz-menu-item [routerLink]="['view-pickup']">
+                                                <span class="m-l-5">View</span>
+                                            </li>
+                                            <li nz-menu-item>
+                                                <span class="m-l-5">Edit</span>
+                                            </li>
+                                            <!-- <li nz-menu-item >
+                                                <span class="m-l-5">Delete</span>
+                                            </li> -->
+                                            <!-- <li nz-menu-item (click)="isModalOpen = true; isCheckPakage = true">
+                                                <span class="m-l-5">Check Package</span>
+                                            </li> -->
+                                        </ul>
+                                    </nz-dropdown-menu>
+                                </td>
+                            </tr>
+                            <tr [nzExpand]="expandSet.has(data.id)">
+                                <div class="justify-content-center">
+                                    <nz-page-header class="site-page-header header_bg_dark" [nzTitle]="personalDetail">
+                                    </nz-page-header>
+                                    <nz-card class="mb-md-0 border"
+                                        [nzLoading]="_currentId == data.id ? api_call_loader['accordian'] : null">
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <div class="d-flex flex-column">
+                                                    <span class="text-muted">
+                                                        Email
+                                                    </span>
+                                                    <div>
+                                                        {{data?.expanddata?.user?.email ?
+                                                        data?.user?.email : '--'}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="d-flex flex-column">
+                                                    <span class="text-muted">
+                                                        D.O.B
+                                                    </span>
+                                                    <div>
+                                                        {{data?.expanddata?.user?.dob ?
+                                                        (data?.user?.dob
+                                                        | date:'dd MMM, yyyy' ): '--'}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <div class="d-flex flex-column">
+                                                    <span class="text-muted">
+                                                        Monthly Income
+                                                    </span>
+                                                    <div>
+                                                        {{
+                                                        data?.expanddata?.income_details?.results[0]?.income_range_id
+                                                        ?
+                                                        data?.expanddata?.income_details?.results[0]?.income_range_id?.name
+                                                        : '--'}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </nz-card>
+                                    <ng-template #personalDetail>
+                                        <div class="ml-md-2">
+                                            <h6 class="mb-0"><i nz-icon class="mr-2" nzType="user" nzTheme="outline"></i>
+                                                Personal Details</h6>
+                                        </div>
+                                    </ng-template>
+                                </div>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </nz-table>
+                <ng-template #botTotalCount>
+                    <div class="font-weight-semibold">
+                        <b>{{total_count}} Results Found </b>
+                    </div>
+                </ng-template>
+            </div>
+        </nz-card>
+    </section>
+
+
+<!-- <nz-tabset [(nzSelectedIndex)]="selectedIndex" (nzSelectChange)="onTabChange($event)">
+    <nz-tab nzTitle="All" *ngFor="let tab of viewDistTabs" [nzTitle]="tab?.name">
+        
+        <section *ngIf="tab?.name == 'In Transit'"></section>
+        <section *ngIf="tab?.name == 'Pending'"></section>
+        <section *ngIf="tab?.name == 'Scheduled'"></section>
+        <section *ngIf="tab?.name == 'Completed'"></section>
+        <section *ngIf="tab?.name == 'Cancelled'"></section>
+    </nz-tab>
+</nz-tabset> -->
+ 
+  
+
 
 <section>
     <nz-modal [(nzVisible)]="isModalOpen"  [nzWidth]="isCheckPakage ? '1000px' : '600px'" [nzTitle]="null" [nzFooter]="null">
