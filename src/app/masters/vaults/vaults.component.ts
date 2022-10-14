@@ -58,14 +58,15 @@ customRanges = {
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
-    this.getVaultsList()
+    // this.getVaultsList()
 
     this.global.globalBranchData.subscribe((res: any) => {
       if (res) {
+        console.log('res', res)
         this.globalBranchData = res;
         this.getVaultsList();
       }
-      if(res == 0 || res == ''){
+      else if(res == 0 || res == ''){
         this.globalBranchData = null
         this.getVaultsList();
       }
@@ -96,17 +97,16 @@ customRanges = {
     if (this.dateFilterValues && (this.dateFilterValues[0])) {
       let start_date = this.formatDate(this.dateFilterValues[0]);
       let end_date = this.formatDate(this.dateFilterValues[1]);
-      data['page'] = 1
       data['start_date'] = start_date;
       data['end_date'] = end_date;
     }
 
     if (this.status) {
-      data['page'] = 1
+      data['page'] = 1;
       data['status_id'] = this.status;
     }
     if (this.lenderId) {
-      data['page'] = 1
+      data['page'] = 1;
       data['lender'] = this.lenderId;
     }
 

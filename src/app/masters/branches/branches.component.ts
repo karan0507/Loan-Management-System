@@ -78,13 +78,12 @@ export class BranchesComponent implements OnInit {
     if (this.dateFilterValues && (this.dateFilterValues[0])) {
       let start_date = this.formatDate(this.dateFilterValues[0]);
       let end_date = this.formatDate(this.dateFilterValues[1]);
-      data['page'] = 1
       data['start_date'] = start_date;
       data['end_date'] = end_date;
     }
 
     if (this.status) {
-      data['page'] = 1
+      data['page'] = 1;
       data['status_id'] = this.status;
     }
 

@@ -63,7 +63,7 @@ export class AmountReceivedComponent implements OnInit {
         this.api_call_loader['amount'] = false;
         this.message.error(res?.message);
       }
-    })
+    }, err=> this.isOkLoading = false)
   }
 
   

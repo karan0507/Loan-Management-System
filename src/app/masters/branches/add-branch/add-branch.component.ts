@@ -64,7 +64,7 @@ export class AddBranchComponent implements OnInit {
         this.message.error(res?.message);
         this.isOkLoading = false;
       }
-    });
+    }, err=> this.isOkLoading = false);
   }
 
   onCancel(e: MouseEvent): void {
@@ -146,10 +146,6 @@ export class AddBranchComponent implements OnInit {
   fileToUpload: File = null;
 
   onFileSelect(files: FileList) {
-    if(!(files[0].type=='xlsx' || files[0].type == 'csv')){
-      this.message.error('Please upload XLSX or CSV file!');
-      return;
-    }
     const verifyloader = this.message.loading('Uploading File..', { nzDuration: 0 }).messageId;
     this.fileToUpload = files.item(0);
     const formData: FormData = new FormData();
@@ -165,11 +161,13 @@ export class AddBranchComponent implements OnInit {
             this.message.remove(verifyloader);
             this.message.error(res?.message);
           }
-        })
+        }, err=> this.message.remove(verifyloader))
       } else {
         this.message.remove(verifyloader);
         this.message.error(res?.message);
       }
+    }, err=>{
+      this.message.remove(verifyloader);
     })
   }
 

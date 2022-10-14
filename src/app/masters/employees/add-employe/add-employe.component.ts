@@ -60,8 +60,8 @@ export class AddEmployeComponent implements OnInit {
     formData.append('designation', this.addEmployeeForm.get('designation').value);
     formData.append('reporting_manager', this.addEmployeeForm.get('reportingManager').value);
     formData.append('role', this.addEmployeeForm.get('role').value);
-    // let branch:any[]=[this.addEmployeeForm.get('branch').value];
-    formData.append('branches_assigned',JSON.stringify(this.addEmployeeForm.get('branch').value));
+    let branch:any[]=[this.addEmployeeForm.get('branch').value];
+    formData.append('branches_assigned',JSON.stringify(branch));
     // formData.append('is_active', this.addEmployeeForm.get('status').value == "Active" ? 'active' : 'inactive');
     if (!this.isEditMode) {
       formData.append('password', this.addEmployeeForm.get('password').value);
@@ -78,13 +78,9 @@ export class AddEmployeComponent implements OnInit {
       } else {
         this.message.error(res?.message);
       }
-    });
+    }, err=> this.isOkLoading = false);
   }
 
-  onBranchChange(ids) {
-    console.log(ids);
-
-  }
 
   handleCancel(e: MouseEvent): void {
     console.log(this.addEmployeeForm.value);
