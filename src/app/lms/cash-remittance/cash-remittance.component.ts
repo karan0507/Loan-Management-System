@@ -125,5 +125,24 @@ constructor(private http: HttpService, private message: NzMessageService, public
 
 //////MODAl-approve///
 approveModal:boolean=false;
+rejectModal:boolean=false;
+loansModal:boolean=false;
+remarksModal:boolean = false;
+remarks="lorem ipsum dollar emit tret hloren hio lorem "
+loanData=[
+  {"loan_id" : "L-00021",
+   "amount" : "20000"
+},
+{
+  "loan_id" : "L-00031",
+    "amount" : "30000"
+}
+]
+handleCancel(){
+  this.approveModal=false;
+  this.rejectModal=false;
+  this.loansModal=false;
+  this.remarksModal=false;
+}
 
 }
