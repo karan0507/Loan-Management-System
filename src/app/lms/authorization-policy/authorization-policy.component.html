@@ -8,11 +8,12 @@
         </div>
     </ng-template>
 </nz-page-header>
+
 <nz-card class="bg-light-gray mb-0">
     <div class="d-flex justify-content-between">
-        <h6 class="my-2">Maximum Auto Approved Loan Amount</h6>
+        <h6 class="my-2">{{loanAmount.text}}</h6>
         <div class="d-flex">
-            <h6 class="my-2">₹ {{global.amountFromatterFinction(200000)}}</h6>
+            <h6 class="my-2">₹ {{global.amountFromatterFinction(loanAmount.value)}}</h6>
             <a class="text-dark font-size-20 ms-4" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
                 [nzPlacement]="'bottomRight'" [nzDropdownMenu]="editDropDown1">
                 <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
@@ -30,10 +31,10 @@
 </nz-card>
 <nz-card class="bg-light-gray">
     <div class="d-flex justify-content-between">
-        <h6 class="my-2">Maximum number of loans per Customer</h6>
+        <h6 class="my-2">{{NumOfLoanPerCustomer.text}}</h6>
 
         <div class="d-flex">
-            <h6 class="my-2">6</h6>
+            <h6 class="my-2">{{NumOfLoanPerCustomer.value}}</h6>
             <a class="text-dark font-size-20 ms-4" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
                 [nzPlacement]="'bottomRight'" [nzDropdownMenu]="editDropDown2">
                 <i nz-icon nzType="ellipsis" nzTheme="outline"></i>

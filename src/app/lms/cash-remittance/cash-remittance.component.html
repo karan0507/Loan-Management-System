@@ -53,8 +53,8 @@
                         <!-- <td  nzWidth="5rem"  >1</td> -->
                         <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                        <td>{{data.distributor}}</td>
-                        <td>₹{{data.amount}}</td>
+                        <td>{{data?.distributor_firm?.firm_name ? data?.distributor_firm?.firm_name : '-'}}</td>
+                        <td>₹{{data?.total_amount ? data?.total_amount : '-'}}</td>
                         <td>{{data.date_time}}</td>
                         <td>{{data.transaction_id}}</td>
                         <td><a style="color: #5e8bf6;" (click)="loansModal=true">{{data.no_of_loans}}</a></td>

@@ -412,14 +412,25 @@ export class HttpService {
   }
   
   public getCashRemittanceList(data){
-    return this.http.get(this.url+'cash-remittance/list',data);
+    return this.http.post(this.url+'internal-admin/admin-remittance-list/',data);
   }
   public getViewCashRemittanceList(data){
-   return this.http.get(this.url+"cash-remittance/view-cash-remittance/list");
+   return this.http.get(this.url+"internal-admin/admin-remittance-detail/",data);
   }
-
+  public cashRemittanceApprove(data){
+    return this.http.post(this.url+"internal-admin/admin-remittance-approve/",data);
+  }
+  public cashRemittanceReject(data){
+    return this.http.post(this.url+"internal-admin/admin-remittance-reject/",data);
+  }
   public getPickUpList(data){
     return this.http.get(this.url+'',data);
+  }
+  public getAuthorizationPolicy(){
+    return this.http.get(this.url+"internal-admin/admin-authorization-policy-get");
+  }
+  public updateAuthorizationPolicyForLoan(data){
+    return this.http.post(this.url+"internal-admin/admin-authorization-policy-update/",data)
   }
  
 }
