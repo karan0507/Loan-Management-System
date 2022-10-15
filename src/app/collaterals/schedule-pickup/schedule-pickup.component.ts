@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Data } from '@angular/router';
+import { HttpService } from 'src/app/shared/services/http.service';
+import { NzMessageService } from 'ng-zorro-antd/message';
+
 
 @Component({
   selector: 'app-schedule-pickup',
@@ -9,25 +12,47 @@ import { Data } from '@angular/router';
 })
 export class SchedulePickupComponent implements OnInit {
   scheduclePickUpForm: FormGroup
-  scheduleList: any = []
+  scheduleList: any[] = [];
+  distributorFilter:any;
+  branchList: any = [];
+
+  distributorList:any[] = [
+    {label: 'andheri', value: 'RS'},
+    {label: 'goregaon', value: 'GS'}
+  ];
+
+
   api_call_loader = {
     'listLoader': false
   }
+  // 
+
   // Checked:
   checked: boolean = false;
   indeterminate: boolean = false;
   listOfCurrentPageData: readonly Data[] = [];
   setOfCheckedId = new Set<number>();
-  constructor(private fb: FormBuilder) { }
+  constructor(private fb: FormBuilder,private http: HttpService,private message: NzMessageService) { }
 
   ngOnInit(): void {
     this.scheduclePickUpForm = this.fb.group({
-      branch: [null, [Validators.required]],
-      pick_up_agent: [null,[Validators.required]],
-      date: [null,[Validators.required]],
-      time: [null,[Validators.required]],
-      distributor: [null,[Validators.required]],
+      branchid:['',Validators.required],
+      branch: ['', [Validators.required]],
+      pick_up_agent: ['',[Validators.required]],
+      date: ['',[Validators.required]],
+      starttime: ['',[Validators.required]],
+      endtime: ['',[Validators.required]],
     })
+
+  
+  }
+  getCollatralsList(tableFilter?) {
+    this.api_call_loader['listLoader'] = true
+    let data = {}
+    if(this.distributorFilter){
+      data['distributor_firm']=this.distributorFilter;
+    }
+    this.api_call_loader['listLoader'] = true;
   }
 
   // Table Dropdowns functions
@@ -73,9 +98,38 @@ export class SchedulePickupComponent implements OnInit {
     this.indeterminate = listOfEnabledData.some(({ id }) => this.setOfCheckedId.has(id)) && !this.checked;
   }
 
-  saveDetails(){
-    console.log(this.scheduclePickUpForm.value);
-    
-  }
+    // get distributors
+    distributors:any[];
+    getDistributors(){
+      this.http.getDistributorsList().subscribe((res:any)=>{
+        if (res?.success) {
+          this.distributors = res?.data?.results;
+        } else {
+          this.message.error(res?.message);
+        }
+      })
+    }
 
+    getBranches() {
+      this.http.getBranchList().subscribe((res: any) => {
+        if (res?.success) {
+          this.branchList = res?.data?.results;
+          
+          
+        } else {
+          this.message.error(res?.message);
+        }
+      })
+    }
+
+  saveDetails(){
+    //find branch name from branch list in getbranches api
+    let mybranchName =  this.branchList.find(item => item.id == this.scheduclePickUpForm.value.branch)
+    this.scheduleList.push({...this.scheduclePickUpForm.value, branchName: mybranchName.branch_name});
+    console.log(this.scheduleList);
+    
+     
+
+  }
+ 
 }

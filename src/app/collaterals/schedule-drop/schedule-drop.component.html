@@ -1,23 +1,33 @@
 <nz-card>
     <form nz-form [formGroup]="scheduclePickUpForm" [nzLayout]="'horizontal'">
-        <h5 >Pickup</h5>
+        <h5 >Select Drop Details :</h5>
         <div class="row">
             <nz-form-item class="col-lg-4 text-left">
-               <nz-form-label class="col-md-4" nzRequired >Branch</nz-form-label>
+                <nz-form-label class="col-md-4" nzRequired >Branch ID</nz-form-label>
+                 <nz-form-control class="col-md-8" nzErrorTip="Please select branch">
+                     <nz-select formControlName="branchid" nzPlaceHolder="Select Branch ID">
+                         <nz-option nzValue="Andheri" nzLabel="andheri"></nz-option>
+                         <nz-option nzValue="Goregaon" nzLabel="goregaon"></nz-option>
+                     </nz-select>
+                 </nz-form-control>
+             </nz-form-item>
+            <nz-form-item class="col-lg-4 text-left">
+               <nz-form-label class="col-md-4" nzRequired >Branch Name</nz-form-label>
                 <nz-form-control class="col-md-8" nzErrorTip="Please select branch">
-                    <nz-select formControlName="branch" nzPlaceHolder="Select Branch">
-                        <nz-option nzValue="Andheri" nzLabel="andheri"></nz-option>
-                        <nz-option nzValue="Goregaon" nzLabel="goregaon"></nz-option>
+                    <nz-select formControlName="branch" (nzFocus)="getBranches()" class="w-100"
+                        nzPlaceHolder="Select Branch">
+                        <nz-option *ngFor="let option of branchList;" [nzLabel]="option.branch_name"
+                            [nzValue]="option.id">
+                        </nz-option>
                     </nz-select>
                 </nz-form-control>
             </nz-form-item>
-
             <nz-form-item class="col-lg-4">
-                <nz-form-label class="col-md-4"  nzRequired >Pickup Agent</nz-form-label>
+                <nz-form-label class="col-md-4"  nzRequired >Delivery Partner</nz-form-label>
                 <nz-form-control  class="col-md-8" nzErrorTip="Please select delivery dgent">
-                    <nz-select formControlName="pick_up_agent" nzPlaceHolder="Select delivery agent">
-                        <nz-option nzValue="RS" nzLabel="rs"></nz-option>
-                        <nz-option nzValue="SP" nzLabel="sp"></nz-option>
+                    <nz-select formControlName="pick_up_agent" nzPlaceHolder="Select Delivery Partner">
+                        <nz-option nzValue="RS" nzLabel="Ahmed"></nz-option>
+                        <nz-option nzValue="SP" nzLabel="raj"></nz-option>
                     </nz-select>
                 </nz-form-control>
             </nz-form-item>
@@ -30,26 +40,23 @@
             </nz-form-item>
 
             <nz-form-item class="col-lg-4">
-                <nz-form-label class="col-md-4" nzRequired >Time</nz-form-label>
+                <nz-form-label class="col-md-4" nzRequired >Start Time</nz-form-label>
                 <nz-form-control  class="col-md-8" nzErrorTip="Please select branch properly">
-                    <nz-time-picker formControlName="time" class="w-100"></nz-time-picker>
+                    <nz-time-picker formControlName="starttime" class="w-100"></nz-time-picker>
                 </nz-form-control>
             </nz-form-item>
-
             <nz-form-item class="col-lg-4">
-                <nz-form-label  class="col-md-4" nzRequired >Distributor</nz-form-label>
-                <nz-form-control  class="col-md-8" nzErrorTip="Please select branch">
-                    <nz-select formControlName="distributor" nzPlaceHolder="Select Branch">
-                        <nz-option nzValue="RS" nzLabel="andheri"></nz-option>
-                        <nz-option nzValue="GS" nzLabel="goregaon"></nz-option>
-                    </nz-select>
+                <nz-form-label class="col-md-4" nzRequired >End Time (Approx)</nz-form-label>
+                <nz-form-control  class="col-md-8" nzErrorTip="Please select e properly">
+                    <nz-time-picker formControlName="endtime" class="w-100"></nz-time-picker>
                 </nz-form-control>
             </nz-form-item>
         </div>
     </form>
 </nz-card>
 
-<nz-card *ngIf="scheduleList[0] ? true : false">
+<!-- <nz-card *ngIf="scheduleList[0] ? true : false"> -->
+<nz-card>
     <div class="accordianLoanApp">
         <nz-table #rowSelectionTable [nzData]="scheduleList" [nzFrontPagination]="false"
         (nzCurrentPageDataChange)="onCurrentPageDataChange($event)" [nzLoading]="api_call_loader['listLoader']">
@@ -61,7 +68,7 @@
                         (nzCheckedChange)="scheduleList[0] ? onAllChecked($event) : false">
                     </th>
                     <th nzWidth="100px">#</th>
-                    <th>Firm Name</th>
+                    <th>Distributor</th>
                     <th>Location</th>
                     <th>Loan ID</th>
                     <th>Customer Name</th>
@@ -78,7 +85,7 @@
                         <!-- <td nzWidth="2rem" [nzExpand]="expandSet.has(data.id)"
                             (nzExpandChange)="onExpandChange(data.id, $event, i)"></td> -->
                         <td>{{ data?.firm_name }}</td>
-                        <td> {{data?.location}} </td>
+                        <td> {{data.branchName}} </td>
                         <td> {{data?.loan_id}}
                             <!-- <div class="d-flex flex-column">
                                 <div>{{ data?.created_at | date:'shortDate' }}</div>
