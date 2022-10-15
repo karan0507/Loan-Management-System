@@ -453,7 +453,9 @@
     </nz-tabset>
     <ng-template #extraTemplate>
         <div class="d-flex py-2 align-items-center">
-            <h5 class="me-3">Loan Status - <span class="text-gray">Approved</span></h5>
+            <label class="font-size-14 align-self-center text-muted mr-5 me-3"> Status - 
+                <span class="text-dark mr-3">{{'Approved'}}</span>
+                <img src="../../../../assets/images/icons/Vectoractive.svg"></label>
                 <button [nzTrigger]="'click'" class="text-muted" [nzClickHide]="false" nz-button nz-dropdown
                     [nzDropdownMenu]="editMenu">
                     Select Actions

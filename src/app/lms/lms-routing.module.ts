@@ -247,8 +247,7 @@ const routes: Routes = [
           
          
         ]
-      },
-
+      }
 
 
     ]

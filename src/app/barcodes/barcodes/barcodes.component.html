@@ -1,6 +1,6 @@
 <section>
     <div class="d-flex justify-content-end mb-3">
-        <button nz-button nzType="primary" (click)="openModal()">+ Generate Barcode</button>
+        <button nz-button nzType="primary" (click)="openModal(false)">+ Generate Barcode</button>
     </div>
     <nz-card>
         <div class="row mb-3">
@@ -71,6 +71,9 @@
                                         <li nz-menu-item >
                                             <span class="m-l-5">Download Excel</span>
                                         </li>
+                                        <li nz-menu-item (click)="openModal(true, item?.id)">
+                                            <span class="m-l-5">Status change</span>
+                                        </li>
                                         <li nz-menu-item >
                                             <span class="m-l-5">Print</span>
                                         </li>
@@ -97,9 +100,9 @@
 
     <ng-template #modalContent>
         <!-- loan amount form  -->
-        <form nz-form [formGroup]="barcodeRegisForm">
+        <form nz-form [formGroup]="barcodeRegisForm" *ngIf="!isStatusModal">
             <nz-form-item>
-                <nz-form-label [nzSpan]="24" class=" text-left">Select Firm</nz-form-label>
+                <nz-form-label [nzSpan]="9" class=" text-left">Select Firm</nz-form-label>
                 <nz-form-control [nzSpan]="14"  [nzErrorTip]="firmErrorTpl">
                     <nz-select formControlName="firm" nzPlaceHolder="Please Select Designation"  (nzFocus)="getDistributors()">
                       <nz-option *ngFor="let distributor of distributors" [nzValue]="distributor.id"
@@ -111,8 +114,8 @@
                   </nz-form-control>
             </nz-form-item>
             <nz-form-item>
-                <nz-form-label [nzSpan]="24" class=" text-left">Number of Barcodes</nz-form-label>
-                <nz-form-control [nzSpan]="24" [nzErrorTip]="amountErrorTpl">
+                <nz-form-label [nzSpan]="9" class=" text-left">Number of Barcodes</nz-form-label>
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
                     <input type="text" nz-input formControlName="noOfBarcodes" placeholder="Type New Value" />
                     <ng-template #amountErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input number of Barcodes!</ng-container>
@@ -120,10 +123,34 @@
                 </nz-form-control>
             </nz-form-item>
         </form>
+
+        <!-- status change form  -->
+        <form nz-form [formGroup]="statusChangeForm" *ngIf="isStatusModal">
+            <nz-form-item>
+                <nz-form-label [nzSpan]="9" class=" text-left">Select Status</nz-form-label>
+                <nz-form-control [nzSpan]="14"  [nzErrorTip]="statusErrorTpl">
+                    <nz-select formControlName="status" nzPlaceHolder="Please Select Status"  (nzFocus)="global.getStatus('for_barcode')">
+                        <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id"></nz-option>
+                    </nz-select>
+                    <ng-template #statusErrorTpl let-control>
+                      <ng-container *ngIf="control.hasError('required')">Please select status!</ng-container>
+                    </ng-template>
+                  </nz-form-control>
+            </nz-form-item>
+            <nz-form-item>
+                <nz-form-label [nzSpan]="9" class=" text-left">Remark</nz-form-label>
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="remarkErrorTpl">
+                    <textarea type="text" nz-input formControlName="remark" placeholder="Remarks" cols="10" rows="5"></textarea>
+                    <ng-template #remarkErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please input remark!</ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+        </form>
     </ng-template>
     <ng-template #modalFooter>
         <button nz-button nzType="default" (click)="handlecancel()">Cancel</button>
-        <button nz-button [disabled]="!barcodeRegisForm.valid" nzType="primary" (click)="onSubmit()"
+        <button nz-button [disabled]="isStatusModal? !statusChangeForm.valid: !barcodeRegisForm.valid" nzType="primary" (click)="onSubmit()"
             [nzLoading]="this.api_call_loader['button']">Generate</button>
     </ng-template>
 
