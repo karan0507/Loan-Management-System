@@ -153,35 +153,52 @@ Today: [new Date(), new Date()],
 
   //modal
   isVisibleImages = false;
-  isVisibleInvoice = false;
+  // isVisibleInvoice = false;
   // showModal(): void {
   //   this.isVisible = true;
   // }
   imageArray =[];
   blockImage:any;
+  expandedImage : string="";
   invoiceArray =[];
+  insideModal:any;
+  title:any;
    
   showModalInvoice(id) : void{
-    this.isVisibleInvoice=true;
+    // this.isVisibleInvoice=true;
+    this.title="Invoice";
+    this.insideModal=false;
+    this.isVisibleImages=true;
     this.fetchAdminCollateralInvoice(id);
   }
 
   showModalPhoto(id): void {
+    this.title="Images";
+    this.insideModal=true;
     this.isVisibleImages=true;
     this.fetchAdminCollateralPhotos(id);// this.isVisible = true;
     
   }
-
-  closeModalImage(data){
+  onChangeImage(s){
+    this.expandedImage = s;
+    this.blockImage="";
+   }
+  closeModal(){
+    this.insideModal=null;
     this.isVisibleImages=false;
     this.imageArray=[];
     this.blockImage="";
-  }
-  closeModalInvoice(data){
-    this.isVisibleInvoice=false;
+    this.expandedImage="";
+    // this.isVisibleInvoice=false;
     this.invoiceArray=[];
     
+    
   }
+  // closeModalInvoice(data){
+  //   this.isVisibleInvoice=false;
+  //   this.invoiceArray=[];
+    
+  // }
 
   /// fetch admin photos
   fetchAdminCollateralPhotos(id){
@@ -217,6 +234,11 @@ Today: [new Date(), new Date()],
        this.invoiceArray = res?.data;
       }
     } else{
+      this.invoiceArray=[
+        '../../../assets/images/others/Rectangle 3501.png',
+        '../../../assets/images/others/Rectangle 3502.png',
+        
+      ]
       this.message.error(res.message);
     }
   }
