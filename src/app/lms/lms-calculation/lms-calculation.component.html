@@ -31,31 +31,34 @@
             (nzQueryParams)="tableData[0] ? lmsCalculationList($event) : ''">
             <thead>
                 <tr>
-                    <th nzWidth="5rem">Sr no.</th>
-                    <th>Loan ID</th>
-                    <th>Name</th>
-                    <th>Mobile</th>
-                    <th>Email</th>
-                    <th>compounding</th>
-                    <th>principal Amount</th>
-                    <th>Interest</th>
-                    <th>Outstanding Amount</th>
-                    <th>Payout</th>
-                    <th>rate</th>
-                    <th>Payout amount</th>
-                    <th>Interest amount</th>
-                    <th>Cumulative Amount</th>
-                    <th>Repayment Amount</th>
-                    <th>Days</th>
-                    <th>status</th>
-                    <th>Date</th>
-                    <th>Convenience Fee</th>
-                    <th>Bank Transfer Fee</th>
-                    <th>Processing Fee</th>
-                    <th>Collateral Handeling Charges</th>
+                    <th  [rowSpan]="2" nzWidth="5rem">Sr no.</th>
+                    <th [rowSpan]="2" >Loan ID</th>
+                    <th [rowSpan]="2" >Name</th>
+                    <th [rowSpan]="2" >Compounding</th>
+                    <th [rowSpan]="2" >Principal Amount</th>
+                    <th [rowSpan]="2" >Interest(%)</th>
+                    <th [rowSpan]="2" >Outstanding Amount</th>
+                    <th [rowSpan]="2" >Payout</th>
+                    <th [rowSpan]="2" >Rate(%)</th>
+                    <th [rowSpan]="2" >Payout Amount</th>
+                    <th [rowSpan]="2" >Interest Amount</th>
+                    <th [rowSpan]="2" >Cumulative Amount</th>
+                    <th [rowSpan]="2" >Repayment Amount</th>
+                    <th [rowSpan]="2" ># Days</th>
+                    <th [rowSpan]="2" >Status</th>
+                    <th [rowSpan]="2" >Date</th>
+                  <th nzRight="" [colSpan]="3">Jeweller Payout</th>
+                   
+                    <!-- <th nzWidth="5rem" nzRight>Action</th> -->
+                </tr>
+                <tr>
+
+                    <th nzRight>Convenience Fee</th>
+                    <th nzRight>Bank Transfer Fee</th>
+                    <th nzRight>Processing Fee</th>
+                    <!-- <th>Collateral Handeling Charges</th>
                     <th>Valuation Fee</th>
-                    <th>Late Fee</th>
-                    <th nzWidth="5rem" nzRight>Action</th>
+                    <th>Late Fee</th> -->
                 </tr>
             </thead>
             <tbody>
@@ -71,7 +74,7 @@
                      <td>{{"₹" +data.principle_amount}}</td>
                      <td>{{data.interest+"%"}}</td>
                      <td> {{"₹" + data.outstanding_amount}}</td>
-                     <td>{{"₹" +data.payout}}</td>
+                     <td>{{"₹" + data.loan_detail?.outstanding_amount ?data.loan_detail?.outstanding_amount  : '-' }}</td>
                      <td>{{data.rate}}</td>
                      <td>{{"₹" +data.payout_amount}}</td>
                      <td>{{"₹" +data.interest_amount}}</td>

@@ -1,0 +1,37 @@
+    <nz-card [nzLoading]="cardLoader">
+        <nz-page-header class="header_bg_dark" [nzTitle]="collateralDetails">
+            <ng-template #collateralDetails>
+                <div class="d-flex justify-content-between px-3">
+                    <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                    <h6 class="mb-0 text-white align-self-center font-weight-semmibold">
+                        Transaction Details
+                    </h6>
+                </div>
+            </ng-template>
+        </nz-page-header>
+        <nz-card class="card-bg-light">
+            <div class="row">
+                <div class="col-md-4" *ngFor="let item of transactionDetails">
+                   <div class="row my-3">
+                    <div class="col-md-6">
+                        <label class="text-muted">{{item?.title}}</label>
+                       </div>
+                       <div class="col-md-4">
+                        <h6>{{item?.value}}</h6>
+                       </div>
+                   </div>
+                   </div>
+
+                   <div class="col-md-4" *ngFor="let item of payeeDetails">
+                    <div class="row my-3">
+                     <div class="col-md-6">
+                         <label class="text-muted">{{item?.title}}</label>
+                        </div>
+                        <div class="col-md-4">
+                         <h6>{{item?.value}}</h6>
+                        </div>
+                    </div>
+                    </div>
+            </div>
+        </nz-card>
+    </nz-card>

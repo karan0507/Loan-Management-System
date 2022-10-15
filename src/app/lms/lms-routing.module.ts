@@ -1,3 +1,5 @@
+import { CommonViewComponent } from './common-view/common-view.component';
+import { CommonActionsComponent } from './../distributors/common-actions/common-actions.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { AuthorizationPolicyComponent } from './authorization-policy/authorization-policy.component';
@@ -199,7 +201,55 @@ const routes: Routes = [
           
          
         ]
-      }
+      },
+      {
+        path: 'transaction',
+        data: {
+          title: 'Transaction',
+          parent: 'LMS',
+          custom_url: 'lms/transaction'
+        },
+        children: [
+          {
+            path: 'view-transaction',
+            component: CommonViewComponent,
+            data: {
+              title: 'View Transaction',
+              parent: 'LMS',
+              globalCommonData:{
+                hideBranchFilter : true,
+                hidGlobalButton : true,
+                },
+            }
+          }
+        ]
+      },
+      {
+        path: 'repayments',
+        data: {
+          title: 'Repayments',
+          parent: 'LMS',
+          custom_url: 'lms/repayments'
+        },
+        children: [
+          {
+            path: 'view-repayments',
+            component: CommonViewComponent,
+            data: {
+              title: 'View Repayments',
+              parent: 'LMS',
+              globalCommonData:{
+                hideBranchFilter : true,
+                hidGlobalButton : true,
+                },
+            }
+          }
+          
+         
+        ]
+      },
+
+
 
     ]
   }

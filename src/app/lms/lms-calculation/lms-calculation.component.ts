@@ -147,9 +147,10 @@ constructor(private http: HttpService, private message: NzMessageService, public
     }
     this.http.getlmsCalculationList(data).subscribe((res :any)=>{
       if(res?.success){
-        this.tableData = []
-        this.api_loader['listLoader'] = false;
-        this.tableData = res?.data?.results
+        this.tableData = res?.data;
+        this.total_count = res?.total_count;
+        this.api_loader['listLoader'] = false
+        
       } else{
         this.api_loader['listLoader']=false;
       }

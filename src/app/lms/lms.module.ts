@@ -17,10 +17,11 @@ import { LmsCalculationComponent } from './lms-calculation/lms-calculation.compo
 import { ThemeConstantService } from '../shared/services/theme-constant.service';
 import { CashRemittanceComponent } from './cash-remittance/cash-remittance.component';
 import { ViewCashRemittanceComponent } from './cash-remittance/view-cash-remittance/view-cash-remittance.component';
+import { CommonViewComponent } from './common-view/common-view.component';
 
 
 @NgModule({
-  declarations: [LoansComponent, RepaymentsComponent, AuthorizationPolicyComponent, DisbursementComponent, EscrowStatementComponent, AddLoanComponent, ViewLoanComponent, TransactionComponent, LmsCalculationComponent, CashRemittanceComponent, ViewCashRemittanceComponent],
+  declarations: [LoansComponent, RepaymentsComponent, AuthorizationPolicyComponent, DisbursementComponent, EscrowStatementComponent, AddLoanComponent, ViewLoanComponent, TransactionComponent, LmsCalculationComponent, CashRemittanceComponent, ViewCashRemittanceComponent, CommonViewComponent],
   imports: [
     CommonModule, 
     LmsRoutingModule,

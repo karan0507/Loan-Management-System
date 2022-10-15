@@ -39,99 +39,77 @@ api_loader={
   searchValue: any
   dateFilterValues:any;
   status:any;
-  tableData = [
-    {
-      "loan_id": "L-00001",
-      "firmname": "Tanishq",
-      "cust_name": "Romin Bhoman",
-      "principalamount": "200000",
-      "outstanding_amount": "12000",
-      "due_date": "Dec 20, 2022 ",
-      "amount_paid": "25000",
-      "branch_name": "Wadi",
-      "repayment_type": "Cash",
-      "pay_status": "Approved"
-    },
-    {
-      "loan_id": "L-00002",
-      "firmname": "Tanishq",
-      "cust_name": "Rohit Shah",
-      "principalamount": "200000",
-      "outstanding_amount": "12000",
-      "due_date": "Dec 20, 2022 ",
-      "amount_paid": "25000",
-      "branch_name": "Wadi",
-      "repayment_type": "QR Code",
-      "pay_status": "Approved"
-    },
-    {
-      "loan_id": "L-00003",
-      "firmname": "Tanishq",
-      "cust_name": "Ruchit Mehta",
-      "principalamount": "200000",
-      "outstanding_amount": "12000",
-      "due_date": "Dec 20, 2022 ",
-      "amount_paid": "25000",
-      "branch_name": "Wadi",
-      "repayment_type": "Manual Entry",
-      "pay_status": "Approved"
-    },
-  ]
+  tableData:any = [];
+  currPayStatus : any;
   constructor(public global: GlobalServicesService, private http: HttpService,private message: NzMessageService) { }
 
   ngOnInit(): void {
-    this.getRepaymentsList()
+    this.page = 1;
+    this.globalPageSize = 30;
+    this.getRepaymentsList();
   }
 
-  getRepaymentsList(tableFilter?){
+  getRepaymentsList(tableFilter?) {
     this.api_loader['listLoader'] = true;
-    let data = {}
-    data['page']=''
-    data['limit'] = '';
+    var data = new FormData();
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
-      data['page'] = this.page
-      data['limit'] = this.globalPageSize
+      data.append('page', this.page)
+      data.append('limit', this.globalPageSize)
     }
     else {
-      data['page'] = this.page
-      data['limit'] = this.globalPageSize
-    }
-    if (this.searchValue) {
-      this.page = 1;
-      data['page'] = this.page
-      data['keyword'] = this.searchValue
+      data.append('page', this.page)
+      data.append('limit', this.globalPageSize)
     }
     if (this.dateFilterValues?.length > 0) {
-      data['from_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
-      data['to_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
+      data.append('from_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
+      data.append('to_date', moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
     }
-
-    this.http.getRepaymentsList(data).subscribe((res:any)=>{
-      if(res?.success){
-        this.tableData = []
+   
+    if (this.searchValue) {
+      this.page = 1;
+      data.append('page', this.page)
+      data.append('search_param', this.searchValue)
+    }
+  
+    if (this.currPayStatus) {
+      data.append('payment_status', this.currPayStatus)
+    } 
+    this.http.getTransactionList(data).subscribe((res: any) => {
+      if (res?.success) {
+        this.tableData = res?.data
+        this.total_count = res?.total_count;
         this.api_loader['listLoader'] = false;
-        this.tableData = res?.data?.results
-      }else{
+        // console.log(this.tableData);
+
+      } else {
         this.api_loader['listLoader'] = false;
       }
-    },(err:any)=>{
-      this.api_loader['listLoader']=false;
+    }, (err) => {
+      this.api_loader['listLoader'] = false;
       return;
     })
   }
 
-  handleCancel() {
-    this.isModalOpen = false
-    this.isDeleteRepayment = false;
-    this.isAddRepayment = false;
-  }
   resetFilters() {
     this.searchValue = null;
     this.dateFilterValues = null;
     this.status = null;
+    this.currPayStatus = null;
     this.getRepaymentsList();
   }
+
+  // handleCancel() {
+  //   this.isModalOpen = false
+  //   this.isDeleteRepayment = false;
+  //   this.isAddRepayment = false;
+  // }
+  // resetFilters() {
+  //   this.searchValue = null;
+  //   this.dateFilterValues = null;
+  //   this.status = null;
+  //   this.getRepaymentsList();
+  // }
 
 }

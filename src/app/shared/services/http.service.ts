@@ -390,9 +390,9 @@ export class HttpService {
     return this.http.get(this.url+'collateral/collateral_admin-collateral_photos/'+id)
   }
 
-  public getRepaymentsList(data){
-    return this.http.get(this.url+'repayments/list',data)
-  }
+  // public getRepaymentsList(data){
+  //   return this.http.get(this.url+'repayments/list',data)
+  // }
   public getDisbursementList(data){
     return this.http.get(this.url+'disbursement/list',data);
   }
@@ -400,10 +400,15 @@ export class HttpService {
     return this.http.get(this.url+'esrow-statement/list',data);
   }
   public getTransactionList(data){
-    return this.http.get(this.url+'internal-admin/admin-global-transactions-list/',data);
+    return this.http.post(this.url + 'internal-admin/admin-global-transactions-list/', data);
   }
+
+  public getTransactionDetails(data){
+      return this.http.post(this.url + 'internal-admin/admin-transaction-detail/', data)
+  }
+
   public getlmsCalculationList(data){
-    return this.http.get(this.url+'lms-calculation/list',data);
+    return this.http.post(this.url+'internal-admin/admin-calculation-list/',data);
   }
   
   public getCashRemittanceList(data){
