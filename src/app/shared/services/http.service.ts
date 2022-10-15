@@ -421,7 +421,15 @@ export class HttpService {
   public getPickUpList(data){
     return this.http.get(this.url+'',data);
   }
- 
+
+  // Barcodes
+  public getBarcodeList(data) {
+    return this.http.get(this.url + 'barcode/get-barcode-list/',{params:data});
+  }
+  
+  public registerBarcode(formData): Observable<any> {
+    return this.http.post(this.url + 'barcode/generate-barcode-firm/',  formData)
+  }
 }
 
 function merge<T>(arg0: any, arg1: any, arg2: any) {
