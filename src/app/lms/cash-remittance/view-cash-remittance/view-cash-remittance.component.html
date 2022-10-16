@@ -9,7 +9,12 @@
             <img src="../../../../assets/images/icons/Vectoractive.svg"></label>
     </div>
    
+        
+
+
     <section>
+
+        
         <nz-tabset>
         <nz-tab nzTitle="general">
         <div class="row mb-3">
@@ -29,16 +34,16 @@
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">Distributor</label>
                         <h6>
-                            Tanishq
+                            {{remittanceData?.distributor_firm?.firm_name ? remittanceData?.distributor_firm?.firm_name : '-'}}
                         </h6>
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">Distributor Id</label>
-                        <h6> 123456</h6>
+                        <h6> {{remittanceData?.distributor_firm?.firm_code ? remittanceData?.distributor_firm?.firm_code : '-'}}</h6>
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">Distributor Mobile No</label>
-                        <h6> 8596258789</h6>
+                        <h6> {{remittanceData?.action_by?.mobile ? remittanceData?.action_by?.mobile : "-"}}</h6>
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">No of Loans</label>
@@ -46,15 +51,15 @@
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">Total Amount</label>
-                        <h6> 150000</h6>
+                        <h6> {{remittanceData?.total_amount ? remittanceData?.total_amount : '-'}}</h6>
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">Date & Time</label>
-                        <h6> Nov 20,2022,10.28 AM</h6>
+                        <h6>{{remittanceData?.action_at ? remittanceData?.action_at :'-'}}</h6>
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">Transaction ID</label>
-                        <h6>1112345</h6>
+                        <h6>{{remittanceData?.unique_transaction_number ? remittanceData?.unique_transaction_number : '-'}}</h6>
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">remarks</label>
@@ -80,10 +85,10 @@
                     <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
                         <nz-input-group nzSearch [nzAddOnAfter]="searchButton">
                             <input type="text" [(ngModel)]="searchValue" nz-input placeholder="Search by firm name"
-                                (keyup.enter)="getViewCashRemittanceList()" />
+                                 />
                         </nz-input-group>
                         <ng-template #searchButton>
-                            <button nz-button nzType="secondary" (click)="getViewCashRemittanceList()" nzSearch><i nz-icon
+                            <button nz-button nzType="secondary"  nzSearch><i nz-icon
                                     nzType="search"></i></button>
                         </ng-template>
                         <button nz-button nzType="primary" nzShape="circle" (click)="resetFilters()" nz-tooltip
@@ -104,10 +109,10 @@
                 </div>
                 <!-- [nzScroll]="{ x: '2200px', y: '45vh' }"  -->
                 <div class="totalCount">
-                    <nz-table #basicTable [nzData]="viewCashRemittanceData" [nzTotal]="total_count" [nzFrontPagination]="false"
+                    <nz-table #basicTable [nzData]="viewCashRemittanceData" [nzTotal]="" [nzFrontPagination]="false"
                         [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize"
                         [nzLoading]="api_loader['listLoader']" [nzShowTotal]="botTotalCount"
-                        (nzQueryParams)="viewCashRemittanceData?.length>0 ? getViewCashRemittanceList($event) : ''"
+                        
                         [nzScroll]="{ x: '1500px', y: '50vh' }">
                         <thead>
                             <tr>
@@ -129,15 +134,15 @@
                                 <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                                 <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                                 <td nzWidth="10rem" class="text-left">
-                                   {{customer_name}}
+                                   {{data?.loan_detail?.loan_request?.customer?.first_name ? data?.loan_detail?.loan_request?.customer?.first_name : '-'}}
                                 </td>
-                                <td>{{data.loan_id}}</td>
-                                <td>{{data.principle_amount}}</td>
-                                <td>{{data.outstanding_amount}}</td>
-                                <td>{{data.due_date}}</td>
-                                <td>{{data.amount_paid}}</td>
-                                <td>{{data.branch_name}}</td>
-                                <td nzRight> {{data.repayment_type}}</td>
+                                <td>{{data?.loan_detail?.loan_request?.loan_unique_id ? data?.loan_detail?.loan_request?.loan_unique_id : '-'}}</td>
+                                <td>{{data.amount}}</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td nzRight>-</td>
                                 
                                
                             </tr>

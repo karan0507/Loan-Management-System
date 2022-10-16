@@ -422,10 +422,16 @@ export class HttpService {
   }
   
   public getCashRemittanceList(data){
-    return this.http.get(this.url+'cash-remittance/list',data);
+    return this.http.post(this.url+'internal-admin/admin-remittance-list/',data);
   }
   public getViewCashRemittanceList(data){
-   return this.http.get(this.url+"cash-remittance/view-cash-remittance/list");
+   return this.http.post(this.url+"internal-admin/admin-remittance-detail/",data);
+  }
+  public cashRemittanceApprove(data){
+    return this.http.post(this.url+"internal-admin/admin-remittance-approve/",data);
+  }
+  public cashRemittanceReject(data){
+    return this.http.post(this.url+"internal-admin/admin-remittance-reject/",data);
   }
 
   public schedulePickupDrop(data){
@@ -440,6 +446,19 @@ export class HttpService {
     return this.http.get(this.url+'delivery/get-pickup-drop-delivery-list/',{params:data});
   }
   
+  public getPickUpList(data){
+    return this.http.get(this.url+'',data);
+  }
+
+  public getAuthorizationPolicy(){
+    return this.http.get(this.url+"internal-admin/admin-authorization-policy-get");
+  }
+  public updateAuthorizationPolicyForLoan(data){
+    return this.http.post(this.url+"internal-admin/admin-authorization-policy-update/",data)
+  }
+ 
+
+
   // Barcodes
   public getBarcodeList(data) {
     return this.http.get(this.url + 'barcode/get-barcode-list/',{params:data});
@@ -451,6 +470,7 @@ export class HttpService {
   public changeBarcodeStatus(formData): Observable<any> {
     return this.http.post(this.url + 'barcode/update-barcode-status/',  formData)
   }
+
 }
 
 function merge<T>(arg0: any, arg1: any, arg2: any) {

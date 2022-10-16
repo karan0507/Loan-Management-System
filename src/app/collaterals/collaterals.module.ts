@@ -14,12 +14,12 @@ import { VaultTransferComponent } from './vault-transfer/vault-transfer.componen
 import { CheckinComponent } from './checkin/checkin.component';
 import { AgmCoreModule } from '@agm/core';
 import { SharedModule } from '../shared/shared.module';
-import { InvoiceComponent } from './collaterals/invoice-component/invoice.component';
-import { ImagesComponent } from './collaterals/images-component/images.component';
+// import { InvoiceComponent } from './collaterals/invoice-component/invoice.component';
+// import { ImagesComponent } from './collaterals/images-component/images.component';
 
 
 @NgModule({
-  declarations: [CollateralsComponent, PickupComponent, DropComponent, ViewDeliveryComponent, SchedulePickupComponent, ScheduleDropComponent, VaultTransferComponent, CheckinComponent, InvoiceComponent, ImagesComponent],
+  declarations: [CollateralsComponent, PickupComponent, DropComponent, ViewDeliveryComponent, SchedulePickupComponent, ScheduleDropComponent, VaultTransferComponent, CheckinComponent,],
   imports: [
     CommonModule,
     CollateralsRoutingModule,
