@@ -393,9 +393,19 @@ export class HttpService {
   // public getRepaymentsList(data){
   //   return this.http.get(this.url+'repayments/list',data)
   // }
-  public getDisbursementList(data){
-    return this.http.get(this.url+'disbursement/list',data);
+
+  // disbursement 
+  public getDisbursementList(data): Observable<any>{
+    return this.http.post(this.url+'internal-admin/admin-disbursement-list/',data);
   }
+  public approveLoanRequest(data): Observable<any>{
+    return this.http.post(this.url+'internal-admin/admin-disbursement-approve/',data);
+  }
+  public rejectLoanRequest(data): Observable<any>{
+    return this.http.post(this.url+'internal-admin/admin-disbursement-reject/',data);
+  }
+
+
   public getEscrowStatementList(data){
     return this.http.get(this.url+'esrow-statement/list',data);
   }
@@ -415,7 +425,7 @@ export class HttpService {
     return this.http.post(this.url+'internal-admin/admin-remittance-list/',data);
   }
   public getViewCashRemittanceList(data){
-   return this.http.get(this.url+"internal-admin/admin-remittance-detail/",data);
+   return this.http.post(this.url+"internal-admin/admin-remittance-detail/",data);
   }
   public cashRemittanceApprove(data){
     return this.http.post(this.url+"internal-admin/admin-remittance-approve/",data);
@@ -426,6 +436,7 @@ export class HttpService {
   public getPickUpList(data){
     return this.http.get(this.url+'',data);
   }
+
   public getAuthorizationPolicy(){
     return this.http.get(this.url+"internal-admin/admin-authorization-policy-get");
   }
@@ -433,6 +444,20 @@ export class HttpService {
     return this.http.post(this.url+"internal-admin/admin-authorization-policy-update/",data)
   }
  
+
+
+  // Barcodes
+  public getBarcodeList(data) {
+    return this.http.get(this.url + 'barcode/get-barcode-list/',{params:data});
+  }
+  
+  public registerBarcode(formData): Observable<any> {
+    return this.http.post(this.url + 'barcode/generate-barcode-firm/',  formData)
+  }
+  public changeBarcodeStatus(formData): Observable<any> {
+    return this.http.post(this.url + 'barcode/update-barcode-status/',  formData)
+  }
+
 }
 
 function merge<T>(arg0: any, arg1: any, arg2: any) {

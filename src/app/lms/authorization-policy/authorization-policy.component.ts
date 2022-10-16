@@ -33,7 +33,7 @@ export class AuthorizationPolicyComponent implements OnInit {
 
   getAuthorizationPolicy(){
     this.http.getAuthorizationPolicy().subscribe((res:any)=>{
-        if(res.success){
+        if(res?.success){
            this.authTableData = res?.data;
            console.log(this.authTableData);
            this.loanAmount.text=this.authTableData[0].rule_text;
@@ -47,9 +47,11 @@ export class AuthorizationPolicyComponent implements OnInit {
   }
 
   formValue:number;
-  openModal(formValue) {
+  pk:any;
+  openModal(formValue,id) {
     this.isModalOpen=true;
     this.formValue=formValue
+    this.pk=id;
     if(formValue==1){
       this.loanAmountForm = this.formBuilder.group({
         currentLoanAmount: [null, [Validators.required, Validators.pattern("^[0-9]*$")]],
@@ -74,17 +76,19 @@ export class AuthorizationPolicyComponent implements OnInit {
 
     if(this.formValue==1){
       let formData = new FormData();
-      formData.append('authorization_pk','1');
+      formData.append('authorization_pk',this.pk);
       formData.append('value', this.loanAmountForm.get('newLoanAmount').value);
       this.http.updateAuthorizationPolicyForLoan(formData).subscribe((res:any)=>{
          if(res?.success){
             this.message.success(res?.message);
             this.isOkLoading=false;
             this.loanAmountForm.reset();
+            this.isModalOpen=false;
          } else{
              this.message.error(res?.message);
              this.isOkLoading=false;
              this.loanAmountForm.reset();
+             this.isModalOpen=false;
           
          }
 
