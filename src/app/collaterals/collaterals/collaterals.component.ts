@@ -49,16 +49,6 @@ Today: [new Date(), new Date()],
   distributorFilter:any;
   vaultsFilter : any;
   status : any;
-
-
-  // collatralsList: any = [
-  //   {id:1,name:'Rohit', firm_name:'PGNP',uid:'0231',no_of_peices:'9',gross_weight:'10',net_weight:'11',purity:'100',loan_rate:'209230',asset_value:'8,32,100',computed_value:'32122',current_value:'643311', pure_gold:'10',sr_no:'02122',gold_price:'52121',collateral_status:'Active', vault:'Vault 1'},
-  //   {id:2,name:'Vian', firm_name:'PGNP',uid:'0631',no_of_peices:'4',gross_weight:'10',net_weight:'11',purity:'100',loan_rate:'209230',asset_value:'8,32,100',computed_value:'32122',current_value:'643311', pure_gold:'10',sr_no:'02123',gold_price:'56121',collateral_status:'Active', vault:'Vault 2'},
-  //   {id:3,name:'Rihan', firm_name:'PGNP',uid:'0233',no_of_peices:'6',gross_weight:'10',net_weight:'11',purity:'100',loan_rate:'209230',asset_value:'8,32,100',computed_value:'32122',current_value:'643311', pure_gold:'10',sr_no:'02124',gold_price:'42121',collateral_status:'Active', vault:'Vault 5'},
-  //   {id:4,name:'Gohan', firm_name:'PGNP',uid:'0731',no_of_peices:'2',gross_weight:'10',net_weight:'11',purity:'100',loan_rate:'209230',asset_value:'8,32,100',computed_value:'32122',current_value:'643311', pure_gold:'10',sr_no:'02125',gold_price:'55121',collateral_status:'Active', vault:'Vault 6'},
-  //   {id:5,name:'Vansh', firm_name:'PGNP',uid:'0831',no_of_peices:'7',gross_weight:'10',net_weight:'11',purity:'100',loan_rate:'209230',asset_value:'8,32,100',computed_value:'32122',current_value:'643311', pure_gold:'10',sr_no:'02126',gold_price:'52121',collateral_status:'Active', vault:'Vault 3'}
-  // ];
-
  
   ngOnInit(): void {
     this.page = 1;

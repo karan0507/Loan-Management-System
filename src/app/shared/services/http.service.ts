@@ -393,9 +393,19 @@ export class HttpService {
   // public getRepaymentsList(data){
   //   return this.http.get(this.url+'repayments/list',data)
   // }
-  public getDisbursementList(data){
-    return this.http.get(this.url+'disbursement/list',data);
+
+  // disbursement 
+  public getDisbursementList(data): Observable<any>{
+    return this.http.post(this.url+'internal-admin/admin-disbursement-list/',data);
   }
+  public approveLoanRequest(data): Observable<any>{
+    return this.http.post(this.url+'internal-admin/admin-disbursement-approve/',data);
+  }
+  public rejectLoanRequest(data): Observable<any>{
+    return this.http.post(this.url+'internal-admin/admin-disbursement-reject/',data);
+  }
+
+
   public getEscrowStatementList(data){
     return this.http.get(this.url+'esrow-statement/list',data);
   }
@@ -428,6 +438,18 @@ export class HttpService {
 
   public getDeliveryListPickDrop(data){
     return this.http.get(this.url+'delivery/get-pickup-drop-delivery-list/',{params:data});
+  }
+  
+  // Barcodes
+  public getBarcodeList(data) {
+    return this.http.get(this.url + 'barcode/get-barcode-list/',{params:data});
+  }
+  
+  public registerBarcode(formData): Observable<any> {
+    return this.http.post(this.url + 'barcode/generate-barcode-firm/',  formData)
+  }
+  public changeBarcodeStatus(formData): Observable<any> {
+    return this.http.post(this.url + 'barcode/update-barcode-status/',  formData)
   }
 }
 

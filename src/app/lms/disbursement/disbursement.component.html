@@ -1,9 +1,9 @@
 <section>
-    <nz-radio-group class="mb-2" [(ngModel)]="status">
-        <label nz-radio-button nzValue="All"><span>All</span></label>
-        <label nz-radio-button nzValue="pending"><span>Pending</span></label>
-        <label nz-radio-button nzValue="approved"><span>Approved</span></label>
-        <label nz-radio-button nzValue="reject"><span>Reject</span></label>
+    <nz-radio-group class="mb-2" [(ngModel)]="status" (ngModelChange)="getDisbursment()">
+        <label nz-radio-button nzValue="0"><span>All</span></label>
+        <label nz-radio-button nzValue="4"><span>Pending</span></label>
+        <label nz-radio-button nzValue="1"><span>Approved</span></label>
+        <label nz-radio-button nzValue="2"><span>Reject</span></label>
     </nz-radio-group>
 
     
@@ -32,10 +32,10 @@
         </div>
 
         <div class="totalCount">
-            <nz-table #basicTable [nzFrontPagination]="false" [nzData]="tableData" [nzShowSizeChanger]="true"
+            <nz-table #basicTable [nzFrontPagination]="false" [nzData]="disbursmentList" [nzShowSizeChanger]="true"
                 [nzPageIndex]="page" [nzPageSize]="globalPageSize" [nzTotal]="1" [nzScroll]="{ x: '2500px', y: '50vh' }"
                 [nzShowTotal]="botTotalCount" [nzLoading]="api_loader['listLoader']"
-                (nzQueryParams)="tableData[0] ? getDisbursment($event) : ''">
+                (nzQueryParams)="disbursmentList[0] ? getDisbursment($event) : ''">
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
@@ -57,23 +57,23 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
+                    <tr *ngFor="let item of disbursmentList; index as i">
                         <td nzWidth="5rem" *ngIf="page === 1">1</td>
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                        <td>L-00001</td>
-                        <td>Rahul</td>
-                        <td>CUS-00001</td>
-                        <td>Tanishq</td>
-                        <td>DIS-00001</td>
-                        <td>₹ 1,10,000</td>
-                        <td>₹ 1,10,000</td>
-                        <td>₹ 1,10,000</td>
-                        <td>₹ 5,000</td>
-                        <td>₹ 1,10,000</td>
-                        <td>Mar 20, 2022 6:05 PM</td>
-                        <td>Rohan</td>
-                        <td>Approved</td>
-                        <td>Mar 20, 2022 6:05 PM/ Rohan</td>
+                        <td>{{item.loan_request?.loan_unique_id? item.loan_request?.loan_unique_id:'-'}}</td>
+                        <td>{{item.loan_request?.customer?.first_name? item.loan_request?.customer?.first_name:'-'}}</td>
+                        <td>{{item.loan_request?.customer?.customer_code? item.loan_request?.customer?.customer_code:'-'}}</td>
+                        <td>{{item.loan_request?.distributor_firm?.firm_name? item.loan_request?.distributor_firm?.firm_name:'-'}}</td>
+                        <td>{{item.disbursement_unique_id? item.disbursement_unique_id:'-'}}</td>
+                        <td>₹ {{global.amountFromatterFinction(item.eligible_loan_value? item.eligible_loan_value:0)}}</td>
+                        <td>₹ {{global.amountFromatterFinction(item.requested_loan_value? item.requested_loan_value:0)}}</td>
+                        <td>₹ {{global.amountFromatterFinction(item.approved_loan_value? item.approved_loan_value:0)}}</td>
+                        <td>₹ {{global.amountFromatterFinction(item.fees_amount? item.fees_amount:0)}}</td>
+                        <td>₹ {{global.amountFromatterFinction(item.disbursed_amount? item.disbursed_amount:0)}}</td>
+                        <td>{{item.disbursed_at? (item.disbursed_at | date: 'medium'):'-'}}</td>
+                        <td>{{item.action_by?.first_name? item.action_by?.first_name:'-'}}</td>
+                        <td>{{item.stakeholder_status?.name? item.stakeholder_status?.name:'-'}}</td>
+                        <td>{{item.action_at? (item.action_at | date: 'medium'):'-'}}/ {{item.action_by?.first_name? item.action_by?.first_name:'Not Found'}}</td>
                         <td nzRight>
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
@@ -83,142 +83,10 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item >
-                                            <span class="m-l-5">View</span>
+                                        <li nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, false)">
+                                            <span class="m-l-5" >Approve</span>
                                         </li>
-                                        <li nz-menu-item>
-                                            <span class="m-l-5">Approve</span>
-                                        </li>
-                                        <li nz-menu-item>
-                                            <span class="m-l-5">Reject</span>
-                                        </li>
-                                    </ul>
-                                </nz-dropdown-menu>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td nzWidth="5rem" *ngIf="page === 1">1</td>
-                        <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                        <td>L-00001</td>
-                        <td>Rahul</td>
-                        <td>CUS-00001</td>
-                        <td>Tanishq</td>
-                        <td>DIS-00001</td>
-                        <td>₹ 1,10,000</td>
-                        <td>₹ 1,10,000</td>
-                        <td>₹ 1,10,000</td>
-                        <td>₹ 5,000</td>
-                        <td>₹ 1,10,000</td>
-                        <td>Mar 20, 2022 6:05 PM</td>
-                        <td>Rohan</td>
-                        <td>Approved</td>
-                        <td>Mar 20, 2022 6:05 PM/ Rohan</td>
-                        <td nzRight>
-                            <div>
-                                <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
-                                    [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
-                                    [nzDropdownMenu]="latestUploadDropDown">
-                                    <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                                </a>
-                                <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                    <ul nz-menu>
-                                        <li nz-menu-item *ngIf="status=='pending'">
-                                            <span class="m-l-5">View</span>
-                                        </li>
-                                        <li nz-menu-item>
-                                            <span class="m-l-5">Download</span>
-                                        </li>
-                                        <li nz-menu-item *ngIf="status=='pending'">
-                                            <span class="m-l-5">Approve</span>
-                                        </li>
-                                        <li nz-menu-item *ngIf="status=='pending'">
-                                            <span class="m-l-5">Reject</span>
-                                        </li>
-                                    </ul>
-                                </nz-dropdown-menu>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td nzWidth="5rem" *ngIf="page === 1">1</td>
-                        <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                        <td>L-00001</td>
-                        <td>Rahul</td>
-                        <td>CUS-00001</td>
-                        <td>Tanishq</td>
-                        <td>DIS-00001</td>
-                        <td>₹ 1,10,000</td>
-                        <td>₹ 1,10,000</td>
-                        <td>₹ 1,10,000</td>
-                        <td>₹ 5,000</td>
-                        <td>₹ 1,10,000</td>
-                        <td>Mar 20, 2022 6:05 PM</td>
-                        <td>Rohan</td>
-                        <td>Approved</td>
-                        <td>Mar 20, 2022 6:05 PM/ Rohan</td>
-                        <td nzRight>
-                            <div>
-                                <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
-                                    [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
-                                    [nzDropdownMenu]="latestUploadDropDown">
-                                    <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                                </a>
-                                <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                    <ul nz-menu>
-                                        <li nz-menu-item *ngIf="status=='pending'">
-                                            <span class="m-l-5">View</span>
-                                        </li>
-                                        <li nz-menu-item>
-                                            <span class="m-l-5">Download</span>
-                                        </li>
-                                        <li nz-menu-item *ngIf="status=='pending'">
-                                            <span class="m-l-5">Approve</span>
-                                        </li>
-                                        <li nz-menu-item *ngIf="status=='pending'">
-                                            <span class="m-l-5">Reject</span>
-                                        </li>
-                                    </ul>
-                                </nz-dropdown-menu>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td nzWidth="5rem" *ngIf="page === 1">1</td>
-                        <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                        <td>L-00001</td>
-                        <td>Rahul</td>
-                        <td>CUS-00001</td>
-                        <td>Tanishq</td>
-                        <td>DIS-00001</td>
-                        <td>₹ 1,10,000</td>
-                        <td>₹ 1,10,000</td>
-                        <td>₹ 1,10,000</td>
-                        <td>₹ 5,000</td>
-                        <td>₹ 1,10,000</td>
-                        <td>Mar 20, 2022 6:05 PM</td>
-                        <td>Rohan</td>
-                        <td>Approved</td>
-                        <td>Mar 20, 2022 6:05 PM/ Rohan</td>
-                        <td nzRight>
-                            <div>
-                                <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
-                                    [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
-                                    [nzDropdownMenu]="latestUploadDropDown">
-                                    <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                                </a>
-                                <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                    <ul nz-menu>
-                                        <li nz-menu-item *ngIf="status=='pending'">
-                                            <span class="m-l-5">View</span>
-                                        </li>
-                                        <li nz-menu-item>
-                                            <span class="m-l-5">Download</span>
-                                        </li>
-                                        <li nz-menu-item *ngIf="status=='pending'">
-                                            <span class="m-l-5">Approve</span>
-                                        </li>
-                                        <li nz-menu-item *ngIf="status=='pending'">
+                                        <li nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, true)">
                                             <span class="m-l-5">Reject</span>
                                         </li>
                                     </ul>
@@ -239,3 +107,50 @@
         </div> -->
     </nz-card>
 </section>
+
+<nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="'Approve Loan Request'" [nzContent]="modalContent" [nzFooter]="modalFooter"
+    [nzClosable]="true" [nzWidth]="600" (nzOnCancel)=" this.isModalOpen = false">
+
+    <ng-template #modalContent>
+        <!-- loan amount form  -->
+        <form nz-form [formGroup]="loanApporvalForm">
+            <nz-form-item>
+                <nz-form-label [nzSpan]="9" class=" text-left">Requested Loan Amount</nz-form-label>
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
+                    <div>₹ {{requestedLoanAmount}}</div>
+                </nz-form-control>
+            </nz-form-item>
+            <nz-form-item>
+                <nz-form-label [nzSpan]="9" class=" text-left">Eligible Loan Value</nz-form-label>
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
+                    <div>₹ {{eligibleLoanAmount}}</div>
+                </nz-form-control>
+            </nz-form-item>
+            <nz-form-item *ngIf="!isRejectModal">
+                <nz-form-label [nzSpan]="9" class=" text-left">Approved Loan Amount</nz-form-label>
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
+                    <input type="text" nz-input formControlName="amount" placeholder="Loan Amount" />
+                    <ng-template #amountErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please input Loan Amount!</ng-container>
+                        <ng-container *ngIf="control.hasError('max')">Approved Loan Amount cannot be more than Eligible Loan Value</ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+            <nz-form-item>
+                <nz-form-label [nzSpan]="9" class=" text-left">Remark</nz-form-label>
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
+                    <textarea type="text" nz-input formControlName="remark" placeholder="Remarks" cols="10" rows="5"></textarea>
+                    <ng-template #amountErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please input remark!</ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+    </ng-template>
+    <ng-template #modalFooter>
+        <button nz-button nzType="default" (click)="handlecancel()">Cancel</button>
+        <button nz-button [disabled]="!loanApporvalForm.valid" nzType="primary" (click)="onSubmit()"
+            [nzLoading]="this.api_loader['button']">Approve</button>
+    </ng-template>
+
+</nz-modal>

@@ -1,5 +1,8 @@
 <nz-card [nzLoading]="cardLoader">
     <div class="text-right mb-3">
+        <label class="font-size-14 align-self-center text-muted mr-5 me-3"> Status - 
+            <span class="text-dark mr-3">{{details?.status}}</span>
+            <img src="../../../../assets/images/icons/Vectoractive.svg"></label>
         <button  class="text-muted" [nzTrigger]="'click'" [nzClickHide]="false" nz-button nz-dropdown
             [nzDropdownMenu]="editMenu">
             Select Actions

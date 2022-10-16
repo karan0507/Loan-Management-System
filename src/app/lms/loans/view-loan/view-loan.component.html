@@ -217,8 +217,8 @@
                         </thead>
                         <tbody>
                             <tr *ngFor="let data of transDataList; index as i">
-                                <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
-                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                                <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                                <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                                 <td>{{ data.name ? data.name : '-' }}</td>
                                 <td>{{ data.uid ? data.uid : '-' }}</td>
                                 <td>{{ data.loans }}</td>
@@ -311,8 +311,8 @@
                         </thead>
                         <tbody>
                             <tr *ngFor="let data of loanDataList; index as i">
-                                <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
-                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                                <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                        <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                                 <td>{{ data.name ? data.name : '-' }}</td>
                                 <td>{{ data.uid ? data.uid : '-' }}</td>
                                 <td>{{ data.no_of_pieces }}</td>
@@ -407,8 +407,8 @@
                         </thead>
                         <tbody>
                             <tr *ngFor="let data of packageDataList; index as i">
-                                <td  nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
-                    <td  nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                                <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                                <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                                 <td>{{ data.name ? data.name : '-' }}</td>
                                 <td>{{ data.uid ? data.uid : '-' }}</td>
                                 <td>{{ data.loans }}</td>
@@ -453,7 +453,9 @@
     </nz-tabset>
     <ng-template #extraTemplate>
         <div class="d-flex py-2 align-items-center">
-            <h5 class="me-3">Loan Status - <span class="text-gray">Approved</span></h5>
+            <label class="font-size-14 align-self-center text-muted mr-5 me-3"> Status - 
+                <span class="text-dark mr-3">{{'Approved'}}</span>
+                <img src="../../../../assets/images/icons/Vectoractive.svg"></label>
                 <button [nzTrigger]="'click'" class="text-muted" [nzClickHide]="false" nz-button nz-dropdown
                     [nzDropdownMenu]="editMenu">
                     Select Actions
