@@ -418,10 +418,17 @@ export class HttpService {
    return this.http.get(this.url+"cash-remittance/view-cash-remittance/list");
   }
 
-  public getPickUpList(data){
-    return this.http.get(this.url+'',data);
+  public schedulePickupDrop(data){
+    return this.http.post(this.url+'delivery/add-pickup-drop-delivery/',data);
   }
  
+  public getDeliveryDisbursedLoanList(data){
+    return this.http.get(this.url+'delivery/get-disburse-loan-list/',{params:data});
+  }
+
+  public getDeliveryListPickDrop(data){
+    return this.http.get(this.url+'delivery/get-pickup-drop-delivery-list/',{params:data});
+  }
 }
 
 function merge<T>(arg0: any, arg1: any, arg2: any) {
