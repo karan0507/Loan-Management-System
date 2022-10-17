@@ -77,7 +77,7 @@ export class SchedulePickupComponent implements OnInit {
     let data = {}
     data['page'] = 1;
     data['limit'] = 30;
-    data['role'] = 8
+    data['role'] = 9
     this.http.getEmployeeList(data).subscribe((res: any) => {
     this.deliveryAgentList = res?.data?.results
     })

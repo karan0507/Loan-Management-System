@@ -27,7 +27,7 @@
                 <nz-form-control  class="col-md-8" nzErrorTip="Please select delivery dgent">
                     <!-- (nzOnSearch) -->
                     <nz-select formControlName="pick_up_agent" (nzFocus)="getDeliveryPartner()" nzPlaceHolder="Select Delivery Partner">
-                        <nz-option *ngFor="let item of deliveryAgentList" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
+                        <nz-option *ngFor="let item of deliveryAgentList" [nzValue]="item?.id" [nzLabel]="item?.first_name"></nz-option>
                         <!-- <nz-option nzValue="SP" nzLabel="raj"></nz-option> -->
                     </nz-select>
                 </nz-form-control>
