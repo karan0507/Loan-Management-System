@@ -1,5 +1,7 @@
-import { Injectable } from '@angular/core';
-import { CanDeactivate, ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree } from '@angular/router';
+import { Component, Injectable } from '@angular/core';
+import { CanDeactivate, ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree, Router, CanActivate, ActivatedRoute } from '@angular/router';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { NzModalCloseComponent, NzModalService } from 'ng-zorro-antd/modal';
 import { Observable } from 'rxjs';
 import { ComponentCanDeactivate } from '../interfaces/component-can-deactivate';
 
@@ -7,6 +9,9 @@ import { ComponentCanDeactivate } from '../interfaces/component-can-deactivate';
   providedIn: 'root'
 })
 export class DirtycheckGuard implements CanDeactivate<ComponentCanDeactivate> {
+  private can: boolean = false;
+  constructor(private messasge:NzMessageService, private modal:NzModalService){}
+
   canDeactivate(
     component: ComponentCanDeactivate,
     currentRoute: ActivatedRouteSnapshot,
@@ -15,9 +20,21 @@ export class DirtycheckGuard implements CanDeactivate<ComponentCanDeactivate> {
     if(component.canDeactivate()){
       return true;
     }else{
-      return confirm('Your Data is not saved. Are you sure you want to leave?')
+      // return confirm('Your Data is not saved. Are you sure you want to leave?')
+       this.modal.confirm({
+        nzTitle: 'Redirection without saving ',  /*+ this.party_name + '?'*/
+        nzContent: 'Your Data is not saved. Are you sure you want to leave?',
+        nzOkText: '',
+        nzOkType: 'primary',
+        nzOkDanger: true,
+        nzOnOk: () => this.onokay(),
+        nzCancelText: 'No',
+        nzOnCancel: () => console.log('Cancel')
+    });
     }
       return component.canDeactivate();
   }
-  
+  onokay() {
+   
+  }
 }
