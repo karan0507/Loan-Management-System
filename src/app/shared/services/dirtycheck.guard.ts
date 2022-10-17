@@ -20,21 +20,21 @@ export class DirtycheckGuard implements CanDeactivate<ComponentCanDeactivate> {
     if(component.canDeactivate()){
       return true;
     }else{
-      // return confirm('Your Data is not saved. Are you sure you want to leave?')
-       this.modal.confirm({
-        nzTitle: 'Redirection without saving ',  /*+ this.party_name + '?'*/
-        nzContent: 'Your Data is not saved. Are you sure you want to leave?',
-        nzOkText: '',
-        nzOkType: 'primary',
-        nzOkDanger: true,
-        nzOnOk: () => this.onokay(),
-        nzCancelText: 'No',
-        nzOnCancel: () => console.log('Cancel')
-    });
+      return confirm('Your Data is not saved. Are you sure you want to leave?')
+      //  this.modal.confirm({
+      //   nzTitle: 'Redirection without saving ',  /*+ this.party_name + '?'*/
+      //   nzContent: 'Your Data is not saved. Are you sure you want to leave?',
+      //   nzOkText: '',
+      //   nzOkType: 'primary',
+      //   nzOkDanger: true,
+      //   nzOnOk: () => this.onokay(),
+      //   nzCancelText: 'No',
+      //   nzOnCancel: () => console.log('Cancel')
+    //});
     }
       return component.canDeactivate();
   }
-  onokay() {
+  // onokay() {
    
-  }
+  // }
 }
