@@ -76,6 +76,7 @@ api_loader={
     if (this.currPayStatus) {
       data.append('payment_status', this.currPayStatus)
     } 
+    data.append('txn_type',"Repayment")
     this.http.getTransactionList(data).subscribe((res: any) => {
       if (res?.success) {
         this.tableData = res?.data

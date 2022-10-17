@@ -40,7 +40,7 @@ export class DisbursementComponent implements OnInit {
   status: string = '0';
   page: any;
   globalPageSize: any = '30';
-  disbursmentList: any[];
+  disbursmentList: any=[];
   constructor(private formBuilder: FormBuilder, private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
   ngOnInit(): void {
     this.page = 1;

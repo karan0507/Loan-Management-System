@@ -78,7 +78,7 @@ customRanges = {
     }
     if (this.searchValue) {
       data['page'] = 1
-      data['search'] = this.searchValue
+      data['keyword'] = this.searchValue
     }
     if (this.dateFilterValues && (this.dateFilterValues[0])) {
       let start_date = this.formatDate(this.dateFilterValues[0]);

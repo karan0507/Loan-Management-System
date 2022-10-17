@@ -59,7 +59,7 @@
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
                         <td nzWidth="10rem" class="text-left">{{ data.loan_detail?.loan_request?.customer?.first_name ?
                             data.loan_detail?.loan_request?.customer?.first_name : '-' }}</td>
-                        <td>{{ data.txn_unique_id ? data.txn_unique_id : '-' }}</td>
+                        <td>{{ data.loan_detail?.loan_request?.loan_unique_id ? data.loan_detail?.loan_request?.loan_unique_id : '-' }}</td>
                         <td>{{ data?.loan_detail?.loan_request?.distributor_firm ?
                             data?.loan_detail?.loan_request?.distributor_firm?.firm_name : '-' }}</td>
 
@@ -71,7 +71,7 @@
                         <td>₹ {{data.amount_paid ? global.amountFromatterFinction(data.amount_paid) : '0'}}</td>
                         <td>{{data?.branch_name ? data?.branch_name : 'Pune'}}</td>
                         <td>{{data?.mode_of_payment ? data?.mode_of_payment : '-'}}</td>
-                        <td>{{ data.pay_status ? data?.pay_status : '-'}}</td>
+                        <td>{{ data.txn_status ? data?.txn_status : '-'}}</td>
                         <td nzRight>
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"

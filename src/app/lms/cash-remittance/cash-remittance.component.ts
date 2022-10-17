@@ -22,40 +22,9 @@ status:string='pending';
     "listLoader":false,
     "buttonLoader" : false
   }
-  total_count=1;
-  tableData=[{
-    "distributor":"Tanishque",
-    "amount" : "50000",
-    "date_time":"May 12,2022 6.05 PM/Rohan",
-    "transaction_id":"15616641",
-    "no_of_loans": "2",
-    "status":"approved",
-    "remarks":"see remarks"
-  },{
-  "distributor":"Tanishque",
-  "amount" : "50000",
-  "date_time":"May 12,2022 6.05 PM/Rohan",
-  "transaction_id":"123589",
-  "no_of_loans": "2",
-  "status":"approved",
-  "remarks":"see remarks"},
-  {
-    "distributor":"Tanishque",
-    "amount" : "50000",
-    "date_time":"May 12,2022 6.05 PM/Rohan",
-    "transaction_id":"1125687",
-    "no_of_loans": "2",
-    "status":"approved",
-    "remarks":"see remarks"},
-    {
-      "distributor":"Tanishque",
-      "amount" : "50000",
-      "date_time":"May 12,2022 6.05 PM/Rohan",
-      "transaction_id":"124667",
-      "no_of_loans": "2",
-      "status":"approved",
-      "remarks":"see remarks"}]
-
+  total_count:any;
+  tableData:any =[]
+  remittance_status : any
 
   dateFilterValues : any;
 
@@ -97,18 +66,22 @@ constructor(private formBuilder: FormBuilder,private http: HttpService, private 
       data.append('limit', this.globalPageSize)
     }
     if (this.dateFilterValues?.length > 0) {
-      data.append('from_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
-      data.append('to_date', moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
+      data.append('start_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
+      data.append('end_date', moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
     }
     if (this.searchValue) {
       this.page = 1;
       data.append('page', this.page)
       data.append('search_param', this.searchValue)
     }
+    if(this.remittance_status){
+      data.append('remittance_status', this.remittance_status)
+    }
     this.http.getCashRemittanceList(data).subscribe((res:any)=>{
       if(res?.success){
         this.tableData=[];
         this.tableData=res?.data;
+        this.total_count = res?.total_count
         this.api_loader["listLoader"]=false;
       }else{
         this.api_loader["listLoader"]=false;
@@ -118,10 +91,11 @@ constructor(private formBuilder: FormBuilder,private http: HttpService, private 
       return;
     })
    }
+
    resetFilters() {
     this.searchValue = null;
     this.dateFilterValues = null;
-    this.status = null;
+    this.remittance_status = null;
     this.getCashRemittanceList();
   }
 
