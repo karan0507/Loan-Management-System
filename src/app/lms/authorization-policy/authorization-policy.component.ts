@@ -41,7 +41,9 @@ export class AuthorizationPolicyComponent implements OnInit {
            this.NumOfLoanPerCustomer["text"]=this.authTableData[1].rule_text;
            this.NumOfLoanPerCustomer["value"]=this.authTableData[1].value;
         }else{
-         
+          this.authTableData = res?.data;
+          console.log(this.authTableData);
+          
         }
     })
   }

@@ -58,7 +58,7 @@
                 </thead>
                 <tbody>
                     <tr *ngFor="let item of disbursmentList; index as i">
-                        <td nzWidth="5rem" *ngIf="page === 1">1</td>
+                        <td nzWidth="5rem" *ngIf="page == 1">{{i+1}}</td>
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                         <td>{{item.loan_request?.loan_unique_id? item.loan_request?.loan_unique_id:'-'}}</td>
                         <td>{{item.loan_request?.customer?.first_name? item.loan_request?.customer?.first_name:'-'}}</td>
@@ -73,7 +73,7 @@
                         <td>{{item.disbursed_at? (item.disbursed_at | date: 'medium'):'-'}}</td>
                         <td>{{item.action_by?.first_name? item.action_by?.first_name:'-'}}</td>
                         <td>{{item.stakeholder_status?.name? item.stakeholder_status?.name:'-'}}</td>
-                        <td>{{item.action_at? (item.action_at | date: 'medium'):'-'}}/ {{item.action_by?.first_name? item.action_by?.first_name:'Not Found'}}</td>
+                        <td>{{item.action_at? (item.action_at | date: 'medium'):'-'}} {{item.action_by?.first_name? '/' +  item.action_by?.first_name:'-'}}</td>
                         <td nzRight>
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
@@ -108,7 +108,7 @@
     </nz-card>
 </section>
 
-<nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="'Approve Loan Request'" [nzContent]="modalContent" [nzFooter]="modalFooter"
+<nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="isRejectModal ? 'Reject Loan Request' : 'Approve Loan Request'" [nzContent]="modalContent" [nzFooter]="modalFooter"
     [nzClosable]="true" [nzWidth]="600" (nzOnCancel)=" this.isModalOpen = false">
 
     <ng-template #modalContent>
@@ -148,9 +148,9 @@
         </form>
     </ng-template>
     <ng-template #modalFooter>
-        <button nz-button nzType="default" (click)="handlecancel()">Cancel</button>
+        <button nz-button nzType="default" (click)="isModalOpen = false">Cancel</button>
         <button nz-button [disabled]="!loanApporvalForm.valid" nzType="primary" (click)="onSubmit()"
-            [nzLoading]="this.api_loader['button']">Approve</button>
+            [nzLoading]="this.api_loader['button']">{{isRejectModal ? 'Reject' : 'Approve'}}</button>
     </ng-template>
 
 </nz-modal>

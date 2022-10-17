@@ -82,7 +82,7 @@
                         <td nzWidth="10rem" class="text-left">{{employee.email}}</td>
                         <td>
                             {{employee.role?.role}}
-                            <span nz-icon nzType="info-circle" *ngIf="employee.role?.role" class="cursor-pointer ms-1" (click)="openRoleModal(employee.role)"
+                            <span nz-icon nzType="info-circle" *ngIf="employee.role?.role" class="pointer ms-1" (click)="openRoleModal(employee.role)"
                                 nzTheme="outline"></span>
                         </td>
                         <td>{{employee.designation?.designation}}</td>

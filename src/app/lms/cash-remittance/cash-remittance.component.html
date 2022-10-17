@@ -19,11 +19,11 @@
                 <nz-range-picker [(ngModel)]="dateFilterValues" [nzRanges]="customRanges"
                     (ngModelChange)="getCashRemittanceList()" [nzDisabledDate]="disabledDate" class="mb-xl-0 mb-2 me-2"
                     style="min-width: 10rem;"></nz-range-picker>
-                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="status"
-                    nzPlaceHolder="Filter By Payment Status">
-                    <nz-option [nzValue]="'approve'" nzLabel="Approved"></nz-option>
-                    <nz-option [nzValue]="'pending'" nzLabel="Pending"></nz-option>
-                    <nz-option [nzValue]="'reject'" nzLabel="Reject"></nz-option>
+                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzAllowClear [(ngModel)]="remittance_status"
+                    nzPlaceHolder="Filter By Payment Status" (ngModelChange)="getCashRemittanceList()">
+                    <nz-option [nzValue]="1" nzLabel="Approved"></nz-option>
+                    <nz-option [nzValue]="2" nzLabel="Rejected"></nz-option>
+                    <nz-option [nzValue]="3" nzLabel="Pending"></nz-option>
                 </nz-select>
             </div>
         </div>
@@ -31,10 +31,10 @@
         <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
             [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
         <div class="totalCount">
-            <nz-table #basicTable [nzFrontPagination]="false" [nzData]="tableData" [nzShowSizeChanger]="true"
-                [nzPageIndex]="page" [nzPageSize]="globalPageSize" [nzTotal]="1" [nzScroll]="{ x: '1000px', y: '50vh' }"
-                [nzShowTotal]="total_count" [nzLoading]="api_loader['listLoader']"
-                (nzQueryParams)="tableData[0] ? getCashRemittanceList($event) : ''">
+            <nz-table #basicTable [nzFrontPagination]="false" [nzData]="tableData" [nzTotal]="total_count" [nzShowSizeChanger]="true"
+                [nzPageIndex]="page" [nzPageSize]="globalPageSize" [nzScroll]="{ x: '1000px', y: '50vh' }"
+                [nzShowTotal]="botTotalCount" [nzLoading]="api_loader['listLoader']"
+                (nzQueryParams)="tableData[0] ? getCashRemittanceList($event) : null">
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
@@ -58,7 +58,7 @@
                         <td>₹{{data?.total_amount ? data?.total_amount : '-'}}</td>
                         <td>{{data?.receipt_date? data?.receipt_date : '-'}}</td>
                         <td>{{data?.unique_transaction_number ? data?.unique_transaction_number : '-'}}</td>
-                        <td><a style="color: #5e8bf6;" (click)="loansModal=true">{{data.no_of_loans}}</a></td>
+                        <td><a style="color: #5e8bf6;" (click)="loansModal=true">{{data.no_of_loans ? data.no_of_loans : '-'}}</a></td>
                         <td>{{data?.stakeholder_status?.name ? data?.stakeholder_status?.name : '-'}}</td>
                         <td><a style="color: #5e8bf6" (click)="remarksModal=true">{{data?.remarks ? data?.remarks : '-'}}</a></td>
 
