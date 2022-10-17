@@ -433,6 +433,19 @@ export class HttpService {
   public cashRemittanceReject(data){
     return this.http.post(this.url+"internal-admin/admin-remittance-reject/",data);
   }
+
+  public schedulePickupDrop(data){
+    return this.http.post(this.url+'delivery/add-pickup-drop-delivery/',data);
+  }
+ 
+  public getDeliveryDisbursedLoanList(data){
+    return this.http.get(this.url+'delivery/get-disburse-loan-list/',{params:data});
+  }
+
+  public getDeliveryListPickDrop(data){
+    return this.http.get(this.url+'delivery/get-pickup-drop-delivery-list/',{params:data});
+  }
+  
   public getPickUpList(data){
     return this.http.get(this.url+'',data);
   }

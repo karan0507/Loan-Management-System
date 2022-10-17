@@ -14,6 +14,7 @@ export class GlobalServicesService {
       constructor(private message: NzMessageService, private http: HttpService) { }
       public searchList: any = [];
       debounce: any;
+
       public amountFromatterFinction(value) {
             var val: any
             val = Math.abs(value)
@@ -25,6 +26,7 @@ export class GlobalServicesService {
                   val = (val / 1000) + ' Thousand';
             }
             if (typeof val == 'string') {
+               
             } else {
                   val = val
             }

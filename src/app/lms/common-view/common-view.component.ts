@@ -2,6 +2,7 @@ import { ActivatedRoute } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { Component, OnInit } from '@angular/core';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-common-view',
@@ -24,7 +25,7 @@ export class CommonViewComponent implements OnInit {
     { title: 'Disbursed Amount :', value: '₹ 4330920' },
     { title: 'Disbursed At :', value: 'Customer' },
     { title: 'Added by :', value: 'Rohan' },
-    { title: 'Approved By/At :', value: 'Nov 20, 2022, 10.38.28 AM' },
+    { title: 'Approved At :', value: 'Nov 20, 2022, 10.38.28 AM' },
   ]
 
   payeeDetails: any = [
@@ -66,8 +67,20 @@ export class CommonViewComponent implements OnInit {
     formData.append('pk', this.currId)
     this.http.getTransactionDetails(formData).subscribe((res: any) => {
       if (res?.success) {
+        
+        // this.transactionDetails = res?.data;
+        this.transactionDetails[0].value = res?.data?.loan_detail?.loan_request?.loan_unique_id ? res?.data?.loan_detail?.loan_request?.loan_unique_id : '-';
+        this.transactionDetails[1].value =  res?.data?.loan_detail?.loan_request?.customer?.first_name ? res?.data?.loan_detail?.loan_request?.customer?.first_name : '-'
+        this.transactionDetails[2].value = res?.data?.loan_detail?.loan_request?.customer?.customer_code ? res?.data?.loan_detail?.loan_request?.customer?.customer_code : '-';
+        this.transactionDetails[3].value = res?.data?.loan_detail?.loan_request?.customer?.mobile_number ? res?.data?.loan_detail?.loan_request?.customer?.mobile_number : '-';
+        this.transactionDetails[4].value = res?.data?.loan_detail?.loan_request?.distributor_firm?.firm_name ? res?.data?.loan_detail?.loan_request?.distributor_firm?.firm_name : '-';
+        this.transactionDetails[5].value = res?.data?.loan_detail?.loan_request?.distributor_firm?.firm_code ? res?.data?.loan_detail?.loan_request?.distributor_firm?.firm_code : '-';
+        this.transactionDetails[12].value = res?.data?.approved_by_name
+        // this.transactionDetails[13].value = (moment()res?.data?.created_at | date:'medium')
+        // this.transactionDetails[7]['value'] =
+        // this.transactionDetails[8]['value'] =
+    //     this.transactionDetails[9]['value'] =
         this.cardLoader = false
-        this.transactionDetails;
       } else {
         this.cardLoader = false
       }

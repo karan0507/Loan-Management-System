@@ -1,6 +1,9 @@
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { HttpService } from 'src/app/shared/services/http.service';
 import { Component, OnInit } from '@angular/core';
-import { Data } from '@angular/router';
+import { Data, Router, ActivatedRoute } from '@angular/router';
 import { differenceInCalendarDays } from 'date-fns';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-drop',
@@ -13,7 +16,8 @@ export class DropComponent implements OnInit {
   'listLoader': false,
   'accordian': false
 }
-status:string ='All';
+selectedIndex:any;
+currDeliveryAgent : any;
 isModalOpen: boolean = false
 isCheckPakage: boolean = false
 isDeletePickUp: boolean = false
@@ -25,15 +29,8 @@ _currPartner : any;
 filterByStatus: any
 stageStatusList: any = []
 checkPageDataList: any = []
-pickupDataset: any = [
-  { region: 'Mumbai', pickup_id: 'P-0001', no_distributor: '3', loans: '4', branch_name: 'Pune', schedule_date: '5th Nov 2022 / 04.00 PM', pickup_status: 'Pending', pickup_person: 'Ruchit Shah' },
-  { region: 'Mumbai', pickup_id: 'P-0002', no_distributor: '4', loans: '5', branch_name: 'Wadi', schedule_date: '5th Nov 2022 / 04.00 PM', pickup_status: 'Completed', pickup_person: 'Sanjit Pawar' },
-  { region: 'Mumbai', pickup_id: 'P-0003', no_distributor: '6', loans: '3', branch_name: 'Pune', schedule_date: '5th Nov 2022 / 04.00 PM', pickup_status: 'Pending', pickup_person: 'Ruchit Shah' },
-  { region: 'Mumbai', pickup_id: 'P-0004', no_distributor: '8', loans: '7', branch_name: 'Wadi', schedule_date: '5th Nov 2022 / 04.00 PM', pickup_status: 'Scheduled', pickup_person: 'Rohan Singh' },
-  { region: 'Mumbai', pickup_id: 'P-0005', no_distributor: '3', loans: '9', branch_name: 'Pune', schedule_date: '5th Nov 2022 / 04.00 PM', pickup_status: 'In Transit', pickup_person: 'Ruchit Shah' },
-  { region: 'Mumbai', pickup_id: 'P-0006', no_distributor: '2', loans: '1', branch_name: 'Pune', schedule_date: '5th Nov 2022 / 04.00 PM', pickup_status: 'Pending', pickup_person: 'Ruchit Shah' },
-
-]
+dropDataSet: any = []
+deliveryAgentList : any = []
 date: any
 currentCustomerData: any;
 disabledDate = (current: Date): boolean =>
@@ -67,7 +64,7 @@ indeterminate: boolean = false;
 listOfCurrentPageData: readonly Data[] = [];
 setOfCheckedId = new Set<number>();
 
-constructor() { }
+constructor(private router:Router, private acRoute:ActivatedRoute, private http:HttpService, private message:NzMessageService) { }
 
 handleCancel() {
   this.isModalOpen = false
@@ -76,11 +73,63 @@ handleCancel() {
 }
 
 ngOnInit(): void {
-  this.getPickupData()
+  this.acRoute.queryParams.subscribe((res:any)=>{
+    if(res['tabSection']){
+      this.selectedIndex = Number(res['tabSection'])
+    }else{
+      this.selectedIndex = 0
+    }
+  })
+  this.getDropData()
 }
 
-getPickupData(tableFilter?) {
+getDeliveryAgent(){
+  
+  let data = {}
+  data['page'] = 1;
+  data['limit'] = 30;
+  data['role'] = 8
+  this.http.getEmployeeList(data).subscribe((res: any) => {
+  this.deliveryAgentList = res?.data?.results
+  })
+}
 
+
+getDropData(tableFilter?) {
+  this.api_call_loader['listLoader'] = true
+  let data = {}
+  if (this.currDeliveryAgent) {
+    data['filter_by_branch'] = this.currDeliveryAgent
+  }
+  if (this.searchValue) {
+    this.page = 1;
+    data['page'] = this.page
+    data['keyword'] = this.searchValue
+  }
+  if (tableFilter) {
+    this.page = tableFilter?.pageIndex;
+    this.globalPageSize = tableFilter?.pageSize;
+    data['page'] = this.page
+    data['limit'] = this.globalPageSize
+  } else {
+    data['page'] = this.page
+    data['limit'] = this.globalPageSize
+  }
+  if (this.date?.length > 0) {
+    data['start_date'] = moment(this.date[0]).format("YYYY-MM-DD")
+    data['end_date'] = moment(this.date[1]).format("YYYY-MM-DD")
+  }
+  data['delivery_type'] = "DROP"
+  this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
+    if (res?.success) {
+      this.dropDataSet = res?.data
+      this.total_count = res?.total_count
+      this.api_call_loader['listLoader'] = false
+    } else {
+      this.message.error(res?.message)
+      this.api_call_loader['listLoader'] = false
+    }
+  })
 }
 
 resetFilters() {
@@ -136,6 +185,11 @@ customerActions(type, data) {
     this.isDeleteOpen = true
     this.currentCustomerData = data
   }
+}
+
+onTabChange(tab) {
+  this.selectedIndex = tab
+  this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.selectedIndex } });
 }
 
 }
