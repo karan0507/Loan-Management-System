@@ -68,7 +68,7 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
     formData.append('reporting_manager', this.addEmployeeForm.get('reportingManager').value);
     formData.append('role', this.addEmployeeForm.get('role').value);
     let branch:any[]=[this.addEmployeeForm.get('branch').value];
-    formData.append('branches_assigned',JSON.stringify(branch));
+    formData.append('branches_assigned',JSON.stringify(this.addEmployeeForm.get('branch').value));
     // formData.append('is_active', this.addEmployeeForm.get('status').value == "Active" ? 'active' : 'inactive');
     if (!this.isEditMode) {
       formData.append('password', this.addEmployeeForm.get('password').value);

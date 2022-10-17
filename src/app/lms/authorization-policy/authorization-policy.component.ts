@@ -15,17 +15,45 @@ export class AuthorizationPolicyComponent implements OnInit {
   //modal
   isModalOpen: boolean = false;
   isOkLoading: boolean;
+  loanAmount:any={
+    "text" :"",
+    "value" : ""
+  };
+  NumOfLoanPerCustomer:any={
+    "text" : "",
+    "value" : ""
+  };
+  authTableData:any;
   loanAmountForm: any;
   NumOfloanForm: any;
   ngOnInit(): void {
-   
+   this.getAuthorizationPolicy();
    
   }
 
+  getAuthorizationPolicy(){
+    this.http.getAuthorizationPolicy().subscribe((res:any)=>{
+        if(res?.success){
+           this.authTableData = res?.data;
+           console.log(this.authTableData);
+           this.loanAmount.text=this.authTableData[0].rule_text;
+           this.loanAmount["value"]=this.authTableData[0].value;
+           this.NumOfLoanPerCustomer["text"]=this.authTableData[1].rule_text;
+           this.NumOfLoanPerCustomer["value"]=this.authTableData[1].value;
+        }else{
+          this.authTableData = res?.data;
+          console.log(this.authTableData);
+          
+        }
+    })
+  }
+
   formValue:number;
-  openModal(formValue) {
+  pk:any;
+  openModal(formValue,id) {
     this.isModalOpen=true;
     this.formValue=formValue
+    this.pk=id;
     if(formValue==1){
       this.loanAmountForm = this.formBuilder.group({
         currentLoanAmount: [null, [Validators.required, Validators.pattern("^[0-9]*$")]],
@@ -42,9 +70,33 @@ export class AuthorizationPolicyComponent implements OnInit {
 
   handlecancel() {
     this.isModalOpen = false;
+    this.loanAmountForm.reset();
   }
 
   onSave() {
     this.isOkLoading = true;
+
+    if(this.formValue==1){
+      let formData = new FormData();
+      formData.append('authorization_pk',this.pk);
+      formData.append('value', this.loanAmountForm.get('newLoanAmount').value);
+      this.http.updateAuthorizationPolicyForLoan(formData).subscribe((res:any)=>{
+         if(res?.success){
+            this.message.success(res?.message);
+            this.isOkLoading=false;
+            this.loanAmountForm.reset();
+            this.isModalOpen=false;
+         } else{
+             this.message.error(res?.message);
+             this.isOkLoading=false;
+             this.loanAmountForm.reset();
+             this.isModalOpen=false;
+          
+         }
+
+      })
+    } else{
+
+    }
   }
 }

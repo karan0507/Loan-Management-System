@@ -3,120 +3,116 @@
         <div class="row mb-3">
             <div class="col-xl-4  mb-xl-0 mb-2 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                    <input type="text"nz-input placeholder="Search text" [(ngModel)]="searchValue"
-                    (keyup.enter)="lmsCalculationList()"/>
+                    <input type="text" nz-input placeholder="Search text" [(ngModel)]="searchValue"
+                        (keyup.enter)="lmsCalculationList()" />
                 </nz-input-group>
                 <ng-template #suffixIconButton>
-                    <button nz-button nzType="secondary" nzSearch (click)="lmsCalculationList()"><i nz-icon nzType="search"></i></button>
+                    <button nz-button nzType="secondary" nzSearch (click)="lmsCalculationList()"><i nz-icon
+                            nzType="search"></i></button>
                 </ng-template>
-                <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"  class="ml-2" (click)="resetFilters()">
+                <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                    class="ml-2" (click)="resetFilters()">
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
             <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
-                <nz-range-picker [(ngModel)]="dateFilterValues"  [nzRanges]="customRanges" (ngModelChange)="lmsCalculationList()" [nzDisabledDate]="disabledDate" class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;"></nz-range-picker>
-                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;"  [(ngModel)]="status"
-                    nzPlaceHolder="Filter By Payment Status">
-                    <nz-option [nzValue]="'approve'" nzLabel="Approved"></nz-option>
-                    <nz-option [nzValue]="'pending'" nzLabel="Pending"></nz-option>
-                    <nz-option [nzValue]="'reject'" nzLabel="Reject"></nz-option>
+                <nz-range-picker [(ngModel)]="dateFilterValues" [nzRanges]="customRanges"
+                    (ngModelChange)="lmsCalculationList()" [nzDisabledDate]="disabledDate" class="mb-xl-0 mb-2 me-2"
+                    style="min-width: 10rem;"></nz-range-picker>
+                <nz-select class="mr-2 mb-2"[(ngModel)]="currCustomer" (nzFocus)="getCustomerList()" nzPlaceHolder="FIlter by Customer"
+                     nzShowSearch nzAllowClear (ngModelChange)="lmsCalculationList()">
+                    <nz-option *ngFor="let item of customerList" [nzValue]="item?.id" [nzLabel]="item?.first_name + item?.customer_code">
+                    </nz-option>
+                </nz-select>
+                <nz-select class="mr-2 mb-2" [(ngModel)]="currLoan" (nzFocus)="getLoansList()" nzPlaceHolder="Filter by loan"
+                    nzShowSearch nzAllowClear (ngModelChange)="lmsCalculationList()">
+                    <nz-option *ngFor="let item of loanList" [nzValue]="item?.loan_unique_id" [nzLabel]="item?.loan_unique_id">
+                    </nz-option>
+                </nz-select>
+                <nz-select class="mr-2 mb-2" (nzFocus)="getDistributotrsList()" nzPlaceHolder="Select firm name"
+                   [(ngModel)]="currDistributor" nzShowSearch nzAllowClear (ngModelChange)="lmsCalculationList()">
+                    <nz-option *ngFor="let item of distributorList" [nzValue]="item?.id" [nzLabel]="item?.firm_name">
+                    </nz-option>
                 </nz-select>
             </div>
         </div>
 
         <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
             [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
-         <div class="totalCount">
-            <nz-table #basicTable [nzFrontPagination]="false" [nzData]="tableData" [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize" [nzTotal]="1" [nzScroll]="{ x: '2700px', y: '50vh' }" [nzShowTotal]="botTotalCount" [nzLoading]="api_loader['listLoader']"
-            (nzQueryParams)="tableData[0] ? lmsCalculationList($event) : ''">
-            <thead>
-                <tr>
-                    <th  [rowSpan]="2" nzWidth="5rem">Sr no.</th>
-                    <th [rowSpan]="2" >Loan ID</th>
-                    <th [rowSpan]="2" >Name</th>
-                    <th [rowSpan]="2" >Compounding</th>
-                    <th [rowSpan]="2" >Principal Amount</th>
-                    <th [rowSpan]="2" >Interest(%)</th>
-                    <th [rowSpan]="2" >Outstanding Amount</th>
-                    <th [rowSpan]="2" >Payout</th>
-                    <th [rowSpan]="2" >Rate(%)</th>
-                    <th [rowSpan]="2" >Payout Amount</th>
-                    <th [rowSpan]="2" >Interest Amount</th>
-                    <th [rowSpan]="2" >Cumulative Amount</th>
-                    <th [rowSpan]="2" >Repayment Amount</th>
-                    <th [rowSpan]="2" ># Days</th>
-                    <th [rowSpan]="2" >Status</th>
-                    <th [rowSpan]="2" >Date</th>
-                  <th nzRight="" [colSpan]="3">Jeweller Payout</th>
-                   
-                    <!-- <th nzWidth="5rem" nzRight>Action</th> -->
-                </tr>
-                <tr>
+        <div class="totalCount">
+            <nz-table #basicTable [nzData]="tableData" [nzTotal]="total_count" [nzFrontPagination]="false"
+                [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
+                [nzScroll]="{ x: '2700px', y: '50vh' }" [nzShowTotal]="botTotalCount"
+                [nzLoading]="api_loader['listLoader']"
+                (nzQueryParams)="tableData[0] ? lmsCalculationList($event) : null">
+                <thead>
+                    <tr>
+                        <th [rowSpan]="2" nzWidth="5rem">Sr no.</th>
+                        <th [rowSpan]="2">Loan ID</th>
+                        <th [rowSpan]="2">Name</th>
+                        <th [rowSpan]="2">Compounding</th>
+                        <th [rowSpan]="2">Principal Amount</th>
+                        <th [rowSpan]="2">Interest(%)</th>
+                        <th [rowSpan]="2">Outstanding Amount</th>
+                        <!-- <th [rowSpan]="2" >Payout</th> -->
+                        <th [rowSpan]="2">Payout Amount</th>
+                        <th [rowSpan]="2">Rate(%)</th>
+                        <th [rowSpan]="2">Interest Amount</th>
+                        <th [rowSpan]="2">Cumulative Amount</th>
+                        <th [rowSpan]="2">Repayment Amount</th>
+                        <th [rowSpan]="2"># Days</th>
+                        <th [rowSpan]="2">Status</th>
+                        <th [rowSpan]="2">Date</th>
+                        <th nzRight [colSpan]="3">Jeweller Payout</th>
 
-                    <th nzRight>Convenience Fee</th>
-                    <th nzRight>Bank Transfer Fee</th>
-                    <th nzRight>Processing Fee</th>
-                    <!-- <th>Collateral Handeling Charges</th>
+                        <!-- <th nzWidth="5rem" nzRight>Action</th> -->
+                    </tr>
+                    <tr>
+
+                        <th nzRight>Processing Fees</th>
+                        <th nzRight>Bank Transfer Fee</th>
+                        <th nzRight>Processing Fee</th>
+                        <!-- <th>Collateral Handeling Charges</th>
                     <th>Valuation Fee</th>
                     <th>Late Fee</th> -->
-                </tr>
-            </thead>
-            <tbody>
-                <tr  *ngFor="let data of tableData; index as i">
-                    <!-- <td  nzWidth="5rem"  >1</td> -->
-                    <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
-                    <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                    <td>{{data.loan_id}}</td>
-                    <td>{{data.name}}</td>
-                     <td>{{data.mobile}}</td>
-                     <td>{{data.email_id}}</td>
-                     <td>{{"₹" +data.compounding}}</td>
-                     <td>{{"₹" +data.principle_amount}}</td>
-                     <td>{{data.interest+"%"}}</td>
-                     <td> {{"₹" + data.outstanding_amount}}</td>
-                     <td>{{"₹" + data.loan_detail?.outstanding_amount ?data.loan_detail?.outstanding_amount  : '-' }}</td>
-                     <td>{{data.rate}}</td>
-                     <td>{{"₹" +data.payout_amount}}</td>
-                     <td>{{"₹" +data.interest_amount}}</td>
-                     <td>{{"₹" +data.cumulative_amount}}</td>
-                     <td>{{"₹" +data.Repayment_amount}}</td>
-                     <td>{{data.days}}</td>
-                     <td>{{data.status}}</td>
-                     <td>{{data.date}}</td>
-                     <td>{{"₹" +data.convenience_fee}}</td>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let data of tableData; index as i">
+                        <!-- <td  nzWidth="5rem"  >1</td> -->
+                        <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                        <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                        <td>{{data?.loan_detail?.loan_request?.loan_unique_id ?
+                            data?.loan_detail?.loan_request?.loan_unique_id : '-'}}</td>
+                        <td>{{data?.loan_detail?.loan_request?.customer?.first_name ?
+                            data?.loan_detail?.loan_request?.customer?.first_name : '-'}}</td>
+                        <td>{{"₹" + (data?.compounded_by ? global.amountFromatterFinction(data?.compounded_by) : '0')}}
+                        </td>
+                        <td>{{"₹" + (data?.principal_amount ? global.amountFromatterFinction(data?.principal_amount) :
+                            '0')}}</td>
+                        <td>{{(data?.interest_rate ? data?.interest_rate : '0') + "%"}}</td>
+                        <td> {{"₹" + (data?.outstanding_amount > 0 ?
+                            global.amountFromatterFinction(data?.outstanding_amount) : '0')}}</td>
+                        <td> {{"₹" + (data?.payout_cumulative_amount ?
+                            global.amountFromatterFinction(data?.payout_cumulative_amount) : '0')}}</td>
+                        <td>{{(data?.payout_interest_rate ? data?.payout_interest_rate : '0') + "%" }}</td>
+                        <td>{{"₹" + (data?.payout_interest_rate_amount ?
+                            global.amountFromatterFinction(data?.payout_interest_rate_amount) : '0')}}</td>
+                        <td> {{"₹" + (data?.payout_cumulative_amount ? data?.payout_cumulative_amount : '0')}}</td>
+                        <td> {{"₹" + (data?.repayment_amount ? data?.repayment_amount : '0')}}</td>
+
+                        <td>{{data?.number_of_days ? data?.number_of_days : '-'}}</td>
+                        <td>{{data?.remarks ? data?.remarks : '-'}}</td>
+                        <td>{{data?.created_at ? (data?.created_at | date:'medium') : '-'}}</td>
+                        <!-- <td>{{"₹" +data.convenience_fee}}</td>
                      <td>{{"₹" +data.bank_transfer_fee}}</td>
-                     <td>{{"₹" +data.processing_fee}}</td>
-                     <td>{{"₹" +data.collateral_handeling_charges}}</td>
-                     <td>{{"₹" +data.collateral_handeling_charges}}</td>
-                     <td>{{"₹" +data.late_fee}}</td>
-                    
-                    <td nzRight>
-                        <div>
-                            <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
-                                [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown">
-                                <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                            </a>
-                            <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                <ul nz-menu>    
-                                    <!-- <li nz-menu-item *ngIf="status=='pending'">
-                                        <span class="m-l-5" >View</span>
-                                    </li> -->
-                                    <li nz-menu-item>
-                                        <span class="m-l-5">Download</span>
-                                    </li>
-                                    <!-- <li nz-menu-item *ngIf="status=='pending'">
-                                        <span class="m-l-5" >Approve</span>
-                                    </li> -->
-                                    <!-- <li nz-menu-item *ngIf="status=='pending'">
-                                        <span class="m-l-5" >Reject</span>
-                                    </li> -->
-                                </ul>
-                            </nz-dropdown-menu>
-                        </div>
-                    </td>
-                </tr>
-            </tbody>
-        </nz-table>
+                     <td>{{"₹" +data.processing_fee}}</td> -->
+                        <td nzRight>{{data?.all_fees?.length > 0 ? ("₹" + data?.all_fees[0]?.fees_amount) : '0'}}</td>
+                        <td nzRight>{{data?.all_fees?.length > 0 ? ("₹" + data?.all_fees[1]?.fees_amount) : '0'}}</td>
+                        <td nzRight>{{data?.all_fees?.length > 0 ? ("₹" + data?.all_fees[2]?.fees_amount) : '0'}}</td>
+                    </tr>
+                </tbody>
+            </nz-table>
         </div>
         <ng-template #botTotalCount>
             <div class="font-weight-semibold">
