@@ -3,6 +3,7 @@ import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@ang
 import { ActivatedRoute, Router } from '@angular/router';
 import { differenceInCalendarDays } from 'date-fns';
 import { NzMessageService } from 'ng-zorro-antd/message';
+import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
 import { HttpService } from 'src/app/shared/services/http.service';
 
 @Component({
@@ -10,7 +11,7 @@ import { HttpService } from 'src/app/shared/services/http.service';
   templateUrl: './add-edit-scheme.component.html',
   styleUrls: ['./add-edit-scheme.component.css']
 })
-export class AddEditSchemeComponent implements OnInit {
+export class AddEditSchemeComponent implements OnInit, ComponentCanDeactivate {
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
     differenceInCalendarDays(current, new Date()) > 0;
@@ -28,10 +29,15 @@ export class AddEditSchemeComponent implements OnInit {
   };
 
   schemeForm: FormGroup
+  isDirty =false;
+
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService,
     private route: Router, private acRoute: ActivatedRoute) { }
 
   isEditMode: boolean = false;
+  canDeactivate(): boolean{
+    return !this.isDirty
+  };
   ngOnInit(): void {
     this.getLendersList();
     this.schemeForm = this.fb.group({
@@ -79,7 +85,7 @@ export class AddEditSchemeComponent implements OnInit {
   isOkLoading: boolean;
   handleOkSubmit() {
     this.isOkLoading = true;
-
+    this.isDirty = false;
     let lenderAssigned: any[] = [];
     for (let i in this.lenderCheckbox) {
       if (this.lenderCheckbox[i] === true) {
