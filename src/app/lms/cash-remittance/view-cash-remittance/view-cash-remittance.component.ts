@@ -5,6 +5,7 @@ import { GlobalServicesService } from 'src/app/shared/services/global-services.s
 import { differenceInCalendarDays } from 'date-fns';
 import * as moment from 'moment';
 import { ActivatedRoute, Router } from '@angular/router';
+import { FormGroup, Validators, FormBuilder } from '@angular/forms';
 
 
 @Component({
@@ -13,20 +14,20 @@ import { ActivatedRoute, Router } from '@angular/router';
   styleUrls: ['./view-cash-remittance.component.css']
 })
 export class ViewCashRemittanceComponent implements OnInit {
+   viewCashRemittanceData:any;
 
-
-  viewCashRemittanceData = [{
-    "customer_name": "Rahul",
-    "loan_id": "123548",
-    "principle_amount": "50000",
-    "outstanding_amount": "50000",
-    "due_date": "Dec 20,2022",
-    "amount_paid": "50000",
-    "branch_name": "pune",
-    "repayment_type": "cash"
-  }]
+  // viewCashRemittanceData = [{
+  //   "customer_name": "Rahul",
+  //   "loan_id": "123548",
+  //   "principle_amount": "50000",
+  //   "outstanding_amount": "50000",
+  //   "due_date": "Dec 20,2022",
+  //   "amount_paid": "50000",
+  //   "branch_name": "pune",
+  //   "repayment_type": "cash"
+  // }]
   id: string;
-  constructor(private acRoute: ActivatedRoute, private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
+  constructor(private formBuilder : FormBuilder,private acRoute: ActivatedRoute, private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
 
   ngOnInit(): void {
     this.page = 1;
@@ -37,7 +38,12 @@ export class ViewCashRemittanceComponent implements OnInit {
       }
     })
     this.getViewCashRemittanceList();
+    this.remarkShow=this.formBuilder.group({
+      remark: [this.reamarks],
+    })
   }
+  stakeHolderStatus:any;
+  remarkShow : FormGroup;
   searchValue: any;
   dateFilterValues: any;
   status: any;
@@ -65,6 +71,7 @@ export class ViewCashRemittanceComponent implements OnInit {
     // d.setMonth(d.getMonth() - 3);
   };
    remittanceData:any ;
+   reamarks:any="";
   getViewCashRemittanceList() {
     this.api_loader["listLoader"] = false;
     let data = new FormData();
@@ -72,8 +79,18 @@ export class ViewCashRemittanceComponent implements OnInit {
     this.http.getViewCashRemittanceList(data).subscribe((res: any) => {
       if (res?.success) {
         this.remittanceData=res?.data;
+        if
+       ( res?.data?.stakeholder_status?.name=="Approved"){
+        this.stakeHolderStatus=true
+       } else{
+        this.stakeHolderStatus=false;
+       }
         this.viewCashRemittanceData=res?.data?.cash_loans;
+        this.total_count=res?.data?.cash_loans.length;
+        this.reamarks=res?.data?.remarks;
+        this.remarkShow.setValue({'remark': this.reamarks})
         
+      
       } else {
         this.api_loader["listLoader"] = false;
       }

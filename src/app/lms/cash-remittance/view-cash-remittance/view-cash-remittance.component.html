@@ -5,8 +5,11 @@
     <div class="text-right mb-3">
         
         <label class="font-size-14 align-self-center text-muted mr-5 mb-3 mb-md-0 "> Status - 
-            <span class="text-dark mr-3">Active</span>
-            <img src="../../../../assets/images/icons/Vectoractive.svg"></label>
+            <span *ngIf="stakeHolderStatus==true" class="text-dark mr-3">Active</span>
+            <span *ngIf="stakeHolderStatus==false" class="text-dark mr-3">Rejected</span>
+            <img  *ngIf="stakeHolderStatus==true" src="../../../../assets/images/icons/Vectoractive.svg">
+            <!-- <img  class="mr-3" *ngIf="stakeHolderStatus==false" src="../../../../assets/images/icons/fluent_person-delete-20-regular.svg"> -->
+        </label>
     </div>
    
         
@@ -43,7 +46,7 @@
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">No of Loans</label>
-                        <h6>2</h6>
+                        <h6>{{remittanceData?.cash_loans?.length ? remittanceData?.cash_loans?.length : '-' }}</h6>
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">Total Amount</label>
@@ -59,7 +62,13 @@
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">remarks</label>
-                        <textarea rows="4"  [readonly]="true" style="background-color: #e8f2f3; " nz-input></textarea>
+                        <form nz-form [formGroup]="remarkShow">
+                           <nz-form-item>
+                            <nz-form-control>
+                           <textarea rows="4" formControlName="remark" [readonly]="true" style="background-color: #e8f2f3; " nz-input ><h6></h6></textarea>
+                             </nz-form-control>    
+                    </nz-form-item>   
+                    </form>
                     </div>
 
                 </div>
@@ -105,7 +114,7 @@
                 </div>
                 <!-- [nzScroll]="{ x: '2200px', y: '45vh' }"  -->
                 <div class="totalCount">
-                    <nz-table #basicTable [nzData]="viewCashRemittanceData" [nzTotal]="" [nzFrontPagination]="false"
+                    <nz-table #basicTable [nzData]="viewCashRemittanceData" [nzTotal]="total_count" [nzFrontPagination]="false"
                         [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize"
                         [nzLoading]="api_loader['listLoader']" [nzShowTotal]="botTotalCount"
                         
@@ -133,12 +142,12 @@
                                    {{data?.loan_detail?.loan_request?.customer?.first_name ? data?.loan_detail?.loan_request?.customer?.first_name : '-'}}
                                 </td>
                                 <td>{{data?.loan_detail?.loan_request?.loan_unique_id ? data?.loan_detail?.loan_request?.loan_unique_id : '-'}}</td>
-                                <td>{{data.amount}}</td>
+                                <td>{{data?.amount ? data?.amount : '-'}}</td>
+                                <td>-</td>
+                                <td>{{data?.receipt_date ? data?.receipt_date : '-'}}</td>
                                 <td>-</td>
                                 <td>-</td>
-                                <td>-</td>
-                                <td>-</td>
-                                <td nzRight>-</td>
+                                <td nzRight>{{data?.remarks ? data?.remarks : '-'}}</td>
                                 
                                
                             </tr>
@@ -146,7 +155,7 @@
                     </nz-table>
                     <ng-template #botTotalCount>
                         <div  class="font-weight-semibold">
-                            <b>1 Results Found </b>
+                            <b>{{total_count ? total_count : 0}} Results Found </b>
                         </div>
                         
                     </ng-template>

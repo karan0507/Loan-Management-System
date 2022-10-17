@@ -86,8 +86,10 @@ Today: [new Date(), new Date()],
       data['status']=this.status;
     }
     this.api_call_loader['listLoader'] = true;
+    this.collatralsList=[];
     this.http.getCollateralsList(data).subscribe((res: any) => {
       if (res?.success) {
+        this.collatralsList=[];
         this.total_count = res?.data.total_count;
         this.collatralsList = res?.data.results;
         this.api_call_loader['listLoader'] = false
@@ -107,6 +109,7 @@ Today: [new Date(), new Date()],
     this.vaultsFilter=null;
     this.distributorFilter=null;
     this.page = 1;
+    this.globalPageSize=30
     this.getCollatralsList();
   }
   
