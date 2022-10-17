@@ -84,7 +84,7 @@ export class AddEditCustomerComponent implements OnInit {
   addNewAddress(data?) {
     this.addrPrrof.push(this.addAddressControls(data))
   }
-  firm_name
+  
   get addrPrrof(): FormArray {
     return <FormArray>this.customerForm.get('addrPrrof');
   }
