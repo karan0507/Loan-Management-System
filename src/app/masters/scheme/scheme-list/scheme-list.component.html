@@ -13,17 +13,19 @@
                 <ng-template #searchButton>
                     <button nz-button nzType="secondary" (click)="getSchemeList()" nzSearch><i nz-icon
                             nzType="search"></i></button>
-                </ng-template> 
+                </ng-template>
                 <button nz-button nzType="primary" nzShape="circle" (click)="resetFilters()" nz-tooltip
-                    nzTooltipTitle="Reset Filter" class="ml-2"> 
-                    <i nz-icon nzType="undo"></i> 
+                    nzTooltipTitle="Reset Filter" class="ml-2">
+                    <i nz-icon nzType="undo"></i>
                 </button>
             </div>
             <div class="col-xl-8 mb-3  d-flex justify-content-xl-end flex-wrap">
                 <nz-range-picker style="min-width: 10rem;" [nzDisabledDate]="disabledDate" [nzRanges]="customRanges"
-                     [(ngModel)]="dateFilterValues" (ngModelChange)="getSchemeList()" class="mb-xl-0 mb-2 me-2">
+                    [(ngModel)]="dateFilterValues" (ngModelChange)="getSchemeList()" class="mb-xl-0 mb-2 me-2">
                 </nz-range-picker>
-                <nz-select name="value" class="mb-xl-0 mb-2" [(ngModel)]="status" style="min-width: 10rem;"  (nzFocus)="global.getStatus('for_scheme')" (ngModelChange)="getSchemeList()" nzPlaceHolder="Choose status" nzAllowClear>
+                <nz-select name="value" class="mb-xl-0 mb-2" [(ngModel)]="status" style="min-width: 10rem;"
+                    (nzFocus)="global.getStatus('for_scheme')" (ngModelChange)="getSchemeList()"
+                    nzPlaceHolder="Choose status" nzAllowClear>
                     <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
                     </nz-option>
                 </nz-select>
@@ -44,7 +46,7 @@
                         <th>Scheme Details</th>
                         <th>Activate Date</th>
                         <th>Deactivate Date</th>
-                        <!-- <th># of Lenders</th> -->
+                        <th># of Lenders</th>
                         <th>Created On</th>
                         <th>Created By</th>
                         <th nzRight>Status</th>
@@ -64,14 +66,15 @@
                         <td>
                             <div *ngFor="let schemeDetail of data.loan_schemes">
                                 {{schemeDetail.minimum_value +' - '+
-                                schemeDetail.maximum_value +' : '+ schemeDetail.interest_rate_monthly+'% P.M (' +schemeDetail.interest_rate_yearly+'% P.A)'}}
+                                schemeDetail.maximum_value +' : '+ schemeDetail.interest_rate_monthly+'% P.M ('
+                                +schemeDetail.interest_rate_yearly+'% P.A)'}}
                             </div>
                         </td>
                         <td>{{ data.activate_date ? data?.activate_date : '-' }}</td>
                         <td>{{ data.deactivate_date ? data.deactivate_date : '-' }}</td>
-                        <!-- <td class="pointer" (click)="data.lenders_assigned?.length? openCountModal(i): ''">
+                        <td class="pointer" (click)="data.lenders_assigned?.length? openCountModal(i): ''">
                             {{data.lenders_assigned ? data.lenders_assigned?.length : '0'}}
-                        </td> -->
+                        </td>
                         <td>{{data.created_at | date: "medium"}}</td>
                         <td>{{data.created_by? data.created_by : '-'}}</td>
                         <td nzRight>{{ data.status ? data.status : '-' }}</td>
@@ -141,24 +144,23 @@
     <nz-modal [(nzVisible)]="isCountModalOpen" nzClassName="titleContent" [nzTitle]="'Lenders'" [nzClosable]="true "
         (nzOnCancel)="this.isCountModalOpen=false" [nzFooter]="null" [nzWidth]="1000">
         <!-- for tables  -->
-        <nz-card>
-            <nz-table #columnTable [nzData]="countDataList" [nzTotal]="total_count" [nzShowTotal]="total_count"
-                [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="1" [nzPageSize]="10"
-                [nzScroll]="{ x: '', y: '50vh' }">
-                <!-- Lender Table  -->
-                <thead>
-                    <tr>
-                        <th nzWidth="5rem">Sr no.</th>
-                        <th>Lender Name</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let data of countDataList; index as i">
-                        <td nzWidth="5rem">{{i+1}}</td>
-                        <td>{{data.lender}}</td>
-                    </tr>
-                </tbody>
-            </nz-table>
+        <nz-card nzBorderless="true">
+            <nz-input-group class="mb-2" nzSearch [nzAddOnAfter]="suffixSearchPincodeButton">
+                <input type="text" nz-input placeholder="Search by lender name" [(ngModel)]="searchText"
+                    autocomplete="off" />
+            </nz-input-group>
+            <div *ngIf="countDataList?.length>0">
+                <nz-tag *ngFor="let data of countDataList | appFilter: searchText" [nzColor]="'#66A5AE33'"
+                    style="min-width: 7rem;" class="text-dark font-size-14 text-center">
+                    {{data.lender}}</nz-tag>
+            </div>
+            <div *ngIf="countDataList?.length==0">
+                No Lender Assigned!
+            </div>
         </nz-card>
+        <ng-template #suffixSearchPincodeButton>
+            <button nz-button nzType="secondary" nzSearch><i nz-icon nzType="search"></i></button>
+        </ng-template>
+
     </nz-modal>
 </section>

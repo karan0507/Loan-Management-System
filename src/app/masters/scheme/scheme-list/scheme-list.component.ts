@@ -152,4 +152,6 @@ export class SchemeListComponent implements OnInit {
     this.isCountModalOpen=true;
       this.countDataList=this.schemeList[index].lenders_assigned;
   }
+
+  searchText
 }

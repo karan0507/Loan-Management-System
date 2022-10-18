@@ -196,7 +196,7 @@
                         </ng-template>
                     </nz-page-header>
                     <nz-card class="card-bg-light">
-                        <div class="row">
+                        <div class="row" *ngIf="lender?.kyc_document?.length>0 ;else onlyDocuments">
                             <div class="col-md-4" *ngFor="let document of lender?.kyc_document">
                                 <div class="d-block mb-5">
                                     <div class="d-flex">
@@ -211,6 +211,14 @@
                                         <h6 *ngIf="document.document_master=='3'">PAN No: {{lender?.kyc_detail?.pan_no}}</h6> 
                                     </div>
                                 </div>
+                            </div>
+                        </div>
+                        <div class="row" #onlyDocuments>
+                            <div class="col-lg-4">
+                                <h6>Aadhar No: {{lender?.kyc_detail?.aadhar_no}}</h6> 
+                            </div>
+                            <div class="col-lg-4">
+                                <h6>PAN No: {{lender?.kyc_detail?.pan_no}}</h6> 
                             </div>
                         </div>
                     </nz-card>
