@@ -1,0 +1,122 @@
+<nz-modal [(nzVisible)]="isUpdateAmountModalOpen" [nzTitle]="null"
+    [nzContent]="modalUpdateAmountContent" [nzFooter]="modalUpdateAmountFooter" (nzOnCancel)="onCancel()"
+    [nzClosable]="true" [nzWidth]="1000">
+
+    <ng-template #modalUpdateAmountContent>
+        <h5 class="mb-3">Add Scheme Details</h5>
+
+        <form nz-form [formGroup]="addSchemeDetailForm" class="row">
+            <nz-form-item class="col-lg-6">
+              <nz-form-label [nzSpan]="9" nzRequired class="text-left">Minimum Amount (₹)</nz-form-label>
+              <nz-form-control [nzSpan]="14"  [nzErrorTip]="minAmountErrorTpl">
+                <input nz-input formControlName="minAmount" (change)="isDirty = true"/>
+                <ng-template #minAmountErrorTpl let-control>
+                  <ng-container *ngIf="control.hasError('required')">Please input Minimum Amount (₹)!</ng-container>
+                </ng-template>
+              </nz-form-control>
+            </nz-form-item>
+        
+            <nz-form-item class="col-lg-6">
+              <nz-form-label [nzSpan]="9" nzRequired class="text-left">Maximum Amount (₹)</nz-form-label>
+              <nz-form-control [nzSpan]="14"  [nzErrorTip]="maxAmountErrorTpl">
+                <input nz-input formControlName="maxAmount" (change)="isDirty = true" />
+                <ng-template #maxAmountErrorTpl let-control>
+                  <ng-container *ngIf="control.hasError('required')">Please input Maximum Amount (₹)!</ng-container>
+                </ng-template>
+              </nz-form-control>
+            </nz-form-item>
+            <nz-form-item class="col-lg-6">
+              <nz-form-label [nzSpan]="9" nzRequired class="text-left">Tenor (Days)</nz-form-label>
+              <nz-form-control [nzSpan]="14"  [nzErrorTip]="TenorErrorTpl">
+                <input nz-input formControlName="tenor" (change)="isDirty = true"/>
+                <ng-template #TenoreErrorTpl let-control>
+                  <ng-container *ngIf="control.hasError('required')">Please input Tenor!</ng-container>
+                </ng-template>
+              </nz-form-control>
+            </nz-form-item>
+        
+            <nz-form-item class="col-lg-6">
+              <nz-form-label [nzSpan]="9" nzRequired class="text-left">Compounded by</nz-form-label>
+              <nz-form-control [nzSpan]="14"  [nzErrorTip]="CompoundedErrorTpl">
+                <nz-select formControlName="compoundedby"  nzPlaceHolder="Choose compounded by" (change)="isDirty = true" nzAllowClear>
+                    <nz-option [nzLabel]="'Daily'" [nzValue]="'Daily'"></nz-option>
+                    <nz-option [nzLabel]="'Monthly'" [nzValue]="'Monthly'"></nz-option>
+                    <nz-option [nzLabel]="'Quarterly'" [nzValue]="'Quarterly'"></nz-option>
+                    <nz-option [nzLabel]="'Yearly'" [nzValue]="'Yearly'"></nz-option>
+                </nz-select>
+                <ng-template #CompoundedErrorTpl let-control>
+                  <ng-container *ngIf="control.hasError('required')">Please select Compounded by!</ng-container>
+                </ng-template>
+              </nz-form-control>
+            </nz-form-item>
+            <nz-form-item class="col-lg-6">
+              <nz-form-label [nzSpan]="9" nzRequired class="text-left">Rate of Interest (%)</nz-form-label>
+              <nz-form-control [nzSpan]="14"  [nzErrorTip]="roiErrorTpl">
+                <input nz-input formControlName="roi" (change)="isDirty = true"/>
+                <ng-template #roiErrorTpl let-control>
+                  <ng-container *ngIf="control.hasError('required')">Please input your Rate of Interest!</ng-container>
+                </ng-template>
+              </nz-form-control>
+            </nz-form-item>
+        
+            <nz-form-item class="col-lg-6">
+              <nz-form-label [nzSpan]="9" nzRequired class="text-left">Processing Fees (%)</nz-form-label>
+              <nz-form-control [nzSpan]="14"  [nzErrorTip]="ProcessingFeesErrorTpl">
+                <input nz-input formControlName="processingFees" (change)="isDirty = true" />
+                <ng-template #ProcessingFeesErrorTpl let-control>
+                  <ng-container *ngIf="control.hasError('required')">Please input Processing Fees!</ng-container>
+                </ng-template>
+              </nz-form-control>
+            </nz-form-item>
+            <nz-form-item class="col-lg-6">
+              <nz-form-label [nzSpan]="9" nzRequired class="text-left">Valuation Fees (%)</nz-form-label>
+              <nz-form-control [nzSpan]="14"  [nzErrorTip]="ValuationFeesErrorTpl">
+                <input nz-input formControlName="valuationFees" (change)="isDirty = true"/>
+                <ng-template #ValuationFeesErrorTpl let-control>
+                  <ng-container *ngIf="control.hasError('required')">Please input your Valuation Fees!</ng-container>
+                </ng-template>
+              </nz-form-control>
+            </nz-form-item>
+        
+            <nz-form-item class="col-lg-6">
+              <nz-form-label [nzSpan]="9" nzRequired class="text-left">Penal Interest (%)</nz-form-label>
+              <nz-form-control [nzSpan]="14"  [nzErrorTip]="PenalInterestschemeNameErrorTpl">
+                <input nz-input formControlName="panelInterest" (change)="isDirty = true" />
+                <ng-template #PenalInterestschemeNameErrorTpl let-control>
+                  <ng-container *ngIf="control.hasError('required')">Please input Penal Interest!</ng-container>
+                </ng-template>
+              </nz-form-control>
+            </nz-form-item>
+
+            <h5 class="my-3">Add Jeweler’s Payout</h5>
+            <nz-form-item class="col-lg-6">
+                <nz-form-label [nzSpan]="9" nzRequired class="text-left">Valuation Fees (%)</nz-form-label>
+                <nz-form-control [nzSpan]="14"  [nzErrorTip]="JwellerValuationFeesErrorTpl">
+                  <input nz-input formControlName="jewellerValuationFees" (change)="isDirty = true"/>
+                  <ng-template #JwellerValuationFeesErrorTpl let-control>
+                    <ng-container *ngIf="control.hasError('required')">Please input your Valuation Fees!</ng-container>
+                  </ng-template>
+                </nz-form-control>
+              </nz-form-item>
+          
+              <nz-form-item class="col-lg-6">
+                <nz-form-label [nzSpan]="9" nzRequired class="text-left">Interest (%)</nz-form-label>
+                <nz-form-control [nzSpan]="14"  [nzErrorTip]="InterestErrorTpl">
+                  <input nz-input formControlName="interest" (change)="isDirty = true" />
+                  <ng-template #InterestErrorTpl let-control>
+                    <ng-container *ngIf="control.hasError('required')">Please input Interest!</ng-container>
+                  </ng-template>
+                </nz-form-control>
+              </nz-form-item>
+          </form> 
+
+    </ng-template>
+    <ng-template #modalUpdateAmountFooter>
+        <div class="text-end">
+            <button nz-button nzType="default" (click)="onCancel()">Cancel</button>
+            <button nz-button nzType="primary" (click)="handleOk(1)" [nzLoading]="isOkLoading" [disabled]="addSchemeDetailForm.invalid ? true : false">Add</button>
+        </div>
+    </ng-template>
+    
+
+</nz-modal>

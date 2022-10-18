@@ -464,10 +464,12 @@
             
                 <nz-dropdown-menu #editMenu="nzDropdownMenu">
                     <ul nz-menu>
-                        <li nz-menu-item routerLink="/masters/employee/edit-employee"
+                        <li nz-menu-item routerLink="/lms/loans/edit-loan"
                         [queryParams]="{id: details?.id}">Edit</li>
                         <li nz-menu-item>Upload Agreement</li>
-                        <li nz-menu-item>View Agreement</li>
+                        <li nz-menu-item routerLink="/lms/loans/loan-approval"
+                        [queryParams]="{id : details?.id}"
+                        >View Agreement</li>
                     </ul>
                 </nz-dropdown-menu>
         </div>

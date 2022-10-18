@@ -70,7 +70,7 @@ Today: [new Date(), new Date()],
     }
     if (this.searchValue) {
       data['page'] = 1
-      data['search'] = this.searchValue
+      data['keyword'] = this.searchValue
     }
     if (this.dateFilterValues) {
       data['start_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
