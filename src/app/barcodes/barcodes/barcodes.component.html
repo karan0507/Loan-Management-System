@@ -149,7 +149,7 @@
         </form>
     </ng-template>
     <ng-template #modalFooter>
-        <button nz-button nzType="default" (click)="handlecancel()">Cancel</button>
+        <button nz-button nzType="default" (click)="this.isModalOpen = false">Cancel</button>
         <button nz-button [disabled]="isStatusModal? !statusChangeForm.valid: !barcodeRegisForm.valid" nzType="primary" (click)="onSubmit()"
             [nzLoading]="this.api_call_loader['button']">Generate</button>
     </ng-template>
