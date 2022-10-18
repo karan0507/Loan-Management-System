@@ -29,7 +29,7 @@ export class UpdateLineComponent implements OnInit {
   ngOnInit(): void {
     this.updateLineForm = this.formBuilder.group({
       'updateLineDate' : [null,Validators.required],
-      'updateLineNewAmount': [null,[Validators.required, Validators.pattern("^[0-9]*$")]],
+      'updateLineNewAmount': [null,[Validators.required, Validators.pattern("^[0-9.]*$")]],
       'updateLineRemarks' : [null,Validators.required]
     },
     );

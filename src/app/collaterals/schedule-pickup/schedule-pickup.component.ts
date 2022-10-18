@@ -25,7 +25,8 @@ export class SchedulePickupComponent implements OnInit {
 
   currBranchCode: any;
   api_call_loader = {
-    'listLoader': false
+    'listLoader': false,
+    'btnLoader':false
   }
   // 
 
@@ -73,11 +74,14 @@ export class SchedulePickupComponent implements OnInit {
 
 
   getDeliveryPartner() {
-    
+    if(!this.scheduclePickUpForm.get('branch').value){
+      return this.message.warning("No Branch selected")
+    }
     let data = {}
     data['page'] = 1;
     data['limit'] = 30;
-    data['role'] = 9
+    data['role'] = 9;
+    data['filter_by_branch'] = this.scheduclePickUpForm.get('branch').value;    
     this.http.getEmployeeList(data).subscribe((res: any) => {
     this.deliveryAgentList = res?.data?.results
     })
@@ -155,7 +159,7 @@ export class SchedulePickupComponent implements OnInit {
     //find branch name from branch list in getbranches api
     let mybranchName = this.branchList.find(item => item.id == this.scheduclePickUpForm.value.branch)
     this.scheduleList.push({ ...this.scheduclePickUpForm.value, branchName: mybranchName.branch_name });
-   
+    
     let data = new FormData();
     data.append('branch',this.scheduclePickUpForm.get('branch').value ? this.scheduclePickUpForm.get('branch').value : '')
     data.append('delivery_agent',this.scheduclePickUpForm.get('pick_up_agent').value ? this.scheduclePickUpForm.get('pick_up_agent').value : 4)
@@ -166,11 +170,14 @@ export class SchedulePickupComponent implements OnInit {
     data.append('date',this.scheduclePickUpForm.get('date').value ? moment(this.scheduclePickUpForm.get('date').value).format("YYYY-MM-DD") : '');
 
     data.append('disburse_loans',JSON.stringify(Array.from(this.setOfCheckedId)))
-    console.log(this.setOfCheckedId); 
+    this.api_call_loader['btnLoader'] = true;
     this.http.schedulePickupDrop(data).subscribe((res:any)=>{
       if(res?.success){
         this.api_call_loader['btnLoader'] = false;
         this.message.success(res?.message)
+      }else{
+        this.api_call_loader['btnLoader'] = false;
+        this.message.error(res?.message)
       }
     })
 

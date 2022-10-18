@@ -74,7 +74,7 @@
                             <a routerLink="/masters/employee/view-employee"
                                 [queryParams]="{id: employee.id}">{{employee.first_name}}</a>
                         </td>
-                        <td>{{employee.employee_code}}</td>
+                        <td>{{employee.employee_code? employee.employee_code:'-'}}</td>
                         <td class="pointer"  (click)="employee.branches_assigned?.length? openCountModal(i): ''">
                             {{employee.branches_assigned ? employee.branches_assigned?.length : '0'}}
                         </td>
@@ -85,12 +85,12 @@
                             <span nz-icon nzType="info-circle" *ngIf="employee.role?.role" class="pointer ms-1" (click)="openRoleModal(employee.role)"
                                 nzTheme="outline"></span>
                         </td>
-                        <td>{{employee.designation?.designation}}</td>
+                        <td>{{employee.designation?.designation? employee.designation?.designation :'-'}}</td>
 
-                        <td>{{employee.created_at | date: 'medium'}}</td>
+                        <td>{{employee.created_at? (employee.created_at | date: 'medium') :'-'}}</td>
 
-                        <td>{{ employee.created_by?.name}}</td>
-                        <td nzRight>{{employee.status}}</td>
+                        <td>{{ employee.created_by?.name?employee.created_by?.name:'-'}}</td>
+                        <td nzRight>{{employee.status? employee.status :'-'}}</td>
                         <td nzRight>
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"

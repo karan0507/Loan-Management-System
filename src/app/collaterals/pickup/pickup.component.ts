@@ -2,7 +2,7 @@ import { NzMessageService } from 'ng-zorro-antd/message';
 import { Component, OnInit } from '@angular/core';
 import { Data, ActivatedRoute } from '@angular/router';
 import { differenceInCalendarDays } from 'date-fns';
-import {  Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
 import * as moment from 'moment';
@@ -20,15 +20,13 @@ export class PickupComponent implements OnInit {
   }
   // TabIndex 
   selectedIndex = 0;
-  status:string ='All';
+  status: string = 'All';
   isModalOpen: boolean = false
   isCheckPakage: boolean = false
   isDeletePickUp: boolean = false
   searchValue: any
-  pickupPartner: any = [{ id: '101', name: 'Ruchit Shah' },
-  { id: '102', name: 'Sanjit Pawar' },
-  { id: '103', name: 'Rohan Singh' }]
-  _currPartner : any;
+  pickupPartner: any = []
+  _currPartner: any;
   filterByStatus: any
   stageStatusList: any = []
   checkPageDataList: any = []
@@ -56,7 +54,7 @@ export class PickupComponent implements OnInit {
   total_count: any;
   page: any = 1
   globalPageSize: any = '30'
-  currDeliveryAgent:any;
+  currDeliveryAgent: any;
 
   // Checked:
   checked: boolean = false;
@@ -65,19 +63,31 @@ export class PickupComponent implements OnInit {
   setOfCheckedId = new Set<number>();
   viewDate = new Date()
   events: any
-  isCalendarView : boolean = false;
-  constructor(private router: Router,private acroute:ActivatedRoute, private globalService:GlobalServicesService, private _http:HttpService,
-    private message:NzMessageService) { }
+  isCalendarView: boolean = false;
+  constructor(private router: Router, private acroute: ActivatedRoute, private globalService: GlobalServicesService, private _http: HttpService,
+    private message: NzMessageService) { }
 
   ngOnInit(): void {
-    this.acroute.queryParams.subscribe((res:any)=>{
-      if(res['tabSection']){
+    this.acroute.queryParams.subscribe((res: any) => {
+      if (res['tabSection']) {
         this.selectedIndex = Number(res['tabSection'])
-      }else{
+      } else {
         this.selectedIndex = 0
       }
     })
     this.getPickupData()
+  }
+
+
+  getDeliveryPartner() {
+
+    let data = {}
+    data['page'] = 1;
+    data['limit'] = 30;
+    data['role'] = 9
+    this._http.getEmployeeList(data).subscribe((res: any) => {
+      this.pickupPartner = res?.data?.results
+    })
   }
 
   getPickupData(tableFilter?) {
@@ -105,6 +115,9 @@ export class PickupComponent implements OnInit {
       data['end_date'] = moment(this.date[1]).format("YYYY-MM-DD")
     }
     data['delivery_type'] = "PICKUP"
+    if(this._currPartner){
+      data['delivery_agent'] = this._currPartner
+    }
     this._http.getDeliveryListPickDrop(data).subscribe((res: any) => {
       if (res?.success) {
         this.pickupDataset = res?.data
@@ -118,7 +131,10 @@ export class PickupComponent implements OnInit {
   }
 
   resetFilters() {
-
+    this.searchValue = null;
+    this._currPartner = null;
+    this.date = null;
+    this.getPickupData()
   }
 
   handleCancel() {

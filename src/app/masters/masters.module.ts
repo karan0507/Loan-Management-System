@@ -20,10 +20,11 @@ import { ViewVaultComponent } from './vaults/view-vault/view-vault.component';
 import { ViewSchemeComponent } from './scheme/view-scheme/view-scheme.component';
 import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import { SharedModule } from '../shared/shared.module';
+import { SchemeDetailsComponent } from './scheme/add-edit-scheme/scheme-details/scheme-details.component';
 
 
 @NgModule({
-  declarations: [EmployeesComponent, DeliveryPersonComponent, BranchesComponent, VaultsComponent, AddEmployeComponent, PasswordComponent, AddBranchComponent, AddVaultComponent, SchemeListComponent, AddEditSchemeComponent, ViewEmployeeComponent, ViewBranchComponent, ViewVaultComponent, ViewSchemeComponent],
+  declarations: [EmployeesComponent, DeliveryPersonComponent, BranchesComponent, VaultsComponent, AddEmployeComponent, PasswordComponent, AddBranchComponent, AddVaultComponent, SchemeListComponent, AddEditSchemeComponent, ViewEmployeeComponent, ViewBranchComponent, ViewVaultComponent, ViewSchemeComponent, SchemeDetailsComponent],
   imports: [
     CommonModule,
     MastersRoutingModule,

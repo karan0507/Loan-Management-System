@@ -76,7 +76,7 @@
                             </td>
                         <td nzWidth="8rem" class="text-left">{{data?.customer_code}}</td>
                         <td >{{data?.mobile_number}}    </td>
-                        <td >{{data?.branch ? data?.branch?.branch_name : '--'}}</td>
+                        <td >{{data?.branch?.branch_name ? data?.branch?.branch_name : '--'}}</td>
                         <td>
                             <!-- isCountModal = true; _currCountData = data?.loans; title = 'Loans' -->
                             <div [ngClass]="data?.loans?.length > 0 ? 'pointer' : ''" [style.pointer-events]="data?.loans?.length > 0 ? 'auto' : 'none'" [routerLink]="['view-customer']" [queryParams]="{id:data.id, tabSection:1}">

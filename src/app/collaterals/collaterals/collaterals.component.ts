@@ -49,16 +49,31 @@ Today: [new Date(), new Date()],
   distributorFilter:any;
   vaultsFilter : any;
   status : any;
- 
+  globalBranchData:any;
   ngOnInit(): void {
     this.page = 1;
+
     this.globalPageSize = '30';
+    this.global.globalBranchData.subscribe((res: any) => {
+      if (res) {
+        this.globalBranchData = res;
+        this.getCollatralsList();
+      }
+      if (res == 0 || res == '') {
+        this.globalBranchData = null
+        this.getCollatralsList();
+
+      }
+    })
     this.getCollatralsList()
   } 
-
+  unsubscribeList = { 'branchId': null }
   getCollatralsList(tableFilter?) {
     this.api_call_loader['listLoader'] = true
     let data = {}
+    if(this.globalBranchData){
+      data['branch']=this.globalBranchData;
+    }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
@@ -70,11 +85,11 @@ Today: [new Date(), new Date()],
     }
     if (this.searchValue) {
       data['page'] = 1
-      data['search'] = this.searchValue
+      data['keyword'] = this.searchValue
     }
     if (this.dateFilterValues) {
-      data['start_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
-      data['end_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
+      data['from_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
+      data['to_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
     }
     if(this.distributorFilter){
       data['distributor_firm']=this.distributorFilter;
@@ -83,7 +98,7 @@ Today: [new Date(), new Date()],
       data['vault']=this.vaultsFilter;
     }
     if(this.status){
-      data['status']=this.status;
+      data['status_id']=this.status;
     }
     this.api_call_loader['listLoader'] = true;
     this.collatralsList=[];
