@@ -1,7 +1,7 @@
 <section>
     <nz-card>
         <div class="row mb-3">
-            <div class="col-xl-4  mb-xl-0 mb-2 d-flex">
+            <div class="col-xl-3  mb-xl-0 mb-2 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                     <input type="text" nz-input placeholder="Search text" [(ngModel)]="searchValue"
                         (keyup.enter)="getCashRemittanceList()" />
@@ -15,25 +15,36 @@
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
-            <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
+            <div class="col-xl-9 mb-3 d-flex justify-content-xl-end flex-wrap">
                 <nz-range-picker [(ngModel)]="dateFilterValues" [nzRanges]="customRanges"
                     (ngModelChange)="getCashRemittanceList()" [nzDisabledDate]="disabledDate" class="mb-xl-0 mb-2 me-2"
                     style="min-width: 10rem;"></nz-range-picker>
-                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzAllowClear [(ngModel)]="remittance_status"
-                    nzPlaceHolder="Filter By Payment Status" (ngModelChange)="getCashRemittanceList()">
-                    <nz-option [nzValue]="1" nzLabel="Approved"></nz-option>
-                    <nz-option [nzValue]="2" nzLabel="Rejected"></nz-option>
-                    <nz-option [nzValue]="3" nzLabel="Pending"></nz-option>
+
+                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;"
+                    nzPlaceHolder="Filter by Distributor List" [(ngModel)]="distributorFilter"
+                    (nzFocus)="getDistributors()" (ngModelChange)="getCashRemittanceList()" nzAllowClear nzShowSearch>
+                    <nz-option *ngFor="let distributor of distributors;index as i" [nzValue]="distributor?.id"
+                        [nzLabel]="distributor?.firm_name"></nz-option>
                 </nz-select>
+
+                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width : 10rem" nzPlaceHolder="Filter By status"
+                    [(ngModel)]="status" (nzFocus)="global.getStatus('for_lms')"
+                    (ngModelChange)="getCashRemittanceList()" nzAllowClear nzShowSearch>
+
+                    <nz-option *ngFor="let item of global?.statusList ; index as i " [nzValue]="item?.id"
+                        [nzLabel]="item?.name"></nz-option>
+                </nz-select>
+
             </div>
         </div>
 
         <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
             [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
         <div class="totalCount">
-            <nz-table #basicTable [nzFrontPagination]="false" [nzData]="tableData" [nzTotal]="total_count" [nzShowSizeChanger]="true"
-                [nzPageIndex]="page" [nzPageSize]="globalPageSize" [nzScroll]="{ x: '1000px', y: '50vh' }"
-                [nzShowTotal]="botTotalCount" [nzLoading]="api_loader['listLoader']"
+            <nz-table #basicTable [nzData]="tableData" [nzTotal]="total_count" [nzFrontPagination]="false"
+                [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
+                [nzScroll]="{ x: '1000px', y: '50vh' }" [nzShowTotal]="botTotalCount"
+                [nzLoading]="api_loader['listLoader']"
                 (nzQueryParams)="tableData[0] ? getCashRemittanceList($event) : null">
                 <thead>
                     <tr>
@@ -48,19 +59,22 @@
                         <th nzWidth="5rem" nzRight>Action</th>
                     </tr>
                 </thead>
-       
+
                 <tbody>
                     <tr *ngFor="let data of tableData; index as i">
                         <!-- <td  nzWidth="5rem"  >1</td>  -->
-                         <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                        <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                        <td>{{data?.distributor_firm?.firm_name ? data?.distributor_firm?.firm_name : '-'}}</td>
+                        <td><a style="color: #5e8bf6" routerLink="view-cash-remittance" [queryParams]="{id: data.pk}">{{data?.distributor_firm?.firm_name ? data?.distributor_firm?.firm_name : '-'}}</a></td>
                         <td>₹{{data?.total_amount ? data?.total_amount : '-'}}</td>
                         <td>{{data?.receipt_date? data?.receipt_date : '-'}}</td>
                         <td>{{data?.unique_transaction_number ? data?.unique_transaction_number : '-'}}</td>
-                        <td><a style="color: #5e8bf6;" (click)="loansModal=true">{{data.no_of_loans ? data.no_of_loans : '-'}}</a></td>
-                        <td>{{data?.stakeholder_status?.name ? data?.stakeholder_status?.name : '-'}}</td>
-                        <td><a style="color: #5e8bf6" (click)="remarksModal=true">{{data?.remarks ? data?.remarks : '-'}}</a></td>
+                        <td><a (click)="openLoansModal(data?.cash_loans)">{{data?.cash_loans?.length ? data?.cash_loans?.length : '-'}}</a></td>
+                        <td>{{data?.stakeholder_status?.name ?
+                                data?.stakeholder_status?.name : '-'}}</td>
+                        <td><a style="color: #5e8bf6"
+                                (click)="openRemarksModel(data?.remarks)">{{data?.remarks ?
+                                data?.remarks : '-'}}</a></td>
 
                         <td nzRight>
                             <div>
@@ -71,15 +85,15 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item *ngIf="status=='pending'" routerLink="view-cash-remittance"
-                                        [queryParams]="{id: data.pk}">
+                                        <li nz-menu-item routerLink="view-cash-remittance"
+                                            [queryParams]="{id: data.pk}">
                                             <span class="m-l-5">View</span>
                                         </li>
 
-                                        <li nz-menu-item *ngIf="status=='pending'" (click)="openModal(data?.total_amount,data?.pk)">
+                                        <li nz-menu-item (click)="openModal(data?.total_amount,data?.pk)">
                                             <span class="m-l-5">Approve</span>
                                         </li>
-                                        <li nz-menu-item *ngIf="status=='pending'" (click)="openRejectModal(data?.pk)">
+                                        <li nz-menu-item (click)="openRejectModal(data?.pk)">
                                             <span class="m-l-5">Reject</span>
                                         </li>
                                     </ul>
@@ -95,19 +109,17 @@
                 <b>{{total_count}} Results Found </b>
             </div>
         </ng-template>
-        <!-- <div class="total_count_text" *ngIf="total_count">
-            <b>Total Count : </b>{{total_count}}
-        </div> -->
+
     </nz-card>
 </section>
 
 <!-- Approve Modal -->
 
 <nz-modal [(nzVisible)]="approveModal" [nzTitle]="modalTitleApprove" [nzContent]="modalContentApprove"
-    [nzFooter]="modalFooterApprove">
+    [nzFooter]="modalFooterApprove" (nzOnCancel)="handleCancel()">
     <ng-template #modalTitleApprove>{{titleName}}</ng-template>
     <ng-template #modalContentApprove>
-        <nz-card *ngIf="tabId==0">
+        <section *ngIf="tabId==0">
             <div class="d-flex justify-content-between">
                 <h6>No. Of Loans</h6>
                 <p>2</p>
@@ -121,78 +133,65 @@
                 <nz-form-item class="d-flex justify-content-between">
                     <nz-form-label [nzSpan]="9" class=" text-left">Remark</nz-form-label>
                     <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
-                        <textarea type="text" nz-input formControlName="remarks" placeholder="Remarks" cols="10" rows="5"></textarea>
+                        <textarea type="text" nz-input formControlName="remarks" placeholder="Remarks" cols="10"
+                            rows="5"></textarea>
                         <ng-template #amountErrorTpl let-control>
                             <ng-container *ngIf="control.hasError('required')">Please input remark!</ng-container>
                         </ng-template>
                     </nz-form-control>
                 </nz-form-item>
             </form>
-        </nz-card>
+        </section>
         <!-- reject -->
-        <nz-card *ngIf="tabId==1">
-        <form nz-form [formGroup]="remittanceRejectForm">
-        <nz-form-item >
-            <nz-form-label [nzSpan]="24" class=" text-left">Remarks :</nz-form-label>
-            <nz-form-control [nzSpan]="24" [nzErrorTip]="amountErrorTpl">
-                <textarea nz-input formControlName="remarks"></textarea>
-                <ng-template #amountErrorTpl let-control>
-                    <ng-container *ngIf="control.hasError('required')">Please input remark!</ng-container>
-                </ng-template>
-            </nz-form-control>
-        </nz-form-item>
-        </form>
-        </nz-card>
+        <section *ngIf="tabId==1">
+            <form nz-form [formGroup]="remittanceRejectForm">
 
-     
-        
-    
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="24" class=" text-left">Remarks :</nz-form-label>
+                    <nz-form-control [nzSpan]="24" [nzErrorTip]="amountErrorTpl">
+                        <textarea nz-input formControlName="remarks"></textarea>
+                        <ng-template #amountErrorTpl let-control>
+                            <ng-container *ngIf="control.hasError('required')">Please input remark!</ng-container>
+                        </ng-template>
+                    </nz-form-control>
+                </nz-form-item>
+            </form>
+        </section>
+
+
+
+
+
     </ng-template>
     <ng-template #modalFooterApprove>
         <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
-        <button nz-button nzType="primary"  type="submit" (click)="handleOk()" [nzLoading]="api_loader['buttonLoader']">{{buttonName}}</button>
+        <button nz-button nzType="primary" type="submit" (click)="handleOk()"
+            [nzLoading]="api_loader['buttonLoader']">{{buttonName}}</button>
     </ng-template>
 </nz-modal>
-<!-- Reject Modal -->
-
-<!-- <nz-modal [(nzVisible)]="rejectModal" [nzTitle]="modalTitleReject" [nzContent]="modalContentReject" [nzFooter]="modalFooterReject">
-    <ng-template #modalTitleReject>Reject Cash Remittance</ng-template>
-    <ng-template #modalContentReject>
-        <nz-form-item>
-            <nz-form-label [nzSpan]="24" class=" text-left">Remarks :</nz-form-label>
-            <nz-form-control [nzSpan]="24">
-                <textarea nz-input formControlName="remark"></textarea>
-            </nz-form-control>
-        </nz-form-item>
-    </ng-template>
-    <ng-template #modalFooterReject>
-        <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
-        <button nz-button nzType="primary" type="submit">Reject</button>
-    </ng-template>
-</nz-modal> -->
 
 <!-- Remarks Modal -->
 
-<nz-modal [(nzVisible)]="remarksModal" [nzTitle]="modalTitleRemarks" [nzContent]="modalContentRemarks" [nzFooter]="null" (nzOnCancel)="handleCancel()">
+<nz-modal [(nzVisible)]="remarksModal" [nzTitle]="modalTitleRemarks" [nzContent]="modalContentRemarks" [nzFooter]="null"
+    (nzOnCancel)="handleCancel()">
     <ng-template #modalTitleRemarks>Remarks</ng-template>
     <ng-template #modalContentRemarks>
-        <nz-form-item>
-            <nz-form-label [nzSpan]="24" class=" text-left">Remarks :</nz-form-label>
-            <nz-form-control [nzSpan]="24">
-                <textarea nz-input formControlName="remark" [placeholder]="'remarks'" [(ngModel)]="remarks"
-                    [readonly]="true"></textarea>
-            </nz-form-control>
-        </nz-form-item>
+        <form nz-form [formGroup]="remarksViewForm">
+            <nz-form-item>
+                <nz-form-label [nzSpan]="24" class=" text-left">Remarks :</nz-form-label>
+                <nz-form-control [nzSpan]="24">
+                    <textarea nz-input formControlName="remark"  
+                        [readonly]="true"></textarea>
+                </nz-form-control>
+            </nz-form-item>
+        </form>
     </ng-template>
-    <!-- <ng-template #modalFooterRemarks>
-        <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
-        <button nz-button nzType="primary" type="submit">Reject</button>
-    </ng-template> -->
+
 </nz-modal>
 
-<nz-modal [(nzVisible)]="loansModal" [nzTitle]="modalTitleLoan" [nzContent]="modalContentLoan"
-    [nzFooter]="null" (nzOnCancel)="handleCancel()">
-    <ng-template #modalTitleLoan>No of loans-2</ng-template>
+<nz-modal [(nzVisible)]="loansModal" [nzTitle]="modalTitleLoan" [nzContent]="modalContentLoan" [nzFooter]="null"
+    (nzOnCancel)="handleCancel()">
+    <ng-template #modalTitleLoan>No of loans- {{loanData.length}}</ng-template>
     <ng-template #modalContentLoan>
         <nz-table [nzShowRowSelection]="false" [nzData]="loanData">
             <thead>
@@ -204,20 +203,15 @@
             </thead>
             <tbody>
                 <tr *ngFor="let data of loanData; index as i">
-                    <td>{{data.loan_id}}</td>
-                    <td>₹{{data.amount}}</td>
+                    <td>{{data?.loan_detail?.loan_request?.loan_unique_id ?
+                        data?.loan_detail?.loan_request?.loan_unique_id : '-'}}</td>
+                    <td>₹{{data?.amount ? data?.amount : '-'}}</td>
                 </tr>
 
-                <tr>
-                    <td>total</td>
-                    <td>₹50000</td>
-                </tr>
+
 
             </tbody>
         </nz-table>
     </ng-template>
-    <!-- <ng-template #modalFooterLoan>
-        <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
-        <button nz-button nzType="primary" type="submit">Reject</button>
-    </ng-template> -->
- </nz-modal> 
+
+</nz-modal>

@@ -16,7 +16,7 @@ export class CashRemittanceComponent implements OnInit {
 searchValue:any;
 page:any;
 globalPageSize: any ;
-status:string='pending';
+status:any;
 
   api_loader ={
     "listLoader":false,
@@ -24,14 +24,15 @@ status:string='pending';
   }
   total_count:any;
   tableData:any =[]
-  remittance_status : any
+ 
 
   dateFilterValues : any;
+  distributorFilter : any;
 
   disabledDate = (current: Date): boolean => 
   // Can not select days before today and today 
   differenceInCalendarDays(current, new Date()) > 0;
-customRanges = {
+  customRanges = {
   Today: [new Date(), new Date()],
   'Last 7 days': [new Date().setDate(new Date().getDate() - 7), new Date()],
   'This Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1), new Date()],
@@ -74,12 +75,17 @@ constructor(private formBuilder: FormBuilder,private http: HttpService, private 
       data.append('page', this.page)
       data.append('search_param', this.searchValue)
     }
-    if(this.remittance_status){
-      data.append('remittance_status', this.remittance_status)
+    if(this.status){
+      data.append('remittance_status', this.status)
     }
+    if(this.distributorFilter){
+      data.append('distributor_firm',this.distributorFilter);
+    }
+    this.tableData=[];
     this.http.getCashRemittanceList(data).subscribe((res:any)=>{
       if(res?.success){
         this.tableData=[];
+        console.log(res?.data);
         this.tableData=res?.data;
         this.total_count = res?.total_count
         this.api_loader["listLoader"]=false;
@@ -93,9 +99,12 @@ constructor(private formBuilder: FormBuilder,private http: HttpService, private 
    }
 
    resetFilters() {
+    this.page=1;
+    this.globalPageSize=30;
     this.searchValue = null;
     this.dateFilterValues = null;
-    this.remittance_status = null;
+    this.status = null;
+    this.distributorFilter=null;
     this.getCashRemittanceList();
   }
 
@@ -106,16 +115,8 @@ approveModal:boolean=false;
 rejectModal:boolean=false;
 loansModal:boolean=false;
 remarksModal:boolean = false;
-remarks="lorem ipsum dollar emit tret hloren hio lorem "
-loanData=[
-  {"loan_id" : "L-00021",
-   "amount" : "20000"
-},
-{
-  "loan_id" : "L-00031",
-    "amount" : "30000"
-}
-]
+// remarks="lorem ipsum dollar emit tret hloren hio lorem "
+loanData =[];
 handleCancel(){
   if(this.tabId==0){
   this.remittanceApproveForm.reset();
@@ -129,6 +130,7 @@ handleCancel(){
 }
 remittanceApproveForm : FormGroup; 
 remittanceRejectForm : FormGroup;
+remarksViewForm : FormGroup;
 modalId : any;
 totalAmount : any;
 tabId:any;
@@ -157,7 +159,21 @@ openRejectModal(id){
     remarks: [null,[Validators.required]],
   })
 }
-
+remarks="";
+openRemarksModel(rem){
+  // console.log(remarks);
+  this.remarks=rem;
+  this.remarksModal=true;
+  this.remarksViewForm=this.formBuilder.group({
+    remark: [this.remarks,[Validators.required]],
+  })
+  this.remarksViewForm.setValue({'remark': this.remarks});
+  
+}
+openLoansModal(data){
+  this.loansModal=true;
+  this.loanData=data;
+}
 handleOk(){
   this.api_loader['buttonLoader']=true;
   if(this.tabId==0){
@@ -201,6 +217,17 @@ handleOk(){
       }
   })
 }
+}
+
+distributors:any[];
+getDistributors(){
+  this.http.getDistributorsList().subscribe((res:any)=>{
+    if (res?.success) {
+      this.distributors = res?.data?.results;
+    } else {
+      this.message.error(res?.message);
+    }
+  })
 }
 
 }

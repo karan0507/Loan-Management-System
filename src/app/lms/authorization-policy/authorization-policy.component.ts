@@ -50,19 +50,21 @@ export class AuthorizationPolicyComponent implements OnInit {
 
   formValue:number;
   pk:any;
-  openModal(formValue,id) {
+  currentamount:any;
+  openModal(formValue,id,amount) {
     this.isModalOpen=true;
+    this.currentamount=amount
     this.formValue=formValue
     this.pk=id;
-    if(formValue==1){
+    if(formValue==0){
       this.loanAmountForm = this.formBuilder.group({
-        currentLoanAmount: [null, [Validators.required, Validators.pattern("^[0-9]*$")]],
+        currentLoanAmount: [this.currentamount, [Validators.required, Validators.pattern("^[0-9]*$")]],
         newLoanAmount: [null, [Validators.required, Validators.pattern("^[0-9]*$")]],
       });
     }
     else{
       this.NumOfloanForm = this.formBuilder.group({
-        currentNumOFLoan: [null, [Validators.required, Validators.pattern("^[0-9]*$")]],
+        currentNumOFLoan: [this.currentamount, [Validators.required, Validators.pattern("^[0-9]*$")]],
         newNumOFLoan: [null, [Validators.required, Validators.pattern("^[0-9]*$")]],
       });
     }
@@ -71,12 +73,14 @@ export class AuthorizationPolicyComponent implements OnInit {
   handlecancel() {
     this.isModalOpen = false;
     this.loanAmountForm.reset();
+    this.pk=null;
+
   }
 
   onSave() {
     this.isOkLoading = true;
 
-    if(this.formValue==1){
+    if(this.formValue==0){
       let formData = new FormData();
       formData.append('authorization_pk',this.pk);
       formData.append('value', this.loanAmountForm.get('newLoanAmount').value);
@@ -85,7 +89,9 @@ export class AuthorizationPolicyComponent implements OnInit {
             this.message.success(res?.message);
             this.isOkLoading=false;
             this.loanAmountForm.reset();
+            this.loanAmountForm(formData).get('newLoanAmount').clearValidators();
             this.isModalOpen=false;
+            this.getAuthorizationPolicy();
          } else{
              this.message.error(res?.message);
              this.isOkLoading=false;
