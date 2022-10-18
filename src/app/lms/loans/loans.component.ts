@@ -91,10 +91,10 @@ customRanges = {
       data['status_id'] = this.status;
     }
     if(this.distributorFilter){
-      data['status'] = this.distributorFilter;
+      data['distributor_firm'] = this.distributorFilter;
     }
     if(this.customerFilter){
-      data['status'] = this.customerFilter;
+      data['customer'] = this.customerFilter;
     }
 
     this.http.getLMSLoansList(data).subscribe((res: any) => {

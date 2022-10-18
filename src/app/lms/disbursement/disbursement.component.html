@@ -10,7 +10,7 @@
 
     <nz-card>
         <div class="row mb-3">
-            <div class="col-xl-4  mb-xl-0 mb-2 d-flex">
+            <div class="col-xl-3  mb-xl-0 mb-2 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                     <input type="text" nz-input placeholder="Search text" [(ngModel)]="searchValue"
                         (keyup.enter)="getDisbursment()" />
@@ -24,10 +24,23 @@
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
-            <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
+            <div class="col-xl-9 mb-3 d-flex justify-content-xl-end flex-wrap">
                 <nz-range-picker [(ngModel)]="dateFilterValues" [nzRanges]="customRanges"
                     (ngModelChange)="getDisbursment()" [nzDisabledDate]="disabledDate" class="mb-xl-0 mb-2"
                     style="min-width: 10rem;"></nz-range-picker>
+                    <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;"
+                    nzPlaceHolder="Filter by Distributor List" [(ngModel)]="distributorFilter"
+                    (nzFocus)="getDistributors()" (ngModelChange)="getDisbursment()" nzAllowClear nzShowSearch>
+                    <nz-option *ngFor="let distributor of distributors;index as i" [nzValue]="distributor?.id"
+                        [nzLabel]="distributor?.firm_name"></nz-option>
+                </nz-select>   
+
+                <nz-select class="mb-2 me-2" [(ngModel)]="customerFilter" (nzFocus)="getCustomers()"
+                (ngModelChange)="getDisbursment()" style="min-width: 10rem;" nzAllowClear nzShowSearch
+                nzPlaceHolder="Filter By Customer">
+                <nz-option *ngFor="let customer of customers; index as i" [nzValue]="customer?.id"
+                    [nzLabel]="customer?.first_name"></nz-option>
+            </nz-select>
             </div>
         </div>
 

@@ -11,8 +11,8 @@ import { NzModalModule } from 'ng-zorro-antd/modal';
   providedIn: 'root'
 })
 export class DirtycheckGuard implements CanDeactivate<ComponentCanDeactivate> {
-  private can: boolean = true;
-  isVisible = false;
+  // private can: boolean = true;
+  // isVisible = false;
   constructor(private messasge: NzMessageService, private modalService: NzModalService, readonly router: Router, ) { }
 
   canDeactivate(
@@ -23,7 +23,7 @@ export class DirtycheckGuard implements CanDeactivate<ComponentCanDeactivate> {
     if (component.canDeactivate()) {
       return true
     } else {
-      return alert("Your form is incomplete. Are you sure you want to leave this page?")
+      return confirm("Your form is incomplete. Are you sure you want to leave this page?")
       //  const dialogRef = this.modalService.confirm({
       //   nzTitle: 'Are you sure ',  /*+ this.party_name + '?'*/
       //   nzContent: 'You want to logout',
@@ -36,7 +36,7 @@ export class DirtycheckGuard implements CanDeactivate<ComponentCanDeactivate> {
       //  })
       //  return dialogRef.getState();
     }
-     return true
+    //  return true
   }
   // onok(e){
     //  console.log(e);

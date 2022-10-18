@@ -28,6 +28,7 @@ status:any;
 
   dateFilterValues : any;
   distributorFilter : any;
+  globalBranchData:any;
 
   disabledDate = (current: Date): boolean => 
   // Can not select days before today and today 
@@ -50,12 +51,26 @@ constructor(private formBuilder: FormBuilder,private http: HttpService, private 
   ngOnInit(): void {
     this.page=1;
     this.globalPageSize=30;
+    this.global.globalBranchData.subscribe((res:any)=>{
+      if (res) {
+        console.log('res', res)
+        this.globalBranchData = res;
+        this.getCashRemittanceList();
+      }
+      else if(res == 0 || res == ''){
+        this.globalBranchData = null
+        this.getCashRemittanceList();
+      }
+    })
     this.getCashRemittanceList();
   }
    getCashRemittanceList(tableFilter?){
     // this.total_count=this.tableData.length;
     this.api_loader["listLoader"]=true;
     let data = new FormData();
+    if(this.globalBranchData){
+      data.append('branch',this.globalBranchData);
+    }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
