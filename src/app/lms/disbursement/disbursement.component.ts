@@ -41,40 +41,63 @@ export class DisbursementComponent implements OnInit {
   page: any;
   globalPageSize: any = '30';
   disbursmentList: any=[];
+  globalBranchData:any;
+  distributorFilter:any;
+  customerFilter:any;
   constructor(private formBuilder: FormBuilder, private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
+    this.global.globalBranchData.subscribe((res:any)=>{
+      if (res) {
+        console.log('res', res)
+        this.globalBranchData = res;
+        this.getDisbursment();
+      }
+      else if(res == 0 || res == ''){
+        this.globalBranchData = null
+        this.getDisbursment();
+      }
+    })
     this.getDisbursment();
   }
 
   getDisbursment(tableFilter?) {
     this.api_loader['listLoader'] = true;
-    let data = {};
+    let data = new FormData();
+    if(this.globalBranchData){
+      data.append('branch',this.globalBranchData);
+    }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
-      data['page'] = this.page
-      data['limit'] = this.globalPageSize
+      data.append('page',this.page);
+      data.append('limit',this.globalPageSize)
     }
     else {
-      data['page'] = this.page
-      data['limit'] = this.globalPageSize
+      data.append('page',this.page)
+      data.append('limit',this.globalPageSize);
     }
     if (this.dateFilterValues?.length > 0) {
-      data['start_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
-      data['end_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
+      data.append('start_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
+      data.append('end_date', moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
     }
     if (this.searchValue) {
       this.page = 1;
-      data['page'] = this.page;
-      data['keyword'] = this.searchValue;
+      data.append('page',this.page);
+      data.append('keyword',this.searchValue);
     }
 
-    if (this.status!='0') {
+    if (this.status) {
       this.page = 1;
-      data['page'] = this.page;
-      data['disbursement_status'] = this.status;
+      data.append('page',this.page);
+      data.append('disbursement_status',this.status)
+    }
+    if(this.distributorFilter){
+      data.append('distributor_firm',this.distributorFilter);
+    }
+    if(this.customerFilter){
+      data.append('customer_user',this.customerFilter);
     }
 
     this.http.getDisbursementList(data).subscribe((res: any) => {
@@ -91,10 +114,33 @@ export class DisbursementComponent implements OnInit {
     })
   }
 
+  distributors:any[];
+getDistributors(){
+  this.http.getDistributorsList().subscribe((res:any)=>{
+    if (res?.success) {
+      this.distributors = res?.data?.results;
+    } else {
+      this.message.error(res?.message);
+    }
+  })
+}
+
+customers:any[];
+  getCustomers(){
+    this.http.getCustomersList().subscribe((res:any)=>{
+      if (res?.success) {
+        this.customers = res?.data?.results;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
+  }
+
   resetFilters() {
     this.searchValue = null;
     this.dateFilterValues = null;
-    this.status = null;
+    this.customerFilter=null;
+    this.distributorFilter=null;
     this.getDisbursment();
   }
 
