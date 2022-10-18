@@ -73,7 +73,7 @@
                         <td>{{data?.stakeholder_status?.name ?
                                 data?.stakeholder_status?.name : '-'}}</td>
                         <td><a style="color: #5e8bf6"
-                                (click)="openRemarksModel(data?.stakeholder_status?.name)">{{data?.remarks ?
+                                (click)="openRemarksModel(data?.remarks)">{{data?.remarks ?
                                 data?.remarks : '-'}}</a></td>
 
                         <td nzRight>
@@ -180,7 +180,7 @@
             <nz-form-item>
                 <nz-form-label [nzSpan]="24" class=" text-left">Remarks :</nz-form-label>
                 <nz-form-control [nzSpan]="24">
-                    <textarea nz-input formControlName="remark" [placeholder]="'remarks'" [(ngModel)]="remarks"
+                    <textarea nz-input formControlName="remark"  
                         [readonly]="true"></textarea>
                 </nz-form-control>
             </nz-form-item>

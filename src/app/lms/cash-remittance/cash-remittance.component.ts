@@ -115,7 +115,7 @@ approveModal:boolean=false;
 rejectModal:boolean=false;
 loansModal:boolean=false;
 remarksModal:boolean = false;
-remarks="lorem ipsum dollar emit tret hloren hio lorem "
+// remarks="lorem ipsum dollar emit tret hloren hio lorem "
 loanData =[];
 handleCancel(){
   if(this.tabId==0){
@@ -159,11 +159,15 @@ openRejectModal(id){
     remarks: [null,[Validators.required]],
   })
 }
-openRemarksModel(remarks){
+remarks="";
+openRemarksModel(rem){
+  // console.log(remarks);
+  this.remarks=rem;
   this.remarksModal=true;
   this.remarksViewForm=this.formBuilder.group({
-    remark: [remarks,[Validators.required]],
+    remark: [this.remarks,[Validators.required]],
   })
+  this.remarksViewForm.setValue({'remark': this.remarks});
   
 }
 openLoansModal(data){
