@@ -134,12 +134,14 @@ remarksViewForm : FormGroup;
 modalId : any;
 totalAmount : any;
 tabId:any;
-openModal(amount,id){
+count:any;
+openModal(amount,id,ct){
   // console.log(amount);
   this.tabId=0;
   this.approveModal=true;
   this.totalAmount=amount;
   this.modalId=id;
+  this.count=ct;
   this.titleName="Approve Cash Remittance";
   this.buttonName="Approve";
   

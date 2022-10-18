@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-add-loan',
@@ -10,10 +11,11 @@ export class AddLoanComponent implements OnInit {
 
   addLoanForm: FormGroup;
 
-  constructor(private fb: FormBuilder) { 
+  constructor(private fb: FormBuilder,private ac_route: ActivatedRoute) { 
   }
 
   ngOnInit(): void {
+    console.log(this.ac_route);
     this.addLoanForm = this.fb.group({
       collateral: this.fb.group({
         grossWeight: ['', [Validators.required]],
