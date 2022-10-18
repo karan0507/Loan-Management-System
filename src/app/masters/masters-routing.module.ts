@@ -120,7 +120,7 @@ const routes: Routes = [
           },
           {
             path: 'edit-employee',
-            component: AddEmployeComponent,
+            component: AddEmployeComponent,canDeactivate:[DirtycheckGuard],
             data: {
               title: 'Edit Employee',
               parent: 'Masters',
@@ -159,7 +159,7 @@ const routes: Routes = [
         children: [
           {
             path: 'add-branch',
-            component: AddBranchComponent,
+            component: AddBranchComponent,canDeactivate:[DirtycheckGuard],
             data: {
               title: 'Add Branch',
               parent: 'Masters',
@@ -172,7 +172,7 @@ const routes: Routes = [
           },
           {
             path: 'edit-branch',
-            component: AddBranchComponent,
+            component: AddBranchComponent,canDeactivate:[DirtycheckGuard],
             data: {
               title: 'Edit Branch',
               parent: 'Masters',
@@ -209,7 +209,7 @@ const routes: Routes = [
         children: [
           {
             path: 'add-vault',
-            component: AddVaultComponent,
+            component: AddVaultComponent,canDeactivate:[DirtycheckGuard],
             data: {
               title: 'Add Vault',
               parent: 'Masters',
@@ -222,7 +222,7 @@ const routes: Routes = [
           },
           {
             path: 'edit-vault',
-            component: AddVaultComponent,
+            component: AddVaultComponent,canDeactivate:[DirtycheckGuard],
             data: {
               title: 'Edit Vault',
               parent: 'Masters',
@@ -259,7 +259,7 @@ const routes: Routes = [
         children: [
           {
             path: 'add-scheme',
-            component: AddEditSchemeComponent,
+            component: AddEditSchemeComponent,canDeactivate:[DirtycheckGuard],
             data: {
               title: 'Add Scheme',
               parent: 'Masters',
@@ -272,7 +272,7 @@ const routes: Routes = [
           },
           {
             path: 'edit-scheme',
-            component: AddEditSchemeComponent,
+            component: AddEditSchemeComponent,canDeactivate:[DirtycheckGuard],
             data: {
               title: 'Edit Scheme',
               parent: 'Masters',

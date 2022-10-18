@@ -3,22 +3,28 @@ import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms'
 import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { HttpService } from 'src/app/shared/services/http.service';
+import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
 
 @Component({
   selector: 'app-add-vault',
   templateUrl: './add-vault.component.html',
   styleUrls: ['./add-vault.component.css']
 })
-export class AddVaultComponent implements OnInit {
+export class AddVaultComponent implements OnInit, ComponentCanDeactivate {
 
 
   addVaultForm: FormGroup;
   states: any = []
+  isDirty =false;
 
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router,
     private acRoute: ActivatedRoute) {
   }
 
+  canDeactivate(): boolean{
+    return !this.isDirty
+  };
+  
   isEditMode: boolean;
   // branchLenderToggle:boolean=t; //true for branch; false for lender
   ngOnInit(): void {
@@ -61,6 +67,7 @@ export class AddVaultComponent implements OnInit {
 
   handleOk(): void {
     this.isOkLoading = true;
+    this.isDirty = false;
     let formData = new FormData();
     formData.append('vault_name', this.addVaultForm.get('vaultName').value);
     let isBranch:boolean= this.addVaultForm.get('branchLenderToggle').value == 1? true: false;

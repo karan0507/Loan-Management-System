@@ -5,20 +5,24 @@ import { NzMessageService } from 'ng-zorro-antd/message';
 import { Observable } from 'rxjs';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { saveAs } from 'file-saver';
+import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
 
 @Component({
   selector: 'app-add-branch',
   templateUrl: './add-branch.component.html',
   styleUrls: ['./add-branch.component.css']
 })
-export class AddBranchComponent implements OnInit {
+export class AddBranchComponent implements OnInit, ComponentCanDeactivate {
 
   addBranchForm: FormGroup;
-
+  isDirty =false;
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router,
     private acRoute: ActivatedRoute) {
   }
-
+  canDeactivate(): boolean{
+    return !this.isDirty
+  };
+  
   isEditMode: boolean;
   ngOnInit(): void {
     this.addBranchForm = this.fb.group({
@@ -44,6 +48,7 @@ export class AddBranchComponent implements OnInit {
 
   handleOk(): void {
     this.isOkLoading = true;
+    this.isDirty = false;
     let formData = new FormData();
     formData.append('branch_name', this.addBranchForm.get('branchName').value);
     formData.append('address_line_1', this.addBranchForm.get('addressLine1').value);
