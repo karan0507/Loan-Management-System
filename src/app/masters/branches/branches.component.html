@@ -91,7 +91,7 @@
                             (click)="branch.vaults_assigned ? onRedirection(branch,'vault'): ''">
                             {{branch.vaults_assigned ? branch.vaults_assigned  : '-'}}</td>
                         <td>{{branch.created_at | date: short}}</td>
-                            <td>{{branch.created_by?.name}}</td>
+                            <td>{{branch.created_by?.name?branch.created_by?.name :'-'}}</td>
                         <td nzRight>{{branch.status}}</td>
                         <td nzRight>
                             <div>

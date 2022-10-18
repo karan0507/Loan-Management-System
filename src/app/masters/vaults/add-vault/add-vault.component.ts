@@ -72,15 +72,15 @@ export class AddVaultComponent implements OnInit, ComponentCanDeactivate {
     formData.append('vault_name', this.addVaultForm.get('vaultName').value);
     let isBranch:boolean= this.addVaultForm.get('branchLenderToggle').value == 1? true: false;
     formData.append(isBranch ? 'branch' : 'lender_obj', JSON.stringify(isBranch? this.addVaultForm.get('branch_value').value: this.addVaultForm.get('lender_value').value));
+    formData.append('address_line_1', this.addVaultForm.get('addressLine1').value);
+    formData.append('address_line_2', this.addVaultForm.get('addressLine2').value);
+    formData.append('city', this.addVaultForm.get('city').value);
+    formData.append('state', this.addVaultForm.get('state').value);
+    formData.append('pincode', this.addVaultForm.get('pinCode').value);
+    formData.append('authorized_person_name', this.addVaultForm.get('authorizedPersonName').value);
+    formData.append('authorized_person_mobile', this.addVaultForm.get('authorizedPersonMobile').value);
+    // formData.append('status', this.addVaultForm.get('status').value == "Active" ? 'active' : 'inactive');
     if (!this.isEditMode) {
-      formData.append('address_line_1', this.addVaultForm.get('addressLine1').value);
-      formData.append('address_line_2', this.addVaultForm.get('addressLine2').value);
-      formData.append('city', this.addVaultForm.get('city').value);
-      formData.append('state', this.addVaultForm.get('state').value);
-      formData.append('pincode', this.addVaultForm.get('pinCode').value);
-      formData.append('authorized_person_name', this.addVaultForm.get('authorizedPersonName').value);
-      formData.append('authorized_person_mobile', this.addVaultForm.get('authorizedPersonMobile').value);
-      // formData.append('status', this.addVaultForm.get('status').value == "Active" ? 'active' : 'inactive');
       this.http.addNewVault(formData).subscribe(res => {
         this.isOkLoading = false;
         if (res?.success) {
