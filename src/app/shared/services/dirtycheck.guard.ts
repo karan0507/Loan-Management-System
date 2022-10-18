@@ -1,58 +1,59 @@
 import { Component, Injectable } from '@angular/core';
-import { CanDeactivate, ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree, Router, CanActivate, ActivatedRoute, NavigationEnd } from '@angular/router';
+import { ActivatedRouteSnapshot, CanDeactivate, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
+import { truncate } from 'fs';
 import { NzMessageService } from 'ng-zorro-antd/message';
-import { NzModalCloseComponent, NzModalService } from 'ng-zorro-antd/modal';
+import { NzModalService } from 'ng-zorro-antd/modal';
 import { Observable } from 'rxjs';
-import { filter, tap } from 'rxjs/operators';
+// import { ConfirmDialogComponent } from '../components/check-guard-modal/confirm-dialog/confirm-dialog.component';
 import { ComponentCanDeactivate } from '../interfaces/component-can-deactivate';
-
+import { NzModalModule } from 'ng-zorro-antd/modal';
 @Injectable({
   providedIn: 'root'
 })
 export class DirtycheckGuard implements CanDeactivate<ComponentCanDeactivate> {
   private can: boolean = true;
-  defendAgainstBrowserBackButton: boolean
-  constructor(private messasge: NzMessageService, private modal: NzModalService, readonly router: Router) { }
+  isVisible = false;
+  constructor(private messasge: NzMessageService, private modalService: NzModalService, readonly router: Router, ) { }
 
   canDeactivate(
     component: ComponentCanDeactivate,
     currentRoute: ActivatedRouteSnapshot,
     currentState: RouterStateSnapshot,
-    nextState?: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree | any{
-    // return component.canDeactivate ? component.canDeactivate() : this.modal.confirm;
+    nextState?: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree | any {
     if (component.canDeactivate()) {
-      return true;
-    } else{
-      return confirm('Your Data is not saved. Are you sure you want to leave?');
-      //   return (this.modal.confirm({
-      //   nzTitle: 'Redirection without saving ',  /*+ this.party_name + '?'*/
-      //   nzContent: 'Your Data is not saved. Are you sure you want to leave?',
-      //   nzOkText: '',
+      return true
+    } else {
+      return alert("Your form is incomplete. Are you sure you want to leave this page?")
+      //  const dialogRef = this.modalService.confirm({
+      //   nzTitle: 'Are you sure ',  /*+ this.party_name + '?'*/
+      //   nzContent: 'You want to logout',
+      //   nzOkText: 'Yes, Logout',
       //   nzOkType: 'primary',
       //   nzOkDanger: true,
-      //   nzOnOk: () => { return true },
+      //   nzOnOk: (e) => {this.onok(e)},
       //   nzCancelText: 'No',
-      //   nzOnCancel: () => { return false }
-      // })) ;
+      //   nzOnCancel: () => { return false}
+      //  })
+      //  return dialogRef.getState();
     }
-    component.canDeactivate()
-
-    // if(component.canDeactivate){
-    //   return true
-    // } else{
-    //   const dialogRef = this.modal.confirm();
-    //   return this.modal.confirm({
-    //         nzTitle: 'Redirection without saving ',  /*+ this.party_name + '?'*/
-    //         nzContent: 'Your Data is not saved. Are you sure you want to leave?',
-    //         nzOkText: '',
-    //         nzOkType: 'primary',
-    //         nzOkDanger: true,
-    //         nzOnOk: () => { return this.can },
-    //         nzCancelText: 'No',
-    //         nzOnCancel: () => { return false }
-    //       })) ;
-    }
+     return true
   }
+  // onok(e){
+    //  console.log(e);
+    // elementref = true;
+    // console.log(e);
+    
+    // this.isVisible = false;
+    // return elementref = this.can;
+  }
+
+  // nzOnCancel(){
+  //   this.isVisible = true;
+  // }
+// }
+
+  
+
   // return confirm('Your Data is not saved. Are you sure you want to leave?')
 
 
