@@ -27,7 +27,7 @@
                 <nz-select class="mb-2 me-2" [(ngModel)]="customerFilter" (nzFocus)="getCustomers()"
                     (ngModelChange)="getLoansList()" style="min-width: 10rem;" nzAllowClear nzShowSearch
                     nzPlaceHolder="Filter By Customer">
-                    <nz-option *ngFor="let customer of customers; index as i" [nzValue]="customer?.id"
+                    <nz-option *ngFor="let customer of customers; index as i" [nzValue]="customer?.first_name"
                         [nzLabel]="customer?.first_name"></nz-option>
                 </nz-select>
                 <nz-select name="value" class="mb-2" [(ngModel)]="status" style="min-width: 10rem;"
