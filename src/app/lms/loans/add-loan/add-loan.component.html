@@ -1,5 +1,13 @@
 <nz-card>
     <form nz-form [formGroup]="addLoanForm" class="row">
+         
+        <nz-form-item class="col-lg-6">
+            <nz-form-label [nzSpan]="9" nzRequired class="text-left">customer Name</nz-form-label>
+            <nz-form-control [nzSpan]="14" >
+                <input nz-input  />
+                
+            </nz-form-control>
+        </nz-form-item>
 
         <h5 class="mb-3">Collateral Details</h5>
         <div formGroupName="collateral" class="row">
@@ -69,8 +77,8 @@
             </div>
         </div>
 
-        <h5 class="my-4">Collateral Documents</h5>
-        <div formGroupName="documents" class="row">
+        
+        <!-- <div formGroupName="documents" class="row">
             <nz-form-item class="col-lg-6">
                 <nz-form-label [nzSpan]="9" nzRequired class="text-left">Collateral Invoice</nz-form-label>
                 <nz-form-control [nzSpan]="14"  [nzErrorTip]="invoiceFileErrorTpl" class=" d-none">
@@ -94,11 +102,38 @@
 
                 <button nz-button nzType="primary" class=" px-3 text-white border-0"><label for="pictures">Upload</label></button>
             </nz-form-item>
+        </div> -->
+        <h5 class="my-4">Collateral Documents</h5>
+        <div class="row my-3">
+         <div class="col-md-4 my-5">
+            <div class="d-flex justify-space-around align-items-center">
+                <label class="font-weight-semibold  mr-5">collatral invoice<span
+                        class="text-muted font-size-12 font-weight-normal"></span></label>
+            <div class="d-flex align-items-center mr-3">
+                <a class="text-primary mr-3"
+                                    nz-tooltip nzTooltipTitle="Upload Document">
+                                    <i nz-icon nzType="upload" nzTheme="outline"></i></a>
+                <a class="text-primary mr-3">add more</a>                    
+            </div>
+            </div>
+            </div>
+            <div class="col-md-4 my-5">
+            <div class="d-flex justify-space-around align-items-center">
+                <label class="font-weight-semibold  mr-5"> collatral Pictures<span
+                    class="text-muted font-size-12 font-weight-normal"></span></label>
+             <div class="d-flex align-items-center mr-3">
+                <a class="text-primary mr-3"
+                                    nz-tooltip nzTooltipTitle="Upload Document">
+                                    <i nz-icon nzType="upload" nzTheme="outline"></i></a>
+                <a class="text-primary mr-3">add more</a>                    
+            </div>
+            </div>
+         </div>
         </div>
 
         <h5 class="my-4">Scheme Details</h5>
         <div formGroupName="scheme" class="row">
-            <nz-form-item class="col-lg-6">
+            <!-- <nz-form-item class="col-lg-6">
                 <nz-form-label [nzSpan]="9" nzRequired class="text-left">Tenor(Months)</nz-form-label>
                 <nz-form-control [nzSpan]="14"  [nzErrorTip]="tenorErrorTpl">
                     <input nz-input formControlName="tenor" />
@@ -106,7 +141,7 @@
                         <ng-container *ngIf="control.hasError('required')">Please input your Tenor!</ng-container>
                     </ng-template>
                 </nz-form-control>
-            </nz-form-item>
+            </nz-form-item> -->
 
             <nz-form-item class="col-lg-6">
                 <nz-form-label [nzSpan]="9" nzRequired class="text-left">Interest Scheme</nz-form-label>
@@ -125,6 +160,33 @@
 
 
     </form>
+
+    
+        <!-- for tables  -->
+
+        <div class="my-3">
+            <nz-table #columnTable [nzData]="['']" [nzShowSizeChanger]="false" [nzFrontPagination]="false"
+                [nzPageIndex]="1" [nzPageSize]="10">
+                <!-- Lender Table  -->
+                <thead>
+                    <tr>
+                        <th>Min day </th>
+                        <th>Max day</th>
+                        <th>Rate Of Interest/th>
+                        <th>Minium Gold weight</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="border: 1px solid black ;">0</td>
+                        <td style="border: 1px solid black ;">30</td>
+                        <td style="border: 1px solid black ;">5%</td>
+                        <td style="border:1px solid black ;">100g,</td>
+                    </tr>
+                </tbody>
+            </nz-table>
+        </div>
+    
 </nz-card>
 
 <div class="total-section text-center">
