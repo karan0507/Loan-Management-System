@@ -38,9 +38,16 @@
                         <nz-option *ngFor="let item of pickupPartner" [nzValue]="item.id" [nzLabel]="item.name">
                         </nz-option>
                     </nz-select>
+                  <div class="align-self-center">
+                    <nz-switch [ngModel]="isCalendarView" [nzCheckedChildren]="tableIcon" [nzUnCheckedChildren]="calIcon" (ngModelChange)="isCalendarView ? isCalendarView = false : isCalendarView = true"></nz-switch>
+                    <ng-template #calIcon >
+                        <span nz-tooltip nzTooltipTitle="Calendar View" nz-icon nzType="calendar" nzTheme="outline"></span>
+                    </ng-template>
+                    <ng-template #tableIcon ><span nz-tooltip nzTooltipTitle="Table View" nz-icon nzType="table" nzTheme="outline"></span></ng-template>
+                  </div>
                 </div>
             </div>
-            <div class="totalCount">
+            <div class="totalCount" *ngIf="!isCalendarView">
                 <nz-table [nzData]="pickupDataset" [nzTotal]="total_count" [nzFrontPagination]="false"
                     [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
                     [nzShowTotal]="botTotalCount" (nzQueryParams)="pickupDataset[0] ? getPickupData($event) : null"
@@ -160,6 +167,7 @@
                         </ng-container>
                     </tbody>
                 </nz-table>
+                
                 <ng-template #botTotalCount>
                     <div class="font-weight-semibold">
                         <b>{{total_count}} Results Found </b>
@@ -167,6 +175,15 @@
                 </ng-template>
             </div>
         </nz-card>
+
+        <div class="row" *ngIf="isCalendarView">
+            <div class="col-md-12">
+                <mwl-calendar-month-view
+            [viewDate]="viewDate"
+            [events]="events">
+           </mwl-calendar-month-view>
+            </div>
+        </div>
     </section>
 
 <section>
