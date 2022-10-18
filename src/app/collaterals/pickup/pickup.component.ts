@@ -63,7 +63,9 @@ export class PickupComponent implements OnInit {
   indeterminate: boolean = false;
   listOfCurrentPageData: readonly Data[] = [];
   setOfCheckedId = new Set<number>();
-
+  viewDate = new Date()
+  events: any
+  isCalendarView : boolean = false;
   constructor(private router: Router,private acroute:ActivatedRoute, private globalService:GlobalServicesService, private _http:HttpService,
     private message:NzMessageService) { }
 

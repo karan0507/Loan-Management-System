@@ -24,6 +24,8 @@ import { CutomHttpInterceptor } from './shared/services/cutom-http.interceptor';
 import { AgmCoreModule, AgmMarker, FitBoundsAccessor } from '@agm/core';
 import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import { privacyPolicyComponent } from './privacy-policy/privacy-policy.component';
+import { CalendarModule, DateAdapter } from 'angular-calendar';
+import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 
 registerLocaleData(en);
 
@@ -47,7 +49,8 @@ registerLocaleData(en);
         NgxPermissionsModule.forRoot(),
         AgmCoreModule.forRoot({
             apiKey: 'AIzaSyB-eXSG1k-1DwlcKkti_W1rH2dTQIaCrJc',
-        })
+        }),
+        CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory })
     ],
     providers: [
         { 
