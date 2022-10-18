@@ -120,6 +120,9 @@ getDropData(tableFilter?) {
     data['end_date'] = moment(this.date[1]).format("YYYY-MM-DD")
   }
   data['delivery_type'] = "DROP"
+  if(this.currDeliveryAgent){
+    data['delivery_agent'] = this.currDeliveryAgent
+  }
   this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
     if (res?.success) {
       this.dropDataSet = res?.data
@@ -133,9 +136,23 @@ getDropData(tableFilter?) {
 }
 
 resetFilters() {
-
+this.searchValue = null;
+this.date = null;
+this.currDeliveryAgent = null;
+this.getDropData();
 }
 
+
+getDeliveryPartner() {
+    
+  let data = {}
+  data['page'] = 1;
+  data['limit'] = 30;
+  data['role'] = 9
+  this.http.getEmployeeList(data).subscribe((res: any) => {
+  this.pickupPartner = res?.data?.results
+  })
+}
 
 // Table Dropdowns functions
 expandSet = new Set<number>();

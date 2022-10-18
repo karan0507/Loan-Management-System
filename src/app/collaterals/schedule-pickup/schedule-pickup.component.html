@@ -128,7 +128,7 @@
 <div class="total-section text-center">
     <div class="d-flex justify-content-end m-3">
         <button nz-button class="text-black border-dark px-5" (click)="scheduclePickUpForm.reset()" nzType="default" nzGhost>Reset</button>
-        <button nz-button nzType="primary" [disabled]="scheduclePickUpForm.invalid || (diburseList?.length <= 0 || setOfCheckedId.size <= 0) ? true :false" class="ml-3  px-5 text-white border-0" (click)="saveDetails()">Save</button>
+        <button nz-button nzType="primary" [nzLoading]="api_call_loader['btnLoader']" [disabled]="scheduclePickUpForm.invalid || (diburseList?.length <= 0 || setOfCheckedId.size <= 0) ? true :false" class="ml-3  px-5 text-white border-0" (click)="saveDetails()">Save</button>
     </div>
 </div>
 
