@@ -27,7 +27,7 @@ export class AmountReceivedComponent implements OnInit {
   ngOnInit(): void {
     this.addAmountForm = this.fb.group({
       date: ['', [Validators.required]],
-      amount: ['', [Validators.required]],
+      amount: ['', [Validators.required, Validators.pattern("^[0-9.]*$")]],
       transactionNum: ['', [Validators.required]],
       remark: ['', [Validators.required]],
     })

@@ -1,133 +1,129 @@
 <section>
+    <nz-card [nzLoading]="isEditMode ? cardLoader : null">
+        <form nz-form [formGroup]="schemeForm" class="row">
+            <!-- branchName -->
+            <nz-form-item class="col-lg-6">
+              <nz-form-label [nzSpan]="9" nzRequired class="text-left">Scheme Code</nz-form-label>
+              <nz-form-control [nzSpan]="14"  [nzErrorTip]="scheme_codeErrorTpl">
+                <input nz-input formControlName="scheme_code" (change)="isDirty = true"/>
+                <ng-template #scheme_codeErrorTpl let-control>
+                  <ng-container *ngIf="control.hasError('required')">Please input your Scheme Code!</ng-container>
+                </ng-template>
+              </nz-form-control>
+            </nz-form-item>
+        
+            <nz-form-item class="col-lg-6">
+              <nz-form-label [nzSpan]="9" nzRequired class="text-left">Scheme Name</nz-form-label>
+              <nz-form-control [nzSpan]="14"  [nzErrorTip]="schemeNameErrorTpl">
+                <input nz-input formControlName="scheme_name" (change)="isDirty = true" />
+                <ng-template #schemeNameErrorTpl let-control>
+                  <ng-container *ngIf="control.hasError('required')">Please input Scheme Name!</ng-container>
+                </ng-template>
+              </nz-form-control>
+            </nz-form-item>
+        
+            <nz-form-item class="col-lg-6">
+              <nz-form-label [nzSpan]="9" nzRequired class="text-left">Activation Date</nz-form-label>
+              <nz-form-control [nzSpan]="14"  [nzErrorTip]="activate_dateErrorTpl">
+                <nz-date-picker [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" class="w-100" formControlName="activate_date" nz-input (change)="isDirty = true"></nz-date-picker>
+                <ng-template #activate_dateErrorTpl let-control>
+                  <ng-container *ngIf="control.hasError('required')">Please select Activation Date!</ng-container>
+                </ng-template>
+              </nz-form-control>
+            </nz-form-item>
+        
+            <nz-form-item class="col-lg-6">
+              <nz-form-label [nzSpan]="9" nzRequired class="text-left">Deactivation Date</nz-form-label>
+              <nz-form-control [nzSpan]="14"  [nzErrorTip]="deactivate_dateErrorTpl">
+                <nz-date-picker [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" class="w-100" formControlName="deactivate_date" nz-input (change)="isDirty = true"></nz-date-picker>
+                <ng-template #deactivate_dateErrorTpl let-control>
+                  <ng-container *ngIf="control.hasError('required')">Please select Deactivation Date!</ng-container>
+                </ng-template>
+              </nz-form-control>
+            </nz-form-item>
+          </form>         
+    </nz-card>
 
-    <div class="row">
-        <div class="col-md-7">
-            <form nz-form [formGroup]="schemeForm">
-                <nz-card [nzLoading]="isEditMode ? cardLoader : null">
-                    <nz-table [nzData]="['']" [nzFrontPagination]="false" [nzShowSizeChanger]="false" class="p-0"
-                    [nzScroll]="{ x: '', y: '' }">
-                        <thead>
-                            <tr>
-                                <th>Scheme Name</th>
-                                <th>Activate Date</th>
-                                <th>Deactivate Date</th>
-                                <!-- <th>Status</th> -->
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr class="border-bottom-0">
-                                <td>
-                                    <nz-form-control>
-                                        <input nz-input formControlName="scheme_name" 
-                                            placeholder="Scheme name" (change)="isDirty = true" />
-                                    </nz-form-control>
-                                </td>
-                                <td>
-                                    <nz-form-control>
-                                        <!-- <input nz-input formControlName="scheme_name"  placeholder="Enter your scheme name"/> -->
-                                        <nz-date-picker [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" formControlName="activate_date" nz-input (change)="isDirty = true"></nz-date-picker>
-                                    </nz-form-control>
-                                </td>
-                                <td> 
-                                    <nz-form-control>
-                                        <!-- <input nz-input formControlName="scheme_name"  placeholder="Enter your scheme name"/> -->
-                                        <nz-date-picker [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" formControlName="deactivate_date" nz-input (change)="isDirty = true"></nz-date-picker>
-                                    </nz-form-control>
-                                </td>
-                                <!-- <td>
-                                    <nz-form-control>
-                                        <nz-select nzAllowClear nzPlaceHolder="Status" class="w-100" formControlName="status">
-                                            <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
-                                            <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
-                                        </nz-select>
-                                    </nz-form-control>
-                                </td> -->
-
-                            </tr>
-                        </tbody>
-                    </nz-table>
-                </nz-card>
-                <nz-card [nzLoading]="isEditMode ? cardLoader : null">
-                    <nz-table [nzData]="['']" [nzFrontPagination]="false" [nzShowSizeChanger]="false" class="p-0"
-                        [nzFooter]="Footer" [nzScroll]="{ x: '', y: '' }">
-                        <thead>
-                            <tr>
-                                <th>Min Value</th>
-                                <th>Max Value</th>
-                                <th>Rate of Interest</th>
-                                <th>Compounded By</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr formArrayName="schemeDetails"
-                                *ngFor="let scheme of schemeDetails.controls; let i = index">
-                                <ng-container [formGroupName]="i">
-                                    <td>
-                                        <nz-form-control>
-                                            <input nz-input formControlName="min_value" 
-                                                placeholder="Min Values" (change)="isDirty = true" />
-                                        </nz-form-control>
-                                    </td>
-                                    <td>
-                                        <nz-form-control>
-                                            <input nz-input formControlName="max_value" 
-                                                placeholder="Max Values" (change)="isDirty = true" />
-                                        </nz-form-control>
-                                    </td>
-                                    <td>
-                                        <nz-form-control>
-                                            <input nz-input formControlName="rate_of_interest" (change)="isDirty = true"
-                                                placeholder="%" />
-                                        </nz-form-control>
-                                    </td>
-                                    <td>
-                                        <nz-form-control class="w-100">
-                                            <nz-select nzAllowClear nzPlaceHolder="Select" class="w-100" formControlName="compounded_by" (change)="isDirty = true">
-                                                <nz-option [nzValue]="'Daily'" nzLabel="Daily"></nz-option>
-                                                <nz-option [nzValue]="'Monthly'" nzLabel="Monthly"></nz-option>
-                                                <nz-option [nzValue]="'Quarterly'" nzLabel="Quarterly"></nz-option>
-                                                <nz-option [nzValue]="'Yearly'" nzLabel="Yearly"></nz-option>
-                                            </nz-select>
-                                        </nz-form-control>
-                                    </td>
-                                </ng-container>
-                            </tr>
-                        </tbody>
-                    </nz-table>
-                    <ng-template #Footer>
-                        <div class=" d-flex justify-content-end">
-                            <button nz-button nzType="default" nzTooltipTitle="Add New" nzTooltipPlacement="bottom" nz-tooltip (click)="addSchemeDetails()">+</button>
-                            <button nz-button nzType="default" class="ms-1 " (click)="deleteSchemeDetails()"><span
-                                    nz-icon nzType="delete" nzTheme="outline"></span></button>
-                        </div>
-                    </ng-template>
-                </nz-card>
-            </form>
-        </div>
-
-        <div class="col-md-5">
-            <nz-card [nzLoading]="isEditMode ? cardLoader : null">
-                <nz-page-header class="card-bg-light" [nzTitle]="firmDetails">
-                    <ng-template #firmDetails>
-                        <div class="d-flex px-3">
-                            <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i>
-                            <h6 class="mb-0 align-self-center">
-                                Lenders
-                            </h6>
-                        </div>
-                    </ng-template>
-                </nz-page-header>
-                <nz-card>
-                    <ol style="list-style-type: 1;">
-                        <li class="m-3 font-size-16" *ngFor="let lender of lendersList; index as i">
-                            <label nz-checkbox class="px-3 text-capitalize" [(ngModel)]="lenderCheckbox[lender.id]">{{lender.display_name}}</label>
-                        </li>
-                    </ol>
-                </nz-card>
-            </nz-card> 
-        </div>
-    </div>
+    <nz-card [nzLoading]="isEditMode ? cardLoader : null">
+        <section >
+            <nz-page-header class="header_bg_dark" [nzTitle]="bankDetails">
+                <ng-template #bankDetails>
+                    <div class="d-flex px-3">
+                        <!-- <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i> -->
+                        <h6 class="mb-0 text-white align-self-center font-weight-semmibold text-white">
+                            Scheme Details
+                        </h6>
+                    </div>
+                </ng-template>
+            </nz-page-header>
+      
+            <nz-table #basicTable [nzData]="['']"  [nzFrontPagination]="false" 
+                [nzShowSizeChanger]="false" class="p-0"
+                [nzScroll]="{ x: '1500px', y: '50vh' }">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Min. Amount</th>
+                            <th>Max. Amount </th>
+                            <th>Tenor (Days)</th> 
+                            <th>Compounded By</th> 
+                            <th>Rate of Interest</th>
+                            <th>Processing Fee</th> 
+                            <th>Valuation Fee</th> 
+                            <th>Penal Interest</th> 
+                            <th>Valuation Fees</th> 
+                            <th>Interest</th> 
+                            <th nzRight>Action</th> 
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- *ngFor="let branch of details?.branch; index as i" -->
+                        <tr >
+                            <td>{{'1'}}</td>
+                            <td>{{'₹ 1,00,000'}}</td>
+                            <td>{{'₹ 2,00,000'}} </td>
+                            <td>{{'90'}} </td>
+                            <td>{{'Monthly'}} </td>
+                            <td>{{'18 %'}} </td>
+                            <td>{{'N/A'}} </td>
+                            <td>{{'1.00 %'}} </td>
+                            <td>{{'1.00 %'}} </td>
+                            <td>{{'0.3 %'}} </td>
+                            <td>{{'0.500 %'}} </td>
+                            <td nzRight>
+                                <div>
+                                    <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
+                                        [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
+                                        [nzDropdownMenu]="latestUploadDropDown">
+                                        <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                                    </a>
+                                    <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                        <ul nz-menu>
+                                            <li nz-menu-item>
+                                                <span class="m-l-5" (click)="openSchemeDetailsModal(true)">Edit</span>
+                                            </li>
+                                            <li nz-menu-item>
+                                                <span class="m-l-5" (click)="openDeleteModal()">Delete</span>
+                                            </li>
+                        
+                                        </ul>
+                                    </nz-dropdown-menu>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </nz-table>
+                <div class="d-flex align-items-center mb-4">
+                    <div class="d-flex">
+                        <h5>Total Lenders - 6 </h5>
+                        <h5 class="ms-4 text-primary pointer">Assign Lenders </h5>
+                    </div>
+                    <button nz-button nzType="primary" class="ml-auto  px-5 text-white border-0" (click)="openSchemeDetailsModal(false)">+Add</button>
+                </div>
+        </section>  
+    </nz-card>
 </section>
+
 <div class="total-section">
     <div class="d-flex justify-content-end m-3">
         <button nz-button nzType="default" class="px-5 text-black border-dark"
@@ -136,3 +132,46 @@
             [nzLoading]="isOkLoading" [disabled]="schemeForm.invalid">Save</button>
     </div>
 </div>
+
+<nz-modal [(nzVisible)]="isDeleteModalOpen" [nzWidth]="'600px'" nzClassName="titleContent" [nzTitle]="null"
+        [nzClosable]="false" [nzFooter]="null">
+
+        <div class="d-flex flex-column justify-content-center" *nzModalContent>
+            <img src="assets/images/icons/delete.svg" class="align-self-center">
+            <h3 class="text-center my-3">Are you sure you want to delete
+                selected Scheme Detail ?</h3>
+            <p class="text-center">This action will delete the details permanently.
+                </p>
+            <div class="d-flex justify-content-center">
+                <button nz-button class="text-black border-dark" nzType="default" nzGhost
+                    (click)="isDeleteModalOpen=false">Cancel</button>
+                <button nz-button nzType="primary" class="ml-3  text-white border-0" (click)="onDelete()"
+                    [nzLoading]="isOkLoading">Ok</button>
+            </div>
+        </div>
+    </nz-modal>
+
+<app-scheme-details [isUpdateAmountModalOpen]="isSchemeDetailsModalOpen" [amountDetails]="''"  (closeModal)="closeSchemeDetailsModal($event)" (addAmount)="getSchemeDetailList()"></app-scheme-details>
+
+
+ <!-- <div class="col-md-5">
+                <nz-card [nzLoading]="isEditMode ? cardLoader : null">
+                    <nz-page-header class="card-bg-light" [nzTitle]="firmDetails">
+                        <ng-template #firmDetails>
+                            <div class="d-flex px-3">
+                                <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i>
+                                <h6 class="mb-0 align-self-center">
+                                    Lenders
+                                </h6>
+                            </div>
+                        </ng-template>
+                    </nz-page-header>
+                    <nz-card>
+                        <ol style="list-style-type: 1;">
+                            <li class="m-3 font-size-16" *ngFor="let lender of lendersList; index as i">
+                                <label nz-checkbox class="px-3 text-capitalize" [(ngModel)]="lenderCheckbox[lender.id]">{{lender.display_name}}</label>
+                            </li>
+                        </ol>
+                    </nz-card>
+                </nz-card> 
+            </div> -->

@@ -69,7 +69,7 @@
                         <td>₹{{data?.total_amount ? data?.total_amount : '-'}}</td>
                         <td>{{data?.receipt_date? data?.receipt_date : '-'}}</td>
                         <td>{{data?.unique_transaction_number ? data?.unique_transaction_number : '-'}}</td>
-                        <td><a (click)="openLoansModal(data?.cash_loans)">{{data?.cash_loans?.length ? data?.cash_loans?.length : '-'}}</a></td>
+                        <td><a style="color: #5e8bf6" (click)="openLoansModal(data?.cash_loans)">{{data?.cash_loans?.length ? data?.cash_loans?.length : '-'}}</a></td>
                         <td>{{data?.stakeholder_status?.name ?
                                 data?.stakeholder_status?.name : '-'}}</td>
                         <td><a style="color: #5e8bf6"
@@ -90,7 +90,7 @@
                                             <span class="m-l-5">View</span>
                                         </li>
 
-                                        <li nz-menu-item (click)="openModal(data?.total_amount,data?.pk)">
+                                        <li nz-menu-item (click)="openModal(data?.total_amount,data?.pk,data?.cash_loans.length)">
                                             <span class="m-l-5">Approve</span>
                                         </li>
                                         <li nz-menu-item (click)="openRejectModal(data?.pk)">
@@ -122,7 +122,7 @@
         <section *ngIf="tabId==0">
             <div class="d-flex justify-content-between">
                 <h6>No. Of Loans</h6>
-                <p>2</p>
+                <p>{{count}}</p>
             </div>
             <div class="d-flex justify-content-between">
                 <h6>Total Remittance</h6>

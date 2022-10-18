@@ -37,7 +37,6 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
     this.addEmployeeForm = this.fb.group({
       firstName: ['', [Validators.required]],
       lastName: ['', [Validators.required]],
-      employeeCode: ['', [Validators.required]],
       associatedTeam: ['', [Validators.required]],
       designation: ['', [Validators.required]],
       role: ['', [Validators.required]],
@@ -60,7 +59,7 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
     let formData = new FormData();
     formData.append('first_name', this.addEmployeeForm.get('firstName').value);
     formData.append('last_name', this.addEmployeeForm.get('lastName').value);
-    formData.append('employee_code', this.addEmployeeForm.get('employeeCode').value);
+    // formData.append('employee_code', this.addEmployeeForm.get('employeeCode').value);
     formData.append('email', this.addEmployeeForm.get('email').value);
     formData.append('mobile', this.addEmployeeForm.get('mobileNum').value);
     formData.append('associated_team', this.addEmployeeForm.get('associatedTeam').value);
@@ -111,12 +110,11 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
         this.addEmployeeForm.get('firstName').setValue(data.first_name);
         this.addEmployeeForm.get('lastName').setValue(data.last_name);
         this.addEmployeeForm.get('email').setValue(data.email);
-        this.addEmployeeForm.get('employeeCode').setValue(data.employee_code);
         this.addEmployeeForm.get('mobileNum').setValue(data.mobile);
         this.addEmployeeForm.get('associatedTeam').setValue(data.associated_team);
-        this.addEmployeeForm.get('designation').setValue(data.designation.id);
+        this.addEmployeeForm.get('designation').setValue(data.designation?.id);
         this.addEmployeeForm.get('reportingManager').setValue(data.reporting_manager);
-        this.addEmployeeForm.get('role').setValue(data.role.id);
+        this.addEmployeeForm.get('role').setValue(data.role?.id);
         let selectedBranches:any[]= [];
         data.branches_assigned.forEach(branch => {
           selectedBranches.push(branch.branch_id);

@@ -164,6 +164,19 @@ const routes: Routes = [
             }
           },
           {
+            path: 'loan-approval',
+            component: AddLoanComponent,
+            data: {
+              title: 'Loan Approval',
+              parent: 'LMS',
+              custom_url: 'loan-approval',
+              globalCommonData:{
+                hideBranchFilter : true,
+                hidGlobalButton : true,
+                },
+            }
+          },
+          {
             path: 'view-loan',
             component: ViewLoanComponent,
             data: {
