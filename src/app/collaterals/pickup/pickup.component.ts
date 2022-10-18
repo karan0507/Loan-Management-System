@@ -1,9 +1,11 @@
+import { NzMessageService } from 'ng-zorro-antd/message';
 import { Component, OnInit } from '@angular/core';
-import { Data } from '@angular/router';
+import { Data, ActivatedRoute } from '@angular/router';
 import { differenceInCalendarDays } from 'date-fns';
 import {  Router } from '@angular/router';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-pickup',
@@ -30,15 +32,7 @@ export class PickupComponent implements OnInit {
   filterByStatus: any
   stageStatusList: any = []
   checkPageDataList: any = []
-  pickupDataset: any = [
-    { region: 'Mumbai', pickup_id: 'P-0001', no_distributor: '3', loans: '4', branch_name: 'Pune', schedule_date: '5th Nov 2022 / 04.00 PM', pickup_status: 'Pending', pickup_person: 'Ruchit Shah' },
-    { region: 'Mumbai', pickup_id: 'P-0002', no_distributor: '4', loans: '5', branch_name: 'Wadi', schedule_date: '5th Nov 2022 / 04.00 PM', pickup_status: 'Completed', pickup_person: 'Sanjit Pawar' },
-    { region: 'Mumbai', pickup_id: 'P-0003', no_distributor: '6', loans: '3', branch_name: 'Pune', schedule_date: '5th Nov 2022 / 04.00 PM', pickup_status: 'Pending', pickup_person: 'Ruchit Shah' },
-    { region: 'Mumbai', pickup_id: 'P-0004', no_distributor: '8', loans: '7', branch_name: 'Wadi', schedule_date: '5th Nov 2022 / 04.00 PM', pickup_status: 'Scheduled', pickup_person: 'Rohan Singh' },
-    { region: 'Mumbai', pickup_id: 'P-0005', no_distributor: '3', loans: '9', branch_name: 'Pune', schedule_date: '5th Nov 2022 / 04.00 PM', pickup_status: 'In Transit', pickup_person: 'Ruchit Shah' },
-    { region: 'Mumbai', pickup_id: 'P-0006', no_distributor: '2', loans: '1', branch_name: 'Pune', schedule_date: '5th Nov 2022 / 04.00 PM', pickup_status: 'Pending', pickup_person: 'Ruchit Shah' },
-
-  ]
+  pickupDataset: any = []
   date: any
   currentCustomerData: any;
   disabledDate = (current: Date): boolean =>
@@ -52,56 +46,86 @@ export class PickupComponent implements OnInit {
     'Last 3 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 3), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
     'Last 6 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 6), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
     'This Year': [new Date(new Date().getFullYear(), 0, 1), new Date()],
-    // 'Last Year': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 12), new Date(new Date().getFullYear(), new Date().getMonth(), 1)],
     'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
-    // d.setMonth(d.getMonth() - 3);
   };
 
   // Modal Actions: 
   isDeleteOpen: boolean = false
 
   // Pagination
-  total_count: any = 6
+  total_count: any;
   page: any = 1
   globalPageSize: any = '30'
-
+  currDeliveryAgent:any;
 
   // Checked:
   checked: boolean = false;
   indeterminate: boolean = false;
   listOfCurrentPageData: readonly Data[] = [];
   setOfCheckedId = new Set<number>();
-
-  constructor(private router: Router, private globalService:GlobalServicesService, private _http:HttpService) { }
-
-  handleCancel() {
-    this.isModalOpen = false
-    this.isCheckPakage = false
-    this.isDeletePickUp = false
-  }
-
-  viewDistTabs = [
-    { id: 1, name: 'All' },
-    { id: 2, name: 'In Transit' },
-    { id: 3, name: 'Pending' },
-    { id: 4, name: 'Scheduled' },
-    { id: 5, name: 'Completed' },
-    { id: 6, name: 'Cancelled' },
-
-  ]
+  viewDate = new Date()
+  events: any
+  isCalendarView : boolean = false;
+  constructor(private router: Router,private acroute:ActivatedRoute, private globalService:GlobalServicesService, private _http:HttpService,
+    private message:NzMessageService) { }
 
   ngOnInit(): void {
+    this.acroute.queryParams.subscribe((res:any)=>{
+      if(res['tabSection']){
+        this.selectedIndex = Number(res['tabSection'])
+      }else{
+        this.selectedIndex = 0
+      }
+    })
     this.getPickupData()
-    
   }
 
   getPickupData(tableFilter?) {
+    this.api_call_loader['listLoader'] = true
+    let data = {}
+    if (this.currDeliveryAgent) {
+      data['filter_by_branch'] = this.currDeliveryAgent
+    }
+    if (this.searchValue) {
+      this.page = 1;
+      data['page'] = this.page
+      data['keyword'] = this.searchValue
+    }
+    if (tableFilter) {
+      this.page = tableFilter?.pageIndex;
+      this.globalPageSize = tableFilter?.pageSize;
+      data['page'] = this.page
+      data['limit'] = this.globalPageSize
+    } else {
+      data['page'] = this.page
+      data['limit'] = this.globalPageSize
+    }
+    if (this.date?.length > 0) {
+      data['start_date'] = moment(this.date[0]).format("YYYY-MM-DD")
+      data['end_date'] = moment(this.date[1]).format("YYYY-MM-DD")
+    }
+    data['delivery_type'] = "PICKUP"
+    this._http.getDeliveryListPickDrop(data).subscribe((res: any) => {
+      if (res?.success) {
+        this.pickupDataset = res?.data
+        this.total_count = res?.total_count
+        this.api_call_loader['listLoader'] = false
+      } else {
+        this.message.error(res?.message)
+        this.api_call_loader['listLoader'] = false
+      }
+    })
   }
 
   resetFilters() {
 
   }
 
+  handleCancel() {
+    this.isModalOpen = false
+    this.isCheckPakage = false
+    this.isDeletePickUp = false
+  }
 
   // Table Dropdowns functions
   expandSet = new Set<number>();
@@ -153,10 +177,10 @@ export class PickupComponent implements OnInit {
     }
   }
 
-  // onTabChange(tab) {
-  //   this.selectedIndex = tab?.index
-  //   this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.selectedIndex } });
-  // }
+  onTabChange(tab) {
+    this.selectedIndex = tab
+    this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.selectedIndex } });
+  }
 
 }
 

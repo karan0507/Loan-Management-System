@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { DirtycheckGuard } from '../shared/services/dirtycheck.guard';
 import { AddBranchComponent } from './branches/add-branch/add-branch.component';
 import { BranchesComponent } from './branches/branches.component';
 import { ViewBranchComponent } from './branches/view-branch/view-branch.component';
@@ -32,6 +33,7 @@ const routes: Routes = [
             hidGlobalButton: false,
             btn_name: '+ Add Employee',
             btn_url: '/masters/employee/add-employee'
+            
           },
         }
       },
@@ -105,7 +107,7 @@ const routes: Routes = [
         children: [
           {
             path: 'add-employee',
-            component: AddEmployeComponent,
+            component: AddEmployeComponent,canDeactivate:[DirtycheckGuard],
             data: {
               title: 'Add Employee',
               parent: 'Masters',
@@ -118,7 +120,7 @@ const routes: Routes = [
           },
           {
             path: 'edit-employee',
-            component: AddEmployeComponent,
+            component: AddEmployeComponent,canDeactivate:[DirtycheckGuard],
             data: {
               title: 'Edit Employee',
               parent: 'Masters',
@@ -157,7 +159,7 @@ const routes: Routes = [
         children: [
           {
             path: 'add-branch',
-            component: AddBranchComponent,
+            component: AddBranchComponent,canDeactivate:[DirtycheckGuard],
             data: {
               title: 'Add Branch',
               parent: 'Masters',
@@ -170,7 +172,7 @@ const routes: Routes = [
           },
           {
             path: 'edit-branch',
-            component: AddBranchComponent,
+            component: AddBranchComponent,canDeactivate:[DirtycheckGuard],
             data: {
               title: 'Edit Branch',
               parent: 'Masters',
@@ -207,7 +209,7 @@ const routes: Routes = [
         children: [
           {
             path: 'add-vault',
-            component: AddVaultComponent,
+            component: AddVaultComponent,canDeactivate:[DirtycheckGuard],
             data: {
               title: 'Add Vault',
               parent: 'Masters',
@@ -220,7 +222,7 @@ const routes: Routes = [
           },
           {
             path: 'edit-vault',
-            component: AddVaultComponent,
+            component: AddVaultComponent,canDeactivate:[DirtycheckGuard],
             data: {
               title: 'Edit Vault',
               parent: 'Masters',
@@ -257,7 +259,7 @@ const routes: Routes = [
         children: [
           {
             path: 'add-scheme',
-            component: AddEditSchemeComponent,
+            component: AddEditSchemeComponent,canDeactivate:[DirtycheckGuard],
             data: {
               title: 'Add Scheme',
               parent: 'Masters',
@@ -270,7 +272,7 @@ const routes: Routes = [
           },
           {
             path: 'edit-scheme',
-            component: AddEditSchemeComponent,
+            component: AddEditSchemeComponent,canDeactivate:[DirtycheckGuard],
             data: {
               title: 'Edit Scheme',
               parent: 'Masters',

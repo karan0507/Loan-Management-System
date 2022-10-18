@@ -2,6 +2,8 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
+import { Observable } from 'rxjs';
+import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
 import { HttpService } from 'src/app/shared/services/http.service';
 
 @Component({
@@ -9,14 +11,18 @@ import { HttpService } from 'src/app/shared/services/http.service';
   templateUrl: './add-employe.component.html',
   styleUrls: ['./add-employe.component.css']
 })
-export class AddEmployeComponent implements OnInit {
+export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
   addEmployeeForm: FormGroup;
-  branches: any
+  branches: any;
+  isDirty =false;
   branchList:Array<any>;
   branchData: string[] = [];
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router,
     private acRoute: ActivatedRoute) {
   }
+  canDeactivate(): boolean{
+    return !this.isDirty
+  };
 
   isEditMode: boolean;
   ngOnInit(): void {
@@ -50,6 +56,7 @@ export class AddEmployeComponent implements OnInit {
 
   handleOk(): void {
     this.isOkLoading = true;
+    this.isDirty = false;
     let formData = new FormData();
     formData.append('first_name', this.addEmployeeForm.get('firstName').value);
     formData.append('last_name', this.addEmployeeForm.get('lastName').value);
@@ -61,7 +68,7 @@ export class AddEmployeComponent implements OnInit {
     formData.append('reporting_manager', this.addEmployeeForm.get('reportingManager').value);
     formData.append('role', this.addEmployeeForm.get('role').value);
     let branch:any[]=[this.addEmployeeForm.get('branch').value];
-    formData.append('branches_assigned',JSON.stringify(branch));
+    formData.append('branches_assigned',JSON.stringify(this.addEmployeeForm.get('branch').value));
     // formData.append('is_active', this.addEmployeeForm.get('status').value == "Active" ? 'active' : 'inactive');
     if (!this.isEditMode) {
       formData.append('password', this.addEmployeeForm.get('password').value);

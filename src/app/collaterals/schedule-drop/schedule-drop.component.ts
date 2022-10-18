@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Data } from '@angular/router';
+import { HttpService } from 'src/app/shared/services/http.service';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-schedule-drop',
@@ -9,26 +12,76 @@ import { Data } from '@angular/router';
 })
 export class ScheduleDropComponent implements OnInit {
   scheduclePickUpForm: FormGroup
-  scheduleList: any = []
+  scheduleList: any[] = [];
+  deliveryAgentList : any = []
+  distributorFilter: any;
+  branchList: any = [];
+  diburseList: any = []
+  distributorList: any[] = [
+    { label: 'andheri', value: 'RS' },
+    { label: 'goregaon', value: 'GS' }
+  ];
+
+  currBranchCode: any;
   api_call_loader = {
     'listLoader': false
   }
+  // 
+
   // Checked:
   checked: boolean = false;
   indeterminate: boolean = false;
   listOfCurrentPageData: readonly Data[] = [];
   setOfCheckedId = new Set<number>();
-  constructor(private fb: FormBuilder) { }
+  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService) { }
 
   ngOnInit(): void {
     this.scheduclePickUpForm = this.fb.group({
-      branch: [null, [Validators.required]],
-      pick_up_agent: [null,[Validators.required]],
-      date: [null,[Validators.required]],
-      time: [null,[Validators.required]],
-      distributor: [null,[Validators.required]],
+      branch: ['', [Validators.required]],
+      pick_up_agent: [1, [Validators.required]],
+      date: [new Date(), [Validators.required]],
+      starttime: [new Date(), [Validators.required]],
+      endtime: [new Date(), [Validators.required]],
+    })
+
+
+  }
+  getDisburseLoanList(tableFilter?) {
+    if(this.scheduclePickUpForm.get('branch').value == '' ||  this.scheduclePickUpForm.get('branch').value == null){
+      this.diburseList = []
+      return;
+    }
+    this.api_call_loader['listLoader'] = true
+    let data = {}
+    data['delivery_type'] = "DROP"
+    data['branch'] = this.scheduclePickUpForm.get('branch').value
+    this.api_call_loader['listLoader'] = true;
+    this.http.getDeliveryDisbursedLoanList(data).subscribe((res: any) => {
+      if (res?.success) {
+        
+        this.diburseList = res?.data
+        this.listOfCurrentPageData = this.diburseList
+        this.onAllChecked(true)
+        this.refreshCheckedStatus();
+        this.api_call_loader['listLoader'] = false
+      } else {
+        this.api_call_loader['listLoader'] = false
+      }
     })
   }
+
+
+  getDeliveryPartner() {
+    
+    let data = {}
+    data['page'] = 1;
+    data['limit'] = 30;
+    data['role'] = 8
+    this.http.getEmployeeList(data).subscribe((res: any) => {
+    this.deliveryAgentList = res?.data?.results
+    })
+  }
+
 
   // Table Dropdowns functions
   expandSet = new Set<number>();
@@ -73,9 +126,53 @@ export class ScheduleDropComponent implements OnInit {
     this.indeterminate = listOfEnabledData.some(({ id }) => this.setOfCheckedId.has(id)) && !this.checked;
   }
 
-  saveDetails(){
-    console.log(this.scheduclePickUpForm.value);
+  // get distributors
+  distributors: any[];
+  getDistributors() {
+    this.http.getDistributorsList().subscribe((res: any) => {
+      if (res?.success) {
+        this.distributors = res?.data?.results;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
+  }
+
+  getBranches() {
+    this.http.getBranchList().subscribe((res: any) => {
+      if (res?.success) {
+        this.branchList = res?.data?.results;
+
+
+      } else {
+        this.message.error(res?.message);
+      }
+    })
+  }
+
+  saveDetails() {
+    //find branch name from branch list in getbranches api
+    let mybranchName = this.branchList.find(item => item.id == this.scheduclePickUpForm.value.branch)
+    this.scheduleList.push({ ...this.scheduclePickUpForm.value, branchName: mybranchName.branch_name });
+   
+    let data = new FormData();
+    data.append('branch',this.scheduclePickUpForm.get('branch').value ? this.scheduclePickUpForm.get('branch').value : '')
+    data.append('delivery_agent',this.scheduclePickUpForm.get('pick_up_agent').value ? this.scheduclePickUpForm.get('pick_up_agent').value : 4)
+    data.append('delivery_type',"DROP")
     
+    data.append('start_time',this.scheduclePickUpForm.get('starttime').value ? moment(this.scheduclePickUpForm.get('starttime').value).format("YYYY-MM-DD h:mm:ss") : '')
+    data.append('end_date',this.scheduclePickUpForm.get('endtime').value ? moment(this.scheduclePickUpForm.get('endtime').value).format("YYYY-MM-DD h:mm:ss") : '');
+    data.append('date',this.scheduclePickUpForm.get('date').value ? moment(this.scheduclePickUpForm.get('date').value).format("YYYY-MM-DD") : '');
+
+    data.append('disburse_loans',JSON.stringify(Array.from(this.setOfCheckedId)))
+    console.log(this.setOfCheckedId); 
+    this.http.schedulePickupDrop(data).subscribe((res:any)=>{
+      if(res?.success){
+        this.api_call_loader['btnLoader'] = false;
+        this.message.success(res?.message)
+      }
+    })
+
   }
 
 }

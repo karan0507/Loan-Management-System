@@ -29,85 +29,14 @@ customRanges = {
   // d.setMonth(d.getMonth() - 3);
 };
 
-tableData=[{
-  "loan_id" : "L-00001",
-  "name" : "Rahul",
-  "mobile" : "9834568989",
-   "email_id" : "rahul@gmail.com",
-   "compounding":"1,10,000",
-   "principle_amount":"2,30,000",
-   "interest":"12",
-   "outstanding_amount":"1,10,000",
-   "payout":"5000",
-   "rate":"12",
-   "payout_amount":"1,30,000",
-   "interest_amount":"1,30,000",
-   "cumulative_amount":"1,30,000",
-   "Repayment_amount":"1,30,000",
-   "days":"30",
-   "status":"approved",
-   "date":"May 15,2022",
-   "convenience_fee":"100",
-   "bank_transfer_fee":"100",
-   "processing_fee":"100",
-   "collateral_handeling_charges":"100",
-   "valuation_fee":"100",
-   "late_fee":"100",
-
-
-},{
-  "loan_id" : "L-00001",
-  "name" : "Rahul",
-  "mobile" : "9834568989",
-   "email_id" : "rahul@gmail.com",
-   "compounding":"1,10,000",
-   "principle_amount":"2,30,000",
-   "interest":"12",
-   "outstanding_amount":"1,10,000",
-   "payout":"5000",
-   "rate":"12",
-   "payout_amount":"1,30,000",
-   "interest_amount":"1,30,000",
-   "cumulative_amount":"1,30,000",
-   "Repayment_amount":"1,30,000",
-   "days":"30",
-   "status":"approved",
-   "date":"May 15,2022",
-   "convenience_fee":"100",
-   "bank_transfer_fee":"100",
-   "processing_fee":"100",
-   "collateral_handeling_charges":"100",
-   "valuation_fee":"100",
-   "late_fee":"100",
-},
-{
-  "loan_id" : "L-00001",
-  "name" : "Rahul",
-  "mobile" : "9834568989",
-   "email_id" : "rahul@gmail.com",
-   "compounding":"1,10,000",
-   "principle_amount":"2,30,000",
-   "interest":"12",
-   "outstanding_amount":"1,10,000",
-   "payout":"5000",
-   "rate":"12",
-   "payout_amount":"1,30,000",
-   "interest_amount":"1,30,000",
-   "cumulative_amount":"1,30,000",
-   "Repayment_amount":"1,30,000",
-   "days":"30",
-   "status":"approved",
-   "date":"May 15,2022",
-   "convenience_fee":"100",
-   "bank_transfer_fee":"100",
-   "processing_fee":"100",
-   "collateral_handeling_charges":"100",
-   "valuation_fee":"100",
-   "late_fee":"100",
-}
-]
-total_count = this.tableData.length;
-
+tableData:any = []
+total_count :any
+distributorList : any = []
+customerList : any = [];
+loanList : any = [];
+currDistributor : any;
+currCustomer : any;
+currLoan:any
 api_loader={
   'listLoader':false
 }
@@ -125,31 +54,43 @@ constructor(private http: HttpService, private message: NzMessageService, public
 
   lmsCalculationList(tableFilter?){
     this.api_loader['listLoader'] = true;
-    let data={};
+    let data=new FormData();
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
-      data['page'] = this.page
-      data['limit'] = this.globalPageSize
+
+      data.append('page', this.page)
+      data.append('limit', this.globalPageSize)
     }
     else {
-      data['page'] = this.page
-      data['limit'] = this.globalPageSize
+      data.append('page', this.page)
+      data.append('limit', this.globalPageSize)
     }
     if (this.dateFilterValues?.length > 0) {
-      data['from_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
-      data['to_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
+      data.append('from_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
+      data.append('to_date', moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
     }
     if (this.searchValue) {
       this.page = 1;
-      data['page'] = this.page
-      data['keyword'] = this.searchValue
+      data.append('page', this.page)
+      data.append('keyword', this.searchValue)
+    }
+    
+    if(this.currCustomer){
+      data.append('customer_user',this.currCustomer)
+    }
+    if(this.currDistributor){
+      data.append('distributor_firm',this.currDistributor)
+    }
+    if(this.currLoan){
+      data.append('loan',this.currLoan)
     }
     this.http.getlmsCalculationList(data).subscribe((res :any)=>{
       if(res?.success){
-        this.tableData = []
-        this.api_loader['listLoader'] = false;
-        this.tableData = res?.data?.results
+        this.tableData = res?.data;
+        this.total_count = res?.total_count;
+        this.api_loader['listLoader'] = false
+        
       } else{
         this.api_loader['listLoader']=false;
       }
@@ -163,8 +104,34 @@ constructor(private http: HttpService, private message: NzMessageService, public
   resetFilters() {
     this.searchValue = null;
     this.dateFilterValues = null;
-    this.status = null;
+    this.currCustomer = null;
+    this.currDistributor = null;
+    this.currLoan = null;
     this.lmsCalculationList();
+  }
+
+  getDistributotrsList() {
+    this.http.getDistributorsList().subscribe((res: any) => {
+      this.distributorList = res?.data?.results
+    })
+  }
+
+  getCustomerList(){
+    this.http.getCustomersList().subscribe((res:any)=>{
+      if(res?.success){
+          this.customerList = res?.data?.results
+      }
+    })
+  }
+  getLoansList(){
+    let data = {}
+    data['page'] = 1
+    data['limit'] = 30
+    this.http.getLMSLoansList(data).subscribe((res:any)=>{
+      if(res?.success){
+          this.loanList = res?.data?.results
+      }
+    })
   }
 
 }

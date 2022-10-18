@@ -8,18 +8,20 @@
         </div>
     </ng-template>
 </nz-page-header>
+<section *ngFor="let data of authTableData; index as i">
 <nz-card class="bg-light-gray mb-0">
     <div class="d-flex justify-content-between">
-        <h6 class="my-2">Maximum Auto Approved Loan Amount</h6>
+        <h6 class="my-2">{{data.rule_text}}</h6>
         <div class="d-flex">
-            <h6 class="my-2">₹ {{global.amountFromatterFinction(200000)}}</h6>
+            <h6 class="my-2" *ngIf="i==0">₹ {{global.amountFromatterFinction(data.value)}}</h6>
+            <h6 class="my-2" *ngIf="i==1">₹ {{data.value}}</h6>
             <a class="text-dark font-size-20 ms-4" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
                 [nzPlacement]="'bottomRight'" [nzDropdownMenu]="editDropDown1">
                 <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
             </a>
             <nz-dropdown-menu #editDropDown1="nzDropdownMenu">
                 <ul nz-menu>
-                    <li nz-menu-item (click)="openModal(1)">
+                    <li nz-menu-item (click)="openModal(i,data?.pk,data?.value)">
                         <span class="m-l-5">Edit</span>
                     </li>
                 </ul>
@@ -28,12 +30,13 @@
 
     </div>
 </nz-card>
-<nz-card class="bg-light-gray">
+</section>
+<!-- <nz-card class="bg-light-gray">
     <div class="d-flex justify-content-between">
-        <h6 class="my-2">Maximum number of loans per Customer</h6>
+        <h6 class="my-2">{{NumOfLoanPerCustomer.text}}</h6>
 
         <div class="d-flex">
-            <h6 class="my-2">6</h6>
+            <h6 class="my-2">{{NumOfLoanPerCustomer.value}}</h6>
             <a class="text-dark font-size-20 ms-4" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
                 [nzPlacement]="'bottomRight'" [nzDropdownMenu]="editDropDown2">
                 <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
@@ -47,9 +50,9 @@
             </nz-dropdown-menu>
         </div>
     </div>
-</nz-card>
+</nz-card> -->
 
-<nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="formValue==1? modalTitle1: modalTitle2" [nzContent]="modalContent" [nzFooter]="modalFooter"
+<nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="formValue==0? modalTitle1: modalTitle2" [nzContent]="modalContent" [nzFooter]="modalFooter"
     [nzClosable]="true" [nzWidth]="600" (nzOnCancel)="handlecancel()">
 
     <ng-template #modalTitle1>Edit Maximum Loan Amount</ng-template>
@@ -59,15 +62,15 @@
     </ng-template>
     <ng-template #modalContent>
         <!-- loan amount form  -->
-        <form nz-form [formGroup]="loanAmountForm" *ngIf="formValue==1">
+        <form nz-form [formGroup]="loanAmountForm" *ngIf="formValue==0">
             <nz-form-item>
                 <nz-form-label [nzSpan]="24" class=" text-left">Current Maximum Loan Amount</nz-form-label>
-                <nz-form-control [nzSpan]="24" [nzErrorTip]="amountErrorTpl">
-                    <input type="text" nz-input formControlName="currentLoanAmount" placeholder="Type New Value" />
+                <nz-form-control [nzSpan]="24" >
+                    <input type="text" nz-input formControlName="currentLoanAmount" readonly placeholder="Type New Value" />
                     <!-- <span class="text-primary" *ngIf="rupeesValue.length>0">{{'₹'+global.amountFromatterFinction(rupeesValue)}}</span> -->
-                    <ng-template #amountErrorTpl let-control>
+                    <!-- <ng-template #amountErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input amount!</ng-container>
-                    </ng-template>
+                    </ng-template> -->
                 </nz-form-control>
             </nz-form-item>
             <nz-form-item>
@@ -83,7 +86,7 @@
         </form>
 
         <!-- No. of loans form  -->
-        <form nz-form [formGroup]="NumOfloanForm" *ngIf="formValue==2">
+        <form nz-form [formGroup]="NumOfloanForm" *ngIf="formValue==1">
             <nz-form-item>
                 <nz-form-label [nzSpan]="24" class=" text-left">Current Maximum No. of Loans</nz-form-label>
                 <nz-form-control [nzSpan]="24" [nzErrorTip]="amountErrorTpl">

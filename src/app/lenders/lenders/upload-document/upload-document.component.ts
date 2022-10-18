@@ -61,8 +61,7 @@ export class UploadDocumentComponent implements OnInit {
   }
 
   beforeUploadName = (file: NzUploadFile): boolean => {
-
-    if (!((file?.type == 'pdf') || (file?.type == 'application/pdf') || (file?.type == 'img') || (file?.type == 'jpeg') || (file?.type == 'png') || (file?.type == 'jpg') || (file?.type == 'image/png'))) {
+    if (!((file?.type == 'pdf') || (file?.type == 'application/pdf') || (file?.type == 'img') || (file?.type == 'jpeg') || (file?.type == 'png') || (file?.type == 'image/jpeg') || (file?.type == 'image/png'))) {
       this.fileList = [];
       this._currentFileName = null;
       this.message.error('Please check the file type')
@@ -75,7 +74,7 @@ export class UploadDocumentComponent implements OnInit {
   };
 
   beforeUpload = (file: NzUploadFile): boolean => {
-    if (!((file?.type == 'pdf') || (file?.type == 'application/pdf') || (file?.type == 'img') || (file?.type == 'jpeg') || (file?.type == 'png') || (file?.type == 'jpg') || (file?.type == 'image/png'))) {
+    if (!((file?.type == 'pdf') || (file?.type == 'application/pdf') || (file?.type == 'img') || (file?.type == 'jpeg') || (file?.type == 'png') || (file?.type == 'image/jpeg') || (file?.type == 'image/png'))) {
       this.fileListSecond = [];
       this._currentFileName2 = null;
       this.message.error('Please check the file type')

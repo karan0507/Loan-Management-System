@@ -19,19 +19,19 @@
                                 <td>
                                     <nz-form-control>
                                         <input nz-input formControlName="scheme_name" 
-                                            placeholder="Scheme name" />
+                                            placeholder="Scheme name" (change)="isDirty = true" />
                                     </nz-form-control>
                                 </td>
                                 <td>
                                     <nz-form-control>
                                         <!-- <input nz-input formControlName="scheme_name"  placeholder="Enter your scheme name"/> -->
-                                        <nz-date-picker [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" formControlName="activate_date" nz-input></nz-date-picker>
+                                        <nz-date-picker [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" formControlName="activate_date" nz-input (change)="isDirty = true"></nz-date-picker>
                                     </nz-form-control>
                                 </td>
                                 <td> 
                                     <nz-form-control>
                                         <!-- <input nz-input formControlName="scheme_name"  placeholder="Enter your scheme name"/> -->
-                                        <nz-date-picker [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" formControlName="deactivate_date" nz-input></nz-date-picker>
+                                        <nz-date-picker [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" formControlName="deactivate_date" nz-input (change)="isDirty = true"></nz-date-picker>
                                     </nz-form-control>
                                 </td>
                                 <!-- <td>
@@ -65,24 +65,24 @@
                                     <td>
                                         <nz-form-control>
                                             <input nz-input formControlName="min_value" 
-                                                placeholder="Min Values" />
+                                                placeholder="Min Values" (change)="isDirty = true" />
                                         </nz-form-control>
                                     </td>
                                     <td>
                                         <nz-form-control>
                                             <input nz-input formControlName="max_value" 
-                                                placeholder="Max Values" />
+                                                placeholder="Max Values" (change)="isDirty = true" />
                                         </nz-form-control>
                                     </td>
                                     <td>
                                         <nz-form-control>
-                                            <input nz-input formControlName="rate_of_interest" 
+                                            <input nz-input formControlName="rate_of_interest" (change)="isDirty = true"
                                                 placeholder="%" />
                                         </nz-form-control>
                                     </td>
                                     <td>
                                         <nz-form-control class="w-100">
-                                            <nz-select nzAllowClear nzPlaceHolder="Select" class="w-100" formControlName="compounded_by">
+                                            <nz-select nzAllowClear nzPlaceHolder="Select" class="w-100" formControlName="compounded_by" (change)="isDirty = true">
                                                 <nz-option [nzValue]="'Daily'" nzLabel="Daily"></nz-option>
                                                 <nz-option [nzValue]="'Monthly'" nzLabel="Monthly"></nz-option>
                                                 <nz-option [nzValue]="'Quarterly'" nzLabel="Quarterly"></nz-option>
@@ -132,7 +132,7 @@
     <div class="d-flex justify-content-end m-3">
         <button nz-button nzType="default" class="px-5 text-black border-dark"
             (click)="schemeForm.reset()">Reset</button>
-        <button nz-button nzType="primary" class="ml-3  px-5 text-white border-0" (click)="handleOkSubmit()"
+        <button nz-button nzType="primary" class="ml-3  px-5 text-white border-0"  (click)="handleOkSubmit()"
             [nzLoading]="isOkLoading" [disabled]="schemeForm.invalid">Save</button>
     </div>
 </div>

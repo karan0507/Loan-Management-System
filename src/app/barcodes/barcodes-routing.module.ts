@@ -10,7 +10,7 @@ const routes: Routes = [
       title: 'Barcode',
       parent: 'Barcode',
       globalCommonData:{
-        hideBranchFilter : false,
+        hideBranchFilter : true,
         hidGlobalButton : true,
         },
     }

@@ -49,16 +49,6 @@ Today: [new Date(), new Date()],
   distributorFilter:any;
   vaultsFilter : any;
   status : any;
-
-
-  // collatralsList: any = [
-  //   {id:1,name:'Rohit', firm_name:'PGNP',uid:'0231',no_of_peices:'9',gross_weight:'10',net_weight:'11',purity:'100',loan_rate:'209230',asset_value:'8,32,100',computed_value:'32122',current_value:'643311', pure_gold:'10',sr_no:'02122',gold_price:'52121',collateral_status:'Active', vault:'Vault 1'},
-  //   {id:2,name:'Vian', firm_name:'PGNP',uid:'0631',no_of_peices:'4',gross_weight:'10',net_weight:'11',purity:'100',loan_rate:'209230',asset_value:'8,32,100',computed_value:'32122',current_value:'643311', pure_gold:'10',sr_no:'02123',gold_price:'56121',collateral_status:'Active', vault:'Vault 2'},
-  //   {id:3,name:'Rihan', firm_name:'PGNP',uid:'0233',no_of_peices:'6',gross_weight:'10',net_weight:'11',purity:'100',loan_rate:'209230',asset_value:'8,32,100',computed_value:'32122',current_value:'643311', pure_gold:'10',sr_no:'02124',gold_price:'42121',collateral_status:'Active', vault:'Vault 5'},
-  //   {id:4,name:'Gohan', firm_name:'PGNP',uid:'0731',no_of_peices:'2',gross_weight:'10',net_weight:'11',purity:'100',loan_rate:'209230',asset_value:'8,32,100',computed_value:'32122',current_value:'643311', pure_gold:'10',sr_no:'02125',gold_price:'55121',collateral_status:'Active', vault:'Vault 6'},
-  //   {id:5,name:'Vansh', firm_name:'PGNP',uid:'0831',no_of_peices:'7',gross_weight:'10',net_weight:'11',purity:'100',loan_rate:'209230',asset_value:'8,32,100',computed_value:'32122',current_value:'643311', pure_gold:'10',sr_no:'02126',gold_price:'52121',collateral_status:'Active', vault:'Vault 3'}
-  // ];
-
  
   ngOnInit(): void {
     this.page = 1;
@@ -96,8 +86,10 @@ Today: [new Date(), new Date()],
       data['status']=this.status;
     }
     this.api_call_loader['listLoader'] = true;
+    this.collatralsList=[];
     this.http.getCollateralsList(data).subscribe((res: any) => {
       if (res?.success) {
+        this.collatralsList=[];
         this.total_count = res?.data.total_count;
         this.collatralsList = res?.data.results;
         this.api_call_loader['listLoader'] = false
@@ -117,6 +109,7 @@ Today: [new Date(), new Date()],
     this.vaultsFilter=null;
     this.distributorFilter=null;
     this.page = 1;
+    this.globalPageSize=30
     this.getCollatralsList();
   }
   
@@ -153,35 +146,52 @@ Today: [new Date(), new Date()],
 
   //modal
   isVisibleImages = false;
-  isVisibleInvoice = false;
+  // isVisibleInvoice = false;
   // showModal(): void {
   //   this.isVisible = true;
   // }
   imageArray =[];
   blockImage:any;
+  expandedImage : string="";
   invoiceArray =[];
+  insideModal:any;
+  title:any;
    
   showModalInvoice(id) : void{
-    this.isVisibleInvoice=true;
+    // this.isVisibleInvoice=true;
+    this.title="Invoice";
+    this.insideModal=false;
+    this.isVisibleImages=true;
     this.fetchAdminCollateralInvoice(id);
   }
 
   showModalPhoto(id): void {
+    this.title="Images";
+    this.insideModal=true;
     this.isVisibleImages=true;
     this.fetchAdminCollateralPhotos(id);// this.isVisible = true;
     
   }
-
-  closeModalImage(data){
+  onChangeImage(s){
+    this.expandedImage = s;
+    this.blockImage="";
+   }
+  closeModal(){
+    this.insideModal=null;
     this.isVisibleImages=false;
     this.imageArray=[];
     this.blockImage="";
-  }
-  closeModalInvoice(data){
-    this.isVisibleInvoice=false;
+    this.expandedImage="";
+    // this.isVisibleInvoice=false;
     this.invoiceArray=[];
     
+    
   }
+  // closeModalInvoice(data){
+  //   this.isVisibleInvoice=false;
+  //   this.invoiceArray=[];
+    
+  // }
 
   /// fetch admin photos
   fetchAdminCollateralPhotos(id){
@@ -194,6 +204,14 @@ Today: [new Date(), new Date()],
           this.blockImage = this.imageArray[0];}
          }
       } else{
+        this.imageArray=[
+          "../../../../assets/images/others/Rectangle 3590.svg",
+          "../../../../assets/images/others/Rectangle 3591.svg",
+          "../../../../assets/images/others/Rectangle 3592.svg",
+          "../../../../assets/images/others/Rectangle 3593.svg",
+          "../../../../assets/images/others/Rectangle 3594.svg",
+        ]
+        this.blockImage=this.imageArray[0];
         this.message.error(res.message);
         // this.isVisibleImages=false;
       }
@@ -209,6 +227,11 @@ Today: [new Date(), new Date()],
        this.invoiceArray = res?.data;
       }
     } else{
+      this.invoiceArray=[
+        '../../../assets/images/others/Rectangle 3501.png',
+        '../../../assets/images/others/Rectangle 3502.png',
+        
+      ]
       this.message.error(res.message);
     }
   }

@@ -1,116 +1,131 @@
 <section>
-    <nz-radio-group class="mb-2" [(ngModel)]="tableRadio">
-        <label nz-radio-button nzValue="all"(click)="onTabChange(0)"><span>All</span></label>
-        <label nz-radio-button nzValue="credit" (click)="onTabChange(1)"><span>Credit</span></label>
-        <label nz-radio-button nzValue="debit"(click)="onTabChange(2)"><span>Debit</span></label>
-        <label nz-radio-button nzValue="credit-progress" (click)="onTabChange(3)"><span>Credit-in Progress</span></label>
-        <label nz-radio-button nzValue="debit-progress" (click)="onTabChange(4)"><span>Debit-in Progress</span></label>
+    <nz-radio-group class="mb-2" [(ngModel)]="selectedIndex" (ngModelChange)="onTabChange($event)">
+        <label nz-radio-button [nzValue]="0"><span>All</span></label>
+        <label nz-radio-button [nzValue]="1"><span>Credit</span></label>
+        <label nz-radio-button [nzValue]="2"><span>Debit</span></label>
+        <label nz-radio-button [nzValue]="3"><span>Credit-in Progress</span></label>
+        <label nz-radio-button [nzValue]="4"><span>Debit-in Progress</span></label>
     </nz-radio-group>
     <nz-card>
         <div class="row mb-3">
             <div class="col-xl-4  mb-xl-0 mb-2 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                    <input type="text"nz-input placeholder="Search text" [(ngModel)]="searchValue"
-                    (keyup.enter)="getTransactionList()"/>
+                    <input type="text" nz-input placeholder="Search text" [(ngModel)]="searchValue"
+                        (keyup.enter)="getTransactionList()" />
                 </nz-input-group>
                 <ng-template #suffixIconButton>
-                    <button nz-button nzType="secondary" nzSearch (click)="getTransactionList()"><i nz-icon nzType="search"></i></button>
+                    <button nz-button nzType="secondary" nzSearch (click)="getTransactionList()"><i nz-icon
+                            nzType="search"></i></button>
                 </ng-template>
-                <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"  class="ml-2" (click)="resetFilters()">
+                <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                    class="ml-2" (click)="resetFilters()">
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
             <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
-                <nz-range-picker [(ngModel)]="dateFilterValues"  [nzRanges]="customRanges" (ngModelChange)="getTransactionList()" [nzDisabledDate]="disabledDate" class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;"></nz-range-picker>
-                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;"  
+                <nz-range-picker [(ngModel)]="dateFilterValues" [nzRanges]="customRanges"
+                    (ngModelChange)="getTransactionList()" [nzDisabledDate]="disabledDate" class="mb-xl-0 mb-2 me-2"
+                    style="min-width: 10rem;"></nz-range-picker>
+                <nz-select class="mb-xl-0 me-2 mb-2" style="min-width: 10rem;" nzAllowClear [(ngModel)]="currTransactionType"
+                    (ngModelChange)="getTransactionList()" 
+                    nzPlaceHolder="Filter By Transaction Type">
+                    <nz-option [nzValue]="'Repayment'" nzLabel="Repayment"></nz-option>
+                    <nz-option [nzValue]="'Fees Charge'" nzLabel="Fees Charge"></nz-option>
+                    <nz-option [nzValue]="'Disbursement'" nzLabel="Disbursement"></nz-option>
+                </nz-select>
+                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzAllowClear [(ngModel)]="currPayStatus"
+                    (ngModelChange)="getTransactionList()" 
                     nzPlaceHolder="Filter By Payment Status">
-                    <nz-option [nzValue]="'approve'" nzLabel="Approved"></nz-option>
-                    <nz-option [nzValue]="'pending'" nzLabel="Pending"></nz-option>
-                    <nz-option [nzValue]="'reject'" nzLabel="Reject"></nz-option>
+                    <nz-option [nzValue]="'SUCCESS'" nzLabel="SUCCESS"></nz-option>
+                    <nz-option [nzValue]="'FAILED'" nzLabel="FAILED"></nz-option>
+                    <nz-option [nzValue]="'IN PROGRESS'" nzLabel="IN PROGRESS"></nz-option>
                 </nz-select>
             </div>
         </div>
 
-        <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
-        [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
         <div class="totalCount">
-            <nz-tabset [nzTabBarExtraContent]="" [nzTabPosition]="'top'" [(nzSelectedIndex)]="selectedIndex" >
-                <nz-tab class="text-gray" *ngFor="let tab of viewDistTabs" [nzTitle]="" [nzForceRender]="'true'">
-        <nz-table #basicTable [nzFrontPagination]="false" [nzData]="tableData" [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize" [nzTotal]="1" [nzScroll]="{ x: '1500px', y: '50vh' }" [nzShowTotal]="botTotalCount" [nzLoading]="api_loader['listLoader']" (nzQueryParams)="tableData[0] ? getTransactionList($event) : ''">
-            <thead>
-                <tr>
-                    <th nzWidth="5rem">Sr no.</th>
-                    <th nzWidth="10rem" class="text-left">User Details</th>
-                    <th nzWidth="10rem" class="text-left">Distributor</th>
-                    <th>Transaction ID</th>
-                    <!-- <th>Transaction Status</th> -->
-                    <th>Transaction type</th>
-                    <th>Manual Upload</th>
-                    <!-- <th>Details</th> -->
-                    <th>Transaction Date</th>
-                    <th>Amount Paid</th>
-                    <th>Reason</th>
-                    <th>Status</th>
-                    <th nzWidth="5rem" nzRight>Action</th>
-                </tr>
-            </thead>
-            <tbody>
-                
-                <tr *ngFor="let data of tableData; index as i">
-                    <!-- <td  nzWidth="5rem" >1</td> -->
-                    <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
-                    <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                    <!-- <td *ngIf="page === 1">{{i+1}}</td>
-                    <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                    <td nzWidth="10rem" class="text-left">
-                        <div>{{data.user_details.name}}</div>
-                        <p class="small">Contact no: {{data.user_details.contact_no}}</p>
-                    </td>
-                    <td nzWidth="10rem" class="text-left">{{data.firm_name}}</td>
-                     <td>{{data.transaction_id}}</td>
-                     <!-- <td>{{data.transaction_status}}</td> -->
-                     <td>{{data.transaction_type}}</td>
-                     <td><span nz-icon nzType="close-circle" nzTheme="outline"></span></td>
-                     <!-- <td>-</td> -->
-                     <td>{{data.transaction_date}}</td>
-                     <td>{{global.amountFromatterFinction(data.amount_paid)}}</td>
-                     <td>{{data.reason}}</td>
-                     <td>{{data.status}}</td>
+            <nz-table #basicTable [nzData]="tableData" [nzTotal]="total_count" [nzFrontPagination]="false"
+                    [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
+                    [nzScroll]="{ x: '1500px', y: '50vh' }" [nzShowTotal]="botTotalCount"
+                    [nzLoading]="api_loader['listLoader']"
+                    (nzQueryParams)="tableData[0] ? getTransactionList($event) : ''">
+                    <thead>
+                        <tr>
+                            <th nzWidth="5rem">Sr no.</th>
+                            <th nzWidth="10rem" class="text-left">User Details</th>
+                            <th nzWidth="10rem" class="text-left">Distributor</th>
+                            <th>Transaction ID</th>
+                            <!-- <th>Transaction Status</th> -->
+                            <th>Transaction type</th>
+                            <th>Manual Upload</th>
+                            <!-- <th>Details</th> -->
+                            <th>Transaction Date</th>
+                            <th>Amount Paid</th>
+                            <th>Reason</th>
+                            <th>Status</th>
+                            <th nzRight>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        <tr *ngFor="let data of tableData; index as i">
+                            <!-- <td  nzWidth="5rem" >1</td> -->
+                            <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                            <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                            <!-- <td *ngIf="page === 1">{{i+1}}</td>
+                        <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
+                            <td nzWidth="10rem" class="text-left">
+                                <div>{{data.loan_detail?.loan_request?.customer?.first_name}}</div>
+                                <!-- <p class="small">Contact no: {{data.user_details.contact_no}}</p> -->
+                            </td>
+                            <td nzWidth="10rem" class="text-left">
+                                {{data?.loan_detail?.loan_request?.distributor_firm?.firm_name ?
+                                data?.loan_detail?.loan_request?.distributor_firm?.firm_name : '-'}}</td>
+                            <td>{{data?.txn_unique_id ? data?.txn_unique_id : '-'}}</td>
+                            <!-- <td>{{data.transaction_status}}</td> -->
+                            <td>{{data?.txn_type ? data?.txn_type : '-'}}</td>
+                            <td><span nz-icon nzType="close-circle" nzTheme="outline"></span></td>
+                            <!-- <td>-</td> -->
+                            <td>{{data?.transaction_date ? (data?.transaction_date | date:'medium') : '-'}}</td>
+                            <td>₹ {{data?.amount ? global.amountFromatterFinction(data.amount) : '0'}}</td>
+                            <td>{{data?.remarks ? data?.remarks : '-'}}</td>
+                            <td>{{data?.txn_status ? data?.txn_status : '-'}}</td>
 
 
-                    <!-- <td>{{data.transaction_id}</td>
-                    <td>Shambhu</td>
-                    <td>Expense Speed</td>
-                    <td><span nz-icon nzType="close-circle" nzTheme="outline"></span></td>
-                    <td>-</td>
-                    <td>May 18, 2022, 12:45:51 PM	</td>
-                    <td>₹ {{global.amountFromatterFinction(25000)}}</td>
-                    <td>N/A</td>
-                    <td>Success</td> -->
-                    
-                    <td nzRight>
-                        <div>
-                            <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
-                                [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown">
-                                <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                            </a>
-                            <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                <ul nz-menu>
-                                    <li nz-menu-item (click)="isModalOpen = true; isDeleteTransaction = true;">
-                                        <span class="m-l-5">Delete</span>
-                                    </li>
-                                    <li nz-menu-item (click)="isModalOpen = true; isApproveTransaction = true;">
-                                        <span class="m-l-5">Approve Payment</span>
-                                    </li>
-                                </ul>
-                            </nz-dropdown-menu>
-                        </div>
-                    </td>
-                </tr>
-            </tbody>
-        </nz-table>
-        </nz-tab>
-        </nz-tabset>
+                            <!-- <td>{{data.transaction_id}</td>
+                        <td>Shambhu</td>
+                        <td>Expense Speed</td>
+                        <td><span nz-icon nzType="close-circle" nzTheme="outline"></span></td>
+                        <td>-</td>
+                        <td>May 18, 2022, 12:45:51 PM	</td>
+                        <td>₹ {{global.amountFromatterFinction(25000)}}</td>
+                        <td>N/A</td>
+                        <td>Success</td> -->
+
+                            <td nzRight>
+                                <div>
+                                    <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
+                                        [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
+                                        [nzDropdownMenu]="latestUploadDropDown">
+                                        <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                                    </a>
+                                    <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                        <ul nz-menu>
+                                            <!-- (click)="isModalOpen = true; isDeleteTransaction = true;" -->
+                                            <li nz-menu-item [routerLink]="'view-transaction'"
+                                                [queryParams]="{id:data.pk}">
+                                                <span class="m-l-5">View</span>
+                                            </li>
+                                            <!-- <li nz-menu-item (click)="isModalOpen = true; isApproveTransaction = true;">
+                                                <span class="m-l-5">Approve Payment</span>
+                                            </li> -->
+                                        </ul>
+                                    </nz-dropdown-menu>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </nz-table>
         </div>
         <!-- <div class="total_count_text" *ngIf="total_count">
             <b>Total Count : </b>{{total_count}}
