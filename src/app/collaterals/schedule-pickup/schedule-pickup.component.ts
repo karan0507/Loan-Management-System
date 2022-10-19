@@ -179,6 +179,8 @@ export class SchedulePickupComponent implements OnInit {
         this.api_call_loader['btnLoader'] = false;
         this.message.error(res?.message)
       }
+    }, error=>{
+        this.api_call_loader['btnLoader'] = false;
     })
 
   }
