@@ -54,6 +54,7 @@ export class QuickViewComponent {
     isOkLoading : boolean = false;
     passwordVisible: boolean = false;
     confirmPasswordVisible: boolean = false;
+    imageLoader:boolean=false;
     constructor(private formBuilder: FormBuilder,private themeService: ThemeConstantService, public globalFunction: GlobalServicesService,
         private modal: NzModalService, private http : HttpService, private router : Router, private message: NzMessageService) { }
 
@@ -61,15 +62,16 @@ export class QuickViewComponent {
         // this.profileImage2="";
          
         // this.getLocalData();
+        
         this.globalFunction.globalUserData.subscribe(res => {
             if(res){
-            let  localstorageData=  JSON.parse(res).user_details;
+            let  localstorageData=  JSON.parse(res)?.user_details;
             this.profileDetails[0].data = localstorageData?.first_name;
               this.profileDetails[1].data = localstorageData?.last_name;
               this.profileDetails[2].data = localstorageData?.first_name;
               this.profileDetails[3].data = localstorageData?.mobile;
               this.profileDetails[4].data = localstorageData?.email;
-           
+              
             }
             // this.profileDetails[0].data = res?.user_details?.first_name;
             // this.profileDetails[1].data = res?.user_details?.last_name;
