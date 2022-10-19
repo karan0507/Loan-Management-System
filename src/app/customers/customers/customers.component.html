@@ -95,7 +95,7 @@
                             '0' }}</td>
                         <td >{{ data?.created_at ? (data?.created_at | date: "medium") : '--' }}</td>
                         <td>{{(data?.created_by ?  ' ' + data?.created_by  : '-')}}</td>
-                        <td nzRight>{{data?.is_active ? 'Active' : 'Inactive'}}</td>
+                        <td nzRight>{{data?.status ? data?.status : ''}}</td>
                         <td nzRight>
                             <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
                                 [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown">
