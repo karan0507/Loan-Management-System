@@ -1,3 +1,4 @@
+
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
@@ -28,14 +29,18 @@ export class HeaderComponent{
         //     this.userDetails = res?.user_details;
         //     this.profileImage.data = res?.user_details?.profile_image;
         // })
+        this.getLocalData();
+        
+        this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);
+        this.themeService.isExpandChanges.subscribe(isExpand => this.isExpand = isExpand);
+    }
+    getLocalData(){
         if(localStorage.getItem('kvix_user_data')){
             let  localstorageData=  JSON.parse(localStorage.getItem('kvix_user_data')).user_details;
             // this.profileDetails[0].data = localstorageData?.first_name;
             this.userDetails=localstorageData;
-            this.profileImage.data=localstorageData?.profile_image;
+            this.profileImage.data= localstorageData?.profile_image;
           }
-        this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);
-        this.themeService.isExpandChanges.subscribe(isExpand => this.isExpand = isExpand);
     }
      setImage(){
 
