@@ -59,15 +59,8 @@ export class QuickViewComponent {
 
     ngOnInit(): void {
         // this.profileImage2="";
-        if(localStorage.getItem('kvix_user_data')){
-          let  localstorageData=  JSON.parse(localStorage.getItem('kvix_user_data')).user_details;
-          this.profileDetails[0].data = localstorageData?.first_name;
-            this.profileDetails[1].data = localstorageData?.last_name;
-            this.profileDetails[2].data = localstorageData?.first_name;
-            this.profileDetails[3].data = localstorageData?.mobile;
-            this.profileDetails[4].data = localstorageData?.email;
-        }
-
+         
+        this.getLocalData();
         // this.globalFunction.globalUserData.subscribe(res => {
         //     this.profileDetails[0].data = res?.user_details?.first_name;
         //     this.profileDetails[1].data = res?.user_details?.last_name;
@@ -89,6 +82,17 @@ export class QuickViewComponent {
         this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);
         this.themeService.isSideNavDarkChanges.subscribe(isDark => this.isSideNavDark = isDark);
         this.themeService.selectedHeaderColor.subscribe(color => this.selectedHeaderColor = color);
+    }
+
+    getLocalData(){
+        if(localStorage.getItem('kvix_user_data')){
+            let  localstorageData=  JSON.parse(localStorage.getItem('kvix_user_data')).user_details;
+            this.profileDetails[0].data = localstorageData?.first_name;
+              this.profileDetails[1].data = localstorageData?.last_name;
+              this.profileDetails[2].data = localstorageData?.first_name;
+              this.profileDetails[3].data = localstorageData?.mobile;
+              this.profileDetails[4].data = localstorageData?.email;
+          }
     }
 
     changeHeaderColor() {
