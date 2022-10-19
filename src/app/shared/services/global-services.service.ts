@@ -70,51 +70,57 @@ export class GlobalServicesService {
                   this.getDataForKeyEvent(type, search);
             }, 500);
       }
+
       getDataForKeyEvent(type, search?) {
             // console.log(search);
-
-            let data = {}
-            data['page'] = 1;
-            data['limit'] = '30';
-            // data['keyword'] = search;
-            if (type == 'branch') {
-                  data['keyword'] = search;
-                  this.http.getBranchList(data).subscribe((res: any) => {
-                        this.searchList = res?.data?.results
-                  })
-                  return this.searchList
-            }
-            if(type == 'distributor'){
-                  if(search){
-                        data['keyword'] = search; 
+            clearTimeout(this.debounce);
+            this.debounce = setTimeout(() => {
+                  let data = {}
+                  data['page'] = 1;
+                  data['limit'] = '30';
+                  // data['keyword'] = search;
+                  if (type == 'branch') {
+                        data['keyword'] = search;
+                        this.http.getBranchList(data).subscribe((res: any) => {
+                              this.searchList = res?.data?.results
+                        })
                   }
-                  this.http.getDistributorsList(data).subscribe((res: any) => {
-                        this.searchList = res?.data?.results
-                  })
-                  return this.searchList
-            }
-            // switch (type) {
-            //       case 'customer':
-            //             data['keyword']  = search;
-            //             this.http.getCustomersList(data).subscribe((res:any)=>{
-            //                   return res?.data?.results
-            //             })
-            //             break;
-            //       case 'distributor':
-            //             data['keyword']  = search;
-            //             this.http.getDistributorsList(data).subscribe((res:any)=>{
-            //                   return res?.data?.results
-            //             })
-            //                   break;
-            //       case 'branch':
-            //             data['keyword'] = search;
-            //             this.http.getBranchList(data).subscribe((res:any)=>{
-            //                   return res?.data?.results
-            //             })
-            //                         break;
-            //       default:
-            //             break;
-            // }
+                  if(type == 'distributor'){
+                        if(search){
+                              data['keyword'] = search; 
+                        }
+                        this.http.getDistributorsList(data).subscribe((res: any) => {
+                              if(res?.success){
+                                    this.searchList = res?.data?.results
+                              }
+                        })
+                        
+                  }
+                  // switch (type) {
+                  //       case 'customer':
+                  //             data['keyword']  = search;
+                  //             this.http.getCustomersList(data).subscribe((res:any)=>{
+                  //                   return res?.data?.results
+                  //             })
+                  //             break;
+                  //       case 'distributor':
+                  //             data['keyword']  = search;
+                  //             this.http.getDistributorsList(data).subscribe((res:any)=>{
+                  //                   return res?.data?.results
+                  //             })
+                  //                   break;
+                  //       case 'branch':
+                  //             data['keyword'] = search;
+                  //             this.http.getBranchList(data).subscribe((res:any)=>{
+                  //                   return res?.data?.results
+                  //             })
+                  //                         break;
+                  //       default:
+                  //             break;
+                  // }
+            }, 500);
+           
+            return this.searchList;
       }
 
       getStatus(gateway?) {
@@ -122,6 +128,8 @@ export class GlobalServicesService {
             this.http.getStatusForActions(data).subscribe((res: any) => {
                   if (res?.success) {
                         this.statusList = res?.data
+                        console.log(this.statusList);
+                        
                   }
             })
       }

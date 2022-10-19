@@ -59,7 +59,6 @@ export class DisbursementComponent implements OnInit {
         this.getDisbursment();
       }
     })
-    this.getDisbursment();
   }
 
   getDisbursment(tableFilter?) {

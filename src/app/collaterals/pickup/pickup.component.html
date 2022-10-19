@@ -4,11 +4,7 @@
 </div> -->
 <nz-radio-group class="mb-2" [(ngModel)]="selectedIndex" (ngModelChange)="onTabChange($event)">
     <label nz-radio-button [nzValue]="0"><span>All</span></label>
-    <label nz-radio-button [nzValue]="1"><span>In Transit</span></label>
-    <label nz-radio-button [nzValue]="2"><span>Pending</span></label>
-    <label nz-radio-button [nzValue]="3"><span>Scheduled</span></label>
-    <label nz-radio-button [nzValue]="4"><span>Completed</span></label>
-    <label nz-radio-button [nzValue]="5"><span>Cancelled</span></label>
+    <label nz-radio-button *ngFor="let item of tabSets" [nzValue]="item?.id"><span>{{item?.name}}</span></label>
 </nz-radio-group>
 
 <section>
@@ -29,20 +25,20 @@
                 </button>
             </div>
             <div class="col-xl-8 mb-0 d-flex justify-content-xl-end flex-wrap">
-                <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="date"
+                <nz-range-picker class="mb-2 mr-2" style="min-width: 10rem;" [(ngModel)]="date"
                     [nzDisabledDate]="disabledDate" (ngModelChange)="getPickupData()" [nzRanges]="customRanges">
                 </nz-range-picker>
                 <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getPickupData()" nzAllowClear -->
                 <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
-                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 20rem;" nzAllowClear nzShowSearch
-                    nzPlaceHolder="Filter By Distributor" [(ngModel)]="currDistributor" 
-                    (nzFocus)="distributorList = globalService?.getDataForKeyEvent('distributor')" (nzOnSearch)="distributorList = globalService?.getDataForKeyEvent('distributor',$event)" (ngModelChange)="getPickupData()">
+                <nz-select class="mb-2 mr-2" style="min-width: 20rem;" nzAllowClear nzShowSearch
+                    nzPlaceHolder="Filter By Distributor"   [(ngModel)]="currDistributor" 
+                    (nzFocus)="getDistributors()"
+                    (nzOnSearch)="distributorList = globalService?.getDataForKeyEvent('distributor',$event)" 
+                     (ngModelChange)="getPickupData()">
                     <nz-option *ngFor="let distributor of distributorList; index as i" [nzValue]="distributor?.id"
                         [nzLabel]="distributor?.firm_name"></nz-option>
-                    <!-- <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
-                    <nz-option [nzValue]="'no'" nzLabel="No"></nz-option> -->
                 </nz-select>
-                <nz-select [(ngModel)]="_currPartner" nzAllowClear nzShowSearch style="min-width: 200px;" class="mr-3"
+                <nz-select [(ngModel)]="_currPartner" nzAllowClear nzShowSearch style="min-width: 200px;" class="mb-2 mr-2"
                     (nzFocus)="getDeliveryPartner()" (ngModelChange)="getPickupData()"
                     nzPlaceHolder="Select Delivery Partner">
                     <nz-option *ngFor="let item of pickupPartner" [nzValue]="item?.id" [nzLabel]="item?.first_name">

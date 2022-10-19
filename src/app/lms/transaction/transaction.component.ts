@@ -31,7 +31,7 @@ export class TransactionComponent implements OnInit {
     'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
     // d.setMonth(d.getMonth() - 3);
   };
-  tableData = []
+  tableData: any = []
   total_count: any;
   api_loader = {
     'listLoader': false
