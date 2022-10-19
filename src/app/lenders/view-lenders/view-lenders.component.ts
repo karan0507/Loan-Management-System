@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
+import * as FileSaver from 'file-saver';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { HttpService } from 'src/app/shared/services/http.service';
 
@@ -13,29 +14,29 @@ export class ViewLendersComponent implements OnInit {
   viewDistTabs = [
     { id: 1, name: 'General' }
   ]
-  constructor(private router: Router, private acRoute : ActivatedRoute, private http: HttpService,  private message: NzMessageService, private sanitize: DomSanitizer) { }
+  constructor(private router: Router, private acRoute: ActivatedRoute, private http: HttpService, private message: NzMessageService, private sanitize: DomSanitizer) { }
   //modal
-  isDocumentModalOpen:boolean=false;
+  isDocumentModalOpen: boolean = false;
   ngOnInit(): void {
     this.getLenderDetails();
-    this.onDownloadAgreement();
+    // this.onDownloadAgreement();
   }
 
   //get Lenders Details
-  lender:any;
-  viewId:any;
-  cardLoader:boolean;
-  getLenderDetails(){
-    this.cardLoader= true;
+  lender: any;
+  viewId: any;
+  cardLoader: boolean;
+  getLenderDetails() {
+    this.cardLoader = true;
     this.acRoute.queryParams.subscribe((res: any) => {
       if (res?.id) this.viewId = res.id;
     });
 
     this.http.viewLenderDetails(this.viewId).subscribe(res => {
-      this.cardLoader=false;
+      this.cardLoader = false;
       if (res?.success) {
-       this.lender = res?.data;
-        
+        this.lender = res?.data;
+
       } else {
         this.message.error(res?.message);
       }
@@ -43,23 +44,23 @@ export class ViewLendersComponent implements OnInit {
   }
 
   currentDocumentType: any = 1
-  src1:any;
-  src2:any;
-  documentTitle:string;
-  isDoubleSide:boolean;
-  onViewDocuments(documentDetails){
-    this.documentTitle= documentDetails?.document_name;
-    if(documentDetails?.require_front_back){
-      this.isDoubleSide= true;
+  src1: any;
+  src2: any;
+  documentTitle: string;
+  isDoubleSide: boolean;
+  onViewDocuments(documentDetails) {
+    this.documentTitle = documentDetails?.document_name;
+    if (documentDetails?.require_front_back) {
+      this.isDoubleSide = true;
       console.log(this.isDoubleSide)
       this.src1 = this.sanatizeUrlToSafe(documentDetails?.document_file_front)
       this.src2 = this.sanatizeUrlToSafe(documentDetails?.document_file_back)
-    }else{
-      this.isDoubleSide= false;
+    } else {
+      this.isDoubleSide = false;
       console.log(this.isDoubleSide)
       this.src1 = this.sanatizeUrlToSafe(documentDetails?.document_file)
     }
-    this.isDocumentModalOpen=true;
+    this.isDocumentModalOpen = true;
   }
 
   sanatizeUrlToSafe(value) {
@@ -78,30 +79,32 @@ export class ViewLendersComponent implements OnInit {
     formData.append('lender_id', this.viewId);
     this.http.uploadLenderAgreement(formData).subscribe(res => {
       if (res?.success) {
-            this.message.remove(verifyloader);
-            this.message.success(res?.message);
-        }
-        else {
-          this.message.remove(verifyloader);
-          this.message.error(res?.message);
-        }
-      }, err=>{
         this.message.remove(verifyloader);
-      })
+        this.message.success(res?.message);
+      }
+      else {
+        this.message.remove(verifyloader);
+        this.message.error(res?.message);
+      }
+    }, err => {
+      this.message.remove(verifyloader);
+    })
   }
 
-  fileUrl:any;
-  onDownloadAgreement(){
-    this.http.getLenderAgreement(this.viewId).subscribe(res=>{
+  fileUrl: any;
+  onDownloadAgreement() {
+    this.http.getLenderAgreement(this.viewId).subscribe(res => {
       if (res?.success) {
         this.message.success(res?.message);
         const data = res?.data?.agreement;
-        const blob = new Blob([data]);
-        this.fileUrl = this.sanitize.bypassSecurityTrustResourceUrl(window.URL.createObjectURL(blob));
-    }
-    else {
-      this.message.error(res?.message);
-    }
-    }, err=>{})
+        var url = new Blob([data], { type: 'application/pdf' });
+        FileSaver.saveAs(url, ('agreement' + '.' + 'pdf'));
+        // const blob = new Blob([data]);
+        // this.fileUrl = this.sanitize.bypassSecurityTrustResourceUrl(window.URL.createObjectURL(blob));
+      }
+      else {
+        this.message.error(res?.message);
+      }
+    }, err => { })
   }
 }

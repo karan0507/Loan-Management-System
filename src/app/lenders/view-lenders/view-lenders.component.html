@@ -39,7 +39,7 @@
                         (change)="onFileSelect($event.target.files)">
                     </label>
                     <li nz-menu-item >
-                        <a [href]="fileUrl" download>View Agreement</a></li>
+                        <a  download (click)="onDownloadAgreement()">View Agreement</a></li>
                 </ul>
             </nz-dropdown-menu>
         </div>
