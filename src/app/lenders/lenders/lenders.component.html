@@ -78,22 +78,22 @@
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
                                         <li nz-menu-item routerLink="/lenders/child-lenders/view-lender"
-                                        [queryParams]="{id: lender.id}"> 
+                                        [queryParams]="{id: lender?.id}"> 
                                             <span class="m-l-5">View</span>
                                         </li>
                                         <li nz-menu-item routerLink="/lenders/child-lenders/edit-lender"
-                                        [queryParams]="{id: lender.id}" >
+                                        [queryParams]="{id: lender?.id}" >
                                             <span class="m-l-5">Edit</span>
                                         </li>
-                                        <li nz-menu-item (click)="openAcDcModal(lender.id)" *ngIf="false">
+                                        <li nz-menu-item (click)="openAcDcModal(lender?.id)" *ngIf="false">
                                             <span class="font-size-12 mr-2">Inactive</span>
                                             <nz-switch [(ngModel)]="switchValue"></nz-switch>
                                             <span class="font-size-12 ml-2">Active</span>
                                         </li>
-                                        <li nz-menu-item (click)="openLineModel(lender.id)">
+                                        <li nz-menu-item (click)="openLineModel(lender?.id)">
                                             <span class="m-l-5">Update Line</span>
                                         </li>
-                                        <li nz-menu-item (click)="openAmountModal(lender.id)">
+                                        <li nz-menu-item (click)="openAmountModal(lender?.id)">
                                             <span class="m-l-5">Update Amount Received</span>
                                         </li>
                                     </ul>
