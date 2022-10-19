@@ -22,32 +22,32 @@ export class AddEditDistributorComponent implements OnInit {
   //         $event.returnValue =true;
   //     }
   // }
-// Document Vars
-finalDocMaster : any = [];
-_currDocumentData : any 
-isModalVisible : boolean = false;
-modalAction : any
-showModal : boolean = false
-// Internal docs:
-fileList: any = [];
-fileListSecond: any = [];
-fileListthird : any = []
-_currentFile3:any
-_currentFileName
-_currentFileName2
+  // Document Vars
+  finalDocMaster: any = [];
+  _currDocumentData: any
+  isModalVisible: boolean = false;
+  modalAction: any
+  showModal: boolean = false
+  // Internal docs:
+  fileList: any = [];
+  fileListSecond: any = [];
+  fileListthird: any = []
+  _currentFile3: any
+  _currentFileName
+  _currentFileName2
 
   distributorForm: FormGroup
   firmType: []
   loadBtn: boolean = false;
   states: []
-  cardLoader : boolean = true;
+  cardLoader: boolean = true;
   // Edit Distributors Vars
   currentDistributorID: any
   isEdit: boolean = false;
   currentDistributorDetials
   switchValue: boolean = false;
   branchList: any = [];
-  isAddNewBankAcc : boolean = false;
+  isAddNewBankAcc: boolean = false;
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
     private ac_route: ActivatedRoute) { }
 
@@ -57,24 +57,24 @@ _currentFileName2
       if (res['id']) {
         this.currentDistributorID = res['id']
         this.isEdit = true;
-        if(this.isEdit){
+        if (this.isEdit) {
           this.getDistributorsDetaisl()
         }
       }
-     
+
     })
 
     this.distributorForm = this.fb.group({
-      firm_code : [null, {disabled:true}],
+      firm_code: [null, { disabled: true }],
       firm_name: [null, [Validators.required]],
       firm_type: [null, [Validators.required]],
       address_line_1: [null, [Validators.required]],
       address_line_2: [null, [Validators.required]],
       city: [null, [Validators.required]],
       state: [null, [Validators.required]],
-      tan_number : [null, [Validators.required]],
+      tan_number: [null, [Validators.required]],
       pincode: [null, [Validators.required]],
-      mobile:[null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
+      mobile: [null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
       email: ['', [Validators.required, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")],],
       license: [null, [Validators.required]],
       // license_copy: [null, [Validators.required]],
@@ -104,30 +104,57 @@ _currentFileName2
     this.loadBtn = true;
     let data = new FormData();
 
-    if(this.isEdit){
+    if (this.isEdit) {
       data['distributor_firm'] = this.currentDistributorID
     }
     data.append('firm_name', this.distributorForm.get('firm_name').value);
     data.append('firm_type', this.distributorForm.get('firm_type').value);
-    data.append('address_line_1', this.distributorForm.get('adddr_1').value);
-    data.append('address_line_2', this.distributorForm.get('addr_2').value);
+    data.append('address_line_1', this.distributorForm.get('address_line_1').value);
+    data.append('address_line_2', this.distributorForm.get('address_line_2').value);
     data.append('city', this.distributorForm.get('city').value);
     data.append('state', this.distributorForm.get('state').value);
     data.append('pincode', this.distributorForm.get('pincode').value);
     data.append('mobile', this.distributorForm.get('mobile').value);
     data.append('email', this.distributorForm.get('email').value);
     data.append('tan_number', this.distributorForm.get('tan_number').value);
-    
-    data.append('license', this.distributorForm.get('license').value);
+
+    data.append('firm_license_number', this.distributorForm.get('license').value);
     data.append('license_copy', this._currentFileName);
     data.append('branchId', this.distributorForm.get('branchId').value);
     // let bankAccData = {};
 
     // data.append('add_bank_account', JSON.stringify(['8','23']));
-    data.append('bank_name', this.distributorForm.get('bank_name').value);
-    data.append('account_number', this.distributorForm.get('ac_number').value);
-    data.append('ifsc', this.distributorForm.get('ifsc_code').value);
-    data.append('branch', this.distributorForm.get('branch').value);
+    let addr_temp = [
+      {
+        "ifsc_code": this.distributorForm.get('ifsc_code').value,
+        "bank_name": this.distributorForm.get('bank_name').value,
+        "branch": this.distributorForm.get('branch').value,
+        "account_holder_name": this.distributorForm.get('acc_name').value,
+        "account_number": this.distributorForm.get('ac_number').value,
+       
+      }];
+      data.append("upload_cheque",this._currentFileName2)
+
+    if (this.isAddNewBankAcc && this.distributorForm.get('acc_name2').value && this.distributorForm.get('ac_number2').value) {
+      addr_temp.push({
+        "ifsc_code": this.distributorForm.get('ifsc_code2').value,
+        "bank_name": this.distributorForm.get('bank_name2').value,
+        "branch": this.distributorForm.get('branch2').value,
+        "account_holder_name": this.distributorForm.get('acc_name2').value,
+        "account_number": this.distributorForm.get('ac_number2').value,
+      })
+
+      data.append("upload_cheque",this._currentFile3)
+    } else if (this.isAddNewBankAcc && (!this.distributorForm.get('acc_name2').value) && (!this.distributorForm.get('ac_number2').value)) {
+      this.message.error("Please check secondary bank details")
+      return
+    }
+    data.append('add_bank_account', JSON.stringify(addr_temp))
+    
+    data.append('daily_credit_limit', this.distributorForm.get('daily_credit_limit').value);
+    data.append('overall_credit_limit', this.distributorForm.get('overall_credit').value);
+    data.append('number_of_disbursements_per_day', this.distributorForm.get('no_disbursement').value);
+    data.append('maximum_loan_amount_per_customer', this.distributorForm.get('max_appr_limit').value);
     // data.append('is_active', this.distributorForm.get('switch').value ? 'Active' : 'Inactive')
 
     this.http.addEditDistributor(data).subscribe((res: any) => {
@@ -174,18 +201,18 @@ _currentFileName2
         this.distributorForm.get('firm_name').patchValue(this.currentDistributorDetials.firm_name ? this.currentDistributorDetials.firm_name : '')
         this.distributorForm.get('firm_type').patchValue(this.currentDistributorDetials?.firm_type ? this.currentDistributorDetials?.firm_type : '')
         this.distributorForm.get('address_line_1').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.address_line_1 : null)
-        this.distributorForm.get('address_line_2').patchValue(this.currentDistributorDetials?.full_address  ? this.currentDistributorDetials?.full_address?.address_line_2 : null)
-        this.distributorForm.get('city').patchValue(this.currentDistributorDetials?.full_address  ? this.currentDistributorDetials?.full_address?.city : null)
-        this.distributorForm.get('state').patchValue(this.currentDistributorDetials?.full_address  ? this.currentDistributorDetials?.full_address?.state : null)
+        this.distributorForm.get('address_line_2').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.address_line_2 : null)
+        this.distributorForm.get('city').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.city : null)
+        this.distributorForm.get('state').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.state : null)
 
         this.distributorForm.get('license').patchValue(this.currentDistributorDetials?.firm_license_number ? this.currentDistributorDetials?.firm_license_number : null)
         // this.distributorForm.get('license_copy').patchValue(this.currentDistributorDetials?.firm_license_copy ? this.currentDistributorDetials?.firm_license_copy : null)
-        this.distributorForm.get('branchId').patchValue(this.currentDistributorDetials?.full_address  ? this.currentDistributorDetials?.full_address ?.state : null)
-      
-        this.distributorForm.get('pincode').patchValue(this.currentDistributorDetials?.full_address  ? this.currentDistributorDetials?.full_address?.pincode : null)
-        this.distributorForm.get('mobile').patchValue(this.currentDistributorDetials?.mobile ? this.currentDistributorDetials?.mobile : null)
-        this.distributorForm.get('email').patchValue(this.currentDistributorDetials?.email  ? this.currentDistributorDetials?.email : null)
-        this.distributorForm.get('tan_number').patchValue(this.currentDistributorDetials?.tan_number  ? this.currentDistributorDetials?.tan_number ?.pincode : null)
+        this.distributorForm.get('branchId').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.state : null)
+
+        this.distributorForm.get('pincode').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.pincode : null)
+        this.distributorForm.get('mobile').patchValue(this.currentDistributorDetials?.firm_contact_details?.mobile ? this.currentDistributorDetials?.firm_contact_details?.mobile : null)
+        this.distributorForm.get('email').patchValue(this.currentDistributorDetials?.firm_contact_details?.email ? this.currentDistributorDetials?.firm_contact_details?.email : null)
+        this.distributorForm.get('tan_number').patchValue(this.currentDistributorDetials?.tan_number ? this.currentDistributorDetials?.tan_number : null)
         // this.distributorForm.get('acc_name').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.account_holder_name : null)
         // this.distributorForm.get('bank_name').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.bank_name : null)
         // this.distributorForm.get('ac_number').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.account_number : null)
@@ -200,7 +227,7 @@ _currentFileName2
         this.distributorForm.get('overall_credit').patchValue(this.currentDistributorDetials?.credit_limits?.credit_limits ? this.currentDistributorDetials?.credit_limits?.credit_limits?.overall_credit_limit : null)
 
         this.cardLoader = false
-      }else{
+      } else {
         this.cardLoader = false
         this.message.error(res?.message)
       }

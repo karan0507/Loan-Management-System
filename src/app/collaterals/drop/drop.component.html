@@ -28,14 +28,17 @@
                 </button>
             </div>
             <div class="col-xl-8 mb-0 d-flex justify-content-xl-end flex-wrap">
-                <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="date" [nzDisabledDate]="disabledDate" (ngModelChange)="getDropData()"
-                    [nzRanges]="customRanges"></nz-range-picker>
+                <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="date"
+                    [nzDisabledDate]="disabledDate" (ngModelChange)="getDropData()" [nzRanges]="customRanges">
+                </nz-range-picker>
                 <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getDropData()" nzAllowClear -->
                 <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
-                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="currDeliveryAgent"
-                    (nzFocus)="getDeliveryAgent()" nzPlaceHolder="Select by Drop Partner">
-                    <nz-option *ngFor="let item of pickupPartner" [nzValue]="item.id" [nzLabel]="item.name">
+                <nz-select [(ngModel)]="currDeliveryAgent" nzAllowClear nzShowSearch style="min-width: 200px;"
+                    class="mr-3" (nzFocus)="getDeliveryPartner()" (ngModelChange)="getDropData()"
+                    nzPlaceHolder="Select Delivery Partner">
+                    <nz-option *ngFor="let item of pickupPartner" [nzValue]="item?.id" [nzLabel]="item?.first_name">
                     </nz-option>
+                    <!-- <nz-option nzValue="SP" nzLabel="raj"></nz-option> -->
                 </nz-select>
             </div>
         </div>
@@ -80,8 +83,9 @@
                             <td>{{ data?.pickup_status ? data?.pickup_status : '--' }}</td>
                             <td>{{ data?.pickup_person ? data?.pickup_person : '--' }}</td>
                             <td nzRight [nzWidth]="'5rem'">
-                                <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
-                                    [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown">
+                                <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
+                                    [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
+                                    [nzDropdownMenu]="latestUploadDropDown">
                                     <i nz-icon nzType="ellipsis" theme="outline"></i>
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
@@ -92,7 +96,7 @@
                                         <li nz-menu-item>
                                             <span class="m-l-5">Edit</span>
                                         </li>
-                                        <li nz-menu-item >
+                                        <li nz-menu-item>
                                             <span class="m-l-5">Delete</span>
                                         </li>
                                         <!-- <li nz-menu-item (click)="isModalOpen = true; isCheckPakage = true">
@@ -170,7 +174,8 @@
 
 
 <section>
-    <nz-modal [(nzVisible)]="isModalOpen"  [nzWidth]="isCheckPakage ? '1000px' : '600px'" [nzTitle]="null" [nzFooter]="null">
+    <nz-modal [(nzVisible)]="isModalOpen" [nzWidth]="isCheckPakage ? '1000px' : '600px'" [nzTitle]="null"
+        [nzFooter]="null">
 
         <section *ngIf="isDeletePickUp">
             <div class="d-flex flex-column justify-content-center">
@@ -188,9 +193,11 @@
         </section>
 
         <section *ngIf="isCheckPakage">
-            <d-flex><h4 class="font-weight-semibold mb-3">
-                Collateral Check-in
-            </h4></d-flex>
+            <d-flex>
+                <h4 class="font-weight-semibold mb-3">
+                    Collateral Check-in
+                </h4>
+            </d-flex>
             <nz-page-header class="site-page-header header_bg_dark w-100" [nzTitle]="chekPage">
             </nz-page-header>
             <ng-template #chekPage>
@@ -213,10 +220,10 @@
                 <tbody>
                     <ng-container *ngFor="let data of dropDataSet; index as i">
                         <tr>
-                           <td>{{i + 1}}</td>
+                            <td>{{i + 1}}</td>
                             <td>{{ data?.collateral_id }}</td>
                             <td> {{data?.firm_name}} </td>
-                            <td> {{data?.no_peices}}  </td>
+                            <td> {{data?.no_peices}} </td>
                             <td>{{data?.net_weight ? data?.net_weight : '--'}}</td>
                             <td>{{data?.serial_no ? data?.serial_no : '--'}}</td>
                             <td>{{ data?.loan_id ? data?.loan_id : '--' }}</td>

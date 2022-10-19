@@ -13,6 +13,8 @@ import { NzFormModule } from 'ng-zorro-antd/form';
 import { NzBadgeModule } from 'ng-zorro-antd/badge';
 import { NzModalService } from 'ng-zorro-antd/modal';
 import { FilterPipe } from './pipes/filter.pipe';
+import { DirtycheckGuard } from './services/dirtycheck.guard';
+// import { ConfirmDialogComponent } from './components/check-guard-modal/confirm-dialog/confirm-dialog.component';
 
 @NgModule({
     exports: [
@@ -41,10 +43,12 @@ import { FilterPipe } from './pipes/filter.pipe';
     ],
     declarations: [
         SearchPipe,
-        FilterPipe
+        FilterPipe,
+        // ConfirmDialogComponent
     ],
     providers: [
-        ThemeConstantService
+        ThemeConstantService,
+        DirtycheckGuard
     ]
 })
 

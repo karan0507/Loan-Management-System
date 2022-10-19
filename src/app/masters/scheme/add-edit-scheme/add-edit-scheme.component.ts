@@ -15,7 +15,7 @@ import * as moment from 'moment';
 export class AddEditSchemeComponent implements OnInit, ComponentCanDeactivate {
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
-    differenceInCalendarDays(current, new Date()) > 0;
+    differenceInCalendarDays(current, new Date()) < 0;
   customRanges = {
     Today: [new Date(), new Date()],
     'Last 7 days': [new Date().setDate(new Date().getDate() - 7), new Date()],

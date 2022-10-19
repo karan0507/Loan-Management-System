@@ -12,7 +12,7 @@
 </nz-radio-group>
 
     <section>
-        <nz-card [nzLoading]="api_call_loader['listLoader']">
+        <nz-card>
             <div class="row mb-3">
                 <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
                     <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
@@ -33,10 +33,9 @@
                         [nzRanges]="customRanges"></nz-range-picker>
                     <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getPickupData()" nzAllowClear -->
                     <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
-                    <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="_currPartner"
-                        nzPlaceHolder="Select by Pickup Partner">
-                        <nz-option *ngFor="let item of pickupPartner" [nzValue]="item.id" [nzLabel]="item.name">
-                        </nz-option>
+                    <nz-select [(ngModel)]="_currPartner" nzAllowClear nzShowSearch style="min-width: 200px;" class="mr-3" (nzFocus)="getDeliveryPartner()" (ngModelChange)="getPickupData()" nzPlaceHolder="Select Delivery Partner">
+                        <nz-option *ngFor="let item of pickupPartner" [nzValue]="item?.id" [nzLabel]="item?.first_name"></nz-option>
+                        <!-- <nz-option nzValue="SP" nzLabel="raj"></nz-option> -->
                     </nz-select>
                   <div class="align-self-center">
                     <nz-switch [ngModel]="isCalendarView" [nzCheckedChildren]="tableIcon" [nzUnCheckedChildren]="calIcon" (ngModelChange)="isCalendarView ? isCalendarView = false : isCalendarView = true"></nz-switch>
