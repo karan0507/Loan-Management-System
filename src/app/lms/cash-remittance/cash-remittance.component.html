@@ -165,8 +165,10 @@
     </ng-template>
     <ng-template #modalFooterApprove>
         <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
-        <button nz-button nzType="primary" type="submit" (click)="handleOk()"
-            [nzLoading]="api_loader['buttonLoader']">{{buttonName}}</button>
+        <button *ngIf="tabId==0" nz-button nzType="primary" type="submit" (click)="handleOk()"
+            [nzLoading]="api_loader['buttonLoader']" [disabled]="!remittanceApproveForm.valid">{{buttonName}}</button>
+            <button *ngIf="tabId==1" nz-button nzType="primary" type="submit" (click)="handleOk()"
+            [nzLoading]="api_loader['buttonLoader']" [disabled]="!remittanceRejectForm.valid">{{buttonName}}</button>
     </ng-template>
 </nz-modal>
 
