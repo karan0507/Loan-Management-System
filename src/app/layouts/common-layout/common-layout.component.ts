@@ -159,7 +159,8 @@ export class CommonLayoutComponent {
                 });
                 // this.message.success('Welcome to Kvix');
                 // this.router.navigate(['/dashboard/home']);
-
+                this.globaldata.sendUserData(localStorage.getItem('kvix_user_data'));
+             
             }
             else {
                 this.router.navigate(['/authentication/login']);
