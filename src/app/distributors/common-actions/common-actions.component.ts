@@ -90,7 +90,7 @@ export class CommonActionsComponent implements OnInit {
       let formData = new FormData();
       // console.log(this._currDocumentData?.cus_currCustomerId, this._currDocumentData?.cus_currCustomerId);
       
-      formData.append('distributor_user', this._currDocumentData?.distributor_user)
+      // formData.append('distributor_user', this._currDocumentData?.distributor_user)
       formData.append('distributor_firm', this._currDocumentData?.distributor_firm)
       formData.append('document_master', this._currDocumentData?.document_master)
 
@@ -116,11 +116,11 @@ export class CommonActionsComponent implements OnInit {
     else if(type == 'verify'){
       this.btnLoader = true;
       let formData = new FormData();
-      formData.append('customer_id', this._currDocumentData?.customerId)
+      formData.append('distributor_firm', this._currDocumentData?.distributor_firm)
       formData.append('document_master', this._currDocumentData?.document_master)
       formData.append('document_status', (this.verifyStatus == 1 ? 'Approved' : 'Rejected'))
-      console.log(this.verifyStatus, this._currDocumentData?.customerId, this._currDocumentData?.document_master);
-      this.http.veryifyCustomerDocument(formData).subscribe((res:any)=>{
+      console.log(this.verifyStatus, this._currDocumentData?.distributor_firm, this._currDocumentData?.document_master);
+      this.http.veryifyDistributorDocument(formData).subscribe((res:any)=>{
         if(res?.success){
           this.message.success(res?.message);
           this.btnLoader = false;
