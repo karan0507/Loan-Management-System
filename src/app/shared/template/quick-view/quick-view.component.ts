@@ -60,15 +60,24 @@ export class QuickViewComponent {
     ngOnInit(): void {
         // this.profileImage2="";
          
-        this.getLocalData();
-        // this.globalFunction.globalUserData.subscribe(res => {
-        //     this.profileDetails[0].data = res?.user_details?.first_name;
-        //     this.profileDetails[1].data = res?.user_details?.last_name;
-        //     this.profileDetails[2].data = res?.user_details?.first_name;
-        //     this.profileDetails[3].data = res?.user_details?.mobile;
-        //     this.profileDetails[4].data = res?.user_details?.email;
-        //     //this.profileImage.data = res?.user_details?.profile_image;
-        // })
+        // this.getLocalData();
+        this.globalFunction.globalUserData.subscribe(res => {
+            if(res){
+            let  localstorageData=  JSON.parse(res).user_details;
+            this.profileDetails[0].data = localstorageData?.first_name;
+              this.profileDetails[1].data = localstorageData?.last_name;
+              this.profileDetails[2].data = localstorageData?.first_name;
+              this.profileDetails[3].data = localstorageData?.mobile;
+              this.profileDetails[4].data = localstorageData?.email;
+           
+            }
+            // this.profileDetails[0].data = res?.user_details?.first_name;
+            // this.profileDetails[1].data = res?.user_details?.last_name;
+            // this.profileDetails[2].data = res?.user_details?.first_name;
+            // this.profileDetails[3].data = res?.user_details?.mobile;
+            // this.profileDetails[4].data = res?.user_details?.email;
+            //this.profileImage.data = res?.user_details?.profile_image;
+        })
 
 
         this.changePasswordForm = this.formBuilder.group({
