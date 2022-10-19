@@ -44,10 +44,12 @@ export class PasswordComponent implements OnInit {
       if (res?.success) {
         this.isOkLoading = false;
         this.message.success(res?.message);
+        this.passwordForm.reset();
         this.modalVisible.emit(false);
         this.passwordChanged.emit();
       } else {
         this.message.error(res?.message);
+        this.passwordForm.reset();
         this.isOkLoading = false;
       }
     }, err=> this.isOkLoading = false)

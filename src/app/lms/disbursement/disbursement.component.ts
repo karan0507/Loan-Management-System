@@ -85,7 +85,7 @@ export class DisbursementComponent implements OnInit {
     if (this.searchValue) {
       this.page = 1;
       data.append('page',this.page);
-      data.append('keyword',this.searchValue);
+      data.append('search_param',this.searchValue);
     }
 
     if (this.status!='0') {
