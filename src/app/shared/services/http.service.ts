@@ -334,8 +334,11 @@ export class HttpService {
   public makeLenderActiveInactive(): Observable<any> {
     return this.http.get(this.url + '')
   }
-  public uploadLenderAgreement(): Observable<any> {
-    return this.http.get(this.url + '')
+  public uploadLenderAgreement(formData): Observable<any> {
+    return this.http.post(this.url + 'lender/lender_admin-upload_agreement/', formData)
+  }
+  public getLenderAgreement(id): Observable<any> {
+    return this.http.get(this.url + 'lender/lender_admin-get_agreement/' + id)
   }
   public uploadLenderKYCDocument(data) {
     return this.http.post(this.url + 'lender/lender_admin-upload_kyc_document/', data)

@@ -41,7 +41,7 @@ export class UploadDocumentComponent implements OnInit {
     } else {
       this.isDoubleSide = false;
     }
-    if(this.action == 'view'){
+    if(this.action == 'view' || this.action == 'download'){
       if(this.currDocumentData?.require_front_back){
         this.src1 = this.sanatizeUrlToSafe(this.currDocumentData?.document_file_front)
         this.src2 = this.sanatizeUrlToSafe(this.currDocumentData?.document_file_back)
@@ -129,30 +129,5 @@ export class UploadDocumentComponent implements OnInit {
         }
       }, err=> this.btnLoader=false)
     }
-  }
-
-  base64Image: any;
-  onDownload(imageSide){
-    const generateloader = this.message.loading('Downloading File..', { nzDuration: 0 }).messageId;
-    let imageUrl:string;
-    switch (imageSide) {
-      case 1:
-        imageUrl=this.src1;
-        break;
-    
-      case 2:
-        imageUrl=this.src2;
-        break;
-
-      case '':
-        imageUrl=this.src1;
-        break;
-    
-      default:
-        break;
-    }
-    // saveAs(imageUrl)
-    this.message.remove(generateloader);
-
   }
 }

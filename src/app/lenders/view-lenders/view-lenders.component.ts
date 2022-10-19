@@ -18,6 +18,7 @@ export class ViewLendersComponent implements OnInit {
   isDocumentModalOpen:boolean=false;
   ngOnInit(): void {
     this.getLenderDetails();
+    this.onDownloadAgreement();
   }
 
   //get Lenders Details
@@ -63,5 +64,44 @@ export class ViewLendersComponent implements OnInit {
 
   sanatizeUrlToSafe(value) {
     return this.sanitize.bypassSecurityTrustResourceUrl(value);
+  }
+
+
+
+  fileToUpload: File = null;
+
+  onFileSelect(files: FileList) {
+    const verifyloader = this.message.loading('Uploading File..', { nzDuration: 0 }).messageId;
+    this.fileToUpload = files.item(0);
+    const formData: FormData = new FormData();
+    formData.append('Agreement', this.fileToUpload, this.fileToUpload.name);
+    formData.append('lender_id', this.viewId);
+    this.http.uploadLenderAgreement(formData).subscribe(res => {
+      if (res?.success) {
+            this.message.remove(verifyloader);
+            this.message.success(res?.message);
+        }
+        else {
+          this.message.remove(verifyloader);
+          this.message.error(res?.message);
+        }
+      }, err=>{
+        this.message.remove(verifyloader);
+      })
+  }
+
+  fileUrl:any;
+  onDownloadAgreement(){
+    this.http.getLenderAgreement(this.viewId).subscribe(res=>{
+      if (res?.success) {
+        this.message.success(res?.message);
+        const data = res?.data?.agreement;
+        const blob = new Blob([data]);
+        this.fileUrl = this.sanitize.bypassSecurityTrustResourceUrl(window.URL.createObjectURL(blob));
+    }
+    else {
+      this.message.error(res?.message);
+    }
+    }, err=>{})
   }
 }
