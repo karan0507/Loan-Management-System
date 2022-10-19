@@ -54,6 +54,7 @@ export class ViewCashRemittanceComponent implements OnInit {
   api_loader = {
     "listLoader": false
   }
+  cardLoader:false;
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today 
 
@@ -73,11 +74,12 @@ export class ViewCashRemittanceComponent implements OnInit {
    remittanceData:any ;
    reamarks:any="";
   getViewCashRemittanceList() {
-    this.api_loader["listLoader"] = false;
+    this.api_loader["listLoader"] = true;
     let data = new FormData();
     data.append("remittance_pk", this.id);
     this.http.getViewCashRemittanceList(data).subscribe((res: any) => {
       if (res?.success) {
+        this.api_loader["listLoader"] = false;
         this.remittanceData=res?.data;
         if
        ( res?.data?.stakeholder_status?.name=="Approved"){
