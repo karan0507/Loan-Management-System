@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { Data } from '@angular/router';
+import { Data, Router } from '@angular/router';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import * as moment from 'moment';
@@ -33,12 +33,12 @@ export class ScheduleDropComponent implements OnInit {
   indeterminate: boolean = false;
   listOfCurrentPageData: readonly Data[] = [];
   setOfCheckedId = new Set<number>();
-  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService) { }
+  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router:Router) { }
 
   ngOnInit(): void {
     this.scheduclePickUpForm = this.fb.group({
       branch: ['', [Validators.required]],
-      pick_up_agent: [1, [Validators.required]],
+      pick_up_agent: [null, [Validators.required]],
       date: [new Date(), [Validators.required]],
       starttime: [new Date(), [Validators.required]],
       endtime: [new Date(), [Validators.required]],
@@ -170,8 +170,14 @@ export class ScheduleDropComponent implements OnInit {
       if(res?.success){
         this.api_call_loader['btnLoader'] = false;
         this.message.success(res?.message)
+        this.router.navigateByUrl('/collaterals/drop')
+      }else{
+        this.api_call_loader['btnLoader'] = false;
       }
+    }, error=>{
+      this.api_call_loader['btnLoader'] = false;
     })
+    
 
   }
 

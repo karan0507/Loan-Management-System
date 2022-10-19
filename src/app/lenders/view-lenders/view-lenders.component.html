@@ -2,116 +2,139 @@
     <div class="row">
         <div class="col-md-3">
             <div class="d-flex">
-                <i routerLink="/lenders/child-lenders" nz-icon nzType="arrow-left" class="pointer mr-3 align-self-center"
-                    nzTheme="outline"></i>
-                <h5 class="mb-0 align-self-center">{{lender?.display_name? lender?.display_name: 'Not Found'}}</h5>
+                <i routerLink="/lenders/child-lenders" nz-icon nzType="arrow-left"
+                    class="pointer mr-3 align-self-center" nzTheme="outline"></i>
+                <h5 class="mb-0 align-self-center text-capitalize">{{lender?.display_name? lender?.display_name: 'Not Found'}}</h5>
             </div>
         </div>
-        <div class="col-md-2">
+        <div class="col-md-3">
             <div class="d-flex justify-content-center">
-                <h5 class="mb-0 align-self-center">Lender ID :     
+                <h5 class="mb-0 align-self-center">Lender ID :
                 </h5><label class="ml-3 text-muted">{{lender?.lender_code? lender?.lender_code: 'Not Found'}}</label>
             </div>
         </div>
         <div class="col-md-3">
             <div class="d-flex justify-content-center">
-                <h5 class="mb-0 align-self-center">Parent Lender :</h5><label class="ml-3 text-muted">{{lender?.lender_parent_id?.lender_name? lender?.lender_parent_id?.lender_name: 'Not Found'}}</label>
+                <h5 class="mb-0 align-self-center">Parent Lender :</h5><label
+                    class="ml-3 text-muted">{{lender?.lender_parent_id?.lender_name?
+                    lender?.lender_parent_id?.lender_name: 'Not Found'}}</label>
             </div>
         </div>
-        <div class="col-md-3 text-end">
-            <button class="px-5" nzType="primary" nz-button routerLink="/lenders/child-lenders/edit-lender"
-            [queryParams]="{id: lender?.id}">Edit</button>
+        <div class="col-md-2 text-end d-flex justify-content-end">
+            <button class="text-muted" [nzTrigger]="'click'" [nzClickHide]="false" nz-button nz-dropdown
+                [nzDropdownMenu]="editMenu">
+                Select Actions
+                <span nz-icon nzType="down"></span>
+            </button>
+            <nz-dropdown-menu #editMenu="nzDropdownMenu">
+                <ul nz-menu>
+                    <li nz-menu-item routerLink="/lenders/child-lenders/edit-lender" [queryParams]="{id: lender?.id}">
+                        Edit</li>
+                    <label for="agreement-upload" nz-menu-item>
+                        Upload Agreement <input
+                        id="agreement-upload"
+                        type="file" 
+                        accept=".pdf"
+                        style="display:none"
+                        (change)="onFileSelect($event.target.files)">
+                    </label>
+                    <li nz-menu-item >
+                        <a  (click)="onDownloadAgreement()">View Agreement</a></li>
+                </ul>
+            </nz-dropdown-menu>
         </div>
     </div>
 </nz-card>
 
 <section class="table-responsive">
-    <table  class="table table-borderless">
+    <table class="table table-borderless">
         <tbody>
-          <tr>
-            <td>
-                <nz-card [nzLoading]="cardLoader">
-                    <h4 class="">
-                        NBFC Line Given </h4> 
-                    <div class="d-flex align-items-center flex-wrap">
-                        <img src="assets/images/icons/icon2.svg" class="img-fluid me-3" alt="">
-                        <h4 class="font-weight-semibold my-3">{{lender?.nbfc_line_given}}</h4>
-                    </div>
-                </nz-card>
-            </td>
-            <td>
-                <nz-card [nzLoading]="cardLoader">
-                    <h4 class="">
-                        Amount Received </h4> 
-                    <div class="d-flex align-items-center flex-wrap">
-                        <img src="assets/images/icons/icon1.svg" class="img-fluid me-3" alt="">
-                        <h4 class="font-weight-semibold my-3">₹ {{lender?.amt_received}}</h4>
-                    </div>
-                </nz-card>
-            </td>
-            <td>
-                <nz-card [nzLoading]="cardLoader">
-                    <h4 class="">
-                        Amount Disbursed as Loans </h4> 
-                    <div class="d-flex align-items-center flex-wrap">
-                        <img src="assets/images/icons/icon1.svg" class="img-fluid me-3" alt="">
-                        <h4 class="font-weight-semibold my-3">₹ {{lender?.amt_disbursed_as_loan}}</h4>
-                    </div>
-                </nz-card>
-            </td>
-            <td>
-                <nz-card [nzLoading]="cardLoader">
-                    <h4 class="">
-                        Amount Outstanding </h4> 
-                    <div class="d-flex align-items-center flex-wrap">
-                        <img src="assets/images/icons/icon1.svg" class="img-fluid me-3" alt="">
-                        <h4 class="font-weight-semibold my-3">₹ {{lender?.amt_outstanding}}</h4>
-                    </div>
-                </nz-card>
-            </td>
-          </tr>
-          <tr>
-            <td><nz-card [nzLoading]="cardLoader">
-                <h4 class="">
-                    Total Commitment </h4> 
-                <div class="d-flex align-items-center flex-wrap">
-                    <img src="assets/images/icons/icon1.svg" class="img-fluid me-3" alt="">
-                    <h4 class="font-weight-semibold my-3">₹ 0</h4>
-                </div>
-            </nz-card></td>
-            <td>
-                <nz-card [nzLoading]="cardLoader">
-                    <h4 class="">
-                        Fund Transferred in Escrow</h4> 
-                    <div class="d-flex align-items-center flex-wrap">
-                        <img src="assets/images/icons/icon1.svg" class="img-fluid me-3" alt="">
-                        <h4 class="font-weight-semibold my-3">₹ 0</h4>
-                    </div>
-                </nz-card>
-            </td>
-            <td>
-                <nz-card [nzLoading]="cardLoader">
-                    <h4 class="">
-                        Total Funds in Escrow</h4> 
-                    <div class="d-flex align-items-center flex-wrap">
-                        <img src="assets/images/icons/icon1.svg" class="img-fluid me-3" alt="">
-                        <h4 class="font-weight-semibold my-3">₹ 0</h4>
-                    </div>
-                </nz-card>
-            </td>
-            <td>
-                <nz-card [nzLoading]="cardLoader">
-                    <h4 class="">
-                        Total Credit Line </h4> 
-                    <div class="d-flex align-items-center flex-wrap">
-                        <img src="assets/images/icons/icon1.svg" class="img-fluid me-3" alt="">
-                        <h4 class="font-weight-semibold my-3">₹ 0</h4>
-                    </div>
-                </nz-card>
-            </td>
-          </tr>
+            <tr>
+                <td>
+                    <nz-card [nzLoading]="cardLoader">
+                        <h4 class="">
+                            NBFC Line Given </h4>
+                        <div class="d-flex align-items-center flex-wrap">
+                            <img src="assets/images/icons/icon2.svg" class="img-fluid me-3" alt="">
+                            <h4 class="font-weight-semibold my-3">{{lender?.nbfc_line_given}}</h4>
+                        </div>
+                    </nz-card>
+                </td>
+                <td>
+                    <nz-card [nzLoading]="cardLoader">
+                        <h4 class="">
+                            Amount Received </h4>
+                        <div class="d-flex align-items-center flex-wrap">
+                            <img src="assets/images/icons/icon1.svg" class="img-fluid me-3" alt="">
+                            <h4 class="font-weight-semibold my-3">₹ {{lender?.amt_received}}</h4>
+                        </div>
+                    </nz-card>
+                </td>
+                <td>
+                    <nz-card [nzLoading]="cardLoader">
+                        <h4 class="">
+                            Amount Disbursed as Loans </h4>
+                        <div class="d-flex align-items-center flex-wrap">
+                            <img src="assets/images/icons/icon1.svg" class="img-fluid me-3" alt="">
+                            <h4 class="font-weight-semibold my-3">₹ {{lender?.amt_disbursed_as_loan}}</h4>
+                        </div>
+                    </nz-card>
+                </td>
+                <td>
+                    <nz-card [nzLoading]="cardLoader">
+                        <h4 class="">
+                            Amount Outstanding </h4>
+                        <div class="d-flex align-items-center flex-wrap">
+                            <img src="assets/images/icons/icon1.svg" class="img-fluid me-3" alt="">
+                            <h4 class="font-weight-semibold my-3">₹ {{lender?.amt_outstanding}}</h4>
+                        </div>
+                    </nz-card>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <nz-card [nzLoading]="cardLoader">
+                        <h4 class="">
+                            Total Commitment </h4>
+                        <div class="d-flex align-items-center flex-wrap">
+                            <img src="assets/images/icons/icon1.svg" class="img-fluid me-3" alt="">
+                            <h4 class="font-weight-semibold my-3">₹ 0</h4>
+                        </div>
+                    </nz-card>
+                </td>
+                <td>
+                    <nz-card [nzLoading]="cardLoader">
+                        <h4 class="">
+                            Fund Transferred in Escrow</h4>
+                        <div class="d-flex align-items-center flex-wrap">
+                            <img src="assets/images/icons/icon1.svg" class="img-fluid me-3" alt="">
+                            <h4 class="font-weight-semibold my-3">₹ 0</h4>
+                        </div>
+                    </nz-card>
+                </td>
+                <td>
+                    <nz-card [nzLoading]="cardLoader">
+                        <h4 class="">
+                            Total Funds in Escrow</h4>
+                        <div class="d-flex align-items-center flex-wrap">
+                            <img src="assets/images/icons/icon1.svg" class="img-fluid me-3" alt="">
+                            <h4 class="font-weight-semibold my-3">₹ 0</h4>
+                        </div>
+                    </nz-card>
+                </td>
+                <td>
+                    <nz-card [nzLoading]="cardLoader">
+                        <h4 class="">
+                            Total Credit Line </h4>
+                        <div class="d-flex align-items-center flex-wrap">
+                            <img src="assets/images/icons/icon1.svg" class="img-fluid me-3" alt="">
+                            <h4 class="font-weight-semibold my-3">₹ 0</h4>
+                        </div>
+                    </nz-card>
+                </td>
+            </tr>
         </tbody>
-      </table>
+    </table>
 </section>
 
 <nz-card [nzLoading]="cardLoader">
@@ -124,7 +147,8 @@
                     <nz-page-header class="header_bg_dark" [nzTitle]="firmDetails">
                         <ng-template #firmDetails>
                             <div class="d-flex px-3">
-                                <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                                <i nz-icon nzType="user" class="mr-3 text-white align-self-center"
+                                    nzTheme="outline"></i>
                                 <h6 class="mb-0 align-self-center font-weight-semmibold text-white">
                                     Lender Details
                                 </h6>
@@ -136,13 +160,17 @@
                             <div class="col-md-6 d-flex flex-column">
                                 <label class="text-muted">Address</label>
                                 <h6>
-                                    <span>{{lender?.kyc_detail?.address_1}}<span *ngIf="lender?.kyc_detail?.address_1 && lender?.kyc_detail?.address_2">, </span>{{lender?.kyc_detail?.address_2}}</span>
-                                    <span *ngIf="!(lender?.kyc_detail?.address_1 && lender?.kyc_detail?.address_2)">Not Found</span>
+                                    <span>{{lender?.kyc_detail?.address_1}}<span
+                                            *ngIf="lender?.kyc_detail?.address_1 && lender?.kyc_detail?.address_2">,
+                                        </span>{{lender?.kyc_detail?.address_2}}</span>
+                                    <span *ngIf="!(lender?.kyc_detail?.address_1 && lender?.kyc_detail?.address_2)">Not
+                                        Found</span>
                                 </h6>
                             </div>
                             <div class="col-md-3 d-flex flex-column">
                                 <label class="text-muted">City</label>
-                                <h6 class=" text-capitalize">{{lender?.kyc_detail?.city? lender?.kyc_detail?.city :'Not Found'}}</h6>
+                                <h6 class=" text-capitalize">{{lender?.kyc_detail?.city? lender?.kyc_detail?.city :'Not
+                                    Found'}}</h6>
                             </div>
                             <div class="col-md-3 d-flex flex-column">
                                 <label class="text-muted">Pincode</label>
@@ -156,7 +184,8 @@
                     <nz-page-header class="header_bg_dark" [nzTitle]="bankDetails">
                         <ng-template #bankDetails>
                             <div class="d-flex px-3">
-                                <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                                <i nz-icon nzType="user" class="mr-3 text-white align-self-center"
+                                    nzTheme="outline"></i>
                                 <h6 class="mb-0 text-white align-self-center font-weight-semmibold text-white">
                                     Bank Details
                                 </h6>
@@ -167,7 +196,8 @@
                         <div class="row">
                             <div class="col-md-3 d-flex flex-column">
                                 <label class="text-muted">Bank Name</label>
-                                <h6 class=" text-capitalize">{{lender?.bank?.bank_name? lender?.bank?.bank_name :'Not Found'}}</h6>
+                                <h6 class=" text-capitalize">{{lender?.bank?.bank_name? lender?.bank?.bank_name :'Not
+                                    Found'}}</h6>
                             </div>
                             <div class="col-md-3 d-flex flex-column">
                                 <label class="text-muted">Account Number</label>
@@ -179,7 +209,8 @@
                             </div>
                             <div class="col-md-3 d-flex flex-column">
                                 <label class="text-muted">Branch Name</label>
-                                <h6 class=" text-capitalize">{{lender?.bank?.branch? lender?.bank?.branch :'Not Found'}}</h6>
+                                <h6 class=" text-capitalize">{{lender?.bank?.branch? lender?.bank?.branch :'Not Found'}}
+                                </h6>
                             </div>
                         </div>
                     </nz-card>
@@ -188,7 +219,8 @@
                     <nz-page-header class="header_bg_dark" [nzTitle]="docDetails">
                         <ng-template #docDetails>
                             <div class="d-flex px-3">
-                                <i nz-icon nzType="file" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                                <i nz-icon nzType="file" class="mr-3 text-white align-self-center"
+                                    nzTheme="outline"></i>
                                 <h6 class="mb-0 align-self-center font-weight-semmibold text-white">
                                     KYC Details
                                 </h6>
@@ -196,7 +228,7 @@
                         </ng-template>
                     </nz-page-header>
                     <nz-card class="card-bg-light">
-                        <div class="row" *ngIf="lender?.kyc_document?.length>0 ;else onlyDocuments">
+                        <div class="row" *ngIf="lender?.kyc_document?.length>0 ? true : onlyDocuments">
                             <div class="col-md-4" *ngFor="let document of lender?.kyc_document">
                                 <div class="d-block mb-5">
                                     <div class="d-flex">
@@ -204,30 +236,36 @@
                                             {{document?.document_name}}
                                         </h6>
                                         <span class="font-size-12 mx-3 text-muted">{{document?.document_status}}</span>
-                                        <i nz-icon class="pointer mb-1 " nzType="eye" nzTheme="outline" (click)="onViewDocuments(document)"></i>
+                                        <i nz-icon class="pointer mb-1 " nzType="eye" nzTheme="outline"
+                                            (click)="onViewDocuments(document)"></i>
                                     </div>
-                                    <div class="d-flex" >
-                                        <h6 *ngIf="document.document_master=='1'">Aadhar No: {{lender?.kyc_detail?.aadhar_no}}</h6> 
-                                        <h6 *ngIf="document.document_master=='3'">PAN No: {{lender?.kyc_detail?.pan_no}}</h6> 
+                                    <div class="d-flex">
+                                        <h6 *ngIf="document.document_master=='1'">Aadhar No:
+                                            {{lender?.kyc_detail?.aadhar_no}}</h6>
+                                        <h6 *ngIf="document.document_master=='3'">PAN No: {{lender?.kyc_detail?.pan_no}}
+                                        </h6>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="row" #onlyDocuments>
-                            <div class="col-lg-4">
-                                <h6>Aadhar No: {{lender?.kyc_detail?.aadhar_no}}</h6> 
+                        <ng-template #onlyDocuments>
+                            <div class="row" >
+                                <div class="col-lg-4">
+                                    <h6>Aadhar No: {{lender?.kyc_detail?.aadhar_no}}</h6>
+                                </div>
+                                <div class="col-lg-4">
+                                    <h6>PAN No: {{lender?.kyc_detail?.pan_no}}</h6>
+                                </div>
                             </div>
-                            <div class="col-lg-4">
-                                <h6>PAN No: {{lender?.kyc_detail?.pan_no}}</h6> 
-                            </div>
-                        </div>
+                        </ng-template>
                     </nz-card>
 
                     <!-- Application Status -->
                     <nz-page-header class="w-100 header_bg_dark" [nzTitle]="appStatus">
                         <ng-template #appStatus>
                             <div class="d-flex px-3">
-                                <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                                <i nz-icon nzType="user" class="mr-3 text-white align-self-center"
+                                    nzTheme="outline"></i>
                                 <h6 class="mb-0 align-self-center font-weight-semmibold text-white">
                                     Amount Status
                                 </h6>
@@ -261,15 +299,16 @@
 </nz-card>
 
 <section>
-    <nz-modal [(nzVisible)]="isDocumentModalOpen" [nzTitle]="documentTitle" [nzWidth]="'1000px'"  [nzOkDisabled]="true" (nzOnCancel)="isDocumentModalOpen=false" [nzFooter]="null">
-         <!-- front/back switch for upload/view  -->
-         <ng-container *nzModalContent>
+    <nz-modal [(nzVisible)]="isDocumentModalOpen" [nzTitle]="documentTitle" [nzWidth]="'1000px'" [nzOkDisabled]="true"
+        (nzOnCancel)="isDocumentModalOpen=false" [nzFooter]="null">
+        <!-- front/back switch for upload/view  -->
+        <ng-container *nzModalContent>
             <nz-radio-group *ngIf="isDoubleSide" [(ngModel)]="currentDocumentType" nzButtonStyle="solid">
                 <label class="mb-3 mb-md-0" nz-radio [nzValue]="1">Front View</label>
                 <label class="mb-3 mx-3 mb-md-0" nz-radio [nzValue]="2">Back View</label>
             </nz-radio-group>
-           <!-- front/back  -->
-           <div class="my-5" *ngIf="isDoubleSide">
+            <!-- front/back  -->
+            <div class="my-5" *ngIf="isDoubleSide">
                 <div *ngIf="currentDocumentType == 1">
                     <embed [src]="src1" class="w-100 h-100">
                 </div>
@@ -277,10 +316,10 @@
                     <embed [src]="src2" class="w-100 h-100">
                 </div>
             </div>
-        <!-- single  -->
+            <!-- single  -->
             <div class="my-5" *ngIf="!isDoubleSide">
                 <embed [src]="src1" class="w-100 h-100">
             </div>
         </ng-container>
-      </nz-modal>
+    </nz-modal>
 </section>

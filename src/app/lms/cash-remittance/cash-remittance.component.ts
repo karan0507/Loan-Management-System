@@ -23,8 +23,7 @@ status:any;
     "buttonLoader" : false
   }
   total_count:any;
-  tableData:any =[]
- 
+  tableData:any = []
 
   dateFilterValues : any;
   distributorFilter : any;
@@ -51,9 +50,9 @@ constructor(private formBuilder: FormBuilder,private http: HttpService, private 
   ngOnInit(): void {
     this.page=1;
     this.globalPageSize=30;
+    
     this.global.globalBranchData.subscribe((res:any)=>{
       if (res) {
-        console.log('res', res)
         this.globalBranchData = res;
         this.getCashRemittanceList();
       }
@@ -62,7 +61,6 @@ constructor(private formBuilder: FormBuilder,private http: HttpService, private 
         this.getCashRemittanceList();
       }
     })
-    this.getCashRemittanceList();
   }
    getCashRemittanceList(tableFilter?){
     // this.total_count=this.tableData.length;
@@ -96,12 +94,9 @@ constructor(private formBuilder: FormBuilder,private http: HttpService, private 
     if(this.distributorFilter){
       data.append('distributor_firm',this.distributorFilter);
     }
-    this.tableData=[];
     this.http.getCashRemittanceList(data).subscribe((res:any)=>{
       if(res?.success){
-        this.tableData=[];
-        console.log(res?.data);
-        this.tableData=res?.data;
+        this.tableData = res?.data;
         this.total_count = res?.total_count
         this.api_loader["listLoader"]=false;
       }else{

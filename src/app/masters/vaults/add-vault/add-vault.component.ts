@@ -34,16 +34,16 @@ export class AddVaultComponent implements OnInit, ComponentCanDeactivate {
     this.getLenderList();
     this.addVaultForm = this.fb.group({
       vaultName: [null, [Validators.required]],
-      addressLine1: [null, [!this.isEditMode ? Validators.required : Validators.nullValidator]],
-      addressLine2: [null, [!this.isEditMode ? Validators.required : Validators.nullValidator]],
-      city: [null, [!this.isEditMode ? Validators.required : Validators.nullValidator]],
-      state: [null, [!this.isEditMode ? Validators.required : Validators.nullValidator]],
-      pinCode: [null, [!this.isEditMode ? Validators.required : Validators.nullValidator]],
+      addressLine1: [null, [Validators.required]],
+      addressLine2: [null, [Validators.required]],
+      city: [null, [Validators.required]],
+      state: [null, [Validators.required]],
+      pinCode: [null, [Validators.required, Validators.pattern("^[0-9]*$")]],
       branchLenderToggle: [1],
       branch_value: [null, [Validators.required]],
       lender_value: [null, [Validators.required]],
-      authorizedPersonMobile: [null, [!this.isEditMode ? Validators.required : Validators.nullValidator]],
-      authorizedPersonName: [null, [!this.isEditMode ? Validators.required : Validators.nullValidator]],
+      authorizedPersonMobile: [null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
+      authorizedPersonName: [null, [Validators.required]],
     });
     this.onToggle();
     this.setValuesForEdit();

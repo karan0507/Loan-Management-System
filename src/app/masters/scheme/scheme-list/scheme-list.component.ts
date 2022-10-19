@@ -27,7 +27,7 @@ export class SchemeListComponent implements OnInit {
     'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
     // d.setMonth(d.getMonth() - 3);
   };
-  constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
+  constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService,) { }
   //modal
   isModalOpen: boolean = false; 
   switchValue: boolean = false;
@@ -45,17 +45,31 @@ export class SchemeListComponent implements OnInit {
   total_count: any
   searchValue: any
   schemeList: any = [];
-
+  globalBranchData: any;
   //search
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
-    this.getSchemeList();
+    // this.getSchemeList();
+    this.global.globalBranchData.subscribe((res: any) => {
+      if (res) {
+        console.log('res', res)
+        this.globalBranchData = res;
+        this.getSchemeList();
+      }
+      else if(res == 0 || res == ''){
+        this.globalBranchData = null
+        this.getSchemeList();
+      }
+    })
   }
 
   getSchemeList(tableFilter?) {
     this.api_call_loader['listLoader'] = true;
     let data = {}
+    if (this.globalBranchData) {
+      data['branch'] = this.globalBranchData;
+    }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;

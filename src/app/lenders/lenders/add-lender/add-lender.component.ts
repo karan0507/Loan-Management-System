@@ -30,26 +30,26 @@ export class AddLenderComponent implements OnInit {
       addressLine2: ['', [Validators.required]],
       city: ['', [Validators.required]],
       state: ['', [Validators.required]],
-      pinCode: ['', [Validators.required]],
+      pinCode: ['', [Validators.required,Validators.pattern("^[0-9]*$")]],
       displayName: ['', [Validators.required]],
-      contactNum: ['', [Validators.required]],
+      contactNum: ['', [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
       lenderType: ['', [Validators.required]],
       lender: ['', [Validators.required]],
       personal: this.fb.group({
         name: ['', [Validators.required]],
-        phoneNum: ['', [Validators.required]],
-        email: ['', [Validators.required, Validators.email]],
+        phoneNum: ['', [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
+        email: ['', [Validators.required, Validators.email, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")]],
       }),
       bank: this.fb.group({
         bankName: ['', [Validators.required]],
-        acNum: ['', [Validators.required]],
+        acNum: ['', [Validators.required,Validators.pattern("^[0-9]*$")]],
         acHolderName: ['', [Validators.required]],
         ifscCode: ['', [Validators.required]],
         branch: ['', [Validators.required]],
         upiID: ['', [Validators.required]],
       }),
       kyc: this.fb.group({
-        aadharNum: ['', [Validators.required]],
+        aadharNum: ['', [Validators.required, Validators.pattern("^[0-9]*$")]],
         panNum: ['', [Validators.required]],
       })
     });

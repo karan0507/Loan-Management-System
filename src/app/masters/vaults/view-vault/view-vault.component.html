@@ -114,11 +114,11 @@
                     </thead>
                     <tbody>
                         <tr *ngFor="let branch of details?.branch; index as i">
-                            <td>{{branch?.branch_name}}</td>
-                            <td>{{branch?.branch_code}} </td>
-                            <td>{{branch?.address_line_1}} {{branch?.address_line_2}}</td>
-                            <td>{{branch?.city}}/{{branch?.state}}</td>
-                            <td>{{branch?.pincode}}</td>
+                            <td>{{branch?.branch_name ? branch?.branch_name: '-'}}</td>
+                            <td>{{branch?.branch_code ? branch?.branch_code : '-'}} </td>
+                            <td>{{branch?.address_line_1 ? branch?.address_line_1: ''}} {{branch?.address_line_2 ? ' ' + branch?.address_line_2  : ''}}</td>
+                            <td>{{branch?.city ? branch?.city : ''}}{{branch?.state?.state_name ? '/' + branch?.state?.state_name : '' }}</td>
+                            <td>{{branch?.pincode ? branch?.pincode : ''}}</td>
                         </tr>
                     </tbody>
                 </nz-table>

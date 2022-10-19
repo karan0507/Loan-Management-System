@@ -34,7 +34,7 @@
                 <div class="my-5" *ngIf="currentDocumentType == 1">
                     <nz-upload nzListType="picture" nzType="drag" [nzAccept]="'.pdf, .img, .jpeg, .png, .jpg'"
                         [nzBeforeUpload]="beforeUploadName" [nzMultiple]="false" [(nzFileList)]="fileList">
-                        <p class="ant-upload-text">Upload {{ currDocumentData?.document_master_name }} front document</p>
+                        <p class="ant-upload-text">Upload {{ currDocumentData?.document_name }} front document</p>
 
                         <button class="mt-md-4" nz-button nzType="primary">Upload</button>
                     </nz-upload>
@@ -42,7 +42,7 @@
                 <div class="my-5" *ngIf="currentDocumentType == 2">
                     <nz-upload nzListType="picture" nzType="drag" [nzAccept]="'.pdf, .img, .jpeg, .png, .jpg'"
                         [nzBeforeUpload]="beforeUpload" [nzMultiple]="false" [(nzFileList)]="fileListSecond">
-                        <p class="ant-upload-text">Upload {{ currDocumentData?.document_master_name }} back document</p>
+                        <p class="ant-upload-text">Upload {{ currDocumentData?.document_name }} back document</p>
                         <button class="mt-md-4" nz-button nzType="primary">Upload</button>
                     </nz-upload>
                 </div>
@@ -51,7 +51,7 @@
             <ng-template #uploadSingleFile>
                 <nz-upload nzListType="picture" nzType="drag" [nzAccept]="'.pdf, .img, .jpeg, .png, .jpg'"
                     [nzBeforeUpload]="beforeUploadName" [nzMultiple]="false" [(nzFileList)]="fileList">
-                    <p class="ant-upload-text">Drag and Drop {{ currDocumentData?.document_master_name }} file here</p>
+                    <p class="ant-upload-text">Drag and Drop {{ currDocumentData?.document_name }} file here</p>
                     <p class="ant-upload-text">or</p>
                     <button class="mt-md-4" nz-button nzType="primary">Upload</button>
                 </nz-upload>
@@ -63,20 +63,20 @@
             <!-- front/back  -->
             <div class="col-md-12 mb-3" *ngIf="currDocumentData?.require_front_back; else downloadSingleFile">
                 <div class="my-5 d-flex justify-content-center align-items-center flex-column" *ngIf="currentDocumentType == 1">
-                        <p class="ant-upload-text">Download {{ currDocumentData?.document_master_name }} front document</p>
+                        <p class="ant-upload-text">Download {{ currDocumentData?.document_name }} front document</p>
 
-                        <button class="mt-md-4" nz-button nzType="primary" (click)="onDownload(1)">Download</button>
+                        <a class="mt-md-4" nz-button nzType="primary" [href]="src1" download="file">Download</a>
                 </div>
                 <div class="my-5 d-flex justify-content-center align-items-center flex-column" *ngIf="currentDocumentType == 2">
-                        <p class="ant-upload-text">Download {{ currDocumentData?.document_master_name }} back document</p>
-                        <button class="mt-md-4" nz-button nzType="primary" (click)="onDownload(2)">Download</button>
+                        <p class="ant-upload-text">Download {{ currDocumentData?.document_name }} back document</p>
+                        <a class="mt-md-4" nz-button nzType="primary" [href]="src2" download="file">Download</a>
                 </div>
             </div>
             <!-- single  -->
             <ng-template #downloadSingleFile>
                 <div class="text-center my-5">
-                    <p class="ant-upload-text">Download {{ currDocumentData?.document_master_name }} file</p>
-                    <button class="mt-md-4" nz-button nzType="primary" (click)="onDownload('')">Download</button>
+                    <p class="ant-upload-text">Download {{ currDocumentData?.document_name }} file</p>
+                    <a class="mt-md-4" nz-button nzType="primary" [href]="src1" download="file">Download</a>
                 </div>
             </ng-template>
         </section>
@@ -97,12 +97,12 @@
 
     <!-- title  -->
     <ng-template #modalTitle>
-        <label *ngIf="action == 'view'" class="font-weight-semibold">View {{currDocumentData?.document_master_name}}</label>
-        <label *ngIf="action == 'verify'" class="font-weight-semibold">Verify {{currDocumentData?.document_master_name}}
+        <label *ngIf="action == 'view'" class="font-weight-semibold">View {{currDocumentData?.document_name}}</label>
+        <label *ngIf="action == 'verify'" class="font-weight-semibold">Verify {{currDocumentData?.document_name}}
         </label>
-        <label *ngIf="action == 'upload'" class="font-weight-semibold">Upload {{currDocumentData?.document_master_name}}
+        <label *ngIf="action == 'upload'" class="font-weight-semibold">Upload {{currDocumentData?.document_name}}
         </label>
-        <label *ngIf="action == 'download'" class="font-weight-semibold">Download {{currDocumentData?.document_master_name}}
+        <label *ngIf="action == 'download'" class="font-weight-semibold">Download {{currDocumentData?.document_name}}
         </label>
     </ng-template>
 

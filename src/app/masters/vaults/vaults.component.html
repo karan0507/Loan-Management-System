@@ -73,8 +73,11 @@
                         <td>{{vaults.city ? vaults.city : '-'}}</td>
                         <!-- <td>{{vaults.pincode ? vaults.pincode : '-'}}</td> -->
                         <td>{{vaults.authorized_person?.authorized_person_name}} <br> {{vaults.authorized_person?.authorized_person_number ? '/ ' + vaults.authorized_person?.authorized_person_number : '-'}}</td>
-                        <td>
-                            <div *ngFor="let branch of vaults.branch">{{branch?.branch_name ? branch?.branch_name : '-'}}</div>
+                        <td *ngIf=" vaults?.branch?.length>0">
+                            <div *ngFor="let branch of vaults?.branch">{{branch?.branch_name ? branch?.branch_name : '-'}}</div>
+                        </td>
+                        <td *ngIf=" vaults?.branch?.length==0">
+                            -
                         </td>
                         <td>{{vaults.lender ? vaults.lender : '-' }}</td>
                         <td>{{vaults.created_at | date: "medium"}}</td>
