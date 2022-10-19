@@ -84,6 +84,15 @@ export class GlobalServicesService {
                   })
                   return this.searchList
             }
+            if(type == 'distributor'){
+                  if(search){
+                        data['keyword'] = search; 
+                  }
+                  this.http.getDistributorsList(data).subscribe((res: any) => {
+                        this.searchList = res?.data?.results
+                  })
+                  return this.searchList
+            }
             // switch (type) {
             //       case 'customer':
             //             data['keyword']  = search;

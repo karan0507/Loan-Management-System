@@ -33,6 +33,8 @@ export class PickupComponent implements OnInit {
   pickupDataset: any = []
   date: any
   currentCustomerData: any;
+  currDistributor : any;
+  distributorList:any = [];
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
     differenceInCalendarDays(current, new Date()) > 0;
@@ -64,7 +66,7 @@ export class PickupComponent implements OnInit {
   viewDate = new Date()
   events: any
   isCalendarView: boolean = false;
-  constructor(private router: Router, private acroute: ActivatedRoute, private globalService: GlobalServicesService, private _http: HttpService,
+  constructor(private router: Router, private acroute: ActivatedRoute, public globalService: GlobalServicesService, private _http: HttpService,
     private message: NzMessageService) { }
 
   ngOnInit(): void {
@@ -197,6 +199,9 @@ export class PickupComponent implements OnInit {
     this.selectedIndex = tab
     this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.selectedIndex } });
   }
-
+  getDistributors(){
+    // let 
+    this._http.getDistributorsList()
+  }
 }
 

@@ -39,7 +39,7 @@
                         (change)="onFileSelect($event.target.files)">
                     </label>
                     <li nz-menu-item >
-                        <a  download (click)="onDownloadAgreement()">View Agreement</a></li>
+                        <a  (click)="onDownloadAgreement()">View Agreement</a></li>
                 </ul>
             </nz-dropdown-menu>
         </div>
@@ -228,7 +228,7 @@
                         </ng-template>
                     </nz-page-header>
                     <nz-card class="card-bg-light">
-                        <div class="row" *ngIf="lender?.kyc_document?.length>0 ;else onlyDocuments">
+                        <div class="row" *ngIf="lender?.kyc_document?.length>0 ? true : onlyDocuments">
                             <div class="col-md-4" *ngFor="let document of lender?.kyc_document">
                                 <div class="d-block mb-5">
                                     <div class="d-flex">
@@ -248,14 +248,16 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row" #onlyDocuments>
-                            <div class="col-lg-4">
-                                <h6>Aadhar No: {{lender?.kyc_detail?.aadhar_no}}</h6>
+                        <ng-template #onlyDocuments>
+                            <div class="row" >
+                                <div class="col-lg-4">
+                                    <h6>Aadhar No: {{lender?.kyc_detail?.aadhar_no}}</h6>
+                                </div>
+                                <div class="col-lg-4">
+                                    <h6>PAN No: {{lender?.kyc_detail?.pan_no}}</h6>
+                                </div>
                             </div>
-                            <div class="col-lg-4">
-                                <h6>PAN No: {{lender?.kyc_detail?.pan_no}}</h6>
-                            </div>
-                        </div>
+                        </ng-template>
                     </nz-card>
 
                     <!-- Application Status -->
