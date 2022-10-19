@@ -69,10 +69,10 @@
 </nz-card>
 
 <nz-card >
-    <div nz-row nzAlign="middle" class="mb-2">
-        <div nz-col nzSpan="12"><h5 >Loans Disbursed :</h5></div>
-        <div nz-col nzSpan="4" nzOffset="8">
-            <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Distributor"
+    <div nz-row nzAlign="middle" class="d-flex justify-content-between align-items-center mb-2">
+        <div><h5 >Loans Disbursed :</h5></div>
+        <div>
+            <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 20rem;" nzAllowClear nzPlaceHolder="Filter By Distributor"
             [(ngModel)]="distributorFilter" (nzFocus)="getDistributors()" (ngModelChange)="getDisburseLoanList()">
             <nz-option *ngFor="let distributor of distributors; index as i" [nzValue]="distributor?.id" [nzLabel]="distributor?.firm_name"></nz-option>
             <!-- <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
@@ -105,12 +105,12 @@
                     <tr>
                         <td nzWidth="3rem" [nzChecked]="setOfCheckedId.has(data.id)" [nzDisabled]="data.disabled"
                         (nzCheckedChange)="onItemChecked(data.id, $event)"></td>
-                        <td>1</td>
+                        <td>{{i+1}}</td>
                         <!-- <td>{{data.branchName}}</td> -->
-                        <td>{{data?.distributor_user?.first_name ?  data?.distributor_user?.first_name + ' ' + data?.distributor_user?.last_name : (data?.distributor_user?.last_name ? data?.distributor_user?.last_name : '-')}}</td>
+                        <td>{{data?.distributor_user?.first_name ?  data?.distributor_user?.first_name + ' ' + (data?.distributor_user?.last_name ? data?.distributor_user?.last_name : '') : (data?.distributor_user?.last_name ? data?.distributor_user?.last_name : '')}}</td>
                         <td>Wadi</td>
                         <td>{{data?.loan_unique_id}}</td>  
-                        <td>{{data?.customer ? (data?.customer?.first_name ? data?.customer?.first_name + ' ' + data?.customer?.last_name : (data?.customer?.last_name ? data?.customer?.last_name :'-')) : '-'}}</td>
+                        <td>{{data?.customer ? (data?.customer?.first_name ? data?.customer?.first_name + ' ' + (data?.customer?.last_name ? data?.customer?.last_name : '' ) : (data?.customer?.last_name ? data?.customer?.last_name :'')) : ''}}</td>
                         <td>{{data?.number_of_collaterels ? data?.number_of_collaterels : '-'}}</td>
                         <td>{{data?.number_of_pieces ? data?.number_of_pieces : '-'}}</td>
                         <td>{{data?.serial_number ? data?.serial_number : '-'}}</td>

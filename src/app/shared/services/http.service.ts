@@ -137,6 +137,11 @@ export class HttpService {
   public getAuthUserDetails(data){
     return this.http.get(this.url+'',data);
   }
+
+  public veryifyDistributorDocument(data) {
+    return this.http.post(this.url + 'internal-admin/verify-internal-admin-distributor-kyc-doc/', data)
+  }
+
   // Customers API's
   public getCustomersList(data?) {
     return this.http.get(this.url + 'customer/customer_admin-list/', { params: data })

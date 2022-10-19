@@ -292,11 +292,6 @@ export class AddEditCustomerComponent implements OnInit {
   //   })
   // }
 
-  documentAction(type) {
-    this.isModalVisible = true
-
-  }
-
 }
 
 
