@@ -35,14 +35,14 @@ export class AuthorizationPolicyComponent implements OnInit {
     this.http.getAuthorizationPolicy().subscribe((res:any)=>{
         if(res?.success){
            this.authTableData = res?.data;
-           console.log(this.authTableData);
+          //  console.log(this.authTableData);
            this.loanAmount.text=this.authTableData[0].rule_text;
            this.loanAmount["value"]=this.authTableData[0].value;
            this.NumOfLoanPerCustomer["text"]=this.authTableData[1].rule_text;
            this.NumOfLoanPerCustomer["value"]=this.authTableData[1].value;
         }else{
           this.authTableData = res?.data;
-          console.log(this.authTableData);
+          // console.log(this.authTableData);
           
         }
     })
@@ -58,14 +58,14 @@ export class AuthorizationPolicyComponent implements OnInit {
     this.pk=id;
     if(formValue==0){
       this.loanAmountForm = this.formBuilder.group({
-        currentLoanAmount: [this.currentamount, [Validators.required, Validators.pattern("^[0-9]*$")]],
+        currentLoanAmount: [this.currentamount],
         newLoanAmount: [null, [Validators.required, Validators.pattern("^[0-9]*$")]],
       });
     }
     else{
       this.NumOfloanForm = this.formBuilder.group({
-        currentNumOFLoan: [this.currentamount, [Validators.required, Validators.pattern("^[0-9]*$")]],
-        newNumOFLoan: [null, [Validators.required, Validators.pattern("^[0-9]*$")]],
+        currentNumOFLoan: [this.currentamount],
+        newNumOFLoan: ['', [Validators.required, Validators.pattern("^[0-9]*$")]],
       });
     }
   }
@@ -77,10 +77,13 @@ export class AuthorizationPolicyComponent implements OnInit {
 
   }
 
-  onSave() {
+  onSave(event) {
     this.isOkLoading = true;
-
-    if(this.formValue==0){
+    event = this.formValue
+    // this.formValue = event;
+    // console.log(event);
+    
+    if(event == 0){
       let formData = new FormData();
       formData.append('authorization_pk',this.pk);
       formData.append('value', this.loanAmountForm.get('newLoanAmount').value);
@@ -88,10 +91,10 @@ export class AuthorizationPolicyComponent implements OnInit {
          if(res?.success){
             this.message.success(res?.message);
             this.isOkLoading=false;
-            this.loanAmountForm.reset();
-            this.loanAmountForm(formData).get('newLoanAmount').clearValidators();
             this.isModalOpen=false;
             this.getAuthorizationPolicy();
+            this.loanAmountForm.reset();
+            this.loanAmountForm(formData).get('newLoanAmount').clearValidators();
          } else{
              this.message.error(res?.message);
              this.isOkLoading=false;
@@ -101,7 +104,27 @@ export class AuthorizationPolicyComponent implements OnInit {
          }
 
       })
-    } else{
+    } else if(event == 1){
+
+      let custFormData = new FormData();
+
+      custFormData.append('authorization_pk',this.pk);
+      custFormData.append('value', this.NumOfloanForm.get('newNumOFLoan').value);
+      this.http.updateAuthorizationPolicyForLoan(custFormData).subscribe((res:any)=>{
+        if(res?.success){
+          this.message.success(res?.message);
+          this.isOkLoading=false;
+          this.isModalOpen = false;
+          this.getAuthorizationPolicy();
+          this.NumOfloanForm.reset();
+          this.NumOfloanForm(custFormData).get('newNumOFLoan').clearValidators();  
+        } else {
+          this.message.error(res?.message);
+          this.NumOfloanForm.reset();
+          this.isModalOpen = false;
+
+        }
+      })
 
     }
   }
