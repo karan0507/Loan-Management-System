@@ -10,6 +10,7 @@ import { CommonActionsComponent } from './common-actions/common-actions.componen
 import { AddEditCustomerComponent } from './add-edit-customer/add-edit-customer.component';
 import { ViewCustomerComponent } from './view-customer/view-customer.component';
 import { NgChartjsModule } from 'ng-chartjs';
+import { SharedModule } from '../shared/shared.module';
 
 @NgModule({
   declarations: [CustomersComponent, CommonActionsComponent, AddEditCustomerComponent, ViewCustomerComponent],
@@ -19,7 +20,8 @@ import { NgChartjsModule } from 'ng-chartjs';
     FormsModule,
     ReactiveFormsModule,
     DemoNgZorroAntdModule,
-    NgChartjsModule
+    NgChartjsModule,
+    SharedModule
   ],
   providers: [
     ThemeConstantService,

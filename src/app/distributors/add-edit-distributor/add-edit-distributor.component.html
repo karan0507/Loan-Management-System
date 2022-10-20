@@ -83,7 +83,7 @@
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>City
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your city">
-                            <input type="text" nz-input formControlName="city" placeholder="Enter City" />
+                            <input type="text" nz-input formControlName="city" placeholder="Enter City" avoidNumbers noSpecialCharacter/>
                         </nz-form-control>
                     </nz-form-item>
                 </div>
@@ -108,7 +108,7 @@
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your pincode">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="pincode" placeholder="Enter pincode" />
+                                <input type="text" nz-input formControlName="pincode" placeholder="Enter pincode" OnlyNumber noSpecialCharacter />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -120,7 +120,7 @@
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your mobile">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="mobile" placeholder="Enter Mobile" />
+                                <input type="text" nz-input formControlName="mobile" placeholder="Enter Mobile" OnlyNumber noSpecialCharacter/>
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -221,7 +221,7 @@
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please check Acc holders name">
                             <nz-input-group>
                                 <input type="text" nz-input formControlName="acc_name"
-                                    placeholder="Enter Acc holder name" />
+                                    placeholder="Enter Acc holder name" noSpecialCharacter avoidNumbers/>
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -243,7 +243,7 @@
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your IFSC Code">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="ifsc_code" placeholder="Enter IFSC Code" />
+                                <input type="text" nz-input formControlName="ifsc_code" placeholder="Enter IFSC Code" noSpecialCharacter/>
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -301,7 +301,7 @@
                                 <nz-form-control [nzSpan]="14" nzErrorTip="Please check Acc holders name">
                                     <nz-input-group>
                                         <input type="text" nz-input formControlName="acc_name2"
-                                            placeholder="Enter Acc holder name" />
+                                            placeholder="Enter Acc holder name" avoidNumbers noSpecialCharacter/>
                                     </nz-input-group>
                                 </nz-form-control>
                             </nz-form-item>
@@ -323,7 +323,7 @@
                                 </nz-form-label>
                                 <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your IFSC Code">
                                     <nz-input-group>
-                                        <input type="text" nz-input formControlName="ifsc_code2" placeholder="Enter IFSC Code" />
+                                        <input type="text" nz-input formControlName="ifsc_code2" placeholder="Enter IFSC Code" noSpecialCharacter />
                                     </nz-input-group>
                                 </nz-form-control>
                             </nz-form-item>
@@ -391,7 +391,7 @@
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please check Disbursement/day">
                             <nz-input-group>
                                 <input type="number" nz-input formControlName="no_disbursement"
-                                    placeholder="Enter disbursement/day" />
+                                    placeholder="Enter disbursement/day" OnlyNumber noSpecialCharacter/>
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
