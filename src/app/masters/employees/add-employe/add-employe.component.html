@@ -100,7 +100,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Mobile No</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="mobileNumErrorTpl">
-        <input nz-input formControlName="mobileNum" max="10" (change)="isDirty = true"/>
+        <input nz-input type="number" formControlName="mobileNum" max="10" (change)="isDirty = true"/>
         <ng-template #mobileNumErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your Mobile number!</ng-container>
         </ng-template>
