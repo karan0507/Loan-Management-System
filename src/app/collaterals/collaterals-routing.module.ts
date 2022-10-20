@@ -1,3 +1,4 @@
+import { DropCollateralComponent } from './drop-collateral/drop-collateral.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { DirtycheckGuard } from '../shared/services/dirtycheck.guard';
@@ -80,10 +81,23 @@ const routes: Routes = [
           parent: 'Collaterals',
           custom_url: 'collaterals',
           globalCommonData: {
+            hideBranchFilter: true,
+            hidGlobalButton: true,
+          },
+        }
+      },
+      {
+        path: 'drop-request',
+        component: DropCollateralComponent,
+        data: {
+          title: 'Drop Request',
+          parent: 'Collaterals',
+          custom_url: 'collaterals/drop-request',
+          globalCommonData: {
             hideBranchFilter: false,
             hidGlobalButton: false,
             btn_name: '+ Schedule Drop',
-            btn_url: '/collaterals/drop/schedule-drop'
+            btn_url: '/collaterals/drop/drop-request'
           },
         }
       }

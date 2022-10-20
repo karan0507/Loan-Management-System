@@ -5,7 +5,7 @@ import { HttpService } from 'src/app/shared/services/http.service';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import * as moment from 'moment';
 import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
-import { Observable } from 'rxjs';
+// import { Observable } from 'rxjs';
 
 
 @Component({
@@ -18,7 +18,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   scheduleList: any[] = [];
   deliveryAgentList: any = []
   distributorFilter: any;
-  
+
   branchList: any = [];
   diburseList: any = []
   distributorList: any[] = [
@@ -36,17 +36,18 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   // Checked:
   checked: boolean = false;
   indeterminate: boolean = false;
-  isDirty =false;
+  isDirty = false;
   listOfCurrentPageData: readonly Data[] = [];
   setOfCheckedId = new Set<number>();
 
-  isEdit:boolean = false;
-  currPickupDetails:any;
-  currDeliveryId:any;
+  isEdit: boolean = false;
+  currPickupDetails: any;
+  currDeliveryId: any;
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
     private acRoute: ActivatedRoute) { }
-  canDeactivate: () => boolean | Observable<boolean>;
-
+  canDeactivate(): boolean {
+    return !this.isDirty
+  };
   ngOnInit(): void {
     this.scheduclePickUpForm = this.fb.group({
       branch: ['', [Validators.required]],
@@ -56,8 +57,8 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
       endtime: [new Date(), [Validators.required]],
     })
 
-    this.acRoute.queryParams.subscribe((res:any)=>{
-      if(res['id']){
+    this.acRoute.queryParams.subscribe((res: any) => {
+      if (res['id']) {
         this.currDeliveryId = res['id'];
         this.isEdit = true;
         this.getDeliveryDetails();
@@ -65,8 +66,8 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     })
   }
 
-  getDeliveryDetails(){
-    if(this.isEdit){
+  getDeliveryDetails() {
+    if (this.isEdit) {
       this.getBranches();
       this.getDeliveryPartner();
       this.getDisburseLoanList
@@ -74,11 +75,11 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     let data = {}
     data['delivery_type'] = "PICKUP";
     data['id'] = this.currDeliveryId;
-    this.http.getDeliveryListPickDrop(data).subscribe((res:any)=>{
-      if(res?.success){
+    this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
+      if (res?.success) {
         this.currPickupDetails = res?.data;
         console.log(this.currPickupDetails);
-        
+
       }
     })
   }
