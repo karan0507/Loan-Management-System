@@ -87,7 +87,7 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item routerLink="/lms/loans/view-loan/">
+                                        <li nz-menu-item routerLink="/lms/loans/view-loan/" [queryParams]="{id: loan?.id}">
                                             <span class="m-l-5">View</span>
                                         </li>
                                     </ul>
