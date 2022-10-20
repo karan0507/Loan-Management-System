@@ -5,6 +5,7 @@ import { HttpService } from 'src/app/shared/services/http.service';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import * as moment from 'moment';
 import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
+import { Observable } from 'rxjs';
 
 
 @Component({
@@ -44,6 +45,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   currDeliveryId:any;
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
     private acRoute: ActivatedRoute) { }
+  canDeactivate: () => boolean | Observable<boolean>;
 
   ngOnInit(): void {
     this.scheduclePickUpForm = this.fb.group({
