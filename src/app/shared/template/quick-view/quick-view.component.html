@@ -57,7 +57,7 @@
     </div>
        <!-- password change MOdal -->
     <nz-modal  
-    [(nzVisible)]="isChangePassword" [nzContent]="modalContent" [nzFooter]="modalFooter"  (nzOnCancel)="handleCancel()" >      
+    [(nzVisible)]="isChangePassword" [nzContent]="modalContent" nzTitle="Change Password" [nzFooter]="modalFooter"  (nzOnCancel)="handleCancel()" >      
      <ng-template #modalContent>   
         <form nz-form [formGroup]="changePasswordForm"   >     
         <div class="row">
