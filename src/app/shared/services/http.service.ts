@@ -442,6 +442,10 @@ export class HttpService {
   public cashRemittanceReject(data) {
     return this.http.post(this.url + "internal-admin/admin-remittance-reject/", data);
   }
+  public cashRemittanceApprove(data){
+    return this.http.post(this.url+"internal-admin/admin-remittance-approve/",data);
+  }
+
 
   public schedulePickupDrop(data) {
     return this.http.post(this.url + 'delivery/add-pickup-drop-delivery/', data);
