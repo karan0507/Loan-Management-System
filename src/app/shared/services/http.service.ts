@@ -436,6 +436,11 @@ export class HttpService {
     return this.http.post(this.url+'internal-admin/admin-calculation-list/',formData, {params:data});
   }
   
+  public getViewCashRemittanceList(data){
+    return this.http.post(this.url+"internal-admin/admin-remittance-detail/",data);
+   }
+ 
+
   public getCashRemittanceList(formData?,data?){
     return this.http.post(this.url+'internal-admin/admin-remittance-list/',formData, {params:data});
   }
