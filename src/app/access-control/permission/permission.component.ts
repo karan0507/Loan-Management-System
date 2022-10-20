@@ -38,6 +38,7 @@ export class PermissionComponent implements OnInit {
   }
 
   roleMappings:any[];
+  checkBoxGroup:any[];
   getRoleMapping() {
     this.api_call_loader['listLoader'] = true;
     this.http.getRoleMapping(this.roleName).subscribe((res: any) => {

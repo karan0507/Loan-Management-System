@@ -4,7 +4,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Employee First Name</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="firstNameErrorTpl">
-        <input nz-input formControlName="firstName" (change)="isDirty = true" />
+        <input nz-input noSpecialCharacter avoidNumbers formControlName="firstName" (change)="isDirty = true" />
         <ng-template #firstNameErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your first name!</ng-container>
         </ng-template>
@@ -15,7 +15,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Employee Last Name</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="lastNameErrorTpl">
-        <input nz-input formControlName="lastName" (change)="isDirty = true"/>
+        <input nz-input noSpecialCharacter avoidNumbers formControlName="lastName" (change)="isDirty = true"/>
         <ng-template #lastNameErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your last name!</ng-container>
         </ng-template>
@@ -100,9 +100,9 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Mobile No</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="mobileNumErrorTpl">
-        <input nz-input type="number" formControlName="mobileNum" max="10" (change)="isDirty = true"/>
+        <input nz-input OnlyNumber formControlName="mobileNum" max="10" (change)="isDirty = true"/>
         <ng-template #mobileNumErrorTpl let-control>
-          <ng-container *ngIf="control.hasError('required')">Please input your Mobile number!</ng-container>
+          <ng-container *ngIf="control.hasError('required') || control.hasError('pattern')">Please input your Mobile number!</ng-container>
         </ng-template>
       </nz-form-control>
     </nz-form-item>
@@ -113,7 +113,7 @@
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="emailErrorTpl">
         <input nz-input formControlName="email" placeholder="xyz@gmail.com" type="email" (change)="isDirty = false" />
         <ng-template #emailErrorTpl let-control>
-          <ng-container *ngIf="control.hasError('email')">The input is not valid E-mail!</ng-container>
+          <ng-container *ngIf="control.hasError('email') || control.hasError('pattern')">The input is not valid E-mail!</ng-container>
           <ng-container *ngIf="control.hasError('required')">Please input your E-mail!</ng-container>
         </ng-template>
       </nz-form-control>
