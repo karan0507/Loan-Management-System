@@ -76,7 +76,10 @@ export class ScheduleDropComponent implements OnInit {
     let data = {}
     data['page'] = 1;
     data['limit'] = 30;
-    data['role'] = 8
+    data['role'] = 9;
+    if(this.scheduclePickUpForm.get('branch').value){
+      data['filter_by_branch'] = this.scheduclePickUpForm.get('branch').value; 
+    } 
     this.http.getEmployeeList(data).subscribe((res: any) => {
     this.deliveryAgentList = res?.data?.results
     })
