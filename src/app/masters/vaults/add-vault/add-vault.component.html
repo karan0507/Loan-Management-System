@@ -72,13 +72,13 @@
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Select</nz-form-label>
         <nz-form-control [nzSpan]="14" [nzErrorTip]="pinCodeErrorTpl">
           <div class="grid gap-3">
-            <nz-radio-group formControlName="branchLenderToggle" (change)="isDirty = true" (ngModelChange)="onToggle()">
-              <label nz-radio [nzValue]="1">Assign Branch</label>
-              <label nz-radio [nzValue]="2">Assign Lender</label>
+            <nz-radio-group formControlName="branchLenderToggle" (click)="isDirty = true" (ngModelChange)="onToggle()">
+              <label nz-radio [nzValue]="1" (click)="isDirty = true" >Assign Branch</label>
+              <label nz-radio [nzValue]="2" (click)="isDirty = true" >Assign Lender</label>
             </nz-radio-group>
             <div class="my-3">
               <nz-select *ngIf="this.addVaultForm.get('branchLenderToggle').value=='1'" formControlName="branch_value"
-               nzMode="multiple"  nzPlaceHolder="Select Branch" (change)="isDirty = true">
+               nzMode="multiple"  nzPlaceHolder="Select Branch" (click)="isDirty = true">
                 <nz-option *ngFor="let branch of branchList" [nzValue]="branch.id" [nzLabel]="branch.branch_name">
                 </nz-option>
               </nz-select>

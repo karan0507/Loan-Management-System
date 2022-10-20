@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { NzUploadChangeParam, NzUploadFile } from 'ng-zorro-antd/upload';
+import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
 import { HttpService } from 'src/app/shared/services/http.service';
 
 @Component({
@@ -10,15 +11,17 @@ import { HttpService } from 'src/app/shared/services/http.service';
   templateUrl: './add-lender.component.html',
   styleUrls: ['./add-lender.component.css']
 })
-export class AddLenderComponent implements OnInit {
+export class AddLenderComponent implements OnInit, ComponentCanDeactivate {
 
   addLenderForm: FormGroup;
-
+  isDirty =false;
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router,
     private acRoute: ActivatedRoute,
     ) {  
   }
-
+  canDeactivate(): boolean{
+    return !this.isDirty
+  };
   isEditMode: boolean;
   ngOnInit(): void {
     // checking lender type
@@ -70,6 +73,7 @@ export class AddLenderComponent implements OnInit {
   isKycDocumentsAdded:boolean= false;
   handleOk(): void {
     this.isOkLoading = true; 
+    this.isDirty =false;
     let formData = new FormData();
     formData.append('name', this.addLenderForm.get('nbfcName').value);
     formData.append('display_name', this.addLenderForm.get('displayName').value);

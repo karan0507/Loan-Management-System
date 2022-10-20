@@ -34,7 +34,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Associated Team</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="associatedTeamErrorTpl">
-        <nz-select formControlName="associatedTeam" nzPlaceHolder="Please Select Associated Team" (change)="isDirty = true">
+        <nz-select formControlName="associatedTeam" nzPlaceHolder="Please Select Associated Team" (click)="isDirty = true">
           <nz-option *ngFor="let teamDepartment of teamDepartmentList" [nzValue]="teamDepartment.id"
             [nzLabel]="teamDepartment.name"></nz-option>
         </nz-select>
@@ -48,7 +48,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Designation</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="designationErrorTpl">
-        <nz-select formControlName="designation" nzPlaceHolder="Please Select Designation" (change)="isDirty = true">
+        <nz-select formControlName="designation" nzPlaceHolder="Please Select Designation" (click)="isDirty = true">
           <nz-option *ngFor="let designation of designationsList" [nzValue]="designation.id"
             [nzLabel]="designation.name"></nz-option>
         </nz-select>
@@ -62,8 +62,8 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Work Role</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="roleErrorTpl">
-        <nz-select formControlName="role" nzPlaceHolder="Please Select Work Role" (change)="isDirty = true">
-          <nz-option *ngFor="let role of roleList" [nzValue]="role.id" [nzLabel]="role.name"></nz-option>
+        <nz-select formControlName="role" nzPlaceHolder="Please Select Work Role" (click)="isDirty = true">
+          <nz-option *ngFor="let role of roleList" (click)="isDirty = true" [nzValue]="role.id" [nzLabel]="role.name"></nz-option>
         </nz-select>
         <ng-template #roleErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please select your Work Role!</ng-container>
@@ -75,7 +75,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Reporting Manager</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="reportingManagerErrorTpl">
-        <nz-select formControlName="reportingManager" nzPlaceHolder="Please Select Reporting Manager" (nzFocus)="getReportingManagers()" (change)="isDirty = true">
+        <nz-select formControlName="reportingManager" nzPlaceHolder="Please Select Reporting Manager" (nzFocus)="getReportingManagers()" (click)="isDirty = true">
           <nz-option class=" text-capitalize" *ngFor="let manager of reportingManagersList" [nzValue]="manager.id"
             [nzLabel]="manager.first_name +' '+ manager.last_name"></nz-option>
         </nz-select>
@@ -90,7 +90,7 @@
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Assign Branch</nz-form-label>
       <nz-form-control [nzSpan]="14" nzErrorTip="Please select Stockists">
 
-        <nz-select  formControlName="branch" nzMode="multiple" [nzMaxTagCount]="2" nzPlaceHolder="Please select branch" (change)="isDirty = true">
+        <nz-select  formControlName="branch" nzMode="multiple" [nzMaxTagCount]="2" nzPlaceHolder="Please select branch" (click)="isDirty = true">
           <nz-option *ngFor="let option of branchList" [nzLabel]="option.branch_name" [nzValue]="option.id"></nz-option>
         </nz-select>
       </nz-form-control>
@@ -111,7 +111,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Email ID</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="emailErrorTpl">
-        <input nz-input formControlName="email" placeholder="xyz@gmail.com" type="email" (change)="isDirty = false" />
+        <input nz-input formControlName="email" placeholder="xyz@gmail.com" type="email" (change)="isDirty = true" />
         <ng-template #emailErrorTpl let-control>
           <ng-container *ngIf="control.hasError('email')">The input is not valid E-mail!</ng-container>
           <ng-container *ngIf="control.hasError('required')">Please input your E-mail!</ng-container>
