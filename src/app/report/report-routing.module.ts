@@ -8,7 +8,10 @@ const routes: Routes = [
     component: ReportComponent,
     data: {
       title: 'Reports',
-      parent: 'Reports'
+      parent: 'Reports',
+      globalCommonData:{
+        btn_name: '+ Add Report'
+      }
     }
   }
 ];

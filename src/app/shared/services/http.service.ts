@@ -471,7 +471,14 @@ export class HttpService {
     return this.http.post(this.url + 'barcode/update-barcode-status/',  formData)
   }
 
+  //Report
+  public getReportList(data):Observable<any>{
+    return this.http.post(this.url + '', data);
+  }
+
 }
+
+
 
 function merge<T>(arg0: any, arg1: any, arg2: any) {
   throw new Error('Function not implemented.');
