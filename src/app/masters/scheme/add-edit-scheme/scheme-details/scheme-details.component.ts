@@ -5,13 +5,14 @@ import { Output, EventEmitter } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { differenceInCalendarDays } from 'date-fns';
+import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
 
 @Component({
   selector: 'app-scheme-details',
   templateUrl: './scheme-details.component.html',
   styleUrls: ['./scheme-details.component.css']
 })
-export class SchemeDetailsComponent implements OnInit {
+export class SchemeDetailsComponent implements OnInit, ComponentCanDeactivate {
 
   disabledDate = (current: Date): boolean =>
   // Can not select days before today and today
@@ -21,10 +22,14 @@ export class SchemeDetailsComponent implements OnInit {
   @Input() api_call_loader:any;
   @Output() closeModal= new EventEmitter<any>();
   @Output() addAmount= new EventEmitter<any>();
+  isDirty =false;
   constructor(private http:HttpService, public global: GlobalServicesService, private message: NzMessageService, private fb: FormBuilder) { }
 
   addSchemeDetailForm:FormGroup;
   amountText:any;
+  canDeactivate(): boolean{
+    return !this.isDirty
+  };
   ngOnInit(): void {
     this.addSchemeDetailForm = this.fb.group({
       minAmount: ['', [Validators.required, Validators.pattern("^[0-9.]*$")]],
@@ -47,7 +52,9 @@ export class SchemeDetailsComponent implements OnInit {
 
   isOkLoading: boolean = false;
   handleOk(id): void {
+    this.isDirty = false;
     this.isOkLoading = true;
+
     let formData = new FormData();
     formData.append('amount', this.addSchemeDetailForm.get('amount').value);
     formData.append('remarks', this.addSchemeDetailForm.get('remark').value);

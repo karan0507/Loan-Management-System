@@ -298,6 +298,7 @@ export class HttpService {
     return this.http.put(this.url + 'loan/master-loan-scheme-admin-activate-deactivate/' + id, {})
   }
 
+  // LMS -> Loans 
   public getLMSLoansList(data) {
     return this.http.get(this.url + 'loan/loan-admin-get-list/', { params: data })
   }
@@ -307,11 +308,17 @@ export class HttpService {
   public editLMSLoan() {
     return this.http.get(this.url + '')
   }
-  public viewLMSLoan() {
-    return this.http.get(this.url + '')
+  public viewLMSLoanTransaction(id): Observable<any> {
+    return this.http.get(this.url + 'loan/fetch-loan-dashboard-transactions-list/'+ id)
   }
-  public makeLoanActiveInactive() {
-    return this.http.get(this.url + '')
+  public viewLMSLoanCollaterals(id): Observable<any> {
+    return this.http.get(this.url + 'loan/fetch-loan-dashboard-collaterals-list/'+ id)
+  }
+  public viewLMSLoanPackages(id): Observable<any> {
+    return this.http.get(this.url + 'loan/fetch-loan-dashboard-packages-list/'+ id)
+  }
+  public changeLoanStatus(id, statusId): Observable<any> {
+    return this.http.get(this.url + `loan/loan-admin-activate-deactivate/${id}?status_id=${statusId}`)
   }
   public approveRejectLoan() {
     return this.http.get(this.url + '')
@@ -403,8 +410,8 @@ export class HttpService {
   // }
 
   // disbursement 
-  public getDisbursementList(data): Observable<any> {
-    return this.http.post(this.url + 'internal-admin/admin-disbursement-list/', data);
+  public getDisbursementList(formData?,data?): Observable<any>{
+    return this.http.post(this.url+'internal-admin/admin-disbursement-list/',formData, {params:data});
   }
   public approveLoanRequest(data): Observable<any> {
     return this.http.post(this.url + 'internal-admin/admin-disbursement-approve/', data);
@@ -425,18 +432,12 @@ export class HttpService {
     return this.http.post(this.url + 'internal-admin/admin-transaction-detail/', data)
   }
 
-  public getlmsCalculationList(data) {
-    return this.http.post(this.url + 'internal-admin/admin-calculation-list/', data);
+  public getlmsCalculationList(formData?,data?){
+    return this.http.post(this.url+'internal-admin/admin-calculation-list/',formData, {params:data});
   }
-
-  public getCashRemittanceList(data) {
-    return this.http.post(this.url + 'internal-admin/admin-remittance-list/', data);
-  }
-  public getViewCashRemittanceList(data) {
-    return this.http.post(this.url + "internal-admin/admin-remittance-detail/", data);
-  }
-  public cashRemittanceApprove(data) {
-    return this.http.post(this.url + "internal-admin/admin-remittance-approve/", data);
+  
+  public getCashRemittanceList(formData?,data?){
+    return this.http.post(this.url+'internal-admin/admin-remittance-list/',formData, {params:data});
   }
   public cashRemittanceReject(data) {
     return this.http.post(this.url + "internal-admin/admin-remittance-reject/", data);
@@ -488,7 +489,14 @@ export class HttpService {
     return this.http.post(this.url + 'barcode/update-barcode-status/', formData)
   }
 
+  //Report
+  public getReportList(data):Observable<any>{
+    return this.http.post(this.url + '', data);
+  }
+
 }
+
+
 
 function merge<T>(arg0: any, arg1: any, arg2: any) {
   throw new Error('Function not implemented.');

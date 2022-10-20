@@ -14,6 +14,9 @@ import { NzBadgeModule } from 'ng-zorro-antd/badge';
 import { NzModalService } from 'ng-zorro-antd/modal';
 import { FilterPipe } from './pipes/filter.pipe';
 import { DirtycheckGuard } from './services/dirtycheck.guard';
+import { AllowOnlyNumberDirective } from './directives/allow-only-number.directive';
+import { AvoidNumbersDirective } from './directives/avoid-numbers.directive';
+import { SpecialCharacterDirective } from './directives/special-character.directive';
 // import { ConfirmDialogComponent } from './components/check-guard-modal/confirm-dialog/confirm-dialog.component';
 
 @NgModule({
@@ -26,7 +29,10 @@ import { DirtycheckGuard } from './services/dirtycheck.guard';
         PerfectScrollbarModule,
         SearchPipe,
         DemoNgZorroAntdModule,
-        FilterPipe
+        FilterPipe,
+        AllowOnlyNumberDirective,
+        AvoidNumbersDirective,
+        SpecialCharacterDirective
     ],
     imports: [
         RouterModule,
@@ -44,6 +50,9 @@ import { DirtycheckGuard } from './services/dirtycheck.guard';
     declarations: [
         SearchPipe,
         FilterPipe,
+        AllowOnlyNumberDirective,
+        AvoidNumbersDirective,
+        SpecialCharacterDirective
         // ConfirmDialogComponent
     ],
     providers: [

@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { DirtycheckGuard } from '../shared/services/dirtycheck.guard';
 import { CheckinComponent } from './checkin/checkin.component';
 import { CollateralsComponent } from './collaterals/collaterals.component';
 import { DropComponent } from './drop/drop.component';
@@ -131,7 +132,7 @@ const routes: Routes = [
           },
           {
             path: 'schedule-pickup',
-            component: SchedulePickupComponent,
+            component: SchedulePickupComponent, canDeactivate:[DirtycheckGuard],
             data: {
               title: 'Schedule Pickup',
               parent: 'Collaterals',
@@ -175,7 +176,7 @@ const routes: Routes = [
           },
           {
             path: 'schedule-drop',
-            component: ScheduleDropComponent,
+            component: ScheduleDropComponent, canDeactivate:[DirtycheckGuard],
             data: {
               title: 'Schedule Drop',
               parent: 'Collaterals',

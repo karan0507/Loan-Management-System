@@ -13,7 +13,8 @@ import { ThemeConstantService } from 'src/app/shared/services/theme-constant.ser
 export class ViewLoanComponent implements OnInit {
     api_call_loader = {
         'collateraltlistLoader': false,
-        'trans_list': false
+        'trans_list': false,
+        'button': false
       }
       currStatus: any;
       selectedIndex = 0;
@@ -34,7 +35,7 @@ export class ViewLoanComponent implements OnInit {
   cyan = this.themeColors.cyan;
   cyanLight = this.themeColors.cyanLight;
   gold = this.themeColors.gold;
-  purple = this.themeColors.purple;
+  purple = this.themeColors.purple; 
   purpleLight = this.themeColors.purpleLight;
   red = this.themeColors.red;
   pink = this.themeColors.pink
@@ -127,7 +128,7 @@ loanDetails : any = [
   isModalOpen: boolean = false
   isDeleteUser: boolean = false
   isInActiveUser: boolean = false
-
+  loanStatus:any;
   ngOnInit(): void {
     this.collateralPage = 1
     this.collateralPageLimit = '30'
@@ -146,6 +147,19 @@ loanDetails : any = [
       }
     });
     this.multipleAPICall()
+  }
+
+  onStatusChange(){
+    this.api_call_loader['button']=true;
+    this.http.changeLoanStatus(this.loanId, this.loanStatus).subscribe(res=>{
+      if (res?.success) {
+        this.message.success(res?.message);
+        this.api_call_loader['button']=false;
+        this.isModalOpen=false;
+      } else {
+        this.message.error(res?.message);
+      }
+    }, err=>  this.api_call_loader['button']=false)
   }
 
   handleCancel() {

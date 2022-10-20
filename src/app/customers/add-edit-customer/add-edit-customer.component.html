@@ -9,7 +9,7 @@
                             Name
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your full name!">
-                            <input type="text" nz-input formControlName="full_name" placeholder="Enter Full Name" />
+                            <input type="text" nz-input formControlName="full_name" placeholder="Enter Full Name" avoidNumbers noSpecialCharacter />
                         </nz-form-control>
                     </nz-form-item>
                 </div>
@@ -18,7 +18,7 @@
                         <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left">Firm Code
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your firm code!">
-                            <input type="text" [readonly]="true" nz-input formControlName="firm_code" placeholder="Firm Code" />
+                            <input type="text" [readonly]="true" nz-input formControlName="firm_code" placeholder="Firm Code" (change)="isDirty= true"/>
                         </nz-form-control>
                     </nz-form-item>
                 </div>
@@ -28,7 +28,7 @@
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your firm name!">
                             <!-- (nzFocus)="" (keyup)="" -->
-                            <nz-select class="w-100" (nzFocus)="getDistributotrsList()" nzPlaceHolder="Select firm name"
+                            <nz-select class="w-100" (nzFocus)="getDistributotrsList()" nzPlaceHolder="Select firm name" (click)="isDirty= true"
                                 formControlName="firm_name" nzShowSearch nzAllowClear>
                                 <nz-option *ngFor="let item of distributorList" [nzValue]="item?.id"
                                     [nzLabel]="item?.firm_name"></nz-option>
@@ -42,7 +42,7 @@
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your phone no!">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="phone_no" placeholder="Enter Phone no" />
+                                <input type="text" nz-input formControlName="phone_no" placeholder="Enter Phone no" noSpecialCharacter OnlyNumber/>
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -53,7 +53,7 @@
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your email!">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="email" placeholder="Enter Email" />
+                                <input type="text" nz-input formControlName="email" placeholder="Enter Email" (change)="isDirty= true" />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -65,7 +65,7 @@
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your phone no!">
                             <nz-input-group>
                                 <input type="text" max="10" nz-input formControlName="alt_phone_no"
-                                    placeholder="Enter alt phone no" />
+                                    placeholder="Enter alt phone no" OnlyNumber noSpecialCharacter />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -132,7 +132,7 @@
                                 <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your  Address Line 1!">
                                     <nz-input-group>
                                         <input type="text" nz-input formControlName="addr1"
-                                            placeholder="Enter Address Line 1" />
+                                            placeholder="Enter Address Line 1" (change)="isDirty= true" />
                                     </nz-input-group>
                                 </nz-form-control>
                             </nz-form-item>
@@ -145,7 +145,7 @@
                                 <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your  Address Line 2!">
                                     <nz-input-group>
                                         <input type="text" nz-input formControlName="addr2"
-                                            placeholder="Enter Address Line 2" />
+                                            placeholder="Enter Address Line 2" (change)="isDirty= true" />
                                     </nz-input-group>
                                 </nz-form-control>
                             </nz-form-item>
@@ -156,7 +156,7 @@
                                 <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" nzRequired>City
                                 </nz-form-label>
                                 <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your city!">
-                                    <input type="text" nz-input formControlName="city" placeholder="Enter City" />
+                                    <input type="text" nz-input formControlName="city" placeholder="Enter City" noSpecialCharacter avoidNumbers />
                                 </nz-form-control>
                             </nz-form-item>
                         </div>
@@ -167,7 +167,7 @@
                                 </nz-form-label>
                                 <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please select your state!">
                                     <nz-select nzPlaceHolder="Select State" formControlName="state" nzShowSearch nzAllowClear
-                                        (nzFocus)="getStates()">
+                                        (nzFocus)="getStates()" (click)="isDirty= true">
                                         <nz-option *ngFor="let item of states" [nzValue]="item?.id" [nzLabel]="item?.name">
                                         </nz-option>
                                     </nz-select>
@@ -181,7 +181,7 @@
                                 </nz-form-label>
                                 <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your pincode!">
                                     <nz-input-group>
-                                        <input type="text" nz-input formControlName="pincode" placeholder="Enter pincode" />
+                                        <input type="text" nz-input formControlName="pincode" placeholder="Enter pincode" OnlyNumber noSpecialCharacter />
                                     </nz-input-group>
                                 </nz-form-control>
                             </nz-form-item>
@@ -205,7 +205,7 @@
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your name!">
                             <nz-input-group>
                                 <input type="text" nz-input formControlName="account_holder_name"
-                                    placeholder="Enter Acc holder name" />
+                                    placeholder="Enter Acc holder name" noSpecialCharacter avoidNumbers />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -216,7 +216,7 @@
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your bank name!">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="bank_name" placeholder="Enter Bank Name" />
+                                <input type="text" nz-input formControlName="bank_name" placeholder="Enter Bank Name" (change)="isDirty= true" />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -228,7 +228,7 @@
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your A/C number!">
                             <nz-input-group>
                                 <input type="text" nz-input formControlName="ac_number"
-                                    placeholder="Enter A/C number" />
+                                    placeholder="Enter A/C number" (change)="isDirty= true" />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -239,7 +239,7 @@
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please enter your IFSC Code!">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="ifsc_code" placeholder="Enter IFSC Code" />
+                                <input type="text" nz-input formControlName="ifsc_code" placeholder="Enter IFSC Code" noSpecialCharacter />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -250,7 +250,7 @@
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your branch!">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="branch" placeholder="Enter branch name" />
+                                <input type="text" nz-input formControlName="branch" placeholder="Enter branch name" (change)="isDirty= true"/>
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -261,7 +261,7 @@
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please enter UPI ID!">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="upi_id" placeholder="Enter UPI ID" />
+                                <input type="text" nz-input formControlName="upi_id" placeholder="Enter UPI ID" (change)="isDirty= true" />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -279,7 +279,7 @@
                                 <nz-input-group>
                                     <!-- [attr.disabled]="customerForm.get('isAadhar').value == 'false' ? true : false" -->
                                     <input type="text" max="12" min="12" nz-input formControlName="aadhar_no"
-                                        placeholder="Enter aadhar no" />
+                                        placeholder="Enter aadhar no" noSpecialCharacter OnlyNumber />
                                 </nz-input-group>
                             </nz-form-control>
                         </nz-form-item>
@@ -314,7 +314,7 @@
                                         (click)="_currDocumentData = item; isModalVisible = true; modalAction = 'download';"
                                         nz-tooltip nzTooltipTitle="Download Document">
                                         <i nz-icon nzType="download" nzTheme="outline"></i></a>
-                                    <a class="text-primary mr-3"
+                                    <a class="text-primary mr-3" (nzfocus)="isDirty=true"
                                         (click)="_currDocumentData = item;_currDocumentData['customerId']=_currCustomerId ; isModalVisible = true; modalAction = 'upload';"
                                         nz-tooltip nzTooltipTitle="Upload Document">
                                         <i nz-icon nzType="upload" nzTheme="outline"></i></a>

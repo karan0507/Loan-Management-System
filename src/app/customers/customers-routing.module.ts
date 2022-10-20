@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { DirtycheckGuard } from '../shared/services/dirtycheck.guard';
 import { AddEditCustomerComponent } from './add-edit-customer/add-edit-customer.component';
 import { CustomersComponent } from './customers/customers.component';
 import { ViewCustomerComponent } from './view-customer/view-customer.component';
@@ -30,7 +31,7 @@ const routes: Routes = [
     children: [
       {
         path: 'add-customer',
-        component:AddEditCustomerComponent,
+        component:AddEditCustomerComponent, canDeactivate:[DirtycheckGuard],
         data: {
           title:'Add Customer',
           parent:'Customer',
@@ -43,7 +44,7 @@ const routes: Routes = [
       },
       {
         path: 'edit-customer',
-        component:AddEditCustomerComponent,
+        component:AddEditCustomerComponent,canDeactivate:[DirtycheckGuard],
         data: {
           title:'Edit Customer',
           parent:'Customer',
