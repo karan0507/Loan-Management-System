@@ -87,8 +87,8 @@
             </li> -->
             <li >
                 <a (click)="quickViewToggle()">
-                    <nz-avatar *ngIf="profileImage.data.length==0" [nzIcon]="'user'"></nz-avatar>
-                   <div  *ngIf="profileImage.data.length>0" style="width:100%;height:100%;">
+                    <nz-avatar *ngIf="checkImage==false" [nzIcon]="'user'"></nz-avatar>
+                   <div  *ngIf="checkImage==true" style="width:100%;height:100%;">
                     <img [src]="profileImage.data"  style="border-radius: 50%; height: 2.2rem; width: 2.2rem;"/>
                    </div>
                     

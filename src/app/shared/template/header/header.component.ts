@@ -20,31 +20,43 @@ export class HeaderComponent{
     isExpand : boolean;
     userDetails : any
     _apiCallLoader : boolean = false
-
+     checkImage : boolean=false;
     constructor( private themeService: ThemeConstantService, private globalFunction : GlobalServicesService, private http:HttpService, private message: NzMessageService,
         private router : Router, private modal: NzModalService) {}
 
     ngOnInit(): void {
-        // this.globalFunction.globalUserData.subscribe(res => {
-        //     this.userDetails = res?.user_details;
-        //     this.profileImage.data = res?.user_details?.profile_image;
-        // })
-        this.getLocalData();
+        this.globalFunction.globalUserData.subscribe(res => {
+            // this.userDetails = res?.user_details;
+            // this.profileImage.data = res?.user_details?.profile_image;
+            if(res){
+             this.checkImage=true;   
+            let  localstorageData=  JSON.parse(res)?.user_details;
+            // this.profileDetails[0].data = localstorageData?.first_name;
+            this.userDetails=localstorageData;
+            this.profileImage.data= localstorageData?.profile_image;
+            if(this.profileImage?.data?.length==0){
+                this.checkImage=false;
+            }
+
+            }
+        },)
+        // this.getLocalData();
         
         this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);
         this.themeService.isExpandChanges.subscribe(isExpand => this.isExpand = isExpand);
     }
-    getLocalData(){
-        if(localStorage.getItem('kvix_user_data')){
-            let  localstorageData=  JSON.parse(localStorage.getItem('kvix_user_data')).user_details;
-            // this.profileDetails[0].data = localstorageData?.first_name;
-            this.userDetails=localstorageData;
-            this.profileImage.data= localstorageData?.profile_image;
-          }
-    }
-     setImage(){
+    // getLocalData(){
+    //     if(localStorage.getItem('kvix_user_data')){
+    //         let  localstorageData=  JSON.parse(localStorage.getItem('kvix_user_data')).user_details;
+    //         // this.profileDetails[0].data = localstorageData?.first_name;
+    //         this.userDetails=localstorageData;
+    //         this.profileImage.data= localstorageData?.profile_image;
+    //       }
+    // }
+    
+    //  setImage(){
 
-     }
+    //  }
     toggleFold() {
         this.isFolded = !this.isFolded;
         this.themeService.toggleFold(this.isFolded);
