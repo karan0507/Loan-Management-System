@@ -3,12 +3,8 @@
         Pickup</button>
 </div> -->
 <nz-radio-group class="mb-2" [(ngModel)]="selectedIndex" (ngModelChange)="onTabChange($event)">
-    <label nz-radio-button nzValue="All"><span>All</span></label>
-    <label nz-radio-button nzValue="In Transit"><span>In Transit</span></label>
-    <label nz-radio-button nzValue="Pending"><span>Pending</span></label>
-    <label nz-radio-button nzValue="Scheduled"><span>Scheduled</span></label>
-    <label nz-radio-button nzValue="Completed"><span>Completed</span></label>
-    <label nz-radio-button nzValue="Cancelled"><span>Cancelled</span></label>
+    <label nz-radio-button [nzValue]="0"><span>All</span></label>
+    <label nz-radio-button *ngFor="let item of tabSets" [nzValue]="item?.id"><span>{{item?.name}}</span></label>
 </nz-radio-group>
 <section>
     <nz-card>
@@ -27,27 +23,47 @@
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
+            
             <div class="col-xl-8 mb-0 d-flex justify-content-xl-end flex-wrap">
-                <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="date"
+                <nz-range-picker class="mb-2 mr-2" style="min-width: 10rem;" [(ngModel)]="date"
                     [nzDisabledDate]="disabledDate" (ngModelChange)="getDropData()" [nzRanges]="customRanges">
                 </nz-range-picker>
                 <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getDropData()" nzAllowClear -->
                 <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
-                <nz-select [(ngModel)]="currDeliveryAgent" nzAllowClear nzShowSearch style="min-width: 200px;"
-                    class="mr-3" (nzFocus)="getDeliveryPartner()" (ngModelChange)="getDropData()"
+                <nz-select class="mb-2 mr-2" style="min-width: 20rem;" nzAllowClear nzShowSearch
+                    nzPlaceHolder="Filter By Distributor"   [(ngModel)]="currDistributor" 
+                    (nzFocus)="getDistributors()"
+                    (nzOnSearch)="distributorList = global?.getDataForKeyEvent('distributor',$event)" 
+                     (ngModelChange)="getDropData()">
+                    <nz-option *ngFor="let distributor of distributorList; index as i" [nzValue]="distributor?.id"
+                        [nzLabel]="distributor?.firm_name"></nz-option>
+                </nz-select>
+                <nz-select [(ngModel)]="_currPartner" nzAllowClear nzShowSearch style="min-width: 200px;" class="mb-2 mr-2"
+                    (nzFocus)="getDeliveryPartner()" (ngModelChange)="getDropData()"
                     nzPlaceHolder="Select Delivery Partner">
                     <nz-option *ngFor="let item of pickupPartner" [nzValue]="item?.id" [nzLabel]="item?.first_name">
                     </nz-option>
                     <!-- <nz-option nzValue="SP" nzLabel="raj"></nz-option> -->
                 </nz-select>
+                <div class="align-self-center">
+                    <nz-switch [ngModel]="isCalendarView" [nzCheckedChildren]="tableIcon"
+                        [nzUnCheckedChildren]="calIcon"
+                        (ngModelChange)="isCalendarView ? isCalendarView = false : isCalendarView = true"></nz-switch>
+                    <ng-template #calIcon>
+                        <span nz-tooltip nzTooltipTitle="Calendar View" nz-icon nzType="calendar"
+                            nzTheme="outline"></span>
+                    </ng-template>
+                    <ng-template #tableIcon><span nz-tooltip nzTooltipTitle="Table View" nz-icon nzType="table"
+                            nzTheme="outline"></span></ng-template>
+                </div>
             </div>
         </div>
         <div class="totalCount">
             <nz-table #rowSelectionTable [nzData]="dropDataSet" [nzTotal]="total_count" [nzFrontPagination]="false"
                 [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
                 [nzShowTotal]="botTotalCount" (nzQueryParams)="dropDataSet[0] ? getDropData($event) : null"
-                [nzLoading]="api_call_loader['listLoader']">
-                <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
+                [nzLoading]="api_call_loader['listLoader']" [nzScroll]="{ x: '1500px', y: '60vh' }">
+                
                 <thead>
                     <tr>
                         <!-- <th nzWidth="2rem"></th>
@@ -90,7 +106,7 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item [routerLink]="['view-drop']">
+                                        <li nz-menu-item [routerLink]="['view-drop']" [queryParams]="{id:data.id}">
                                             <span class="m-l-5">View</span>
                                         </li>
                                         <li nz-menu-item>

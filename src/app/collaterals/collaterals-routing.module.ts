@@ -107,9 +107,22 @@ const routes: Routes = [
             path: 'view-pickup',
             component: ViewDeliveryComponent,
             data: {
-              title: 'Pickup',
+              title: 'View Pickup',
               parent: 'Collaterals',
               custom_url: 'collaterals',
+              globalCommonData: {
+                hideBranchFilter: false,
+                hidGlobalButton: true,
+              },
+            }
+          },
+          {
+            path: 'edit-pickup',
+            component: SchedulePickupComponent,
+            data: {
+              title: 'Edit Pickup',
+              parent: 'Collaterals',
+              custom_url: 'collaterals/pick-up/schedule-pickup',
               globalCommonData: {
                 hideBranchFilter: false,
                 hidGlobalButton: true,
@@ -151,7 +164,7 @@ const routes: Routes = [
             path: 'view-drop',
             component: ViewDeliveryComponent,
             data: {
-              title: 'Drop',
+              title: 'View Drop',
               parent: 'Collaterals',
               custom_url: 'collaterals',
               globalCommonData: {
@@ -167,6 +180,19 @@ const routes: Routes = [
               title: 'Schedule Drop',
               parent: 'Collaterals',
               custom_url: 'collaterals/drop/schedule-drop',
+              globalCommonData: {
+                hideBranchFilter: true,
+                hidGlobalButton: true,
+              },
+            }
+          },
+          {
+            path: 'edit-drop',
+            component: ScheduleDropComponent,
+            data: {
+              title: 'Edit Drop',
+              parent: 'Collaterals',
+              custom_url: 'collaterals/drop/edit-drop',
               globalCommonData: {
                 hideBranchFilter: true,
                 hidGlobalButton: true,
