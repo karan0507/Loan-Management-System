@@ -97,8 +97,19 @@ export class ViewLendersComponent implements OnInit {
       if (res?.success) {
         this.message.success(res?.message);
         const data = res?.data?.agreement;
-        var url = new Blob([data], { type: 'application/pdf' });
-        FileSaver.saveAs(url, ('agreement' + '.' + 'pdf'));
+
+        let blob = new Blob([data], {
+          type: 'application/pdf' // must match the Accept type
+          // type: 'application/octet-stream' // for excel 
+        });
+        // var link = document.createElement('a');
+        // link.href = window.URL.createObjectURL(blob);
+        // link.download = 'samplePDFFile.pdf';
+        // link.click();
+        // window.URL.revokeObjectURL(link.href);
+
+        // var url = new Blob([data], { type: 'application/pdf' });
+        FileSaver.saveAs(blob, ('agreement' + '.' + 'pdf'));
         // const blob = new Blob([data]);
         // this.fileUrl = this.sanitize.bypassSecurityTrustResourceUrl(window.URL.createObjectURL(blob));
       }
@@ -107,4 +118,5 @@ export class ViewLendersComponent implements OnInit {
       }
     }, err => { })
   }
+  
 }

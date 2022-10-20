@@ -26,9 +26,9 @@ export class AuthorizationPolicyComponent implements OnInit {
   authTableData:any;
   loanAmountForm: any;
   NumOfloanForm: any;
+
   ngOnInit(): void {
    this.getAuthorizationPolicy();
-   
   }
 
   getAuthorizationPolicy(){

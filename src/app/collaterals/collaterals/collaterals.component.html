@@ -48,7 +48,7 @@
             <nz-table #basicTable [nzData]="collatralsList" [nzTotal]="total_count" [nzFrontPagination]="false"
         [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize"
         [nzLoading]="api_call_loader['listLoader']" [nzShowTotal]="botTotalCount"
-        (nzQueryParams)="collatralsList ? getCollatralsList($event) : ''" [nzScroll]="{ x: '1500px', y: '50vh' }">
+        (nzQueryParams)="collatralsList[0] ? getCollatralsList($event) : ''" [nzScroll]="{ x: '1500px', y: '50vh' }">
             <thead>
                 <tr>
                     <th nzWidth="5rem">Sr no.</th>
@@ -121,7 +121,7 @@
 </section>
 
 
-<nz-modal [(nzVisible)]="isVisibleImages" [nzTitle]="title" [nzWidth]="600" [nzFooter]="modalFooter"  (nzOnCancel)="closeModal()"  >
+<nz-modal [(nzVisible)]="isVisibleImages" [nzTitle]="title" [nzBodyStyle]="{height:'70vh', top: '10px'}" [nzWidth]="insideModal ? 1200 : 600" [nzFooter]="modalFooter"  (nzOnCancel)="closeModal()"  >
     <ng-container   *nzModalContent>
       <!-- <div class="d-flex justify-center-around">
           <img [src]="imageArray[0]" class="img-fluid w=100 h=50" alt="" [nzLoading]="api_call_loader['button']">
@@ -140,8 +140,8 @@
        <div *ngIf="imageArray.length>0"> 
        
 
-        <div class="landscape">
-       <img [src]="expandedImage.length>0 ? expandedImage : blockImage"  alt="" srcset="">
+        <div class="landscape w-100">
+       <img [src]="expandedImage.length>0 ? expandedImage : blockImage" class="w-100"  alt="" srcset="">
        </div>
        <br>
        <br> 

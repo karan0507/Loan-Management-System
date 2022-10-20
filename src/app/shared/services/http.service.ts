@@ -424,8 +424,8 @@ export class HttpService {
   public getEscrowStatementList(data){
     return this.http.get(this.url+'esrow-statement/list',data);
   }
-  public getTransactionList(data){
-    return this.http.post(this.url + 'internal-admin/admin-global-transactions-list/', data);
+  public getTransactionList(data,form?){
+    return this.http.post(this.url + 'internal-admin/admin-global-transactions-list/',form, {params:data});
   }
 
   public getTransactionDetails(data){

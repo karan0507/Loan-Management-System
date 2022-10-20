@@ -31,7 +31,7 @@ export class TransactionComponent implements OnInit {
     'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
     // d.setMonth(d.getMonth() - 3);
   };
-  tableData = []
+  tableData: any = []
   total_count: any;
   api_loader = {
     'listLoader': false
@@ -68,42 +68,43 @@ export class TransactionComponent implements OnInit {
 
   getTransactionList(tableFilter?) {
     this.api_loader['listLoader'] = true;
-    var data = new FormData();
+    var data = {}
+    var form = new FormData()
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
-      data.append('page', this.page)
-      data.append('limit', this.globalPageSize)
+      data['page'] = this.page
+      data['limit']= this.globalPageSize
     }
     else {
-      data.append('page', this.page)
-      data.append('limit', this.globalPageSize)
+      data['page'] = this.page
+      data['limit']= this.globalPageSize
     }
     if (this.dateFilterValues?.length > 0) {
-      data.append('from_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
-      data.append('to_date', moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
+      form.append('from_date',moment(this.dateFilterValues[0]).format("YYYY-MM-DD")) 
+      form.append('to_date',moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
     }
     if(this.currTransactionType){
-      data.append('txn_type',this.currTransactionType)
+      form.append('txn_type',this.currTransactionType)
     }
     if (this.searchValue) {
       this.page = 1;
-      data.append('page', this.page)
-      data.append('search_param', this.searchValue)
+      data['page']= this.page
+      form.append('search_param',this.searchValue)
     }
-    // data.append('txn_type', "Disbursement")
+    // data['txn_type' "Disbursement")
     if (this.selectedIndex) {
-      data.append('txn_entry_type', (this.selectedIndex == 1 || this.selectedIndex == 3) ? "CREDIT" : "DEBIT");
-      // data.append('txn_entry_type',this.selectedIndex == 1 ? "CREDIT" : "DEBIT")
+      form.append('txn_entry_type',(this.selectedIndex == 1 || this.selectedIndex == 3) ? "CREDIT" : "DEBIT");
+      // data['txn_entry_type'this.selectedIndex == 1 ? "CREDIT" : "DEBIT")
     }
     if (this.currPayStatus) {
-      data.append('payment_status', this.currPayStatus)
+      form.append('payment_status', this.currPayStatus)
     } else if (this.selectedIndex >= 3) {
-      data.append('payment_status', "IN PROGRESS")
+      form.append('payment_status',"IN PROGRESS")
     }
 
 
-    this.http.getTransactionList(data).subscribe((res: any) => {
+    this.http.getTransactionList(data, form).subscribe((res: any) => {
       if (res?.success) {
         this.tableData = res?.data
         this.total_count = res?.total_count;

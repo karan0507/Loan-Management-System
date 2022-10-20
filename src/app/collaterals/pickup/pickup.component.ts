@@ -33,6 +33,8 @@ export class PickupComponent implements OnInit {
   pickupDataset: any = []
   date: any
   currentCustomerData: any;
+  currDistributor : any;
+  distributorList:any = [];
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
     differenceInCalendarDays(current, new Date()) > 0;
@@ -55,7 +57,7 @@ export class PickupComponent implements OnInit {
   page: any = 1
   globalPageSize: any = '30'
   currDeliveryAgent: any;
-
+  tabSets : any = []
   // Checked:
   checked: boolean = false;
   indeterminate: boolean = false;
@@ -64,10 +66,12 @@ export class PickupComponent implements OnInit {
   viewDate = new Date()
   events: any
   isCalendarView: boolean = false;
-  constructor(private router: Router, private acroute: ActivatedRoute, private globalService: GlobalServicesService, private _http: HttpService,
+  constructor(private router: Router, private acroute: ActivatedRoute, public globalService: GlobalServicesService, private _http: HttpService,
     private message: NzMessageService) { }
 
   ngOnInit(): void {
+   this.getTabSets();
+   
     this.acroute.queryParams.subscribe((res: any) => {
       if (res['tabSection']) {
         this.selectedIndex = Number(res['tabSection'])
@@ -78,9 +82,14 @@ export class PickupComponent implements OnInit {
     this.getPickupData()
   }
 
+  getTabSets(){
+    let data = { status: 'for_delivery' }
+    this._http.getStatusForActions(data).subscribe((res:any)=>{
+      this.tabSets = res?.data;
+    })
+  }
 
   getDeliveryPartner() {
-
     let data = {}
     data['page'] = 1;
     data['limit'] = 30;
@@ -95,6 +104,9 @@ export class PickupComponent implements OnInit {
     let data = {}
     if (this.currDeliveryAgent) {
       data['filter_by_branch'] = this.currDeliveryAgent
+    }
+    if(this.selectedIndex){
+    data['stakeholder_status'] = this.selectedIndex
     }
     if (this.searchValue) {
       this.page = 1;
@@ -118,6 +130,9 @@ export class PickupComponent implements OnInit {
     if(this._currPartner){
       data['delivery_agent'] = this._currPartner
     }
+    if(this.currDistributor){
+      data['distributor_firm'] = this.currDistributor
+    }
     this._http.getDeliveryListPickDrop(data).subscribe((res: any) => {
       if (res?.success) {
         this.pickupDataset = res?.data
@@ -127,12 +142,15 @@ export class PickupComponent implements OnInit {
         this.message.error(res?.message)
         this.api_call_loader['listLoader'] = false
       }
+    }, error=>{
+      this.api_call_loader['listLoader'] = false;
     })
   }
 
   resetFilters() {
     this.searchValue = null;
     this._currPartner = null;
+    this.currDistributor = null
     this.date = null;
     this.getPickupData()
   }
@@ -196,7 +214,19 @@ export class PickupComponent implements OnInit {
   onTabChange(tab) {
     this.selectedIndex = tab
     this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.selectedIndex } });
+    this.getPickupData()
   }
-
+  getDistributors(){
+    let data = {}
+     data['page'] = 1;
+     data['limit'] = 30
+    this._http.getDistributorsList(data).subscribe((res: any) => {
+      if(res?.success){
+        this.distributorList = res?.data?.results
+      }else{
+        this.message.error(res?.message)
+      }  
+})
+  }
 }
 

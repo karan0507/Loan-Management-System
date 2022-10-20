@@ -44,8 +44,7 @@
             <nz-table #basicTable [nzData]="tableData" [nzTotal]="total_count" [nzFrontPagination]="false"
                 [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
                 [nzScroll]="{ x: '1000px', y: '50vh' }" [nzShowTotal]="botTotalCount"
-                [nzLoading]="api_loader['listLoader']"
-                (nzQueryParams)="tableData[0] ? getCashRemittanceList($event) : null">
+                (nzQueryParams)="tableData[0] ? getCashRemittanceList($event) : null"  [nzLoading]="api_loader['listLoader']">
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
