@@ -403,8 +403,8 @@ export class HttpService {
   // }
 
   // disbursement 
-  public getDisbursementList(data): Observable<any>{
-    return this.http.post(this.url+'internal-admin/admin-disbursement-list/',data);
+  public getDisbursementList(formData?,data?): Observable<any>{
+    return this.http.post(this.url+'internal-admin/admin-disbursement-list/',formData, {params:data});
   }
   public approveLoanRequest(data): Observable<any>{
     return this.http.post(this.url+'internal-admin/admin-disbursement-approve/',data);
@@ -425,12 +425,12 @@ export class HttpService {
       return this.http.post(this.url + 'internal-admin/admin-transaction-detail/', data)
   }
 
-  public getlmsCalculationList(data){
-    return this.http.post(this.url+'internal-admin/admin-calculation-list/',data);
+  public getlmsCalculationList(formData?,data?){
+    return this.http.post(this.url+'internal-admin/admin-calculation-list/',formData, {params:data});
   }
   
-  public getCashRemittanceList(data){
-    return this.http.post(this.url+'internal-admin/admin-remittance-list/',data);
+  public getCashRemittanceList(formData?,data?){
+    return this.http.post(this.url+'internal-admin/admin-remittance-list/',formData, {params:data});
   }
   public getViewCashRemittanceList(data){
    return this.http.post(this.url+"internal-admin/admin-remittance-detail/",data);

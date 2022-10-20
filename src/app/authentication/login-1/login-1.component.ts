@@ -187,4 +187,7 @@ export class Login1Component {
       onInputChange(event) {
             this.otpBoxValue = event
       }
+      openPrivacyPolicy(){
+            window.open("/privacy-policy");
+      }
 }    

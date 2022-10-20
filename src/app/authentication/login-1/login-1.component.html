@@ -63,7 +63,7 @@
                                     <button nz-button class="w-100 mb-5 mt-3 border-0"
                                         [nzLoading]="api_calling_loader" [nzType]="'primary'">Login</button>
                                     <div class="d-flex align-items-center justify-content-between">
-                                        <a class="font-size-13 text-dark text-primary" routerLink="/privacy-policy">Privacy policy</a>
+                                        <a class="font-size-13 text-dark text-primary" (click)="openPrivacyPolicy()">Privacy policy</a>
                                     </div>
                                 </div>
                             </form>

@@ -51,35 +51,36 @@ api_loader={
 
   getRepaymentsList(tableFilter?) {
     this.api_loader['listLoader'] = true;
-    var data = new FormData();
+    var formData = new FormData();
+    let data={};
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
-      data.append('page', this.page)
-      data.append('limit', this.globalPageSize)
+      data['page']=this.page;
+      data['limit']=this.globalPageSize;
     }
     else {
-      data.append('page', this.page)
-      data.append('limit', this.globalPageSize)
+      data['page']=this.page;
+      data['limit']=this.globalPageSize;
     }
     if (this.dateFilterValues?.length > 0) {
-      data.append('from_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
-      data.append('to_date', moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
+     formData.append('from_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
+     formData.append('to_date', moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
     }
    
     if (this.searchValue) {
       this.page = 1;
-      data.append('page', this.page)
-      data.append('search_param', this.searchValue)
+      data['page']=this.page;
+     formData.append('search_param', this.searchValue)
     }
   
     if (this.currPayStatus) {
-      data.append('payment_status', this.currPayStatus)
+     formData.append('payment_status', this.currPayStatus)
     } 
-    data.append('txn_type',"Repayment")
-    this.http.getTransactionList(data).subscribe((res: any) => {
+   formData.append('txn_type',"Repayment")
+    this.http.getTransactionList (data,formData).subscribe((res: any) => {
       if (res?.success) {
-        this.tableData = res?.data
+        this.tableData = res?.data;
         this.total_count = res?.total_count;
         this.api_loader['listLoader'] = false;
         // console.log(this.tableData);
