@@ -308,17 +308,17 @@ export class HttpService {
   public editLMSLoan() {
     return this.http.get(this.url + '')
   }
-  public viewLMSLoanTransaction() {
-    return this.http.get(this.url + 'loan/fetch-loan-dashboard-transactions-list/33')
+  public viewLMSLoanTransaction(id): Observable<any> {
+    return this.http.get(this.url + 'loan/fetch-loan-dashboard-transactions-list/'+ id)
   }
-  public viewLMSLoanCollaterals() {
-    return this.http.get(this.url + 'loan/fetch-loan-dashboard-collaterals-list/33')
+  public viewLMSLoanCollaterals(id): Observable<any> {
+    return this.http.get(this.url + 'loan/fetch-loan-dashboard-collaterals-list/'+ id)
   }
-  public viewLMSLoanPackages() {
-    return this.http.get(this.url + 'loan/fetch-loan-dashboard-packages-list/33')
+  public viewLMSLoanPackages(id): Observable<any> {
+    return this.http.get(this.url + 'loan/fetch-loan-dashboard-packages-list/'+ id)
   }
-  public makeLoanActiveInactive() {
-    return this.http.get(this.url + '')
+  public changeLoanStatus(id, statusId): Observable<any> {
+    return this.http.get(this.url + `loan/loan-admin-activate-deactivate/${id}?status_id=${statusId}`)
   }
   public approveRejectLoan() {
     return this.http.get(this.url + '')
@@ -486,7 +486,14 @@ export class HttpService {
     return this.http.post(this.url + 'barcode/update-barcode-status/',  formData)
   }
 
+  //Report
+  public getReportList(data):Observable<any>{
+    return this.http.post(this.url + '', data);
+  }
+
 }
+
+
 
 function merge<T>(arg0: any, arg1: any, arg2: any) {
   throw new Error('Function not implemented.');

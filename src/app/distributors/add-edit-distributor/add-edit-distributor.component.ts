@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { NzUploadFile } from 'ng-zorro-antd/upload';
+import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
 import { HttpService } from 'src/app/shared/services/http.service';
 
 @Component({
@@ -10,7 +11,7 @@ import { HttpService } from 'src/app/shared/services/http.service';
   templateUrl: './add-edit-distributor.component.html',
   styleUrls: ['./add-edit-distributor.component.css']
 })
-export class AddEditDistributorComponent implements OnInit {
+export class AddEditDistributorComponent implements OnInit, ComponentCanDeactivate {
 
   // canDeactivate(): boolean;
 
@@ -35,7 +36,7 @@ export class AddEditDistributorComponent implements OnInit {
   _currentFile3: any
   _currentFileName
   _currentFileName2
-
+  isDirty
   distributorForm: FormGroup
   firmType: []
   loadBtn: boolean = false;
@@ -51,6 +52,10 @@ export class AddEditDistributorComponent implements OnInit {
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
     private ac_route: ActivatedRoute) { }
 
+    canDeactivate(): boolean{
+      return !this.isDirty
+    };
+    
   ngOnInit(): void {
 
     this.ac_route.queryParams.subscribe((res: any) => {
@@ -102,6 +107,7 @@ export class AddEditDistributorComponent implements OnInit {
   submitDistributorDetails(value) {
     console.log(this.distributorForm.value.firm_name);
     this.loadBtn = true;
+    this.isDirty= false;
     let data = new FormData();
 
     if (this.isEdit) {

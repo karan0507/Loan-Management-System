@@ -4,17 +4,19 @@ import { Data, Router } from '@angular/router';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import * as moment from 'moment';
+import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
 
 @Component({
   selector: 'app-schedule-drop',
   templateUrl: './schedule-drop.component.html',
   styleUrls: ['./schedule-drop.component.css']
 })
-export class ScheduleDropComponent implements OnInit {
+export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
   scheduclePickUpForm: FormGroup
   scheduleList: any[] = [];
   deliveryAgentList : any = []
   distributorFilter: any;
+  isDirty =false;
   branchList: any = [];
   diburseList: any = []
   distributorList: any[] = [
@@ -34,6 +36,10 @@ export class ScheduleDropComponent implements OnInit {
   listOfCurrentPageData: readonly Data[] = [];
   setOfCheckedId = new Set<number>();
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router:Router) { }
+
+  canDeactivate(): boolean{
+    return !this.isDirty
+  };
 
   ngOnInit(): void {
     this.scheduclePickUpForm = this.fb.group({
