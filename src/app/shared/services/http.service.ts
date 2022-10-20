@@ -298,6 +298,7 @@ export class HttpService {
     return this.http.put(this.url + 'loan/master-loan-scheme-admin-activate-deactivate/' + id, {})
   }
 
+  // LMS -> Loans 
   public getLMSLoansList(data) {
     return this.http.get(this.url + 'loan/loan-admin-get-list/', { params: data })
   }
@@ -307,8 +308,14 @@ export class HttpService {
   public editLMSLoan() {
     return this.http.get(this.url + '')
   }
-  public viewLMSLoan() {
-    return this.http.get(this.url + '')
+  public viewLMSLoanTransaction() {
+    return this.http.get(this.url + 'loan/fetch-loan-dashboard-transactions-list/33')
+  }
+  public viewLMSLoanCollaterals() {
+    return this.http.get(this.url + 'loan/fetch-loan-dashboard-collaterals-list/33')
+  }
+  public viewLMSLoanPackages() {
+    return this.http.get(this.url + 'loan/fetch-loan-dashboard-packages-list/33')
   }
   public makeLoanActiveInactive() {
     return this.http.get(this.url + '')

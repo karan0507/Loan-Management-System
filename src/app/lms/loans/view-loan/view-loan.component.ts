@@ -34,7 +34,7 @@ export class ViewLoanComponent implements OnInit {
   cyan = this.themeColors.cyan;
   cyanLight = this.themeColors.cyanLight;
   gold = this.themeColors.gold;
-  purple = this.themeColors.purple;
+  purple = this.themeColors.purple; 
   purpleLight = this.themeColors.purpleLight;
   red = this.themeColors.red;
   pink = this.themeColors.pink
