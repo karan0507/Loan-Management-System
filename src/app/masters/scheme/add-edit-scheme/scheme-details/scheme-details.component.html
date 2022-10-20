@@ -9,7 +9,7 @@
             <nz-form-item class="col-lg-6">
               <nz-form-label [nzSpan]="9" nzRequired class="text-left">Minimum Amount (₹)</nz-form-label>
               <nz-form-control [nzSpan]="14"  [nzErrorTip]="minAmountErrorTpl">
-                <input nz-input formControlName="minAmount" (change)="isDirty = true"/>
+                <input nz-input formControlName="minAmount" (change)="isDirty = true" allowDecimal/>
                 <ng-template #minAmountErrorTpl let-control>
                   <ng-container *ngIf="control.hasError('required')">Please input Minimum Amount (₹)!</ng-container>
                 </ng-template>
@@ -19,7 +19,7 @@
             <nz-form-item class="col-lg-6">
               <nz-form-label [nzSpan]="9" nzRequired class="text-left">Maximum Amount (₹)</nz-form-label>
               <nz-form-control [nzSpan]="14"  [nzErrorTip]="maxAmountErrorTpl">
-                <input nz-input formControlName="maxAmount" (change)="isDirty = true" />
+                <input nz-input formControlName="maxAmount" (change)="isDirty = true" allowDecimal/>
                 <ng-template #maxAmountErrorTpl let-control>
                   <ng-container *ngIf="control.hasError('required')">Please input Maximum Amount (₹)!</ng-container>
                 </ng-template>
@@ -28,7 +28,7 @@
             <nz-form-item class="col-lg-6">
               <nz-form-label [nzSpan]="9" nzRequired class="text-left">Tenor (Days)</nz-form-label>
               <nz-form-control [nzSpan]="14"  [nzErrorTip]="TenorErrorTpl">
-                <input nz-input formControlName="tenor" (change)="isDirty = true"/>
+                <input nz-input formControlName="tenor" (change)="isDirty = true" OnlyNumber noSpecialCharacter/>
                 <ng-template #TenoreErrorTpl let-control>
                   <ng-container *ngIf="control.hasError('required')">Please input Tenor!</ng-container>
                 </ng-template>
@@ -52,7 +52,7 @@
             <nz-form-item class="col-lg-6">
               <nz-form-label [nzSpan]="9" nzRequired class="text-left">Rate of Interest (%)</nz-form-label>
               <nz-form-control [nzSpan]="14"  [nzErrorTip]="roiErrorTpl">
-                <input nz-input formControlName="roi" (change)="isDirty = true"/>
+                <input nz-input formControlName="roi" (change)="isDirty = true" allowDecimal/>
                 <ng-template #roiErrorTpl let-control>
                   <ng-container *ngIf="control.hasError('required')">Please input your Rate of Interest!</ng-container>
                 </ng-template>
@@ -62,7 +62,7 @@
             <nz-form-item class="col-lg-6">
               <nz-form-label [nzSpan]="9" nzRequired class="text-left">Processing Fees (%)</nz-form-label>
               <nz-form-control [nzSpan]="14"  [nzErrorTip]="ProcessingFeesErrorTpl">
-                <input nz-input formControlName="processingFees" (change)="isDirty = true" />
+                <input nz-input formControlName="processingFees" (change)="isDirty = true" allowDecimal/>
                 <ng-template #ProcessingFeesErrorTpl let-control>
                   <ng-container *ngIf="control.hasError('required')">Please input Processing Fees!</ng-container>
                 </ng-template>
@@ -71,7 +71,7 @@
             <nz-form-item class="col-lg-6">
               <nz-form-label [nzSpan]="9" nzRequired class="text-left">Valuation Fees (%)</nz-form-label>
               <nz-form-control [nzSpan]="14"  [nzErrorTip]="ValuationFeesErrorTpl">
-                <input nz-input formControlName="valuationFees" (change)="isDirty = true"/>
+                <input nz-input formControlName="valuationFees" (change)="isDirty = true" allowDecimal/>
                 <ng-template #ValuationFeesErrorTpl let-control>
                   <ng-container *ngIf="control.hasError('required')">Please input your Valuation Fees!</ng-container>
                 </ng-template>
@@ -81,7 +81,7 @@
             <nz-form-item class="col-lg-6">
               <nz-form-label [nzSpan]="9" nzRequired class="text-left">Penal Interest (%)</nz-form-label>
               <nz-form-control [nzSpan]="14"  [nzErrorTip]="PenalInterestschemeNameErrorTpl">
-                <input nz-input formControlName="panelInterest" (change)="isDirty = true" />
+                <input nz-input formControlName="panelInterest" (change)="isDirty = true" allowDecimal/>
                 <ng-template #PenalInterestschemeNameErrorTpl let-control>
                   <ng-container *ngIf="control.hasError('required')">Please input Penal Interest!</ng-container>
                 </ng-template>
@@ -92,7 +92,7 @@
             <nz-form-item class="col-lg-6">
                 <nz-form-label [nzSpan]="9" nzRequired class="text-left">Valuation Fees (%)</nz-form-label>
                 <nz-form-control [nzSpan]="14"  [nzErrorTip]="JwellerValuationFeesErrorTpl">
-                  <input nz-input formControlName="jewellerValuationFees" (change)="isDirty = true"/>
+                  <input nz-input formControlName="jewellerValuationFees" (change)="isDirty = true" allowDecimal/>
                   <ng-template #JwellerValuationFeesErrorTpl let-control>
                     <ng-container *ngIf="control.hasError('required')">Please input your Valuation Fees!</ng-container>
                   </ng-template>
@@ -102,7 +102,7 @@
               <nz-form-item class="col-lg-6">
                 <nz-form-label [nzSpan]="9" nzRequired class="text-left">Interest (%)</nz-form-label>
                 <nz-form-control [nzSpan]="14"  [nzErrorTip]="InterestErrorTpl">
-                  <input nz-input formControlName="interest" (change)="isDirty = true" />
+                  <input nz-input formControlName="interest" (change)="isDirty = true" allowDecimal/>
                   <ng-template #InterestErrorTpl let-control>
                     <ng-container *ngIf="control.hasError('required')">Please input Interest!</ng-container>
                   </ng-template>

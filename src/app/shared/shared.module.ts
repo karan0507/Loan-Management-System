@@ -18,6 +18,8 @@ import { AllowOnlyNumberDirective } from './directives/allow-only-number.directi
 import { AvoidNumbersDirective } from './directives/avoid-numbers.directive';
 import { SpecialCharacterDirective } from './directives/special-character.directive';
 // import { ConfirmDialogComponent } from './components/check-guard-modal/confirm-dialog/confirm-dialog.component';
+import { AllowDecimalDirective } from './directives/allow-only-number-decimal.directive';
+
 
 @NgModule({
     exports: [
@@ -32,7 +34,9 @@ import { SpecialCharacterDirective } from './directives/special-character.direct
         FilterPipe,
         AllowOnlyNumberDirective,
         AvoidNumbersDirective,
-        SpecialCharacterDirective
+        SpecialCharacterDirective,
+        AllowDecimalDirective
+        
     ],
     imports: [
         RouterModule,
@@ -52,7 +56,8 @@ import { SpecialCharacterDirective } from './directives/special-character.direct
         FilterPipe,
         AllowOnlyNumberDirective,
         AvoidNumbersDirective,
-        SpecialCharacterDirective
+        SpecialCharacterDirective,
+        AllowDecimalDirective
         // ConfirmDialogComponent
     ],
     providers: [

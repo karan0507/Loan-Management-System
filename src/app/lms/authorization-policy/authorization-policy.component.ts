@@ -59,13 +59,13 @@ export class AuthorizationPolicyComponent implements OnInit {
     if(formValue==0){
       this.loanAmountForm = this.formBuilder.group({
         currentLoanAmount: [this.currentamount],
-        newLoanAmount: [null, [Validators.required, Validators.pattern("^[0-9]*$")]],
+        newLoanAmount: [null, [Validators.required, Validators.pattern("^[0-9.]*$")]],
       });
     }
     else{
       this.NumOfloanForm = this.formBuilder.group({
         currentNumOFLoan: [this.currentamount],
-        newNumOFLoan: ['', [Validators.required, Validators.pattern("^[0-9]*$")]],
+        newNumOFLoan: ['', [Validators.required, Validators.pattern("^[0-9.]*$")]],
       });
     }
   }

@@ -49,20 +49,17 @@ export class UpdateLineComponent implements OnInit {
       this.addLine.emit();
       this.updateLineForm.reset();
       this.message.success(res?.message);
-      this.rupeesValue="";
     }
       else{
         this.message.error(res?.message);
         this.api_call_loader['line']=false;
         this.isOkLoading=false;
-        this.rupeesValue="";
       }
   }, err=> this.isOkLoading = false)
     
 }
   
   handlecancel(){
-    this.rupeesValue="";
     this.updateLineForm.reset();
     this.value='';
     let data ={
@@ -87,35 +84,13 @@ export class UpdateLineComponent implements OnInit {
 
   
   
-  rupeesValue='';
+  
   value ='';
 
-  @ViewChild ('inputElement', { static: false }) inputElement?: ElementRef;
-  onChange(value: string): void {
-    console.log(value);
-    if(value==null){
-      this.rupeesValue='';
-    }
-    else if(value.length<1 || value.length==3){
-      this.rupeesValue='';
-    }
-    this.updateValue(value);
-  }
-  onBlur(): void {
-    if (this.value.charAt(this.value.length - 1) === '.' || this.value === '-') {
-      this.updateValue(this.value.slice(0, -1));
-    }
-  }
-  updateValue(value: string): void {
-    const reg = /^-?(0|[1-9][0-9]*)(\.[0-9]*)?$/;
-    if ((!isNaN(+value) && reg.test(value)) || value === '' || value === '-') {
-      this.value = value;
-    }
-    this.inputElement!.nativeElement.value = this.value;
-    this.rupeesValue=this.value;
-    
-    
-  }
+  
+  
+  
+  
 
   endValue: Date | null = null;
 
