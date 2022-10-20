@@ -262,6 +262,15 @@ export const ROUTES: SideNavInterface[] = [
                 iconTheme: 'outline',
                 icon: '',
                 submenu: []
+            },
+            {
+                path: 'collaterals/drop-request',
+                permission: '',
+                title: 'Drop Request',
+                iconType: 'nzIcon',
+                iconTheme: 'outline',
+                icon: '',
+                submenu: []
             },]
     },
     // {

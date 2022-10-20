@@ -4,7 +4,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Branch Name</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="branchNameErrorTpl">
-        <input nz-input formControlName="branchName" (change)="isDirty = true"/>
+        <input nz-input noSpecialCharacter avoidNumbers formControlName="branchName" (change)="isDirty = true"/>
         <ng-template #branchNameErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your Branch Name!</ng-container>
         </ng-template>
@@ -34,7 +34,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">City</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="cityErrorTpl">
-        <input nz-input formControlName="city" (change)="isDirty = true" />
+        <input nz-input noSpecialCharacter avoidNumbers formControlName="city" (change)="isDirty = true" />
         <ng-template #cityErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your City!</ng-container>
         </ng-template>
@@ -56,9 +56,9 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Pin Code</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="pinCodeErrorTpl">
-        <input nz-input formControlName="pinCode" (change)="isDirty = true" />
+        <input nz-input OnlyNumber formControlName="pinCode" (change)="isDirty = true" />
         <ng-template #pinCodeErrorTpl let-control>
-          <ng-container *ngIf="control.hasError('required')">Please input your Pin Code!</ng-container>
+          <ng-container *ngIf="control.hasError('required')|| control.hasError('pattern')">Please input your Pin Code!</ng-container>
         </ng-template>
       </nz-form-control>
     </nz-form-item>
@@ -66,9 +66,9 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Contact no</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="mobileNumErrorTpl">
-        <input nz-input formControlName="contactNum" (change)="isDirty = true" />
+        <input nz-input OnlyNumber formControlName="contactNum" (change)="isDirty = true" />
         <ng-template #mobileNumErrorTpl let-control>
-          <ng-container *ngIf="control.hasError('required')">Please input your Contact no!</ng-container>
+          <ng-container *ngIf="control.hasError('required')|| control.hasError('pattern')">Please input your Contact no!</ng-container>
         </ng-template>
       </nz-form-control>
     </nz-form-item>

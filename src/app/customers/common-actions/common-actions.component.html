@@ -14,7 +14,10 @@
                 <!-- <h6> {{ _currDocumentData?.document_master_name }}</h6> -->
 
                 <div *ngIf="currentDocumentType == 1">
-                    <embed [src]="src1" class="w-100 h-100">
+                    <ng-container style="height: 100%;">
+                        <embed [src]="src1" class="w-100 h-100">
+                    </ng-container>
+                    
                 </div>
                 <div *ngIf="currentDocumentType == 2">
                     <embed [src]="src2" class="w-100 h-100">

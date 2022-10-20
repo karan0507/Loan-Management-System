@@ -11,6 +11,7 @@ import { AddEditAuthUserComponent } from './add-edit-auth-user/add-edit-auth-use
 import { ViewDistributorComponent } from './view-distributor/view-distributor.component';
 import { NgChartjsModule } from 'ng-chartjs';
 import { CommonActionsComponent } from './common-actions/common-actions.component';
+import { SharedModule } from '../shared/shared.module';
 
 
 @NgModule({
@@ -21,7 +22,8 @@ import { CommonActionsComponent } from './common-actions/common-actions.componen
     FormsModule,
     ReactiveFormsModule,
     DemoNgZorroAntdModule,
-    NgChartjsModule
+    NgChartjsModule,
+    SharedModule
   ]
 })
 export class DistributorsModule { }

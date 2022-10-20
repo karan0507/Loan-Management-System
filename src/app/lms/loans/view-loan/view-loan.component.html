@@ -470,46 +470,34 @@
                         <li nz-menu-item routerLink="/lms/loans/loan-approval"
                         [queryParams]="{id : details?.id}"
                         >View Agreement</li>
+                        <li nz-menu-item (click)="isModalOpen=true">Change Status</li>
                     </ul>
                 </nz-dropdown-menu>
         </div>
 
-    </ng-template>
+    </ng-template> 
 </nz-card>
 
 
 <section>
-    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="null"
-        [nzClosable]="isDeleteUser ? false : true " (nzOnCancel)="handleCancel()" [nzFooter]="null">
+    <nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="'Change Status of Loan'" [nzContent]="modalContent" [nzFooter]="modalFooter"
+    [nzClosable]="true" [nzWidth]="600" (nzOnCancel)=" this.isModalOpen = false">
+    <ng-template #modalContent>
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="9" class=" text-left">Select Status</nz-form-label>
+                    <nz-form-control [nzSpan]="14">
+                        <nz-select name="value" class="mb-xl-0 mb-2" [(ngModel)]="loanStatus" style="min-width: 10rem;"  (nzFocus)="global.getStatus('for_lms')" nzPlaceHolder="Choose status" nzAllowClear>
+                            <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
+                            </nz-option>
+                        </nz-select>
+                      </nz-form-control>
+                </nz-form-item>
+    </ng-template>       
 
-        <section *ngIf="isInActiveUser">
-            <div class="d-flex flex-column justify-content-center">
-                <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-                <h3 class="text-center my-3">This action will deactivate this account</h3>
-                <p class="text-center">If required, you can activate this account after 15 days</p>
-                <h6 class="text-center my-3">Are you sure?</h6>
-                <div class="d-flex justify-content-center">
-                    <button nz-button class="text-black border-dark" (click)="handleCancel()" nzType="default"
-                        nzGhost>Cancel</button>
-                    <button nz-button nzType="primary" class="ml-3  text-white border-0">Ok</button>
-
-                </div>
-            </div>
-        </section>
-        <section *ngIf="isDeleteUser">
-            <div class="d-flex flex-column justify-content-center">
-                <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-                <h3 class="text-center my-3">You are about to delete Distributor details
-                    with UID as DIS-00001</h3>
-                <p class="text-center">This action will delete the details permanently.
-                    Are You Sure? </p>
-                <div class="d-flex justify-content-center">
-                    <button nz-button class="text-black border-dark" (click)="handleCancel()" nzType="default"
-                        nzGhost>Cancel</button>
-                    <button nz-button nzType="primary" class="ml-3  text-white border-0">Ok</button>
-
-                </div>
-            </div>
-        </section>
+            <ng-template #modalFooter>
+                <button nz-button nzType="default" (click)="this.isModalOpen = false">Cancel</button>
+                <button nz-button [disabled]="!loanStatus" nzType="primary" (click)="onStatusChange()" 
+                    [nzLoading]="this.api_call_loader['button']">Save</button>
+            </ng-template>
     </nz-modal>
 </section>

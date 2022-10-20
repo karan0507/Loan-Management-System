@@ -1,5 +1,7 @@
+import { DropCollateralComponent } from './drop-collateral/drop-collateral.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { DirtycheckGuard } from '../shared/services/dirtycheck.guard';
 import { CheckinComponent } from './checkin/checkin.component';
 import { CollateralsComponent } from './collaterals/collaterals.component';
 import { DropComponent } from './drop/drop.component';
@@ -79,10 +81,21 @@ const routes: Routes = [
           parent: 'Collaterals',
           custom_url: 'collaterals',
           globalCommonData: {
-            hideBranchFilter: false,
-            hidGlobalButton: false,
-            btn_name: '+ Schedule Drop',
-            btn_url: '/collaterals/drop/schedule-drop'
+            hideBranchFilter: true,
+            hidGlobalButton: true,
+          },
+        }
+      },
+      {
+        path: 'drop-request',
+        component: DropCollateralComponent,
+        data: {
+          title: 'Drop Request',
+          parent: 'Collaterals',
+          custom_url: 'collaterals/drop-request',
+          globalCommonData: {
+            hideBranchFilter: true,
+            hidGlobalButton: true,
           },
         }
       }
@@ -107,7 +120,7 @@ const routes: Routes = [
             path: 'view-pickup',
             component: ViewDeliveryComponent,
             data: {
-              title: 'Pickup',
+              title: 'View Pickup',
               parent: 'Collaterals',
               custom_url: 'collaterals',
               globalCommonData: {
@@ -117,8 +130,21 @@ const routes: Routes = [
             }
           },
           {
-            path: 'schedule-pickup',
+            path: 'edit-pickup',
             component: SchedulePickupComponent,
+            data: {
+              title: 'Edit Pickup',
+              parent: 'Collaterals',
+              custom_url: 'collaterals/pick-up/schedule-pickup',
+              globalCommonData: {
+                hideBranchFilter: false,
+                hidGlobalButton: true,
+              },
+            }
+          },
+          {
+            path: 'schedule-pickup',
+            component: SchedulePickupComponent, canDeactivate:[DirtycheckGuard],
             data: {
               title: 'Schedule Pickup',
               parent: 'Collaterals',
@@ -151,7 +177,7 @@ const routes: Routes = [
             path: 'view-drop',
             component: ViewDeliveryComponent,
             data: {
-              title: 'Drop',
+              title: 'View Drop',
               parent: 'Collaterals',
               custom_url: 'collaterals',
               globalCommonData: {
@@ -162,11 +188,24 @@ const routes: Routes = [
           },
           {
             path: 'schedule-drop',
-            component: ScheduleDropComponent,
+            component: ScheduleDropComponent, canDeactivate:[DirtycheckGuard],
             data: {
               title: 'Schedule Drop',
               parent: 'Collaterals',
               custom_url: 'collaterals/drop/schedule-drop',
+              globalCommonData: {
+                hideBranchFilter: true,
+                hidGlobalButton: true,
+              },
+            }
+          },
+          {
+            path: 'edit-drop',
+            component: ScheduleDropComponent,
+            data: {
+              title: 'Edit Drop',
+              parent: 'Collaterals',
+              custom_url: 'collaterals/drop/edit-drop',
               globalCommonData: {
                 hideBranchFilter: true,
                 hidGlobalButton: true,

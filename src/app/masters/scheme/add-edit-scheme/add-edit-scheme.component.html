@@ -25,7 +25,7 @@
             <nz-form-item class="col-lg-6">
               <nz-form-label [nzSpan]="9" nzRequired class="text-left">Activation Date</nz-form-label>
               <nz-form-control [nzSpan]="14"  [nzErrorTip]="activate_dateErrorTpl">
-                <nz-date-picker [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" class="w-100" formControlName="activate_date" nz-input (change)="isDirty = true"></nz-date-picker>
+                <nz-date-picker [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" class="w-100" formControlName="activate_date" nz-input (click)="isDirty = true"></nz-date-picker>
                 <ng-template #activate_dateErrorTpl let-control>
                   <ng-container *ngIf="control.hasError('required')">Please select Activation Date!</ng-container>
                 </ng-template>
@@ -35,7 +35,7 @@
             <nz-form-item class="col-lg-6">
               <nz-form-label [nzSpan]="9" nzRequired class="text-left">Deactivation Date</nz-form-label>
               <nz-form-control [nzSpan]="14"  [nzErrorTip]="deactivate_dateErrorTpl">
-                <nz-date-picker [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" class="w-100" formControlName="deactivate_date" nz-input (change)="isDirty = true"></nz-date-picker>
+                <nz-date-picker [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" class="w-100" formControlName="deactivate_date" nz-input (click)="isDirty = true"></nz-date-picker>
                 <ng-template #deactivate_dateErrorTpl let-control>
                   <ng-container *ngIf="control.hasError('required')">Please select Deactivation Date!</ng-container>
                 </ng-template>
