@@ -39,7 +39,7 @@
                 <!-- Amount  -->
                 <nz-form-label [nzSpan]="24" class=" text-left">Amount</nz-form-label>
                 <nz-form-control [nzSpan]="24"  [nzErrorTip]="amountErrorTpl">
-                    <input type="text" nz-input formControlName="amount" [(ngModel)]="amountText" placeholder="Enter Amount" />
+                    <input type="text" nz-input formControlName="amount" [(ngModel)]="amountText" placeholder="Enter Amount"  OnlyNumber />
                     <ng-template #amountErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input amount!</ng-container>
                     </ng-template>

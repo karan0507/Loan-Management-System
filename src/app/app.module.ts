@@ -34,7 +34,8 @@ registerLocaleData(en);
         AppComponent,
         CommonLayoutComponent,
         FullLayoutComponent,
-        privacyPolicyComponent
+        privacyPolicyComponent,
+
     ],
     imports: [
         BrowserModule,

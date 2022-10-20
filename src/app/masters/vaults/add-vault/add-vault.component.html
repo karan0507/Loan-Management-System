@@ -37,7 +37,7 @@
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">City</nz-form-label>
         <nz-form-control [nzSpan]="14"  [nzErrorTip]="cityErrorTpl">
-          <input nz-input formControlName="city" (change)="isDirty = true" />
+          <input nz-input formControlName="city" (change)="isDirty = true" avoidNumbers noSpecialCharacter />
           <ng-template #cityErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your City!</ng-container>
           </ng-template>
@@ -61,7 +61,7 @@
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Pin Code</nz-form-label>
         <nz-form-control [nzSpan]="14"  [nzErrorTip]="pinCodeErrorTpl">
-          <input nz-input formControlName="pinCode" (change)="isDirty = true" />
+          <input nz-input formControlName="pinCode" (change)="isDirty = true" OnlyNumber noSpecialCharacter />
           <ng-template #pinCodeErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your Pin Code!</ng-container>
           </ng-template>
@@ -115,7 +115,7 @@
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Name</nz-form-label>
         <nz-form-control [nzSpan]="14"  [nzErrorTip]="AuthorizedPersonName">
-          <input nz-input formControlName="authorizedPersonName" (change)="isDirty = true" />
+          <input nz-input formControlName="authorizedPersonName" (change)="isDirty = true" noSpecialCharacter avoidNumbers />
           <ng-template #AuthorizedPersonName let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your Authorized Person name!
             </ng-container>
@@ -127,7 +127,7 @@
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left"> Mobile</nz-form-label>
         <nz-form-control [nzSpan]="14"  [nzErrorTip]="AuthorizedPersonMobile">
-          <input nz-input formControlName="authorizedPersonMobile" (change)="isDirty = true" />
+          <input nz-input formControlName="authorizedPersonMobile" (change)="isDirty = true" noSpecialCharacter OnlyNumber/>
           <ng-template #AuthorizedPersonMobile let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your Authorized Person mobile!
             </ng-container>
