@@ -4,6 +4,7 @@ import { Data, Router } from '@angular/router';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import * as moment from 'moment';
+import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
 
 
 @Component({
@@ -11,7 +12,7 @@ import * as moment from 'moment';
   templateUrl: './schedule-pickup.component.html',
   styleUrls: ['./schedule-pickup.component.css']
 })
-export class SchedulePickupComponent implements OnInit {
+export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   scheduclePickUpForm: FormGroup
   scheduleList: any[] = [];
   deliveryAgentList : any = []
@@ -33,6 +34,7 @@ export class SchedulePickupComponent implements OnInit {
   // Checked:
   checked: boolean = false;
   indeterminate: boolean = false;
+  isDirty =false;
   listOfCurrentPageData: readonly Data[] = [];
   setOfCheckedId = new Set<number>();
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router) { }
@@ -158,6 +160,7 @@ export class SchedulePickupComponent implements OnInit {
   }
 
   saveDetails() {
+    this.isDirty = false;
     //find branch name from branch list in getbranches api
     let mybranchName = this.branchList.find(item => item.id == this.scheduclePickUpForm.value.branch)
     this.scheduleList.push({ ...this.scheduclePickUpForm.value, branchName: mybranchName.branch_name });

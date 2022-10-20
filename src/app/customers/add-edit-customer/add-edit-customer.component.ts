@@ -4,13 +4,14 @@ import { GlobalServicesService } from 'src/app/shared/services/global-services.s
 import { HttpService } from 'src/app/shared/services/http.service';
 import { Component, OnInit, SimpleChanges } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
 
 @Component({
   selector: 'app-add-edit-customer',
   templateUrl: './add-edit-customer.component.html',
   styleUrls: ['./add-edit-customer.component.css']
 })
-export class AddEditCustomerComponent implements OnInit {
+export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate {
   //  Document Actions and Vars
   isModalVisible: boolean = false;
   modalAction: any;
@@ -19,6 +20,7 @@ export class AddEditCustomerComponent implements OnInit {
   isAadharAvailable: boolean = false;
   currAddrProof: any
   currIdProof: any
+  isDirty =false;
   // aadharMaster: any = []
 
   //kyc documents:
@@ -41,6 +43,9 @@ export class AddEditCustomerComponent implements OnInit {
   constructor(private fb: FormBuilder, private http: HttpService, public global: GlobalServicesService, private message: NzMessageService,
     private acroute: ActivatedRoute, private route: Router) { }
   states: any;
+  canDeactivate(): boolean{
+    return !this.isDirty
+  };
   ngOnInit(): void {
 
     this.customerForm = this.fb.group({
@@ -190,7 +195,7 @@ export class AddEditCustomerComponent implements OnInit {
   // Submit Button API Call
   submitCustomerDetails() {
     console.log(this.customerForm.value);
-
+      this.isDirty= false;
     if (this.isEdit) {
       let formData = new FormData
       formData.append('customer_id', this._currCustomerId)

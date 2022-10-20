@@ -1,1 +1,66 @@
-<p>report works!</p>
+<section>
+    <nz-card>
+        <div class="row mb-3">
+            <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
+                <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                    <input type="text" nz-input placeholder="Search by name, mobile" [(ngModel)]="searchValue"
+                        (keyup.enter)="getReportList()" />
+                </nz-input-group>
+                <ng-template #suffixIconButton>
+                    <button nz-button nzType="secondary" nzSearch (click)="getReportList()"><i nz-icon
+                            nzType="search"></i></button>
+                </ng-template>
+                <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                    class="ml-2" (click)="resetFilters()">
+                    <i nz-icon nzType="undo"></i>
+                </button>
+            </div>
+        </div>
+        <div class="totalCount">
+            <nz-table #basicTable [nzData]="tableData" [nzTotal]="total_count" [nzFrontPagination]="false"
+            [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
+            [nzScroll]="{ x: '1500px', y: '50vh' }" [nzShowTotal]="botTotalCount"
+            [nzLoading]="api_loader['listLoader']"  (nzQueryParams)="tableData[0] ? getReportList($event) : ''">
+            <thead>
+                <tr>
+                    <th>Sr no.</th>
+                    <th>Cust Name</th>
+                    <th>Loan ID</th>
+                    <th>Distributor</th>
+                    <th nzRight>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td nzRight>
+                        <div>
+                            <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
+                                    [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
+                                    [nzDropdownMenu]="latestUploadDropDown">
+                                    <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                                </a>
+                                <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                    <ul nz-menu>
+                                        <li nz-menu-item [routerLink]="'view-repayments'">
+                                            <span class="m-l-5">View</span>
+                                        </li>
+                                    </ul>
+                                </nz-dropdown-menu>
+                            
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+            </nz-table>
+            <ng-template #botTotalCount>
+                <div class="font-weight-semibold">
+                    <b>{{total_count}} Results Found </b>
+                </div>
+            </ng-template>
+        </div>
+    </nz-card>
+</section>

@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { DirtycheckGuard } from '../shared/services/dirtycheck.guard';
 import { AddLenderComponent } from './lenders/add-lender/add-lender.component';
 import { LendersComponent } from './lenders/lenders.component';
 import { ParentLenderComponent } from './parent-lender/parent-lender.component';
@@ -14,7 +15,7 @@ const routes: Routes = [
     children: [
       {
         path: 'child-lenders',
-        component: LendersComponent,
+        component: LendersComponent, 
         data: {
           title: 'Lender',
           parent: 'Lenders',
@@ -60,7 +61,7 @@ const routes: Routes = [
         children: [
           { 
             path: 'add-lender',
-            component: AddLenderComponent,
+            component: AddLenderComponent, canDeactivate:[DirtycheckGuard],
             data: {
               title: 'Add Lender',
               parent: 'Lenders',
@@ -109,7 +110,7 @@ const routes: Routes = [
         children: [
           {
             path: 'edit-lender',
-            component: AddLenderComponent,
+            component: AddLenderComponent, canDeactivate:[DirtycheckGuard],
             data: {
               title: 'Edit Lender',
               parent: 'Lenders',
@@ -122,7 +123,7 @@ const routes: Routes = [
           },
           { 
             path: 'add-lender',
-            component: AddLenderComponent,
+            component: AddLenderComponent, canDeactivate:[DirtycheckGuard],
             data: {
               title: 'Add Lender',
               parent: 'Lenders',
