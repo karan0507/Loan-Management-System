@@ -4,7 +4,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Employee First Name</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="firstNameErrorTpl">
-        <input nz-input noSpecialCharacter avoidNumbers formControlName="firstName" (change)="isDirty = true" />
+        <input nz-input noSpecialCharacter avoidNumbers placeholder="Enter First Name" formControlName="firstName" (change)="isDirty = true" />
         <ng-template #firstNameErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your first name!</ng-container>
         </ng-template>
@@ -15,7 +15,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Employee Last Name</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="lastNameErrorTpl">
-        <input nz-input noSpecialCharacter avoidNumbers formControlName="lastName" (change)="isDirty = true"/>
+        <input nz-input noSpecialCharacter avoidNumbers placeholder="Enter Last Name" formControlName="lastName" (change)="isDirty = true"/>
         <ng-template #lastNameErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your last name!</ng-container>
         </ng-template>
@@ -100,7 +100,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Mobile No</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="mobileNumErrorTpl">
-        <input nz-input OnlyNumber formControlName="mobileNum" max="10" placeHolder="Please enter mobile no." (change)="isDirty = true"/>
+        <input nz-input OnlyNumber placeholder="Enter Mobile No" formControlName="mobileNum" max="10" placeHolder="Please enter mobile no." (change)="isDirty = true"/>
         <ng-template #mobileNumErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required') || control.hasError('pattern')">Please input your Mobile number!</ng-container>
         </ng-template>
