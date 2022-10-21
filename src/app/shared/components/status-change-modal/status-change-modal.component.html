@@ -1,0 +1,22 @@
+<section>
+    <nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="'Change Status'" [nzContent]="modalContent" [nzFooter]="modalFooter"
+    [nzClosable]="true" [nzWidth]="600" (nzOnCancel)="  this.closeModal.emit(false)">
+    <ng-template #modalContent>
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="9" class=" text-left">Select Status</nz-form-label>
+                    <nz-form-control [nzSpan]="14">
+                        <nz-select name="value" class="mb-xl-0 mb-2" [(ngModel)]="status" style="min-width: 10rem;"  (nzFocus)="global.getStatus(stackHolder)" nzPlaceHolder="Choose status" nzAllowClear>
+                            <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
+                            </nz-option>
+                        </nz-select>
+                      </nz-form-control>
+                </nz-form-item>
+    </ng-template>       
+
+            <ng-template #modalFooter>
+                <button nz-button nzType="default" (click)="this.isModalOpen = false">Cancel</button>
+                <button nz-button [disabled]="!status" nzType="primary" (click)="this.statusChange.emit(this.status)" 
+                    [nzLoading]="isOkLoading">Save</button>
+            </ng-template>
+    </nz-modal>
+</section>

@@ -4,7 +4,7 @@
 
     <ng-template #modalUpdateAmountContent>
         <p class=" font-size-18">History</p>
-        <nz-table #columnTable [nzData]="amountDetails['amount']" [nzLoading]="api_call_loader['listLoader']"
+        <nz-table #columnTable [nzData]="amountDetails" [nzLoading]="api_call_loader['amount']"
             [nzShowSizeChanger]="false" [nzFrontPagination]="false" nzBordered [nzScroll]="{ x: '', y: '50vh' }">
             <!-- Lender Table  -->
             <thead>
@@ -39,7 +39,7 @@
                 <!-- Amount  -->
                 <nz-form-label [nzSpan]="24" class=" text-left">Amount</nz-form-label>
                 <nz-form-control [nzSpan]="24"  [nzErrorTip]="amountErrorTpl">
-                    <input type="text" nz-input formControlName="amount" [(ngModel)]="amountText" placeholder="Enter Amount"  OnlyNumber />
+                    <input type="text" nz-input formControlName="amount" [(ngModel)]="amountText" placeholder="Enter Amount"  allowDecimal />
                     <ng-template #amountErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input amount!</ng-container>
                     </ng-template>

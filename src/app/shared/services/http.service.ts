@@ -201,8 +201,8 @@ export class HttpService {
   public deleteEmployee(id): Observable<any> {
     return this.http.delete(this.url + 'internal-admin/del-internal-admin-master-employee/' + id)
   }
-  public makeEmployeeActiveInactive(id): Observable<any> {
-    return this.http.put(this.url + 'internal-admin/internal-admin-master-employee-activate-deactivate/' + id, {})
+  public makeEmployeeActiveInactive(id, statusId): Observable<any> {
+    return this.http.put(this.url + `internal-admin/internal-admin-master-employee-activate-deactivate/${id}?status_id=${statusId}`, {})
   }
   public getEmployeePassword(id): Observable<any> {
     return this.http.get(this.url + 'internal-admin/show-internal-admin-master-employee-password/' + id)
@@ -228,8 +228,9 @@ export class HttpService {
   public deleteBranch(id) {
     return this.http.delete(this.url + 'internal-admin/del-internal-admin-master-branch/' + id)
   }
-  public makeBranchActiveInactive(id): Observable<any> {
-    return this.http.put(this.url + 'internal-admin/internal-admin-master-branch-activate-deactivate/' + id, {})
+  public makeBranchActiveInactive(id, statusId): Observable<any> {
+    return this.http.put(this.url + `internal-admin/internal-admin-master-branch-activate-deactivate/${id}?status_id=${statusId}`, {})
+
   }
   public downloadSampleFile(): Observable<any> {
     return this.http.get('/assets/imports/assigned_pincodes_list.xlsx/', { responseType: 'blob' })
@@ -268,8 +269,9 @@ export class HttpService {
     return this.http.delete(this.url + 'vault/vault-delete/' + id)
 
   }
-  public makeVaultAcitiveInactive(id): Observable<any> {
-    return this.http.put(this.url + 'vault/vault-toggle_status/' + id, {})
+  public makeVaultAcitiveInactive(id, statusId): Observable<any> {
+    return this.http.put(this.url + `vault/vault-toggle_status/${id}?status_id=${statusId}`, {})
+
   }
   public viewVaultsWiseCollateral(): Observable<any> {
     return this.http.get(this.url + '')
@@ -294,8 +296,9 @@ export class HttpService {
   public addEditNewScheme(formData): Observable<any> {
     return this.http.post(this.url + 'loan_scheme/loan_admin-scheme_add_edit/', formData)
   }
-  public makeSchemeAcitiveInactive(id): Observable<any> {
-    return this.http.put(this.url + 'loan/master-loan-scheme-admin-activate-deactivate/' + id, {})
+  public makeSchemeAcitiveInactive(id, statusId): Observable<any> {
+    return this.http.put(this.url + `loan_scheme/loan_admin-scheme_status_toggle/${id}?status_id=${statusId}`, {})
+
   }
 
   // LMS -> Loans 
@@ -318,7 +321,7 @@ export class HttpService {
     return this.http.get(this.url + 'loan/fetch-loan-dashboard-packages-list/'+ id)
   }
   public changeLoanStatus(id, statusId): Observable<any> {
-    return this.http.get(this.url + `loan/loan-admin-activate-deactivate/${id}?status_id=${statusId}`)
+    return this.http.put(this.url + `loan/loan-admin-activate-deactivate/${id}?status_id=${statusId}`,{})
   }
   public approveRejectLoan() {
     return this.http.get(this.url + '')

@@ -13,27 +13,25 @@ import { HttpService } from 'src/app/shared/services/http.service';
 })
 export class LendersComponent implements OnInit {
   disabledDate = (current: Date): boolean =>
-  // Can not select days before today and today
-  differenceInCalendarDays(current, new Date()) > 0;
-customRanges = {
-  Today: [new Date(), new Date()],
-  'Last 7 days': [new Date().setDate(new Date().getDate() - 7), new Date()],
-  'This Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1), new Date()],
-  'Last Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 1), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
-  'Last 3 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 3), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
-  'Last 6 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 6), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
-  'This Year': [new Date(new Date().getFullYear(), 0, 1), new Date()],
-  // 'Last Year': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 12), new Date(new Date().getFullYear(), new Date().getMonth(), 1)],
-  'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
-  // d.setMonth(d.getMonth() - 3);
-};
-  constructor(private globalService :GlobalServicesService,private formBuilder: FormBuilder,private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
+    // Can not select days before today and today
+    differenceInCalendarDays(current, new Date()) > 0;
+  customRanges = {
+    Today: [new Date(), new Date()],
+    'Last 7 days': [new Date().setDate(new Date().getDate() - 7), new Date()],
+    'This Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1), new Date()],
+    'Last Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 1), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'Last 3 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 3), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'Last 6 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 6), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'This Year': [new Date(new Date().getFullYear(), 0, 1), new Date()],
+    // 'Last Year': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 12), new Date(new Date().getFullYear(), new Date().getMonth(), 1)],
+    'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
+    // d.setMonth(d.getMonth() - 3);
+  };
+  constructor(private globalService: GlobalServicesService, private formBuilder: FormBuilder, private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
   // modal
-  isDeleteModalOpen: boolean = false;  
-  isModalOpen: boolean = false;
-  isUpdateLineModalOpen: boolean = false; 
+  isUpdateLineModalOpen: boolean = false;
   isUpdateAmountModalOpen: boolean = false;
-  isOkLoading: boolean = false; 
+  isOkLoading: boolean = false;
   switchValue: boolean = false;
 
   // loader
@@ -46,20 +44,20 @@ customRanges = {
 
   //  Table attributes
   page: any = 1;
-  globalPageSize: any = '30'; 
+  globalPageSize: any = '30';
   total_count: any
   searchValue: any
   lendersList: any = [];
-  
+
   //search
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
     this.getLendersList();
-   
+
   }
 
-   
+
 
   getLendersList(tableFilter?) {
     this.api_call_loader['listLoader'] = true;
@@ -67,7 +65,7 @@ customRanges = {
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
-      data['page'] = this.page 
+      data['page'] = this.page
       data['limit'] = this.globalPageSize
     }
     else {
@@ -112,94 +110,66 @@ customRanges = {
   }
 
 
-
-  //status toggle
-  openAcDcModal(id: number) {
-    this.lenderId = id;
-    this.isModalOpen = true;
-  }
-  closeAcDcModal() {
-    this.lenderId = null;
-    this.isModalOpen = false;
-  }
-  onMakeActiveInactive() {
-    this.http.makeBranchActiveInactive(this.lenderId).subscribe(res => {
-      if (res?.success) {
-        this.isModalOpen = false;
-        this.lenderId = null;
-        this.message.success(res?.message);
-        this.getLendersList();
-      } else {
-        this.message.error(res?.message);
-      }
-
-    })
-  }
-
-  
-//Line update
-  LineList : any;
+  //Line update
+  LineList: any;
   LenderLineId: any;
-  total ;
-  openLineModel(id ){
-    this.LenderLineId=id;
-    this.isUpdateLineModalOpen=true;
+  total;
+  openLineModel(id) {
+    this.LenderLineId = id;
+    this.isUpdateLineModalOpen = true;
     this.getLineList();
   }
 
-  getLineList(){
+  getLineList() {
     this.api_call_loader['line'] = true;
-    console.log(this.LenderLineId);
-    this.http.getLenderLine(this.LenderLineId).subscribe((res)=>{
-      if(res?.success){
+    this.http.getLenderLine(this.LenderLineId).subscribe((res) => {
+      if (res?.success) {
         this.LineList = res?.data?.line;
-        let sum =0;
-        for(let i of this.LineList){
-          sum=sum+i.amount;
+        let sum = 0;
+        for (let i of this.LineList) {
+          sum = sum + i.amount;
         }
         this.total = sum;
-        console.log(sum);
-
-        this.api_call_loader['line']=false;
-      }else{
-        this.api_call_loader['line']=false;
+        this.api_call_loader['line'] = false;
+      } else {
+        this.api_call_loader['line'] = false;
         this.message.error(res?.message);
       }
-      
-   })
+
+    })
   }
 
-  closeLineModal(data){
-    this.isUpdateLineModalOpen= data['modal'];
-    this.total=0;
-    this.lenderId=null;
-    this.LineList=null;
+  closeLineModal(data) {
+    this.isUpdateLineModalOpen = data['modal'];
+    this.total = 0;
+    this.lenderId = null;
+    this.LineList = null;
   }
-  
 
-  amountDetails:any;
-  lenderId:any;
-  openAmountModal(id){
-    this.lenderId=id;
-    this.isUpdateAmountModalOpen=true;
+
+  amountDetails: any;
+  lenderId: any;
+  openAmountModal(id) {
+    this.lenderId = id;
+    this.isUpdateAmountModalOpen = true;
     this.getAmountList()
   }
 
-  getAmountList(){
+  getAmountList() {
     this.api_call_loader['amount'] = true;
-    this.http.getAmountList(this.lenderId).subscribe(res=>{
-      if(res?.success){
-        this.amountDetails=res?.data;
+    this.http.getAmountList(this.lenderId).subscribe(res => {
+      if (res?.success) {
+        this.amountDetails = res?.data;
         this.api_call_loader['amount'] = false;
       }
-      else{
+      else {
         this.api_call_loader['amount'] = false;
         this.message.error(res?.message);
       }
     })
   }
-  closeAmountModal(data){
-    this.isUpdateAmountModalOpen= data['modal'];
+  closeAmountModal(data) {
+    this.isUpdateAmountModalOpen = data['modal'];
   }
   //date filter
   dateFilterValues: any;

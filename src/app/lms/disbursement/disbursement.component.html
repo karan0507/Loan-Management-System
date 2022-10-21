@@ -142,7 +142,7 @@
             <nz-form-item *ngIf="!isRejectModal">
                 <nz-form-label [nzSpan]="9" class=" text-left">Approved Loan Amount</nz-form-label>
                 <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
-                    <input type="text" nz-input formControlName="amount" placeholder="Loan Amount" />
+                    <input type="text" nz-input formControlName="amount" placeholder="Loan Amount" allowDecimal />
                     <ng-template #amountErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input Loan Amount!</ng-container>
                         <ng-container *ngIf="control.hasError('max')">Approved Loan Amount cannot be more than Eligible Loan Value</ng-container>

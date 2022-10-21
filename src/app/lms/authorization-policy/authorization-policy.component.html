@@ -76,7 +76,7 @@
             <nz-form-item>
                 <nz-form-label [nzSpan]="24" class=" text-left">New Maximum Loan Amount</nz-form-label>
                 <nz-form-control [nzSpan]="24" [nzErrorTip]="amountErrorTpl">
-                    <input type="text" nz-input formControlName="newLoanAmount" placeholder="Type New Value" />
+                    <input type="text" nz-input formControlName="newLoanAmount" placeholder="Type New Value" allowDecimal/>
                     <!-- <span class="text-primary" *ngIf="rupeesValue.length>0">{{'₹'+global.amountFromatterFinction(rupeesValue)}}</span> -->
                     <ng-template #amountErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input amount!</ng-container>
@@ -100,7 +100,7 @@
             <nz-form-item>
                 <nz-form-label [nzSpan]="24" class=" text-left">New Maximum No. of Loans</nz-form-label>
                 <nz-form-control [nzSpan]="24" [nzErrorTip]="amountErrorTpl">
-                    <input type="text" nz-input formControlName="newNumOFLoan" placeholder="Type New Value" />
+                    <input type="text" nz-input formControlName="newNumOFLoan" placeholder="Type New Value" OnlyNumber noSpecialCharacter />
                     <!-- <span class="text-primary" *ngIf="rupeesValue.length>0">{{'₹'+global.amountFromatterFinction(rupeesValue)}}</span> -->
                     <ng-template #amountErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input No. of loan!</ng-container>
