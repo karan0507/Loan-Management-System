@@ -149,7 +149,6 @@ customRanges = {
 
   getLineList(){
     this.api_call_loader['line'] = true;
-    console.log(this.LenderLineId);
     this.http.getLenderLine(this.LenderLineId).subscribe((res)=>{
       if(res?.success){
         this.LineList = res?.data?.line;
@@ -158,8 +157,6 @@ customRanges = {
           sum=sum+i.amount;
         }
         this.total = sum;
-        console.log(sum);
-
         this.api_call_loader['line']=false;
       }else{
         this.api_call_loader['line']=false;
