@@ -30,7 +30,6 @@ export class SchemeListComponent implements OnInit {
   constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService,) { }
   //modal
   isModalOpen: boolean = false; 
-  switchValue: boolean = false;
   isCountModalOpen: boolean = false;
  
   // loader
@@ -118,28 +117,6 @@ export class SchemeListComponent implements OnInit {
     this.getSchemeList();
   }
 
-  //status toggle
-   openAcDcModal(id: number) {
-    this.schemeId = id;
-    this.isModalOpen = true;
-  }
-  closeAcDcModal() {
-    this.schemeId = null;
-    this.isModalOpen = false;
-  }
-  onMakeActiveInactive() {
-    this.http.makeSchemeAcitiveInactive(this.schemeId).subscribe(res => {
-      if (res?.success) {
-        this.isModalOpen = false;
-        this.schemeId = null;
-        this.message.success(res?.message);
-        this.getSchemeList();
-      } else {
-        this.message.error(res?.message);
-      }
-
-    })
-  }
 
   //date filter
   dateFilterValues: any;

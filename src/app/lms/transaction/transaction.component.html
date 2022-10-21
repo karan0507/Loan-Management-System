@@ -88,7 +88,7 @@
                             <td><span nz-icon nzType="close-circle" nzTheme="outline"></span></td>
                             <!-- <td>-</td> -->
                             <td>{{data?.transaction_date ? (data?.transaction_date | date:'medium') : '-'}}</td>
-                            <td>₹ {{data?.amount ? global.amountFromatterFinction(data.amount) : '0'}}</td>
+                            <td>₹ {{data?.amount ? 
                             <td>{{data?.remarks ? data?.remarks : '-'}}</td>
                             <td>{{data?.txn_status ? data?.txn_status : '-'}}</td>
 
@@ -99,7 +99,7 @@
                         <td><span nz-icon nzType="close-circle" nzTheme="outline"></span></td>
                         <td>-</td>
                         <td>May 18, 2022, 12:45:51 PM	</td>
-                        <td>₹ {{global.amountFromatterFinction(25000)}}</td>
+                        <td>₹ {{(25000)}}</td>
                         <td>N/A</td>
                         <td>Success</td> -->
 

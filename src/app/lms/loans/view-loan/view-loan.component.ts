@@ -149,9 +149,9 @@ loanDetails : any = [
     this.multipleAPICall()
   }
 
-  onStatusChange(){
+  onStatusChange(status){
     this.api_call_loader['button']=true;
-    this.http.changeLoanStatus(this.loanId, this.loanStatus).subscribe(res=>{
+    this.http.changeLoanStatus(this.loanId, status).subscribe(res=>{
       if (res?.success) {
         this.message.success(res?.message);
         this.api_call_loader['button']=false;

@@ -13,20 +13,21 @@ export class ViewVaultComponent implements OnInit {
   constructor(private http: HttpService,  private message: NzMessageService, private route: Router,
     private acRoute: ActivatedRoute) { }
   viewDistTabs : any = [{name:'General'}]
-
+  isModalOpen:boolean;
+  isOkLoading:boolean
   ngOnInit(): void {
    this.getVaultDetails();
   }
    
   details:any;
   cardLoader:boolean;
+  vaultId:any;
   getVaultDetails(){
     this.cardLoader=true;
-    let id:any=null;
     this.acRoute.queryParams.subscribe((res: any) => {
-      if (res?.id) id = res.id;
+      if (res?.id) this.vaultId = res.id;
     });
-    this.http.getShowVault(id).subscribe(res => {
+    this.http.getShowVault(this.vaultId).subscribe(res => {
       this.cardLoader=false;
       if (res?.success) {
         this.details = res?.data;
@@ -36,4 +37,17 @@ export class ViewVaultComponent implements OnInit {
     })
   }
 
+  onStatusChange(status){
+    this.isOkLoading=true;
+    this.http.makeVaultAcitiveInactive(this.vaultId, status).subscribe(res=>{
+      if (res?.success) {
+        this.getVaultDetails();
+        this.message.success(res?.message);
+        this.isOkLoading=false;
+        this.isModalOpen=false;
+      } else {
+        this.message.error(res?.message);
+      }
+    }, err=>  this.isOkLoading=false)
+  }
 }

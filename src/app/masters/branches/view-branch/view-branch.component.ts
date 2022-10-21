@@ -13,20 +13,23 @@ export class ViewBranchComponent implements OnInit {
   constructor(private http: HttpService,  private message: NzMessageService, private route: Router,
     private acRoute: ActivatedRoute) { }
   viewDistTabs : any = [{name:'General'}]
-
+  isModalOpen:boolean;
+  isOkLoading:boolean
   ngOnInit(): void {
    this.getBranchDetails();
   }
    
   details:any;
   cardLoader:boolean;
+  branchId:any;
+
   getBranchDetails(){
     this.cardLoader=true;
     let id:any=null;
     this.acRoute.queryParams.subscribe((res: any) => {
-      if (res?.id) id = res.id;
+      if (res?.id) this.branchId = res.id;
     });
-    this.http.getShowBranch(id).subscribe(res => {
+    this.http.getShowBranch(this.branchId).subscribe(res => {
       this.cardLoader=false;
       if (res?.success) {
         this.details = res?.data;
@@ -36,4 +39,17 @@ export class ViewBranchComponent implements OnInit {
     })
   }
 
+  onStatusChange(status){
+    this.isOkLoading=true;
+    this.http.makeBranchActiveInactive(this.branchId, status).subscribe(res=>{
+      if (res?.success) {
+        this.getBranchDetails();
+        this.message.success(res?.message);
+        this.isOkLoading=false;
+        this.isModalOpen=false;
+      } else {
+        this.message.error(res?.message);
+      }
+    }, err=>  this.isOkLoading=false)
+  }
 }

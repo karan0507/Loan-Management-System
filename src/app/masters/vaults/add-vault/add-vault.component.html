@@ -63,7 +63,7 @@
         <nz-form-control [nzSpan]="14"  [nzErrorTip]="pinCodeErrorTpl">
           <input nz-input formControlName="pinCode" (change)="isDirty = true" OnlyNumber noSpecialCharacter />
           <ng-template #pinCodeErrorTpl let-control>
-            <ng-container *ngIf="control.hasError('required')">Please input your Pin Code!</ng-container>
+            <ng-container *ngIf="control.hasError('required') || control.hasError('pattern')">Please input your Pin Code!</ng-container>
           </ng-template>
         </nz-form-control>
       </nz-form-item>
@@ -129,7 +129,7 @@
         <nz-form-control [nzSpan]="14"  [nzErrorTip]="AuthorizedPersonMobile">
           <input nz-input formControlName="authorizedPersonMobile" (change)="isDirty = true" noSpecialCharacter OnlyNumber/>
           <ng-template #AuthorizedPersonMobile let-control>
-            <ng-container *ngIf="control.hasError('required')">Please input your Authorized Person mobile!
+            <ng-container *ngIf="control.hasError('required') || control.hasError('pattern')">Please input your Authorized Person mobile!
             </ng-container>
           </ng-template>
         </nz-form-control>

@@ -12,20 +12,25 @@ export class ViewEmployeeComponent implements OnInit {
   constructor(private http: HttpService,  private message: NzMessageService, private route: Router,
     private acRoute: ActivatedRoute) { }
   viewDistTabs : any = [{name:'General'}]
-
+  isModalOpen:boolean;
+  isOkLoading:boolean
   ngOnInit(): void {
    this.getVaultDetails();
   }
    
   details:any;
   cardLoader:boolean;
+  employeeId:any;
   getVaultDetails(){
-    let id:any=null;
     this.cardLoader=true;
     this.acRoute.queryParams.subscribe((res: any) => {
-      if (res?.id) id = res.id;
+      if (res?.id) this.employeeId = res.id;
     });
-    this.http.getShowEmployee(id).subscribe(res => {
+   this.getEmployeesDetail();
+  }
+
+  getEmployeesDetail(){
+    this.http.getShowEmployee(this.employeeId).subscribe(res => {
       this.cardLoader=false;
       if (res?.success) {
         this.details = res?.data;
@@ -33,6 +38,20 @@ export class ViewEmployeeComponent implements OnInit {
         this.message.error(res?.message);
       }
     })
+  }
+
+  onStatusChange(status){
+    this.isOkLoading=true;
+    this.http.makeEmployeeActiveInactive(this.employeeId, status).subscribe(res=>{
+      if (res?.success) {
+        this.getEmployeesDetail();
+        this.message.success(res?.message);
+        this.isOkLoading=false;
+        this.isModalOpen=false;
+      } else {
+        this.message.error(res?.message);
+      }
+    }, err=>  this.isOkLoading=false)
   }
 
 }

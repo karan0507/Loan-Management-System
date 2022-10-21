@@ -13,17 +13,12 @@
             <ul nz-menu>
                 <li nz-menu-item routerLink="/masters/employee/edit-employee" [queryParams]="{id: details?.id}">Edit
                 </li>
-                <!-- <li nz-menu-item (click)="openAcDcModal()"
-                    >
-                    <span class="font-size-12 mr-2">Inactive</span>
-                    <nz-switch [(ngModel)]="switchValue"></nz-switch>
-                    <span class="font-size-12 ml-2">Active</span>
-                </li> -->
+                <li nz-menu-item (click)="isModalOpen=true">Change Status</li>
             </ul>
         </nz-dropdown-menu>
     </div>
-    <!-- [nzTabBarExtraContent]="extraTemplate" -->
-    <!-- *ngIf="tab?.name == 'General'" -->
+    <app-status-change-modal [isModalOpen]="isModalOpen" [stackHolder]="'for_employee'" [isOkLoading]="isOkLoading" (statusChange)="onStatusChange($event)" (closeModal)="isModalOpen= $event"></app-status-change-modal>
+
     <section>
         <div class="row mb-3">
 
@@ -95,13 +90,4 @@
             </nz-card>
         </div>
     </section>
-    <!-- <nz-tabset [nzTabPosition]="'top'">
-        <nz-tab class="text-gray" *ngFor="let tab of viewDistTabs" [nzTitle]="tab?.name" [nzForceRender]="'true'">
-
-          
-        </nz-tab>
-    </nz-tabset> -->
-    <!-- <ng-template #extraTemplate>
-        <button class="px-5" nzType="primary" nz-button>Edit</button>
-    </ng-template> -->
 </nz-card>
