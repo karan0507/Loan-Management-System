@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { GlobalServicesService } from '../../services/global-services.service';
 
 @Component({
   selector: 'app-status-change-modal',
@@ -7,9 +8,20 @@ import { Component, OnInit } from '@angular/core';
 })
 export class StatusChangeModalComponent implements OnInit {
 
-  constructor() { }
+  constructor(public global: GlobalServicesService) { }
+  @Input() isModalOpen:boolean;
+  @Input() isOkLoading:boolean;
+  @Input() stackHolder:string;
+  @Output() statusChange= new EventEmitter<any>();
+  @Output() closeModal= new EventEmitter<boolean>();
+  status:any;
 
   ngOnInit(): void {
+    // this.status
+  }
+
+  onStatusChange(){
+    this.statusChange.emit(this.status);
   }
 
 }

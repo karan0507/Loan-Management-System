@@ -188,20 +188,20 @@ export class EmployeesComponent implements OnInit {
     this.employeeId = null;
     this.isModalOpen = false;
   }
-  onMakeActiveInactive() {
-    this.api_call_loader['button'] = true;
-    this.http.makeEmployeeActiveInactive(this.employeeId).subscribe(res => {
-      if (res?.success) {
-        this.isModalOpen = false;
-        this.employeeId = null;
-        this.message.success(res?.message);
-        this.getEmployeeList();
-      } else {
-        this.message.error(res?.message);
-      }
+  // onMakeActiveInactive() {
+  //   this.api_call_loader['button'] = true;
+  //   this.http.makeEmployeeActiveInactive(this.employeeId).subscribe(res => {
+  //     if (res?.success) {
+  //       this.isModalOpen = false;
+  //       this.employeeId = null;
+  //       this.message.success(res?.message);
+  //       this.getEmployeeList();
+  //     } else {
+  //       this.message.error(res?.message);
+  //     }
 
-    })
-  }
+  //   })
+  // }
 
   employeeDetail: any = {};
   openChangePasswordModal(employeeName, employeeId, employeeCode) {

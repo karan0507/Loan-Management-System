@@ -171,19 +171,19 @@ customRanges = {
     this.vaultId = null;
     this.isModalOpen = false;
   }
-  onMakeActiveInactive() {
-    this.http.makeVaultAcitiveInactive(this.vaultId).subscribe(res => {
-      if (res?.success) {
-        this.isModalOpen = false;
-        this.vaultId = null;
-        this.message.success(res?.message);
-        this.getVaultsList();
-      } else {
-        this.message.error(res?.message);
-      }
+  // onMakeActiveInactive() {
+  //   this.http.makeVaultAcitiveInactive(this.vaultId).subscribe(res => {
+  //     if (res?.success) {
+  //       this.isModalOpen = false;
+  //       this.vaultId = null;
+  //       this.message.success(res?.message);
+  //       this.getVaultsList();
+  //     } else {
+  //       this.message.error(res?.message);
+  //     }
 
-    }) 
-  }
+  //   }) 
+  // }
 
 
   // date Format
