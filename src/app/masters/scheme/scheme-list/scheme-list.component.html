@@ -120,26 +120,6 @@
 </section>
 
 <section class="wrapper">
-    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="null" [nzClosable]="true "
-        (nzOnCancel)="closeAcDcModal()" [nzFooter]="null">
-
-        <section>
-            <div class="d-flex flex-column justify-content-center">
-                <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-                <h3 class="text-center my-3">This action will <span *ngIf="!switchValue">Deactivate</span> <span
-                        *ngIf="switchValue">Activate</span> this scheme</h3>
-                <p class="text-center">If required, you can <span *ngIf="switchValue">Deactivate</span> <span
-                        *ngIf="!switchValue">Activate</span> this scheme after 15 days</p>
-                <h6 class="text-center my-3">Are you sure?</h6>
-                <div class="d-flex justify-content-center">
-                    <button nz-button class="text-black border-dark" (click)="closeAcDcModal()" nzType="default"
-                        nzGhost>Cancel</button>
-                    <button nz-button (click)="onMakeActiveInactive()" nzType="primary" class="ml-3 px-5">Ok</button>
-
-                </div>
-            </div>
-        </section>
-    </nz-modal>
 
     <nz-modal [(nzVisible)]="isCountModalOpen" nzClassName="titleContent" [nzTitle]="'Lenders'" [nzClosable]="true "
         (nzOnCancel)="this.isCountModalOpen=false" [nzFooter]="null" [nzWidth]="1000">
