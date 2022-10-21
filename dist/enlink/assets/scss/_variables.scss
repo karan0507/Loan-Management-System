@@ -25,6 +25,8 @@ $gray:                      #53535f !default;
 $gray-light:                #72849a  !default; 
 $gray-lighter:              #ededed !default;
 $gray-lightest:             #f1f2f3 !default;
+$gray-lightest-new:             #cfcfcf !default;
+
 
 // Two Tones
 $tone-magenta:              $magenta !default;  
@@ -76,7 +78,7 @@ $tone-loop: (
 );
 
 // State Colors
-$brand-primary:             $blue !default;
+$brand-primary:             #267874 !default;
 $brand-secondary:           $purple !default;
 $brand-success:             $cyan !default;
 $brand-info:                $blue !default;
@@ -308,12 +310,12 @@ $table-cell-padding:            .75rem !default;
 $table-sm-cell-padding:         .3rem !default;
 $table-bg:                      transparent !default;
 $table-color:                   $body-color;
-$table-head-bg:                 $white!default;
+$table-head-bg:                 #e4eff0 !important;
 $table-head-color:              $gray-dark !default;
 $table-foot-bg:                 transparent !default;
 $table-foot-color:              $gray-dark !default;
 $table-border-color:            $gray-lighter !default;
-$table-spacing:                 0.9375rem !default;
+$table-spacing:                 0.7375rem !default;
 $table-spacing-sm:              0.9375rem !default;
 $table-spacing-lg:              0.9375rem !default;
 $table-hover:                   #fcfcfc !default;
@@ -324,7 +326,6 @@ $table-border:                  $border-color !default;
 $table-border-radius:           4px !default;
 $table-column-sorter-size:      0.9375rem;
 $table-row-expand-icon-size:    1.0625rem !default;
-
 
 
 // Form states and alerts
@@ -631,6 +632,11 @@ $tabs-toggler-lg:              1rem !default;
 $tabs-toggler-color:           $gray-light !default;
 $tabs-card-height:             45px !default;
 $tabs-card-toggler-bg:         $gray-lightest !default;
+$tabs-card-light-color:        $gray-lightest-new !default;
+$custom-tabs-toggler-padding-x:1.6rem !default;
+$custom-tabs-toggler-padding-y:0.4rem !default;
+
+
 
 
 
