@@ -185,7 +185,7 @@ customRanges = {
   //getLenders
   lendersList: any[] = [];
   getLendersList() {
-    this.http.getChildLendersList(null).subscribe(res => {
+    this.http.getParentLendersList(null).subscribe(res => {
       if (res?.success) {
         this.lendersList = res?.data?.results;
       } else {

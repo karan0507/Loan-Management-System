@@ -24,12 +24,12 @@
                 [nzRanges]="customRanges"></nz-range-picker>
             <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getdropData()" nzAllowClear -->
             <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
-            <nz-select class="mb-xl-0 mb-2 me-2" [(ngModel)]="filterByStatus" style="min-width: 10rem;" nzMode="multiple"
+            <nz-select class="mb-xl-0 mb-2 me-2" [(ngModel)]="filterByStatus" style="min-width: 20rem;" nzMode="multiple"
                 nzPlaceHolder="Select Status">
                 <nz-option *ngFor="let item of stageStatusList" [nzValue]="item.id" [nzLabel]="item.status">
                 </nz-option>
             </nz-select>
-            <nz-select class="mb-xl-0 mb-2" [(ngModel)]="filterByStatus" style="min-width: 10rem;" nzMode="multiple"
+            <nz-select class="mb-xl-0 mb-2" [(ngModel)]="filterByStatus" style="min-width: 20rem;" nzMode="multiple"
                 nzPlaceHolder="Select Status">
                 <nz-option *ngFor="let item of stageStatusList" [nzValue]="item.id" [nzLabel]="item.status">
                 </nz-option>
