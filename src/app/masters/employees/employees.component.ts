@@ -33,7 +33,6 @@ export class EmployeesComponent implements OnInit {
   isModalOpen: boolean = false;
   isShowPasswordModalOpen: boolean = false;
   isOkLoading: boolean = false;
-  switchValue: boolean = false;
   isCountModalOpen: boolean = false;
   isRoleModalOpen:boolean=false;
 
@@ -178,30 +177,6 @@ export class EmployeesComponent implements OnInit {
       }
     })
   }
-
-  //status toggle
-  openAcDcModal(id: number, data) {
-    this.employeeId = id;
-    this.isModalOpen = true;
-  }
-  closeAcDcModal() {
-    this.employeeId = null;
-    this.isModalOpen = false;
-  }
-  // onMakeActiveInactive() {
-  //   this.api_call_loader['button'] = true;
-  //   this.http.makeEmployeeActiveInactive(this.employeeId).subscribe(res => {
-  //     if (res?.success) {
-  //       this.isModalOpen = false;
-  //       this.employeeId = null;
-  //       this.message.success(res?.message);
-  //       this.getEmployeeList();
-  //     } else {
-  //       this.message.error(res?.message);
-  //     }
-
-  //   })
-  // }
 
   employeeDetail: any = {};
   openChangePasswordModal(employeeName, employeeId, employeeCode) {

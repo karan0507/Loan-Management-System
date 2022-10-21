@@ -32,7 +32,6 @@ customRanges = {
   isDeleteModalOpen: boolean = false;
   isModalOpen: boolean = false;
   isOkLoading: boolean = false;
-  switchValue: boolean = false;
 
   // loader
   api_call_loader = {
@@ -161,29 +160,6 @@ customRanges = {
       }
     })
   }
-
-  //status toggle
-   openAcDcModal(id: number) {
-    this.vaultId = id;
-    this.isModalOpen = true;
-  }
-  closeAcDcModal() {
-    this.vaultId = null;
-    this.isModalOpen = false;
-  }
-  // onMakeActiveInactive() {
-  //   this.http.makeVaultAcitiveInactive(this.vaultId).subscribe(res => {
-  //     if (res?.success) {
-  //       this.isModalOpen = false;
-  //       this.vaultId = null;
-  //       this.message.success(res?.message);
-  //       this.getVaultsList();
-  //     } else {
-  //       this.message.error(res?.message);
-  //     }
-
-  //   }) 
-  // }
 
 
   // date Format

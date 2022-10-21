@@ -34,7 +34,6 @@ export class BranchesComponent implements OnInit {
   isModalOpen: boolean = false;
   isCountModalOpen: boolean = false;
   isOkLoading: boolean = false;
-  switchValue: boolean = false;
 
   // loader
   api_call_loader = {
@@ -137,29 +136,7 @@ export class BranchesComponent implements OnInit {
     })
   }
 
-  //status toggle
-  openAcDcModal(id: number) {
-    this.branchId = id;
-    this.isModalOpen = true;
-  }
-  closeAcDcModal() {
-    this.branchId = null;
-    this.isModalOpen = false;
-  }
-  onMakeActiveInactive() {
-    this.api_call_loader['button'] = true;
-    this.http.makeBranchActiveInactive(this.branchId).subscribe(res => {
-      if (res?.success) {
-        this.isModalOpen = false;
-        this.branchId = null;
-        this.message.success(res?.message);
-        this.getBranchList();
-      } else {
-        this.message.error(res?.message);
-      }
-
-    })
-  }
+  
 
   //date filter
   dateFilterValues: any;
