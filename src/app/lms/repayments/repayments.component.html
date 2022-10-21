@@ -63,12 +63,12 @@
                         <td>{{ data?.loan_detail?.loan_request?.distributor_firm ?
                             data?.loan_detail?.loan_request?.distributor_firm?.firm_name : '-' }}</td>
 
-                        <td>₹ {{data.principalamount ? global.amountFromatterFinction(data.principalamount) : '0'}}</td>
-                        <td>₹ {{data.outstanding_amount ? global.amountFromatterFinction(data.outstanding_amount) :
+                        <td>₹ {{data.principalamount ? data.principalamount : '0'}}</td>
+                        <td>₹ {{data.outstanding_amount ? data.outstanding_amount :
                             '0'}}</td>
                         <!-- | date: "mediumDate" -->
                         <td>{{ data.due_date }}</td>
-                        <td>₹ {{data.amount_paid ? global.amountFromatterFinction(data.amount_paid) : '0'}}</td>
+                        <td>₹ {{data.amount_paid ? data.amount_paid : '0'}}</td>
                         <td>{{data?.branch_name ? data?.branch_name : 'Pune'}}</td>
                         <td>{{data?.mode_of_payment ? data?.mode_of_payment : '-'}}</td>
                         <td>{{ data.txn_status ? data?.txn_status : '-'}}</td>

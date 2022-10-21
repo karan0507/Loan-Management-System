@@ -86,18 +86,18 @@
                             data?.loan_detail?.loan_request?.loan_unique_id : '-'}}</td>
                         <td>{{data?.loan_detail?.loan_request?.customer?.first_name ?
                             data?.loan_detail?.loan_request?.customer?.first_name : '-'}}</td>
-                        <td>{{"₹" + (data?.compounded_by ? global.amountFromatterFinction(data?.compounded_by) : '0')}}
+                        <td>{{"₹" + (data?.compounded_by ? data?.compounded_by : '0')}}
                         </td>
-                        <td>{{"₹" + (data?.principal_amount ? global.amountFromatterFinction(data?.principal_amount) :
+                        <td>{{"₹" + (data?.principal_amount ? data?.principal_amount :
                             '0')}}</td>
                         <td>{{(data?.interest_rate ? data?.interest_rate : '0') + "%"}}</td>
                         <td> {{"₹" + (data?.outstanding_amount > 0 ?
-                            global.amountFromatterFinction(data?.outstanding_amount) : '0')}}</td>
+                            data?.outstanding_amount : '0')}}</td>
                         <td> {{"₹" + (data?.payout_cumulative_amount ?
-                            global.amountFromatterFinction(data?.payout_cumulative_amount) : '0')}}</td>
+                            data?.payout_cumulative_amount : '0')}}</td>
                         <td>{{(data?.payout_interest_rate ? data?.payout_interest_rate : '0') + "%" }}</td>
                         <td>{{"₹" + (data?.payout_interest_rate_amount ?
-                            global.amountFromatterFinction(data?.payout_interest_rate_amount) : '0')}}</td>
+                            data?.payout_interest_rate_amount : '0')}}</td>
                         <td> {{"₹" + (data?.payout_cumulative_amount ? data?.payout_cumulative_amount : '0')}}</td>
                         <td> {{"₹" + (data?.repayment_amount ? data?.repayment_amount : '0')}}</td>
 

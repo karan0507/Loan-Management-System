@@ -97,7 +97,7 @@
                     <!-- <td nzWidth="10rem"></td> -->
                     <td nzWidth="10rem">{{item?.sr_no?item?.sr_no : '-'}}</td>
                     
-                    <td nzWidth="10rem">₹ {{item?.asset_value ? global.amountFromatterFinction(item?.asset_value) : '-'}}</td>
+                    <td nzWidth="10rem">₹ {{item?.asset_value ? item?.asset_value : '-'}}</td>
                     <td nzWidth="10rem">{{item?.collateral_status ? item?.collateral_status : '-'}}</td>
                     <td nzWidth="10rem">{{item?.vault ? item?.vault : '-'}}</td>
                     
