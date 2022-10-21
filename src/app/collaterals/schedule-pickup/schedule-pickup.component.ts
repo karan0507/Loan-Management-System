@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { Data, Router } from '@angular/router';
+import { Data, Router, ActivatedRoute } from '@angular/router';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import * as moment from 'moment';
 import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
+// import { Observable } from 'rxjs';
 
 
 @Component({
@@ -15,8 +16,9 @@ import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-
 export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   scheduclePickUpForm: FormGroup
   scheduleList: any[] = [];
-  deliveryAgentList : any = []
+  deliveryAgentList: any = []
   distributorFilter: any;
+
   branchList: any = [];
   diburseList: any = []
   distributorList: any[] = [
@@ -27,18 +29,25 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   currBranchCode: any;
   api_call_loader = {
     'listLoader': false,
-    'btnLoader':false
+    'btnLoader': false
   }
   // 
 
   // Checked:
   checked: boolean = false;
   indeterminate: boolean = false;
-  isDirty =false;
+  isDirty = false;
   listOfCurrentPageData: readonly Data[] = [];
   setOfCheckedId = new Set<number>();
-  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router) { }
 
+  isEdit: boolean = false;
+  currPickupDetails: any;
+  currDeliveryId: any;
+  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
+    private acRoute: ActivatedRoute) { }
+  canDeactivate(): boolean {
+    return !this.isDirty
+  };
   ngOnInit(): void {
     this.scheduclePickUpForm = this.fb.group({
       branch: ['', [Validators.required]],
@@ -48,10 +57,35 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
       endtime: [new Date(), [Validators.required]],
     })
 
-
+    this.acRoute.queryParams.subscribe((res: any) => {
+      if (res['id']) {
+        this.currDeliveryId = res['id'];
+        this.isEdit = true;
+        this.getDeliveryDetails();
+      }
+    })
   }
+
+  getDeliveryDetails() {
+    if (this.isEdit) {
+      this.getBranches();
+      this.getDeliveryPartner();
+      this.getDisburseLoanList
+    }
+    let data = {}
+    data['delivery_type'] = "PICKUP";
+    data['id'] = this.currDeliveryId;
+    this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
+      if (res?.success) {
+        this.currPickupDetails = res?.data;
+        console.log(this.currPickupDetails);
+
+      }
+    })
+  }
+
   getDisburseLoanList(tableFilter?) {
-    if(this.scheduclePickUpForm.get('branch').value == '' ||  this.scheduclePickUpForm.get('branch').value == null){
+    if (this.scheduclePickUpForm.get('branch').value == '' || this.scheduclePickUpForm.get('branch').value == null) {
       this.diburseList = []
       return;
     }
@@ -62,7 +96,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     this.api_call_loader['listLoader'] = true;
     this.http.getDeliveryDisbursedLoanList(data).subscribe((res: any) => {
       if (res?.success) {
-        
+
         this.diburseList = res?.data
         this.listOfCurrentPageData = this.diburseList
         this.onAllChecked(true)
@@ -76,21 +110,20 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
 
 
   getDeliveryPartner() {
-    if(!this.scheduclePickUpForm.get('branch').value){
+    if (!this.scheduclePickUpForm.get('branch').value) {
       return this.message.warning("No Branch selected")
     }
     let data = {}
     data['page'] = 1;
     data['limit'] = 30;
     data['role'] = 9;
-    if(this.scheduclePickUpForm.get('branch').value){
-      data['filter_by_branch'] = this.scheduclePickUpForm.get('branch').value; 
-    } 
+    if (this.scheduclePickUpForm.get('branch').value) {
+      data['filter_by_branch'] = this.scheduclePickUpForm.get('branch').value;
+    }
     this.http.getEmployeeList(data).subscribe((res: any) => {
-    this.deliveryAgentList = res?.data?.results
+      this.deliveryAgentList = res?.data?.results
     })
   }
-
 
   // Table Dropdowns functions
   expandSet = new Set<number>();
@@ -164,29 +197,29 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     //find branch name from branch list in getbranches api
     let mybranchName = this.branchList.find(item => item.id == this.scheduclePickUpForm.value.branch)
     this.scheduleList.push({ ...this.scheduclePickUpForm.value, branchName: mybranchName.branch_name });
-    
-    let data = new FormData();
-    data.append('branch',this.scheduclePickUpForm.get('branch').value ? this.scheduclePickUpForm.get('branch').value : '')
-    data.append('delivery_agent',this.scheduclePickUpForm.get('pick_up_agent').value ? this.scheduclePickUpForm.get('pick_up_agent').value : 4)
-    data.append('delivery_type',"PICKUP")
-    
-    data.append('start_time',this.scheduclePickUpForm.get('starttime').value ? moment(this.scheduclePickUpForm.get('starttime').value).format("YYYY-MM-DD h:mm:ss") : '')
-    data.append('end_date',this.scheduclePickUpForm.get('endtime').value ? moment(this.scheduclePickUpForm.get('endtime').value).format("YYYY-MM-DD h:mm:ss") : '');
-    data.append('date',this.scheduclePickUpForm.get('date').value ? moment(this.scheduclePickUpForm.get('date').value).format("YYYY-MM-DD") : '');
 
-    data.append('disburse_loans',JSON.stringify(Array.from(this.setOfCheckedId)))
+    let data = new FormData();
+    data.append('branch', this.scheduclePickUpForm.get('branch').value ? this.scheduclePickUpForm.get('branch').value : '')
+    data.append('delivery_agent', this.scheduclePickUpForm.get('pick_up_agent').value ? this.scheduclePickUpForm.get('pick_up_agent').value : 4)
+    data.append('delivery_type', "PICKUP")
+
+    data.append('start_time', this.scheduclePickUpForm.get('starttime').value ? moment(this.scheduclePickUpForm.get('starttime').value).format("YYYY-MM-DD h:mm:ss") : '')
+    data.append('end_date', this.scheduclePickUpForm.get('endtime').value ? moment(this.scheduclePickUpForm.get('endtime').value).format("YYYY-MM-DD h:mm:ss") : '');
+    data.append('date', this.scheduclePickUpForm.get('date').value ? moment(this.scheduclePickUpForm.get('date').value).format("YYYY-MM-DD") : '');
+
+    data.append('disburse_loans', JSON.stringify(Array.from(this.setOfCheckedId)))
     this.api_call_loader['btnLoader'] = true;
-    this.http.schedulePickupDrop(data).subscribe((res:any)=>{
-      if(res?.success){
+    this.http.schedulePickupDrop(data).subscribe((res: any) => {
+      if (res?.success) {
         this.api_call_loader['btnLoader'] = false;
         this.message.success(res?.message);
         this.router.navigateByUrl('/collaterals/pickup')
-      }else{
+      } else {
         this.api_call_loader['btnLoader'] = false;
         this.message.error(res?.message)
       }
-    }, error=>{
-        this.api_call_loader['btnLoader'] = false;
+    }, error => {
+      this.api_call_loader['btnLoader'] = false;
     })
 
   }

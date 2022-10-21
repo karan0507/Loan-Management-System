@@ -1,3 +1,4 @@
+import { GlobalServicesService } from './../../shared/services/global-services.service';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { Component, OnInit } from '@angular/core';
@@ -16,6 +17,7 @@ export class DropComponent implements OnInit {
   'listLoader': false,
   'accordian': false
 }
+tabSets : any = []
 selectedIndex:any;
 currDeliveryAgent : any;
 isModalOpen: boolean = false
@@ -33,6 +35,9 @@ dropDataSet: any = []
 deliveryAgentList : any = []
 date: any
 currentCustomerData: any;
+currDistributor:any;
+distributorList : any = [];
+
 disabledDate = (current: Date): boolean =>
   // Can not select days before today and today
   differenceInCalendarDays(current, new Date()) > 0;
@@ -63,8 +68,11 @@ checked: boolean = false;
 indeterminate: boolean = false;
 listOfCurrentPageData: readonly Data[] = [];
 setOfCheckedId = new Set<number>();
-
-constructor(private router:Router, private acRoute:ActivatedRoute, private http:HttpService, private message:NzMessageService) { }
+isCalendarView : boolean = false;
+unsubscribeList = { 'branchId': null };
+globalBranchData : any;
+constructor(private router:Router, private acRoute:ActivatedRoute, private http:HttpService, private message:NzMessageService,
+  public global: GlobalServicesService) { }
 
 handleCancel() {
   this.isModalOpen = false
@@ -73,6 +81,8 @@ handleCancel() {
 }
 
 ngOnInit(): void {
+  this.getTabSets();
+ 
   this.acRoute.queryParams.subscribe((res:any)=>{
     if(res['tabSection']){
       this.selectedIndex = Number(res['tabSection'])
@@ -80,7 +90,26 @@ ngOnInit(): void {
       this.selectedIndex = 0
     }
   })
-  this.getDropData()
+
+  this.unsubscribeList['branchId'] = this.global.globalBranchData.subscribe((res: any) => {
+    if (res) {
+      this.globalBranchData = res;
+      this.getDropData()
+    }
+    if (res == 0 || res == '') {
+      this.globalBranchData = null
+      this.getDropData()
+
+    }
+  })
+  // this.getDropData()
+}
+
+getTabSets(){
+  let data = { status: 'for_delivery' }
+  this.http.getStatusForActions(data).subscribe((res:any)=>{
+    this.tabSets = res?.data;
+  })
 }
 
 getDeliveryAgent(){
@@ -98,8 +127,8 @@ getDeliveryAgent(){
 getDropData(tableFilter?) {
   this.api_call_loader['listLoader'] = true
   let data = {}
-  if (this.currDeliveryAgent) {
-    data['filter_by_branch'] = this.currDeliveryAgent
+  if (this.globalBranchData) {
+    data['filter_by_branch'] = this.globalBranchData
   }
   if (this.searchValue) {
     this.page = 1;
@@ -122,6 +151,9 @@ getDropData(tableFilter?) {
   data['delivery_type'] = "DROP"
   if(this.currDeliveryAgent){
     data['delivery_agent'] = this.currDeliveryAgent
+  }
+  if(this.currDistributor){
+    data['distributor_firm'] = this.currDistributor
   }
   this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
     if (res?.success) {
@@ -207,6 +239,20 @@ customerActions(type, data) {
 onTabChange(tab) {
   this.selectedIndex = tab
   this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.selectedIndex } });
+  this.getDropData();
+}
+
+getDistributors(){
+  let data = {}
+   data['page'] = 1;
+   data['limit'] = 30
+  this.http.getDistributorsList(data).subscribe((res: any) => {
+    if(res?.success){
+      this.distributorList = res?.data?.results
+    }else{
+      this.message.error(res?.message)
+    }  
+})
 }
 
 }

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, Validators } from '@angular/forms';
+import { FormBuilder, Validators, FormGroup } from '@angular/forms';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
@@ -24,7 +24,7 @@ export class AuthorizationPolicyComponent implements OnInit {
     "value" : ""
   };
   authTableData:any;
-  loanAmountForm: any;
+  loanAmountForm: FormGroup;
   NumOfloanForm: any;
 
   ngOnInit(): void {
@@ -94,7 +94,7 @@ export class AuthorizationPolicyComponent implements OnInit {
             this.isModalOpen=false;
             this.getAuthorizationPolicy();
             this.loanAmountForm.reset();
-            this.loanAmountForm(formData).get('newLoanAmount').clearValidators();
+            this.loanAmountForm.get('newLoanAmount').clearValidators();
          } else{
              this.message.error(res?.message);
              this.isOkLoading=false;
