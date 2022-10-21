@@ -81,8 +81,10 @@ const routes: Routes = [
           parent: 'Collaterals',
           custom_url: 'collaterals',
           globalCommonData: {
-            hideBranchFilter: true,
-            hidGlobalButton: true,
+            hideBranchFilter: false,
+            hidGlobalButton: false,
+            btn_name: '+ Schedule Drop',
+            btn_url: '/collaterals/drop/schedule-drop'
           },
         }
       },

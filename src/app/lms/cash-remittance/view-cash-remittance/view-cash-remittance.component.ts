@@ -38,9 +38,6 @@ export class ViewCashRemittanceComponent implements OnInit {
       }
     })
     this.getViewCashRemittanceList();
-    this.remarkShow=this.formBuilder.group({
-      remark: [this.reamarks],
-    })
   }
   stakeHolderStatus:any;
   remarkShow : FormGroup;
@@ -72,7 +69,6 @@ export class ViewCashRemittanceComponent implements OnInit {
     // d.setMonth(d.getMonth() - 3);
   };
    remittanceData:any ;
-   reamarks:any="";
   getViewCashRemittanceList() {
     this.api_loader["listLoader"] = true;
     let data = new FormData();
@@ -89,8 +85,7 @@ export class ViewCashRemittanceComponent implements OnInit {
        }
         this.viewCashRemittanceData=res?.data?.cash_loans;
         this.total_count=res?.data?.cash_loans.length;
-        this.reamarks=res?.data?.remarks;
-        this.remarkShow.setValue({'remark': this.reamarks})
+        
         
       
       } else {

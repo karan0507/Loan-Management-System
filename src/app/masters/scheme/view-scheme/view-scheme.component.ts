@@ -14,20 +14,22 @@ export class ViewSchemeComponent implements OnInit {
     private acRoute: ActivatedRoute) { }
   viewDistTabs : any = [{name:'General'}]
   total_count : any
+  isModalOpen:boolean;
+  isOkLoading:boolean
   ngOnInit(): void {
-   this.getVaultDetails();
+   this.getSchemeDetails();
   }
    
   details:any;
   schemeList:any[];
   cardLoader:boolean;
-  getVaultDetails(){
+  schemeId:any;
+  getSchemeDetails(){
     this.cardLoader=true;    
-    let id:any=null;
     this.acRoute.queryParams.subscribe((res: any) => {
-      if (res?.id) id = res.id;
+      if (res?.id) this.schemeId = res.id;
     });
-    this.http.getShowScheme(id).subscribe(res => {
+    this.http.getShowScheme(this.schemeId).subscribe(res => {
       this.cardLoader=false;
       if (res?.success) {
         this.details = res?.data;
@@ -38,5 +40,17 @@ export class ViewSchemeComponent implements OnInit {
     })
   }
 
-
+  onStatusChange(status){
+    this.isOkLoading=true;
+    this.http.makeSchemeAcitiveInactive(this.schemeId, status).subscribe(res=>{
+      if (res?.success) {
+        this.getSchemeDetails();
+        this.message.success(res?.message);
+        this.isOkLoading=false;
+        this.isModalOpen=false;
+      } else {
+        this.message.error(res?.message);
+      }
+    }, err=>  this.isOkLoading=false)
+  }
 }

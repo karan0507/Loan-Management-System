@@ -50,25 +50,25 @@
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">Total Amount</label>
-                        <h6> {{remittanceData?.total_amount ? remittanceData?.total_amount : '-'}}</h6>
+                        <h6> ₹{{remittanceData?.total_amount ? remittanceData?.total_amount : '-'}}</h6>
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">Date & Time</label>
-                        <h6>{{remittanceData?.action_at ? remittanceData?.action_at :'-'}}</h6>
+                        <h6>{{remittanceData?.action_at ?( remittanceData?.action_at | date : "medium") :'-'}}</h6>
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">Transaction ID</label>
                         <h6>{{remittanceData?.unique_transaction_number ? remittanceData?.unique_transaction_number : '-'}}</h6>
                     </div>
-                    <div class="col-md-4 mb-3 d-flex flex-column">
+                    <div class="col-md-4 ">
+                        
                         <label class="text-muted">remarks</label>
-                        <form nz-form [formGroup]="remarkShow">
-                           <nz-form-item>
-                            <nz-form-control>
-                           <textarea rows="4" formControlName="remark" [readonly]="true" style="background-color: #e8f2f3; " nz-input ><h6></h6></textarea>
-                             </nz-form-control>    
-                    </nz-form-item>   
-                    </form>
+                         <div style="border : 1px solid #5e807b" class="rounded">
+                         <h6 style="text-align: justify; padding: 6px;">{{remittanceData?.remarks}}</h6>
+                         </div>
+                        
+
+                       
                     </div>
 
                 </div>

@@ -14,16 +14,12 @@
             <ul nz-menu>
                 <li nz-menu-item routerLink="/masters/vaults/edit-vault"
                 [queryParams]="{id: details?.id}">Edit</li>
-                <!-- <li nz-menu-item (click)="openAcDcModal()"
-                    >
-                    <span class="font-size-12 mr-2">Inactive</span>
-                    <nz-switch [(ngModel)]="switchValue"></nz-switch>
-                    <span class="font-size-12 ml-2">Active</span>
-                </li> -->
+                <li nz-menu-item (click)="isModalOpen=true">Change Status</li>
             </ul>
         </nz-dropdown-menu>
     </div>
-    <!-- [nzTabBarExtraContent]="extraTemplate" -->
+    <app-status-change-modal [isModalOpen]="isModalOpen" [stackHolder]="'for_vault'" [isOkLoading]="isOkLoading" (statusChange)="onStatusChange($event)" (closeModal)="isModalOpen= $event"></app-status-change-modal>
+
     <section>
         <div class="row mb-3">
 

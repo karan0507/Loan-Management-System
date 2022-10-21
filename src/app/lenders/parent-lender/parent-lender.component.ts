@@ -27,11 +27,8 @@ customRanges = {
   // d.setMonth(d.getMonth() - 3);
 };
   constructor(private http: HttpService, private message: NzMessageService) { }
-  // modal
-  isDeleteModalOpen: boolean = false;
-  isModalOpen: boolean = false;
+
   isOkLoading: boolean = false;
-  switchValue: boolean = false;
 
   // loader
   api_call_loader = {
@@ -103,59 +100,7 @@ customRanges = {
     this.filterByValue = null;
     this.getLendersList();
   }
-
-  //delete modal
-  branchId: number;
-  branch_code: string;
-  openDeleteModal(id: number, branch_code: string) {
-    this.branchId = id;
-    this.isDeleteModalOpen = true;
-    this.branch_code = branch_code;
-  }
-  closeDeleteModal(id: number) {
-    this.branchId = null;
-    this.isDeleteModalOpen = false;
-  } 
-
-  // delete 
-  onDelete() {
-    this.isOkLoading = true;
-    this.http.deleteBranch(this.branchId).subscribe((res: any) => {
-      if (res?.success) {
-        this.isOkLoading = false;
-        this.isDeleteModalOpen = false;
-        this.branchId = null;
-        this.message.success(res?.message);
-        this.getLendersList();
-      } else {
-        this.message.error(res?.message);
-        this.isOkLoading = false;
-      }
-    })
-  }
-
-  //status toggle
-  openAcDcModal(id: number) {
-    this.branchId = id;
-    this.isModalOpen = true;
-  }
-  closeAcDcModal() {
-    this.branchId = null;
-    this.isModalOpen = false;
-  }
-  onMakeActiveInactive() {
-    this.http.makeBranchActiveInactive(this.branchId).subscribe(res => {
-      if (res?.success) {
-        this.isModalOpen = false;
-        this.branchId = null;
-        this.message.success(res?.message);
-        this.getLendersList();
-      } else {
-        this.message.error(res?.message);
-      }
-
-    })
-  }
+ 
 
   //date filter
   dateFilterValues: any;
