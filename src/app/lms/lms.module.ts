@@ -18,6 +18,7 @@ import { ThemeConstantService } from '../shared/services/theme-constant.service'
 import { CashRemittanceComponent } from './cash-remittance/cash-remittance.component';
 import { ViewCashRemittanceComponent } from './cash-remittance/view-cash-remittance/view-cash-remittance.component';
 import { CommonViewComponent } from './common-view/common-view.component';
+import { SharedModule } from '../shared/shared.module';
 
 
 @NgModule({
@@ -28,7 +29,8 @@ import { CommonViewComponent } from './common-view/common-view.component';
     ReactiveFormsModule,
     FormsModule,
     DemoNgZorroAntdModule,
-    NgChartjsModule
+    NgChartjsModule,
+    SharedModule
   ],
   providers:[ThemeConstantService]
 })

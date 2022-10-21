@@ -19,6 +19,8 @@ import { AvoidNumbersDirective } from './directives/avoid-numbers.directive';
 import { SpecialCharacterDirective } from './directives/special-character.directive';
 import { StatusChangeModalComponent } from './components/status-change-modal/status-change-modal.component';
 // import { ConfirmDialogComponent } from './components/check-guard-modal/confirm-dialog/confirm-dialog.component';
+import { AllowDecimalDirective } from './directives/allow-only-number-decimal.directive';
+
 
 @NgModule({
     exports: [
@@ -34,7 +36,8 @@ import { StatusChangeModalComponent } from './components/status-change-modal/sta
         AllowOnlyNumberDirective,
         AvoidNumbersDirective,
         SpecialCharacterDirective,
-        StatusChangeModalComponent
+        StatusChangeModalComponent,
+        AllowDecimalDirective
     ],
     imports: [
         RouterModule,
@@ -55,7 +58,8 @@ import { StatusChangeModalComponent } from './components/status-change-modal/sta
         AllowOnlyNumberDirective,
         AvoidNumbersDirective,
         SpecialCharacterDirective,
-        StatusChangeModalComponent
+        StatusChangeModalComponent,
+        AllowDecimalDirective
         // ConfirmDialogComponent
     ],
     providers: [

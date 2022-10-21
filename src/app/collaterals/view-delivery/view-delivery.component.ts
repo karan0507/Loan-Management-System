@@ -1,5 +1,8 @@
+import { GlobalServicesService } from './../../shared/services/global-services.service';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { HttpService } from 'src/app/shared/services/http.service';
 import { Component, OnInit } from '@angular/core';
-import { Data } from '@angular/router';
+import { Data, ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-view-delivery',
@@ -11,7 +14,8 @@ export class ViewDeliveryComponent implements OnInit {
   { status: 'Reached Tanishq', time: '05-06-2022    10:00 AM' }, { status: 'Picked up Collaterals', time: '05-06-2022    10:00 AM' }, { status: 'Reaching Candere', time: '' }
   ]
   api_call_loader = {
-    'listLoader': false
+    'listLoader': false,
+    'cardLoader': false
   }
   deliveryDataList: any[] = [
     { id: 1, first_name: 'Tanishq', address: 'Shop No.3/3A, 36, Turner Rd, Bandra West, Mumbai, Maharashtra 400050', collaterals: '3', loanId: 'L - 0001', sr_no: '4234234', pickupTime: '10:00 - 11:00 AM', status: 'Delivered' },
@@ -21,25 +25,47 @@ export class ViewDeliveryComponent implements OnInit {
   ]
   total_count: any = 1
   globalPageSize: any = '30'
-  page: any = 1
-  lat = 51.678418;
-  lng = 7.809007;
+  page: any = 1;
+  lat = 19.12789035227457;
+  lng = 72.83579485396895;
   // Checked:
   checked: boolean = false;
   indeterminate: boolean = false;
   listOfCurrentPageData: readonly Data[] = [];
   setOfCheckedId = new Set<number>();
-  agent:any = {
-                      url: "assets/images/icons/icons8-delivery-victoruler-flat-96-removebg-preview.png",
-                      scaledSize: {
-                        width: '20px',
-                        height: '20px'
-                      }
-                    }
-    
-  constructor() { }
+  agent: any = {
+    url: "assets/images/icons/icons8-delivery-victoruler-flat-96-removebg-preview.png",
+    scaledSize: {
+      width: '20px',
+      height: '20px'
+    }
+  }
+
+  currDeliveryId: any;
+  currDeliveryData: any;
+  statusList : any = [];
+  currStatus : any
+  constructor(private http: HttpService, private message: NzMessageService, private acroute: ActivatedRoute, public global:GlobalServicesService) { }
 
   ngOnInit(): void {
+    this.acroute.queryParams.subscribe((params: any) => {
+      if (params['id']) {
+        this.currDeliveryId = params['id'];
+        this.getDeliveryDetails()
+      }
+    })
+  }
+
+  getDeliveryDetails() {
+    this.api_call_loader['cardLoader'] = true
+    this.http.getDeliveryDetails(this.currDeliveryId).subscribe((res: any) => {
+      if (res?.success) {
+        this.currDeliveryData = res.data
+        this.api_call_loader['cardLoader'] = false
+      } else {
+        this.api_call_loader['cardLoader'] = false
+      }
+    })
   }
 
   getStatusData(tableData?) {
@@ -90,6 +116,27 @@ export class ViewDeliveryComponent implements OnInit {
     const listOfEnabledData = this.listOfCurrentPageData.filter(({ disabled }) => !disabled);
     this.checked = listOfEnabledData.every(({ id }) => this.setOfCheckedId.has(id));
     this.indeterminate = listOfEnabledData.some(({ id }) => this.setOfCheckedId.has(id)) && !this.checked;
+  }
+
+  getStatusList(){
+    let data = { status: 'for_delivery' }
+    this.http.getStatusForActions(data).subscribe((res:any)=>{
+      this.statusList = res?.data;
+    })
+  }
+  
+  updateStatusDelivery(){
+    if(!this.currStatus){
+      return 
+    }
+    this.http.updateDeliveryStatus(this.currDeliveryId).subscribe((res:any)=>{
+      if(res?.success){
+        this.message.success(res?.message);
+        this.getDeliveryDetails()
+      }else{
+        this.message.error(res?.message)
+      }
+    })
   }
 
 }
