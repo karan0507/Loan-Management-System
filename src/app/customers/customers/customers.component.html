@@ -89,9 +89,9 @@
                                 {{data?.distributor?.length > 0 ? (data?.distributor?.length) : '-' }}
                             </div>
                         </td>
-                        <td>₹{{data?.total_loan_amount ? global.amountFromatterFinction(data?.total_loan_amount) : '0'}}
+                        <td>₹{{data?.total_loan_amount ? data?.total_loan_amount : '0'}}
                         </td>
-                        <td>₹{{ data?.outstanding_amount ? global.amountFromatterFinction(data?.outstanding_amount) :
+                        <td>₹{{ data?.outstanding_amount ? data?.outstanding_amount :
                             '0' }}</td>
                         <td >{{ data?.created_at ? (data?.created_at | date: "medium") : '--' }}</td>
                         <td>{{(data?.created_by ?  ' ' + data?.created_by  : '-')}}</td>

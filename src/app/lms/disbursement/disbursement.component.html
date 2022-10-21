@@ -78,11 +78,11 @@
                         <td>{{item.loan_request?.customer?.customer_code? item.loan_request?.customer?.customer_code:'-'}}</td>
                         <td>{{item.loan_request?.distributor_firm?.firm_name? item.loan_request?.distributor_firm?.firm_name:'-'}}</td>
                         <td>{{item.disbursement_unique_id? item.disbursement_unique_id:'-'}}</td>
-                        <td>₹ {{global.amountFromatterFinction(item.eligible_loan_value? item.eligible_loan_value:0)}}</td>
-                        <td>₹ {{global.amountFromatterFinction(item.requested_loan_value? item.requested_loan_value:0)}}</td>
-                        <td>₹ {{global.amountFromatterFinction(item.approved_loan_value? item.approved_loan_value:0)}}</td>
-                        <td>₹ {{global.amountFromatterFinction(item.fees_amount? item.fees_amount:0)}}</td>
-                        <td>₹ {{global.amountFromatterFinction(item.disbursed_amount? item.disbursed_amount:0)}}</td>
+                        <td>₹ {{item.eligible_loan_value? item.eligible_loan_value:0}}</td>
+                        <td>₹ {{item.requested_loan_value? item.requested_loan_value:0}}</td>
+                        <td>₹ {{item.approved_loan_value? item.approved_loan_value:0}}</td>
+                        <td>₹ {{item.fees_amount? item.fees_amount:0}}</td>
+                        <td>₹ {{item.disbursed_amount? item.disbursed_amount:0}}</td>
                         <td>{{item.disbursed_at? (item.disbursed_at | date: 'medium'):'-'}}</td>
                         <td>{{item.action_by?.first_name? item.action_by?.first_name:'-'}}</td>
                         <td>{{item.stakeholder_status?.name? item.stakeholder_status?.name:'-'}}</td>
