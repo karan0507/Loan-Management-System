@@ -4,7 +4,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">NBFC Name</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="nbfcNameErrorTpl">
-        <input nz-input formControlName="nbfcName" (change)="isDirty = true" />
+        <input nz-input formControlName="nbfcName" placeholder="Enter NBFC Name" (change)="isDirty = true" />
         <ng-template #nbfcNameErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your NBFC name!</ng-container>
         </ng-template>
@@ -14,7 +14,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Address Line 1</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="addressLine1ErrorTpl">
-        <input nz-input formControlName="addressLine1"  (change)="isDirty = true" />
+        <input nz-input formControlName="addressLine1" placeholder="Enter Address Line 1" (change)="isDirty = true" />
         <ng-template #addressLine1ErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your last name!</ng-container>
         </ng-template>
@@ -24,7 +24,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Address Line 2</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="addressLine2ErrorTpl">
-        <input nz-input formControlName="addressLine2"  (change)="isDirty = true" />
+        <input nz-input formControlName="addressLine2" placeholder="Enter Address Line 2" (change)="isDirty = true" />
         <ng-template #addressLine2ErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your employee code!</ng-container>
         </ng-template>
@@ -34,7 +34,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Display Name</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="displayNameErrorTpl">
-        <input nz-input formControlName="displayName"  (change)="isDirty = true" />
+        <input nz-input formControlName="displayName" placeholder="Enter Display Name" (change)="isDirty = true" />
         <ng-template #displayNameErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your display name!</ng-container>
         </ng-template>
@@ -44,7 +44,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">City</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="cityNameErrorTpl">
-        <input nz-input formControlName="city"  (change)="isDirty = true" />
+        <input nz-input formControlName="city" placeholder="Enter City" (change)="isDirty = true" />
         <ng-template #cityNameErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your city name!</ng-container>
         </ng-template>
@@ -54,7 +54,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Pin Code</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="pinCodeErrorTpl">
-        <input nz-input formControlName="pinCode" OnlyNumber noSpecialCharacter />
+        <input nz-input formControlName="pinCode" placeholder="Enter Pin Code" OnlyNumber noSpecialCharacter />
         <ng-template #pinCodeErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your Pin Code!</ng-container>
         </ng-template>
@@ -76,7 +76,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Phone no</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="mobileNumErrorTpl">
-        <input nz-input formControlName="contactNum" OnlyNumber noSpecialCharacter />
+        <input nz-input formControlName="contactNum" placeholder="Enter Phone no" OnlyNumber noSpecialCharacter />
         <ng-template #mobileNumErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your phone no!</ng-container>
         </ng-template>
@@ -113,7 +113,7 @@
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Name</nz-form-label>
         <nz-form-control [nzSpan]="14"  [nzErrorTip]="nameErrorTpl">
-          <input nz-input formControlName="name" avoidNumbers noSpecialCharacter/>
+          <input nz-input formControlName="name" placeholder="Enter Name" avoidNumbers noSpecialCharacter/>
           <ng-template #nameErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your name!</ng-container>
           </ng-template>
@@ -123,7 +123,7 @@
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Phone no</nz-form-label>
         <nz-form-control [nzSpan]="14"  [nzErrorTip]="phoneNumErrorTpl">
-          <input nz-input formControlName="phoneNum" OnlyNumber noSpecialCharacter />
+          <input nz-input formControlName="phoneNum" placeholder="Enter Phone no" OnlyNumber noSpecialCharacter />
           <ng-template #phoneNumErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your phone no!</ng-container>
           </ng-template>
@@ -147,7 +147,7 @@
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Bank Name</nz-form-label>
         <nz-form-control [nzSpan]="14"  [nzErrorTip]="bankNameErrorTpl">
-          <input nz-input formControlName="bankName"  (change)="isDirty = true" />
+          <input nz-input formControlName="bankName" placeholder="Enter Bank Name" (change)="isDirty = true" />
           <ng-template #bankNameErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your bank name!</ng-container>
           </ng-template>
@@ -155,9 +155,9 @@
       </nz-form-item>
 
       <nz-form-item class="col-lg-6">
-        <nz-form-label [nzSpan]="9" nzRequired class="text-left">Ac. Holder Name</nz-form-label>
+        <nz-form-label [nzSpan]="9" nzRequired class="text-left">A/C Holder Name</nz-form-label>
         <nz-form-control [nzSpan]="14"  [nzErrorTip]="acHolderNameErrorTpl">
-          <input nz-input formControlName="acHolderName" noSpecialCharacter avoidNumbers/>
+          <input nz-input formControlName="acHolderName" placeholder="Enter A/C Holder Name" noSpecialCharacter avoidNumbers/>
           <ng-template #acHolderNameErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your Ac. Holder Name!</ng-container>
           </ng-template>
@@ -167,7 +167,7 @@
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">A/C number</nz-form-label>
         <nz-form-control [nzSpan]="14"  [nzErrorTip]="acNumErrorTpl">
-          <input nz-input formControlName="acNum"  (change)="isDirty = true"/>
+          <input nz-input formControlName="acNum" placeholder="Enter A/C number" (change)="isDirty = true"/>
           <ng-template #acNumErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your A/C number!</ng-container>
           </ng-template>
@@ -177,7 +177,7 @@
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">IFSC Code</nz-form-label>
         <nz-form-control [nzSpan]="14"  [nzErrorTip]="ifscCodeErrorTpl">
-          <input nz-input formControlName="ifscCode" noSpecialCharacter />
+          <input nz-input formControlName="ifscCode" placeholder="Enter IFSC Code" noSpecialCharacter />
           <ng-template #ifscCodeErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your IFSC code!</ng-container>
           </ng-template>
@@ -187,7 +187,7 @@
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Branch</nz-form-label>
         <nz-form-control [nzSpan]="14"  [nzErrorTip]="branchErrorTpl">
-          <input nz-input formControlName="branch"  (change)="isDirty = true" />
+          <input nz-input formControlName="branch" placeholder="Enter Branch" (change)="isDirty = true" />
           <ng-template #branchErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your branch!</ng-container>
           </ng-template>
@@ -197,7 +197,7 @@
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">UPI ID</nz-form-label>
         <nz-form-control [nzSpan]="14"  [nzErrorTip]="upiIDErrorTpl">
-          <input nz-input formControlName="upiID"  (change)="isDirty = true" />
+          <input nz-input formControlName="upiID" placeholder="Enter UPI ID" (change)="isDirty = true" />
           <ng-template #upiIDErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your UPI ID!</ng-container>
           </ng-template>
@@ -210,7 +210,7 @@
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Aadhar Card no</nz-form-label>
         <nz-form-control [nzSpan]="14"  [nzErrorTip]="aadharNumErrorTpl">
-          <input nz-input formControlName="aadharNum" OnlyNumber noSpecialCharacter/>
+          <input nz-input formControlName="aadharNum" placeholder="Enter Aadhar Card no" OnlyNumber noSpecialCharacter/>
           <ng-template #aadharNumErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your aadhar card no!</ng-container>
           </ng-template>
@@ -220,7 +220,7 @@
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">PAN no</nz-form-label>
         <nz-form-control [nzSpan]="14"  [nzErrorTip]="panNumErrorTpl">
-          <input nz-input formControlName="panNum" noSpecialCharacter/>
+          <input nz-input formControlName="panNum"  placeholder="Enter PAN Card no" noSpecialCharacter/>
           <ng-template #panNumErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your PAN no!</ng-container>
           </ng-template>
