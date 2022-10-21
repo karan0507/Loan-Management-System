@@ -64,18 +64,19 @@ export class DisbursementComponent implements OnInit {
   getDisbursment(tableFilter?) {
     this.api_loader['listLoader'] = true;
     let data = new FormData();
+    let param = {}
     if(this.globalBranchData){
       data.append('branch',this.globalBranchData);
     }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
-      data.append('page',this.page);
-      data.append('limit',this.globalPageSize)
+      param['page']=this.page;
+     param['limit']=this.globalPageSize
     }
     else {
-      data.append('page',this.page)
-      data.append('limit',this.globalPageSize);
+      param['page']=this.page;
+     param['limit']=this.globalPageSize
     }
     if (this.dateFilterValues?.length > 0) {
       data.append('start_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
@@ -83,13 +84,13 @@ export class DisbursementComponent implements OnInit {
     }
     if (this.searchValue) {
       this.page = 1;
-      data.append('page',this.page);
+      param['page']=this.page;
       data.append('search_param',this.searchValue);
     }
 
     if (this.status!='0') {
       this.page = 1;
-      data.append('page',this.page);
+      param['page']=this.page;
       data.append('disbursement_status',this.status)
     }
     if(this.distributorFilter){
@@ -99,7 +100,7 @@ export class DisbursementComponent implements OnInit {
       data.append('customer_user',this.customerFilter);
     }
 
-    this.http.getDisbursementList(data).subscribe((res: any) => {
+    this.http.getDisbursementList(data,param).subscribe((res: any) => {
       if (res?.success) {
         this.api_loader['listLoader'] = false;
         this.total_count = res?.total_count;
