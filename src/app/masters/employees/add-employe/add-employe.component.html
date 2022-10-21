@@ -88,7 +88,7 @@
     <!-- branch -->
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Assign Branch</nz-form-label>
-      <nz-form-control [nzSpan]="14" nzErrorTip="Please select Stockists">
+      <nz-form-control [nzSpan]="14" nzErrorTip="Please select Branch">
 
         <nz-select  formControlName="branch" nzMode="multiple" [nzMaxTagCount]="2" nzPlaceHolder="Please select branch" (click)="isDirty = true">
           <nz-option *ngFor="let option of branchList" [nzLabel]="option.branch_name" [nzValue]="option.id"></nz-option>
