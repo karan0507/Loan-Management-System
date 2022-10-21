@@ -17,6 +17,7 @@ import { DirtycheckGuard } from './services/dirtycheck.guard';
 import { AllowOnlyNumberDirective } from './directives/allow-only-number.directive';
 import { AvoidNumbersDirective } from './directives/avoid-numbers.directive';
 import { SpecialCharacterDirective } from './directives/special-character.directive';
+import { StatusChangeModalComponent } from './components/status-change-modal/status-change-modal.component';
 // import { ConfirmDialogComponent } from './components/check-guard-modal/confirm-dialog/confirm-dialog.component';
 
 @NgModule({
@@ -32,7 +33,8 @@ import { SpecialCharacterDirective } from './directives/special-character.direct
         FilterPipe,
         AllowOnlyNumberDirective,
         AvoidNumbersDirective,
-        SpecialCharacterDirective
+        SpecialCharacterDirective,
+        StatusChangeModalComponent
     ],
     imports: [
         RouterModule,
@@ -52,7 +54,8 @@ import { SpecialCharacterDirective } from './directives/special-character.direct
         FilterPipe,
         AllowOnlyNumberDirective,
         AvoidNumbersDirective,
-        SpecialCharacterDirective
+        SpecialCharacterDirective,
+        StatusChangeModalComponent
         // ConfirmDialogComponent
     ],
     providers: [
