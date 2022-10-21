@@ -20,7 +20,7 @@
                     <td nzWidth="5rem">{{i+1}}</td>
                     <td>{{item.received_date? (item.received_date | date: "short"): '-'}}</td>
                     <td>{{item.transaction_reference_number? item.transaction_reference_number:'-'}}</td>
-                    <td>₹ {{item.amount ? global.amountFromatterFinction(item.amount) : '0'}}</td>
+                    <td>₹ {{item.amount ? item.amount : '0'}}</td>
                 </tr>
             </tbody>
         </nz-table>
@@ -44,7 +44,7 @@
                         <ng-container *ngIf="control.hasError('required')">Please input amount!</ng-container>
                     </ng-template>
                 </nz-form-control>
-                <span class="text-primary">₹ {{amountText ? global.amountFromatterFinction(amountText) : '0'}}</span>
+                <span class="text-primary">₹ {{amountText ? amountText : '0'}}</span>
             </nz-form-item>
             <nz-form-item>
                 <!-- Transaction  -->

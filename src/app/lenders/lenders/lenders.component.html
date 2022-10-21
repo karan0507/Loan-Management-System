@@ -62,9 +62,9 @@
                         <td>{{lender.lender_parent}}</td> 
                         <td>{{lender.created_at | date: "medium"}} </td> 
                         <td>{{lender.nbfc_line_given}}</td>
-                        <td>₹ {{lender.amt_received ? global.amountFromatterFinction(lender.amt_received) : '0'}}</td>
-                        <td>₹ {{lender.amt_disbursed_as_loan ? global.amountFromatterFinction(lender.amt_disbursed_as_loan) : '0'}}</td>
-                        <td>₹ {{lender.amt_outstanding ? global.amountFromatterFinction(lender.amt_outstanding) : '0'}}</td>
+                        <td>₹ {{lender.amt_received ? lender.amt_received : '0'}}</td>
+                        <td>₹ {{lender.amt_disbursed_as_loan ? lender.amt_disbursed_as_loan : '0'}}</td>
+                        <td>₹ {{lender.amt_outstanding ? lender.amt_outstanding : '0'}}</td>
                         <td>{{lender.verified_kyc}}</td>
                         <td>{{lender.is_active}}</td>
                         <td nzRight>
@@ -111,35 +111,4 @@
         </div>
     </nz-card>
 
-</section>
-
-<section class="wrapper">
-    <!-- [nzWidth]="isAuthorizeUser ? '1000px' : '600px'" -->
-    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="null" [nzClosable]="true "
-        (nzOnCancel)="closeAcDcModal()" [nzFooter]="null">
-
-        <section>
-            <div class="d-flex flex-column justify-content-center">
-                <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-                <h3 class="text-center my-3">This action will <span *ngIf="!switchValue">Deactivate</span> <span
-                        *ngIf="switchValue">Activate</span> this lender</h3>
-                <p class="text-center">If required, you can <span *ngIf="switchValue">Deactivate</span> <span
-                        *ngIf="!switchValue">Activate</span> this lender after 15 days</p>
-                <h6 class="text-center my-3">Are you sure?</h6>
-                <div class="d-flex justify-content-center">
-                    <button nz-button class="text-black border-dark" (click)="closeAcDcModal()" nzType="default"
-                        nzGhost>Cancel</button>
-                    <button nz-button (click)="onMakeActiveInactive()" nzType="primary" class="ml-3 px-5">Ok</button>
-
-                </div>
-            </div>
-        </section>
-
-     
-
-    </nz-modal>
-
-    
-    <app-update-line [isUpdateLineModalOpen]="isUpdateLineModalOpen" [LenderLineId]="LenderLineId" [LineList]="LineList" [total]="total" [api_call_loader]="api_call_loader" (closeLine)="closeLineModal($event)" (addLine)="getLineList()"></app-update-line>
-    <app-amount-received [isUpdateAmountModalOpen]="isUpdateAmountModalOpen" [amountDetails]="amountDetails" [api_call_loader]="api_call_loader" (closeModal)="closeAmountModal($event)" (addAmount)="getAmountList()"></app-amount-received>
 </section>

@@ -69,8 +69,8 @@
                         <td>{{loan.loan_unique_id? loan.loan_unique_id:'-'}}</td>
                         <td nzWidth="10rem" class="text-left">{{loan.firm_name? loan.firm_name:'-'}}</td>
                         <td>{{loan.customer_name ? loan.customer_name :'-'}}</td>
-                        <td>₹ {{global.amountFromatterFinction(loan.loan_amount? loan.loan_amount:0)}}</td>
-                        <td>₹ {{global.amountFromatterFinction(loan.outstanding_amount? loan.outstanding_amount:0)}}
+                        <td>₹ {{loan.loan_amount? loan.loan_amount:0}}</td>
+                        <td>₹ {{loan.outstanding_amount? loan.outstanding_amount:0}}
                         </td>
                         <td>{{loan.loan_disbursement_date ? (loan.loan_disbursement_date | date: "medium") : '-'}}</td>
                         <td>{{loan.loan_due_date ? (loan.loan_due_date | date: "MMM d, y") : '-'}} </td>

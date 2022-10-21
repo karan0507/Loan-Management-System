@@ -13,7 +13,7 @@
     <div class="d-flex justify-content-between">
         <h6 class="my-2">{{data.rule_text}}</h6>
         <div class="d-flex">
-            <h6 class="my-2" *ngIf="i==0">₹ {{global.amountFromatterFinction(data.value)}}</h6>
+            <h6 class="my-2" *ngIf="i==0">₹ {{data.value}}</h6>
             <h6 class="my-2" *ngIf="i==1"> {{data.value}}</h6>
             <a class="text-dark font-size-20 ms-4" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
                 [nzPlacement]="'bottomRight'" [nzDropdownMenu]="editDropDown1">
@@ -67,7 +67,7 @@
                 <nz-form-label [nzSpan]="24" class=" text-left">Current Maximum Loan Amount</nz-form-label>
                 <nz-form-control [nzSpan]="24" >
                     <input type="text" nz-input formControlName="currentLoanAmount" readonly placeholder="Type New Value" />
-                    <!-- <span class="text-primary" *ngIf="rupeesValue.length>0">{{'₹'+global.amountFromatterFinction(rupeesValue)}}</span> -->
+                    <!-- <span class="text-primary" *ngIf="rupeesValue.length>0">{{'₹'+(rupeesValue)}}</span> -->
                     <!-- <ng-template #amountErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input amount!</ng-container>
                     </ng-template> -->
@@ -77,7 +77,7 @@
                 <nz-form-label [nzSpan]="24" class=" text-left">New Maximum Loan Amount</nz-form-label>
                 <nz-form-control [nzSpan]="24" [nzErrorTip]="amountErrorTpl">
                     <input type="text" nz-input formControlName="newLoanAmount" placeholder="Type New Value" allowDecimal/>
-                    <!-- <span class="text-primary" *ngIf="rupeesValue.length>0">{{'₹'+global.amountFromatterFinction(rupeesValue)}}</span> -->
+                    <!-- <span class="text-primary" *ngIf="rupeesValue.length>0">{{'₹'+(rupeesValue)}}</span> -->
                     <ng-template #amountErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input amount!</ng-container>
                     </ng-template>
@@ -91,7 +91,7 @@
                 <nz-form-label [nzSpan]="24" class=" text-left">Current Maximum No. of Loans</nz-form-label>
                 <nz-form-control [nzSpan]="24" [nzErrorTip]="amountErrorTpl">
                     <input type="text" nz-input formControlName="currentNumOFLoan" readonly placeholder="Type New Value" />
-                    <!-- <span class="text-primary" *ngIf="rupeesValue.length>0">{{'₹'+global.amountFromatterFinction(rupeesValue)}}</span> -->
+                    <!-- <span class="text-primary" *ngIf="rupeesValue.length>0">{{'₹'+(rupeesValue)}}</span> -->
                     <ng-template #amountErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input No. of loan!</ng-container>
                     </ng-template>
@@ -101,7 +101,7 @@
                 <nz-form-label [nzSpan]="24" class=" text-left">New Maximum No. of Loans</nz-form-label>
                 <nz-form-control [nzSpan]="24" [nzErrorTip]="amountErrorTpl">
                     <input type="text" nz-input formControlName="newNumOFLoan" placeholder="Type New Value" OnlyNumber noSpecialCharacter />
-                    <!-- <span class="text-primary" *ngIf="rupeesValue.length>0">{{'₹'+global.amountFromatterFinction(rupeesValue)}}</span> -->
+                    <!-- <span class="text-primary" *ngIf="rupeesValue.length>0">{{'₹'+(rupeesValue)}}</span> -->
                     <ng-template #amountErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input No. of loan!</ng-container>
                     </ng-template>
