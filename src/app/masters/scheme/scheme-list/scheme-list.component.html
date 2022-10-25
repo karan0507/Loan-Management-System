@@ -31,13 +31,11 @@
                 </nz-select>
             </div>
         </div>
-        <!-- [nzScroll]="{ x: '2200px', y: '45vh' }"  -->
         <div class="totalCount">
             <nz-table #basicTable [nzData]="schemeList" [nzTotal]="total_count" [nzFrontPagination]="false"
                 [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize"
                 [nzLoading]="api_call_loader['listLoader']" [nzShowTotal]="botTotalCount"
                 (nzQueryParams)="schemeList[0] ? getSchemeList($event) : ''" [nzScroll]="{ x: '1500px', y: '50vh' }">
-                <!-- [nzScroll]="{ x: '1500px', y: '' }" -->
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
@@ -46,7 +44,7 @@
                         <th>Scheme Details</th>
                         <th>Activate Date</th>
                         <th>Deactivate Date</th>
-                        <th># of Lenders</th>
+                        <th>#Lenders</th>
                         <th>Created On</th>
                         <th>Created By</th>
                         <th nzRight>Status</th>
