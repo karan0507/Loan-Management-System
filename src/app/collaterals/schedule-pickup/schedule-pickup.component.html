@@ -107,7 +107,7 @@
                         (nzCheckedChange)="onItemChecked(data.id, $event)"></td>
                         <td>{{i+1}}</td>
                         <!-- <td>{{data.branchName}}</td> -->
-                        <td>{{data?.distributor_user?.first_name ?  data?.distributor_user?.first_name + ' ' + (data?.distributor_user?.last_name ? data?.distributor_user?.last_name : '') : (data?.distributor_user?.last_name ? data?.distributor_user?.last_name : '')}}</td>
+                        <td>{{data?.distributor_user?.firm_name ?  data?.distributor_user?.firm_name + ' ' + (data?.distributor_user?.last_name ? data?.distributor_user?.last_name : '') : (data?.distributor_user?.last_name ? data?.distributor_user?.last_name : '')}}</td>
                         <td>Wadi</td>
                         <td>{{data?.loan_unique_id}}</td>  
                         <td>{{data?.customer ? (data?.customer?.first_name ? data?.customer?.first_name + ' ' + (data?.customer?.last_name ? data?.customer?.last_name : '' ) : (data?.customer?.last_name ? data?.customer?.last_name :'')) : ''}}</td>
