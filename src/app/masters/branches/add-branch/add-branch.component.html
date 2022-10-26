@@ -35,7 +35,9 @@
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="addressLine2ErrorTpl">
         <input nz-input formControlName="addressLine2" placeholder="Enter Address Line 2" (change)="isDirty = true" />
         <ng-template #addressLine2ErrorTpl let-control>
+          <!-- <ng-container *ngIf="control.hasError('required')">Please input Address Line 2!</ng-container> -->
           <ng-container *ngIf="control.hasError('required')">Please input Address Line 2!</ng-container>
+
         </ng-template>
       </nz-form-control>
     </nz-form-item>
