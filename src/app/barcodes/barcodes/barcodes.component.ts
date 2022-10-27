@@ -179,11 +179,17 @@ export class BarcodesComponent implements OnInit {
   }
 
   downloadMethod(data) {
-  let blob : Blob = data as Blob;
-  let a = document.createElement('a');
-  a.download  = data;
-  a.href = window.URL.createObjectURL(blob);
-  a.click() 
+    console.log(data);
+    let file = new Blob([data],  {type: "image/png"});
+    console.log(file);
+    FileSaver.saveAs(new Blob([data]), "image.png")
+    // var pom = document.createElement('a');
+    // pom.setAttribute(data, 'data:application/octet-stream,');
+    // pom.setAttribute('download', data);
+    // pom.style.display = 'none';
+    // document.body.appendChild(pom);
+    // pom.click();
+    // document.body.removeChild(pom); 
   }
 
 
