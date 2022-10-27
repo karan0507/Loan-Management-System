@@ -55,7 +55,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">State</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="stateErrorTpl">
-        <nz-select formControlName="state" nzPlaceHolder="Select state" nzShowSearch nzAllowClear (change)="isDirty = true">
+        <nz-select formControlName="state" (nzFocus)="getStates()" nzPlaceHolder="Select state" nzShowSearch nzAllowClear (change)="isDirty = true">
           <nz-option *ngFor="let state of statesList" [nzValue]="state.id" [nzLabel]="state.name"></nz-option>
         </nz-select>
         <ng-template #stateErrorTpl let-control>

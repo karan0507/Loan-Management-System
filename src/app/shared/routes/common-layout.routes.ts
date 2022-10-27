@@ -50,6 +50,10 @@ export const CommonLayout_ROUTES: Routes = [
         loadChildren: () => import('../../barcodes/barcodes.module').then(m => m.BarcodesModule),
     },
     {
+        path: 'payouts',
+        loadChildren: () => import('../../payout/payout.module').then(m => m.PayoutModule),
+    },
+    {
         path: 'access-control',
         loadChildren: () => import('../../access-control/access-control.module').then(m => m.AccessControlModule),
     },

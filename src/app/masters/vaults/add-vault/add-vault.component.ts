@@ -29,9 +29,7 @@ export class AddVaultComponent implements OnInit, ComponentCanDeactivate {
   // branchLenderToggle:boolean=t; //true for branch; false for lender
   ngOnInit(): void {
     this.route.url.includes('/edit-vault') ? this.isEditMode = true : this.isEditMode = false;
-    this.getStates();
-    this.getBranches();
-    this.getLenderList();
+
     this.addVaultForm = this.fb.group({
       vaultName: [null, [Validators.required]],
       addressLine1: [null, [Validators.required]],
@@ -46,7 +44,12 @@ export class AddVaultComponent implements OnInit, ComponentCanDeactivate {
       authorizedPersonName: [null, [Validators.required]],
     });
     this.onToggle();
-    this.setValuesForEdit();
+    if(this.isEditMode){
+      this.getStates();
+      this.getBranches();
+      this.getLenderList();
+      this.setValuesForEdit();
+    }
   }
 
   onToggle() {

@@ -57,7 +57,7 @@ export class AddLenderComponent implements OnInit, ComponentCanDeactivate {
       })
     });
 
-    this.getStates();
+ 
 
     this.acRoute.queryParams.subscribe((res: any) => {
       if (res?.id) {
@@ -65,7 +65,11 @@ export class AddLenderComponent implements OnInit, ComponentCanDeactivate {
         this.isEditMode = true;
       } else this.isEditMode = false;
     });
-    this.setValuesForEdit();
+
+    if(this.isEditMode){
+      this.getStates();
+      this.setValuesForEdit();
+    }
   }
 
 
