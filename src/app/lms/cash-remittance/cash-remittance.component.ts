@@ -12,7 +12,7 @@ import { FormGroup, FormBuilder, Validators } from '@angular/forms';
   styleUrls: ['./cash-remittance.component.css']
 })
 export class CashRemittanceComponent implements OnInit {
-
+unsubscribeList = { 'branchId': null }
 searchValue:any;
 page:any;
 globalPageSize: any ;
@@ -51,7 +51,7 @@ constructor(private formBuilder: FormBuilder,private http: HttpService, private 
     this.page=1;
     this.globalPageSize=30;
     
-    this.global.globalBranchData.subscribe((res:any)=>{
+    this.unsubscribeList['branchId'] =  this.global.globalBranchData.subscribe((res:any)=>{
       if (res) {
         this.globalBranchData = res;
         this.getCashRemittanceList();
@@ -242,4 +242,7 @@ getDistributors(){
   })
 }
 
+ngOnDestroy(): void {
+  this.unsubscribeList['branchId']?.unsubscribe()
+}
 }

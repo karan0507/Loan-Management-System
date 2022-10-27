@@ -5,9 +5,9 @@
     <div class="text-right mb-3">
         
         <label class="font-size-14 align-self-center text-muted mr-5 mb-3 mb-md-0 "> Status - 
-            <span *ngIf="stakeHolderStatus==true" class="text-dark mr-3">Approved</span>
-            <span *ngIf="stakeHolderStatus==false" class="text-dark mr-3">Rejected</span>
+            <span class="text-dark mr-3">{{remittanceData?.stakeholder_status?.name ? remittanceData?.stakeholder_status?.name : '-'}}</span>
             <img  *ngIf="stakeHolderStatus==true" src="../../../../assets/images/icons/Vectoractive.svg">
+            <!-- <span nz-icon nzType="close-circle" nzTheme="outline"></span> -->
             <!-- <img  class="mr-3" *ngIf="stakeHolderStatus==false" src="../../../../assets/images/icons/fluent_person-delete-20-regular.svg"> -->
         </label>
     </div>

@@ -50,6 +50,7 @@ Today: [new Date(), new Date()],
   vaultsFilter : any;
   status : any;
   globalBranchData:any;
+  unsubscribeList = { 'branchId': null }
   ngOnInit(): void {
     this.page = 1;
 
@@ -65,9 +66,8 @@ Today: [new Date(), new Date()],
 
       }
     })
-    // this.getCollatralsList()
   } 
-  unsubscribeList = { 'branchId': null }
+ 
   getCollatralsList(tableFilter?) {
     this.api_call_loader['listLoader'] = true
     let data = {}
@@ -87,12 +87,12 @@ Today: [new Date(), new Date()],
       data['page'] = 1
       data['keyword'] = this.searchValue
     }
-    if (this.dateFilterValues) {
+    if (this.dateFilterValues?.length > 0) {
       data['from_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
       data['to_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
     }
     if(this.distributorFilter){
-      data['distributor_firm']=this.distributorFilter;
+      data['distributor_id']=this.distributorFilter;
     }
     if(this.vaultsFilter){
       data['vault']=this.vaultsFilter;
@@ -103,8 +103,8 @@ Today: [new Date(), new Date()],
     this.api_call_loader['listLoader'] = true;
     this.http.getCollateralsList(data).subscribe((res: any) => {
       if (res?.success) {
-        this.total_count = res?.data.total_count;
         this.collatralsList = res?.data.results;
+        this.total_count = res?.data.total_count;
         this.api_call_loader['listLoader'] = false
       } else {
         this.message.error(res?.message)
@@ -117,12 +117,9 @@ Today: [new Date(), new Date()],
     this.searchValue = null;
     this.dateFilterValues = null;
     this.status = null
-    this.page = 1;
-    this.searchValue = null;
     this.vaultsFilter=null;
     this.distributorFilter=null;
     this.page = 1;
-    this.globalPageSize=30
     this.getCollatralsList();
   }
   
