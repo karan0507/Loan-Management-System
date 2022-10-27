@@ -98,6 +98,14 @@ export class ViewDistributorComponent implements OnInit {
         },
     ]
 
+    subCardDatas: any = [
+        { name: 'Total Amount Outstanding', value: 921 },
+        { name: 'Total Principal Amount Paid', value: 921 },
+        { name: 'Total Amount Disbursed', value: 921 },
+        { name: 'Loan Requests', value: 921 },
+        { name: 'Verified Users', value: 921 },
+        { name: 'Total Payout', value: 921 },
+    ]
 
     //Documents Data:
     documentData: any = [
@@ -181,8 +189,6 @@ export class ViewDistributorComponent implements OnInit {
         { name: 'Total Collateral Value (Eligible/Market)', value: 50000, src: '../../../assets/images/icons/Group 147194.svg' },
         { name: 'Total Loans Outstanding (Overdue)', value: 82000, src: '../../../assets/images/icons/Group 147221.svg' },
         { name: 'Payout Due', value: 40000 }
-        ,
-
     ]
 
     recenTransactionData: any = [
@@ -208,6 +214,9 @@ export class ViewDistributorComponent implements OnInit {
 
     // File Upload:
     fileList: NzUploadFile[] = [];
+    currDistributorDetails: any;
+
+
     constructor(private colorConfig: ThemeConstantService, public http: HttpService, private ac_route: ActivatedRoute,
         private sanitize: DomSanitizer, public global: GlobalServicesService, private router: Router, public message: NzMessageService) { }
 
@@ -219,7 +228,7 @@ export class ViewDistributorComponent implements OnInit {
         this.ac_route.queryParams.subscribe((params: any) => {
             if (params['id']) {
                 this._currDistributorId = params['id'];
-              }
+            }
             if (params['tabSection']) {
                 this.selectedIndex = params['tabSection']
             } else {
@@ -291,6 +300,21 @@ export class ViewDistributorComponent implements OnInit {
     getDistributorDashboardMetrics() {
         this.http.getDistributorDashboardMetrics(this._currDistributorId).subscribe((res: any) => {
             if (res?.success) {
+                // { name: 'Total Active Customers', value: 921, src: '../../../assets/images/icons/Group 147218.svg' },
+                // { name: 'Total Active Loans', value: 872, src: '../../../assets/images/icons/Group 147220.svg' },
+                // { name: 'Loans Due - Next 30 Days', value: 872, src: '../../../assets/images/icons/Group 147222.svg' },
+                // { name: 'Total Collateral Value (Eligible/Market)', value: 50000, src: '../../../assets/images/icons/Group 147194.svg' },
+                // { name: 'Total Loans Outstanding (Overdue)', value: 82000, src: '../../../assets/images/icons/Group 147221.svg' },
+                // { name: 'Payout Due', value: 40000 }
+                this.currDistributorDetails = res?.data?.distributor_firm_details
+
+                this.dashboardCardData[0].value = res?.data?.total_active_customers ? res?.data?.total_active_customers : '0';
+                this.dashboardCardData[1].value = res?.data?.total_active_loans ? res?.data?.total_active_loans : '0';
+                this.dashboardCardData[2].value = res?.data?.total_active_customers ? res?.data?.total_active_customers : '0';
+                this.dashboardCardData[3].value = res?.data?.total_loans_outstanding ? res?.data?.total_loans_outstanding : '0';
+                this.dashboardCardData[4].value = res?.data?.total_outstanding_amount_all_loan ? res?.data?.total_outstanding_amount_all_loan : '0';
+                this.dashboardCardData[5].value = res?.data?.total_payout_due ? res?.data?.total_payout_due : '0';
+
                 // console.log(res);
 
             }
@@ -352,3 +376,9 @@ export class ViewDistributorComponent implements OnInit {
         })
     }
 }
+
+
+
+// Progreess
+// Paid amount * total_outstanfing_amount/100   (Big card)
+// payout_due * total_payout / 100 ()

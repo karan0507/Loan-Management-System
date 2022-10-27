@@ -3,24 +3,27 @@
         <div class="d-flex align-items-center">
             <i routerLink="/distributors" nz-icon nzType="arrow-left" class="pointer mr-3 align-self-center"
                 nzTheme="outline"></i>
-            <h5 class="mb-0 align-self-center">Rohit Thakur</h5>
+            <h5 class="mb-0 align-self-center">{{currDistributorDetails?.firm_name?.firm_name ?
+                currDistributorDetails?.firm_name?.firm_name : '--'}}</h5>
         </div>
         <div class="d-flex align-items-center">
-            <h5 class="mb-0 align-self-center">Mobile no:</h5><label class="ml-3 text-muted">9800099009 /
-                78999882300</label>
+            <h5 class="mb-0 align-self-center">Mobile no:</h5><label
+                class="ml-3 text-muted">{{currDistributorDetails?.mobile ? currDistributorDetails?.mobile :
+                '-'}}{{currDistributorDetails?.alternate_mobile ? (currDistributorDetails?.mobile ?  '/' : '') + currDistributorDetails?.alternate_mobile :
+                '-'}}</label>
         </div>
         <div class="d-flex align-items-center">
-            <h5 class="mb-0 align-self-center">Email:</h5><label class="ml-3 text-muted">ghanekar84@gmail.in</label>
+            <h5 class="mb-0 align-self-center">Email:</h5><label class="ml-3 text-muted">{{currDistributorDetails?.email ? currDistributorDetails?.email : '-'}}</label>
         </div>
         <div class="d-flex align-items-center">
             <nz-select name="value" class="mb-2" [(ngModel)]="currStatus" style="min-width: 10rem;"
-            (nzFocus)="global.getStatus('for_for_distributor')" (ngModelChange)="updateDistributorStatus($event)"
-            nzPlaceHolder="Choose status" nzAllowClear>
-            <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
-            </nz-option>
-        </nz-select>
+                (nzFocus)="global.getStatus('for_for_distributor')" (ngModelChange)="updateDistributorStatus($event)"
+                nzPlaceHolder="Choose status" nzAllowClear>
+                <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
+                </nz-option>
+            </nz-select>
         </div>
-        
+
         <!-- <nz-select name="value" nzPlaceHolder="Choose status" nzAllowClear class="">
             <nz-option nzLabel="Approved" [nzValue]="1">
             </nz-option>
@@ -34,7 +37,8 @@
     </div>
 </nz-card>
 <nz-card>
-    <nz-tabset [nzTabBarExtraContent]="extraTemplate" [nzTabPosition]="'top'" [(nzSelectedIndex)]="selectedIndex" (nzSelectChange)="onTabChange($event)">
+    <nz-tabset [nzTabBarExtraContent]="extraTemplate" [nzTabPosition]="'top'" [(nzSelectedIndex)]="selectedIndex"
+        (nzSelectChange)="onTabChange($event)">
         <nz-tab class="text-gray" *ngFor="let tab of viewDistTabs" [nzTitle]="tab?.name" [nzForceRender]="'true'">
 
             <section *ngIf="selectedIndex == 0">
@@ -441,7 +445,8 @@
                                         </a>
                                         <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                             <ul nz-menu>
-                                                <li nz-menu-item [routerLink]="['/distributors/view-distributor/edit-auth-user']">
+                                                <li nz-menu-item
+                                                    [routerLink]="['/distributors/view-distributor/edit-auth-user']">
                                                     <span class="m-l-5">Edit</span>
                                                 </li>
                                                 <li nz-menu-item (click)="isModalOpen = true; isInActiveUser = true">
@@ -518,7 +523,7 @@
                                 </ng-template>
                                 <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                                 <td> <a routerLink="/customer/view-customer" [queryParams]="{id:data.id}">
-                                     {{ data.name ? data.name : '-' }} </a>
+                                        {{ data.name ? data.name : '-' }} </a>
                                 </td>
                                 <td>{{ data.uid ? data.uid : '-' }}</td>
                                 <td>{{ data.loans }}</td>
@@ -615,7 +620,8 @@
                                 </ng-template>
                                 <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                                 <td>
-                                    <a routerLink="/lms/loans/view-loan" [queryParams]="{id:data.id}">{{ data.name ? data.name : '-' }}</a>
+                                    <a routerLink="/lms/loans/view-loan" [queryParams]="{id:data.id}">{{ data.name ?
+                                        data.name : '-' }}</a>
                                 </td>
                                 <td>{{ data.uid ? data.uid : '-' }}</td>
                                 <td>{{ data.loans }}</td>
@@ -757,7 +763,7 @@
     </nz-tabset>
     <ng-template #extraTemplate>
         <div class="d-flex justify-content-between">
-            
+
             <a nz-dropdown [nzDropdownMenu]="menu" class="align-self-center ml-3">
                 Actions
                 <i nz-icon nzType="down"></i>
