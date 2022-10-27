@@ -14,6 +14,8 @@ import { ThemeConstantService } from '../../services/theme-constant.service';
 
 export class HeaderComponent{
      profileImage = {label : 'Profile_Image',data : ''};
+     firstName ={data:''};
+     lastName={data:''};
     searchVisible : boolean = false;
     quickViewVisible : boolean = false;
     isFolded : boolean;
@@ -33,6 +35,8 @@ export class HeaderComponent{
             let  localstorageData=  JSON.parse(res)?.user_details;
             // this.profileDetails[0].data = localstorageData?.first_name;
             this.userDetails=localstorageData;
+            this.firstName['data']=localstorageData?.first_name;
+            this.lastName['data']=localstorageData?.last_name;
             this.profileImage.data= localstorageData?.profile_image;
             if(this.profileImage?.data?.length==0){
                 this.checkImage=false;
