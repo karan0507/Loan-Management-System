@@ -119,7 +119,7 @@ export class HttpService {
   }
 
   public activeInActiveDistributor(id, data?) {
-    return this.http.put(this.url + `internal-admin/internal-admin-distributor-activate-deactivate/${id}?status_id=${data}`,)
+    return this.http.put(this.url + `internal-admin/internal-admin-distributor-activate-deactivate/${id}?status_id=${data}`,{})
   }
 
   public getDistributorAgreement(id) {
