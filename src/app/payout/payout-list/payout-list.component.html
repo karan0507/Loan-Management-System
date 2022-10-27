@@ -1,1 +1,185 @@
-<p>payout-list works!</p>
+<section>
+    <div class="d-flex justify-content-end mb-3">
+        <button nz-button nzType="primary" (click)="openModal(false)">+ Generate Payout</button>
+    </div>
+    <nz-card>
+        <div class="row mb-3">
+            <div class="col-xl-3 mb-xl-0 mb-2 d-flex">
+                <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                    <input type="text" [(ngModel)]="searchValue" nz-input placeholder="Search by name, mobile"
+                        (keyup.enter)="getPayoutList()" />
+                </nz-input-group>
+                <ng-template #suffixIconButton>
+                    <button nz-button nzType="secondary" (click)="getPayoutList()" nzSearch><i nz-icon
+                            nzType="search"></i></button>
+                </ng-template>
+                <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                    class="ml-2" (click)="resetFilters()">
+                    <i nz-icon nzType="undo"></i>
+                </button>
+            </div>
+            <div class="col-xl-9 mb-3 d-flex justify-content-xl-end flex-wrap">
+                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear nzShowSearch
+                    nzPlaceHolder="Filter By Distributor" [(ngModel)]="distributorFilter" (nzFocus)="getDistributors()"
+                    (ngModelChange)="getPayoutList()">
+                    <nz-option *ngFor="let distributor of distributors; index as i" [nzValue]="distributor?.id"
+                        [nzLabel]="distributor?.firm_name"></nz-option>
+                </nz-select>
+                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzAllowClear nzShowSearch
+                    nzPlaceHolder="Filter By Status" [(ngModel)]="status" (ngModelChange)="getPayoutList()">
+                    <nz-option  nzLabel="Paid" [nzValue]="true"></nz-option>
+                    <nz-option  nzLabel="Unpaid" [nzValue]="false"></nz-option>
+                </nz-select>
+            </div>
+        </div>
+
+        <div class="totalCount">
+            <nz-table #basicTable [nzData]="payoutList" [nzTotal]="total_count" [nzFrontPagination]="false"
+                [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize"
+                [nzLoading]="api_call_loader['listLoader']" [nzShowTotal]="botTotalCount"
+                (nzQueryParams)="payoutList[0] ? getPayoutList($event) : ''" [nzScroll]="{ x: '1500px', y: '50vh' }">
+                <thead>
+                    <tr>
+                        <th nzWidth="5rem">Sr no.</th>
+                        <th>Customer Code</th>
+                        <th>Customer Name</th>
+                        <th>Mobile Number</th>
+                        <th>Distributor Code</th>
+                        <th>Distributor Name</th>
+                        <th>Loan ID</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Valuation Fees</th>
+                        <th>Interest Rate</th>
+                        <th>Total Amount</th>
+                        <th>Created At</th>
+                        <th>Status</th>
+                        <th nzWidth="5rem" nzRight>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr *ngFor="let item of payoutList; index as i">
+                        <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                        <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+
+                        <td>{{item?.loan_detail?.loan_request?.customer?.customer_code ?
+                            item?.loan_detail?.loan_request?.customer?.customer_code : '-'}}</td>
+                        <td>{{item?.loan_detail?.loan_request?.customer?.first_name ?
+                            item?.loan_detail?.loan_request?.customer?.first_name : '-'}}</td>
+                        <td>{{item?.loan_detail?.loan_request?.customer?.mobile_number ?
+                            item?.loan_detail?.loan_request?.customer?.mobile_number : '-'}}</td>
+                        <td>{{item?.loan_detail?.loan_request?.distributor_firm?.firm_code ?
+                            item?.loan_detail?.loan_request?.distributor_firm?.firm_code : '-'}}</td>
+                        <td>{{item?.loan_detail?.loan_request?.distributor_firm?.firm_name ?
+                            item?.loan_detail?.loan_request?.distributor_firm?.firm_name : '-'}}</td>
+                        <td>{{item?.loan_detail?.loan_request?.loan_unique_id ?
+                            item?.loan_detail?.loan_request?.loan_unique_id : '-'}}</td>
+                        <td>{{item?.start_date ? item?.start_date : '-'}}</td>
+                        <td>{{item?.end_date ? item?.end_date : '-'}}</td>
+                        <td>{{item?.payout_valuation_fees_amount ? item?.payout_valuation_fees_amount : '0'}}</td>
+                        <td>{{item?.payout_interest_rate_amount ? item?.payout_interest_rate_amount : '0'}}</td>
+                        <td>{{item?.payout_total_amount ? item?.payout_total_amount : '0'}}</td>
+                        <td>{{item?.created_at ? (item?.created_at | date: 'medium' ): '-'}}</td>
+                        <td>{{item?.is_paid? 'Paid':'Unpaid'}}</td>
+                        <td nzWidth="5rem" nzRight>
+                            <div>
+                                <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
+                                    [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
+                                    [nzDropdownMenu]="latestUploadDropDown">
+                                    <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                                </a>
+                                <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                    <ul nz-menu>
+                                        <li nz-menu-item (click)="openModal(true, item?.id)">
+                                            <span class="m-l-5">Status change</span>
+                                        </li>
+                                    </ul>
+                                </nz-dropdown-menu>
+                            </div>
+                        </td>
+
+                    </tr>
+                </tbody>
+            </nz-table>
+        </div>
+        <ng-template #botTotalCount>
+            <div class="font-weight-semibold">
+                <b>{{total_count}} Results Found </b>
+            </div>
+        </ng-template>
+    </nz-card>
+
+</section>
+
+<nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="isStatusModal? 'Payout Status':'Generate payouts'" [nzContent]="modalContent" [nzFooter]="modalFooter"
+    [nzClosable]="true" [nzWidth]="600" (nzOnCancel)=" this.isModalOpen = false">
+
+    <ng-template #modalContent>
+        <!-- loan amount form  -->
+        <form nz-form [formGroup]="payoutRegisForm" *ngIf="!isStatusModal">
+            <nz-form-item>
+                <!-- date  -->
+                <nz-form-label [nzSpan]="24" class=" text-left">Start Date</nz-form-label>
+                <nz-form-control [nzSpan]="24" [nzErrorTip]="dateErrorTpl">
+                    <nz-date-picker class="w-100" [nzDisabledDate]="disabledDate" formControlName="start_date" nz-input>
+                    </nz-date-picker>
+                    <ng-template #dateErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please select start date!</ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+            <nz-form-item>
+                <!-- date  -->
+                <nz-form-label [nzSpan]="24" class=" text-left">End Date</nz-form-label>
+                <nz-form-control [nzSpan]="24" [nzErrorTip]="dateErrorTpl">
+                    <nz-date-picker class="w-100" [nzDisabledDate]="disabledDate" formControlName="end_date" nz-input>
+                    </nz-date-picker>
+                    <ng-template #dateErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please select end date!</ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+            <nz-form-item>
+                <!-- Loan Detail -->
+                <nz-form-label [nzSpan]="9" class=" text-left">Loan Detail</nz-form-label>
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
+                    <input type="text" nz-input formControlName="loan_detail" placeholder="Type New Value" />
+                    <ng-template #amountErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please input loan detail!
+                        </ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+            <nz-form-item>
+                <!-- Remarks  -->
+                <nz-form-label [nzSpan]="9" class=" text-left">Remarks</nz-form-label>
+                <nz-form-control [nzSpan]="14" >
+                    <textarea nz-input formControlName="remarks" placeholder="Enter Remarks"></textarea>
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+
+        <!-- status change form  -->
+        <form nz-form [formGroup]="statusChangeForm" *ngIf="isStatusModal">
+            <nz-form-item>
+                <nz-form-label [nzSpan]="9" class=" text-left">Select Status</nz-form-label>
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="statusErrorTpl">
+                    <nz-select formControlName="status" nzPlaceHolder="Please Select Status">
+                        <nz-option  nzLabel="Paid" [nzValue]="true"></nz-option>
+                        <nz-option  nzLabel="Unpaid" [nzValue]="false"></nz-option>
+                    </nz-select>
+                    <ng-template #statusErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please select status!</ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+        </form>
+    </ng-template>
+    <ng-template #modalFooter>
+        <button nz-button nzType="default" (click)="this.isModalOpen = false">Cancel</button>
+        <button nz-button [disabled]="isStatusModal? !statusChangeForm.valid: !payoutRegisForm.valid" nzType="primary"
+            (click)="onSubmit()" [nzLoading]="this.api_call_loader['button']">Generate</button>
+    </ng-template>
+
+</nz-modal>
