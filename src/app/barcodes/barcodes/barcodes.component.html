@@ -95,7 +95,7 @@
 
 </section>
 
-<nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="'Generate and Assign Barcode'" [nzContent]="modalContent" [nzFooter]="modalFooter"
+<nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="isStatusModal? 'Barcode Status Change':'Generate and Assign Barcode'" [nzContent]="modalContent" [nzFooter]="modalFooter"
     [nzClosable]="true" [nzWidth]="600" (nzOnCancel)=" this.isModalOpen = false">
 
     <ng-template #modalContent>

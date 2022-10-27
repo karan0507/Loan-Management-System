@@ -547,6 +547,20 @@ export class HttpService {
     return this.http.post(this.url + '', data);
   }
 
+  public generatePayoutCopy(id,formData): Observable<any> {
+    return this.http.put(this.url + `payout/generate-loan-payout/${id}/`, formData)
+  }
+
+  public generatePayout(formData): Observable<any> {
+    return this.http.post(this.url + 'payout/generate-loan-payout/', formData)
+  }
+
+  //Payout
+  public getPayoutList(data) {
+    return this.http.get(this.url + 'payout/get-loan-payout-list/', { params: data });
+  }
+
+
 }
 
 

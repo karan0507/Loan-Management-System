@@ -211,6 +211,15 @@ export const ROUTES: SideNavInterface[] = [
         submenu: []
     },
     {
+        path: 'payouts',
+        permission: '',
+        title: 'Payout',
+        iconType: 'nzIcon',
+        iconTheme: 'outline',
+        icon: 'file-text',
+        submenu: []
+    },
+    {
         path: 'collaterals',
         permission: '',
         title: 'Collaterals',
