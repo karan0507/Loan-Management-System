@@ -92,8 +92,11 @@ export class CommonActionsComponent implements OnInit {
       
       // formData.append('distributor_user', this._currDocumentData?.distributor_user)
       formData.append('distributor_firm', this._currDocumentData?.distributor_firm)
-      formData.append('document_master', this._currDocumentData?.document_master)
+      if(this._currDocumentData?.kyc_document_id){
+      formData.append('id', this._currDocumentData?.kyc_document_id)
+      }
 
+      formData.append('document_master', this._currDocumentData?.document_master)
       if (this._currDocumentData?.require_front_back) {
         formData.append('document_file_front', this._currentFileName);
         if (this._currentFileName2 && (this._currentFileName2?.status !== 'removed')) {
@@ -110,6 +113,7 @@ export class CommonActionsComponent implements OnInit {
         } else {
           this.btnLoader = false;
           this.message.error(res?.message)
+          this.handleCancel();
         }
       })
     }
@@ -117,11 +121,15 @@ export class CommonActionsComponent implements OnInit {
       this.btnLoader = true;
       let formData = new FormData();
       formData.append('distributor_firm', this._currDocumentData?.distributor_firm)
-      formData.append('document_master', this._currDocumentData?.document_master)
+      formData.append('kyc_document_id', this._currDocumentData?.kyc_document_id)
       formData.append('document_status', (this.verifyStatus == 1 ? 'Approved' : 'Rejected'))
       console.log(this.verifyStatus, this._currDocumentData?.distributor_firm, this._currDocumentData?.document_master);
       this.http.veryifyDistributorDocument(formData).subscribe((res:any)=>{
         if(res?.success){
+          this.message.success(res?.message);
+          this.btnLoader = false;
+          this.handleCancel();
+        }else{
           this.message.success(res?.message);
           this.btnLoader = false;
           this.handleCancel();

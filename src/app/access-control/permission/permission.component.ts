@@ -20,7 +20,7 @@ export class PermissionComponent implements OnInit {
 
   viewTabs = [
     { id: 1, name: 'Permission' },
-    { id: 2, name: 'Role Management' },
+    { id: 2, name: 'Role Management' }, 
   ]
 
   rolesList: any[];

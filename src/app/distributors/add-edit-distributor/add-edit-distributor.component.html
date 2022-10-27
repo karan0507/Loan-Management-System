@@ -163,7 +163,7 @@
                     </nz-form-item>
                 </div>
 
-                <div class="col-md-6">
+                <!-- <div class="col-md-6">
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>License Copy
                         </nz-form-label>
@@ -174,14 +174,32 @@
                                     <button (click)="isDirty = true" nz-button nzType="link" nzShape="round"><span nz-icon nzType="upload"
                                             class="mr-2"></span>Upload File</button>
                                 </nz-upload>
-                                <!-- <label class="align-self-center" nz-tooltip [nzTooltipTitle]="_currentFileName"
-                                    *ngIf="_currentFileName" for="">{{_currentFileName?.length >= 16 ? (_currentFileName
-                                    | slice:'0:16') : _currentFileName }}</label> -->
                             </div>
                         </nz-form-control>
                     </nz-form-item>
+                </div> -->
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Latitude
+                        </nz-form-label>
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter latitude">
+                            <nz-input-group>
+                                <input type="text" (change)="isDirty = true" nz-input formControlName="lat" placeholder="Enter latitude no." />
+                            </nz-input-group>
+                        </nz-form-control>
+                    </nz-form-item>
                 </div>
-
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Longitude
+                        </nz-form-label>
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your longitude">
+                            <nz-input-group>
+                                <input type="text" (change)="isDirty = true" nz-input formControlName="long" placeholder="Enter longitude." />
+                            </nz-input-group>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
                 <!-- <div class="col-md-6">
                     <span class=" mr-3">Inactive</span>
                     <nz-switch formControlName="switch"></nz-switch>
@@ -517,7 +535,7 @@
          (close)="modalAction = null;_currDocumentData = null; isModalVisible = false;"></app-common-actions>
     <app-common-actions *ngIf="modalAction == 'verify'" [isModalOpen]="isModalVisible" [action]="modalAction"
         [_currDocumentData]="_currDocumentData"
-         (close)="modalAction = null;_currDocumentData = null; isModalVisible = false;"></app-common-actions>
+         (close)="modalAction = null;_currDocumentData = null; isModalVisible = false;getDistributorsDetaisl()"></app-common-actions>
     <app-common-actions *ngIf="modalAction == 'upload'" [isModalOpen]="isModalVisible" [action]="modalAction"
         [_currDocumentData]="_currDocumentData"
         (close)="modalAction = null;_currDocumentData = null; isModalVisible = false; getDistributorsDetaisl()">

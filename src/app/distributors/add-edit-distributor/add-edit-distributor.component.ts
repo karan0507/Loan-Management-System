@@ -81,6 +81,8 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
       pincode: [null, [Validators.required]],
       mobile: [null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
       email: ['', [Validators.required, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")],],
+      lat:[null, [Validators.required]],
+      long:[null, [Validators.required]],
       license: [null, [Validators.required]],
       // license_copy: [null, [Validators.required]],
       branchId: [null, [Validators.required]],
@@ -123,7 +125,8 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     data.append('mobile', this.distributorForm.get('mobile').value);
     data.append('email', this.distributorForm.get('email').value);
     data.append('tan_number', this.distributorForm.get('tan_number').value);
-
+    data.append('latitude', this.distributorForm.get('lat').value);
+    data.append('longitude', this.distributorForm.get('long').value);
     data.append('firm_license_number', this.distributorForm.get('license').value);
     data.append('license_copy', this._currentFileName);
     data.append('branchId', this.distributorForm.get('branchId').value);
@@ -212,8 +215,10 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
         this.distributorForm.get('state').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.state : null)
 
         this.distributorForm.get('license').patchValue(this.currentDistributorDetials?.firm_license_number ? this.currentDistributorDetials?.firm_license_number : null)
+        this.distributorForm.get('lat').patchValue(this.currentDistributorDetials?.latitude ? this.currentDistributorDetials?.latitude : null)
+        this.distributorForm.get('long').patchValue(this.currentDistributorDetials?.longitude ? this.currentDistributorDetials?.longitude : null)
         // this.distributorForm.get('license_copy').patchValue(this.currentDistributorDetials?.firm_license_copy ? this.currentDistributorDetials?.firm_license_copy : null)
-        this.distributorForm.get('branchId').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.state : null)
+        this.distributorForm.get('branchId').patchValue(this.currentDistributorDetials?.branch_assigned?.branch_name ? this.currentDistributorDetials?.branch_assigned?.branch_name : null)
 
         this.distributorForm.get('pincode').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.pincode : null)
         this.distributorForm.get('mobile').patchValue(this.currentDistributorDetials?.firm_contact_details?.mobile ? this.currentDistributorDetials?.firm_contact_details?.mobile : null)

@@ -13,14 +13,14 @@ import { ThemeConstantService } from 'src/app/shared/services/theme-constant.ser
     styleUrls: ['./view-distributor.component.css']
 })
 export class ViewDistributorComponent implements OnInit {
-    currStatus : any;
+    currStatus: any;
     selectedIndex = 0;
-    cardLoader = {'dashboard':false,} 
+    cardLoader = { 'dashboard': false, }
     //Stacked Area Chart
     themeColors = this.colorConfig.get().colors;
 
     stackedAreaChartData: Array<any> = [
-        { data: [282131, 211455,325686, 483121, 401221, 572675, 956520, 574328, 48778, 47870, 55790, 80896, 589895], label: '' }
+        { data: [282131, 211455, 325686, 483121, 401221, 572675, 956520, 574328, 48778, 47870, 55790, 80896, 589895], label: '' }
     ];
 
     currentstackedAreaChartLabelsIdx = 2;
@@ -99,16 +99,16 @@ export class ViewDistributorComponent implements OnInit {
     ]
 
 
-//Documents Data:
-documentData : any = [
-    {id:1, name:'Aadhar Card',status:'pending', label:'Aadhar No.', value:'****7067'},
-    {id:2, name:'PAN Card',status:'pending',label:'PAN No.', value:'****3067M'},
-    {id:3, name:'GST Certificate',status:'pending', label:'GST number', value:'****7067'},
-    {id:4, name:'Memorandum of Agreement',status:'pending', label:'Aadhar No.', value:'****7067'},
-] 
+    //Documents Data:
+    documentData: any = [
+        { id: 1, name: 'Aadhar Card', status: 'pending', label: 'Aadhar No.', value: '****7067' },
+        { id: 2, name: 'PAN Card', status: 'pending', label: 'PAN No.', value: '****3067M' },
+        { id: 3, name: 'GST Certificate', status: 'pending', label: 'GST number', value: '****7067' },
+        { id: 4, name: 'Memorandum of Agreement', status: 'pending', label: 'Aadhar No.', value: '****7067' },
+    ]
 
-// App Status:
-applicationStatusList: any = [{}]
+    // App Status:
+    applicationStatusList: any = [{}]
     // Customer Data Vars
     custSearchValue: any
     custDateValue: any
@@ -175,14 +175,14 @@ applicationStatusList: any = [{}]
 
 
     dashboardCardData: any = [
-        { name: 'Total Active Customers', value: 921, src:'../../../assets/images/icons/Group 147218.svg' },
-        { name: 'Total Active Loans', value: 872,src:'../../../assets/images/icons/Group 147220.svg' },
-        { name: 'Loans Due - Next 30 Days', value: 872,src:'../../../assets/images/icons/Group 147222.svg'  },
-        { name: 'Total Collateral Value (Eligible/Market)', value: 50000,src:'../../../assets/images/icons/Group 147194.svg'  },
-        { name: 'Total Loans Outstanding (Overdue)', value: 82000,src:'../../../assets/images/icons/Group 147221.svg'  },
-        {name:'Payout Due',value:40000}
-       ,
-        
+        { name: 'Total Active Customers', value: 921, src: '../../../assets/images/icons/Group 147218.svg' },
+        { name: 'Total Active Loans', value: 872, src: '../../../assets/images/icons/Group 147220.svg' },
+        { name: 'Loans Due - Next 30 Days', value: 872, src: '../../../assets/images/icons/Group 147222.svg' },
+        { name: 'Total Collateral Value (Eligible/Market)', value: 50000, src: '../../../assets/images/icons/Group 147194.svg' },
+        { name: 'Total Loans Outstanding (Overdue)', value: 82000, src: '../../../assets/images/icons/Group 147221.svg' },
+        { name: 'Payout Due', value: 40000 }
+        ,
+
     ]
 
     recenTransactionData: any = [
@@ -209,7 +209,7 @@ applicationStatusList: any = [{}]
     // File Upload:
     fileList: NzUploadFile[] = [];
     constructor(private colorConfig: ThemeConstantService, public http: HttpService, private ac_route: ActivatedRoute,
-        private sanitize: DomSanitizer, public global: GlobalServicesService, private router : Router, public message: NzMessageService) { }
+        private sanitize: DomSanitizer, public global: GlobalServicesService, private router: Router, public message: NzMessageService) { }
 
     ngOnInit(): void {
         this.cardLoader['dashboard'] = true
@@ -220,12 +220,14 @@ applicationStatusList: any = [{}]
             if (params['id']) {
                 this._currDistributorId = params['id']
             }
-            if(params['tabSection']){
+            if (params['tabSection']) {
                 this.selectedIndex = params['tabSection']
-            }else{
+            } else {
                 this.selectedIndex = 0
             }
         });
+        this.multipleApiCall()
+        this.getDistributorDashboardDetails();
 
     }
 
@@ -256,19 +258,96 @@ applicationStatusList: any = [{}]
         return false;
     };
 
-    onTabChange(tab){
+    onTabChange(tab) {
         this.selectedIndex = tab?.index
-        this.router.navigate([this.router.url.split('?')[0]], { queryParams: { id: this._currDistributorId, tabSection: this.selectedIndex } }); 
+        this.router.navigate([this.router.url.split('?')[0]], { queryParams: { id: this._currDistributorId, tabSection: this.selectedIndex } });
+        this.multipleApiCall()
     }
 
-    updateDistributorStatus(event){
-        let data = {}
-        data['status_id'] = event
-        this.http.activeInActiveDistributor(this._currDistributorId,data).subscribe((res:any)=>{
-            if(res?.success){
+    updateDistributorStatus(event) {
+        let data = {'status_id':event}
+        this.http.activeInActiveDistributor(this._currDistributorId, event).subscribe((res: any) => {
+            if (res?.success) {
                 this.message.success(res?.message)
-            }else{
+            } else {
                 this.message.error(res?.message)
+            }
+        })
+    }
+
+    multipleApiCall() {
+        if (this.selectedIndex == 0) {
+            this.getDistributorDashboardMetrics()
+            // this.getDistributorDashboardDetails()
+            this.getDistributorAuthorizedUsersList()
+            this.getDistributorCustomerList()
+            this.getDistributorLoansList()
+            this.getDistributorCollateralsList()
+            this.getDistributorBarcodesList()
+        }
+    }
+
+
+    getDistributorDashboardMetrics() {
+        this.http.getDistributorDashboardMetrics(this._currDistributorId).subscribe((res:any)=>{
+            if(res?.success){
+                // console.log(res);
+                
+            }
+        })
+    }
+
+    getDistributorDashboardDetails() {
+        this.http.getDistributorDashboardDetails(this._currDistributorId).subscribe((res:any)=>{
+            if(res?.success){
+                // console.log(res);
+                
+            }
+        })
+    }
+
+
+    getDistributorAuthorizedUsersList() {
+ this.http.getDistributorAuthorizedUsersList(this._currDistributorId).subscribe((res:any)=>{
+            if(res?.success){
+                // console.log(res);
+                
+            }
+        })
+    }
+
+    getDistributorCustomerList() {
+        this.http.getDistributorCustomerList(this._currDistributorId).subscribe((res:any)=>{
+            if(res?.success){
+                // console.log(res);
+                
+            }
+        })
+    }
+
+    getDistributorLoansList() {
+        this.http.getDistributorLoansList(this._currDistributorId).subscribe((res:any)=>{
+            if(res?.success){
+                // console.log(res);
+                
+            }
+        })
+    }
+
+    getDistributorCollateralsList() {
+        this.http.getDistributorCollateralsList(this._currDistributorId).subscribe((res:any)=>{
+            if(res?.success){
+                // console.log(res);
+                
+            }
+        })
+    }
+
+    getDistributorBarcodesList() {
+        this.http.getDistributorBarcodesList(this._currDistributorId).subscribe((res:any)=>{
+            if(res?.success){
+                // console.log(res);
+                
             }
         })
     }
