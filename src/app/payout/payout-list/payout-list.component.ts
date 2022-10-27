@@ -17,7 +17,7 @@ export class PayoutListComponent implements OnInit {
 
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
-    differenceInCalendarDays(current, new Date()) > 0;
+    differenceInCalendarDays(current, new Date()) < 0;
   customRanges = {
     Today: [new Date(), new Date()],
     'Last 7 days': [new Date().setDate(new Date().getDate() - 7), new Date()],
@@ -32,7 +32,7 @@ export class PayoutListComponent implements OnInit {
   };
 
 
-
+  loanList:any = []
   api_call_loader = {
     'listLoader': false,
     'button': false
@@ -177,5 +177,13 @@ export class PayoutListComponent implements OnInit {
     }
   }
 
+  getLoansList(){
+    let data = {}
+    this.http.getLMSLoansList(data).subscribe((res:any)=>{
+      if(res?.success){
+        this.loanList = res?.data?.results
+      }
+    })
+  }
 
 }

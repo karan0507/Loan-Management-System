@@ -218,17 +218,17 @@ export class ViewDistributorComponent implements OnInit {
         }, 400);
         this.ac_route.queryParams.subscribe((params: any) => {
             if (params['id']) {
-                this._currDistributorId = params['id']
-            }
+                this._currDistributorId = params['id'];
+              }
             if (params['tabSection']) {
                 this.selectedIndex = params['tabSection']
             } else {
                 this.selectedIndex = 0
             }
+
         });
         this.multipleApiCall()
         this.getDistributorDashboardDetails();
-
     }
 
     handleCancel() {
@@ -265,7 +265,7 @@ export class ViewDistributorComponent implements OnInit {
     }
 
     updateDistributorStatus(event) {
-        let data = {'status_id':event}
+        let data = { 'status_id': event }
         this.http.activeInActiveDistributor(this._currDistributorId, event).subscribe((res: any) => {
             if (res?.success) {
                 this.message.success(res?.message)
@@ -289,65 +289,65 @@ export class ViewDistributorComponent implements OnInit {
 
 
     getDistributorDashboardMetrics() {
-        this.http.getDistributorDashboardMetrics(this._currDistributorId).subscribe((res:any)=>{
-            if(res?.success){
+        this.http.getDistributorDashboardMetrics(this._currDistributorId).subscribe((res: any) => {
+            if (res?.success) {
                 // console.log(res);
-                
+
             }
         })
     }
 
     getDistributorDashboardDetails() {
-        this.http.getDistributorDashboardDetails(this._currDistributorId).subscribe((res:any)=>{
-            if(res?.success){
+        this.http.getDistributorDashboardDetails(this._currDistributorId).subscribe((res: any) => {
+            if (res?.success) {
                 // console.log(res);
-                
+
             }
         })
     }
 
 
     getDistributorAuthorizedUsersList() {
- this.http.getDistributorAuthorizedUsersList(this._currDistributorId).subscribe((res:any)=>{
-            if(res?.success){
+        this.http.getDistributorAuthorizedUsersList(this._currDistributorId).subscribe((res: any) => {
+            if (res?.success) {
                 // console.log(res);
-                
+
             }
         })
     }
 
     getDistributorCustomerList() {
-        this.http.getDistributorCustomerList(this._currDistributorId).subscribe((res:any)=>{
-            if(res?.success){
+        this.http.getDistributorCustomerList(this._currDistributorId).subscribe((res: any) => {
+            if (res?.success) {
                 // console.log(res);
-                
+
             }
         })
     }
 
     getDistributorLoansList() {
-        this.http.getDistributorLoansList(this._currDistributorId).subscribe((res:any)=>{
-            if(res?.success){
+        this.http.getDistributorLoansList(this._currDistributorId).subscribe((res: any) => {
+            if (res?.success) {
                 // console.log(res);
-                
+
             }
         })
     }
 
     getDistributorCollateralsList() {
-        this.http.getDistributorCollateralsList(this._currDistributorId).subscribe((res:any)=>{
-            if(res?.success){
+        this.http.getDistributorCollateralsList(this._currDistributorId).subscribe((res: any) => {
+            if (res?.success) {
                 // console.log(res);
-                
+
             }
         })
     }
 
     getDistributorBarcodesList() {
-        this.http.getDistributorBarcodesList(this._currDistributorId).subscribe((res:any)=>{
-            if(res?.success){
+        this.http.getDistributorBarcodesList(this._currDistributorId).subscribe((res: any) => {
+            if (res?.success) {
                 // console.log(res);
-                
+
             }
         })
     }

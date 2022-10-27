@@ -76,7 +76,7 @@
                             <!-- (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.loans_disbursed; title = 'Disbursed Loans'" -->
                             <div [ngClass]="data?.loans_assigned > 0 ? 'pointer' : ''"
                                 [style.pointer-events]="data?.loans_assigned > 0 ? 'auto' : 'none'"
-                                routerLink="/distributors/view-distributor" [queryParams]="{tabSection:4}">
+                                routerLink="/distributors/view-distributor" [queryParams]="{id:data.id,tabSection:4}">
                                 {{data?.loans_assigned > 0 ? data?.loans_assigned : '-' }}
                             </div>
                         </td>
@@ -84,7 +84,7 @@
                             <!-- (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.customers_assigned; title = 'Customers'" -->
                             <div [ngClass]="data?.customers_assigned > 0 ? 'pointer' : ''"
                                 [style.pointer-events]="data?.customers_assigned > 0 ? 'auto' : 'none'"
-                                routerLink="/distributors/view-distributor" [queryParams]="{tabSection:3}">
+                                routerLink="/distributors/view-distributor" [queryParams]="{id:data.id,tabSection:3}">
                                 {{data?.customers_assigned > 0 ? data?.customers_assigned : '-' }}
                             </div>
                         </td>
