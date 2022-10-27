@@ -10,8 +10,11 @@ import { HttpService } from 'src/app/shared/services/http.service';
   styleUrls: ['./authorization-policy.component.css']
 })
 export class AuthorizationPolicyComponent implements OnInit {
+  Math:any;
 
-  constructor(private formBuilder: FormBuilder, private http: HttpService, public global: GlobalServicesService, private message: NzMessageService) { }
+  constructor(private formBuilder: FormBuilder, private http: HttpService, public global: GlobalServicesService, private message: NzMessageService) { 
+    this.Math=Math;
+  }
   //modal
   isModalOpen: boolean = false;
   isOkLoading: boolean;

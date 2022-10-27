@@ -21,7 +21,7 @@
                 <nz-select class="mb-2 me-2" style="min-width: 10rem;" nzAllowClear nzShowSearch
                     nzPlaceHolder="Filter By Distributor" [(ngModel)]="distributorFilter" (nzFocus)="getDistributors()"
                     (ngModelChange)="getLoansList()">
-                    <nz-option *ngFor="let distributor of distributors; index as i" [nzValue]="distributor?.id"
+                    <nz-option *ngFor="let distributor of distributors; index as i" [nzValue]="distributor?.firm_name"
                         [nzLabel]="distributor?.firm_name"></nz-option>
                 </nz-select>
                 <nz-select class="mb-2 me-2" [(ngModel)]="customerFilter" (nzFocus)="getCustomers()"

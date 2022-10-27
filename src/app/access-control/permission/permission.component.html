@@ -13,7 +13,7 @@
                                     nzAllowClear (nzFocus)="getRoleList()" (ngModelChange)="getRoleMapping()" nzPlaceHolder="Select Role">
                                     <nz-option *ngFor="let role of rolesList; index as i" [nzValue]="role?.id" [nzLabel]="role?.name"></nz-option>
                                 </nz-select>
-                            </nz-form-control>
+                            </nz-form-control> 
                         </nz-form-item>
                     </div>
                     <div class="col-lg-6" *ngIf="roleName"> 

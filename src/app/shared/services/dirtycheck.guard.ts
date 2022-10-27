@@ -23,6 +23,15 @@ export class DirtycheckGuard implements CanDeactivate<ComponentCanDeactivate> {
     if (component.canDeactivate()) {
       return true
     } else {
+      //const dialogRef = this.modalService.confirm({
+        //   nzTitle: 'Are you sure ',  /*+ this.party_name + '?'*/
+        //   nzContent: 'You want to logout',
+        //   nzOkText: 'Yes, Logout',
+        //   nzOkType: 'primary',
+        //   nzOkDanger: true,
+        //   nzOnOk: (e) => {this.onok(e)},
+        //   nzCancelText: 'No',
+        //   nzOnCancel: () => { return false}
       return confirm("Your form is incomplete. Are you sure you want to leave this page?")
       //  const dialogRef = this.modalService.confirm({
       //   nzTitle: 'Are you sure ',  /*+ this.party_name + '?'*/
