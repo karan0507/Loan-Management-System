@@ -111,7 +111,7 @@ export class HttpService {
   }
 
   public getDistributorsDetails(id) {
-    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-distributor-details/' + id + '/')
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-details/' + id)
   }
 
   public deleteDistributor(id) {
@@ -119,7 +119,7 @@ export class HttpService {
   }
 
   public activeInActiveDistributor(id, data?) {
-    return this.http.put(this.url + 'internal-admin/internal-admin-distributor-activate-deactivate/' + id, data)
+    return this.http.put(this.url + `internal-admin/internal-admin-distributor-activate-deactivate/${id}?status_id=${data}`,)
   }
 
   public getDistributorAgreement(id) {
@@ -141,6 +141,47 @@ export class HttpService {
   public veryifyDistributorDocument(data) {
     return this.http.post(this.url + 'internal-admin/verify-internal-admin-distributor-kyc-doc/', data)
   }
+
+  // Distributor Metrics
+  public getDistributorDashboardMetrics(id) {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-metrics/' + id);
+  }
+
+  // Distributor basic details
+  public getDistributorDashboardDetails(id) {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-basic-details/' + id);
+  }
+
+  // Distributor authorized list
+  public getDistributorAuthorizedUsersList(id) {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-authorized-users-list/' + id);
+  }
+
+
+  // Distributor customer list
+  public getDistributorCustomerList(id) {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-customers-list/' + id);
+  }
+
+  // Distributor loans list
+  public getDistributorLoansList(id) {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-loans-list/' + id);
+  }
+
+  // Distributor collateral list
+  public getDistributorCollateralsList(id) {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-collaterals-list/' + id);
+  }
+
+  // Distributor barcodes lost
+  public getDistributorBarcodesList(id) {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-barcodes-list/' + id);
+  }
+
+
+
+
+
 
   // Customers API's
   public getCustomersList(data?) {
@@ -312,16 +353,16 @@ export class HttpService {
     return this.http.get(this.url + '')
   }
   public viewLMSLoanTransaction(id): Observable<any> {
-    return this.http.get(this.url + 'loan/fetch-loan-dashboard-transactions-list/'+ id)
+    return this.http.get(this.url + 'loan/fetch-loan-dashboard-transactions-list/' + id)
   }
   public viewLMSLoanCollaterals(id): Observable<any> {
-    return this.http.get(this.url + 'loan/fetch-loan-dashboard-collaterals-list/'+ id)
+    return this.http.get(this.url + 'loan/fetch-loan-dashboard-collaterals-list/' + id)
   }
   public viewLMSLoanPackages(id): Observable<any> {
-    return this.http.get(this.url + 'loan/fetch-loan-dashboard-packages-list/'+ id)
+    return this.http.get(this.url + 'loan/fetch-loan-dashboard-packages-list/' + id)
   }
   public changeLoanStatus(id, statusId): Observable<any> {
-    return this.http.put(this.url + `loan/loan-admin-activate-deactivate/${id}?status_id=${statusId}`,{})
+    return this.http.put(this.url + `loan/loan-admin-activate-deactivate/${id}?status_id=${statusId}`, {})
   }
   public approveRejectLoan() {
     return this.http.get(this.url + '')
@@ -413,8 +454,8 @@ export class HttpService {
   // }
 
   // disbursement 
-  public getDisbursementList(formData?,data?): Observable<any>{
-    return this.http.post(this.url+'internal-admin/admin-disbursement-list/',formData, {params:data});
+  public getDisbursementList(formData?, data?): Observable<any> {
+    return this.http.post(this.url + 'internal-admin/admin-disbursement-list/', formData, { params: data });
   }
   public approveLoanRequest(data): Observable<any> {
     return this.http.post(this.url + 'internal-admin/admin-disbursement-approve/', data);
@@ -435,23 +476,23 @@ export class HttpService {
     return this.http.post(this.url + 'internal-admin/admin-transaction-detail/', data)
   }
 
-  public getlmsCalculationList(formData?,data?){
-    return this.http.post(this.url+'internal-admin/admin-calculation-list/',formData, {params:data});
+  public getlmsCalculationList(formData?, data?) {
+    return this.http.post(this.url + 'internal-admin/admin-calculation-list/', formData, { params: data });
   }
-  
-  public getViewCashRemittanceList(data){
-    return this.http.post(this.url+"internal-admin/admin-remittance-detail/",data);
-   }
- 
 
-  public getCashRemittanceList(formData?,data?){
-    return this.http.post(this.url+'internal-admin/admin-remittance-list/',formData, {params:data});
+  public getViewCashRemittanceList(data) {
+    return this.http.post(this.url + "internal-admin/admin-remittance-detail/", data);
+  }
+
+
+  public getCashRemittanceList(formData?, data?) {
+    return this.http.post(this.url + 'internal-admin/admin-remittance-list/', formData, { params: data });
   }
   public cashRemittanceReject(data) {
     return this.http.post(this.url + "internal-admin/admin-remittance-reject/", data);
   }
-  public cashRemittanceApprove(data){
-    return this.http.post(this.url+"internal-admin/admin-remittance-approve/",data);
+  public cashRemittanceApprove(data) {
+    return this.http.post(this.url + "internal-admin/admin-remittance-approve/", data);
   }
 
 
@@ -502,7 +543,7 @@ export class HttpService {
   }
 
   //Report
-  public getReportList(data):Observable<any>{
+  public getReportList(data): Observable<any> {
     return this.http.post(this.url + '', data);
   }
 

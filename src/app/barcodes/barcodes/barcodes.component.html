@@ -69,7 +69,7 @@
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
                                         <li nz-menu-item >
-                                            <a  [href]="item?.bar_code_image" download class="m-l-5">Download Barcode</a>
+                                            <a  (click)="downloadMethod(res?.bar_code_image)" class="m-l-5">Download Barcode</a>
                                         </li>
                                         <li nz-menu-item (click)="openModal(true, item?.id)">
                                             <span class="m-l-5">Status change</span>

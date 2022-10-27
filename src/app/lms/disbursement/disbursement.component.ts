@@ -127,7 +127,9 @@ getDistributors(){
 
 customers:any[];
   getCustomers(){
-    this.http.getCustomersList().subscribe((res:any)=>{
+    let data = {}
+    data['is_verifed'] = 'True'
+    this.http.getCustomersList(data).subscribe((res:any)=>{
       if (res?.success) {
         this.customers = res?.data?.results;
       } else {

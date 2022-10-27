@@ -289,11 +289,11 @@
                 <nz-divider></nz-divider>
             </section>
             <section *ngIf="isEdit">
-                <h5 class="font-weight-bold">KYC Documents</h5>
+                <h5 class="font-weight-bold mb-3">KYC Documents</h5>
 
                 <section *ngIf="finalDocMaster ; else noDocumentMasterAvailable">
-                    <div class="row my-3">
-                        <div *ngFor="let item of finalDocMaster" class="col-md-4 my-5">
+                    <div class="row mb-3">
+                        <div *ngFor="let item of finalDocMaster" class="col-md-4 mb-5">
                             <div class="d-flex justify-space-around align-items-center">
                                 <label class="font-weight-semibold  mr-5">{{item?.document_master_name ?
                                     item?.document_master_name + ' :' : 'Document Name' + ' :'}} <span

@@ -1,3 +1,4 @@
+import { DomSanitizer } from '@angular/platform-browser';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { NzMessageService } from 'ng-zorro-antd/message';
@@ -5,6 +6,7 @@ import { HttpService } from 'src/app/shared/services/http.service';
 import { differenceInCalendarDays } from 'date-fns/esm';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import * as moment from 'moment';
+import * as FileSaver from 'file-saver';
 
 @Component({
   selector: 'app-barcodes',
@@ -13,7 +15,8 @@ import * as moment from 'moment';
 })
 export class BarcodesComponent implements OnInit {
 
-  constructor(private formBuilder: FormBuilder, private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
+  constructor(private formBuilder: FormBuilder, private http: HttpService, private message: NzMessageService, public global: GlobalServicesService,
+    private sanitize: DomSanitizer) { }
 
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
@@ -174,6 +177,15 @@ export class BarcodesComponent implements OnInit {
       }, err => this.api_call_loader['button'] = false);
     }
   }
+
+  downloadMethod(data) {
+  let blob : Blob = data as Blob;
+  let a = document.createElement('a');
+  a.download  = data;
+  a.href = window.URL.createObjectURL(blob);
+  a.click() 
+  }
+
 
 
 }
