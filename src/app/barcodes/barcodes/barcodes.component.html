@@ -69,7 +69,9 @@
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
                                         <li nz-menu-item >
-                                            <a  (click)="downloadMethod(res?.bar_code_image)" class="m-l-5">Download Barcode</a>
+                                            <!-- <a href="data" class="btn clss"
+                  target="_self" download>Download</a> -->
+                                            <a  (click)="downloadMethod(item?.bar_code_image)" class="m-l-5">Download Barcode</a>
                                         </li>
                                         <li nz-menu-item (click)="openModal(true, item?.id)">
                                             <span class="m-l-5">Status change</span>
@@ -95,7 +97,7 @@
 
 </section>
 
-<nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="'Generate and Assign Barcode'" [nzContent]="modalContent" [nzFooter]="modalFooter"
+<nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="isStatusModal? 'Barcode Status Change':'Generate and Assign Barcode'" [nzContent]="modalContent" [nzFooter]="modalFooter"
     [nzClosable]="true" [nzWidth]="600" (nzOnCancel)=" this.isModalOpen = false">
 
     <ng-template #modalContent>

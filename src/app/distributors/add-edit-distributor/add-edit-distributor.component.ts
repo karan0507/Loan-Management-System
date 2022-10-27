@@ -113,7 +113,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     let data = new FormData();
 
     if (this.isEdit) {
-      data['distributor_firm'] = this.currentDistributorID
+      data.append('distributor_firm',this.currentDistributorID)
     }
     data.append('firm_name', this.distributorForm.get('firm_name').value);
     data.append('firm_type', this.distributorForm.get('firm_type').value);
@@ -176,6 +176,8 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
         this.loadBtn = false;
 
       }
+    },error=>{
+      this.loadBtn = false;
     })
   }
 

@@ -14,26 +14,29 @@ import { HttpService } from 'src/app/shared/services/http.service';
 export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
   addEmployeeForm: FormGroup;
   branches: any;
-  isDirty =false;
-  branchList:Array<any>;
+  isDirty = false;
+  branchList: Array<any>;
   branchData: string[] = [];
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router,
     private acRoute: ActivatedRoute) {
   }
-  canDeactivate(): boolean{
+  canDeactivate(): boolean {
     return !this.isDirty
   };
 
   isEditMode: boolean;
   ngOnInit(): void {
     this.route.url.includes('/edit-employee') ? this.isEditMode = true : this.isEditMode = false;
- 
-    this.getTeamDepartments()
-    this.getRoles()
-    this.getDesignations()
-    this.getBranches()
-    this.getReportingManagers()
-    this.setValuesForEdit();
+
+    if (this.isEditMode) {
+      this.getTeamDepartments();
+      this.getRoles();
+      this.getDesignations();
+      this.getBranches();
+      this.getReportingManagers();
+      this.setValuesForEdit();
+    }
+
     this.addEmployeeForm = this.fb.group({
       firstName: ['', [Validators.required]],
       lastName: ['', [Validators.required]],
@@ -66,8 +69,8 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
     formData.append('designation', this.addEmployeeForm.get('designation').value);
     formData.append('reporting_manager', this.addEmployeeForm.get('reportingManager').value);
     formData.append('role', this.addEmployeeForm.get('role').value);
-    let branch:any[]=[this.addEmployeeForm.get('branch').value];
-    formData.append('branches_assigned',JSON.stringify(this.addEmployeeForm.get('branch').value));
+    let branch: any[] = [this.addEmployeeForm.get('branch').value];
+    formData.append('branches_assigned', JSON.stringify(this.addEmployeeForm.get('branch').value));
     // formData.append('is_active', this.addEmployeeForm.get('status').value == "Active" ? 'active' : 'inactive');
     if (!this.isEditMode) {
       formData.append('password', this.addEmployeeForm.get('password').value);
@@ -84,7 +87,7 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
       } else {
         this.message.error(res?.message);
       }
-    }, err=> this.isOkLoading = false);
+    }, err => this.isOkLoading = false);
   }
 
 
@@ -95,12 +98,12 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
   }
 
   editId: any;
-  cardLoader:boolean=false;
+  cardLoader: boolean = false;
   setValuesForEdit() {
     if (!this.isEditMode) {
       return;
     }
-    this.cardLoader=true;
+    this.cardLoader = true;
     this.acRoute.queryParams.subscribe((res: any) => {
       if (res?.id) this.editId = res.id;
     });
@@ -115,13 +118,13 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
         this.addEmployeeForm.get('designation').setValue(data.designation?.id);
         this.addEmployeeForm.get('reportingManager').setValue(data.reporting_manager);
         this.addEmployeeForm.get('role').setValue(data.role?.id);
-        let selectedBranches:any[]= [];
+        let selectedBranches: any[] = [];
         data.branches_assigned.forEach(branch => {
           selectedBranches.push(branch.branch_id);
         });
         this.addEmployeeForm.get('branch').setValue(selectedBranches);
         // this.addEmployeeForm.get('status').setValue(data.status);
-        this.cardLoader=false;
+        this.cardLoader = false;
       } else {
         this.message.error(res?.message);
       }
@@ -190,13 +193,13 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
   }
 
   //get branches
- 
+
   getBranches() {
-   
-    this.http.getBranchList().subscribe(( res:any) => {
+
+    this.http.getBranchList().subscribe((res: any) => {
       if (res?.success) {
-        this.branchList=res?.data?.results
-        console.log(typeof(this.branchList));
+        this.branchList = res?.data?.results
+        console.log(typeof (this.branchList));
 
       } else {
         this.message.error(res?.message);

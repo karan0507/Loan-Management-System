@@ -37,11 +37,13 @@ export class AddBranchComponent implements OnInit, ComponentCanDeactivate {
       assignPincodes: [{ value: '' }],
       // status: ['', [Validators.required]]
     });
- 
-    this.getStates();
+
 
     this.route.url.includes('/edit-branch') ? this.isEditMode = true : this.isEditMode = false;
-    this.setValuesForEdit();
+    if(this.isEditMode){
+      this.getStates();
+      this.setValuesForEdit();
+    }
   }
 
   isOkLoading: boolean = false;
