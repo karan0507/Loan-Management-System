@@ -235,10 +235,10 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
 
 
         // Other Details 
-        this.distributorForm.get('daily_credit_limit').patchValue(this.currentDistributorDetials?.credit_limits?.credit_limits ? this.currentDistributorDetials?.credit_limits?.credit_limits?.daily_credit_limit : null)
-        this.distributorForm.get('max_appr_limit').patchValue(this.currentDistributorDetials?.credit_limits?.credit_limits ? this.currentDistributorDetials?.credit_limits?.credit_limits?.maximum_loan_amount_per_customer : null)
-        this.distributorForm.get('no_disbursement').patchValue(this.currentDistributorDetials?.credit_limits?.credit_limits ? this.currentDistributorDetials?.credit_limits?.credit_limits?.number_of_disbursements_per_day : null)
-        this.distributorForm.get('overall_credit').patchValue(this.currentDistributorDetials?.credit_limits?.credit_limits ? this.currentDistributorDetials?.credit_limits?.credit_limits?.overall_credit_limit : null)
+        this.distributorForm.get('daily_credit_limit').patchValue(this.currentDistributorDetials?.credit_limits?.daily_credit_limit ? this.currentDistributorDetials?.credit_limits?.daily_credit_limit : null)
+        this.distributorForm.get('max_appr_limit').patchValue(this.currentDistributorDetials?.credit_limits ? this.currentDistributorDetials?.credit_limits?.maximum_loan_amount_per_customer : null)
+        this.distributorForm.get('no_disbursement').patchValue(this.currentDistributorDetials?.credit_limits ? this.currentDistributorDetials?.credit_limits?.number_of_disbursements_per_day : null)
+        this.distributorForm.get('overall_credit').patchValue(this.currentDistributorDetials?.credit_limits ? this.currentDistributorDetials?.credit_limits?.overall_credit_limit : null)
 
         this.cardLoader = false
       } else {
