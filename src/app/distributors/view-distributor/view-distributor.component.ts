@@ -202,6 +202,9 @@ export class ViewDistributorComponent implements OnInit {
         { date_time: '2022-06-03 11:00am', cust_name: 'Rohit Ghosh', payment_type: 'Cheque', amount: '₹ 22,820' }
     ]
 
+
+    distributorFirmDetails:any;
+
     paymentOpt: any = 'today'
     _currDistributorId: any
 
@@ -342,7 +345,7 @@ export class ViewDistributorComponent implements OnInit {
     getDistributorDashboardDetails() {
         this.http.getDistributorDashboardDetails(this._currDistributorId).subscribe((res: any) => {
             if (res?.success) {
-                // console.log(res);
+                this.distributorFirmDetails = res?.data
 
             }
         })
@@ -352,7 +355,7 @@ export class ViewDistributorComponent implements OnInit {
     getDistributorAuthorizedUsersList() {
         this.http.getDistributorAuthorizedUsersList(this._currDistributorId).subscribe((res: any) => {
             if (res?.success) {
-                // console.log(res);
+                this.authorizedUserData = res?.data?.results
 
             }
         })
