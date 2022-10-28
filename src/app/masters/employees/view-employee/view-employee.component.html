@@ -2,7 +2,12 @@
     <div class="text-right mb-3">
         <label class="font-size-14 align-self-center text-muted mr-5 me-3"> Status - 
             <span class="text-dark mr-3">{{details?.status}}</span>
-            <img src="../../../../assets/images/icons/Vectoractive.svg"></label>
+            <img *ngIf="details?.status=='Active'; else elseStatus" src="../../../../assets/images/icons/Vectoractive.svg">
+            <ng-template #elseStatus>
+                <span  nz-icon nzType="close-circle" class="text-danger" nzTheme="outline"></span>
+            </ng-template>
+            
+        </label>
         <button  class="text-muted" [nzTrigger]="'click'" [nzClickHide]="false" nz-button nz-dropdown
             [nzDropdownMenu]="editMenu">
             Select Actions

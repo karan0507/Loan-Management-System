@@ -128,8 +128,10 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     data.append('latitude', this.distributorForm.get('lat').value);
     data.append('longitude', this.distributorForm.get('long').value);
     data.append('firm_license_number', this.distributorForm.get('license').value);
-    data.append('license_copy', this._currentFileName);
-    data.append('branchId', this.distributorForm.get('branchId').value);
+    // data.append('license_copy', this._currentFileName);
+    data.append('distributor_firm_branch', JSON.stringify([this.distributorForm.get('branchId').value]));
+    data.append('lenders_assigned', JSON.stringify([15]));
+    
     // let bankAccData = {};
 
     // data.append('add_bank_account', JSON.stringify(['8','23']));
@@ -140,9 +142,8 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
         "branch": this.distributorForm.get('branch').value,
         "account_holder_name": this.distributorForm.get('acc_name').value,
         "account_number": this.distributorForm.get('ac_number').value,
-       
       }];
-      data.append("upload_cheque",this._currentFileName2)
+      // data.append("upload_cheque",this._currentFileName2)
 
     if (this.isAddNewBankAcc && this.distributorForm.get('acc_name2').value && this.distributorForm.get('ac_number2').value) {
       addr_temp.push({

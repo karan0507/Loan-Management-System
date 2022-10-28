@@ -52,7 +52,7 @@ export class AddLenderComponent implements OnInit, ComponentCanDeactivate {
         upiID: ['', [Validators.required]],
       }),
       kyc: this.fb.group({
-        aadharNum: ['', [Validators.required, Validators.pattern("^[0-9]*$")]],
+        aadharNum: ['', [Validators.required, Validators.pattern("^[0-9]*$"), Validators.minLength(12), Validators.maxLength(12)]],
         panNum: ['', [Validators.required]],
       })
     });

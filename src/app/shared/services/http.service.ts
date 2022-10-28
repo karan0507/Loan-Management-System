@@ -352,6 +352,9 @@ export class HttpService {
   public editLMSLoan() {
     return this.http.get(this.url + '')
   }
+  public getLMSLoanMetrics(id): Observable<any> {
+    return this.http.get(this.url + 'loan/fetch-loan-dashboard-metrics/' + id)
+  }
   public viewLMSLoanTransaction(id): Observable<any> {
     return this.http.get(this.url + 'loan/fetch-loan-dashboard-transactions-list/' + id)
   }
