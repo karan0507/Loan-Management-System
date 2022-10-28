@@ -104,6 +104,7 @@ export class ViewDistributorComponent implements OnInit {
         { name: 'Total Amount Disbursed', value: 921 },
         { name: 'Loan Requests', value: 921 },
         { name: 'Verified Users', value: 921 },
+        { name: 'Total Users', value: 921 },
         { name: 'Total Payout', value: 921 },
     ]
 
@@ -190,6 +191,8 @@ export class ViewDistributorComponent implements OnInit {
         { name: 'Total Loans Outstanding (Overdue)', value: 82000, src: '../../../assets/images/icons/Group 147221.svg' },
         { name: 'Payout Due', value: 40000 }
     ]
+    // console.log(res);
+
 
     recenTransactionData: any = [
         { date_time: '2022-06-03 11:00am', cust_name: 'Rohit Ghosh', payment_type: 'Cheque', amount: '₹ 22,820' },
@@ -306,17 +309,32 @@ export class ViewDistributorComponent implements OnInit {
                 // { name: 'Total Collateral Value (Eligible/Market)', value: 50000, src: '../../../assets/images/icons/Group 147194.svg' },
                 // { name: 'Total Loans Outstanding (Overdue)', value: 82000, src: '../../../assets/images/icons/Group 147221.svg' },
                 // { name: 'Payout Due', value: 40000 }
+
+
+                // { name: 'Total Amount Outstanding', value: 921 },
+                // { name: 'Total Principal Amount Paid', value: 921 },
+                // { name: 'Total Amount Disbursed', value: 921 },
+                // { name: 'Loan Requests', value: 921 },
+                // { name: 'Verified Users', value: 921 },
+                // { name: 'Verified Users', value: 921 }
+                // { name: 'Total Payout', value: 921 },
                 this.currDistributorDetails = res?.data?.distributor_firm_details
 
                 this.dashboardCardData[0].value = res?.data?.total_active_customers ? res?.data?.total_active_customers : '0';
                 this.dashboardCardData[1].value = res?.data?.total_active_loans ? res?.data?.total_active_loans : '0';
-                this.dashboardCardData[2].value = res?.data?.total_active_customers ? res?.data?.total_active_customers : '0';
-                this.dashboardCardData[3].value = res?.data?.total_loans_outstanding ? res?.data?.total_loans_outstanding : '0';
-                this.dashboardCardData[4].value = res?.data?.total_outstanding_amount_all_loan ? res?.data?.total_outstanding_amount_all_loan : '0';
+                this.dashboardCardData[2].value = res?.data?.loans_due_next_30_days ? res?.data?.loans_due_next_30_days : '0';
+                this.dashboardCardData[3].value = res?.data?.total_collateral_value_all_loan ? res?.data?.total_collateral_value_all_loan : '0';
+                this.dashboardCardData[4].value = res?.data?.total_loans_outstanding ? res?.data?.total_loans_outstanding : '0';
                 this.dashboardCardData[5].value = res?.data?.total_payout_due ? res?.data?.total_payout_due : '0';
 
-                // console.log(res);
-
+                // Sub Card Data
+                this.subCardDatas[0].value = res?.data?.total_outstanding_amount_all_loan ? res?.data?.total_outstanding_amount_all_loan : '0'
+                this.subCardDatas[1].value = res?.data?.total_principal_amount_paid_all_loan ? res?.data?.total_principal_amount_paid_all_loan : '0'
+                this.subCardDatas[2].value = res?.data?.total_amount_disbursed_all_loan ? res?.data?.total_amount_disbursed_all_loan : '0'
+                this.subCardDatas[3].value = res?.data?.total_loan_requests ? res?.data?.total_loan_requests : '0'
+                this.subCardDatas[4].value = res?.data?.total_verified_customers ? res?.data?.total_verified_customers : '0';
+                this.subCardDatas[5].value = res?.data?.total_customers ? res?.data?.total_customers : '0';
+                this.subCardDatas[6].value = res?.data?.total_payout_amount ? res?.data?.total_payout_amount : '0'
             }
         })
     }
@@ -382,3 +400,4 @@ export class ViewDistributorComponent implements OnInit {
 // Progreess
 // Paid amount * total_outstanfing_amount/100   (Big card)
 // payout_due * total_payout / 100 ()
+// total_payout_amount
