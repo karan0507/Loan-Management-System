@@ -11,22 +11,7 @@ import { ThemeConstantService } from 'src/app/shared/services/theme-constant.ser
   styleUrls: ['./view-loan.component.css']
 })
 export class ViewLoanComponent implements OnInit {
-    api_call_loader = {
-        'collateraltlistLoader': false,
-        'trans_list': false,
-        'button': false
-      }
-      currStatus: any;
-      selectedIndex = 0;
-      cardLoader = {
-        'dashboard': false
-      }
-      loanId: any
     
-    constructor(private router: Router, public colorConfig: ThemeConstantService, public global: GlobalServicesService,
-        public http: HttpService, private message: NzMessageService, private acroute: ActivatedRoute) {
-    
-      }
   // Chart Data Sets For Dummy 
   themeColors = this.colorConfig.get().colors;
   gray = this.themeColors.limeLight;
@@ -97,10 +82,6 @@ export class ViewLoanComponent implements OnInit {
     },
   ]
 
-loanDetails : any = [
-  {title:'',value:''}
-]
-
   // Collateral Data Vars
   collateralSearchValue: any
   collateralDateValue: any
@@ -123,19 +104,30 @@ loanDetails : any = [
     { name: 'Due Date', value: '5th Nov 2022', src: '../../../assets/images/icons/Group 147218.svg' },
   ]
 
+  constructor(private router: Router, public colorConfig: ThemeConstantService, public global: GlobalServicesService,
+    public http: HttpService, private message: NzMessageService, private acroute: ActivatedRoute) {
 
+  }
   // Modal Actions
   isModalOpen: boolean = false
   isDeleteUser: boolean = false
   isInActiveUser: boolean = false
+  
   loanStatus:any;
+  api_call_loader = {
+    'collateraltlistLoader': false,
+    'trans_list': false,
+    'button': false
+  }
+  selectedIndex = 0;
+  cardLoader = {
+    'dashboard': false
+  }
+  loanId: any
   ngOnInit(): void {
     this.collateralPage = 1
     this.collateralPageLimit = '30'
-    this.cardLoader['dashboard'] = true
-    setTimeout(() => {
-      this.cardLoader['dashboard'] = false
-    }, 400);
+    this.cardLoader['dashboard'] = true;
     this.acroute.queryParams.subscribe((params: any) => {
       if (params['id']) {
         this.loanId = params['id']
@@ -168,21 +160,6 @@ loanDetails : any = [
     this.isInActiveUser = false
   }
 
-  onBack() {
-    this.router.navigateByUrl('/customer')
-  }
-
-  updateCustomerStatus(data) {
-    let params = {}
-    params['status_id'] = data
-    this.http.activeInActiveCustomer(this.loanId, params).subscribe((res: any) => {
-      if (res?.success) {
-        this.message.success(res?.message);
-      } else {
-        this.message.error(res?.message)
-      }
-    })
-  }
 
   onTabChange(tab) {
     this.selectedIndex = tab?.index
@@ -207,6 +184,18 @@ loanDetails : any = [
     }
   }
 
+  // get loan data
+  loanDetails:any; 
+  getLoanMetrics(){
+    this.http.getLMSLoanMetrics(this.loanId).subscribe(res => {
+      if (res?.success) {
+        this.cardLoader['dashboard'] = false
+        this.loanDetails = res?.data;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
+  }
 
   // Customer Data
   getTransactionData() {
