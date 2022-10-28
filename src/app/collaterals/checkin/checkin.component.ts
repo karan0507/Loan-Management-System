@@ -108,6 +108,9 @@ export class CheckinComponent implements OnInit {
       data['from_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
       data['to_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
     }
+    if(this._currPartner){
+      data['delivery_agent'] = this._currPartner
+    }
     data['delivery_type'] = "PICKUP"
     data['stakeholder_status'] = 15
     this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
