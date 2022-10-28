@@ -250,7 +250,7 @@ export class EmployeesComponent implements OnInit {
     this.http.getRoleMapping(role?.id).subscribe((res)=>{
       if (res?.success) {
         this.cardLoader=false;
-        this.roleMappings = res?.data?.role_controler_mapping.find(elem=> elem.module=='Master-Employee').controller_function;
+        this.roleMappings = res?.data?.role_controler_mapping.find(elem=> elem.module=='Employee').controller_function;
       } else {
         this.message.error(res?.message);
       }

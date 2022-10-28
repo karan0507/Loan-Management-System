@@ -1,5 +1,5 @@
 import { Component, OnInit, HostListener } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, FormArray } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { NzUploadFile } from 'ng-zorro-antd/upload';
@@ -52,10 +52,10 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
     private ac_route: ActivatedRoute) { }
 
-    canDeactivate(): boolean{
-      return !this.isDirty
-    };
-    
+  canDeactivate(): boolean {
+    return !this.isDirty
+  };
+
   ngOnInit(): void {
 
     this.ac_route.queryParams.subscribe((res: any) => {
@@ -81,23 +81,13 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
       pincode: [null, [Validators.required]],
       mobile: [null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
       email: ['', [Validators.required, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")],],
-      lat:[null, [Validators.required]],
-      long:[null, [Validators.required]],
+      lat: [null, [Validators.required]],
+      long: [null, [Validators.required]],
       license: [null, [Validators.required]],
       // license_copy: [null, [Validators.required]],
       branchId: [null, [Validators.required]],
-      acc_name: [null, [Validators.required]],
-      bank_name: [null, [Validators.required]],
-      ac_number: [null, [Validators.required]],
-      ifsc_code: [null, [Validators.required]],
-      branch: [null, [Validators.required]],
-
-      acc_name2: [null],
-      bank_name2: [null],
-      ac_number2: [null],
-      ifsc_code2: [null],
-      branch2: [null],
-
+      lenders_assigned : [null,[Validators.required]],
+      bankacc_array: this.fb.array([]),
       daily_credit_limit: [null],
       max_appr_limit: [null],
       no_disbursement: [null],
@@ -106,14 +96,62 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     })
   }
 
+
+  addNewBankDetails(data?) {
+    this.bankacc_array.push(this.addBankControls(data))
+  }
+
+  get bankacc_array(): FormArray {
+    return <FormArray>this.distributorForm.get('bankacc_array');
+  }
+
+  getBankList(form) {
+    return form.controls.bankacc_array.controls;
+  }
+
+  private addBankControls(data?): FormGroup {
+    if (data) {
+      if (this.isEdit) {
+        return this.fb.group({
+          account_holder_name: [data?.account_holder_name, [Validators.required]],
+          bank_name: [data?.bank_name, [Validators.required]],
+          account_number: [data?.account_number, [Validators.required]],
+          ifsc_code: [data?.ifsc_code, [Validators.required]],
+          branch: [data?.branch, [Validators.required]],
+          id: [data.id]
+        });
+      } else {
+        return this.fb.group({
+          account_holder_name: [data?.account_holder_name, [Validators.required]],
+          bank_name: [data?.bank_name, [Validators.required]],
+          account_number: [data?.account_number, [Validators.required]],
+          ifsc_code: [data?.ifsc_code, [Validators.required]],
+          branch: [data?.branch, [Validators.required]],
+          id: [data.id]
+        });
+      }
+    } else {
+      return this.fb.group({
+        account_holder_name: [null, [Validators.required]],
+        bank_name: [null, [Validators.required]],
+        account_number: [null, [Validators.required]],
+        ifsc_code: [null, [Validators.required]],
+        branch: [null, [Validators.required]],
+        id: [null]
+      });
+    }
+  }
+
+
+
   submitDistributorDetails(value) {
     console.log(this.distributorForm.value.firm_name);
     this.loadBtn = true;
-    this.isDirty= false;
+    this.isDirty = false;
     let data = new FormData();
 
     if (this.isEdit) {
-      data.append('distributor_firm',this.currentDistributorID)
+      data.append('distributor_firm', this.currentDistributorID)
     }
     data.append('firm_name', this.distributorForm.get('firm_name').value);
     data.append('firm_type', this.distributorForm.get('firm_type').value);
@@ -131,36 +169,9 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     // data.append('license_copy', this._currentFileName);
     data.append('distributor_firm_branch', JSON.stringify([this.distributorForm.get('branchId').value]));
     data.append('lenders_assigned', JSON.stringify([15]));
-    
-    // let bankAccData = {};
 
-    // data.append('add_bank_account', JSON.stringify(['8','23']));
-    let addr_temp = [
-      {
-        "ifsc_code": this.distributorForm.get('ifsc_code').value,
-        "bank_name": this.distributorForm.get('bank_name').value,
-        "branch": this.distributorForm.get('branch').value,
-        "account_holder_name": this.distributorForm.get('acc_name').value,
-        "account_number": this.distributorForm.get('ac_number').value,
-      }];
-      // data.append("upload_cheque",this._currentFileName2)
+    data.append('add_bank_account', JSON.stringify(this.distributorForm.get('bankacc_array').value))
 
-    if (this.isAddNewBankAcc && this.distributorForm.get('acc_name2').value && this.distributorForm.get('ac_number2').value) {
-      addr_temp.push({
-        "ifsc_code": this.distributorForm.get('ifsc_code2').value,
-        "bank_name": this.distributorForm.get('bank_name2').value,
-        "branch": this.distributorForm.get('branch2').value,
-        "account_holder_name": this.distributorForm.get('acc_name2').value,
-        "account_number": this.distributorForm.get('ac_number2').value,
-      })
-
-      data.append("upload_cheque",this._currentFile3)
-    } else if (this.isAddNewBankAcc && (!this.distributorForm.get('acc_name2').value) && (!this.distributorForm.get('ac_number2').value)) {
-      this.message.error("Please check secondary bank details")
-      return
-    }
-    data.append('add_bank_account', JSON.stringify(addr_temp))
-    
     data.append('daily_credit_limit', this.distributorForm.get('daily_credit_limit').value);
     data.append('overall_credit_limit', this.distributorForm.get('overall_credit').value);
     data.append('number_of_disbursements_per_day', this.distributorForm.get('no_disbursement').value);
@@ -177,7 +188,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
         this.loadBtn = false;
 
       }
-    },error=>{
+    }, error => {
       this.loadBtn = false;
     })
   }
@@ -227,12 +238,12 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
         this.distributorForm.get('mobile').patchValue(this.currentDistributorDetials?.firm_contact_details?.mobile ? this.currentDistributorDetials?.firm_contact_details?.mobile : null)
         this.distributorForm.get('email').patchValue(this.currentDistributorDetials?.firm_contact_details?.email ? this.currentDistributorDetials?.firm_contact_details?.email : null)
         this.distributorForm.get('tan_number').patchValue(this.currentDistributorDetials?.tan_number ? this.currentDistributorDetials?.tan_number : null)
-        // this.distributorForm.get('acc_name').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.account_holder_name : null)
-        // this.distributorForm.get('bank_name').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.bank_name : null)
-        // this.distributorForm.get('ac_number').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.account_number : null)
-        // this.distributorForm.get('ifsc_code').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.ifsc_code : null)
-        // this.distributorForm.get('branch').patchValue(this.currentDistributorDetials?.bank_details?.bank ? this.currentDistributorDetials?.bank_details?.bank?.branch : null)
 
+        this.currentDistributorDetials.bank_details.forEach(element => {
+          console.log(element);
+
+          this.addNewBankDetails(element)
+        });
 
         // Other Details 
         this.distributorForm.get('daily_credit_limit').patchValue(this.currentDistributorDetials?.credit_limits?.daily_credit_limit ? this.currentDistributorDetials?.credit_limits?.daily_credit_limit : null)
@@ -298,5 +309,16 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     this._currentFile3 = file;
     // this.generateBase64View(file)
     return false;
-  };
+  }
+
+  lenderList: any[] = [];
+  getLenderList() {
+    this.http.getChildLendersList(null).subscribe(res => {
+      if (res?.success) {
+        this.lenderList = res?.data?.results;
+      } else {
+        this.message.error(res?.message);
+      }
+    })
+  }
 }
