@@ -6,11 +6,11 @@
     <div class="row mb-3">
         <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
             <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                <input type="text" [(ngModel)]="searchValue" (keyup.enter)="getPickupData()" nz-input
+                <input type="text" [(ngModel)]="searchValue" (keyup.enter)="getCheckingList()" nz-input
                     placeholder="Search text" />
             </nz-input-group>
             <ng-template #suffixIconButton>
-                <button nz-button nzType="secondary" (click)="getFormLoanData()" nzSearch><i nz-icon
+                <button nz-button nzType="secondary" (click)="getCheckingList()" nzSearch><i nz-icon
                         nzType="search"></i></button>
             </ng-template>
             <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
@@ -20,30 +20,32 @@
         </div>
         <div class="col-xl-8 mb-0 d-flex justify-content-xl-end flex-wrap">
             <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="date"
-                [nzDisabledDate]="disabledDate" (ngModelChange)="getPickupData()" [nzRanges]="customRanges">
+                [nzDisabledDate]="disabledDate" (ngModelChange)="getCheckingList()" [nzRanges]="customRanges">
             </nz-range-picker>
-            <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getPickupData()" nzAllowClear -->
+            <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getCheckingList()" nzAllowClear -->
             <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
-            <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="_currPartner"
-                nzPlaceHolder="Select by Pickup Partner">
-                <nz-option *ngFor="let item of pickupPartner" [nzValue]="item.id" [nzLabel]="item.name">
-                </nz-option>
-            </nz-select>
+            <nz-select [(ngModel)]="_currPartner" nzAllowClear nzShowSearch style="min-width: 200px;" class="mb-2 mr-2"
+            (nzFocus)="getDeliveryPartner()" (ngModelChange)="getCheckingList()"
+            nzPlaceHolder="Select Delivery Partner">
+            <nz-option *ngFor="let item of pickupPartner" [nzValue]="item?.id" [nzLabel]="item?.first_name">
+            </nz-option>
+            <!-- <nz-option nzValue="SP" nzLabel="raj"></nz-option> -->
+        </nz-select>
         </div>
     </div>
     <div class="totalCount">
         <nz-table #rowSelectionTable [nzData]="collateralCheckinList" [nzTotal]="total_count"
             [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
             (nzCurrentPageDataChange)="onCurrentPageDataChange($event)" [nzShowTotal]="botTotalCount"
-            (nzQueryParams)="collateralCheckinList[0] ? getPickupData($event) : null"
-            [nzLoading]="api_call_loader['listLoader']">
+            (nzQueryParams)="collateralCheckinList[0] ? getCheckingList($event) : null"
+            [nzLoading]="api_call_loader['listLoader']" [nzScroll]="{ x: '1500px', y: '60vh' }">
             <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
             <thead>
                 <tr>
                     <th nzWidth="100px">Sr. no</th>
                     <th>Pick up ID</th>
-                    <th>No. of Distributor</th>
-                    <th>Loans</th>
+                    <th># Distributor</th>
+                    <th># Loans</th>
                     <th>Branch name</th>
                     <th>Scheduled Date/Time</th>
                     <th>Delivery Status</th>
@@ -56,13 +58,13 @@
                     <tr>
                         <td *ngIf="page == 1">{{i+1}}</td>
                         <td *ngIf="page > 1">{{( (page-1) * globalPageSize) + (i+1)}}</td>
-                        <td> {{data?.pickup_id}} </td>
-                        <td> {{data?.no_distributor}}</td>
-                        <td>{{data?.loans ? data?.loans : '--'}}</td>
-                        <td>{{ data?.branch }}</td>
-                        <td>{{data?.schedule_date ? data?.schedule_date : '--'}}</td>
-                        <td>{{ data?.pickup_status ? data?.pickup_status : '--' }}</td>
-                        <td>{{data?.delivery_agent}} </td>
+                        <td> {{data?.delivery_unique_id ? data?.delivery_unique_id : '-'}} </td>
+                        <td> {{data?.number_of_distributor ? data?.number_of_distributor : '-'}}</td>
+                        <td>{{data?.number_of_loans ? data?.number_of_loans : '-'}}</td>
+                        <td>{{ data?.branch_name ? data?.branch_name : '-' }}</td>
+                        <td>{{data?.date ? data?.date + (data?.start_time ? data?.start_time  : '') : (data?.start_time ? data?.start_time : '-')}}</td>
+                        <td>{{ data?.delivery_status?.name ? data?.delivery_status?.name : '-' }}</td>
+                        <td>{{data?.delivery_agent ? data?.delivery_agent?.first_name + (data?.delivery_agent?.last_name ? data?.delivery_agent?.last_name : '') : (data?.delivery_agent?.last_name ? data?.delivery_agent?.last_name : '-')}} </td>
                         <td>
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
@@ -72,7 +74,7 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item (click)="isModalOpen = true; isCheckPakage = true">
+                                        <li nz-menu-item (click)="getCollateralDetails(data?.id);">
                                             <span class="m-l-5">Check Package</span>
                                         </li>
                                     </ul>
@@ -121,23 +123,18 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <ng-container *ngFor="let data of checkinDataSet; index as i">
+                    <ng-container *ngFor="let item of checkinDataSet; index as j">
                         <tr>
-                            <td *ngIf="page == 1">{{i+1}}</td>
-                            <td *ngIf="page > 1">{{( (page-1) * globalPageSize) + (i+1)}}</td>
-                            <td> {{data?.collateral_id}} </td>
-                            <td> {{data?.distributor_name}}</td>
-                            <td>{{data?.no_of_peices ? data?.no_of_peices : '--'}}</td>
-                            <td>{{ data?.gross_weight }}</td>
-                            <td>{{data?.serial_no ? data?.serial_no : '--'}}</td>
-                            <td>{{ data?.loan_id ? data?.loan_id : '--' }}</td>
+                            <td>{{j+1}}</td>
+                            <td> {{item?.collateral_unique_id ? item?.collateral_unique_id : '-'}} </td>
+                            <td> {{item?.distributor_firm ? item?.distributor_firm?.name : '-'}}</td>
+                            <td>{{item?.gold_number_of_pieces ? item?.gold_number_of_pieces : '-'}}</td>
+                            <td>{{ item?.gold_weight_in_grams ? item?.gold_weight_in_grams : '-' }}</td>
+                            <td>{{item?.serial_number ? item?.serial_number : '-'}}</td>
+                            <td>{{ item?.loan_unique_id ? item?.loan_unique_id : '-' }}</td>
                             <td>
-                                <nz-select [(ngModel)]="value" name="value" nzPlaceHolder="Select Vault" nzAllowClear>
-                                    <nz-option [nzValue]="'1'" nzLabel="Vault 1">
-                                    </nz-option>
-                                    <nz-option [nzValue]="'2'" nzLabel="Vault 2">
-                                    </nz-option>
-                                    <nz-option [nzValue]="'3'" nzLabel="Vault 3">
+                                <nz-select (nzFocus)="getVaultsList()" [(ngModel)]="value" name="value" nzPlaceHolder="Select Vault" nzAllowClear>
+                                    <nz-option *ngFor="let item of vaultsList" [nzValue]="item?.id" [nzLabel]="item?.vault_code">
                                     </nz-option>
                                 </nz-select>
                             </td>

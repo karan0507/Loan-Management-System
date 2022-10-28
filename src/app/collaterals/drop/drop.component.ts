@@ -155,6 +155,9 @@ getDropData(tableFilter?) {
   if(this.currDistributor){
     data['distributor_firm'] = this.currDistributor
   }
+  if (this.selectedIndex) {
+    data['stakeholder_status'] = this.selectedIndex
+  }
   this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
     if (res?.success) {
       this.dropDataSet = res?.data

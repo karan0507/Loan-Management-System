@@ -449,6 +449,10 @@ export class HttpService {
     return this.http.get(this.url + 'collateral/collateral_admin-collateral_photos/' + id)
   }
 
+  public getCollateralCheckinList(id) {
+    return this.http.get(this.url + `delivery/get-delivery-collateral-list/${id}/`)
+  }
+
   // public getRepaymentsList(data){
   //   return this.http.get(this.url+'repayments/list',data)
   // }
