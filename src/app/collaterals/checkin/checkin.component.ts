@@ -1,6 +1,10 @@
+import { GlobalServicesService } from './../../shared/services/global-services.service';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { HttpService } from 'src/app/shared/services/http.service';
 import { Component, OnInit } from '@angular/core';
-import { Data } from '@angular/router';
+import { Data, Router } from '@angular/router';
 import { differenceInCalendarDays } from 'date-fns';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-checkin',
@@ -13,35 +17,20 @@ export class CheckinComponent implements OnInit {
     'listLoader': false,
     'accordian': false
   }
+  vaultsList : any =[]
   isModalOpen: boolean = false
   isCheckPakage: boolean = false
   isDeletePickUp: boolean = false
   searchValue: any
   currentDistributorsDetail: any;
   switchValue: any;
-  pickupPartner: any = [{ id: '101', name: 'Ruchit Shah' },
-  { id: '102', name: 'Sanjit Pawar' },
-  { id: '103', name: 'Rohan Singh' }]
+  pickupPartner: any = []
   _currPartner: any;
   filterByStatus: any
   stageStatusList: any = []
   checkPageDataList: any = []
-  collateralCheckinList: any = [
-    { branch: 'Wadi', pickup_id: 'P-0001', no_distributor: '3', loans: '4', branch_name: 'Pune', schedule_date: '5th Nov 2022 / 04.00 PM', pickup_status: 'Pending', delivery_agent: 'Ruchit Shah' },
-    { branch: 'Mumbai', pickup_id: 'P-0002', no_distributor: '4', loans: '5', branch_name: 'Wadi', schedule_date: '5th Nov 2022 / 04.00 PM', pickup_status: 'Completed', delivery_agent: 'Sanjit Pawar' },
-    { branch: 'Pune', pickup_id: 'P-0003', no_distributor: '6', loans: '3', branch_name: 'Pune', schedule_date: '5th Nov 2022 / 04.00 PM', pickup_status: 'Pending', delivery_agent: 'Ruchit Shah' },
-    { branch: 'Thane', pickup_id: 'P-0004', no_distributor: '8', loans: '7', branch_name: 'Wadi', schedule_date: '5th Nov 2022 / 04.00 PM', pickup_status: 'Scheduled', delivery_agent: 'Rohan Singh' },
-    { branch: 'Mumbai', pickup_id: 'P-0005', no_distributor: '3', loans: '9', branch_name: 'Pune', schedule_date: '5th Nov 2022 / 04.00 PM', pickup_status: 'In Transit', delivery_agent: 'Ruchit Shah' },
-    { branch: 'Vasai', pickup_id: 'P-0006', no_distributor: '2', loans: '1', branch_name: 'Pune', schedule_date: '5th Nov 2022 / 04.00 PM', pickup_status: 'Pending', delivery_agent: 'Ruchit Shah' },
-
-  ]
-  checkinDataSet: any = [
-    { collateral_id: 1, distributor_name: 'Tanishq', no_of_peices: '8', gross_weight: '4', serial_no: '4234231', loan_id: 'L-0023' },
-    { collateral_id: 2, distributor_name: 'P&G', no_of_peices: '9', gross_weight: '8', serial_no: '4234231', loan_id: 'L-0021' },
-    { collateral_id: 3, distributor_name: 'C-0002', no_of_peices: '7', gross_weight: '7', serial_no: '4234231', loan_id: 'L-231' },
-    { collateral_id: 4, distributor_name: '', no_of_peices: '9', gross_weight: '5', serial_no: '4234231', loan_id: 'L-412' }
-
-  ]
+  collateralCheckinList: any = []
+  checkinDataSet: any = []
   date: any
   currentCustomerData: any;
   disabledDate = (current: Date): boolean =>
@@ -74,23 +63,92 @@ export class CheckinComponent implements OnInit {
   indeterminate: boolean = false;
   listOfCurrentPageData: readonly Data[] = [];
   setOfCheckedId = new Set<number>();
-
-  constructor() { }
+  dateFilterValues: any;
+  globalBranchData: any;
+  constructor(private http: HttpService, private message: NzMessageService, private router: Router, private global: GlobalServicesService) { }
 
   handleCancel() {
     this.isModalOpen = false
   }
 
   ngOnInit(): void {
-    this.getPickupData()
+    // vault?.id,  vault?.name vault?.is_active
+    this.page = 1;
+    this.globalPageSize = '30';
+    this.global.globalBranchData.subscribe((res: any) => {
+      if (res) {
+        this.globalBranchData = res;
+        this.getCheckingList();
+      }
+      if (res == 0 || res == '') {
+        this.globalBranchData = null
+        this.getCheckingList();
+
+      }
+    })
   }
 
-  getPickupData(tableFilter?) {
+  getCheckingList(tableFilter?) {
+    this.api_call_loader['listLoader'] = true
+    let data = {}
+    if (tableFilter) {
+      this.page = tableFilter?.pageIndex;
+      this.globalPageSize = tableFilter?.pageSize;
+      data['page'] = this.page
+      data['limit'] = this.globalPageSize
+    } else {
+      data['page'] = this.page
+      data['limit'] = this.globalPageSize
+    }
+    if (this.searchValue) {
+      data['page'] = 1
+      data['keyword'] = this.searchValue
+    }
+    if (this.dateFilterValues?.length > 0) {
+      data['from_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
+      data['to_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
+    }
+    data['delivery_type'] = "PICKUP"
+    data['stakeholder_status'] = 15
+    this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
+      if (res?.success) {
+        this.collateralCheckinList = res?.data;
+        this.total_count = res?.data.total_count;
+        this.api_call_loader['listLoader'] = false
+      } else {
+        this.api_call_loader['listLoader'] = false
+      }
 
+    })
+  }
+
+
+
+  getCollateralDetails(id) {
+    this.isModalOpen = true;
+    this.isCheckPakage = true
+    this.http.getCollateralCheckinList(id).subscribe((res: any) => {
+      if (res?.success) {
+        this.checkinDataSet = res?.data
+      }
+    })
   }
 
   resetFilters() {
+    this.searchValue = null;
+    this.page = 1;
+    this.dateFilterValues = null;
+    this._currPartner = null;
+    this.getCheckingList();
+  }
 
+  getVaultsList(){
+    let data = {}
+    this.http.getVaultList(data).subscribe((res:any)=>{
+      if(res?.success){
+          this.vaultsList = res?.data?.results;
+      }
+    })
   }
 
   getSwitchValue(data) {
@@ -152,6 +210,16 @@ export class CheckinComponent implements OnInit {
       this.isDeleteOpen = true
       this.currentCustomerData = data
     }
+  }
+
+  getDeliveryPartner(){
+    let data = {}
+    data['page'] = 1;
+    data['limit'] = 30;
+    data['role'] = 9
+    this.http.getEmployeeList(data).subscribe((res: any) => {
+      this.pickupPartner = res?.data?.results
+    })
   }
 
 }

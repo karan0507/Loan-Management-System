@@ -100,6 +100,7 @@ Today: [new Date(), new Date()],
     if(this.status){
       data['status_id']=this.status;
     }
+  
     this.api_call_loader['listLoader'] = true;
     this.http.getCollateralsList(data).subscribe((res: any) => {
       if (res?.success) {
