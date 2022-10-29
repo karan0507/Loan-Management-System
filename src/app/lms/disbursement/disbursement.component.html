@@ -54,9 +54,9 @@
                         <th nzWidth="5rem">Sr no.</th>
                         <th>Loan ID</th>
                         <th>Customer</th>
-                        <th>Customer ID</th>
+                        <!-- <th>Customer ID</th> -->
                         <th>Distributor</th>
-                        <th>DIstributor ID</th>
+                        <th>Disbursement ID</th>
                         <th>Eligible Loan Value</th>
                         <th>Requested Loan Value</th>
                         <th>Approved Loan Value</th>
@@ -75,7 +75,7 @@
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                         <td>{{item.loan_request?.loan_unique_id? item.loan_request?.loan_unique_id:'-'}}</td>
                         <td>{{item.loan_request?.customer?.first_name? item.loan_request?.customer?.first_name:'-'}}</td>
-                        <td>{{item.loan_request?.customer?.customer_code? item.loan_request?.customer?.customer_code:'-'}}</td>
+                        <!-- <td>{{item.loan_request?.customer?.customer_code? item.loan_request?.customer?.customer_code:'-'}}</td> -->
                         <td>{{item.loan_request?.distributor_firm?.firm_name? item.loan_request?.distributor_firm?.firm_name:'-'}}</td>
                         <td>{{item.disbursement_unique_id? item.disbursement_unique_id:'-'}}</td>
                         <td>₹ {{item.eligible_loan_value? item.eligible_loan_value:0}}</td>
@@ -133,12 +133,6 @@
                     <div>₹ {{requestedLoanAmount}}</div>
                 </nz-form-control>
             </nz-form-item>
-            <nz-form-item>
-                <nz-form-label [nzSpan]="9" class=" text-left">Eligible Loan Value</nz-form-label>
-                <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
-                    <div>₹ {{eligibleLoanAmount}}</div>
-                </nz-form-control>
-            </nz-form-item>
             <nz-form-item *ngIf="!isRejectModal">
                 <nz-form-label [nzSpan]="9" class=" text-left">Approved Loan Amount</nz-form-label>
                 <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
@@ -149,6 +143,13 @@
                     </ng-template>
                 </nz-form-control>
             </nz-form-item>
+            <nz-form-item>
+                <nz-form-label [nzSpan]="9" class=" text-left">Eligible Loan Value</nz-form-label>
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
+                    <div>₹ {{eligibleLoanAmount}}</div>
+                </nz-form-control>
+            </nz-form-item>
+         
             <nz-form-item>
                 <nz-form-label [nzSpan]="9" class=" text-left">Remark</nz-form-label>
                 <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">

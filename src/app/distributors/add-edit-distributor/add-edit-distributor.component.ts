@@ -145,7 +145,6 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
 
 
   submitDistributorDetails(value) {
-    console.log(this.distributorForm.value.firm_name);
     this.loadBtn = true;
     this.isDirty = false;
     let data = new FormData();
@@ -240,9 +239,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
         this.distributorForm.get('tan_number').patchValue(this.currentDistributorDetials?.tan_number ? this.currentDistributorDetials?.tan_number : null)
 
         this.currentDistributorDetials.bank_details.forEach(element => {
-          console.log(element);
-
-          this.addNewBankDetails(element)
+         this.addNewBankDetails(element)
         });
 
         // Other Details 

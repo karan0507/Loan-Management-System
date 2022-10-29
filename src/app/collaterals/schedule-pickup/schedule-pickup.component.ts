@@ -77,9 +77,8 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     data['id'] = this.currDeliveryId;
     this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
       if (res?.success) {
-        this.currPickupDetails = res?.data;
-        console.log(this.currPickupDetails);
-
+        this.currPickupDetails = res?.data[0];
+        this.scheduclePickUpForm.get('pick_up_agent').patchValue(this.currPickupDetails?.delivery_agent?.id)
       }
     })
   }
@@ -110,9 +109,9 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
 
 
   getDeliveryPartner() {
-    if (!this.scheduclePickUpForm.get('branch').value) {
-      return this.message.warning("No Branch selected")
-    }
+    // if (!this.scheduclePickUpForm.get('branch').value) {
+    //   return this.message.warning("No Branch selected")
+    // }
     let data = {}
     data['page'] = 1;
     data['limit'] = 30;

@@ -465,7 +465,7 @@
                 <nz-page-header class="w-100 header_bg_dark" [nzTitle]="authUsers">
                     <nz-page-header-extra>
                         <button nz-button nzSize="small" nzType="primary"
-                            [routerLink]="['/distributors/view-distributor/add-auth-user']"
+                            [routerLink]="['/distributors/view-distributor/'] + _currDistributorId + ['/add-auth-user']"
                             class=" float-right text-white card-bg-light border-0">+ Add User</button>
                     </nz-page-header-extra>
                     <ng-template #authUsers>
@@ -500,8 +500,8 @@
                                 <td>{{ data.distributor_user?.first_name ? data.distributor_user?.first_name : '-' }}</td>
                                 <td>{{ data?.distributor_user?.user_id ? data?.distributor_user?.user_id : '-' }}</td>
                                 <td>{{ data?.distributor_user?.created_at ? (data?.distributor_user?.created_at | date:'medium') : '-'}}</td>
-                                <td>{{ data?.distributor_user?.stakeholder_status ? data?.distributor_user?.stakeholder_status : '-'}}</td>
-                                <td>{{ data.status }}</td>
+                                <td>{{ data?.stakeholder_status ? data?.stakeholder_status : '-'}}</td>
+                                <td>{{ data?.distributor_user?.status ? data?.distributor_user?.status : '-'}}</td>
                                 <td>
                                     <div>
                                         <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
