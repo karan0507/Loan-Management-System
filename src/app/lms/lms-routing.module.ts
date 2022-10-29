@@ -76,7 +76,7 @@ const routes: Routes = [
         path: 'cash-remittance',
         component: CashRemittanceComponent,
         data: {
-          title: 'Cash Remittance',
+          title: 'Cash Collection',
           parent: 'LMS',
           globalCommonData:{
             hideBranchFilter : false,
@@ -194,7 +194,7 @@ const routes: Routes = [
       {
         path: 'cash-remittance',
         data: {
-          title: 'Cash Remittance',
+          title: 'Cash Collection',
           parent: 'LMS',
           custom_url: 'lms/cash-remittance'
         },

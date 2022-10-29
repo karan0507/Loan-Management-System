@@ -179,11 +179,14 @@ export class BarcodesComponent implements OnInit {
   }
 
   downloadMethod(data) {
-  let blob : Blob = data as Blob;
-  let a = document.createElement('a');
-  a.download  = data;
-  a.href = window.URL.createObjectURL(blob);
-  a.click() 
+    var pom = document.createElement('a');
+    pom.setAttribute('target','_blank')
+    pom.setAttribute('download', 'true');
+    pom.setAttribute('href',data);
+    pom.style.display = 'none';
+    document.body.appendChild(pom);
+    pom.click();
+    document.body.removeChild(pom); 
   }
 
 

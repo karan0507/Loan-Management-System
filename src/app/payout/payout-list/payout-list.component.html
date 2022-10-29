@@ -27,8 +27,8 @@
                 </nz-select> -->
                 <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzAllowClear nzShowSearch
                     nzPlaceHolder="Filter By Status" [(ngModel)]="status" (ngModelChange)="getPayoutList()">
-                    <nz-option  nzLabel="Paid" [nzValue]="true"></nz-option>
-                    <nz-option  nzLabel="Unpaid" [nzValue]="false"></nz-option>
+                    <nz-option nzLabel="Paid" [nzValue]="true"></nz-option>
+                    <nz-option nzLabel="Unpaid" [nzValue]="false"></nz-option>
                 </nz-select>
             </div>
         </div>
@@ -112,8 +112,9 @@
 
 </section>
 
-<nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="isStatusModal? 'Payout Status':'Generate payouts'" [nzContent]="modalContent" [nzFooter]="modalFooter"
-    [nzClosable]="true" [nzWidth]="600" (nzOnCancel)=" this.isModalOpen = false">
+<nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="isStatusModal? 'Payout Status':'Generate payouts'"
+    [nzContent]="modalContent" [nzFooter]="modalFooter" [nzClosable]="true" [nzWidth]="600"
+    (nzOnCancel)=" this.isModalOpen = false">
 
     <ng-template #modalContent>
         <!-- loan amount form  -->
@@ -144,7 +145,14 @@
                 <!-- Loan Detail -->
                 <nz-form-label [nzSpan]="9" class=" text-left">Loan Detail</nz-form-label>
                 <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
-                    <input type="text" nz-input formControlName="loan_detail" placeholder="Type New Value" />
+
+                    <nz-select class="w-100" nzPlaceHolder="Select Loan" formControlName="loan_detail" nzShowSearch
+                        nzAllowClear (nzFocus)="getLoansList()" (click)="isDirty = true">
+                        <nz-option *ngFor="let item of loanList" [nzValue]="item?.loan_detail_id" [nzLabel]="item?.loan_unique_id">
+                        </nz-option>
+                    </nz-select>
+
+                    <!-- <input type="text" nz-input formControlName="loan_detail" placeholder="Type New Value" /> -->
                     <ng-template #amountErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input loan detail!
                         </ng-container>
@@ -154,7 +162,7 @@
             <nz-form-item>
                 <!-- Remarks  -->
                 <nz-form-label [nzSpan]="9" class=" text-left">Remarks</nz-form-label>
-                <nz-form-control [nzSpan]="14" >
+                <nz-form-control [nzSpan]="14">
                     <textarea nz-input formControlName="remarks" placeholder="Enter Remarks"></textarea>
                 </nz-form-control>
             </nz-form-item>
@@ -166,8 +174,8 @@
                 <nz-form-label [nzSpan]="9" class=" text-left">Select Status</nz-form-label>
                 <nz-form-control [nzSpan]="14" [nzErrorTip]="statusErrorTpl">
                     <nz-select formControlName="status" nzPlaceHolder="Please Select Status">
-                        <nz-option  nzLabel="Paid" [nzValue]="true"></nz-option>
-                        <nz-option  nzLabel="Unpaid" [nzValue]="false"></nz-option>
+                        <nz-option nzLabel="Paid" [nzValue]="true"></nz-option>
+                        <nz-option nzLabel="Unpaid" [nzValue]="false"></nz-option>
                     </nz-select>
                     <ng-template #statusErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please select status!</ng-container>

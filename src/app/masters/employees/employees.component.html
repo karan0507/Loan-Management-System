@@ -5,8 +5,8 @@
 <section>
     <nz-card>
         <div class="row mb-3">
-            <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
-                <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton"  >
+            <div class="col-xl-3 mb-xl-0 mb-2 d-flex">
+                <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                     <input type="text" nz-input placeholder="Search by name, mobile, designation, employee code, email"
                         (change)="this.getEmployeeList()" [(ngModel)]="searchValue" />
                 </nz-input-group>
@@ -24,8 +24,9 @@
                 <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="dateFilterValues"
                     [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" (ngModelChange)="getEmployeeList()">
                 </nz-range-picker>
-                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" (nzFocus)="getRoles()" [(ngModel)]="filterByValue"
-                    (ngModelChange)="getEmployeeList()" nzAllowClear nzPlaceHolder="Filter By Role">
+                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" (nzFocus)="getRoles()"
+                    [(ngModel)]="filterByValue" (ngModelChange)="getEmployeeList()" nzAllowClear
+                    nzPlaceHolder="Filter By Role">
                     <nz-option *ngFor="let role of roleList" [nzValue]="role.id" [nzLabel]="role.name"></nz-option>
                 </nz-select>
 
@@ -35,13 +36,15 @@
                     <nz-option *ngFor="let item of deisgnationList" [nzValue]="item.id" [nzLabel]="item.name">
                     </nz-option>
                 </nz-select>
-                <nz-select name="value" class="mb-xl-0 mb-2" [(ngModel)]="status" style="min-width: 10rem;"  (nzFocus)="global.getStatus('for_employee')" (ngModelChange)="getEmployeeList()" nzPlaceHolder="Choose status" nzAllowClear>
+                <nz-select name="value" class="mb-xl-0 mb-2" [(ngModel)]="status" style="min-width: 10rem;"
+                    (nzFocus)="global.getStatus('for_employee')" (ngModelChange)="getEmployeeList()"
+                    nzPlaceHolder="Choose status" nzAllowClear>
                     <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
                     </nz-option>
                 </nz-select>
             </div>
         </div>
- 
+
         <div class="totalCount">
             <nz-table #basicTable [nzData]="employeesList" [nzTotal]="total_count" [nzFrontPagination]="false"
                 [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize"
@@ -52,7 +55,7 @@
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
-                        <th  nzWidth="10rem" class="text-left">Employee Name</th>
+                        <th nzWidth="10rem" class="text-left">Employee Name</th>
                         <th>Employee Code</th>
                         <th>Branch</th>
                         <th nzWidth="10rem" class="text-left">Mobile No.</th>
@@ -75,15 +78,15 @@
                                 [queryParams]="{id: employee.id}">{{employee.first_name}}</a>
                         </td>
                         <td>{{employee.employee_code? employee.employee_code:'-'}}</td>
-                        <td class="pointer"  (click)="employee.branches_assigned?.length? openCountModal(i): ''">
+                        <td class="pointer" (click)="employee.branches_assigned?.length? openCountModal(i): ''">
                             {{employee.branches_assigned ? employee.branches_assigned?.length : '0'}}
                         </td>
                         <td nzWidth="10rem" class="text-left">+91 {{employee.mobile}}</td>
                         <td nzWidth="10rem" class="text-left">{{employee.email}}</td>
                         <td>
                             {{employee.role?.role}}
-                            <span nz-icon nzType="info-circle" *ngIf="employee.role?.role" class="pointer ms-1" (click)="openRoleModal(employee.role)"
-                                nzTheme="outline"></span>
+                            <span nz-icon nzType="info-circle" *ngIf="employee.role?.role" class="pointer ms-1"
+                                (click)="openRoleModal(employee.role)" nzTheme="outline"></span>
                         </td>
                         <td>{{employee.designation?.designation? employee.designation?.designation :'-'}}</td>
 
@@ -124,7 +127,8 @@
                                         <span class="m-l-5">Delete</span>
                                     </li> -->
                                         <li nz-menu-item
-                                            (click)="_currEmployeeDetails = employee; openAcDcModal(employee.id, employee)" *ngIf="false">
+                                            (click)="_currEmployeeDetails = employee; openAcDcModal(employee.id, employee)"
+                                            *ngIf="false">
                                             <span class="font-size-12 mr-2">Inactive</span>
                                             <nz-switch [(ngModel)]="switchValue"></nz-switch>
                                             <span class="font-size-12 ml-2">Active</span>
@@ -161,38 +165,36 @@
 </nz-modal>
 
 <section class="wrapper">
-    <nz-modal [(nzVisible)]="isCountModalOpen" nzClassName="titleContent" [nzTitle]="'Branches'" [nzClosable]="true "
+    <nz-modal [(nzVisible)]="isCountModalOpen" nzClassName="titleContent" [nzTitle]="'Branches Assigned'" [nzClosable]="true "
         (nzOnCancel)="this.isCountModalOpen=false" [nzFooter]="null" [nzWidth]="1000">
         <!-- for tables  -->
-        <nz-card>
-            <nz-table #columnTable [nzData]="countDataList"
-                [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="1" [nzPageSize]="10"
-                [nzScroll]="{ x: '', y: '50vh' }">
-                <!-- Lender Table  -->
-                <thead>
-                    <tr>
-                        <th nzWidth="5rem">Sr no.</th>
-                        <th>branch Name</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let data of countDataList; index as i">
-                        <td nzWidth="5rem">{{i+1}}</td>
-                        <td>{{data.branch_name}}</td>
-                    </tr>
-                </tbody>
-            </nz-table>
-        </nz-card>
+        <nz-table #columnTable [nzData]="countDataList" [nzShowSizeChanger]="true" [nzFrontPagination]="false"
+            [nzPageIndex]="1" [nzPageSize]="10" [nzScroll]="{ x: '', y: '50vh' }">
+            <!-- Lender Table  -->
+            <thead>
+                <tr>
+                    <th nzWidth="5rem">Sr no.</th>
+                    <th>Branch Name</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let data of countDataList; index as i">
+                    <td nzWidth="5rem">{{i+1}}</td>
+                    <td>{{data.branch_name}}</td>
+                </tr>
+            </tbody>
+        </nz-table>
     </nz-modal>
 
     <nz-modal [(nzVisible)]="isRoleModalOpen" nzClassName="titleContent" [nzTitle]="roleName" [nzClosable]="true "
         (nzOnCancel)="this.isRoleModalOpen=false" [nzFooter]="null" [nzWidth]="1000">
         <nz-card [nzLoading]="cardLoader" [nzBorderless]="true">
-            <nz-tag *ngFor="let role of roleMappings" [nzColor]="'#66A5AE33'" style="min-width: 7rem; height: max-content;"
-                        class="text-dark font-size-14 text-center">
-                        {{role.display_name}}</nz-tag>
+            <nz-tag *ngFor="let role of roleMappings" [nzColor]="'#66A5AE33'"
+                style="min-width: 7rem; height: max-content;" class="text-dark font-size-14 text-center">
+                {{role.display_name}}</nz-tag>
         </nz-card>
     </nz-modal>
 
-    <app-password [isVisible]="passwordModel" [employeeDetail]="employeeDetail" (modalVisible)="passwordModel=$event" (passwordChanged)="passwordModel=false"></app-password>
+    <app-password [isVisible]="passwordModel" [employeeDetail]="employeeDetail" (modalVisible)="passwordModel=$event"
+        (passwordChanged)="passwordModel=false"></app-password>
 </section>

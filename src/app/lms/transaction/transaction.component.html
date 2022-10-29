@@ -88,7 +88,7 @@
                             <td><span nz-icon nzType="close-circle" nzTheme="outline"></span></td>
                             <!-- <td>-</td> -->
                             <td>{{data?.transaction_date ? (data?.transaction_date | date:'medium') : '-'}}</td>
-                            <td>₹ {{data?.amount ? 
+                            <td>₹ {{data?.amount ? data?.amount : '-'}}</td> 
                             <td>{{data?.remarks ? data?.remarks : '-'}}</td>
                             <td>{{data?.txn_status ? data?.txn_status : '-'}}</td>
 

@@ -2,7 +2,7 @@ import { SideNavInterface } from '../../interfaces/side-nav.type';
 export const ROUTES: SideNavInterface[] = [
     {
         path: '/dashboard/home',
-        permission: ['view_dashboard'],
+        permission: '',
         title: 'Dashboard',
         iconType: 'nzIcon',
         iconTheme: 'outline',
@@ -129,7 +129,7 @@ export const ROUTES: SideNavInterface[] = [
             {
                 path: 'lms/cash-remittance',
                 permission: '',
-                title: 'Cash Remittance',
+                title: 'Cash Collection',
                 iconType: '',
                 icon: '',
                 iconTheme: '',

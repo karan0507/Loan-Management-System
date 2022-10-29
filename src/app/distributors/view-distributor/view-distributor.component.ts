@@ -98,6 +98,15 @@ export class ViewDistributorComponent implements OnInit {
         },
     ]
 
+    subCardDatas: any = [
+        { name: 'Total Amount Outstanding', value: 921 },
+        { name: 'Total Principal Amount Paid', value: 921 },
+        { name: 'Total Amount Disbursed', value: 921 },
+        { name: 'Loan Requests', value: 921 },
+        { name: 'Verified Users', value: 921 },
+        { name: 'Total Users', value: 921 },
+        { name: 'Total Payout', value: 921 },
+    ]
 
     //Documents Data:
     documentData: any = [
@@ -181,9 +190,9 @@ export class ViewDistributorComponent implements OnInit {
         { name: 'Total Collateral Value (Eligible/Market)', value: 50000, src: '../../../assets/images/icons/Group 147194.svg' },
         { name: 'Total Loans Outstanding (Overdue)', value: 82000, src: '../../../assets/images/icons/Group 147221.svg' },
         { name: 'Payout Due', value: 40000 }
-        ,
-
     ]
+    // console.log(res);
+
 
     recenTransactionData: any = [
         { date_time: '2022-06-03 11:00am', cust_name: 'Rohit Ghosh', payment_type: 'Cheque', amount: '₹ 22,820' },
@@ -192,6 +201,9 @@ export class ViewDistributorComponent implements OnInit {
         { date_time: '2022-06-03 11:00am', cust_name: 'Rohit Ghosh', payment_type: 'Cheque', amount: '₹ 22,820' },
         { date_time: '2022-06-03 11:00am', cust_name: 'Rohit Ghosh', payment_type: 'Cheque', amount: '₹ 22,820' }
     ]
+
+
+    distributorFirmDetails:any;
 
     paymentOpt: any = 'today'
     _currDistributorId: any
@@ -208,6 +220,9 @@ export class ViewDistributorComponent implements OnInit {
 
     // File Upload:
     fileList: NzUploadFile[] = [];
+    currDistributorDetails: any;
+
+
     constructor(private colorConfig: ThemeConstantService, public http: HttpService, private ac_route: ActivatedRoute,
         private sanitize: DomSanitizer, public global: GlobalServicesService, private router: Router, public message: NzMessageService) { }
 
@@ -218,17 +233,17 @@ export class ViewDistributorComponent implements OnInit {
         }, 400);
         this.ac_route.queryParams.subscribe((params: any) => {
             if (params['id']) {
-                this._currDistributorId = params['id']
+                this._currDistributorId = params['id'];
             }
             if (params['tabSection']) {
                 this.selectedIndex = params['tabSection']
             } else {
                 this.selectedIndex = 0
             }
+
         });
         this.multipleApiCall()
         this.getDistributorDashboardDetails();
-
     }
 
     handleCancel() {
@@ -265,7 +280,7 @@ export class ViewDistributorComponent implements OnInit {
     }
 
     updateDistributorStatus(event) {
-        let data = {'status_id':event}
+        let data = { 'status_id': event }
         this.http.activeInActiveDistributor(this._currDistributorId, event).subscribe((res: any) => {
             if (res?.success) {
                 this.message.success(res?.message)
@@ -289,66 +304,103 @@ export class ViewDistributorComponent implements OnInit {
 
 
     getDistributorDashboardMetrics() {
-        this.http.getDistributorDashboardMetrics(this._currDistributorId).subscribe((res:any)=>{
-            if(res?.success){
-                // console.log(res);
-                
+        this.http.getDistributorDashboardMetrics(this._currDistributorId).subscribe((res: any) => {
+            if (res?.success) {
+                // { name: 'Total Active Customers', value: 921, src: '../../../assets/images/icons/Group 147218.svg' },
+                // { name: 'Total Active Loans', value: 872, src: '../../../assets/images/icons/Group 147220.svg' },
+                // { name: 'Loans Due - Next 30 Days', value: 872, src: '../../../assets/images/icons/Group 147222.svg' },
+                // { name: 'Total Collateral Value (Eligible/Market)', value: 50000, src: '../../../assets/images/icons/Group 147194.svg' },
+                // { name: 'Total Loans Outstanding (Overdue)', value: 82000, src: '../../../assets/images/icons/Group 147221.svg' },
+                // { name: 'Payout Due', value: 40000 }
+
+
+                // { name: 'Total Amount Outstanding', value: 921 },
+                // { name: 'Total Principal Amount Paid', value: 921 },
+                // { name: 'Total Amount Disbursed', value: 921 },
+                // { name: 'Loan Requests', value: 921 },
+                // { name: 'Verified Users', value: 921 },
+                // { name: 'Verified Users', value: 921 }
+                // { name: 'Total Payout', value: 921 },
+                this.currDistributorDetails = res?.data?.distributor_firm_details
+
+                this.dashboardCardData[0].value = res?.data?.total_active_customers ? res?.data?.total_active_customers : '0';
+                this.dashboardCardData[1].value = res?.data?.total_active_loans ? res?.data?.total_active_loans : '0';
+                this.dashboardCardData[2].value = res?.data?.loans_due_next_30_days ? res?.data?.loans_due_next_30_days : '0';
+                this.dashboardCardData[3].value = res?.data?.total_collateral_value_all_loan ? res?.data?.total_collateral_value_all_loan : '0';
+                this.dashboardCardData[4].value = res?.data?.total_loans_outstanding ? res?.data?.total_loans_outstanding : '0';
+                this.dashboardCardData[5].value = res?.data?.total_payout_due ? res?.data?.total_payout_due : '0';
+
+                // Sub Card Data
+                this.subCardDatas[0].value = res?.data?.total_outstanding_amount_all_loan ? res?.data?.total_outstanding_amount_all_loan : '0'
+                this.subCardDatas[1].value = res?.data?.total_principal_amount_paid_all_loan ? res?.data?.total_principal_amount_paid_all_loan : '0'
+                this.subCardDatas[2].value = res?.data?.total_amount_disbursed_all_loan ? res?.data?.total_amount_disbursed_all_loan : '0'
+                this.subCardDatas[3].value = res?.data?.total_loan_requests ? res?.data?.total_loan_requests : '0'
+                this.subCardDatas[4].value = res?.data?.total_verified_customers ? res?.data?.total_verified_customers : '0';
+                this.subCardDatas[5].value = res?.data?.total_customers ? res?.data?.total_customers : '0';
+                this.subCardDatas[6].value = res?.data?.total_payout_amount ? res?.data?.total_payout_amount : '0'
             }
         })
     }
 
     getDistributorDashboardDetails() {
-        this.http.getDistributorDashboardDetails(this._currDistributorId).subscribe((res:any)=>{
-            if(res?.success){
-                // console.log(res);
-                
+        this.http.getDistributorDashboardDetails(this._currDistributorId).subscribe((res: any) => {
+            if (res?.success) {
+                this.distributorFirmDetails = res?.data
+
             }
         })
     }
 
 
     getDistributorAuthorizedUsersList() {
- this.http.getDistributorAuthorizedUsersList(this._currDistributorId).subscribe((res:any)=>{
-            if(res?.success){
-                // console.log(res);
-                
+        this.http.getDistributorAuthorizedUsersList(this._currDistributorId).subscribe((res: any) => {
+            if (res?.success) {
+                this.authorizedUserData = res?.data?.results
+
             }
         })
     }
 
     getDistributorCustomerList() {
-        this.http.getDistributorCustomerList(this._currDistributorId).subscribe((res:any)=>{
-            if(res?.success){
+        this.http.getDistributorCustomerList(this._currDistributorId).subscribe((res: any) => {
+            if (res?.success) {
                 // console.log(res);
-                
+
             }
         })
     }
 
     getDistributorLoansList() {
-        this.http.getDistributorLoansList(this._currDistributorId).subscribe((res:any)=>{
-            if(res?.success){
+        this.http.getDistributorLoansList(this._currDistributorId).subscribe((res: any) => {
+            if (res?.success) {
                 // console.log(res);
-                
+
             }
         })
     }
 
     getDistributorCollateralsList() {
-        this.http.getDistributorCollateralsList(this._currDistributorId).subscribe((res:any)=>{
-            if(res?.success){
+        this.http.getDistributorCollateralsList(this._currDistributorId).subscribe((res: any) => {
+            if (res?.success) {
                 // console.log(res);
-                
+
             }
         })
     }
 
     getDistributorBarcodesList() {
-        this.http.getDistributorBarcodesList(this._currDistributorId).subscribe((res:any)=>{
-            if(res?.success){
+        this.http.getDistributorBarcodesList(this._currDistributorId).subscribe((res: any) => {
+            if (res?.success) {
                 // console.log(res);
-                
+
             }
         })
     }
 }
+
+
+
+// Progreess
+// Paid amount * total_outstanfing_amount/100   (Big card)
+// payout_due * total_payout / 100 ()
+// total_payout_amount

@@ -3,24 +3,29 @@
         <div class="d-flex align-items-center">
             <i routerLink="/distributors" nz-icon nzType="arrow-left" class="pointer mr-3 align-self-center"
                 nzTheme="outline"></i>
-            <h5 class="mb-0 align-self-center">Rohit Thakur</h5>
+            <h5 class="mb-0 align-self-center">{{currDistributorDetails?.firm_name?.firm_name ?
+                currDistributorDetails?.firm_name?.firm_name : '--'}}</h5>
         </div>
         <div class="d-flex align-items-center">
-            <h5 class="mb-0 align-self-center">Mobile no:</h5><label class="ml-3 text-muted">9800099009 /
-                78999882300</label>
+            <h5 class="mb-0 align-self-center">Mobile no:</h5><label
+                class="ml-3 text-muted">{{currDistributorDetails?.mobile ? currDistributorDetails?.mobile :
+                '-'}}{{currDistributorDetails?.alternate_mobile ? (currDistributorDetails?.mobile ? '/' : '') +
+                currDistributorDetails?.alternate_mobile :
+                '-'}}</label>
         </div>
         <div class="d-flex align-items-center">
-            <h5 class="mb-0 align-self-center">Email:</h5><label class="ml-3 text-muted">ghanekar84@gmail.in</label>
+            <h5 class="mb-0 align-self-center">Email:</h5><label class="ml-3 text-muted">{{currDistributorDetails?.email
+                ? currDistributorDetails?.email : '-'}}</label>
         </div>
         <div class="d-flex align-items-center">
             <nz-select name="value" class="mb-2" [(ngModel)]="currStatus" style="min-width: 10rem;"
-            (nzFocus)="global.getStatus('for_for_distributor')" (ngModelChange)="updateDistributorStatus($event)"
-            nzPlaceHolder="Choose status" nzAllowClear>
-            <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
-            </nz-option>
-        </nz-select>
+                (nzFocus)="global.getStatus('for_distributor')" (ngModelChange)="updateDistributorStatus($event)"
+                nzPlaceHolder="Choose status" nzAllowClear>
+                <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
+                </nz-option>
+            </nz-select>
         </div>
-        
+
         <!-- <nz-select name="value" nzPlaceHolder="Choose status" nzAllowClear class="">
             <nz-option nzLabel="Approved" [nzValue]="1">
             </nz-option>
@@ -34,7 +39,8 @@
     </div>
 </nz-card>
 <nz-card>
-    <nz-tabset [nzTabBarExtraContent]="extraTemplate" [nzTabPosition]="'top'" [(nzSelectedIndex)]="selectedIndex" (nzSelectChange)="onTabChange($event)">
+    <nz-tabset [nzTabBarExtraContent]="extraTemplate" [nzTabPosition]="'top'" [(nzSelectedIndex)]="selectedIndex"
+        (nzSelectChange)="onTabChange($event)">
         <nz-tab class="text-gray" *ngFor="let tab of viewDistTabs" [nzTitle]="tab?.name" [nzForceRender]="'true'">
 
             <section *ngIf="selectedIndex == 0">
@@ -74,17 +80,17 @@
                             <div class="d-flex flex-column justify-content-center text-center mx-auto">
                                 <label class="font-size-14">Total Amount Outstanding
                                 </label>
-                                <h3>₹ 5,00,000</h3>
+                                <h3>₹ {{subCardDatas[0].value}}</h3>
                             </div>
                             <nz-divider></nz-divider>
                             <div class="d-flex flex-column justify-content-center mx-auto">
                                 <nz-progress nzStrokeLinecap="square" [nzPercent]="23120/ 1000"></nz-progress>
                                 <h6>37.5%</h6>
                                 <label class="font-size-14 text-center">Total Principal Amount Paid</label>
-                                <h3>₹ 3,00,000</h3>
+                                <h3>₹{{subCardDatas[1].value}}</h3>
                                 <div class="d-flex"><label class="text-muted font-size-14">Total Amount Disbursed
                                         <span class="text-dark font-size-16 font-weight-semibold">
-                                            ₹ 8,00,000
+                                            ₹ {{subCardDatas[2].value}}
                                         </span>
                                     </label></div>
                             </div>
@@ -123,7 +129,7 @@
                                 </nz-badge>
                                 <div class="ml-3 d-flex flex-column">
                                     <label class="text-muted font-size-14">Loan Requests</label>
-                                    <h3>20</h3>
+                                    <h3>{{subCardDatas[3].value}}</h3>
                                 </div>
                             </div>
                             <div class="col-md-6  d-flex">
@@ -131,7 +137,7 @@
                                 </nz-badge>
                                 <div class="ml-3 d-flex flex-column">
                                     <label class="text-muted font-size-14">Verified Users</label>
-                                    <h3>19/30</h3>
+                                    <h3>{{subCardDatas[4].value}}/{{subCardDatas[5].value}}</h3>
                                 </div>
                             </div>
                         </div>
@@ -175,24 +181,39 @@
                     <div class="row">
                         <div class="col-md-3 d-flex flex-column">
                             <label class="text-muted">Firm Name</label>
-                            <h6>Tanishq Jewellers</h6>
+                            <h6>{{distributorFirmDetails?.distributor_firm_address_details ?
+                                (distributorFirmDetails?.distributor_firm_address_details?.firm_name?.firm_name ?
+                                distributorFirmDetails?.distributor_firm_address_details?.firm_name?.firm_name : '') :
+                                '--' }}</h6>
                         </div>
                         <div class="col-md-3 d-flex flex-column">
                             <label class="text-muted">Firm Type</label>
-                            <h6>Private Limited</h6>
+                            <h6>{{distributorFirmDetails?.distributor_firm_address_details ?
+                                (distributorFirmDetails?.distributor_firm_address_details?.firm_type?.firm_type ?
+                                distributorFirmDetails?.distributor_firm_address_details?.firm_type?.firm_type : '') :
+                                '--' }}</h6>
                         </div>
                         <div class="col-md-3 d-flex flex-column">
                             <label class="text-muted">City</label>
-                            <h6>Mumbai</h6>
+                            <h6>{{distributorFirmDetails?.distributor_firm_address_details ?
+                                (distributorFirmDetails?.distributor_firm_address_details?.city ?
+                                distributorFirmDetails?.distributor_firm_address_details?.city : '') :
+                                '--' }}</h6>
                         </div>
                         <div class="col-md-3 d-flex flex-column">
                             <label class="text-muted">Pincode</label>
-                            <h6>450012</h6>
+                            <h6>{{distributorFirmDetails?.distributor_firm_address_details ?
+                                (distributorFirmDetails?.distributor_firm_address_details?.pincode ?
+                                distributorFirmDetails?.distributor_firm_address_details?.pincode : '') :
+                                '--' }}</h6>
                         </div>
                         <div class="col-md-12 d-flex flex-column">
                             <label class="text-muted">Address</label>
                             <h6>
-                                Tanishq, near Benetton, Linking Rd, Santacruz West, Mumbai, Maharashtra 400052
+                                {{distributorFirmDetails?.distributor_firm_address_details ?
+                                    (distributorFirmDetails?.distributor_firm_address_details?.firm_full_address?.firm_full_address ?
+                                    distributorFirmDetails?.distributor_firm_address_details?.firm_full_address?.firm_full_address : '') :
+                                    '--' }}
                             </h6>
                         </div>
                     </div>
@@ -213,25 +234,40 @@
                     <div class="row">
                         <div class="col-md-3 d-flex flex-column">
                             <label class="text-muted">Branch Name</label>
-                            <h6>Tanishq Jewellers</h6>
+                            <h6>  {{distributorFirmDetails?.distributor_firm_branch_details ?
+                                (distributorFirmDetails?.distributor_firm_branch_details?.branch_name?.branch_name ?
+                                distributorFirmDetails?.distributor_firm_branch_details?.branch_name?.branch_name : '') :
+                                '--' }}</h6>
                         </div>
                         <div class="col-md-3 d-flex flex-column">
                             <label class="text-muted">Branch Code</label>
-                            <h6>Private Limited</h6>
+                            <h6> {{distributorFirmDetails?.distributor_firm_branch_details ?
+                                (distributorFirmDetails?.distributor_firm_branch_details?.branch_code?.branch_code ?
+                                distributorFirmDetails?.distributor_firm_branch_details?.branch_code?.branch_code : '') :
+                                '--' }}</h6>
                         </div>
                         <div class="col-md-12 d-flex flex-column">
                             <label class="text-muted">Address</label>
                             <h6>
-                                Tanishq, near Benetton, Linking Rd, Santacruz West, Mumbai, Maharashtra 400052
+                                {{distributorFirmDetails?.distributor_firm_branch_details ?
+                                    (distributorFirmDetails?.distributor_firm_branch_details?.branch_full_address?.branch_full_address ?
+                                    distributorFirmDetails?.distributor_firm_branch_details?.branch_full_address?.branch_full_address : '') :
+                                    '--' }}
                             </h6>
                         </div>
                         <div class="col-md-3 d-flex flex-column">
                             <label class="text-muted">City/State</label>
-                            <h6>Mumbai</h6>
+                            <h6> {{distributorFirmDetails?.distributor_firm_branch_details ?
+                                (distributorFirmDetails?.distributor_firm_branch_details?.branch_city_state?.branch_city_state ?
+                                distributorFirmDetails?.distributor_firm_branch_details?.branch_city_state?.branch_city_state : '') :
+                                '--' }}</h6>
                         </div>
                         <div class="col-md-3 d-flex flex-column">
                             <label class="text-muted">Pincode</label>
-                            <h6>450012</h6>
+                            <h6>{{distributorFirmDetails?.distributor_firm_branch_details ?
+                                (distributorFirmDetails?.distributor_firm_branch_details?.branch_city_state?.branch_city_state ?
+                                distributorFirmDetails?.distributor_firm_branch_details?.branch_city_state?.branch_city_state : '') :
+                                '--' }}</h6>
                         </div>
 
                     </div>
@@ -251,15 +287,30 @@
                     <div class="row">
                         <div class="col-md-4 d-flex flex-column">
                             <label class="text-muted">Mobile no</label>
-                            <h6>Tanishq Jewellers</h6>
+                            <h6>
+                                {{distributorFirmDetails?.distributor_firm_contact_details ?
+                                    (distributorFirmDetails?.distributor_firm_contact_details?.mobile ?
+                                    distributorFirmDetails?.distributor_firm_contact_details?.mobile : '-') :
+                                    '--' }}
+                            </h6>
                         </div>
                         <div class="col-md-4 d-flex flex-column">
                             <label class="text-muted">Alternate Mobile no</label>
-                            <h6>Private Limited</h6>
+                            <h6>
+                                {{distributorFirmDetails?.distributor_firm_contact_details ?
+                                    (distributorFirmDetails?.distributor_firm_contact_details?.alternate_mobile ?
+                                    distributorFirmDetails?.distributor_firm_contact_details?.alternate_mobile : '') :
+                                    '--' }}
+                            </h6>
                         </div>
                         <div class="col-md-4 d-flex flex-column">
                             <label class="text-muted">Email</label>
-                            <h6>ghanekar84@gmail.com</h6>
+                            <h6>
+                                {{distributorFirmDetails?.distributor_firm_contact_details ?
+                                    (distributorFirmDetails?.distributor_firm_contact_details?.email ?
+                                    distributorFirmDetails?.distributor_firm_contact_details?.email : '') :
+                                    '--' }}
+                            </h6>
                         </div>
                     </div>
                 </nz-card>
@@ -278,20 +329,34 @@
                 <nz-card class="card-bg-light">
                     <div class="row">
                         <div class="col-md-3 d-flex flex-column">
-                            <label class="text-muted">Interest Income</label>
-                            <h6>1900</h6>
+                            <label class="text-muted">Overall Credit Limit</label>
+                            <h6> {{distributorFirmDetails?.distributor_firm_credit_details ?
+                                (distributorFirmDetails?.distributor_firm_credit_details?.overall_credit_limit ?
+                                distributorFirmDetails?.distributor_firm_credit_details?.overall_credit_limit : '') :
+                                '--' }}</h6>
                         </div>
                         <div class="col-md-3 d-flex flex-column">
-                            <label class="text-muted">Fees income</label>
-                            <h6>10900</h6>
+                            <label class="text-muted">No. of Disbursement per day</label>
+                            <h6>
+                                {{distributorFirmDetails?.distributor_firm_credit_details ?
+                                    (distributorFirmDetails?.distributor_firm_credit_details?.number_of_disbursements_per_day ?
+                                    distributorFirmDetails?.distributor_firm_credit_details?.number_of_disbursements_per_day : '') :
+                                    '--' }}
+                            </h6>
                         </div>
                         <div class="col-md-3 d-flex flex-column">
-                            <label class="text-muted">Max Approved Limit</label>
-                            <h6>10900</h6>
+                            <label class="text-muted">Max Loan Amount</label>
+                            <h6> {{distributorFirmDetails?.distributor_firm_credit_details ?
+                                    (distributorFirmDetails?.distributor_firm_credit_details?.maximum_loan_amount_per_customer ?
+                                    distributorFirmDetails?.distributor_firm_credit_details?.maximum_loan_amount_per_customer : '') :
+                                    '--' }}</h6>
                         </div>
                         <div class="col-md-3 d-flex flex-column">
                             <label class="text-muted">Daily Credit Limit</label>
-                            <h6>10900</h6>
+                            <h6> {{distributorFirmDetails?.distributor_firm_credit_details ?
+                                    (distributorFirmDetails?.distributor_firm_credit_details?.daily_credit_limit ?
+                                    distributorFirmDetails?.distributor_firm_credit_details?.daily_credit_limit : '') :
+                                    '--' }}</h6>
                         </div>
                     </div>
                 </nz-card>
@@ -307,22 +372,25 @@
                     </ng-template>
                 </nz-page-header>
                 <nz-card class="card-bg-light">
-                    <div class="row">
-                        <div class="col-md-3 d-flex flex-column">
-                            <label class="text-muted">Bank Name</label>
-                            <h6>State Bank Of India</h6>
-                        </div>
-                        <div class="col-md-3 d-flex flex-column">
-                            <label class="text-muted">Account Name</label>
-                            <h6>2668500900</h6>
-                        </div>
-                        <div class="col-md-3 d-flex flex-column">
-                            <label class="text-muted">IFSC Code</label>
-                            <h6>SBIN90232</h6>
-                        </div>
-                        <div class="col-md-3 d-flex flex-column">
-                            <label class="text-muted">Branch Name</label>
-                            <h6>Sir PM Road</h6>
+                    <div *ngFor="let item of distributorFirmDetails?.distributor_firm_bank_details">
+                        <div class="row">
+                            <div class="col-md-3 d-flex flex-column">
+                                <label class="text-muted">Account Number</label>
+                                <h6>{{item?.account_number ? item?.account_number: '--' }}</h6>
+                            </div>
+                            <div class="col-md-3 d-flex flex-column">
+                                <label class="text-muted">Bank Name</label>
+                                <h6>{{item?.bank_name ? item?.bank_name: '--' }}</h6>
+                            </div>
+                            
+                            <div class="col-md-3 d-flex flex-column">
+                                <label class="text-muted">IFSC Code</label>
+                                <h6>{{item?.ifsc_code ? item?.ifsc_code: '--' }}</h6>
+                            </div>
+                            <div class="col-md-3 d-flex flex-column">
+                                <label class="text-muted">Branch Address</label>
+                                <h6>{{item?.branch_address ? item?.branch_address: '--' }}</h6>
+                            </div>
                         </div>
                     </div>
                 </nz-card>
@@ -339,14 +407,18 @@
                 </nz-page-header>
                 <nz-card class="card-bg-light">
                     <div class="row">
-                        <div class="col-md-4" *ngFor="let item of documentData">
+                        <div class="col-md-4" *ngFor="let item of distributorFirmDetails?.distributor_firm_document_details">
                             <div class="d-block mb-5">
                                 <div class="d-flex">
                                     <h6>
-                                        {{item?.name}}
+                                        {{item?.document_master}}
                                     </h6>
-                                    <span class="font-size-12 mx-3 text-muted">{{item?.status}}</span>
-                                    <i nz-icon class="pointer mb-1 " nzType="eye" nzTheme="outline"></i>
+                                    <span class="font-size-12 mx-3 text-muted">{{item?.document_status}}</span>
+                                    <!-- <i nz-icon class="pointer mb-1 " nzType="eye" nzTheme="outline"></i> -->
+                                    <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document"
+                                    *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file"
+                                    (click)="_currDocumentData = item; isModalVisible = true; modalAction = 'view';">
+                                    <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a>
                                 </div>
                                 <div class="d-flex" *ngIf="item.id !== 4">
                                     <h6>{{item?.name + item?.value}}</h6>
@@ -393,7 +465,7 @@
                 <nz-page-header class="w-100 header_bg_dark" [nzTitle]="authUsers">
                     <nz-page-header-extra>
                         <button nz-button nzSize="small" nzType="primary"
-                            [routerLink]="['/distributors/view-distributor/add-auth-user']"
+                            [routerLink]="['/distributors/view-distributor/'] + _currDistributorId + ['/add-auth-user']"
                             class=" float-right text-white card-bg-light border-0">+ Add User</button>
                     </nz-page-header-extra>
                     <ng-template #authUsers>
@@ -425,13 +497,11 @@
                                 <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                                 <ng-template #srno></ng-template>
                                 <td>{{(i + 1)}}</td>
-                                <!-- <td *ngIf="page === 1">{{i+1}}</td>
-       <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                                <td>{{ data.name ? data.name : '-' }}</td>
-                                <td>{{ data.uid >= 0 ? data.fees_type : '-' }}</td>
-                                <td>{{ data.regd_on }}</td>
-                                <td>{{ data.autherization_status }}</td>
-                                <td>{{ data.status }}</td>
+                                <td>{{ data.distributor_user?.first_name ? data.distributor_user?.first_name : '-' }}</td>
+                                <td>{{ data?.distributor_user?.user_id ? data?.distributor_user?.user_id : '-' }}</td>
+                                <td>{{ data?.distributor_user?.created_at ? (data?.distributor_user?.created_at | date:'medium') : '-'}}</td>
+                                <td>{{ data?.stakeholder_status ? data?.stakeholder_status : '-'}}</td>
+                                <td>{{ data?.distributor_user?.status ? data?.distributor_user?.status : '-'}}</td>
                                 <td>
                                     <div>
                                         <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
@@ -441,7 +511,8 @@
                                         </a>
                                         <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                             <ul nz-menu>
-                                                <li nz-menu-item [routerLink]="['/distributors/view-distributor/edit-auth-user']">
+                                                <li nz-menu-item
+                                                    [routerLink]="['/distributors/view-distributor/edit-auth-user']">
                                                     <span class="m-l-5">Edit</span>
                                                 </li>
                                                 <li nz-menu-item (click)="isModalOpen = true; isInActiveUser = true">
@@ -518,7 +589,7 @@
                                 </ng-template>
                                 <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                                 <td> <a routerLink="/customer/view-customer" [queryParams]="{id:data.id}">
-                                     {{ data.name ? data.name : '-' }} </a>
+                                        {{ data.name ? data.name : '-' }} </a>
                                 </td>
                                 <td>{{ data.uid ? data.uid : '-' }}</td>
                                 <td>{{ data.loans }}</td>
@@ -615,7 +686,8 @@
                                 </ng-template>
                                 <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                                 <td>
-                                    <a routerLink="/lms/loans/view-loan" [queryParams]="{id:data.id}">{{ data.name ? data.name : '-' }}</a>
+                                    <a routerLink="/lms/loans/view-loan" [queryParams]="{id:data.id}">{{ data.name ?
+                                        data.name : '-' }}</a>
                                 </td>
                                 <td>{{ data.uid ? data.uid : '-' }}</td>
                                 <td>{{ data.loans }}</td>
@@ -757,7 +829,7 @@
     </nz-tabset>
     <ng-template #extraTemplate>
         <div class="d-flex justify-content-between">
-            
+
             <a nz-dropdown [nzDropdownMenu]="menu" class="align-self-center ml-3">
                 Actions
                 <i nz-icon nzType="down"></i>
