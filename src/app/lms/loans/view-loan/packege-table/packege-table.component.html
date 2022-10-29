@@ -1,1 +1,113 @@
-<p>packege-table works!</p>
+<nz-card>
+    <div class="row mb-3">
+        <div class="col-xl-3 mb-xl-0 mb-2 d-flex">
+            <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                <input type="text" [(ngModel)]="searchValue" nz-input placeholder="Search by name, mobile"
+                    (keyup.enter)="getCollatralsList()" />
+            </nz-input-group>
+            <ng-template #suffixIconButton>
+                <button nz-button nzType="secondary" (click)="getCollatralsList()" nzSearch><i nz-icon
+                        nzType="search"></i></button>
+            </ng-template>
+            <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                class="ml-2" (click)="resetFilters()">
+                <i nz-icon nzType="undo"></i>
+            </button>
+        </div>
+        <div class="col-xl-9 mb-3 d-flex justify-content-xl-end flex-wrap">
+            <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="dateFilterValues"
+                [nzDisabledDate]="disabledDate" (ngModelChange)="getCollatralsList()" [nzRanges]="customRanges">
+            </nz-range-picker>
+    
+            <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzPlaceHolder="Filter By Status"
+                [(ngModel)]="status" (ngModelChange)="getCollatralsList()"
+                (nzFocus)="global.getStatus('for_collateral')" nzAllowClear nzShowSearch>
+                <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
+                </nz-option>
+
+            </nz-select>
+        </div>
+    </div>
+
+    <div class="totalCount">
+        <nz-table #basicTable [nzData]="collatralsList" [nzTotal]="total_count" [nzFrontPagination]="false"
+            [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
+            [nzLoading]="api_call_loader['listLoader']" [nzShowTotal]="botTotalCount"
+            (nzQueryParams)="collatralsList[0] ? getCollatralsList($event) : null"
+            [nzScroll]="{ x: '1500px', y: '50vh' }">
+            <thead>
+                <tr>
+                    <th nzWidth="5rem">Sr no.</th>
+                    <th nzWidth="10rem">Customer</th>
+                    <th nzWidth="7rem">Firm Name</th>
+                    <th nzWidth="10rem">UID</th>
+                    <th nzWidth="7rem">No. Pieces</th>
+                    <th nzWidth="7rem">Gross weight</th>
+                    <th nzWidth="7rem">Net weight</th>
+                    <th nzWidth="7rem">Purity(1%)</th>
+                    <th nzWidth="10rem">Pure Gold</th>
+                    <th nzWidth="10rem">Gold rate on Date of Loan</th>
+                    <th nzWidth="10rem">Current Gold Rate</th>
+                    <th nzWidth="10rem">Eligible Value on Date of Loan</th>
+                    <!-- <th nzWidth="10rem"></th> -->
+                    <th nzWidth="10rem">Eligible Value Today</th>
+                    <!-- <th nzWidth="10rem"></th> -->
+                    <th nzWidth="10rem">Serial Number</th>
+                    <th nzWidth="10rem">Current Asset Value</th>
+                    <th nzWidth="10rem">Collateral Status</th>
+                    <th nzWidth="10rem">Vault</th>
+                    <th nzWidth="10rem">Images</th>
+                    <th nzWidth="10rem" nzRight>Invoices</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let item of collatralsList; index as i">
+                    <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                    <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                    <!-- <td *ngIf="page === 1">{{i+1}}</td>
+                <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
+                    <td nzWidth="10rem">{{item?.customer ? item?.customer : '-'}}</td>
+                    <td nzWidth="10rem">{{item?.distributor ? item?.distributor : '-'}} </td>
+                    <td nzWidth="7rem">{{item?.collateral_unique_id ? item?.collateral_unique_id : '-'}}</td>
+                    <td nzWidth="7rem">{{item?.gold_number_of_pieces?item?.gold_number_of_pieces:'-'}}</td>
+                    <td nzWidth="7rem">{{item?.gold_weight_in_grams?item?.gold_weight_in_grams:'-'}}</td>
+                    <td nzWidth="7rem">
+                        {{item?.gold_estimated_net_weight_in_grams?item?.gold_estimated_net_weight_in_grams :'-'}}
+                    </td>
+                    <td nzWidth="7rem">{{item?.gold_purity_percentage?item?.gold_purity_percentage:'-'}}</td>
+                    <td nzWidth="10rem">
+                        {{item?.estimated_fine_gold_in_grams?item?.estimated_fine_gold_in_grams:'-'}}</td>
+                    <td nzWidth="10rem">
+                        ₹{{item?.loan_gold_rate?.loan_gold_rate?item?.loan_gold_rate?.loan_gold_rate:'-'}}</td>
+                    <td nzWidth="10rem">
+                        ₹{{item?.loan_gold_rate?.eligible_computed_value?item?.loan_gold_rate?.eligible_computed_value:'-'}}
+                    </td>
+                    <!-- <td nzWidth="10rem"></td>  -->
+                    <td nzWidth="10rem">
+                        ₹{{item?.current_gold_rate?.loan_gold_rate?item?.current_gold_rate?.loan_gold_rate:'-'}}
+                    </td>
+                    <td nzWidth="10rem">
+                        ₹{{item?.current_gold_rate?.eligible_computed_value?item?.current_gold_rate?.eligible_computed_value:'-'}}
+                    </td>
+                    <!-- <td nzWidth="10rem"></td> -->
+                    <td nzWidth="10rem">{{item?.serial_number ? item?.serial_number : '-'}}</td>
+
+                    <td nzWidth="10rem">₹ {{item?.asset_value ? item?.asset_value : '-'}}</td>
+                    <td nzWidth="10rem">{{item?.collateral_status ? item?.collateral_status : '-'}}</td>
+                    <td nzWidth="10rem">{{item?.vault ? item?.vault : '-'}}</td>
+
+
+                    <td nzWidth="10rem"><a (click)="showModalPhoto(item?.id)"
+                            class=" text-decoration-underline text-dark">View</a></td>
+                    <td nzRight nzWidth="10rem"><a (click)="showModalInvoice(item?.id)"
+                            class=" text-decoration-underline text-dark">View</a></td>
+                </tr>
+            </tbody>
+        </nz-table>
+    </div>
+    <ng-template #botTotalCount>
+        <div class="font-weight-semibold">
+            <b>{{total_count}} Results Found </b>
+        </div>
+    </ng-template>
+</nz-card>

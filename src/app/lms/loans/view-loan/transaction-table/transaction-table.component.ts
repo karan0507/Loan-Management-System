@@ -1,9 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
 // import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { differenceInCalendarDays } from 'date-fns';
-import { NzMessageService } from 'ng-zorro-antd/message';
 import * as moment from 'moment';
 import { ActivatedRoute, Router } from '@angular/router';
 @Component({
@@ -28,6 +27,7 @@ export class TransactionTableComponent implements OnInit {
     'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
     // d.setMonth(d.getMonth() - 3);
   };
+
   tableData: any = []
   total_count: any;
   api_loader = {
@@ -39,11 +39,11 @@ export class TransactionTableComponent implements OnInit {
   page: any;
   globalPageSize: any;
   currPayStatus: any = null;
+  @Input() loanId:any;
+  @Input() customerId:any;
   constructor(public global: GlobalServicesService, private http: HttpService, private ac_route: ActivatedRoute, private router: Router) { }
   //modal
   isModalOpen: boolean = false;
-  isDeleteTransaction: boolean = false;
-  isApproveTransaction: boolean = false;
   dateFilterValues: any;
   selectedIndex: number;
   currTransactionType : any = null;
@@ -52,21 +52,19 @@ export class TransactionTableComponent implements OnInit {
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = 30;
-    this.ac_route.queryParams.subscribe((params: any) => {
-      if (params['tabSection']) {
-        this.selectedIndex = Number(params['tabSection'])
-        
-      } else {
-        this.selectedIndex = 0
-      }
-    });
+    
     this.getTransactionList();
   }
+
 
   getTransactionList(tableFilter?) {
     this.api_loader['listLoader'] = true;
     var data = {}
     var form = new FormData()
+    if(this.customerId && this.loanId){
+      data['customer_id'] = this.customerId;
+      data['loan_id'] = this.loanId;
+    }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
@@ -77,34 +75,23 @@ export class TransactionTableComponent implements OnInit {
       data['page'] = this.page
       data['limit']= this.globalPageSize
     }
-    if (this.dateFilterValues?.length > 0) {
-      form.append('from_date',moment(this.dateFilterValues[0]).format("YYYY-MM-DD")) 
-      form.append('to_date',moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
-    }
-    if(this.currTransactionType){
-      form.append('txn_type',this.currTransactionType)
-    }
+  
     if (this.searchValue) {
-      this.page = 1;
-      data['page']= this.page
-      form.append('search_param',this.searchValue)
+      data['page'] = 1
+      data['keyword'] = this.searchValue
     }
-    // data['txn_type' "Disbursement")
-    if (this.selectedIndex) {
-      form.append('txn_entry_type',(this.selectedIndex == 1 || this.selectedIndex == 3) ? "CREDIT" : "DEBIT");
-      // data['txn_entry_type'this.selectedIndex == 1 ? "CREDIT" : "DEBIT")
-    }
-    if (this.currPayStatus) {
-      form.append('payment_status', this.currPayStatus)
-    } else if (this.selectedIndex >= 3) {
-      form.append('payment_status',"IN PROGRESS")
+    if (this.dateFilterValues && (this.dateFilterValues[0])) {
+      let start_date = moment(this.dateFilterValues[0]).format("YYYY-MM-DD");
+      let end_date = moment(this.dateFilterValues[1]).format("YYYY-MM-DD");
+      data['start_date'] = start_date;
+      data['end_date'] = end_date;
     }
 
 
-    this.http.getTransactionList(data, form).subscribe((res: any) => {
+    this.http.viewLMSLoanTransaction(data).subscribe((res: any) => {
       if (res?.success) {
-        this.tableData = res?.data
-        this.total_count = res?.total_count;
+        this.tableData = res?.data?.results
+        this.total_count = res?.data?.total_count;
         this.api_loader['listLoader'] = false;
         // console.log(this.tableData);
 
@@ -117,11 +104,6 @@ export class TransactionTableComponent implements OnInit {
     })
   }
 
-  handleCancel() {
-    this.isModalOpen = false
-    this.isDeleteTransaction = false;
-    this.isApproveTransaction = false;
-  }
 
   resetFilters() {
     this.searchValue = null;
