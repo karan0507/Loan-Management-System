@@ -33,6 +33,11 @@ export class CheckinComponent implements OnInit {
   checkinDataSet: any = []
   date: any
   currentCustomerData: any;
+  isVisibleImages:boolean=false;
+  imageArray =[];
+  blockImage:any;
+  expandedImage : string="";
+  title:any;
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
     differenceInCalendarDays(current, new Date()) > 0;
@@ -223,6 +228,50 @@ export class CheckinComponent implements OnInit {
     this.http.getEmployeeList(data).subscribe((res: any) => {
       this.pickupPartner = res?.data?.results
     })
+  }
+
+  openModal(id){
+    this.title="Images";
+    this.isVisibleImages=true;
+    this.fetchAdminCollateralPhotos(id);
+  }
+
+  fetchAdminCollateralPhotos(id){
+    this.api_call_loader['button']=true;
+    this.http.viewCollateralPhotos(id).subscribe((res : any)=>{
+      if(res.success){
+        if(res?.data){
+          this.imageArray = res?.data;
+          if(this.imageArray){
+          this.blockImage = this.imageArray[0];}
+         }
+      } else{
+        this.imageArray=[
+          "../../../../assets/images/others/Rectangle 3590.svg",
+          "../../../../assets/images/others/Rectangle 3591.svg",
+          "../../../../assets/images/others/Rectangle 3592.svg",
+          "../../../../assets/images/others/Rectangle 3593.svg",
+          "../../../../assets/images/others/Rectangle 3594.svg",
+        ]
+        this.blockImage=this.imageArray[0];
+        this.message.error(res.message);
+        // this.isVisibleImages=false;
+      }
+      this.api_call_loader['button']=false;
+    } 
+    )
+  }
+
+  onChangeImage(s){
+    this.expandedImage = s;
+    this.blockImage="";
+   }
+  closeModal(){
+    this.isVisibleImages=false;
+    this.imageArray=[];
+    this.blockImage="";
+    this.expandedImage="";
+    
   }
 
 }
