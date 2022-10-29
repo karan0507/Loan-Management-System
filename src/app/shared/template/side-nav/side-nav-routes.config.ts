@@ -127,7 +127,7 @@ export const ROUTES: SideNavInterface[] = [
                 submenu: []
             },
             {
-                path: 'lms/cash-remittance',
+                path: 'lms/cash-collection',
                 permission: '',
                 title: 'Cash Collection',
                 iconType: '',
