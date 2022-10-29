@@ -3,7 +3,8 @@
         <nz-tab class="text-gray" *ngFor="let tab of viewDistTabs" [nzTitle]="tab?.name" [nzForceRender]="'true'" (nzSelectChange)="onTabChange($event)">
 
             <section *ngIf="tab?.name == 'Dashboard'">
-                <nz-card >
+                <!-- loan details  -->
+                <nz-card [nzLoading]="this.cardLoader['dashboard']">
                     <div class="row">
                         <div class="col-md-3 d-flex flex-nowrap">
                             <i nz-icon nzType="user" nzTheme="outline" class="me-2 font-size-20"></i>
@@ -40,6 +41,7 @@
                     </div>
                 </nz-card>
 
+                <!-- charts  -->
                 <div class="row mb-3">
 
                     <div class="col-lg-6 col-12">
