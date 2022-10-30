@@ -134,21 +134,17 @@ export class ViewCustomerComponent implements OnInit {
   cust_total_count: any;
   collateralDataList: any = []
 
-
+  dashboardCardData:any =[ 
+    { name: 'Total Active Loans', value:2, src: '../../../assets/images/icons/Group 147222.svg' },
+  { name: 'Total Collaterals', value:2,src: '../../../assets/images/icons/Group 147194.svg' },
+  { name: 'Total Distributors', value:2, src: '../../../assets/images/icons/Group 147218.svg' },
+]
   viewDistTabs = [
     { id: 1, name: 'Dashboard' },
     { id: 2, name: 'Loans' },
     { id: 3, name: 'Collaterals' },
     { id: 4, name: 'Distributors' }]
-
-
-  dashboardCardData: any = [
-    { name: 'Total Active Loans', value: 5, src: '../../../assets/images/icons/Group 147222.svg' },
-    { name: 'Total Collaterals', value: 8, src: '../../../assets/images/icons/Group 147194.svg' },
-    { name: 'Total Distributors', value: 9, src: '../../../assets/images/icons/Group 147218.svg' },
-  ]
-
-
+  
 
   paymentOpt: any = 'today'
   // Modal Actions
@@ -156,6 +152,7 @@ export class ViewCustomerComponent implements OnInit {
   isDeleteUser: boolean = false
   isInActiveUser: boolean = false
 
+  
   ngOnInit(): void {
     this.collateralPage = 1
     this.collateralPageLimit = '30'
@@ -183,9 +180,37 @@ export class ViewCustomerComponent implements OnInit {
     this.getCollateralsList();
     this.getLoanByCustomer();
     this.getTransactionByCustomer();
-  }
 
-  
+   
+    // console.log(this.result);
+    
+  //  var CardnameData = [
+  //      'Total Active Loans',
+  //      'Total Collaterals',
+  //      'Total Distributors',
+  //   ]
+  //  var CardsrcData = [
+  //      '../../../assets/images/icons/Group 147222.svg' ,
+  //      '../../../assets/images/icons/Group 147194.svg' ,
+  //      '../../../assets/images/icons/Group 147218.svg' ,
+  //   ]
+
+  //   var cardBoardValue = [
+  //    this.total_eligible.total_active_loan,
+  //    this.total_eligible.total_collateral_loan,
+  //    this.total_eligible.distributors
+  //   ]
+  //   var dashboardCardData = [];
+  //   for (var i=0; i<2; i++){
+  //     dashboardCardData.push(
+  //       {name:CardnameData[i], 
+  //        value:cardBoardValue[i],
+  //        src:CardsrcData[i]
+  //       }
+  //     )
+  //   }  
+ 
+  }
 
   handleCancel() {
     this.isDeleteUser = false;
@@ -299,17 +324,26 @@ export class ViewCustomerComponent implements OnInit {
         this.addressDetails = res?.data?.customer_details?.address_mapping;
         this.documentData = res?.data?.customer_details?.kycdocument;
         this.total_eligible = res?.data?.matrics;
-        // console.log(this.total_eligible.total_utilized);
-        // this.bankDetails = res?.data?.
-        
+
+        this.dashboardCardData = this.dashboardCardData.map(item => {
+          if(item.name == "Total Active Loans"){
+           return{...item, value : this.total_eligible.total_active_loan}
+          }else if(item.name == "Total Collaterals"){
+           return {...item, value : this.total_eligible.total_collateral_loan}
+          }else if(item.name == "Total Distributors"){
+           return {...item, value : this.total_eligible.distributors}
+          }
+        })        
       } else {
         this.message.error(res?.message)
       }
     })
   }
 
+ 
+  
   getLoanByCustomer(tableFilter?){
-    console.log(this.status,"tableFilter");
+    // console.log(this.status,"tableFilter");
     
     this.api_call_loader['loanlistLoader'] = true
     let data = {};
@@ -398,6 +432,7 @@ export class ViewCustomerComponent implements OnInit {
       }
     })
   }
+
 
   transactionResetFilters() {
     this.transactionSearchValue = null;

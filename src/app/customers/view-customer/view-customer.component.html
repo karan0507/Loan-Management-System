@@ -160,12 +160,12 @@
 
                                     <div class="d-flex justify-content-between align-items-center ">
                                         <h6 class="font-size-14 mb-0">
-                                            {{item?.name}}</h6>
+                                            {{item?.name ? item?.name:'-'}}</h6>
                                         <!-- <i nz-icon class="align-self-center"
                                             nzType="info-circle" nzTheme="outline"></i> -->
                                     </div>
                                     <h3 class="font-weight-semibold font-size-30 mt-3">
-                                        <img [src]="item?.src" alt=""> {{item?.value}}
+                                        <img [src]="item?.src" alt=""> {{item.value ? item.value:'-'}}
                                     </h3>
                                 </nz-card>
                             </div>
@@ -304,7 +304,7 @@
                         </div>
                     </ng-template>
                 </nz-page-header>
-                <nz-card class="">
+                <nz-card class="card-bg-light">
                     <nz-table #basicTable [nzFrontPagination]="false" [nzData]="applicationStatusList">
                         <thead class="text-white">
                             <tr>
@@ -396,15 +396,12 @@
                             <tbody>
                                 <tr *ngFor="let data of loanDataList; index as i">
                                     <!-- {{data | json}} -->
-                                    <td nzWidth="5rem" *ngIf="page === 1 else loansSrno">{{i+1}}</td>
-                                    <ng-template #loansSrno>
-                                        <td>{{i+1}}</td>
-                                    </ng-template>
-                                    <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                                    <td *ngIf="loanPage == 1">{{i+1}}</td>
+                                    <td *ngIf="loanPage > 1">{{( (loanPage-1) * loanPageLimit) + (i+1)}}</td>
                                     <td>
-                                        <a routerLink="/lms/loans/view-loan" [queryParams]="{id:data.id}">{{
-                                            data.loan_details.first_name ?
-                                            data.loan_details.first_name : '-' }}</a>
+                                        <!-- <a routerLink="/lms/loans/view-loan" [queryParams]="{id:data.id}"></a> -->
+                                        {{data.loan_details.first_name ? data.loan_details.first_name : '-' }}
+                                        <!-- </a> -->
                                     </td>
                                     <td>{{ data.loan_details.loan_unique_id ? data.loan_details.loan_unique_id : '-' }}
                                     </td>
@@ -512,11 +509,8 @@
                             </thead>
                             <tbody>
                                 <tr *ngFor="let data of collateralDataList; index as i">
-                                    <td nzWidth="5rem" *ngIf="customerPage === 1 else collateralSrno">{{i+1}}</td>
-                                    <ng-template #collateralSrno>
-                                        <td>{{i+1}}</td>
-                                    </ng-template>
-                                    <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*customerPageLimit)+(i+1)}}</td>
+                                    <td *ngIf="collateralPage == 1">{{i+1}}</td>
+                                    <td *ngIf="collateralPage > 1">{{( (collateralPage-1) * collateralPageLimit) + (i+1)}}</td>
                                     <td> {{ data?.customer ? data.customer : '-' }}</td>
                                     <td>{{ data?.collateral_unique_id ? data?.collateral_unique_id : '-' }}</td>
                                     <td>{{ data?.gold_number_of_pieces ? data?.gold_number_of_pieces: '-' }}</td>
@@ -631,17 +625,16 @@
                             </thead>
                             <tbody>
                                 <tr *ngFor="let data of customerTransactionList; index as i">
-                                    <td nzWidth="5rem">{{i + 1}}</td>
-                                    <!-- <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td> -->
-                                    <!-- <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
+                                    <td *ngIf="transactionPage == 1">{{i+1}}</td>
+                                    <td *ngIf="transactionPage > 1">{{( (transactionPage-1) * transactionPageLimit) + (i+1)}}</td>
                                     <td nzWidth="7rem">{{ data?.custName ? data?.custName : '-' }} <br>
-                                        Mob.no:{{data.customer_details.customer_mobile}}</td>
+                                        Mob.no:{{data.customer_details.customer_mobile ? data.customer_details.customer_mobile:'-'}}</td>
                                     <td>{{ data?.txn_type ? data?.txn_type : '-' }}</td>
                                     <td>{{ data?.txn_name ? data?.txn_name : '-' }}</td>
                                     <td>{{ data?.mode_of_payment ? data?.mode_of_payment:'-'}}</td>
-                                    <td>{{ data.created_at | date:'medium' }}</td>
-                                    <td>{{data?.amount}}</td>
-                                    <td>{{ data.txn_status }}</td>
+                                    <td>{{ data.created_at | date:'medium' ? data.created_at:'-' }}</td>
+                                    <td>{{data?.amount ? data?.amount:'-'}}</td>
+                                    <td>{{ data.txn_status ? data.txn_status:'-' }}</td>
                                     <td>
                                         <div>
                                             <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
