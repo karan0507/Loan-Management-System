@@ -32,6 +32,10 @@ export class ViewCustomerComponent implements OnInit {
   total_eligible:any;
   currPayStatus: any = null;
   kycdetail:any;
+  aadharNo:any;
+  maskedAadhar:any
+  maskedPan:any
+  pan:any
   applicationStatusList: any = [{}]
   documentData: any = [
     // { id: 1, name: 'Aadhar Card', status: 'pending', label: 'Aadhar No.', value: '****7067' },
@@ -333,6 +337,23 @@ export class ViewCustomerComponent implements OnInit {
         this.addressDetails = res?.data?.customer_details?.address_mapping;
         this.documentData = res?.data?.customer_details?.kycdocument;
         this.kycdetail = res?.data.customer_details?.kycdetail
+        this.aadharNo = res?.data.customer_details?.kycdetail?.aadhar_no
+        this.pan = res?.data.customer_details?.kycdetail?.pan
+
+        var mask = '';
+        if(this.aadharNo ){
+          for(let i=0;i<this.aadharNo.length - 4;i++){
+            mask += '*'
+          }
+          this.maskedAadhar = mask + this.aadharNo.slice(7,11)
+        }
+        if(this.pan ){
+          for(let i=0;i<this.pan.length - 4;i++){
+            mask += '*'
+          }
+          this.maskedPan = mask + this.pan.slice(6,10)
+        }
+        // console.log(this.maskedAadhar);
         this.total_eligible = res?.data?.matrics;
         // this.distributers = res?.data?.matrics?.distributors
         this.dashboardCardData = this.dashboardCardData.map(item => {
