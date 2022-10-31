@@ -138,7 +138,7 @@ export const ROUTES: SideNavInterface[] = [
             },
           
             {
-                path: 'lms/cash-remittance',
+                path: 'lms/cash-collection',
                 permission: '',
                 title: 'Cash Collection',
                 iconType: '',

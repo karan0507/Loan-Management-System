@@ -1,20 +1,4 @@
 
-.landscape{
-  /* width: 100%; */
-  /* aspect-ratio: 6/5; */
-  width: 100%;
-  height: 75%;
-  overflow-x: auto;
-  overflow-y: auto;
- }
-
- /* .landscape img {
-  /* width: 100%; */
-  /* height: 100%; */
-  /* object-fit: cover; */
-  /* overflow-x: auto; */
-  /* overflow-y: auto; */
-/* } */ 
 
  .row12{ 
 height: 25%;
