@@ -1,12 +1,11 @@
 
 <nz-card  [nzLoading]="cardLoader">
-    <div class="text-right mb-3">
-        <label class="font-size-14 align-self-center text-muted mr-5 me-3"> Status - 
-            <span class="text-dark mr-3">{{details?.status}}</span>
-            <img *ngIf="details?.status=='Active'; else elseStatus" src="../../../../assets/images/icons/Vectoractive.svg">
-            <ng-template #elseStatus>
-                <span  nz-icon nzType="close-circle" class="text-danger" nzTheme="outline"></span>
-            </ng-template>
+    <div class="text-right mb-3 d-flex justify-content-end">
+        <label class="d-flex justify-content-end font-size-14 align-self-center text-muted mb-3 mr-3 mb-md-0 "> Status:
+            <span class="text-dark mx-3">{{details?.status ? details?.status : 'Not Found'}}</span>
+            <span nz-icon *ngIf="details?.status == 'Inactive'"  nzType="close-circle" class="align-self-center text-danger" nzTheme="outline"></span>
+            <span nz-icon *ngIf="details?.status == 'Active'" nzType="check-circle" class="align-self-center text-success" nzTheme="outline"></span>
+            <span nz-icon *ngIf="details?.status == 'Pending'" nzType="exclamation-circle"  class="align-self-center text-warning" nzTheme="outline"></span>
         </label>
         <button  class="text-muted" [nzTrigger]="'click'" [nzClickHide]="false" nz-button nz-dropdown
         [nzDropdownMenu]="editMenu">

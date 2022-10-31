@@ -62,8 +62,7 @@ export class TransactionTableComponent implements OnInit {
     var data = {}
     var form = new FormData()
     if(this.customerId && this.loanId){
-      data['customer_id'] = this.customerId;
-      data['loan_id'] = this.loanId;
+      data['loan_request_id'] = this.loanId;
     }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;

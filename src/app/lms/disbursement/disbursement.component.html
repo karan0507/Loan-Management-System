@@ -4,6 +4,7 @@
         <label nz-radio-button nzValue="4"><span>Pending</span></label>
         <label nz-radio-button nzValue="1"><span>Approved</span></label>
         <label nz-radio-button nzValue="2"><span>Reject</span></label>
+        <label nz-radio-button nzValue="29"><span>Failed</span></label>
     </nz-radio-group>
 
     
@@ -98,13 +99,13 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li *ngIf="!status=='1'" nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, false)">
+                                        <li *ngIf="status=='0' || status=='2'" nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, false)">
                                             <span class="m-l-5" >Approve</span>
                                         </li>
-                                        <li *ngIf="!status=='2'" nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, true)">
+                                        <li  *ngIf="status=='0' || status=='1'" nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, true)">
                                             <span class="m-l-5">Reject</span>
                                         </li>
-                                        <li *ngIf="status=='2'" nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, true)">
+                                        <li *ngIf="status=='29'" nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, true)">
                                             <span class="m-l-5">Re-Initiation</span>
                                         </li>
                                     </ul>
@@ -120,9 +121,6 @@
                 <b>{{total_count}} Results Found </b>
             </div>
         </ng-template>
-        <!-- <div class="total_count_text" *ngIf="total_count">
-            <b>Total Count : </b>{{total_count}}
-        </div> -->
     </nz-card>
 </section>
 

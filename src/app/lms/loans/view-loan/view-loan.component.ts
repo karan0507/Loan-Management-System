@@ -47,51 +47,6 @@ export class ViewLoanComponent implements OnInit {
   }
   loanChartType = 'doughnut';
 
-  // Customer Data Vars
-  transSearchValue: any
-  transDateValue: any
-  transFilterValue: any
-  transDataList: any = [
-    {
-      "name": "Vansh Mehta",
-      "uid": "C-00001",
-      "loans": "3",
-      "total_disb_amt": "3,00,000",
-      "outstanding_amt": "3,00,000",
-      "regd_on": "Mar 20, 2022 6:05 PM",
-      "autherization_status": "Authorized",
-      "status": "Active",
-    },
-  ]
-
-  // Loan Data Vars
-  packageSearchValue: any
-  packageDateValue: any
-  packageFilterValue: any
-  packageDataList: any = [
-    {
-      "name": "Vansh Mehta",
-      "uid": "C-00001",
-      "loans": "3",
-      "total_disb_amt": "3,00,000",
-      "outstanding_amt": "3,00,000",
-      "regd_on": "Mar 20, 2022 6:05 PM",
-      "tenor_month": "6",
-      "autherization_status": "Authorized",
-      "status": "Active",
-    },
-  ]
-
-  // Collateral Data Vars
-  collateralSearchValue: any
-  collateralDateValue: any
-  collateralFilterValue: any
-  collateralPage: any = 1;
-  collateralPageLimit: any = '30';
-  cust_total_count: any
-  collateralDataList: any = []
-
-
   viewDistTabs = [
     { id: 1, name: 'Dashboard' },
     { id: 2, name: 'Transactions' },
@@ -110,13 +65,9 @@ export class ViewLoanComponent implements OnInit {
   }
   // Modal Actions
   isModalOpen: boolean = false
-  isDeleteUser: boolean = false
-  isInActiveUser: boolean = false
   
   loanStatus:any;
   api_call_loader = {
-    'collateraltlistLoader': false,
-    'trans_list': false,
     'button': false
   }
   selectedIndex = 0;
@@ -125,8 +76,6 @@ export class ViewLoanComponent implements OnInit {
   }
   loanId: any
   ngOnInit(): void {
-    this.collateralPage = 1
-    this.collateralPageLimit = '30'
     this.cardLoader['dashboard'] = true;
     this.acroute.queryParams.subscribe((params: any) => {
       if (params['id']) {
@@ -138,7 +87,7 @@ export class ViewLoanComponent implements OnInit {
         this.selectedIndex = 0
       }
     });
-    this.multipleAPICall()
+    this.getLoanMetrics()
   }
 
   onStatusChange(status){
@@ -155,33 +104,13 @@ export class ViewLoanComponent implements OnInit {
   }
 
   handleCancel() {
-    this.isDeleteUser = false;
     this.isModalOpen = false;
-    this.isInActiveUser = false
   }
 
 
   onTabChange(tab) {
     this.selectedIndex = tab?.index
     this.router.navigate([this.router.url.split('?')[0]], { queryParams: { id: this.loanId, tabSection: this.selectedIndex } });
-  }
-
-  multipleAPICall() {
-    console.log(this.selectedIndex);
-    
-    if (this.selectedIndex == 0) {
-      this.getTransactionData();
-      this.getGraphData();
-      this.getPackageData();
-      this.getColletaralData();
-
-    } else if (this.selectedIndex) {
-      // this.getLoansList();
-    } else if (this.selectedIndex) {
-    //   this.getCollateralsList();
-    } else if (this.selectedIndex) {
-    //   this.getDistributorsList();
-    }
   }
 
   // get loan data
@@ -196,22 +125,6 @@ export class ViewLoanComponent implements OnInit {
       }
     }, err=>  this.message.error(err?.message))
   }
-
-  // Customer Data
-  getTransactionData() {
-
-  }
-
-  // Customer Data
-  getPackageData() {
-
-  }
-
-  // Customer Data
-  getColletaralData() {
-
-  }
-
 
   // Graph Data
   getGraphData() {
