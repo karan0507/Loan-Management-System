@@ -64,8 +64,16 @@
 
 <nz-card>
     <!-- [nzTabBarExtraContent]="extraTemplate" -->
-    <nz-tabset  [nzTabPosition]="'top'" [(nzSelectedIndex)]="selectedIndex"
-        (nzSelectChange)="onTabChange($event)">
+    <nz-tabset [nzTabPosition]="'top'" [(nzSelectedIndex)]="selectedIndex" (nzSelectChange)="onTabChange($event)"
+        [nzTabBarExtraContent]="extraTemplate">
+        <ng-template #extraTemplate>
+            <nz-select class="mb-2 mr-2" style="min-width: 10rem;" [(ngModel)]="currDistributor" nzAllowClear
+                (ngModelChange)="multipleAPICall()" (nzFocus)="getDistributorList()" nzPlaceHolder="Filter By Distributor">
+                <nz-option *ngFor="let item of distributorList" [nzValue]="item?.id" [nzLabel]="item?.firm_name">
+                </nz-option>
+            </nz-select>
+        </ng-template>
+
         <nz-tab class="text-gray" *ngFor="let tab of viewDistTabs" [nzTitle]="tab?.name" [nzForceRender]="'true'">
 
             <section *ngIf="selectedIndex == 0">
@@ -283,15 +291,22 @@
                                     </h6>
                                     <span class="font-size-12 mx-3 text-muted">{{item?.document_status ?
                                         item?.document_status:'-'}}</span>
+                                        <!-- *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file" -->
                                         <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document"
-                                        *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file"
                                         (click)="openKycPhotos(item)">
                                         <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a>   
                                     <!-- <i nz-icon class="pointer mb-1 " nzType="eye" nzTheme="outline"
                                     (click)="openKycPhotos(item)"></i> -->
                                 </div>
                                 <div class="d-flex" *ngIf="item.id !== 4">
-                                    <h6>{{item?.document_master_name}}: - </h6>
+                                    <h6>{{item?.document_master_name ? item?.document_master_name:'-'}}:
+                                        <span *ngIf="item?.document_master_name == 'Aadhar Card'">
+                                            {{maskedAadhar ? maskedAadhar:'-'}}
+                                        </span> 
+                                        <span *ngIf="item?.document_master_name == 'Pan'">
+                                            {{maskedPan ? maskedPan:'-'}}
+                                        </span> 
+                                    </h6>
                                 </div>
                             </div>
                         </div>
@@ -394,7 +409,7 @@
                                     <th>Loan Date</th>
                                     <th>Tenor(Months)</th>
                                     <th>Loan Status</th>
-                                    <th>Status</th>
+                                    <!-- <th>Status</th> -->
                                     <!-- <th>Action</th> -->
                                 </tr>
                             </thead>
@@ -413,10 +428,10 @@
                                     <td>{{ data.number_of_collaterals ? data.number_of_collaterals :'-' }}</td>
                                     <td>{{ data.total_disbursed_amount ? data.total_disbursed_amount :'-'}}</td>
                                     <td>{{ data.outstanding_amount ? data.outstanding_amount :'-'}}</td>
-                                    <td>{{ data.loan_detailsregd_on ? data.loan_detailsregd_on :'-'}}</td>
+                                    <td>{{ data.loan_disbursed_date |date:'medium'}}</td>
                                     <td>{{data.tenure ?data.tenure :'-'}}</td>
                                     <td>{{data.loan_status ? data.loan_status :'-'}}</td>
-                                    <td>{{ data.loan_detailsstatus ? data.loan_detailsstatus :'-' }}</td>
+                                    <!-- <td>{{ data.loan_detailsstatus ? data.loan_detailsstatus :'-' }}</td> -->
                                     <!-- <td>
                                         <div>
                                             <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
@@ -508,14 +523,15 @@
                                     <th>Net weight</th>
                                     <th>Serial number</th>
                                     <th>Collateral Status</th>
-                                    <th>Status</th>
+                                    <!-- <th>Status</th> -->
                                     <!-- <th>Action</th> -->
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr *ngFor="let data of collateralDataList; index as i">
                                     <td *ngIf="collateralPage == 1">{{i+1}}</td>
-                                    <td *ngIf="collateralPage > 1">{{( (collateralPage-1) * collateralPageLimit) + (i+1)}}</td>
+                                    <td *ngIf="collateralPage > 1">{{( (collateralPage-1) * collateralPageLimit) +
+                                        (i+1)}}</td>
                                     <td> {{ data?.customer ? data.customer : '-' }}</td>
                                     <td>{{ data?.collateral_unique_id ? data?.collateral_unique_id : '-' }}</td>
                                     <td>{{ data?.gold_number_of_pieces ? data?.gold_number_of_pieces: '-' }}</td>
@@ -523,7 +539,7 @@
                                         data?.gold_estimated_net_weight_in_grams:'-' }}</td>
                                     <td>{{ data?.serial_number ? data?.serial_number:'-' }}</td>
                                     <td>{{data?.collateral_status ? data?.collateral_status:'-'}}</td>
-                                    <td>{{ data.status? data.status:'-' }}</td>
+                                    <!-- <td>{{ data.status? data.status:'-' }}</td> -->
                                     <!-- <td>
                                         <div>
                                             <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
@@ -625,22 +641,24 @@
                                     <th>Date & Time</th>
                                     <th>Amount</th>
                                     <th>Status</th>
-                                    <th>Action</th>
+                                    <!-- <th>Action</th> -->
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr *ngFor="let data of customerTransactionList; index as i">
                                     <td *ngIf="transactionPage == 1">{{i+1}}</td>
-                                    <td *ngIf="transactionPage > 1">{{( (transactionPage-1) * transactionPageLimit) + (i+1)}}</td>
+                                    <td *ngIf="transactionPage > 1">{{( (transactionPage-1) * transactionPageLimit) +
+                                        (i+1)}}</td>
                                     <td nzWidth="7rem">{{ data?.custName ? data?.custName : '-' }} <br>
-                                        Mob.no:{{data.customer_details.customer_mobile ? data.customer_details.customer_mobile:'-'}}</td>
+                                        Mob.no:{{data.customer_details.customer_mobile ?
+                                        data.customer_details.customer_mobile:'-'}}</td>
                                     <td>{{ data?.txn_type ? data?.txn_type : '-' }}</td>
                                     <td>{{ data?.txn_name ? data?.txn_name : '-' }}</td>
                                     <td>{{ data?.mode_of_payment ? data?.mode_of_payment:'-'}}</td>
-                                    <td>{{ data.created_at | date:'medium' ? data.created_at:'-' }}</td>
+                                    <td>{{ data.created_at | date:'medium' }}</td>
                                     <td>{{data?.amount ? data?.amount:'-'}}</td>
                                     <td>{{ data.txn_status ? data.txn_status:'-' }}</td>
-                                    <td>
+                                    <!-- <td>
                                         <div>
                                             <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
                                                 [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
@@ -659,13 +677,10 @@
                                                         (click)="isModalOpen = true; isInActiveUser = true">
                                                         <span class="m-l-5">Inactive</span>
                                                     </li>
-                                                    <!-- <li nz-menu-item (click)="isModalOpen = true; isAuthorizeUser = true">
-                                        <span class="m-l-5">Authorize User</span>
-                                    </li> -->
                                                 </ul>
                                             </nz-dropdown-menu>
                                         </div>
-                                    </td>
+                                    </td> -->
                                 </tr>
                             </tbody>
                         </nz-table>
