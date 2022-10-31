@@ -25,12 +25,12 @@
             <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getCheckingList()" nzAllowClear -->
             <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
             <nz-select [(ngModel)]="_currPartner" nzAllowClear nzShowSearch style="min-width: 200px;" class="mb-2 mr-2"
-            (nzFocus)="getDeliveryPartner()" (ngModelChange)="getCheckingList()"
-            nzPlaceHolder="Select Delivery Partner">
-            <nz-option *ngFor="let item of pickupPartner" [nzValue]="item?.id" [nzLabel]="item?.first_name">
-            </nz-option>
-            <!-- <nz-option nzValue="SP" nzLabel="raj"></nz-option> -->
-        </nz-select>
+                (nzFocus)="getDeliveryPartner()" (ngModelChange)="getCheckingList()"
+                nzPlaceHolder="Select Delivery Partner">
+                <nz-option *ngFor="let item of pickupPartner" [nzValue]="item?.id" [nzLabel]="item?.first_name">
+                </nz-option>
+                <!-- <nz-option nzValue="SP" nzLabel="raj"></nz-option> -->
+            </nz-select>
         </div>
     </div>
     <div class="totalCount">
@@ -62,9 +62,12 @@
                         <td> {{data?.number_of_distributor ? data?.number_of_distributor : '-'}}</td>
                         <td>{{data?.number_of_loans ? data?.number_of_loans : '-'}}</td>
                         <td>{{ data?.branch_name ? data?.branch_name : '-' }}</td>
-                        <td>{{data?.date ? data?.date + (data?.start_time ? data?.start_time  : '') : (data?.start_time ? data?.start_time : '-')}}</td>
+                        <td>{{data?.date ? data?.date + (data?.start_time ? data?.start_time : '') : (data?.start_time ?
+                            data?.start_time : '-')}}</td>
                         <td>{{ data?.delivery_status?.name ? data?.delivery_status?.name : '-' }}</td>
-                        <td>{{data?.delivery_agent ? data?.delivery_agent?.first_name + (data?.delivery_agent?.last_name ? data?.delivery_agent?.last_name : '') : (data?.delivery_agent?.last_name ? data?.delivery_agent?.last_name : '-')}} </td>
+                        <td>{{data?.delivery_agent ? data?.delivery_agent?.first_name + (data?.delivery_agent?.last_name
+                            ? data?.delivery_agent?.last_name : '') : (data?.delivery_agent?.last_name ?
+                            data?.delivery_agent?.last_name : '-')}} </td>
                         <td>
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
@@ -95,7 +98,7 @@
 
 <section>
     <nz-modal [(nzVisible)]="isModalOpen" [nzWidth]="isCheckPakage ? '1500px' : '600px'" [nzTitle]="null"
-        [nzFooter]="null" [nzClosable]="true " (nzOnCancel)="handleCancel()">
+        [nzFooter]="null" [nzClosable]="true " (nzOnCancel)="handleCancel()" >
         <section *ngIf="isCheckPakage">
             <d-flex>
                 <h4 class="font-weight-semibold mb-3">
@@ -107,7 +110,8 @@
             <ng-template #chekPage>
                 <h5 class="text-white">Received Collaterals</h5>
             </ng-template>
-            <nz-table #rowSelectionTable [nzData]="checkinDataSet" [nzFrontPagination]="false">
+            <nz-table #rowSelectionTable [nzData]="checkinDataSet" [nzFrontPagination]="false"
+            [nzLoading]="api_call_loader['listLoader1']">
                 <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
                 <thead>
                     <tr>
@@ -118,6 +122,8 @@
                         <th>Gross Weight</th>
                         <th>Serial number</th>
                         <th>Loan ID</th>
+                        <th>Images</th>
+                        <th>Invoice</th>
                         <th>Vault</th>
                         <th>Checked</th>
                     </tr>
@@ -132,9 +138,13 @@
                             <td>{{ item?.gold_weight_in_grams ? item?.gold_weight_in_grams : '-' }}</td>
                             <td>{{item?.serial_number ? item?.serial_number : '-'}}</td>
                             <td>{{ item?.loan_unique_id ? item?.loan_unique_id : '-' }}</td>
+                            <td><a  class=" text-decoration-underline text-dark" (click)="openModal(item?.id)">view</a></td>
+                            <td><a  class=" text-decoration-underline text-dark" (click)="showModalInvoice(item?.id)">view</a></td>
                             <td>
-                                <nz-select (nzFocus)="getVaultsList()" [(ngModel)]="value" name="value" nzPlaceHolder="Select Vault" nzAllowClear>
-                                    <nz-option *ngFor="let item of vaultsList" [nzValue]="item?.id" [nzLabel]="item?.vault_code">
+                                <nz-select (nzFocus)="getVaultsList()" [(ngModel)]="value" name="value"
+                                    nzPlaceHolder="Select Vault" nzAllowClear>
+                                    <nz-option *ngFor="let item of vaultsList" [nzValue]="item?.id"
+                                        [nzLabel]="item?.vault_code">
                                     </nz-option>
                                 </nz-select>
                             </td>
@@ -148,3 +158,33 @@
         </section>
     </nz-modal>
 </section>
+
+<nz-modal [(nzVisible)]="isVisibleImages" [nzTitle]="title" [nzBodyStyle]="{height:'70vh', top: '10px'}"
+    [nzWidth]="insideModal ? 1200 : 600" [nzFooter]="modalFooter" (nzOnCancel)="closeModal()">
+    <ng-container *nzModalContent>
+
+
+        <div *ngIf="imageArray.length>0 && insideModal==true" class="h-100">
+                <img [src]="expandedImage.length>0 ? expandedImage : blockImage" class="w-100 h-75" alt="" srcset="">
+            <br>
+            <div class="row12" >
+                <div class="column12" *ngFor="let item of imageArray">
+                    <img [src]="item" (click)="onChangeImage(item)">
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="wrapper" *ngIf="invoiceArray.length>0 && insideModal==false">
+            <div class="img-area">
+                <div class="single-img" *ngFor="let item of invoiceArray"><img [src]="item"></div>
+            </div>
+        </div>
+
+    </ng-container>
+
+    <ng-template #modalFooter>
+        <button nz-button nzType="default" (click)="closeModal()">Cancel</button>
+    </ng-template>
+</nz-modal>

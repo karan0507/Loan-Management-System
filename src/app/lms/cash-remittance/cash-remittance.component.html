@@ -84,17 +84,17 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item routerLink="view-cash-remittance"
+                                        <li nz-menu-item routerLink="view-cash-collection"
                                             [queryParams]="{id: data.pk}">
                                             <span class="m-l-5">View</span>
                                         </li>
 
-                                        <li nz-menu-item (click)="openModal(data?.total_amount,data?.pk,data?.cash_loans.length)">
+                                        <!-- <li nz-menu-item (click)="openModal(data?.total_amount,data?.pk,data?.cash_loans.length)">
                                             <span class="m-l-5">Approve</span>
                                         </li>
                                         <li nz-menu-item (click)="openRejectModal(data?.pk)">
                                             <span class="m-l-5">Reject</span>
-                                        </li>
+                                        </li> -->
                                     </ul>
                                 </nz-dropdown-menu>
                             </div>
@@ -112,64 +112,7 @@
     </nz-card>
 </section>
 
-<!-- Approve Modal -->
 
-<nz-modal [(nzVisible)]="approveModal" [nzTitle]="modalTitleApprove" [nzContent]="modalContentApprove"
-    [nzFooter]="modalFooterApprove" (nzOnCancel)="handleCancel()">
-    <ng-template #modalTitleApprove>{{titleName}}</ng-template>
-    <ng-template #modalContentApprove>
-        <section *ngIf="tabId==0">
-            <div class="d-flex justify-content-between">
-                <h6>No. Of Loans</h6>
-                <p>{{count}}</p>
-            </div>
-            <div class="d-flex justify-content-between">
-                <h6>Total Remittance</h6>
-                <p>₹{{totalAmount? totalAmount : '-'}}</p>
-            </div>
-
-            <form nz-form [formGroup]="remittanceApproveForm">
-                <nz-form-item class="d-flex justify-content-between">
-                    <nz-form-label [nzSpan]="9" class=" text-left">Remark</nz-form-label>
-                    <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
-                        <textarea type="text" nz-input formControlName="remarks" placeholder="Remarks" cols="10"
-                            rows="5"></textarea>
-                        <ng-template #amountErrorTpl let-control>
-                            <ng-container *ngIf="control.hasError('required')">Please input remark!</ng-container>
-                        </ng-template>
-                    </nz-form-control>
-                </nz-form-item>
-            </form>
-        </section>
-        <!-- reject -->
-        <section *ngIf="tabId==1">
-            <form nz-form [formGroup]="remittanceRejectForm">
-
-                <nz-form-item>
-                    <nz-form-label [nzSpan]="24" class=" text-left">Remarks :</nz-form-label>
-                    <nz-form-control [nzSpan]="24" [nzErrorTip]="amountErrorTpl">
-                        <textarea nz-input formControlName="remarks"></textarea>
-                        <ng-template #amountErrorTpl let-control>
-                            <ng-container *ngIf="control.hasError('required')">Please input remark!</ng-container>
-                        </ng-template>
-                    </nz-form-control>
-                </nz-form-item>
-            </form>
-        </section>
-
-
-
-
-
-    </ng-template>
-    <ng-template #modalFooterApprove>
-        <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
-        <button *ngIf="tabId==0" nz-button nzType="primary" type="submit" (click)="handleOk()"
-            [nzLoading]="api_loader['buttonLoader']" [disabled]="!remittanceApproveForm.valid">{{buttonName}}</button>
-            <button *ngIf="tabId==1" nz-button nzType="primary" type="submit" (click)="handleOk()"
-            [nzLoading]="api_loader['buttonLoader']" [disabled]="!remittanceRejectForm.valid">{{buttonName}}</button>
-    </ng-template>
-</nz-modal>
 
 <!-- Remarks Modal -->
 

@@ -158,21 +158,21 @@
           </div>
       </div> -->
 
-        <div *ngIf="imageArray.length>0 && insideModal==true" style="height: 100%;">
-            <div class="landscape w-100">
-                <img [src]="expandedImage.length>0 ? expandedImage : blockImage" class="w-100" alt="" srcset="">
-            </div>
-            <br>
-            <div class="row12">
-                <div class="column12" *ngFor="let item of imageArray">
-                    <img [src]="item" (click)="onChangeImage(item)">
-                </div>
-            </div>
+      <div *ngIf="imageArray.length>0 && insideModal==true" class="h-100">
+        <img [src]="expandedImage.length>0 ? expandedImage : blockImage" class="w-100 h-75" alt="" srcset="">
+    <br>
+    <div class="row12" >
+        <div class="column12" *ngFor="let item of imageArray">
+            <img [src]="item" (click)="onChangeImage(item)">
+        </div>
+    </div>
+
+</div>
             <!-- <div class="popup" [ngStyle]="{'display': status==true ? 'block' : 'none' }">
         <span (click)="status=false">&times;</span>
         <img [src]="expandedImage.length>0?expandedImage : blockImage" alt="" srcset="">
     </div> -->
-        </div>
+        
 
         <!-- <section > -->
         <!-- <div *ngIf="invoiceArray.length==0"><h2 class="text-center text-muted">No data found</h2></div> -->

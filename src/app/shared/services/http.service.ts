@@ -184,6 +184,9 @@ export class HttpService {
 
 
   // Customers API's
+
+
+
   public getCustomersList(data?) {
     return this.http.get(this.url + 'customer/customer_admin-list/', { params: data })
   }
@@ -218,6 +221,19 @@ export class HttpService {
 
   public veryifyCustomerDocument(data) {
     return this.http.put(this.url + 'customer/customer_admin-verify_document/', data)
+  }
+
+
+  public getCustomerLoans(data){
+      return this.http.get(this.url + `internal-admin/get-internal-admin-distributor-dashboard-loans-list/`, {params:data})
+  }
+
+  public getCustomerTransactions(data){
+    return this.http.get(this.url + `loan/fetch-loan-dashboard-transactions-list/`, {params: data})
+  }
+
+  public getCustomerAdminDetails(id){
+    return this.http.get(this.url + `customer/customer_admin-detail_dashboard/`+id)
   }
 
   //master -> employees
@@ -440,6 +456,9 @@ export class HttpService {
     return this.http.get(this.url + 'collateral/collateral_admin-list/', { params: data })
 
   }
+
+
+  
 
   public viewCollateralStatus(id) {
     return this.http.get(this.url + '' + id)

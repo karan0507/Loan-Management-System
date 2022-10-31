@@ -106,7 +106,7 @@
             <nz-form-item>
                 <nz-form-label [nzSpan]="9" class=" text-left">Select Firm</nz-form-label>
                 <nz-form-control [nzSpan]="14"  [nzErrorTip]="firmErrorTpl">
-                    <nz-select formControlName="firm" nzPlaceHolder="Please Select Designation"  (nzFocus)="getDistributors()">
+                    <nz-select formControlName="firm" nzPlaceHolder="Please Select Distributor"  (nzFocus)="getDistributors()">
                       <nz-option *ngFor="let distributor of distributors" [nzValue]="distributor.id"
                         [nzLabel]="distributor.firm_name"></nz-option>
                     </nz-select>
