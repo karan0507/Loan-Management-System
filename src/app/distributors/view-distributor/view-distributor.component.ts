@@ -104,13 +104,13 @@ export class ViewDistributorComponent implements OnInit {
     ]
 
     subCardDatas: any = [
-        { name: 'Total Amount Outstanding', value: 921 },
-        { name: 'Total Principal Amount Paid', value: 921 },
-        { name: 'Total Amount Disbursed', value: 921 },
-        { name: 'Loan Requests', value: 921 },
-        { name: 'Verified Users', value: 921 },
-        { name: 'Total Users', value: 921 },
-        { name: 'Total Payout', value: 921 },
+        { name: 'Total Amount Outstanding', value: '' },
+        { name: 'Total Principal Amount Paid', value: '' },
+        { name: 'Total Amount Disbursed', value: '' },
+        { name: 'Loan Requests', value: '' },
+        { name: 'Verified Users', value: '' },
+        { name: 'Total Users', value: '' },
+        { name: 'Total Payout', value: '' },
     ]
 
     //Documents Data:
@@ -144,17 +144,7 @@ export class ViewDistributorComponent implements OnInit {
     collateralSearchValue: any
     collateralDateValue: any
     collateralFilterValue: any
-    collateralDataList: any = [
-        {
-            "name": "Vansh Mehta",
-            "uid": "C-00001",
-            "no_of_pieces": "3",
-            "net_weight": "3,00,000",
-            "serial_no": "3,00,000",
-            "colat_status": "Authorized",
-            "status": "Active",
-        }
-    ]
+    collateralDataList: any = []
 
     barcodeList: any = []
     viewDistTabs = [
@@ -169,12 +159,12 @@ export class ViewDistributorComponent implements OnInit {
 
 
     dashboardCardData: any = [
-        { name: 'Total Active Customers', value: 921, src: '../../../assets/images/icons/Group 147218.svg' },
-        { name: 'Total Active Loans', value: 872, src: '../../../assets/images/icons/Group 147220.svg' },
-        { name: 'Loans Due - Next 30 Days', value: 872, src: '../../../assets/images/icons/Group 147222.svg' },
-        { name: 'Total Collateral Value (Eligible/Market)', value: 50000, src: '../../../assets/images/icons/Group 147194.svg' },
-        { name: 'Total Loans Outstanding (Overdue)', value: 82000, src: '../../../assets/images/icons/Group 147221.svg' },
-        { name: 'Payout Due', value: 40000 }
+        { name: 'Total Active Customers', value: '', src: '../../../assets/images/icons/Group 147218.svg' },
+        { name: 'Total Active Loans', value: '', src: '../../../assets/images/icons/Group 147220.svg' },
+        { name: 'Loans Due - Next 30 Days', value: '', src: '../../../assets/images/icons/Group 147222.svg' },
+        { name: 'Total Collateral Value (Eligible/Market)', value: '', src: '../../../assets/images/icons/Group 147194.svg' },
+        { name: 'Total Loans Outstanding (Overdue)', value: '', src: '../../../assets/images/icons/Group 147221.svg' },
+        { name: 'Payout Due', value: '' }
     ]
     // console.log(res);
 
