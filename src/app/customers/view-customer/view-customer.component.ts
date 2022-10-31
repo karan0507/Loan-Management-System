@@ -324,7 +324,7 @@ export class ViewCustomerComponent implements OnInit {
         this.addressDetails = res?.data?.customer_details?.address_mapping;
         this.documentData = res?.data?.customer_details?.kycdocument;
         this.total_eligible = res?.data?.matrics;
-
+        // this.distributers = res?.data?.matrics?.distributors
         this.dashboardCardData = this.dashboardCardData.map(item => {
           if(item.name == "Total Active Loans"){
            return{...item, value : this.total_eligible.total_active_loan}
@@ -439,6 +439,7 @@ export class ViewCustomerComponent implements OnInit {
     this.transactionDateValue = null;
     this.getTransactionByCustomer();
   }
+  
   loanDataReset(){
     this.loanSearchValue = null;
     this.loanDateValue = null;
