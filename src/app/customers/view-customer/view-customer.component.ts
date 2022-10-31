@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import * as moment from 'moment';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
@@ -19,18 +20,22 @@ export class ViewCustomerComponent implements OnInit {
   statusList: any = []
   currStatus: any;
   selectedIndex = 0;
+  status:any;
+  colstatus:any;
   cardLoader = {
     'dashboard': false
   }
-  _currCustomerId: any
-
-
+  _currCustomerId: any;
+  AdminDetails:any;
+  addressDetails:any =[];
+  total_eligible:any;
+  currPayStatus: any = null;
   applicationStatusList: any = [{}]
   documentData: any = [
-    { id: 1, name: 'Aadhar Card', status: 'pending', label: 'Aadhar No.', value: '****7067' },
-    { id: 2, name: 'PAN Card', status: 'pending', label: 'PAN No.', value: '****3067M' },
-    { id: 3, name: 'GST Certificate', status: 'pending', label: 'GST number', value: '****7067' },
-    { id: 4, name: 'Memorandum of Agreement', status: 'pending', label: 'Aadhar No.', value: '****7067' },
+    // { id: 1, name: 'Aadhar Card', status: 'pending', label: 'Aadhar No.', value: '****7067' },
+    // { id: 2, name: 'PAN Card', status: 'pending', label: 'PAN No.', value: '****3067M' },
+    // { id: 3, name: 'GST Certificate', status: 'pending', label: 'GST number', value: '****7067' },
+    // { id: 4, name: 'Memorandum of Agreement', status: 'pending', label: 'Aadhar No.', value: '****7067' },
 
   ]
 
@@ -98,37 +103,26 @@ export class ViewCustomerComponent implements OnInit {
   custSearchValue: any
   custDateValue: any
   custFilterValue: any
-  customerDataList: any = [
-    {
-      "name": "Vansh Mehta",
-      "uid": "C-00001",
-      "loans": "3",
-      "total_disb_amt": "3,00,000",
-      "outstanding_amt": "3,00,000",
-      "regd_on": "Mar 20, 2022 6:05 PM",
-      "autherization_status": "Authorized",
-      "status": "Active",
-    },
-  ]
+  customerTransactionList: any = [  ]
 
   // Loan Data Vars
   loanSearchValue: any
   loanDateValue: any
   loanFilterValue: any
-  loanDataList: any = [
-    {
-      "name": "Vansh Mehta",
-      "uid": "C-00001",
-      "loans": "3",
-      "total_disb_amt": "3,00,000",
-      "outstanding_amt": "3,00,000",
-      "regd_on": "Mar 20, 2022 6:05 PM",
-      "tenor_month": "6",
-      "autherization_status": "Authorized",
-      "status": "Active",
-    },
-  ]
+  loanDataList: any = []
+  loanPage: any = 1;
+  loanPageLimit: any = '30';
+  loan_total_count:any;
 
+  
+  //Transaction Data Vars
+  transactionSearchValue: any
+  transactionDateValue: any
+  transactionFilterValue: any
+  transactionDataList: any = []
+  transactionPage: any = 1;
+  transactionPageLimit: any = '30';
+  transaction_count:any;
 
 
   // Collateral Data Vars
@@ -137,30 +131,20 @@ export class ViewCustomerComponent implements OnInit {
   collateralFilterValue: any
   collateralPage: any = 1;
   collateralPageLimit: any = '30';
-  cust_total_count: any
+  cust_total_count: any;
   collateralDataList: any = []
 
-
+  dashboardCardData:any =[ 
+    { name: 'Total Active Loans', value:2, src: '../../../assets/images/icons/Group 147222.svg' },
+  { name: 'Total Collaterals', value:2,src: '../../../assets/images/icons/Group 147194.svg' },
+  { name: 'Total Distributors', value:2, src: '../../../assets/images/icons/Group 147218.svg' },
+]
   viewDistTabs = [
     { id: 1, name: 'Dashboard' },
     { id: 2, name: 'Loans' },
     { id: 3, name: 'Collaterals' },
     { id: 4, name: 'Distributors' }]
-
-
-  dashboardCardData: any = [
-    { name: 'Total Active Loans', value: 5, src: '../../../assets/images/icons/Group 147222.svg' },
-    { name: 'Total Collaterals', value: 8, src: '../../../assets/images/icons/Group 147194.svg' },
-    { name: 'Total Distributors', value: 9, src: '../../../assets/images/icons/Group 147218.svg' },
-  ]
-
-  recenTransactionData: any = [
-    { date_time: '2022-06-03 11:00am', cust_name: 'Rohit Ghosh', payment_type: 'Cheque', amount: '₹ 22,820' },
-    { date_time: '2022-06-03 11:00am', cust_name: 'Rohit Ghosh', payment_type: 'Cheque', amount: '₹ 22,820' },
-    { date_time: '2022-06-03 11:00am', cust_name: 'Rohit Ghosh', payment_type: 'Cheque', amount: '₹ 22,820' },
-    { date_time: '2022-06-03 11:00am', cust_name: 'Rohit Ghosh', payment_type: 'Cheque', amount: '₹ 22,820' },
-    { date_time: '2022-06-03 11:00am', cust_name: 'Rohit Ghosh', payment_type: 'Cheque', amount: '₹ 22,820' }
-  ]
+  
 
   paymentOpt: any = 'today'
   // Modal Actions
@@ -168,9 +152,15 @@ export class ViewCustomerComponent implements OnInit {
   isDeleteUser: boolean = false
   isInActiveUser: boolean = false
 
+  
   ngOnInit(): void {
     this.collateralPage = 1
     this.collateralPageLimit = '30'
+    this.loanPage = 1
+    this.loanPageLimit = '30'
+    this.transactionPage = 1
+    this.transactionPageLimit = '30'
+    
     this.cardLoader['dashboard'] = true
     setTimeout(() => {
       this.cardLoader['dashboard'] = false
@@ -185,7 +175,41 @@ export class ViewCustomerComponent implements OnInit {
         this.selectedIndex = 0
       }
     });
-    this.multipleAPICall()
+    this.getCustomerDetails(this._currCustomerId)
+    this.multipleAPICall();
+    this.getCollateralsList();
+    this.getLoanByCustomer();
+    this.getTransactionByCustomer();
+
+   
+    // console.log(this.result);
+    
+  //  var CardnameData = [
+  //      'Total Active Loans',
+  //      'Total Collaterals',
+  //      'Total Distributors',
+  //   ]
+  //  var CardsrcData = [
+  //      '../../../assets/images/icons/Group 147222.svg' ,
+  //      '../../../assets/images/icons/Group 147194.svg' ,
+  //      '../../../assets/images/icons/Group 147218.svg' ,
+  //   ]
+
+  //   var cardBoardValue = [
+  //    this.total_eligible.total_active_loan,
+  //    this.total_eligible.total_collateral_loan,
+  //    this.total_eligible.distributors
+  //   ]
+  //   var dashboardCardData = [];
+  //   for (var i=0; i<2; i++){
+  //     dashboardCardData.push(
+  //       {name:CardnameData[i], 
+  //        value:cardBoardValue[i],
+  //        src:CardsrcData[i]
+  //       }
+  //     )
+  //   }  
+ 
   }
 
   handleCancel() {
@@ -216,56 +240,51 @@ export class ViewCustomerComponent implements OnInit {
   }
 
   multipleAPICall() {
-    console.log(this.selectedIndex);
+    // console.log(this.selectedIndex);
     
     if (this.selectedIndex == 0) {
-      this.getCustomerData();
-      this.getGraphData();
-      this.getApplicationStatus();
-      this.getLoansList();
-      this.getCollateralsList();
-      this.getDistributorsList();
+      // this.getCustomerData();
+      // this.getGraphData();
+      // this.getApplicationStatus();
+      // this.getCustomerDetails(this._currCustomerId)
+      // this.getLoanByCustomer();
+      // this.getCollateralsList();
+      // this.getTransactionByCustomer()
+
     } else if (this.selectedIndex) {
-      this.getLoansList();
+      // this.getLoanByCustomer();
     } else if (this.selectedIndex) {
-      this.getCollateralsList();
+      // this.getCollateralsList();
     } else if (this.selectedIndex) {
-      this.getDistributorsList();
+      // this.getTransactionByCustomer()
     }
   }
 
-
-  // Customer Data
-  getCustomerData() {
-
-  }
-
-
-  // Graph Data
-  getGraphData() {
-
-  }
-
-
-  // Application Status
-  getApplicationStatus() {
-
-  }
-
-
   // List Data
-  getLoansList() {
+      // let data = {}
+    // if (tableFilter) {
+    //   console.log(tableFilter?.length > 0);
+      
+    //   this.collateralPage = tableFilter?.pageIndex;
+    //   this.collateralPageLimit = tableFilter?.pageSize;
+    //   data['page'] = this.collateralPage
+    //   data['limit'] = this.collateralPageLimit
+    // } else {
+    //   data['page'] = this.collateralPage
+    //   data['limit'] = this.collateralPageLimit
+    // }
 
-  }
-
-
-  // List Data
   getCollateralsList(tableFilter?) {
    this.api_call_loader['collateraltlistLoader'] = true
     let data = {}
+    data['customer_id'] = this._currCustomerId;
+    if (this.collateralSearchValue) {
+      this.collateralPage = 1;
+      data['page'] = this.collateralPage
+      data['keyword'] = this.collateralSearchValue
+    }
+
     if (tableFilter) {
-      console.log(tableFilter?.length > 0);
-      
       this.collateralPage = tableFilter?.pageIndex;
       this.collateralPageLimit = tableFilter?.pageSize;
       data['page'] = this.collateralPage
@@ -274,7 +293,17 @@ export class ViewCustomerComponent implements OnInit {
       data['page'] = this.collateralPage
       data['limit'] = this.collateralPageLimit
     }
+    if (this.collateralDateValue?.length > 0) {
+      data['from_date'] = moment(this.collateralDateValue[0]).format("YYYY-MM-DD")
+      data['to_date'] = moment(this.collateralDateValue[1]).format("YYYY-MM-DD")
+    }
+    if (this.colstatus) {
+      data['page'] = 1;
+      data['status_id'] = this.colstatus;
+
+    }
     this.http.getCollateralsList(data).subscribe((res: any) => {
+      // console.log(res, "col res");
       if (res?.success) {
         this.collateralDataList = res?.data?.results
         this.cust_total_count = res?.data?.total_count
@@ -286,11 +315,140 @@ export class ViewCustomerComponent implements OnInit {
     })
   }
 
+  //customer details
+  getCustomerDetails(_currCustomerId:any){
+    this.http.getCustomerAdminDetails(_currCustomerId).subscribe((res:any) => {
+      // console.log(res); 
+      if(res?.success){
+        this.AdminDetails = res?.data;
+        this.addressDetails = res?.data?.customer_details?.address_mapping;
+        this.documentData = res?.data?.customer_details?.kycdocument;
+        this.total_eligible = res?.data?.matrics;
 
-  // List Data
-  getDistributorsList() {
+        this.dashboardCardData = this.dashboardCardData.map(item => {
+          if(item.name == "Total Active Loans"){
+           return{...item, value : this.total_eligible.total_active_loan}
+          }else if(item.name == "Total Collaterals"){
+           return {...item, value : this.total_eligible.total_collateral_loan}
+          }else if(item.name == "Total Distributors"){
+           return {...item, value : this.total_eligible.distributors}
+          }
+        })        
+      } else {
+        this.message.error(res?.message)
+      }
+    })
+  }
 
+ 
+  
+  getLoanByCustomer(tableFilter?){
+    // console.log(this.status,"tableFilter");
+    
+    this.api_call_loader['loanlistLoader'] = true
+    let data = {};
+    data['customer_id'] = this._currCustomerId;
+    if (this.loanSearchValue) {
+      this.loanPage = 1;
+      data['page'] = this.loanPage
+      data['keyword'] = this.loanSearchValue
+    }
+    
+    if (tableFilter) {
+      this.loanPage = tableFilter?.pageIndex;
+      this.loanPageLimit = tableFilter?.pageSize;
+      data['page'] = this.loanPage
+      data['limit'] = this.loanPageLimit
+    } else {
+      data['page'] = this.loanPage
+      data['limit'] = this.loanPageLimit
+    }
+    if (this.loanDateValue?.length > 0) {
+      data['from_date'] = moment(this.loanDateValue[0]).format("YYYY-MM-DD")
+      data['to_date'] = moment(this.loanDateValue[1]).format("YYYY-MM-DD")
+    }
+    if (this.status) {
+      data['page'] = 1;
+      data['status_id'] = this.status;
+
+    }
+    this.http.getCustomerLoans(data).subscribe((res: any) => {
+      if (res?.success) {
+        // console.log(res,"ress")
+        this.loanDataList = res?.data?.results
+        this.loan_total_count = res?.data?.total_count
+         this.api_call_loader['loanlistLoader'] = false
+        //  console.log(this.loan_total_count);
+         
+      } else {
+        this.message.error(res?.message)
+         this.api_call_loader['loanlistLoader'] = false
+      }
+    })
+  }
+
+  getTransactionByCustomer(tableFilter?){
+    this.api_call_loader['transactionlistLoader'] = true
+    let data = {};
+    data['customer_id'] = this._currCustomerId;
+
+    if (this.transactionSearchValue) {
+      this.transactionPage = 1;
+      data['page'] = this.transactionPage
+      data['keyword'] = this.transactionSearchValue
+    }
+
+    if (tableFilter) {
+      this.transactionPage = tableFilter?.pageIndex;
+      this.transactionPageLimit = tableFilter?.pageSize;
+      data['page'] = this.transactionPage
+      data['limit'] = this.transactionPageLimit
+    } else {
+      data['page'] = this.transactionPage
+      data['limit'] = this.transactionPageLimit
+    }
+    if (this.transactionDateValue?.length > 0) {
+      data['from_date'] = moment(this.transactionDateValue[0]).format("YYYY-MM-DD")
+      data['to_date'] = moment(this.transactionDateValue[1]).format("YYYY-MM-DD")
+    }
+    if (this.currPayStatus){
+      data['payment_status'] = this.currPayStatus
+    }
+    this.http.getCustomerTransactions(data).subscribe((res: any) => {
+      //  console.log(res,"new res");
+      
+      if (res?.success) {
+        // console.log(res,"tr data")
+         this.customerTransactionList = res?.data?.results;
+         this.customerTransactionList = this.customerTransactionList.map(item => {
+          return {...item, custName:`${item.customer_details.customer_first_name} ${item.customer_details.customer_last_name}`}
+         })
+
+         this.transaction_count = res?.data?.total_count
+          this.api_call_loader['transactionlistLoader'] = false
+      } else {
+        this.message.error(res?.message)
+        this.api_call_loader['transactionlistLoader'] = false
+      }
+    })
   }
 
 
+  transactionResetFilters() {
+    this.transactionSearchValue = null;
+    this.transactionDateValue = null;
+    this.getTransactionByCustomer();
+  }
+  loanDataReset(){
+    this.loanSearchValue = null;
+    this.loanDateValue = null;
+    this.status = null;
+    this.getLoanByCustomer();
+  }
+  collateralResetFilter(){
+    this.collateralSearchValue = null;
+    this.collateralDateValue = null;
+    this.colstatus = null;
+    this.getCollateralsList();
+  }
 }
