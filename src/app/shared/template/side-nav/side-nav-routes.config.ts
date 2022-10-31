@@ -91,24 +91,6 @@ export const ROUTES: SideNavInterface[] = [
         icon: 'file-text',
         submenu: [
             {
-                path: 'lms/loans',
-                permission: '',
-                title: 'Loans',
-                iconType: '',
-                icon: '',
-                iconTheme: '',
-                submenu: []
-            },
-            {
-                path: 'lms/repayments',
-                permission: '',
-                title: 'Repayments',
-                iconType: '',
-                icon: '',
-                iconTheme: '',
-                submenu: []
-            },
-            {
                 path: 'lms/authorization-policy',
                 permission: '',
                 title: 'Authorization Policy',
@@ -118,27 +100,9 @@ export const ROUTES: SideNavInterface[] = [
                 submenu: []
             },
             {
-                path: 'lms/disbursement',
+                path: 'lms/loans',
                 permission: '',
-                title: 'Disbursement',
-                iconType: '',
-                icon: '',
-                iconTheme: '',
-                submenu: []
-            },
-            {
-                path: 'lms/cash-collection',
-                permission: '',
-                title: 'Cash Collection',
-                iconType: '',
-                icon: '',
-                iconTheme: '',
-                submenu: []
-            },
-            {
-                path: 'lms/escrow-statement',
-                permission: '',
-                title: 'Escrow Statement',
+                title: 'Loans',
                 iconType: '',
                 icon: '',
                 iconTheme: '',
@@ -153,6 +117,35 @@ export const ROUTES: SideNavInterface[] = [
                 iconTheme: '',
                 submenu: []
             },
+            
+            {
+                path: 'lms/disbursement',
+                permission: '',
+                title: 'Disbursement',
+                iconType: '',
+                icon: '',
+                iconTheme: '',
+                submenu: []
+            },
+            {
+                path: 'lms/repayments',
+                permission: '',
+                title: 'Repayments',
+                iconType: '',
+                icon: '',
+                iconTheme: '',
+                submenu: []
+            },
+          
+            {
+                path: 'lms/cash-remittance',
+                permission: '',
+                title: 'Cash Collection',
+                iconType: '',
+                icon: '',
+                iconTheme: '',
+                submenu: []
+            },
             {
                 path: 'lms/lms-calculation',
                 permission: '',
@@ -162,6 +155,17 @@ export const ROUTES: SideNavInterface[] = [
                 iconTheme: '',
                 submenu: []
             },
+            {
+                path: 'lms/escrow-statement',
+                permission: '',
+                title: 'Escrow Statement',
+                iconType: '',
+                icon: '',
+                iconTheme: '',
+                submenu: []
+            },
+          
+           
         ]
     },
     {
