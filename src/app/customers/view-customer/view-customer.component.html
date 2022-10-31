@@ -625,7 +625,7 @@
                                     <th>Date & Time</th>
                                     <th>Amount</th>
                                     <th>Status</th>
-                                    <th>Action</th>
+                                    <!-- <th>Action</th> -->
                                 </tr>
                             </thead>
                             <tbody>
@@ -640,7 +640,7 @@
                                     <td>{{ data.created_at | date:'medium' }}</td>
                                     <td>{{data?.amount ? data?.amount:'-'}}</td>
                                     <td>{{ data.txn_status ? data.txn_status:'-' }}</td>
-                                    <td>
+                                    <!-- <td>
                                         <div>
                                             <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
                                                 [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
@@ -659,13 +659,10 @@
                                                         (click)="isModalOpen = true; isInActiveUser = true">
                                                         <span class="m-l-5">Inactive</span>
                                                     </li>
-                                                    <!-- <li nz-menu-item (click)="isModalOpen = true; isAuthorizeUser = true">
-                                        <span class="m-l-5">Authorize User</span>
-                                    </li> -->
                                                 </ul>
                                             </nz-dropdown-menu>
                                         </div>
-                                    </td>
+                                    </td> -->
                                 </tr>
                             </tbody>
                         </nz-table>
