@@ -52,7 +52,6 @@
                         <th>Date & Time</th>
                         <th>Amount Paid</th>
                         <th>Status</th>
-                        <th nzRight>Action</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -66,29 +65,11 @@
                             <p class="small">Contact no: {{data.customer_details?.customer_mobile}}</p>
                         </td>
                         <td>{{data?.txn_type ? data?.txn_type : '-'}}</td>
-                        <td>-</td>
+                        <td>{{data?.txn_name ? data?.txn_name : '-'}}</td>
                         <td>{{data?.txn_entry_type ? data?.txn_entry_type : '-'}}</td>
                         <td>{{data?.created_at ? (data?.created_at | date:'medium') : '-'}}</td>
                         <td>₹ {{data?.amount ? data?.amount : '-'}}</td> 
                         <td>{{data?.txn_status ? data?.txn_status : '-'}}</td>
-
-                        <td nzRight>
-                            <div>
-                                <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
-                                    [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
-                                    [nzDropdownMenu]="latestUploadDropDown">
-                                    <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                                </a>
-                                <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                    <ul nz-menu>
-                                        <li nz-menu-item [routerLink]="'view-transaction'"
-                                            [queryParams]="{id:data.pk}">
-                                            <span class="m-l-5">View</span>
-                                        </li>
-                                    </ul>
-                                </nz-dropdown-menu>
-                            </div>
-                        </td>
                     </tr>
                 </tbody>
             </nz-table>

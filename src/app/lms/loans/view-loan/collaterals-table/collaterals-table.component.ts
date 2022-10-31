@@ -48,13 +48,13 @@ export class CollateralsTableComponent implements OnInit {
   status: any;
   ngOnInit(): void {
     this.page = 1;
-
+ 
     this.globalPageSize = '30';
     this.getCollatralsList();
 
   }
 
-  @Input() loanId:any=81;
+  @Input() loanId:any;
   getCollatralsList(tableFilter?) {
     this.api_call_loader['listLoader'] = true
     let data = {}
@@ -78,6 +78,9 @@ export class CollateralsTableComponent implements OnInit {
     if (this.status) {
       data['status_id'] = this.status;
     }
+    if (this.loanId) {
+      data['loan_request_id'] = this.loanId;
+    }
     // if(this.distributorFilter){
     //   data['distributor_id']=this.distributorFilter;
     // }
@@ -86,7 +89,7 @@ export class CollateralsTableComponent implements OnInit {
     // }
 
     this.api_call_loader['listLoader'] = true;
-    this.http.viewLMSLoanCollaterals(data, this.loanId).subscribe((res: any) => {
+    this.http.viewLMSLoanCollaterals(data).subscribe((res: any) => {
       if (res?.success) {
         this.collatralsList = res?.data.results;
         this.total_count = res?.data.total_count;

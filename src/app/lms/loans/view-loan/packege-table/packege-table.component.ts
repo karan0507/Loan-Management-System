@@ -48,12 +48,12 @@ export class PackegeTableComponent implements OnInit {
     this.page = 1;
     this.globalPageSize = '30';
     
-    this.getCollatralsList();
+    this.getPackages();
 
   }
-
-  @Input() loanId:any=81;
-  getCollatralsList(tableFilter?) {
+ 
+  @Input() loanId:any;
+  getPackages(tableFilter?) {
     this.api_call_loader['listLoader'] = true
     let data = {}
     if (tableFilter) {
@@ -76,9 +76,13 @@ export class PackegeTableComponent implements OnInit {
     if (this.status) {
       data['status_id'] = this.status;
     }
+    if (this.loanId) {
+      data['loan_request_id'] = 503;
+      // data['loan_request_id'] = this.loanId;
+    }
 
     this.api_call_loader['listLoader'] = true;
-    this.http.viewLMSLoanPackages(data, this.loanId).subscribe((res: any) => {
+    this.http.viewLMSLoanPackages(data).subscribe((res: any) => {
       if (res?.success) {
         this.collatralsList = res?.data.results;
         this.total_count = res?.data.total_count;
@@ -95,7 +99,7 @@ export class PackegeTableComponent implements OnInit {
     this.dateFilterValues = null;
     this.status = null
     this.page = 1;
-    this.getCollatralsList();
+    this.getPackages();
   }
 
   //modal

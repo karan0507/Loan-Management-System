@@ -369,16 +369,16 @@ export class HttpService {
     return this.http.get(this.url + '')
   }
   public getLMSLoanMetrics(id): Observable<any> {
-    return this.http.get(this.url + 'loan/fetch-loan-dashboard-metrics/' + id)
+    return this.http.get(this.url + 'loan/fetch-loan-dashboard-metrics/?loan_request_id=' + id )
   }
   public viewLMSLoanTransaction(data): Observable<any> {
     return this.http.get(this.url + 'loan/fetch-loan-dashboard-transactions-list/', { params: data })
   }
-  public viewLMSLoanCollaterals(data, id): Observable<any> {
-    return this.http.get(this.url + 'loan/fetch-loan-dashboard-collaterals-list/' + id, { params: data })
+  public viewLMSLoanCollaterals(data): Observable<any> {
+    return this.http.get(this.url + 'loan/fetch-loan-dashboard-collaterals-list/', { params: data })
   }
-  public viewLMSLoanPackages(data, id): Observable<any> {
-    return this.http.get(this.url + 'loan/fetch-loan-dashboard-packages-list/' + id, { params: data })
+  public viewLMSLoanPackages(data): Observable<any> {
+    return this.http.get(this.url + 'loan/fetch-loan-dashboard-packages-list/', { params: data })
   }
   public changeLoanStatus(id, statusId): Observable<any> {
     return this.http.put(this.url + `loan/loan-admin-activate-deactivate/${id}?status_id=${statusId}`, {})

@@ -7,36 +7,36 @@
                 <nz-card [nzLoading]="this.cardLoader['dashboard']">
                     <div class="row">
                         <div class="col-md-3 d-flex flex-nowrap">
-                            <i nz-icon nzType="user" nzTheme="outline" class="me-2 font-size-20"></i>
-                            <h5 class=" text-decoration-underline">Rohit Thakur</h5>
+                            <h5 class="me-1">Loan ID - </h5>
+                            <p class="text-decoration-underline">{{loanDetails?.loan_unique_id? loanDetails?.loan_unique_id: 'Not Found'}}</p>
                         </div>
                         <div class="col-md-3 d-flex flex-nowrap">
-                            <i nz-icon nzType="file-text" nzTheme="outline" class="me-2 font-size-20"></i>
-                            <h5>Loan ID - <span class="text-gray">KV-00001</span></h5>
+                            <h5 class="me-1">Customer - </h5>
+                            <p>{{loanDetails?.customer? loanDetails?.customer:'Not Found'}}</p>
                         </div>
                         <div class="col-md-3 d-flex flex-nowrap">
-                            <i nz-icon nzType="file-text" nzTheme="outline" class="me-2 font-size-20"></i>
-                            <h5>Collateral Status - <span class="text-gray">with KVIX</span></h5>
+                            <h5 class="me-1">Loan Date - </h5>
+                            <p>{{loanDetails?.loan_date? (loanDetails?.loan_date | date: "mediumDate"): 'Not Found'}}</p>
                         </div>
                         <div class="col-md-3 d-flex flex-nowrap">
-                            <i nz-icon nzType="user" nzTheme="outline" class="me-2 font-size-20"></i>
-                            <h5>Distributor - <span class="text-decoration-underline">Tanishq</span></h5>
+                            <h5 class="me-1">Distributor - </h5>
+                            <p class="text-decoration-underline">{{loanDetails?.distributor_firm? loanDetails?.distributor_firm:'Not Found'}}</p>
                         </div>
                         <div class="col-md-3 d-flex flex-nowrap">
-                            <i nz-icon nzType="user" nzTheme="outline" class="me-2 font-size-20"></i>
-                            <h5>Distributor - <span class="text-decoration-underline">Tanishq</span></h5>
+                            <h5 class="me-1">Disbursed Date - </h5>
+                            <p>{{loanDetails?.loan_disbursed_date? (loanDetails?.loan_disbursed_date | date: "mediumDate") :'Not Found'}}</p>
+                        </div> 
+                        <div class="col-md-3 d-flex flex-nowrap">
+                            <h5 class="me-1">Due Date - </h5>
+                            <p>{{loanDetails?.loan_due_date? (loanDetails?.loan_due_date | date: "mediumDate"): 'Not Found'}}</p>                        
                         </div>
                         <div class="col-md-3 d-flex flex-nowrap">
-                            <i nz-icon nzType="user" nzTheme="outline" class="me-2 font-size-20"></i>
-                            <h5>Distributor - <span class="text-decoration-underline">Tanishq</span></h5>
+                            <h5 class="me-1">Collateral Status - </h5>
+                            <p>{{loanDetails?.collateral_status? loanDetails?.collateral_status: 'Not Found'}}</p>
                         </div>
                         <div class="col-md-3 d-flex flex-nowrap">
-                            <i nz-icon nzType="user" nzTheme="outline" class="me-2 font-size-20"></i>
-                            <h5>Distributor - <span class="text-decoration-underline">Tanishq</span></h5>
-                        </div>
-                        <div class="col-md-3 d-flex flex-nowrap">
-                            <i nz-icon nzType="user" nzTheme="outline" class="me-2 font-size-20"></i>
-                            <h5>Distributor - <span class="text-decoration-underline">Tanishq</span></h5>
+                            <h5 class="me-1">Last Repayment Date - </h5>
+                            <p>{{loanDetails?.loan_repayment_date? (loanDetails?.loan_repayment_date | date: "mediumDate"):'Not Found'}}</p>
                         </div>
                     </div>
                 </nz-card>
@@ -167,7 +167,7 @@
 
 
             <!-- Transactions Section -->
-            <section *ngIf="tab?.name == 'Customers' || tab?.name == 'Dashboard'">
+            <section *ngIf="tab?.name == 'Transactions' || tab?.name == 'Dashboard'">
                 <nz-page-header class="w-100 header_bg_dark" [nzTitle]="custDetails">
                     <ng-template #custDetails>
                         <div class="d-flex justify-content-between px-3">
@@ -178,7 +178,7 @@
                         </div>
                     </ng-template>
                 </nz-page-header>
-               <app-transaction-table></app-transaction-table>
+               <app-transaction-table [loanId]="loanId"></app-transaction-table>
             </section>
 
             <!-- Collaterals Section -->
@@ -193,7 +193,7 @@
                         </div>
                     </ng-template>
                 </nz-page-header>
-              <app-collaterals-table></app-collaterals-table>
+              <app-collaterals-table [loanId]="loanId"></app-collaterals-table>
 
             </section>
 
@@ -209,19 +209,19 @@
                         </div>
                     </ng-template>
                 </nz-page-header>
-                <app-packege-table></app-packege-table>
+                <app-packege-table [loanId]="loanId"></app-packege-table>
             </section>
 
         </nz-tab>
     </nz-tabset>
     <ng-template #extraTemplate>
-        <div class="d-flex py-2 align-items-center">
-            <label class="font-size-14 align-self-center text-muted mr-5 me-3"> Status - 
-                <span class="text-dark mr-3">{{loanDetails?.loan_status? loanDetails?.loan_status:'Not Found'}}</span>
-                <img *ngIf="loanDetails?.loan_status=='Approved'; else elseStatus" src="../../../../assets/images/icons/Vectoractive.svg">
-                <ng-template #elseStatus>
-                    <span  nz-icon nzType="close-circle" class="text-danger" nzTheme="outline"></span>
-                </ng-template></label>
+        <div class="d-flex py-2 d-flex justify-content-end align-items-center">
+            <label class="d-flex justify-content-end font-size-14 align-self-center text-muted mr-3 mb-3 mb-md-0 "> Status:
+                <span class="text-dark mx-3">{{loanDetails?.loan_status? loanDetails?.loan_status:'Not Found'}}</span>
+                <span nz-icon *ngIf="loanDetails?.loan_status == 'Approved'" nzType="check-circle" class="align-self-center text-success" nzTheme="outline"></span>
+                <span nz-icon *ngIf="loanDetails?.loan_status == 'Rejected'"  nzType="close-circle" class="align-self-center text-danger" nzTheme="outline"></span>
+                <span nz-icon *ngIf="loanDetails?.loan_status == 'Pending'" nzType="exclamation-circle"  class="align-self-center text-warning" nzTheme="outline"></span>
+            </label>
                 <button [nzTrigger]="'click'" class="text-muted" [nzClickHide]="false" nz-button nz-dropdown
                     [nzDropdownMenu]="editMenu">
                     Select Actions
