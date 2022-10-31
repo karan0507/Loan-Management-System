@@ -443,12 +443,12 @@ export class ViewCustomerComponent implements OnInit {
     this.loanSearchValue = null;
     this.loanDateValue = null;
     this.status = null;
-    this.colstatus = null;
-    this.getTransactionByCustomer();
+    this.getLoanByCustomer();
   }
   collateralResetFilter(){
     this.collateralSearchValue = null;
     this.collateralDateValue = null;
+    this.colstatus = null;
     this.getCollateralsList();
   }
 }
