@@ -608,14 +608,18 @@
                                 </ng-template>
                                 <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                                 <td> <a routerLink="/customer/view-customer" [queryParams]="{id:data.id}">
-                                        {{ data?.customer_details?.first_name ? data?.customer_details?.first_name : '-' }} </a>
+                                        {{ data?.customer_details?.first_name ? data?.customer_details?.first_name : '-'
+                                        }} </a>
                                 </td>
-                                <td>{{ data?.customer_details?.customer_code ? data?.customer_details?.customer_code : '-' }}</td>
+                                <td>{{ data?.customer_details?.customer_code ? data?.customer_details?.customer_code :
+                                    '-' }}</td>
                                 <td>{{ data.number_of_loans ? data.number_of_loans : '-' }}</td>
                                 <td>{{ data.total_disbursed_amount ? data.total_disbursed_amount : '-' }}</td>
                                 <td>{{ data.outstanding_amount ? data?.outstanding_amount : '-' }}</td>
-                                <td>{{ data.customer_details?.created_at  ?  (data.customer_details?.created_at | date:'medium')  : '-'}}</td>
-                                <td>{{data?.customer_details?.stakeholder_status ? data?.customer_details?.stakeholder_status : '-'}}</td>
+                                <td>{{ data.customer_details?.created_at ? (data.customer_details?.created_at |
+                                    date:'medium') : '-'}}</td>
+                                <td>{{data?.customer_details?.stakeholder_status ?
+                                    data?.customer_details?.stakeholder_status : '-'}}</td>
                                 <!-- <td>
                                     <div>
                                         <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
@@ -780,16 +784,18 @@
                             </nz-select>
                         </div>
                     </div>
-<!-- 
+                    <!-- 
                     #rowSelectionTable [nzData]="customersDataset" [nzTotal]="total_count" [nzFrontPagination]="false"
             [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
             (nzCurrentPageDataChange)="onCurrentPageDataChange($event)"
             (nzQueryParams)="customersDataset[0] ? getCustomersData($event) : null" [nzShowTotal]="botTotalCount"
             [nzLoading]="api_call_loader['listLoader']" [nzScroll]="{ x: '1500px', y: '50vh' }" -->
-                    <nz-table #basicTable [nzFrontPagination]="false" [nzData]="collateralDataList" [nzTotal]="col_total_count"
-                    [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
-                    (nzQueryParams)="customersDataset[0] ? getCustomersData($event) : null" [nzShowTotal]="botTotalCount"
-            [nzLoading]="cardLoader['colList']" [nzScroll]="{ x: '1500px', y: '50vh' }">
+                    <nz-table #basicTable [nzFrontPagination]="false" [nzData]="collateralDataList"
+                        [nzTotal]="col_total_count" [nzFrontPagination]="false" [nzShowSizeChanger]="true"
+                        [nzPageIndex]="page" [nzPageSize]="globalPageSize"
+                        (nzQueryParams)="collateralDataList[0] ? getDistributorCollateralsList($event) : null"
+                        [nzShowTotal]="botTotalCount" [nzLoading]="cardLoader['colList']"
+                        [nzScroll]="{ x: '1500px', y: '50vh' }">
                         <thead>
                             <tr>
                                 <th nzWidth="5rem">Sr no.</th>
@@ -810,9 +816,11 @@
                                     <td>{{i+1}}</td>
                                 </ng-template>
                                 <!-- <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                                <td><a href=""> {{data?.collateral_details ? data?.collateral_details?.first_name : ''}}</a></td>
+                                <td><a href=""> {{data?.collateral_details ? data?.collateral_details?.first_name :
+                                        ''}}</a></td>
                                 <!-- {{ data.name ? data.name : '-' }} -->
-                                <td>{{ data?.collateral_details?.collateral_unique_id ? data?.collateral_details?.collateral_unique_id : '-' }}</td>
+                                <td>{{ data?.collateral_details?.collateral_unique_id ?
+                                    data?.collateral_details?.collateral_unique_id : '-' }}</td>
                                 <td>{{ data.gold_number_of_pieces ? data.gold_number_of_pieces : '-' }}</td>
                                 <td>{{ data.gold_weight_in_grams ? data.gold_weight_in_grams : '-' }}</td>
                                 <td>{{ data.serial_number ? data.serial_number : '-' }}</td>
@@ -883,17 +891,14 @@
                             </nz-select>
                         </div>
                     </div>
-                    <nz-table #basicTable [nzFrontPagination]="false" [nzData]="barcodeList">
+                    <nz-table #basicTable [nzFrontPagination]="false" [nzData]="barcodeList"  [nzScroll]="{ x: '1500px', y: '50vh' }">
                         <thead>
                             <tr>
                                 <th nzWidth="5rem">Sr no.</th>
-                                <th>Name</th>
                                 <th>UID</th>
-                                <th>No. Pieces </th>
-                                <th>Net weight</th>
                                 <th>Serial number</th>
-                                <th>Collateral Status</th>
-                                <th>Status</th>
+                                <th>Created At</th>
+                                <th>Created By</th>
                                 <!-- <th>Action</th> -->
                             </tr>
                         </thead>
@@ -903,15 +908,12 @@
                                 <ng-template #collateralSrno>
                                     <td>{{i+1}}</td>
                                 </ng-template>
-                                <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                                <td><a href=""> </a></td>
-                                {{ data.name ? data.name : '-' }}
-                                <td>{{ data.uid ? data.uid : '-' }}</td>
-                                <td>{{ data.no_of_pieces }}</td>
-                                <td>{{ data.net_weight }}</td>
-                                <td>{{ data.serial_no }}</td>
-                                <td>{{data?.colat_status}}</td>
-                                <td>{{ data.status }}</td>
+                                <!-- <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
+                                <!-- <td><a href=""> </a></td> -->
+                                <td>{{ data.loan_unique_id ? data.loan_unique_id : '-' }}</td>
+                                <td>{{ data.serial_number ? data?.serial_number : '--' }}</td>
+                                <td>{{data?.created_at ? (data?.created_at | date:'medium') : '--'}}</td>
+                                <td>{{ data.created_by ? data?.created_by : '--' }}</td>
                                 <!-- <td>
                                     <div>
                                         <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
@@ -1061,6 +1063,7 @@
             (click)="global.exportMasterSectionModuleImg(_curragreementData?.agreement, 'Dist_Agreement', 'jpg')">
             <i nz-icon nzType="download" [diasbled]="!_curragreementData ? true : false" nzTheme="outline"
                 class="mr-2"></i> Download</button>
-        <button *ngIf="isUpdateStatus"  nz-button nzType="primary" class=" text-white border-0" [nzLoading]="cardLoader['btnLoader']" (click)="updateDistributorStatus()">Update</button>
+        <button *ngIf="isUpdateStatus" nz-button nzType="primary" class=" text-white border-0"
+            [nzLoading]="cardLoader['btnLoader']" (click)="updateDistributorStatus()">Update</button>
     </ng-template>
 </section>
