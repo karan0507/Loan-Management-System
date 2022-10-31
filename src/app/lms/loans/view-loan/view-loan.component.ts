@@ -194,7 +194,7 @@ export class ViewLoanComponent implements OnInit {
       } else {
         this.message.error(res?.message);
       }
-    })
+    }, err=>  this.message.error(err?.message))
   }
 
   // Customer Data

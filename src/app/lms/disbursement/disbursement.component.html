@@ -65,6 +65,7 @@
                         <th>Disbursed At</th>
                         <th>Added By</th>
                         <th>Status</th>
+                        <th>Transaction Status</th>
                         <th>Approved At/By</th>
                         <th nzWidth="5rem" nzRight>Action</th>
                     </tr>
@@ -86,6 +87,7 @@
                         <td>{{item.disbursed_at? (item.disbursed_at | date: 'medium'):'-'}}</td>
                         <td>{{item.action_by?.first_name? item.action_by?.first_name:'-'}}</td>
                         <td>{{item.stakeholder_status?.name? item.stakeholder_status?.name:'-'}}</td>
+                        <td>{{item.stakeholder_status?.name? item.stakeholder_status?.name:'-'}}</td>
                         <td>{{item.action_at? (item.action_at | date: 'medium'):'-'}} {{item.action_by?.first_name? '/' +  item.action_by?.first_name:'-'}}</td>
                         <td nzRight>
                             <div>
@@ -96,11 +98,14 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, false)">
+                                        <li *ngIf="!status=='1'" nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, false)">
                                             <span class="m-l-5" >Approve</span>
                                         </li>
-                                        <li nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, true)">
+                                        <li *ngIf="!status=='2'" nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, true)">
                                             <span class="m-l-5">Reject</span>
+                                        </li>
+                                        <li *ngIf="status=='2'" nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, true)">
+                                            <span class="m-l-5">Re-Initiation</span>
                                         </li>
                                     </ul>
                                 </nz-dropdown-menu>

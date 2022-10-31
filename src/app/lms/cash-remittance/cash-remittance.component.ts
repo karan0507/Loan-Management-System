@@ -119,58 +119,21 @@ constructor(private formBuilder: FormBuilder,private http: HttpService, private 
   }
 
 //////MODAl-approve///
-buttonName : string ;
-titleName : string;
-approveModal:boolean=false;
-rejectModal:boolean=false;
+
 loansModal:boolean=false;
 remarksModal:boolean = false;
 // remarks="lorem ipsum dollar emit tret hloren hio lorem "
 loanData =[];
 handleCancel(){
-  if(this.tabId==0){
-  this.remittanceApproveForm.reset();
-  } else if(this.tabId==1){
-  this.remittanceRejectForm.reset();
-  }
-  this.approveModal=false;
-  this.rejectModal=false;
+ 
   this.loansModal=false;
   this.remarksModal=false;
 }
 remittanceApproveForm : FormGroup; 
 remittanceRejectForm : FormGroup;
 remarksViewForm : FormGroup;
-modalId : any;
-totalAmount : any;
-tabId:any;
-count:any;
-openModal(amount,id,ct){
-  // console.log(amount);
-  this.tabId=0;
-  this.approveModal=true;
-  this.totalAmount=amount;
-  this.modalId=id;
-  this.count=ct;
-  this.titleName="Approve Cash Remittance";
-  this.buttonName="Approve";
-  
-  this.remittanceApproveForm = this.formBuilder.group({
-    // amount: [null, [Validators.required, Validators.pattern("^[0-9.]*$"), Validators.max(this.eligibleLoanAmount)]],
-    remarks: [null, [Validators.required]],
-  })
-}
-openRejectModal(id){
-  this.tabId=1;
-  this.approveModal=true;
-  this.modalId=id;
-  this.titleName = "Reject Cash Remittance";
-  this.buttonName="Reject";
-  
-  this.remittanceRejectForm=this.formBuilder.group({
-    remarks: [null,[Validators.required]],
-  })
-}
+
+
 remarks="";
 openRemarksModel(rem){
   // console.log(remarks);
@@ -186,50 +149,7 @@ openLoansModal(data){
   this.loansModal=true;
   this.loanData=data;
 }
-handleOk(){
-  this.api_loader['buttonLoader']=true;
-  if(this.tabId==0){
-  let formData = new FormData();
-  formData.append("remittance_pk",this.modalId);
-  formData.append("remarks",this.remittanceApproveForm.get("remarks").value);
-  this.http.cashRemittanceApprove(formData).subscribe((res:any)=>{
-      if(res?.success){
-        this.message.success(res?.message);
-        this.remittanceApproveForm.reset();
-        this.api_loader['buttonLoader']=false;
-        this.approveModal=false;
-        this.tabId=-1;
-        this.getCashRemittanceList();
-      }else{
-       this.message.error(res?.message);
-       this.api_loader['buttonLoader']=false;
-       this.remittanceApproveForm.reset();
-       this.approveModal=false;
-       this.tabId=-1;
-      }
-  })
-} else if(this.tabId==1){
-  let formData = new FormData();
-  formData.append("remittance_pk",this.modalId);
-  formData.append("remarks",this.remittanceRejectForm.get("remarks").value);
-  this.http.cashRemittanceReject(formData).subscribe((res:any)=>{
-      if(res?.success){
-        this.message.success(res?.message);
-        this.remittanceRejectForm.reset();
-        this.api_loader['buttonLoader']=false;
-        this.approveModal=false;
-        this.getCashRemittanceList();
-        this.tabId=-1;
-      } else{
-       this.message.error(res?.message);
-       this.remittanceRejectForm.reset();
-       this.api_loader['buttonLoader']=false;
-       this.approveModal=false;
-       this.tabId=-1;
-      }
-  })
-}
-}
+
 
 distributors:any[];
 getDistributors(){

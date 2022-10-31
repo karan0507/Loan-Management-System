@@ -73,7 +73,7 @@ const routes: Routes = [
         }
       },
       {
-        path: 'cash-remittance',
+        path: 'cash-collection',
         component: CashRemittanceComponent,
         data: {
           title: 'Cash Collection',
@@ -192,18 +192,18 @@ const routes: Routes = [
       },
 
       {
-        path: 'cash-remittance',
+        path: 'cash-collection',
         data: {
           title: 'Cash Collection',
           parent: 'LMS',
-          custom_url: 'lms/cash-remittance'
+          custom_url: 'lms/cash-collections'
         },
         children: [
           {
-            path: 'view-cash-remittance',
+            path: 'view-cash-collection',
             component: ViewCashRemittanceComponent,
             data: {
-              title: 'View Cash Remittance',
+              title: 'View Cash Collection',
               parent: 'LMS',
               globalCommonData:{
                 hideBranchFilter : false,
