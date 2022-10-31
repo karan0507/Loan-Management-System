@@ -5,6 +5,7 @@ import { NzMessageService } from 'ng-zorro-antd/message';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { ThemeConstantService } from 'src/app/shared/services/theme-constant.service';
+import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-view-customer',
@@ -41,7 +42,7 @@ export class ViewCustomerComponent implements OnInit {
 
 
   constructor(private router: Router, public colorConfig: ThemeConstantService, public global: GlobalServicesService,
-    public http: HttpService, private message: NzMessageService, private acroute: ActivatedRoute) {
+    public http: HttpService, private message: NzMessageService, private acroute: ActivatedRoute,public sanitize: DomSanitizer) {
 
   }
   // Chart Data Sets For Dummy 
@@ -215,7 +216,9 @@ export class ViewCustomerComponent implements OnInit {
   handleCancel() {
     this.isDeleteUser = false;
     this.isModalOpen = false;
-    this.isInActiveUser = false
+    this.isInActiveUser = false;
+    this.isVisible=false;
+    this.blankValue="";
   }
 
   onBack() {
@@ -450,5 +453,35 @@ export class ViewCustomerComponent implements OnInit {
     this.collateralDateValue = null;
     this.colstatus = null;
     this.getCollateralsList();
+  }
+  isVisible:boolean=false;
+  kycdocumentsData:any;
+  blankValue:string="";
+  singleFile:any;
+  frontFile:any;
+  backFile:any;
+  kycTitle:any;
+  currentDocumentType=1;
+  kycStatus:boolean=false;
+  remarks;
+  openKycPhotos(item?){
+    this.kycdocumentsData=item;
+    this.kycTitle=item?.document_master_name;
+  if(item.document_file || (item?.document_file_front && item?.document_file_back)){
+    this.kycStatus=item?.require_front_back;
+    this.isVisible=true;
+    if(item.document_file){
+    this.singleFile=this.sanitize.bypassSecurityTrustResourceUrl(item.document_file);
+    }
+    if(item?.document_file_front && item?.document_file_back){
+    this.frontFile=this.sanitize.bypassSecurityTrustResourceUrl(item.document_file_front);
+    this.backFile=this.sanitize.bypassSecurityTrustResourceUrl(item.document_file_back);
+    }
+    this.remarks=item.remarks;
+
+  } else{
+    this.blankValue="no Data"
+    this.isVisible=true;
+  }
   }
 }
