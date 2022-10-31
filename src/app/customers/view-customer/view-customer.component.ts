@@ -31,6 +31,7 @@ export class ViewCustomerComponent implements OnInit {
   addressDetails:any =[];
   total_eligible:any;
   currPayStatus: any = null;
+  kycdetail:any;
   applicationStatusList: any = [{}]
   documentData: any = [
     // { id: 1, name: 'Aadhar Card', status: 'pending', label: 'Aadhar No.', value: '****7067' },
@@ -68,7 +69,8 @@ export class ViewCustomerComponent implements OnInit {
     pointBackgroundColor: [this.gray]
   }];
   customersChartLabels: string[] = ['Disbursed Amount', 'Interest', 'Penalty', 'Fees'];
-  customersChartData: any = [];
+
+  customersChartData: any = [10,10,10,10];
   customersChartColors: Array<any> = [{
     backgroundColor: [this.red, this.yellow, this.skyblue, this.purple],
     pointBackgroundColor: [this.red, this.yellow, this.skyblue, this.purple,]
@@ -330,6 +332,7 @@ export class ViewCustomerComponent implements OnInit {
         this.AdminDetails = res?.data;
         this.addressDetails = res?.data?.customer_details?.address_mapping;
         this.documentData = res?.data?.customer_details?.kycdocument;
+        this.kycdetail = res?.data.customer_details?.kycdetail
         this.total_eligible = res?.data?.matrics;
         // this.distributers = res?.data?.matrics?.distributors
         this.dashboardCardData = this.dashboardCardData.map(item => {
@@ -341,12 +344,24 @@ export class ViewCustomerComponent implements OnInit {
            return {...item, value : this.total_eligible.distributors}
           }
         })  
+        this.customersChartData = [this.total_eligible.total_disbused_loan, this.total_eligible.total_interest_loan , 
+        this.total_eligible.total_delayed , this.total_eligible.total_fees_loan ];
 
-         this.customersChartData = [this.total_eligible.total_disbused_loan, this.total_eligible.total_interest_loan , 
-                                    this.total_eligible.total_delayed , this.total_eligible.total_fees_loan ];
+
 
       } else {
         this.message.error(res?.message)
+        this.dashboardCardData = this.dashboardCardData.map(item => {
+          if(item.name == "Total Active Loans"){
+           return{...item, value : 0}
+          }else if(item.name == "Total Collaterals"){
+           return {...item, value : 0}
+          }else if(item.name == "Total Distributors"){
+           return {...item, value : 0}
+          }
+        })  
+        this.customersChartData = [0,0,0,0]
+
       }
     })
   }
