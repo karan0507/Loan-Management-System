@@ -17,7 +17,8 @@ export class ViewCustomerComponent implements OnInit {
     'loan_list': false,
     'dist_list': false
   }
-  statusList: any = []
+  statusList: any = [];
+  distributorList : any = []
   currStatus: any;
   selectedIndex = 0;
   status:any;

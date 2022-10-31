@@ -88,10 +88,10 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
       branchId: [null, [Validators.required]],
       lenders_assigned : [null,[Validators.required]],
       bankacc_array: this.fb.array([]),
-      daily_credit_limit: [null],
-      max_appr_limit: [null],
-      no_disbursement: [null],
-      overall_credit: [null],
+      daily_credit_limit: [null, [Validators.required]],
+      max_appr_limit: [null, [Validators.required]],
+      no_disbursement: [null, [Validators.required]],
+      overall_credit: [null, [Validators.required]],
       // switch: [false, [Validators.required]]
     })
   }
@@ -167,7 +167,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     data.append('firm_license_number', this.distributorForm.get('license').value);
     // data.append('license_copy', this._currentFileName);
     data.append('distributor_firm_branch', JSON.stringify([this.distributorForm.get('branchId').value]));
-    data.append('lenders_assigned', JSON.stringify([15]));
+    data.append('lenders_assigned', JSON.stringify(this.distributorForm.get('lenders_assigned').value));
 
     data.append('add_bank_account', JSON.stringify(this.distributorForm.get('bankacc_array').value))
 

@@ -6,6 +6,7 @@ import { NzUploadFile } from 'ng-zorro-antd/upload';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { ThemeConstantService } from 'src/app/shared/services/theme-constant.service';
+import { th } from 'date-fns/locale';
 
 @Component({
     selector: 'app-view-distributor',
@@ -15,7 +16,11 @@ import { ThemeConstantService } from 'src/app/shared/services/theme-constant.ser
 export class ViewDistributorComponent implements OnInit {
     currStatus: any;
     selectedIndex = 0;
-    cardLoader = { 'dashboard': false, }
+    cardLoader = {
+        'dashboard': false,
+        'btnLoader': false,
+        'colList':false
+    }
     //Stacked Area Chart
     themeColors = this.colorConfig.get().colors;
 
@@ -122,40 +127,20 @@ export class ViewDistributorComponent implements OnInit {
     custSearchValue: any
     custDateValue: any
     custFilterValue: any
-    customerDataList: any = [
-        {
-            "name": "Vansh Mehta",
-            "uid": "C-00001",
-            "loans": "3",
-            "total_disb_amt": "3,00,000",
-            "outstanding_amt": "3,00,000",
-            "regd_on": "Mar 20, 2022 6:05 PM",
-            "autherization_status": "Authorized",
-            "status": "Active",
-        },
-    ]
+    customerDataList: any = []
 
     // Loan Data Vars
     loanSearchValue: any
     loanDateValue: any
     loanFilterValue: any
-    loanDataList: any = [
-        {
-            "name": "Vansh Mehta",
-            "uid": "C-00001",
-            "loans": "3",
-            "total_disb_amt": "3,00,000",
-            "outstanding_amt": "3,00,000",
-            "regd_on": "Mar 20, 2022 6:05 PM",
-            "tenor_month": "6",
-            "autherization_status": "Authorized",
-            "status": "Active",
-        },
-    ]
+    loanDataList: any = []
 
 
 
     // Collateral Data Vars
+    colPage:any = 1;
+    colLimit : any ='30';
+    col_total_count : any
     collateralSearchValue: any
     collateralDateValue: any
     collateralFilterValue: any
@@ -171,7 +156,7 @@ export class ViewDistributorComponent implements OnInit {
         }
     ]
 
-
+    barcodeList: any = []
     viewDistTabs = [
         { id: 1, name: 'Dashboard' },
         { id: 2, name: 'Firm Details' },
@@ -203,7 +188,7 @@ export class ViewDistributorComponent implements OnInit {
     ]
 
 
-    distributorFirmDetails:any;
+    distributorFirmDetails: any;
 
     paymentOpt: any = 'today'
     _currDistributorId: any
@@ -212,12 +197,13 @@ export class ViewDistributorComponent implements OnInit {
     isModalOpen: boolean = false
     isDeleteUser: boolean = false
     isInActiveUser: boolean = false
+    isUpdateStatus: boolean = false;
 
     isAgreementView: boolean = false
     isAgreementUpload: boolean = false
     _curragreementData: any;
     noDataMessage: any
-
+    remarks: any
     // File Upload:
     fileList: NzUploadFile[] = [];
     currDistributorDetails: any;
@@ -252,6 +238,8 @@ export class ViewDistributorComponent implements OnInit {
         this.isInActiveUser = false
         this.isAgreementUpload = false;
         this.isAgreementView = false;
+        this.isUpdateStatus = false;
+        this.remarks = null
         this._curragreementData = null;
     }
 
@@ -279,12 +267,17 @@ export class ViewDistributorComponent implements OnInit {
         this.multipleApiCall()
     }
 
-    updateDistributorStatus(event) {
-        let data = { 'status_id': event }
-        this.http.activeInActiveDistributor(this._currDistributorId, event).subscribe((res: any) => {
+    updateDistributorStatus() {
+       this.cardLoader['btnLoader'] = true;
+        let data = { 'status_id': this.currStatus }
+        data['remarks'] = this.remarks ? this.remarks : ''
+        this.http.activeInActiveDistributor(this._currDistributorId, data).subscribe((res: any) => {
             if (res?.success) {
-                this.message.success(res?.message)
+                this.message.success(res?.message);
+                this.cardLoader['btnLoader'] = false;
+                this.handleCancel();
             } else {
+                this.cardLoader['btnLoader'] = false;
                 this.message.error(res?.message)
             }
         })
@@ -292,11 +285,11 @@ export class ViewDistributorComponent implements OnInit {
 
     multipleApiCall() {
         if (this.selectedIndex == 0) {
-            this.getDistributorDashboardMetrics()
+            // this.getDistributorDashboardMetrics()
             // this.getDistributorDashboardDetails()
             this.getDistributorAuthorizedUsersList()
             this.getDistributorCustomerList()
-            this.getDistributorLoansList()
+            // this.getDistributorLoansList()
             this.getDistributorCollateralsList()
             this.getDistributorBarcodesList()
         }
@@ -364,8 +357,7 @@ export class ViewDistributorComponent implements OnInit {
     getDistributorCustomerList() {
         this.http.getDistributorCustomerList(this._currDistributorId).subscribe((res: any) => {
             if (res?.success) {
-                // console.log(res);
-
+                this.customerDataList = res?.data?.results
             }
         })
     }
@@ -374,15 +366,31 @@ export class ViewDistributorComponent implements OnInit {
         this.http.getDistributorLoansList(this._currDistributorId).subscribe((res: any) => {
             if (res?.success) {
                 // console.log(res);
+                this.loanDataList = res?.data?.results
 
             }
         })
     }
 
-    getDistributorCollateralsList() {
+    getDistributorCollateralsList(tableFilter?) {
+        let data={};
+        if (this.collateralSearchValue) {
+            this.colPage = 1;
+            data['page'] = this.colPage
+            data['keyword'] = this.collateralSearchValue
+          }
+          if (tableFilter) {
+            this.colPage = tableFilter?.pageIndex;
+            this.colLimit = tableFilter?.pageSize;
+            data['page'] = this.colPage
+            data['limit'] = this.colLimit
+          } else {
+            data['page'] = this.colPage
+            data['limit'] = this.colLimit
+          }
         this.http.getDistributorCollateralsList(this._currDistributorId).subscribe((res: any) => {
             if (res?.success) {
-                // console.log(res);
+                this.collateralDataList = res?.data?.results
 
             }
         })
@@ -391,6 +399,7 @@ export class ViewDistributorComponent implements OnInit {
     getDistributorBarcodesList() {
         this.http.getDistributorBarcodesList(this._currDistributorId).subscribe((res: any) => {
             if (res?.success) {
+                this.barcodeList = res?.data?.results
                 // console.log(res);
 
             }

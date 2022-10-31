@@ -64,8 +64,16 @@
 
 <nz-card>
     <!-- [nzTabBarExtraContent]="extraTemplate" -->
-    <nz-tabset  [nzTabPosition]="'top'" [(nzSelectedIndex)]="selectedIndex"
-        (nzSelectChange)="onTabChange($event)">
+    <nz-tabset [nzTabPosition]="'top'" [(nzSelectedIndex)]="selectedIndex" (nzSelectChange)="onTabChange($event)"
+        [nzTabBarExtraContent]="extraTemplate">
+        <ng-template #extraTemplate>
+            <nz-select class="mb-2 mr-2" style="min-width: 10rem;" [(ngModel)]="currDistributor" nzAllowClear
+                (ngModelChange)="multipleAPICall()" (nzFocus)="getDistributorList()" nzPlaceHolder="Filter By Distributor">
+                <nz-option *ngFor="let item of distributorList" [nzValue]="item?.id" [nzLabel]="item?.firm_name">
+                </nz-option>
+            </nz-select>
+        </ng-template>
+
         <nz-tab class="text-gray" *ngFor="let tab of viewDistTabs" [nzTitle]="tab?.name" [nzForceRender]="'true'">
 
             <section *ngIf="selectedIndex == 0">
@@ -510,7 +518,8 @@
                             <tbody>
                                 <tr *ngFor="let data of collateralDataList; index as i">
                                     <td *ngIf="collateralPage == 1">{{i+1}}</td>
-                                    <td *ngIf="collateralPage > 1">{{( (collateralPage-1) * collateralPageLimit) + (i+1)}}</td>
+                                    <td *ngIf="collateralPage > 1">{{( (collateralPage-1) * collateralPageLimit) +
+                                        (i+1)}}</td>
                                     <td> {{ data?.customer ? data.customer : '-' }}</td>
                                     <td>{{ data?.collateral_unique_id ? data?.collateral_unique_id : '-' }}</td>
                                     <td>{{ data?.gold_number_of_pieces ? data?.gold_number_of_pieces: '-' }}</td>
@@ -626,9 +635,11 @@
                             <tbody>
                                 <tr *ngFor="let data of customerTransactionList; index as i">
                                     <td *ngIf="transactionPage == 1">{{i+1}}</td>
-                                    <td *ngIf="transactionPage > 1">{{( (transactionPage-1) * transactionPageLimit) + (i+1)}}</td>
+                                    <td *ngIf="transactionPage > 1">{{( (transactionPage-1) * transactionPageLimit) +
+                                        (i+1)}}</td>
                                     <td nzWidth="7rem">{{ data?.custName ? data?.custName : '-' }} <br>
-                                        Mob.no:{{data.customer_details.customer_mobile ? data.customer_details.customer_mobile:'-'}}</td>
+                                        Mob.no:{{data.customer_details.customer_mobile ?
+                                        data.customer_details.customer_mobile:'-'}}</td>
                                     <td>{{ data?.txn_type ? data?.txn_type : '-' }}</td>
                                     <td>{{ data?.txn_name ? data?.txn_name : '-' }}</td>
                                     <td>{{ data?.mode_of_payment ? data?.mode_of_payment:'-'}}</td>
