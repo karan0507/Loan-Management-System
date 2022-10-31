@@ -186,13 +186,13 @@
                             </div>
                             <!-- {{total_eligible.total_eligible | json}} -->
                             <label
-                                class="font-weight-semibold font-size-21 my-3"><span>₹</span>{{total_eligible.total_utilized}}
+                                class="font-weight-semibold font-size-21 my-3"><span>₹</span>{{total_eligible?.total_utilized}}
                             </label> / <label
-                                class="font-weight-semibold text-muted font-size-16 my-3 ml-1"><span>₹</span>{{total_eligible.total_eligible}}
+                                class="font-weight-semibold text-muted font-size-16 my-3 ml-1"><span>₹</span>{{total_eligible?.total_eligible}}
                             </label>
                             <div class="w-100">
                                 <nz-progress nzStrokeLinecap="square" class="text-danger"
-                                    [nzPercent]="total_eligible.total_eligible / total_eligible.total_utilized">
+                                    [nzPercent]="total_eligible?.total_eligible / total_eligible?.total_utilized">
                                 </nz-progress>
                             </div>
                         </nz-card>
@@ -291,7 +291,12 @@
                                     </h6>
                                     <span class="font-size-12 mx-3 text-muted">{{item?.document_status ?
                                         item?.document_status:'-'}}</span>
-                                    <i nz-icon class="pointer mb-1 " nzType="eye" nzTheme="outline"></i>
+                                        <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document"
+                                        *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file"
+                                        (click)="openKycPhotos(item)">
+                                        <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a>   
+                                    <!-- <i nz-icon class="pointer mb-1 " nzType="eye" nzTheme="outline"
+                                    (click)="openKycPhotos(item)"></i> -->
                                 </div>
                                 <div class="d-flex" *ngIf="item.id !== 4">
                                     <h6>{{item?.document_master_name}}: - </h6>
@@ -726,4 +731,48 @@
             </div>
         </section>
     </nz-modal>
+</section>
+
+<section>
+  <nz-modal [(nzVisible)]="isVisible" [nzContent]="modalContent" [nzTitle]="kycTitle"
+  (nzOnCancel)="handleCancel()" [nzFooter]="modalFooterApprove">
+  <ng-template #modalContent>
+     <div *ngIf="blankValue.length>0">
+        <p>{{blankValue}}</p>
+     </div>
+     <section *ngIf="blankValue.length==0">
+
+        <section *ngIf="kycStatus==true">
+            <nz-radio-group [(ngModel)]="currentDocumentType" nzButtonStyle="solid">
+                <label class="mb-3 mb-md-0" nz-radio [nzValue]="1">Front View</label>
+                <label class="mb-3 mx-3 mb-md-0" nz-radio [nzValue]="2">Back View</label>
+            </nz-radio-group>
+        </section>
+      
+        <div class="my-5" *ngIf="kycStatus==true" >
+            <!-- <h6> {{ _currDocumentData?.document_master_name }}</h6> -->
+
+            <div *ngIf="currentDocumentType == 1">
+                <embed  [src]="frontFile" class="w-100 h-100">
+            </div>
+            <div *ngIf="currentDocumentType == 2">
+                <embed  [src]="backFile" class="w-100 h-100">
+            </div>
+        </div>
+        <div class="my-5" *ngIf="kycStatus==false">
+            <embed  [src]="singleFile" class="w-100 h-100">
+        </div>
+        <div class="d-flex">
+            <p>{{remarks}}</p>
+        </div>
+    </section>
+     <!-- <p>abcd ef gh i</p> -->
+    </ng-template>
+
+    <ng-template #modalFooterApprove>
+        <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
+    </ng-template>
+
+  </nz-modal>
+
 </section>
