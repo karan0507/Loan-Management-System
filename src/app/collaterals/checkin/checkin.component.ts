@@ -16,7 +16,7 @@ export class CheckinComponent implements OnInit {
   api_call_loader = {
     'listLoader': false,
     'accordian': false,
-    'listLoader1':false
+    'listLoader1':false,
   }
   vaultsList : any =[]
   isModalOpen: boolean = false

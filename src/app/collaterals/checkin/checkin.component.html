@@ -164,12 +164,10 @@
     <ng-container *nzModalContent>
 
 
-        <div *ngIf="imageArray.length>0 && insideModal==true" style="height: 100%;">
-            <div class="landscape w-100">
-                <img [src]="expandedImage.length>0 ? expandedImage : blockImage" class="w-100" alt="" srcset="">
-            </div>
+        <div *ngIf="imageArray.length>0 && insideModal==true" class="h-100">
+                <img [src]="expandedImage.length>0 ? expandedImage : blockImage" class="w-100 h-75" alt="" srcset="">
             <br>
-            <div class="row12">
+            <div class="row12" >
                 <div class="column12" *ngFor="let item of imageArray">
                     <img [src]="item" (click)="onChangeImage(item)">
                 </div>
