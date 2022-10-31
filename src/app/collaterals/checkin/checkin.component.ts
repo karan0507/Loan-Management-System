@@ -15,7 +15,8 @@ export class CheckinComponent implements OnInit {
   // Card Variables:
   api_call_loader = {
     'listLoader': false,
-    'accordian': false
+    'accordian': false,
+    'listLoader1':false
   }
   vaultsList : any =[]
   isModalOpen: boolean = false
@@ -35,9 +36,11 @@ export class CheckinComponent implements OnInit {
   currentCustomerData: any;
   isVisibleImages:boolean=false;
   imageArray =[];
+  invoiceArray =[];
   blockImage:any;
   expandedImage : string="";
   title:any;
+  insideModal:any;
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
     differenceInCalendarDays(current, new Date()) > 0;
@@ -73,7 +76,14 @@ export class CheckinComponent implements OnInit {
   constructor(private http: HttpService, private message: NzMessageService, private router: Router, private global: GlobalServicesService) { }
 
   handleCancel() {
-    this.isModalOpen = false
+    this.isModalOpen = false;
+    this.insideModal=null;
+    this.isVisibleImages=false;
+    this.imageArray=[];
+    this.blockImage="";
+    this.expandedImage="";
+    // this.isVisibleInvoice=false;
+    this.invoiceArray=[];
   }
 
   ngOnInit(): void {
@@ -135,7 +145,9 @@ export class CheckinComponent implements OnInit {
   getCollateralDetails(id) {
     this.isModalOpen = true;
     this.isCheckPakage = true
+    this.api_call_loader['listLoader1']=true;
     this.http.getCollateralCheckinList(id).subscribe((res: any) => {
+      this.api_call_loader['listLoader1']=false;
       if (res?.success) {
         this.checkinDataSet = res?.data
       }
@@ -232,6 +244,7 @@ export class CheckinComponent implements OnInit {
 
   openModal(id){
     this.title="Images";
+    this.insideModal=true;
     this.isVisibleImages=true;
     this.fetchAdminCollateralPhotos(id);
   }
@@ -272,6 +285,33 @@ export class CheckinComponent implements OnInit {
     this.blockImage="";
     this.expandedImage="";
     
+  }
+
+  fetchAdminCollateralInvoice(id){
+    this.http.viewCollateralInvoice(id).subscribe((res : any)=>{
+      if(res?.success){
+      if(res?.data){
+       this.invoiceArray = res?.data;
+      }
+    } else{
+      this.invoiceArray=[
+        '../../../assets/images/others/Rectangle 3501.png',
+        '../../../assets/images/others/Rectangle 3502.png',
+        
+      ]
+      this.message.error(res.message);
+    }
+  }
+    )
+  }
+
+    
+  showModalInvoice(id) : void{
+    // this.isVisibleInvoice=true;
+    this.title="Invoice";
+    this.insideModal=false;
+    this.isVisibleImages=true;
+    this.fetchAdminCollateralInvoice(id);
   }
 
 }
