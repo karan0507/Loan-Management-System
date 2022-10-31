@@ -4,6 +4,7 @@
         <label nz-radio-button nzValue="4"><span>Pending</span></label>
         <label nz-radio-button nzValue="1"><span>Approved</span></label>
         <label nz-radio-button nzValue="2"><span>Reject</span></label>
+        <label nz-radio-button nzValue="29"><span>Failed</span></label>
     </nz-radio-group>
 
     
@@ -53,10 +54,9 @@
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
                         <th>Loan ID</th>
+                        <th>Disbursement ID</th>
                         <th>Customer</th>
-                        <th>Customer ID</th>
                         <th>Distributor</th>
-                        <th>DIstributor ID</th>
                         <th>Eligible Loan Value</th>
                         <th>Requested Loan Value</th>
                         <th>Approved Loan Value</th>
@@ -65,6 +65,7 @@
                         <th>Disbursed At</th>
                         <th>Added By</th>
                         <th>Status</th>
+                        <th>Transaction Status</th>
                         <th>Approved At/By</th>
                         <th nzWidth="5rem" nzRight>Action</th>
                     </tr>
@@ -74,10 +75,10 @@
                         <td nzWidth="5rem" *ngIf="page == 1">{{i+1}}</td>
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                         <td>{{item.loan_request?.loan_unique_id? item.loan_request?.loan_unique_id:'-'}}</td>
-                        <td>{{item.loan_request?.customer?.first_name? item.loan_request?.customer?.first_name:'-'}}</td>
-                        <td>{{item.loan_request?.customer?.customer_code? item.loan_request?.customer?.customer_code:'-'}}</td>
-                        <td>{{item.loan_request?.distributor_firm?.firm_name? item.loan_request?.distributor_firm?.firm_name:'-'}}</td>
                         <td>{{item.disbursement_unique_id? item.disbursement_unique_id:'-'}}</td>
+                        <td>{{item.loan_request?.customer?.first_name? item.loan_request?.customer?.first_name:'-'}}</td>
+                        <!-- <td>{{item.loan_request?.customer?.customer_code? item.loan_request?.customer?.customer_code:'-'}}</td> -->
+                        <td>{{item.loan_request?.distributor_firm?.firm_name? item.loan_request?.distributor_firm?.firm_name:'-'}}</td>
                         <td>₹ {{item.eligible_loan_value? item.eligible_loan_value:0}}</td>
                         <td>₹ {{item.requested_loan_value? item.requested_loan_value:0}}</td>
                         <td>₹ {{item.approved_loan_value? item.approved_loan_value:0}}</td>
@@ -85,6 +86,7 @@
                         <td>₹ {{item.disbursed_amount? item.disbursed_amount:0}}</td>
                         <td>{{item.disbursed_at? (item.disbursed_at | date: 'medium'):'-'}}</td>
                         <td>{{item.action_by?.first_name? item.action_by?.first_name:'-'}}</td>
+                        <td>{{item.stakeholder_status?.name? item.stakeholder_status?.name:'-'}}</td>
                         <td>{{item.stakeholder_status?.name? item.stakeholder_status?.name:'-'}}</td>
                         <td>{{item.action_at? (item.action_at | date: 'medium'):'-'}} {{item.action_by?.first_name? '/' +  item.action_by?.first_name:'-'}}</td>
                         <td nzRight>
@@ -96,11 +98,14 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, false)">
+                                        <li *ngIf="status=='0' || status=='2'" nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, false)">
                                             <span class="m-l-5" >Approve</span>
                                         </li>
-                                        <li nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, true)">
+                                        <li  *ngIf="status=='0' || status=='1'" nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, true)">
                                             <span class="m-l-5">Reject</span>
+                                        </li>
+                                        <li *ngIf="status=='29'" nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, true)">
+                                            <span class="m-l-5">Re-Initiation</span>
                                         </li>
                                     </ul>
                                 </nz-dropdown-menu>
@@ -115,9 +120,6 @@
                 <b>{{total_count}} Results Found </b>
             </div>
         </ng-template>
-        <!-- <div class="total_count_text" *ngIf="total_count">
-            <b>Total Count : </b>{{total_count}}
-        </div> -->
     </nz-card>
 </section>
 
@@ -133,12 +135,6 @@
                     <div>₹ {{requestedLoanAmount}}</div>
                 </nz-form-control>
             </nz-form-item>
-            <nz-form-item>
-                <nz-form-label [nzSpan]="9" class=" text-left">Eligible Loan Value</nz-form-label>
-                <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
-                    <div>₹ {{eligibleLoanAmount}}</div>
-                </nz-form-control>
-            </nz-form-item>
             <nz-form-item *ngIf="!isRejectModal">
                 <nz-form-label [nzSpan]="9" class=" text-left">Approved Loan Amount</nz-form-label>
                 <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
@@ -149,6 +145,13 @@
                     </ng-template>
                 </nz-form-control>
             </nz-form-item>
+            <nz-form-item>
+                <nz-form-label [nzSpan]="9" class=" text-left">Eligible Loan Value</nz-form-label>
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
+                    <div>₹ {{eligibleLoanAmount}}</div>
+                </nz-form-control>
+            </nz-form-item>
+         
             <nz-form-item>
                 <nz-form-label [nzSpan]="9" class=" text-left">Remark</nz-form-label>
                 <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">

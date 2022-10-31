@@ -8,7 +8,8 @@
                         <nz-form-label [nzSpan]="8" class="text-left" nzRequired nzFor="name">Firm
                             Name</nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please check your firm name">
-                            <input type="text" nz-input formControlName="firm_name" (change)="isDirty = true" placeholder="Enter Firm Name" />
+                            <input type="text" nz-input formControlName="firm_name" (change)="isDirty = true"
+                                placeholder="Enter Firm Name" />
                         </nz-form-control>
                     </nz-form-item>
                 </div>
@@ -16,7 +17,7 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class="text-left">Firm Code</nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please input your firm code!">
-                            <input type="text" nz-input formControlName="firm_code" (change)="isDirty = true" 
+                            <input type="text" nz-input formControlName="firm_code" (change)="isDirty = true"
                                 placeholder="You dont have firm code" [disabled]="'true'" />
                         </nz-form-control>
                     </nz-form-item>
@@ -42,8 +43,8 @@
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Branch
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please select your branch">
-                            <nz-select formControlName="branchId" (click)="isDirty = true" (nzFocus)="getBranches()" class="w-100"
-                                nzPlaceHolder="Select Branch">
+                            <nz-select formControlName="branchId" (click)="isDirty = true" (nzFocus)="getBranches()"
+                                class="w-100" nzPlaceHolder="Select Branch">
                                 <nz-option *ngFor="let option of branchList;" [nzLabel]="option.branch_name"
                                     [nzValue]="option.id">
                                 </nz-option>
@@ -83,7 +84,8 @@
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>City
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your city">
-                            <input type="text" nz-input formControlName="city" placeholder="Enter City" avoidNumbers noSpecialCharacter/>
+                            <input type="text" nz-input formControlName="city" placeholder="Enter City" avoidNumbers
+                                noSpecialCharacter />
                         </nz-form-control>
                     </nz-form-item>
                 </div>
@@ -104,11 +106,28 @@
 
                 <div class="col-md-6">
                     <nz-form-item>
+                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Lenders
+                        </nz-form-label>
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please select your state">
+                            <nz-select  nzMode="multiple" [nzMaxTagCount]="1" (nzFocus)="getLenderList()" nzmul (change)="isDirty = true" formControlName="lenders_assigned"
+                                nzPlaceHolder="Select Lender">
+                                <nz-option *ngFor="let item of lenderList" [nzValue]="item.id"
+                                    [nzLabel]="item.display_name">
+                                </nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+
+                <div class="col-md-6">
+                    <nz-form-item>
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Pincode
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your pincode">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="pincode" placeholder="Enter pincode" OnlyNumber noSpecialCharacter />
+                                <input type="text" nz-input formControlName="pincode" placeholder="Enter pincode"
+                                    OnlyNumber noSpecialCharacter />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -120,7 +139,8 @@
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your mobile">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="mobile" placeholder="Enter Mobile" OnlyNumber noSpecialCharacter/>
+                                <input type="text" nz-input formControlName="mobile" placeholder="Enter Mobile"
+                                    OnlyNumber noSpecialCharacter />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -132,7 +152,8 @@
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your email">
                             <nz-input-group>
-                                <input type="text" (change)="isDirty = true" nz-input formControlName="email" placeholder="Enter email" />
+                                <input type="text" (change)="isDirty = true" nz-input formControlName="email"
+                                    placeholder="Enter email" />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -144,7 +165,8 @@
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your tan number">
                             <nz-input-group>
-                                <input type="text" (change)="isDirty = true" nz-input formControlName="tan_number" placeholder="Enter TAN" />
+                                <input type="text" (change)="isDirty = true" nz-input formControlName="tan_number"
+                                    placeholder="Enter TAN" />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -157,7 +179,8 @@
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your license number">
                             <nz-input-group>
-                                <input type="text" (change)="isDirty = true" nz-input formControlName="license" placeholder="Enter license no." />
+                                <input type="text" (change)="isDirty = true" nz-input formControlName="license"
+                                    placeholder="Enter license no." />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -184,7 +207,8 @@
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter latitude">
                             <nz-input-group>
-                                <input type="text" (change)="isDirty = true" nz-input formControlName="lat" placeholder="Enter latitude no." />
+                                <input type="text" (change)="isDirty = true" nz-input formControlName="lat"
+                                    placeholder="Enter latitude no." />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -195,7 +219,8 @@
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your longitude">
                             <nz-input-group>
-                                <input type="text" (change)="isDirty = true" nz-input formControlName="long" placeholder="Enter longitude." />
+                                <input type="text" (change)="isDirty = true" nz-input formControlName="long"
+                                    placeholder="Enter longitude." />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -231,85 +256,98 @@
                         </nz-form-control>
                     </nz-form-item>
                 </div> -->
-                <h5 class="font-weight-bold mb-3">Primary Bank Details</h5>
-                <div class="col-md-6">
-                    <nz-form-item>
-                        <nz-form-label [nzSpan]="8" class="text-left" nzRequired>Acc Holder Name
-                        </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check Acc holders name">
-                            <nz-input-group>
-                                <input type="text" nz-input formControlName="acc_name"
-                                    placeholder="Enter Acc holder name" noSpecialCharacter avoidNumbers/>
-                            </nz-input-group>
-                        </nz-form-control>
-                    </nz-form-item>
-                </div>
-                <div class="col-md-6">
-                    <nz-form-item>
-                        <nz-form-label [nzSpan]="8" class="text-left" nzRequired>Bank Name
-                        </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your bank name">
-                            <nz-input-group>
-                                <input type="text" nz-input formControlName="bank_name" placeholder="Enter Bank Name" (change)="isDirty = true" />
-                            </nz-input-group>
-                        </nz-form-control>
-                    </nz-form-item>
-                </div>
-                <div class="col-md-6">
-                    <nz-form-item>
-                        <nz-form-label [nzSpan]="8" class="text-left" nzRequired>IFSC Code
-                        </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your IFSC Code">
-                            <nz-input-group>
-                                <input type="text" nz-input formControlName="ifsc_code" placeholder="Enter IFSC Code" noSpecialCharacter/>
-                            </nz-input-group>
-                        </nz-form-control>
-                    </nz-form-item>
-                </div>
-                <div class="col-md-6">
-                    <nz-form-item>
-                        <nz-form-label [nzSpan]="8" class="text-left" nzRequired>A/C Number
-                        </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your A/C number">
-                            <nz-input-group>
-                                <input type="text" nz-input formControlName="ac_number" (change)="isDirty = true"
-                                    placeholder="Enter A/C number" />
-                            </nz-input-group>
-                        </nz-form-control>
-                    </nz-form-item>
+                <div formArrayName="bankacc_array" *ngFor="let arrayItem of getBankList(distributorForm); let i=index">
+                    <h5 class="font-weight-bold mb-3">{{i == 0 ? 'Primary Bank Details' : 'Secondary Bank Details'}}
+                    </h5>
+                    <div class="row" [formGroupName]="i">
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" class="text-left" nzRequired>Acc Holder Name
+                                </nz-form-label>
+                                <nz-form-control [nzSpan]="14" nzErrorTip="Please check Acc holders name">
+                                    <nz-input-group>
+                                        <input type="text" nz-input formControlName="account_holder_name"
+                                            placeholder="Enter Acc holder name" noSpecialCharacter avoidNumbers />
+                                    </nz-input-group>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" class="text-left" nzRequired>Bank Name
+                                </nz-form-label>
+                                <nz-form-control [nzSpan]="14" nzErrorTip="Please check your bank name">
+                                    <nz-input-group>
+                                        <input type="text" nz-input formControlName="bank_name"
+                                            placeholder="Enter Bank Name" (change)="isDirty = true" />
+                                    </nz-input-group>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" class="text-left" nzRequired>IFSC Code
+                                </nz-form-label>
+                                <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your IFSC Code">
+                                    <nz-input-group>
+                                        <input type="text" nz-input formControlName="ifsc_code"
+                                            placeholder="Enter IFSC Code" noSpecialCharacter />
+                                    </nz-input-group>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" class="text-left" nzRequired>A/C Number
+                                </nz-form-label>
+                                <nz-form-control [nzSpan]="14" nzErrorTip="Please check your A/C number">
+                                    <nz-input-group>
+                                        <input type="text" nz-input formControlName="account_number"
+                                            (change)="isDirty = true" placeholder="Enter A/C number" />
+                                    </nz-input-group>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Branch
+                                </nz-form-label>
+                                <nz-form-control [nzSpan]="14" nzErrorTip="Please check your branch">
+                                    <nz-input-group>
+                                        <input type="text" nz-input formControlName="branch"
+                                            placeholder="Enter branch name" (change)="isDirty = true" />
+                                    </nz-input-group>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Upload Cheque
+                                </nz-form-label>
+                                <nz-form-control [nzSpan]="14">
+                                    <nz-upload [nzAccept]="'.pdf, .img, .jpeg, .png, .jpg'"
+                                        [nzBeforeUpload]="beforeUpload" [nzMultiple]="false"
+                                        [(nzFileList)]="fileListSecond">
+                                        <button (change)="isDirty = true" nz-button nzType="link" nzShape="round"><span
+                                                nz-icon nzType="upload" class="mr-2"></span>Upload File</button>
+                                    </nz-upload>
+
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                        <div class="col-md-6" *ngIf="getBankList(distributorForm).length < 2">
+                            <button nz-button (click)="addNewBankDetails()" class="text-primary font-weight-semibold"
+                                nzType="default" nzGhost>+ Add New Bank
+                                Acc</button>
+                        </div>
+                    </div>
+
                 </div>
 
-                <div class="col-md-6">
-                    <nz-form-item>
-                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Branch
-                        </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your branch">
-                            <nz-input-group>
-                                <input type="text" nz-input formControlName="branch" placeholder="Enter branch name" (change)="isDirty = true" />
-                            </nz-input-group>
-                        </nz-form-control>
-                    </nz-form-item>
-                </div>
-                <div class="col-md-6">
-                    <nz-form-item>
-                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Upload Cheque
-                        </nz-form-label>
-                        <nz-form-control [nzSpan]="14">
-                            <nz-upload [nzAccept]="'.pdf, .img, .jpeg, .png, .jpg'" [nzBeforeUpload]="beforeUpload"
-                                [nzMultiple]="false" [(nzFileList)]="fileListSecond">
-                                <button (change)="isDirty = true" nz-button nzType="link" nzShape="round"><span nz-icon nzType="upload"
-                                        class="mr-2"></span>Upload File</button>
-                            </nz-upload>
 
-                        </nz-form-control>
-                    </nz-form-item>
-                </div>
-                <div class="col-md-6" *ngIf="!isAddNewBankAcc">
-                    <button nz-button (click)="isAddNewBankAcc = true;" class="text-primary font-weight-semibold" nzType="default" nzGhost>+ Add New Bank
-                        Acc</button>
-                </div>
 
-                <section class="mt-3" *ngIf="isAddNewBankAcc">
+                <!-- <section class="mt-3" *ngIf="isAddNewBankAcc">
                     <h5 class="font-weight-bold mb-3">Secondary Bank Details</h5>
                     <div class="row">
                         <div class="col-md-6">
@@ -385,7 +423,7 @@
                             </nz-form-item>
                         </div>
                     </div>
-                </section>
+                </section> -->
             </div>
 
             <nz-divider></nz-divider>
@@ -397,7 +435,8 @@
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please check credit limit">
                             <nz-input-group>
-                                <input type="number" nz-input formControlName="daily_credit_limit" placeholder="Enter credit limit/day" (change)="isDirty = true" />
+                                <input type="number" nz-input formControlName="daily_credit_limit"
+                                    placeholder="Enter credit limit/day" (change)="isDirty = true" />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -409,7 +448,7 @@
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please check Disbursement/day">
                             <nz-input-group>
                                 <input type="number" nz-input formControlName="no_disbursement"
-                                    placeholder="Enter disbursement/day" OnlyNumber noSpecialCharacter/>
+                                    placeholder="Enter disbursement/day" OnlyNumber noSpecialCharacter />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -432,7 +471,8 @@
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please check max approval limit">
                             <nz-input-group>
-                                <input type="number" nz-input formControlName="max_appr_limit" placeholder="Enter max approval limit" (change)="isDirty = true" />
+                                <input type="number" nz-input formControlName="max_appr_limit"
+                                    placeholder="Enter max approval limit" (change)="isDirty = true" />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -532,10 +572,11 @@
 <section *ngIf="isModalVisible">
     <app-common-actions *ngIf="modalAction == 'view'" [isModalOpen]="isModalVisible" [action]="modalAction"
         [_currDocumentData]="_currDocumentData"
-         (close)="modalAction = null;_currDocumentData = null; isModalVisible = false;"></app-common-actions>
+        (close)="modalAction = null;_currDocumentData = null; isModalVisible = false;"></app-common-actions>
     <app-common-actions *ngIf="modalAction == 'verify'" [isModalOpen]="isModalVisible" [action]="modalAction"
         [_currDocumentData]="_currDocumentData"
-         (close)="modalAction = null;_currDocumentData = null; isModalVisible = false;getDistributorsDetaisl()"></app-common-actions>
+        (close)="modalAction = null;_currDocumentData = null; isModalVisible = false;getDistributorsDetaisl()">
+    </app-common-actions>
     <app-common-actions *ngIf="modalAction == 'upload'" [isModalOpen]="isModalVisible" [action]="modalAction"
         [_currDocumentData]="_currDocumentData"
         (close)="modalAction = null;_currDocumentData = null; isModalVisible = false; getDistributorsDetaisl()">

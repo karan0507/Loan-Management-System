@@ -87,6 +87,7 @@ const routes: Routes = [
         data: {
           title: 'View Distributors',
           parent: 'Distributors',
+          custom_url: 'distributors/view-distributor/:id',
           globalCommonData:{
             hideBranchFilter : true,
             hidGlobalButton : true,
@@ -94,7 +95,7 @@ const routes: Routes = [
         },
         children:[
           {
-            path: 'add-auth-user',
+            path: ':id/add-auth-user',
             component: AddEditAuthUserComponent,
             data: {
               title: 'Add Autherized User',

@@ -184,6 +184,9 @@ export class HttpService {
 
 
   // Customers API's
+
+
+
   public getCustomersList(data?) {
     return this.http.get(this.url + 'customer/customer_admin-list/', { params: data })
   }
@@ -218,6 +221,19 @@ export class HttpService {
 
   public veryifyCustomerDocument(data) {
     return this.http.put(this.url + 'customer/customer_admin-verify_document/', data)
+  }
+
+
+  public getCustomerLoans(data){
+      return this.http.get(this.url + `internal-admin/get-internal-admin-distributor-dashboard-loans-list/`, {params:data})
+  }
+
+  public getCustomerTransactions(data){
+    return this.http.get(this.url + `loan/fetch-loan-dashboard-transactions-list/`, {params: data})
+  }
+
+  public getCustomerAdminDetails(id){
+    return this.http.get(this.url + `customer/customer_admin-detail_dashboard/`+id)
   }
 
   //master -> employees
@@ -353,16 +369,16 @@ export class HttpService {
     return this.http.get(this.url + '')
   }
   public getLMSLoanMetrics(id): Observable<any> {
-    return this.http.get(this.url + 'loan/fetch-loan-dashboard-metrics/' + id)
+    return this.http.get(this.url + 'loan/fetch-loan-dashboard-metrics/?loan_request_id=' + id )
   }
-  public viewLMSLoanTransaction(id): Observable<any> {
-    return this.http.get(this.url + 'loan/fetch-loan-dashboard-transactions-list/' + id)
+  public viewLMSLoanTransaction(data): Observable<any> {
+    return this.http.get(this.url + 'loan/fetch-loan-dashboard-transactions-list/', { params: data })
   }
-  public viewLMSLoanCollaterals(id): Observable<any> {
-    return this.http.get(this.url + 'loan/fetch-loan-dashboard-collaterals-list/' + id)
+  public viewLMSLoanCollaterals(data): Observable<any> {
+    return this.http.get(this.url + 'loan/fetch-loan-dashboard-collaterals-list/', { params: data })
   }
-  public viewLMSLoanPackages(id): Observable<any> {
-    return this.http.get(this.url + 'loan/fetch-loan-dashboard-packages-list/' + id)
+  public viewLMSLoanPackages(data): Observable<any> {
+    return this.http.get(this.url + 'loan/fetch-loan-dashboard-packages-list/', { params: data })
   }
   public changeLoanStatus(id, statusId): Observable<any> {
     return this.http.put(this.url + `loan/loan-admin-activate-deactivate/${id}?status_id=${statusId}`, {})
@@ -440,6 +456,9 @@ export class HttpService {
     return this.http.get(this.url + 'collateral/collateral_admin-list/', { params: data })
 
   }
+
+
+  
 
   public viewCollateralStatus(id) {
     return this.http.get(this.url + '' + id)

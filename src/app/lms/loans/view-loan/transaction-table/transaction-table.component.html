@@ -1,0 +1,83 @@
+<nz-card>
+    <div class="row mb-3">
+        <div class="col-xl-3  mb-xl-0 mb-2 d-flex">
+            <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                <input type="text" nz-input placeholder="Search text" [(ngModel)]="searchValue"
+                    (keyup.enter)="getTransactionList()" />
+            </nz-input-group>
+            <ng-template #suffixIconButton>
+                <button nz-button nzType="secondary" nzSearch (click)="getTransactionList()"><i nz-icon
+                        nzType="search"></i></button>
+            </ng-template>
+            <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                class="ml-2" (click)="resetFilters()">
+                <i nz-icon nzType="undo"></i>
+            </button>
+        </div>
+        <div class="col-xl-9 mb-3 d-flex justify-content-xl-end flex-wrap">
+            <nz-range-picker [(ngModel)]="dateFilterValues" [nzRanges]="customRanges"
+                (ngModelChange)="getTransactionList()" [nzDisabledDate]="disabledDate" class="mb-xl-0 mb-2 me-2"
+                style="min-width: 10rem;"></nz-range-picker>
+            <nz-select class="mb-xl-0 me-2 mb-2" style="min-width: 10rem;" nzAllowClear [(ngModel)]="currTransactionType"
+                (ngModelChange)="getTransactionList()" 
+                nzPlaceHolder="Filter By Transaction Type">
+                <nz-option [nzValue]="'Repayment'" nzLabel="Repayment"></nz-option>
+                <nz-option [nzValue]="'Fees Charge'" nzLabel="Fees Charge"></nz-option>
+                <nz-option [nzValue]="'Disbursement'" nzLabel="Disbursement"></nz-option>
+                <nz-option [nzValue]="'Debit'" nzLabel="Debit"></nz-option>
+            </nz-select>
+            <!-- <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzAllowClear [(ngModel)]="currPayStatus"
+                (ngModelChange)="getTransactionList()" 
+                nzPlaceHolder="Filter By Payment Status">
+                <nz-option [nzValue]="'SUCCESS'" nzLabel="SUCCESS"></nz-option>
+                <nz-option [nzValue]="'FAILED'" nzLabel="FAILED"></nz-option>
+                <nz-option [nzValue]="'IN PROGRESS'" nzLabel="IN PROGRESS"></nz-option>
+            </nz-select> -->
+        </div>
+    </div>
+
+    <div class="totalCount">
+        <nz-table #basicTable [nzData]="tableData" [nzTotal]="total_count" [nzFrontPagination]="false"
+                [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
+                [nzScroll]="{ x: '1500px', y: '50vh' }" [nzShowTotal]="botTotalCount"
+                [nzLoading]="api_loader['listLoader']"
+                (nzQueryParams)="tableData[0] ? getTransactionList($event) : ''">
+                <thead>
+                    <tr>
+                        <th nzWidth="5rem">Sr no.</th>
+                        <th nzWidth="10rem" class="text-left">User Details</th>
+                        <th>Transaction type</th>
+                        <th>Details</th>
+                        <th>Payment Method</th>
+                        <th>Date & Time</th>
+                        <th>Amount Paid</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr *ngFor="let data of tableData; index as i">
+                        <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                        <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+
+                        <td nzWidth="10rem" class="text-left">
+                            <div>{{data.customer_details?.customer_first_name +' '+ data.customer_details?.customer_last_name}}</div>
+                            <p class="small">Contact no: {{data.customer_details?.customer_mobile}}</p>
+                        </td>
+                        <td>{{data?.txn_type ? data?.txn_type : '-'}}</td>
+                        <td>{{data?.txn_name ? data?.txn_name : '-'}}</td>
+                        <td>{{data?.txn_entry_type ? data?.txn_entry_type : '-'}}</td>
+                        <td>{{data?.created_at ? (data?.created_at | date:'medium') : '-'}}</td>
+                        <td>₹ {{data?.amount ? data?.amount : '-'}}</td> 
+                        <td>{{data?.txn_status ? data?.txn_status : '-'}}</td>
+                    </tr>
+                </tbody>
+            </nz-table>
+    </div>
+
+    <ng-template #botTotalCount>
+        <div class="font-weight-semibold">
+            <b>{{total_count}} Results Found </b>
+        </div>
+    </ng-template>
+</nz-card>

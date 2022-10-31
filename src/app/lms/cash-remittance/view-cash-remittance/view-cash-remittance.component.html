@@ -2,16 +2,33 @@
     <!-- <div class="text-left">
         <label class="font-size-14 align-self-center text-muted mr-5 mb-3 mb-md-0">General</label>
     </div> -->
-    <div class="text-right mb-3">
-        
-        <label class="d-flex justify-content-end font-size-14 align-self-center text-muted mr-5 mb-3 mb-md-0 "> Status:
+    <div class="text-right mb-3 d-flex justify-content-end">
+
+        <label class="d-flex justify-content-end font-size-14 align-self-center text-muted mr-5 me-3">  Status:
             <span class="text-dark mx-3">{{remittanceData?.stakeholder_status?.name ? remittanceData?.stakeholder_status?.name : '-'}}</span>
             <!-- <img  *ngIf="stakeHolderStatus==true" src="../../../../assets/images/icons/Vectoractive.svg"> -->
             <span nz-icon *ngIf="remittanceData?.stakeholder_status?.name == 'Rejected'"  nzType="close-circle" class="align-self-center text-danger" nzTheme="outline"></span>
-            <span nz-icon *ngIf="remittanceData?.stakeholder_status?.name == 'Approved'" nzType="check-circle" class="align-self-center text-success" nzTheme="outline"></span>
+            <span nz-icon *ngIf="remittanceData?.stakeholder_status?.name == 'Approved'" nzType="check-circle" class=" align-self-center text-success" nzTheme="outline"></span>
             <span nz-icon *ngIf="remittanceData?.stakeholder_status?.name == 'Pending'" nzType="exclamation-circle"  class="align-self-center text-warning" nzTheme="outline"></span>
             <!-- <img  class="mr-3" *ngIf="stakeHolderStatus==false" src="../../../../assets/images/icons/fluent_person-delete-20-regular.svg"> -->
         </label>
+
+      
+
+    <button  class="text-muted" [nzTrigger]="'click'" [nzClickHide]="false" nz-button nz-dropdown
+    [nzDropdownMenu]="editMenu">
+    Select Actions
+    <span nz-icon nzType="down"></span>
+    </button>
+    <nz-dropdown-menu #editMenu="nzDropdownMenu">
+        <ul nz-menu>
+            <li nz-menu-item (click)="openModal()">Approve</li>
+            <li nz-menu-item (click)="openRejectModal()">Reject</li>
+        </ul>
+    </nz-dropdown-menu>  
+
+   
+      
     </div>
    
         
@@ -25,7 +42,7 @@
                     <div class="d-flex px-3">
                         <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
                         <h6 class="mb-0 align-self-center font-weight-semmibold text-white">
-                            Cash Remittance Details
+                            Cash Collection Details
                         </h6>
                     </div>
                 </ng-template>
@@ -178,3 +195,62 @@
         <button class="px-5" nzType="primary" nz-button>Edit</button>
     </ng-template> -->
 </nz-card>
+
+
+<!-- --------------------MODAL---------------------------------------------------- -->
+<nz-modal [(nzVisible)]="approveModal" [nzTitle]="modalTitleApprove" [nzContent]="modalContentApprove"
+    [nzFooter]="modalFooterApprove" (nzOnCancel)="handleCancel()">
+    <ng-template #modalTitleApprove>{{titleName}}</ng-template>
+    <ng-template #modalContentApprove>
+        <section *ngIf="tabId==0">
+            <div class="d-flex justify-content-between">
+                <h6>No. Of Loans</h6>
+                <p>{{count}}</p>
+            </div>
+            <div class="d-flex justify-content-between">
+                <h6>Total Remittance</h6>
+                <p>₹{{totalAmount? totalAmount : '-'}}</p>
+            </div>
+
+            <form nz-form [formGroup]="remittanceApproveForm">
+                <nz-form-item class="d-flex justify-content-between">
+                    <nz-form-label [nzSpan]="9" class=" text-left">Remark</nz-form-label>
+                    <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
+                        <textarea type="text" nz-input formControlName="remarks" placeholder="Remarks" cols="10"
+                            rows="5"></textarea>
+                        <ng-template #amountErrorTpl let-control>
+                            <ng-container *ngIf="control.hasError('required')">Please input remark!</ng-container>
+                        </ng-template>
+                    </nz-form-control>
+                </nz-form-item>
+            </form>
+        </section>
+        <!-- reject -->
+        <section *ngIf="tabId==1">
+            <form nz-form [formGroup]="remittanceRejectForm">
+
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="24" class=" text-left">Remarks :</nz-form-label>
+                    <nz-form-control [nzSpan]="24" [nzErrorTip]="amountErrorTpl">
+                        <textarea nz-input formControlName="remarks"></textarea>
+                        <ng-template #amountErrorTpl let-control>
+                            <ng-container *ngIf="control.hasError('required')">Please input remark!</ng-container>
+                        </ng-template>
+                    </nz-form-control>
+                </nz-form-item>
+            </form>
+        </section>
+
+
+
+
+
+    </ng-template>
+    <ng-template #modalFooterApprove>
+        <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
+        <button *ngIf="tabId==0" nz-button nzType="primary" type="submit" (click)="handleOk()"
+            [nzLoading]="api_loader['buttonLoader']" [disabled]="!remittanceApproveForm.valid">{{buttonName}}</button>
+            <button *ngIf="tabId==1" nz-button nzType="primary" type="submit" (click)="handleOk()"
+            [nzLoading]="api_loader['buttonLoader']" [disabled]="!remittanceRejectForm.valid">{{buttonName}}</button>
+    </ng-template>
+</nz-modal>

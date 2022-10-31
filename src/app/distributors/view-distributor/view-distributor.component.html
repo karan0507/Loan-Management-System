@@ -17,14 +17,16 @@
             <h5 class="mb-0 align-self-center">Email:</h5><label class="ml-3 text-muted">{{currDistributorDetails?.email
                 ? currDistributorDetails?.email : '-'}}</label>
         </div>
-        <div class="d-flex align-items-center">
+        <button nz-button nzType="default" (click)="isModalOpen= true; isUpdateStatus = true">Update Status</button>
+
+        <!-- <div class="d-flex align-items-center">
             <nz-select name="value" class="mb-2" [(ngModel)]="currStatus" style="min-width: 10rem;"
                 (nzFocus)="global.getStatus('for_distributor')" (ngModelChange)="updateDistributorStatus($event)"
                 nzPlaceHolder="Choose status" nzAllowClear>
                 <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
                 </nz-option>
             </nz-select>
-        </div>
+        </div> -->
 
         <!-- <nz-select name="value" nzPlaceHolder="Choose status" nzAllowClear class="">
             <nz-option nzLabel="Approved" [nzValue]="1">
@@ -211,9 +213,11 @@
                             <label class="text-muted">Address</label>
                             <h6>
                                 {{distributorFirmDetails?.distributor_firm_address_details ?
-                                    (distributorFirmDetails?.distributor_firm_address_details?.firm_full_address?.firm_full_address ?
-                                    distributorFirmDetails?.distributor_firm_address_details?.firm_full_address?.firm_full_address : '') :
-                                    '--' }}
+                                (distributorFirmDetails?.distributor_firm_address_details?.firm_full_address?.firm_full_address
+                                ?
+                                distributorFirmDetails?.distributor_firm_address_details?.firm_full_address?.firm_full_address
+                                : '') :
+                                '--' }}
                             </h6>
                         </div>
                     </div>
@@ -234,39 +238,47 @@
                     <div class="row">
                         <div class="col-md-3 d-flex flex-column">
                             <label class="text-muted">Branch Name</label>
-                            <h6>  {{distributorFirmDetails?.distributor_firm_branch_details ?
+                            <h6> {{distributorFirmDetails?.distributor_firm_branch_details ?
                                 (distributorFirmDetails?.distributor_firm_branch_details?.branch_name?.branch_name ?
-                                distributorFirmDetails?.distributor_firm_branch_details?.branch_name?.branch_name : '') :
+                                distributorFirmDetails?.distributor_firm_branch_details?.branch_name?.branch_name : '')
+                                :
                                 '--' }}</h6>
                         </div>
                         <div class="col-md-3 d-flex flex-column">
                             <label class="text-muted">Branch Code</label>
                             <h6> {{distributorFirmDetails?.distributor_firm_branch_details ?
                                 (distributorFirmDetails?.distributor_firm_branch_details?.branch_code?.branch_code ?
-                                distributorFirmDetails?.distributor_firm_branch_details?.branch_code?.branch_code : '') :
+                                distributorFirmDetails?.distributor_firm_branch_details?.branch_code?.branch_code : '')
+                                :
                                 '--' }}</h6>
                         </div>
                         <div class="col-md-12 d-flex flex-column">
                             <label class="text-muted">Address</label>
                             <h6>
                                 {{distributorFirmDetails?.distributor_firm_branch_details ?
-                                    (distributorFirmDetails?.distributor_firm_branch_details?.branch_full_address?.branch_full_address ?
-                                    distributorFirmDetails?.distributor_firm_branch_details?.branch_full_address?.branch_full_address : '') :
-                                    '--' }}
+                                (distributorFirmDetails?.distributor_firm_branch_details?.branch_full_address?.branch_full_address
+                                ?
+                                distributorFirmDetails?.distributor_firm_branch_details?.branch_full_address?.branch_full_address
+                                : '') :
+                                '--' }}
                             </h6>
                         </div>
                         <div class="col-md-3 d-flex flex-column">
                             <label class="text-muted">City/State</label>
                             <h6> {{distributorFirmDetails?.distributor_firm_branch_details ?
-                                (distributorFirmDetails?.distributor_firm_branch_details?.branch_city_state?.branch_city_state ?
-                                distributorFirmDetails?.distributor_firm_branch_details?.branch_city_state?.branch_city_state : '') :
+                                (distributorFirmDetails?.distributor_firm_branch_details?.branch_city_state?.branch_city_state
+                                ?
+                                distributorFirmDetails?.distributor_firm_branch_details?.branch_city_state?.branch_city_state
+                                : '') :
                                 '--' }}</h6>
                         </div>
                         <div class="col-md-3 d-flex flex-column">
                             <label class="text-muted">Pincode</label>
                             <h6>{{distributorFirmDetails?.distributor_firm_branch_details ?
-                                (distributorFirmDetails?.distributor_firm_branch_details?.branch_city_state?.branch_city_state ?
-                                distributorFirmDetails?.distributor_firm_branch_details?.branch_city_state?.branch_city_state : '') :
+                                (distributorFirmDetails?.distributor_firm_branch_details?.branch_city_state?.branch_city_state
+                                ?
+                                distributorFirmDetails?.distributor_firm_branch_details?.branch_city_state?.branch_city_state
+                                : '') :
                                 '--' }}</h6>
                         </div>
 
@@ -289,27 +301,27 @@
                             <label class="text-muted">Mobile no</label>
                             <h6>
                                 {{distributorFirmDetails?.distributor_firm_contact_details ?
-                                    (distributorFirmDetails?.distributor_firm_contact_details?.mobile ?
-                                    distributorFirmDetails?.distributor_firm_contact_details?.mobile : '-') :
-                                    '--' }}
+                                (distributorFirmDetails?.distributor_firm_contact_details?.mobile ?
+                                distributorFirmDetails?.distributor_firm_contact_details?.mobile : '-') :
+                                '--' }}
                             </h6>
                         </div>
                         <div class="col-md-4 d-flex flex-column">
                             <label class="text-muted">Alternate Mobile no</label>
                             <h6>
                                 {{distributorFirmDetails?.distributor_firm_contact_details ?
-                                    (distributorFirmDetails?.distributor_firm_contact_details?.alternate_mobile ?
-                                    distributorFirmDetails?.distributor_firm_contact_details?.alternate_mobile : '') :
-                                    '--' }}
+                                (distributorFirmDetails?.distributor_firm_contact_details?.alternate_mobile ?
+                                distributorFirmDetails?.distributor_firm_contact_details?.alternate_mobile : '--') :
+                                '--' }}
                             </h6>
                         </div>
                         <div class="col-md-4 d-flex flex-column">
                             <label class="text-muted">Email</label>
                             <h6>
                                 {{distributorFirmDetails?.distributor_firm_contact_details ?
-                                    (distributorFirmDetails?.distributor_firm_contact_details?.email ?
-                                    distributorFirmDetails?.distributor_firm_contact_details?.email : '') :
-                                    '--' }}
+                                (distributorFirmDetails?.distributor_firm_contact_details?.email ?
+                                distributorFirmDetails?.distributor_firm_contact_details?.email : '--') :
+                                '--' }}
                             </h6>
                         </div>
                     </div>
@@ -339,24 +351,28 @@
                             <label class="text-muted">No. of Disbursement per day</label>
                             <h6>
                                 {{distributorFirmDetails?.distributor_firm_credit_details ?
-                                    (distributorFirmDetails?.distributor_firm_credit_details?.number_of_disbursements_per_day ?
-                                    distributorFirmDetails?.distributor_firm_credit_details?.number_of_disbursements_per_day : '') :
-                                    '--' }}
+                                (distributorFirmDetails?.distributor_firm_credit_details?.number_of_disbursements_per_day
+                                ?
+                                distributorFirmDetails?.distributor_firm_credit_details?.number_of_disbursements_per_day
+                                : '') :
+                                '--' }}
                             </h6>
                         </div>
                         <div class="col-md-3 d-flex flex-column">
                             <label class="text-muted">Max Loan Amount</label>
                             <h6> {{distributorFirmDetails?.distributor_firm_credit_details ?
-                                    (distributorFirmDetails?.distributor_firm_credit_details?.maximum_loan_amount_per_customer ?
-                                    distributorFirmDetails?.distributor_firm_credit_details?.maximum_loan_amount_per_customer : '') :
-                                    '--' }}</h6>
+                                (distributorFirmDetails?.distributor_firm_credit_details?.maximum_loan_amount_per_customer
+                                ?
+                                distributorFirmDetails?.distributor_firm_credit_details?.maximum_loan_amount_per_customer
+                                : '') :
+                                '--' }}</h6>
                         </div>
                         <div class="col-md-3 d-flex flex-column">
                             <label class="text-muted">Daily Credit Limit</label>
                             <h6> {{distributorFirmDetails?.distributor_firm_credit_details ?
-                                    (distributorFirmDetails?.distributor_firm_credit_details?.daily_credit_limit ?
-                                    distributorFirmDetails?.distributor_firm_credit_details?.daily_credit_limit : '') :
-                                    '--' }}</h6>
+                                (distributorFirmDetails?.distributor_firm_credit_details?.daily_credit_limit ?
+                                distributorFirmDetails?.distributor_firm_credit_details?.daily_credit_limit : '') :
+                                '--' }}</h6>
                         </div>
                     </div>
                 </nz-card>
@@ -382,7 +398,7 @@
                                 <label class="text-muted">Bank Name</label>
                                 <h6>{{item?.bank_name ? item?.bank_name: '--' }}</h6>
                             </div>
-                            
+
                             <div class="col-md-3 d-flex flex-column">
                                 <label class="text-muted">IFSC Code</label>
                                 <h6>{{item?.ifsc_code ? item?.ifsc_code: '--' }}</h6>
@@ -407,7 +423,8 @@
                 </nz-page-header>
                 <nz-card class="card-bg-light">
                     <div class="row">
-                        <div class="col-md-4" *ngFor="let item of distributorFirmDetails?.distributor_firm_document_details">
+                        <div class="col-md-4"
+                            *ngFor="let item of distributorFirmDetails?.distributor_firm_document_details">
                             <div class="d-block mb-5">
                                 <div class="d-flex">
                                     <h6>
@@ -416,13 +433,13 @@
                                     <span class="font-size-12 mx-3 text-muted">{{item?.document_status}}</span>
                                     <!-- <i nz-icon class="pointer mb-1 " nzType="eye" nzTheme="outline"></i> -->
                                     <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document"
-                                    *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file"
-                                    (click)="_currDocumentData = item; isModalVisible = true; modalAction = 'view';">
-                                    <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a>
+                                        *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file"
+                                        (click)="_currDocumentData = item; isModalVisible = true; modalAction = 'view';">
+                                        <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a>
                                 </div>
-                                <div class="d-flex" *ngIf="item.id !== 4">
+                                <!-- <div class="d-flex" *ngIf="item.id !== 4">
                                     <h6>{{item?.name + item?.value}}</h6>
-                                </div>
+                                </div> -->
                             </div>
                         </div>
                     </div>
@@ -465,7 +482,7 @@
                 <nz-page-header class="w-100 header_bg_dark" [nzTitle]="authUsers">
                     <nz-page-header-extra>
                         <button nz-button nzSize="small" nzType="primary"
-                            [routerLink]="['/distributors/view-distributor/add-auth-user']"
+                            [routerLink]="['/distributors/view-distributor/'] + _currDistributorId + ['/add-auth-user']"
                             class=" float-right text-white card-bg-light border-0">+ Add User</button>
                     </nz-page-header-extra>
                     <ng-template #authUsers>
@@ -497,11 +514,13 @@
                                 <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                                 <ng-template #srno></ng-template>
                                 <td>{{(i + 1)}}</td>
-                                <td>{{ data.distributor_user?.first_name ? data.distributor_user?.first_name : '-' }}</td>
+                                <td>{{ data.distributor_user?.first_name ? data.distributor_user?.first_name : '-' }}
+                                </td>
                                 <td>{{ data?.distributor_user?.user_id ? data?.distributor_user?.user_id : '-' }}</td>
-                                <td>{{ data?.distributor_user?.created_at ? (data?.distributor_user?.created_at | date:'medium') : '-'}}</td>
-                                <td>{{ data?.distributor_user?.stakeholder_status ? data?.distributor_user?.stakeholder_status : '-'}}</td>
-                                <td>{{ data.status }}</td>
+                                <td>{{ data?.distributor_user?.created_at ? (data?.distributor_user?.created_at |
+                                    date:'medium') : '-'}}</td>
+                                <td>{{ data?.stakeholder_status ? data?.stakeholder_status : '-'}}</td>
+                                <td>{{ data?.distributor_user?.status ? data?.distributor_user?.status : '-'}}</td>
                                 <td>
                                     <div>
                                         <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
@@ -512,7 +531,8 @@
                                         <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                             <ul nz-menu>
                                                 <li nz-menu-item
-                                                    [routerLink]="['/distributors/view-distributor/edit-auth-user']">
+                                                    [routerLink]="['/distributors/view-distributor/'] + _currDistributorId + ['/edit-auth-user']"
+                                                    [queryParams]="{id:data?.id}">
                                                     <span class="m-l-5">Edit</span>
                                                 </li>
                                                 <li nz-menu-item (click)="isModalOpen = true; isInActiveUser = true">
@@ -576,7 +596,6 @@
                                 <th>Total Disbursed Amt</th>
                                 <th>Outstanding Amt</th>
                                 <th>Regd. On</th>
-                                <th>Verification Status</th>
                                 <th>Status</th>
                                 <!-- <th>Action</th> -->
                             </tr>
@@ -589,15 +608,14 @@
                                 </ng-template>
                                 <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                                 <td> <a routerLink="/customer/view-customer" [queryParams]="{id:data.id}">
-                                        {{ data.name ? data.name : '-' }} </a>
+                                        {{ data?.customer_details?.first_name ? data?.customer_details?.first_name : '-' }} </a>
                                 </td>
-                                <td>{{ data.uid ? data.uid : '-' }}</td>
-                                <td>{{ data.loans }}</td>
-                                <td>{{ data.total_disb_amt }}</td>
-                                <td>{{ data.outstanding_amt }}</td>
-                                <td>{{ data.regd_on }}</td>
-                                <td>{{data?.autherization_status}}</td>
-                                <td>{{ data.status }}</td>
+                                <td>{{ data?.customer_details?.customer_code ? data?.customer_details?.customer_code : '-' }}</td>
+                                <td>{{ data.number_of_loans ? data.number_of_loans : '-' }}</td>
+                                <td>{{ data.total_disbursed_amount ? data.total_disbursed_amount : '-' }}</td>
+                                <td>{{ data.outstanding_amount ? data?.outstanding_amount : '-' }}</td>
+                                <td>{{ data.customer_details?.created_at  ?  (data.customer_details?.created_at | date:'medium')  : '-'}}</td>
+                                <td>{{data?.customer_details?.stakeholder_status ? data?.customer_details?.stakeholder_status : '-'}}</td>
                                 <!-- <td>
                                     <div>
                                         <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
@@ -762,7 +780,110 @@
                             </nz-select>
                         </div>
                     </div>
-                    <nz-table #basicTable [nzFrontPagination]="false" [nzData]="collateralDataList">
+<!-- 
+                    #rowSelectionTable [nzData]="customersDataset" [nzTotal]="total_count" [nzFrontPagination]="false"
+            [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
+            (nzCurrentPageDataChange)="onCurrentPageDataChange($event)"
+            (nzQueryParams)="customersDataset[0] ? getCustomersData($event) : null" [nzShowTotal]="botTotalCount"
+            [nzLoading]="api_call_loader['listLoader']" [nzScroll]="{ x: '1500px', y: '50vh' }" -->
+                    <nz-table #basicTable [nzFrontPagination]="false" [nzData]="collateralDataList" [nzTotal]="col_total_count"
+                    [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
+                    (nzQueryParams)="customersDataset[0] ? getCustomersData($event) : null" [nzShowTotal]="botTotalCount"
+            [nzLoading]="cardLoader['colList']" [nzScroll]="{ x: '1500px', y: '50vh' }">
+                        <thead>
+                            <tr>
+                                <th nzWidth="5rem">Sr no.</th>
+                                <th>Name</th>
+                                <th>UID</th>
+                                <th>No. Pieces </th>
+                                <th>Net weight</th>
+                                <th>Serial number</th>
+                                <th>Collateral Status</th>
+                                <!-- <th>Status</th> -->
+                                <!-- <th>Action</th> -->
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let data of collateralDataList; index as i">
+                                <td nzWidth="5rem" *ngIf="page === 1 else collateralSrno">{{i+1}}</td>
+                                <ng-template #collateralSrno>
+                                    <td>{{i+1}}</td>
+                                </ng-template>
+                                <!-- <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
+                                <td><a href=""> {{data?.collateral_details ? data?.collateral_details?.first_name : ''}}</a></td>
+                                <!-- {{ data.name ? data.name : '-' }} -->
+                                <td>{{ data?.collateral_details?.collateral_unique_id ? data?.collateral_details?.collateral_unique_id : '-' }}</td>
+                                <td>{{ data.gold_number_of_pieces ? data.gold_number_of_pieces : '-' }}</td>
+                                <td>{{ data.gold_weight_in_grams ? data.gold_weight_in_grams : '-' }}</td>
+                                <td>{{ data.serial_number ? data.serial_number : '-' }}</td>
+                                <td>{{data?.loan_collateral_status ? data?.loan_collateral_status : '-'}}</td>
+                                <!-- <td>{{ data.status }}</td> -->
+                                <!-- <td>
+                                    <div>
+                                        <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
+                                            [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
+                                            [nzDropdownMenu]="latestUploadDropDown">
+                                            <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                                        </a>
+                                        <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                            <ul nz-menu>
+                                                <li nz-menu-item>
+                                                    <span class="m-l-5">Edit</span>
+                                                </li>
+                                                <li nz-menu-item (click)="isModalOpen = true; isDeleteUser = true">
+                                                    <span class="m-l-5">Delete</span>
+                                                </li>
+                                                <li nz-menu-item (click)="isModalOpen = true; isInActiveUser = true">
+                                                    <span class="m-l-5">Inactive</span>
+                                                </li>
+                                            </ul>
+                                        </nz-dropdown-menu>
+                                    </div>
+                                </td> -->
+                            </tr>
+                        </tbody>
+                    </nz-table>
+                </nz-card>
+
+
+            </section>
+            <section *ngIf="selectedIndex == 0 || selectedIndex == 6">
+                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="barCodes">
+                    <ng-template #barCodes>
+                        <div class="d-flex justify-content-between px-3">
+                            <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
+                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
+                                Bar Codes
+                            </h6>
+                        </div>
+                    </ng-template>
+                </nz-page-header>
+                <nz-card class="card-bg-light">
+                    <div class="row">
+                        <div class="col-md-4 mb-3 d-flex">
+                            <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                                <input type="text" nz-input [(ngModel)]="collateralSearchValue"
+                                    placeholder="Search text" />
+                            </nz-input-group>
+                            <ng-template #suffixIconButton>
+                                <button nz-button nzType="secondary" nzSearch><i nz-icon nzType="search"></i></button>
+                            </ng-template>
+                            <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                                class="ml-2">
+                                <i nz-icon nzType="undo"></i>
+                            </button>
+                        </div>
+                        <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
+                            <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="collateralDateValue">
+                            </nz-range-picker>
+                            <nz-select class="mb-2" style="min-width: 10rem;" nzAllowClear
+                                nzPlaceHolder="Filter By Status" [(ngModel)]="collateralFilterValue">
+                                <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
+                                <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
+                            </nz-select>
+                        </div>
+                    </div>
+                    <nz-table #basicTable [nzFrontPagination]="false" [nzData]="barcodeList">
                         <thead>
                             <tr>
                                 <th nzWidth="5rem">Sr no.</th>
@@ -777,7 +898,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let data of loanDataList; index as i">
+                            <tr *ngFor="let data of barcodeList; index as i">
                                 <td nzWidth="5rem" *ngIf="page === 1 else collateralSrno">{{i+1}}</td>
                                 <ng-template #collateralSrno>
                                     <td>{{i+1}}</td>
@@ -817,10 +938,7 @@
                         </tbody>
                     </nz-table>
                 </nz-card>
-
-
             </section>
-            <section *ngIf="selectedIndex == 0 || selectedIndex == 6"></section>
             <section *ngIf="selectedIndex == 0 || selectedIndex == 7"></section>
 
 
@@ -847,11 +965,11 @@
     </ng-template>
 </nz-card>
 
-
 <section>
     <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzWidth]="isAgreementView ? 800 : 500"
-        [nzTitle]="isAgreementView || isAgreementUpload ? title : null" [nzClosable]="isDeleteUser ? false : true "
-        (nzOnCancel)="handleCancel()" [nzFooter]="isAgreementView ? footer :null">
+        [nzTitle]="isAgreementView || isAgreementUpload || isUpdateStatus ? title : null"
+        [nzClosable]="isDeleteUser ? false : true " (nzOnCancel)="handleCancel()"
+        [nzFooter]="isAgreementView || isUpdateStatus ? footer :null">
 
         <section *ngIf="isInActiveUser">
             <div class="d-flex flex-column justify-content-center">
@@ -900,16 +1018,49 @@
                 <p class="ant-upload-text">Click or drag file to this area to upload</p>
             </nz-upload>
         </section>
+        <section *ngIf="isUpdateStatus">
+            <div class="row">
+                <div class="col-md-12 mb-4">
+                    <div class="d-flex row">
+                        <div class="col-md-4">
+                            <h6>Select Status: </h6>
+                        </div>
+                        <div class="col-md-8">
+                            <nz-select name="value" class="mb-2" [(ngModel)]="currStatus" style="min-width: 10rem;"
+                                (nzFocus)="global.getStatus('for_distributor')" nzPlaceHolder="Choose status"
+                                nzAllowClear>
+                                <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name"
+                                    [nzValue]="item?.id">
+                                </nz-option>
+                            </nz-select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="d-flex row">
+                        <div class="col-md-4">
+                            <h6>Remarks:</h6>
+                        </div>
+                        <div class="col-md-8">
+                            <textarea [(ngModel)]="remarks" nz-input placeholder="Enter Remarks"
+                                [nzAutosize]="{ minRows: 3, maxRows: 5 }"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </nz-modal>
     <ng-template #title>
         <h6 *ngIf="isAgreementView">View Agreement</h6>
         <h6 *ngIf="isAgreementUpload">Uplaod Agreement</h6>
+        <h6 *ngIf="isUpdateStatus">Update Status</h6>
 
     </ng-template>
     <ng-template #footer>
-        <button nz-button nzType="primary" class=" text-white border-0"
+        <button nz-button *ngIf="isAgreementView" nzType="primary" class=" text-white border-0"
             (click)="global.exportMasterSectionModuleImg(_curragreementData?.agreement, 'Dist_Agreement', 'jpg')">
             <i nz-icon nzType="download" [diasbled]="!_curragreementData ? true : false" nzTheme="outline"
                 class="mr-2"></i> Download</button>
+        <button *ngIf="isUpdateStatus"  nz-button nzType="primary" class=" text-white border-0" [nzLoading]="cardLoader['btnLoader']" (click)="updateDistributorStatus()">Update</button>
     </ng-template>
 </section>

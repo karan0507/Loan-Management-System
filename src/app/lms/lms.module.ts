@@ -19,10 +19,13 @@ import { CashRemittanceComponent } from './cash-remittance/cash-remittance.compo
 import { ViewCashRemittanceComponent } from './cash-remittance/view-cash-remittance/view-cash-remittance.component';
 import { CommonViewComponent } from './common-view/common-view.component';
 import { SharedModule } from '../shared/shared.module';
+import { TransactionTableComponent } from './loans/view-loan/transaction-table/transaction-table.component';
+import { CollateralsTableComponent } from './loans/view-loan/collaterals-table/collaterals-table.component';
+import { PackegeTableComponent } from './loans/view-loan/packege-table/packege-table.component';
 
 
 @NgModule({
-  declarations: [LoansComponent, RepaymentsComponent, AuthorizationPolicyComponent, DisbursementComponent, EscrowStatementComponent, AddLoanComponent, ViewLoanComponent, TransactionComponent, LmsCalculationComponent, CashRemittanceComponent, ViewCashRemittanceComponent, CommonViewComponent],
+  declarations: [LoansComponent, RepaymentsComponent, AuthorizationPolicyComponent, DisbursementComponent, EscrowStatementComponent, AddLoanComponent, ViewLoanComponent, TransactionComponent, LmsCalculationComponent, CashRemittanceComponent, ViewCashRemittanceComponent, CommonViewComponent, TransactionTableComponent, CollateralsTableComponent, PackegeTableComponent],
   imports: [
     CommonModule, 
     LmsRoutingModule,

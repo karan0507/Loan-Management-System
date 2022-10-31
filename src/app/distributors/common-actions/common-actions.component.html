@@ -9,24 +9,24 @@
         </section>
 
         <section *ngIf="action == 'view'">
+            <div class="d-flex">
+                <h5>Remarks:</h5><p>{{_currDocumentData?.remarks ? _currDocumentData?.remarks: 'Not added'}}</p>
+            </div>
+            <div class="my-5" *ngIf="_currDocumentData?.require_front_back">
+                <!-- <h6> {{ _currDocumentData?.document_master_name }}</h6> -->
 
-            <div class="container-fluid" style="height: 60vh;">
-                <div class="my-5" *ngIf="_currDocumentData?.require_front_back">
-                    <!-- <h6> {{ _currDocumentData?.document_master_name }}</h6> -->
-    
-                    <div *ngIf="currentDocumentType == 1">
-                        <embed [src]="src1" class="w-100 h-100">
-                    </div>
-                    <div *ngIf="currentDocumentType == 2">
-                        <embed [src]="src2" class="w-100 h-100">
-                    </div>
-                </div>
-                <div class="my-5" *ngIf="!(_currDocumentData?.require_front_back)">
+                <div *ngIf="currentDocumentType == 1">
                     <embed [src]="src1" class="w-100 h-100">
                 </div>
-                <div class="d-flex">
-                    <p>{{_currDocumentData?.remarks}}</p>
+                <div *ngIf="currentDocumentType == 2">
+                    <embed [src]="src2" class="w-100 h-100">
                 </div>
+            </div>
+            <div class="my-5" *ngIf="!(_currDocumentData?.require_front_back)">
+                <embed [src]="src1" class="w-100 h-100">
+            </div>
+            <div class="d-flex">
+                <p>{{_currDocumentData?.remarks}}</p>
             </div>
         </section>
         <section *ngIf="action == 'upload'">
