@@ -67,7 +67,7 @@ export class ViewCustomerComponent implements OnInit {
     pointBackgroundColor: [this.gray]
   }];
   customersChartLabels: string[] = ['Disbursed Amount', 'Interest', 'Penalty', 'Fees'];
-  customersChartData: Array<Number> = [2312321, 3221123, 1213221, 3221322];
+  customersChartData: any = [];
   customersChartColors: Array<any> = [{
     backgroundColor: [this.red, this.yellow, this.skyblue, this.purple],
     pointBackgroundColor: [this.red, this.yellow, this.skyblue, this.purple,]
@@ -333,7 +333,11 @@ export class ViewCustomerComponent implements OnInit {
           }else if(item.name == "Total Distributors"){
            return {...item, value : this.total_eligible.distributors}
           }
-        })        
+        })  
+
+         this.customersChartData = [this.total_eligible.total_disbused_loan, this.total_eligible.total_interest_loan , 
+                                    this.total_eligible.total_delayed , this.total_eligible.total_fees_loan ];
+
       } else {
         this.message.error(res?.message)
       }
