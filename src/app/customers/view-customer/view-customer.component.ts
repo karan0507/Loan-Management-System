@@ -219,6 +219,10 @@ export class ViewCustomerComponent implements OnInit {
     this.isInActiveUser = false;
     this.isVisible=false;
     this.blankValue="";
+    this.singleFile=null;
+    this.frontFile=null;
+    this.backFile=null;
+    this.kycTitle=null;
   }
 
   onBack() {
