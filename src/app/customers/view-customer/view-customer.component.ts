@@ -112,6 +112,7 @@ export class ViewCustomerComponent implements OnInit {
   custDateValue: any
   custFilterValue: any
   customerTransactionList: any = [  ]
+  customerMatrics:any
 
   // Loan Data Vars
   loanSearchValue: any
