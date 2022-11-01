@@ -28,6 +28,10 @@
                     nzAllowClear nzShowSearch>
                     <nz-option *ngFor="let vault of vaults; index as i" [nzValue]="vault?.id"
                         [nzLabel]="vault?.vault_name"></nz-option>
+                        <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                            <span nz-icon nzType="loading" class="loading-icon"></span>
+                            Loading Data...
+                          </nz-option>
                     <!-- <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
                     <nz-option [nzValue]="'no'" nzLabel="No"></nz-option> -->
                 </nz-select>
@@ -36,6 +40,10 @@
                     nzAllowClear nzShowSearch>
                     <nz-option *ngFor="let distributor of distributors; index as i" [nzValue]="distributor?.id"
                         [nzLabel]="distributor?.firm_name"></nz-option>
+                        <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                            <span nz-icon nzType="loading" class="loading-icon"></span>
+                            Loading Data...
+                          </nz-option>
                     <!-- <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
                     <nz-option [nzValue]="'no'" nzLabel="No"></nz-option> -->
                 </nz-select>
@@ -44,6 +52,10 @@
                     (nzFocus)="global.getStatus('for_collateral')" nzAllowClear nzShowSearch>
                     <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
                     </nz-option>
+                    <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
+                        <span nz-icon nzType="loading" class="loading-icon"></span>
+                        Loading Data...
+                      </nz-option>
 
                 </nz-select>
                 <!-- </nz-select> -->
