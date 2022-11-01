@@ -185,7 +185,6 @@ export class ViewDistributorComponent implements OnInit {
 
     // Modal Actions
     isModalOpen: boolean = false
-    isDeleteUser: boolean = false
     isInActiveUser: boolean = false
     isUpdateStatus: boolean = false;
 
@@ -223,7 +222,6 @@ export class ViewDistributorComponent implements OnInit {
     }
 
     handleCancel() {
-        this.isDeleteUser = false;
         this.isModalOpen = false;
         this.isInActiveUser = false
         this.isAgreementUpload = false;

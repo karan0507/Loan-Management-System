@@ -50,11 +50,11 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   };
   ngOnInit(): void {
     this.scheduclePickUpForm = this.fb.group({
-      branch: ['', [Validators.required]],
+      branch: [null, [Validators.required]],
       pick_up_agent: [null, [Validators.required]],
-      date: [new Date(), [Validators.required]],
-      starttime: [new Date(), [Validators.required]],
-      endtime: [new Date(), [Validators.required]],
+      date: [null, [Validators.required]],
+      starttime: [null, [Validators.required]],
+      endtime: [null, [Validators.required]],
     })
 
     this.acRoute.queryParams.subscribe((res: any) => {
@@ -78,7 +78,12 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
       if (res?.success) {
         this.currPickupDetails = res?.data[0];
+        this.scheduclePickUpForm.get('branch').patchValue(this.currPickupDetails?.branch_name?.id)
         this.scheduclePickUpForm.get('pick_up_agent').patchValue(this.currPickupDetails?.delivery_agent?.id)
+        this.scheduclePickUpForm.get('starttime').patchValue(this.currPickupDetails?.start_time)
+        this.scheduclePickUpForm.get('date').patchValue(this.currPickupDetails?.branch_name?.id)
+        
+        
       }
     })
   }

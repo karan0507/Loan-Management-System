@@ -49,7 +49,7 @@ registerLocaleData(en);
         Ng2SearchPipeModule,
         NgxPermissionsModule.forRoot(),
         AgmCoreModule.forRoot({
-            apiKey: 'AIzaSyB-eXSG1k-1DwlcKkti_W1rH2dTQIaCrJc',
+            apiKey: 'AIzaSyCHCoRrdAnmVi5P4qgbCxhgdQOEovSmrxo',
         }),
         CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory })
     ],

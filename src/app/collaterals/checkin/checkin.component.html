@@ -51,7 +51,7 @@
                     <th>Scheduled Date/Time</th>
                     <th>Delivery Status</th>
                     <th>Delivery Agent</th>
-                    <th>Action</th>
+                    <!-- <th>Action</th> -->
                 </tr>
             </thead>
             <tbody>
@@ -71,7 +71,7 @@
                         <td>{{data?.delivery_agent ? data?.delivery_agent?.first_name + (data?.delivery_agent?.last_name
                             ? data?.delivery_agent?.last_name : '') : (data?.delivery_agent?.last_name ?
                             data?.delivery_agent?.last_name : '-')}} </td>
-                        <td>
+                        <!-- <td>
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
                                     [nzTrigger]="'click'" (click)="getSwitchValue(data)" [nzPlacement]="'bottomRight'"
@@ -86,7 +86,7 @@
                                     </ul>
                                 </nz-dropdown-menu>
                             </div>
-                        </td>
+                        </td> -->
                     </tr>
                     <tr [nzExpand]="expandSet.has(data.id)">
                         <div class="justify-content-center">
