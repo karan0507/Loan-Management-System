@@ -66,6 +66,10 @@
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="stateErrorTpl">
         <nz-select formControlName="state" (nzFocus)="getStates()" nzPlaceHolder="Select State"  (click)="isDirty = true">
           <nz-option *ngFor="let state of statesList" [nzValue]="state?.id" [nzLabel]="state?.name"></nz-option>
+          <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+            <span nz-icon nzType="loading" class="loading-icon"></span>
+            Loading Data...
+          </nz-option>
         </nz-select>
         <ng-template #stateErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please Select your State!</ng-container>

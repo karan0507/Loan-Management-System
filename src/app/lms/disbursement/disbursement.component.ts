@@ -113,13 +113,16 @@ export class DisbursementComponent implements OnInit {
       return;
     })
   }
-
+  isLoading:boolean=false;
   distributors:any[];
 getDistributors(){
+  this.isLoading=true;
   this.http.getDistributorsList().subscribe((res:any)=>{
     if (res?.success) {
+      this.isLoading=false;
       this.distributors = res?.data?.results;
     } else {
+      this.isLoading=false;
       this.message.error(res?.message);
     }
   })
@@ -127,12 +130,15 @@ getDistributors(){
 
 customers:any[];
   getCustomers(){
+    this.isLoading=true;
     let data = {}
     data['is_verifed'] = 'True'
     this.http.getCustomersList(data).subscribe((res:any)=>{
       if (res?.success) {
+        this.isLoading=false;
         this.customers = res?.data?.results;
       } else {
+        this.isLoading=false;
         this.message.error(res?.message);
       }
     })

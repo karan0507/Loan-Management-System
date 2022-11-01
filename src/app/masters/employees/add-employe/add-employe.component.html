@@ -144,15 +144,26 @@
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Password</nz-form-label>
         <nz-form-control [nzSpan]="14"  nzErrorTip="Please input your password!">
-          <input nz-input type="password" placeHolder="Please enter password" formControlName="password" (ngModelChange)="validateConfirmPassword()" (change)="isDirty = false" />
+          <nz-input-group [nzSuffix]="suffixTemplate">
+            <input [type]="passwordVisible ? 'text' : 'password'" nz-input formControlName="password" (ngModelChange)="validateConfirmPassword()" (change)="isDirty = false" placeholder="Enter your password"/>
+          </nz-input-group> 
+          <ng-template #suffixTemplate>
+            <i nz-icon [nzType]="passwordVisible ? 'eye-invisible' : 'eye'" (click)="passwordVisible = !passwordVisible"></i>
+          </ng-template>
         </nz-form-control>
       </nz-form-item>
+      
 
       <!-- confirm password-->
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Confirm Password</nz-form-label>
         <nz-form-control [nzSpan]="14"  [nzErrorTip]="passwordErrorTpl">
-          <input nz-input type="password" formControlName="confirm" placeholder="confirm your password" (change)="isDirty = true"/>
+          <nz-input-group [nzSuffix]="suffixTemplate2">
+            <input [type]="confirmPasswordVisible ? 'text' : 'password'" nz-input formControlName="confirm" placeholder="confirm your password" (change)="isDirty = true"/>
+          </nz-input-group>
+          <ng-template #suffixTemplate2>
+            <i nz-icon [nzType]="confirmPasswordVisible ? 'eye-invisible' : 'eye'" (click)="confirmPasswordVisible = !confirmPasswordVisible"></i>
+          </ng-template>
           <ng-template #passwordErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please confirm your password!</ng-container>
             <ng-container *ngIf="control.hasError('confirm')">Password is inconsistent!</ng-container>

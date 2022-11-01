@@ -101,39 +101,38 @@
                         <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Designation
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your Designation">
-                            <nz-select class="mb-xl-0 mb-2 me-2" nzAllowClear style="min-width: 10rem;" formControlName="designation"
-                                (nzFocus)="getDesignations()"  nzPlaceHolder="Select your Designation">
-                                <nz-option *ngFor="let item of designationList"  [nzLabel]="item.name" [nzValue]="item.id">
+                            <nz-select class="mb-xl-0 mb-2 me-2" nzAllowClear style="min-width: 10rem;"
+                                formControlName="designation" (nzFocus)="getDesignations()"
+                                nzPlaceHolder="Select your Designation">
+                                <nz-option *ngFor="let item of designationList" [nzLabel]="item.name"
+                                    [nzValue]="item.id">
                                 </nz-option>
                             </nz-select>
                         </nz-form-control>
                     </nz-form-item>
                 </div>
 
-                <div class="col-md-6">
+                <div class="col-md-6" *ngIf="!isEdit">
                     <nz-form-item>
-                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Designation
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Password
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your Designation">
-                            <nz-select class="mb-xl-0 mb-2 me-2" nzAllowClear style="min-width: 10rem;" formControlName="designation"
-                                (nzFocus)="getDesignations()"  nzPlaceHolder="Select your Designation">
-                                <nz-option *ngFor="let item of designationList"  [nzLabel]="item.name" [nzValue]="item.id">
-                                </nz-option>
-                            </nz-select>
+                            <nz-input-group>
+                                <input type="text" nz-input formControlName="password" placeholder="Enter Password" />
+                            </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
                 </div>
 
-                <div class="col-md-6">
+                <div class="col-md-6" *ngIf="!isEdit">
                     <nz-form-item>
-                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Designation
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Confirm Password
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your Designation">
-                            <nz-select class="mb-xl-0 mb-2 me-2" nzAllowClear style="min-width: 10rem;" formControlName="designation"
-                                (nzFocus)="getDesignations()"  nzPlaceHolder="Select your Designation">
-                                <nz-option *ngFor="let item of designationList"  [nzLabel]="item.name" [nzValue]="item.id">
-                                </nz-option>
-                            </nz-select>
+                            <nz-input-group>
+                                <input type="text" nz-input formControlName="confirm_password"
+                                    placeholder="Enter Confirm Password" />
+                            </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
                 </div>
@@ -160,7 +159,7 @@
                                             <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a>
                                         <a class="text-primary mr-3"
                                             *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file"
-                                            (click)="_currDocumentData = item; _currDocumentData['customerId']=_currCustomerId; isModalVisible = true; modalAction = 'verify';"
+                                            (click)="_currDocumentData = item; _currDocumentData['distributor_firm']=currentDistributorID; isModalVisible = true; modalAction = 'verify';"
                                             nz-tooltip nzTooltipTitle="Verify Document">
                                             <i nz-icon nzType="check-circle" nzTheme="outline"></i></a>
                                         <a class="text-primary mr-3"
@@ -169,7 +168,7 @@
                                             nz-tooltip nzTooltipTitle="Download Document">
                                             <i nz-icon nzType="download" nzTheme="outline"></i></a>
                                         <a class="text-primary mr-3"
-                                            (click)="_currDocumentData = item;_currDocumentData['customerId']=_currCustomerId ; isModalVisible = true; modalAction = 'upload';"
+                                            (click)="_currDocumentData = item;_currDocumentData['distributor_firm']=currentDistributorID; isModalVisible = true; modalAction = 'upload';"
                                             nz-tooltip nzTooltipTitle="Upload Document">
                                             <i nz-icon nzType="upload" nzTheme="outline"></i></a>
                                     </div>
@@ -192,3 +191,17 @@
         </div>
     </div>
 </main>
+
+<section *ngIf="isModalVisible">
+    <app-common-actions *ngIf="modalAction == 'view'" [isModalOpen]="isModalVisible" [action]="modalAction"
+        [_currDocumentData]="_currDocumentData"
+        (close)="modalAction = null;_currDocumentData = null; isModalVisible = false;"></app-common-actions>
+    <app-common-actions *ngIf="modalAction == 'verify'" [isModalOpen]="isModalVisible" [action]="modalAction"
+        [_currDocumentData]="_currDocumentData"
+        (close)="modalAction = null;_currDocumentData = null; isModalVisible = false;getDistributorsDetaisl()">
+    </app-common-actions>
+    <app-common-actions *ngIf="modalAction == 'upload'" [isModalOpen]="isModalVisible" [action]="modalAction"
+        [_currDocumentData]="_currDocumentData"
+        (close)="modalAction = null;_currDocumentData = null; isModalVisible = false; getDistributorsDetaisl()">
+    </app-common-actions>
+</section>

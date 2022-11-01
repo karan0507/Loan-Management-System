@@ -38,6 +38,10 @@
 
                     <nz-option *ngFor="let item of global?.statusList ; index as i " [nzValue]="item?.id"
                         [nzLabel]="item?.name"></nz-option>
+                        <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
+                            <span nz-icon nzType="loading" class="loading-icon"></span>
+                            Loading Data...
+                          </nz-option>
                 </nz-select>
 
             </div>

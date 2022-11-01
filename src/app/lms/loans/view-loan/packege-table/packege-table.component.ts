@@ -102,60 +102,25 @@ export class PackegeTableComponent implements OnInit {
     this.getPackages();
   }
 
-  //modal
-  isVisibleImages = false;
-  imageArray = [];
-  blockImage: any;
-  expandedImage: string = "";
-  invoiceArray = [];
-  insideModal: any;
-  title: any;
-
-  showModalPhoto(id): void {
-    this.title = "Images";
-    this.insideModal = true;
-    this.isVisibleImages = true;
-    this.fetchAdminCollateralPhotos(id);// this.isVisible = true;
-
-  }
-  onChangeImage(s) {
-    this.expandedImage = s;
-    this.blockImage = "";
-  }
-  closeModal() {
-    this.insideModal = null;
-    this.isVisibleImages = false;
-    this.imageArray = [];
-    this.blockImage = "";
-    this.expandedImage = "";
-    this.invoiceArray = [];
-  }
-
-  /// fetch admin photos
-  fetchAdminCollateralPhotos(id) {
-    this.api_call_loader['button'] = true;
-    this.http.viewCollateralPhotos(id).subscribe((res: any) => {
-      if (res.success) {
-        if (res?.data) {
-          this.imageArray = res?.data;
-          if (this.imageArray) {
-            this.blockImage = this.imageArray[0];
-          }
-        }
-      } else {
-        this.imageArray = [
-          "../../../../assets/images/others/Rectangle 3590.svg",
-          "../../../../assets/images/others/Rectangle 3591.svg",
-          "../../../../assets/images/others/Rectangle 3592.svg",
-          "../../../../assets/images/others/Rectangle 3593.svg",
-          "../../../../assets/images/others/Rectangle 3594.svg",
-        ]
-        this.blockImage = this.imageArray[0];
-        this.message.error(res.message);
-      }
-      this.api_call_loader['button'] = false;
-    }
-    )
-  }
+   //modal
+   isVisibleImages = false;
+   imageArray = [];
+   expandedImage: string;
+   insideModal: any;
+   isInvoiceModal:boolean;
+   openImageModal(isInvoice,collateralImages): void {
+     this.isInvoiceModal= isInvoice;
+     this.insideModal = !isInvoice;
+     this.isVisibleImages = true;
+     this.imageArray= collateralImages;
+     this.expandedImage = this.imageArray[0]?.collateral_photo_image;
+   }
+ 
+   closeModal() {
+     this.insideModal = null;
+     this.isVisibleImages = false;
+     this.imageArray = [];
+     this.expandedImage = null;
+   }
 
 }
