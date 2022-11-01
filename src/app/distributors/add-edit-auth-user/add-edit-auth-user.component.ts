@@ -28,7 +28,9 @@ export class AddEditAuthUserComponent implements OnInit {
 designationList : any = []
 states : any = []
 // Documents:
-finalDocMaster : any = []
+finalDocMaster : any = [];
+modalAction : any;
+_currDocumentData : any;
   constructor(private fb : FormBuilder, private http:HttpService, private acroute:ActivatedRoute, private router : Router, 
     private gloabl:GlobalServicesService, private message:NzMessageService) { }
 
@@ -42,7 +44,9 @@ finalDocMaster : any = []
       pincode: [null, [Validators.required]],
       phone_no: [null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
       designation: [null, [Validators.required]],
-      email: ['', [Validators.required, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")],],
+      email: ['', [Validators.required, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")]],
+      password: [null],
+      confirm_password: [null],
     })
 
     this.acroute.params.subscribe((param:any)=>{
@@ -69,7 +73,7 @@ finalDocMaster : any = []
     }
     this.http.getAuthUserDetails(this.currAuthUserId).subscribe((res:any)=>{
       this.currAuthUserDetails = res?.data;
-    
+    this.finalDocMaster = this.currAuthUserDetails?.kyc_documents
       this.authUserForm.get('full_name').patchValue(this.currAuthUserDetails?.full_name)
       this.authUserForm.get('addr_1').patchValue(this.currAuthUserDetails?.address_line_1)
       this.authUserForm.get('addr_2').patchValue(this.currAuthUserDetails?.address_line_2)
@@ -77,7 +81,7 @@ finalDocMaster : any = []
       this.authUserForm.get('state').patchValue(this.currAuthUserDetails?.state)
       this.authUserForm.get('pincode').patchValue(this.currAuthUserDetails?.pincode)
       this.authUserForm.get('phone_no').patchValue(this.currAuthUserDetails?.mobile)
-      this.authUserForm.get('designation').patchValue(this.currAuthUserDetails?.designation?.id)
+      this.authUserForm.get('designation').patchValue(this.currAuthUserDetails?.designation?.designation_id)
       this.authUserForm.get('email').patchValue(this.currAuthUserDetails?.email)
     })
 
@@ -107,8 +111,8 @@ finalDocMaster : any = []
     form.append('designation',this.authUserForm.get('designation').value)
     form.append('pincode',this.authUserForm.get('pincode').value)
     form.append('distributor_firm',this.currDistributorFirmId)
-    // form.append('password',this.authUserForm.get('').value)
-    // form.append('confirm_password',this.authUserForm.get('').value)
+    form.append('password',this.authUserForm.get('password').value)
+    form.append('confirm_password',this.authUserForm.get('confirm_password').value)
 
     this.http.addEditAuthUserData(form).subscribe((res:any)=>{
       if(res.success){
