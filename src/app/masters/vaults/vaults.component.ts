@@ -181,14 +181,17 @@ customRanges = {
 
   //filter by
   status: any;
-
+  isLoading:boolean=false;
   //getLenders
   lendersList: any[] = [];
   getLendersList() {
+    this.isLoading=true;
     this.http.getParentLendersList(null).subscribe(res => {
       if (res?.success) {
+        this.isLoading=false;
         this.lendersList = res?.data?.results;
       } else {
+        this.isLoading=false;
         this.message.error(res?.message);
       }
     })

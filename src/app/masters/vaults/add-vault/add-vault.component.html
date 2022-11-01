@@ -50,6 +50,10 @@
         <nz-form-control [nzSpan]="14"  [nzErrorTip]="stateErrorTpl">
           <nz-select class="w-100" (nzFocus)="getStates()" nzPlaceHolder="Select State" formControlName="state" (change)="isDirty = true" nzShowSearch nzAllowClear>
             <nz-option *ngFor="let item of states" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
+            <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+              <span nz-icon nzType="loading" class="loading-icon"></span>
+              Loading Data...
+            </nz-option>
           </nz-select>
           <ng-template #stateErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please select state!</ng-container>
@@ -81,10 +85,18 @@
                nzMode="multiple"  nzPlaceHolder="Select Branch" (click)="isDirty = true">
                 <nz-option *ngFor="let branch of branchList" [nzValue]="branch.id" [nzLabel]="branch.branch_name">
                 </nz-option>
+                <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                  <span nz-icon nzType="loading" class="loading-icon"></span>
+                  Loading Data...
+                </nz-option>
               </nz-select>
               <nz-select *ngIf="this.addVaultForm.get('branchLenderToggle').value=='2'" (nzFocus)="getLenderList()" (change)="isDirty = true"
               formControlName="lender_value" nzPlaceHolder="Select Lender">
                 <nz-option *ngFor="let item of lenderList" [nzValue]="item.id" [nzLabel]="item.display_name">
+                  <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                    <span nz-icon nzType="loading" class="loading-icon"></span>
+                    Loading Data...
+                  </nz-option>
                 </nz-option>
               </nz-select>
             </div>

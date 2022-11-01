@@ -157,10 +157,13 @@ export class AddVaultComponent implements OnInit, ComponentCanDeactivate {
   //get branches
   branchList: any[];
   getBranches() {
+    this.isLoading=true;
     this.http.getBranchList().subscribe(res => {
       if (res?.success) {
+        this.isLoading=false;
         this.branchList = res?.data?.results;
       } else {
+        this.isLoading=false;
         this.message.error(res?.message);
       }
     })
@@ -176,23 +179,29 @@ export class AddVaultComponent implements OnInit, ComponentCanDeactivate {
       }
     }
   }
-
+  isLoading:boolean=false;
   lenderList: any[] = [];
   getLenderList() {
+    this.isLoading=true;
     this.http.getChildLendersList(null).subscribe(res => {
       if (res?.success) {
+        this.isLoading=false;
         this.lenderList = res?.data?.results;
       } else {
+        this.isLoading=false;
         this.message.error(res?.message);
       }
     })
   }
-
+  
   getStates() {
+    this.isLoading=true;
     this.http.getStates().subscribe((res: any) => {
       if (res?.success) {
+        this.isLoading=false;
         this.states = res?.data
       } else {
+        this.isLoading=false;
         this.message.error(res?.message)
       }
     })
