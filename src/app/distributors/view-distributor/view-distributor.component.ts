@@ -14,12 +14,15 @@ import { th } from 'date-fns/locale';
     styleUrls: ['./view-distributor.component.css']
 })
 export class ViewDistributorComponent implements OnInit {
+    _currDocumentData : any;
+    isModalVisible : boolean = false;
+    modalAction : any;
     currStatus: any;
     selectedIndex = 0;
     cardLoader = {
         'dashboard': false,
         'btnLoader': false,
-        'colList':false
+        'colList': false
     }
     //Stacked Area Chart
     themeColors = this.colorConfig.get().colors;
@@ -138,9 +141,9 @@ export class ViewDistributorComponent implements OnInit {
 
 
     // Collateral Data Vars
-    colPage:any = 1;
-    colLimit : any ='30';
-    col_total_count : any
+    colPage: any = 1;
+    colLimit: any = '30';
+    col_total_count: any
     collateralSearchValue: any
     collateralDateValue: any
     collateralFilterValue: any
@@ -256,7 +259,7 @@ export class ViewDistributorComponent implements OnInit {
     }
 
     updateDistributorStatus() {
-       this.cardLoader['btnLoader'] = true;
+        this.cardLoader['btnLoader'] = true;
         let data = { 'status_id': this.currStatus }
         data['remarks'] = this.remarks ? this.remarks : ''
         this.http.activeInActiveDistributor(this._currDistributorId, data).subscribe((res: any) => {
@@ -350,7 +353,9 @@ export class ViewDistributorComponent implements OnInit {
     }
 
     getDistributorLoansList() {
-        this.http.getDistributorLoansList(this._currDistributorId).subscribe((res: any) => {
+        let data = {}
+        data['distributor_id'] = this._currDistributorId
+        this.http.getDistributorLoansList(data).subscribe((res: any) => {
             if (res?.success) {
                 // console.log(res);
                 this.loanDataList = res?.data?.results
@@ -360,21 +365,21 @@ export class ViewDistributorComponent implements OnInit {
     }
 
     getDistributorCollateralsList(tableFilter?) {
-        let data={};
+        let data = {};
         if (this.collateralSearchValue) {
             this.colPage = 1;
             data['page'] = this.colPage
             data['keyword'] = this.collateralSearchValue
-          }
-          if (tableFilter) {
+        }
+        if (tableFilter) {
             this.colPage = tableFilter?.pageIndex;
             this.colLimit = tableFilter?.pageSize;
             data['page'] = this.colPage
             data['limit'] = this.colLimit
-          } else {
+        } else {
             data['page'] = this.colPage
             data['limit'] = this.colLimit
-          }
+        }
         this.http.getDistributorCollateralsList(this._currDistributorId).subscribe((res: any) => {
             if (res?.success) {
                 this.collateralDataList = res?.data?.results
@@ -392,6 +397,7 @@ export class ViewDistributorComponent implements OnInit {
             }
         })
     }
+
 }
 
 

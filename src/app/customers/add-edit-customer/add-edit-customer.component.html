@@ -62,10 +62,13 @@
                     <nz-form-item>
                         <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Alternate Phone no
                         </nz-form-label>
-                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your phone no!">
+                        <nz-form-control [nzSm]="16" [nzXs]="24" [nzErrorTip]="altMobileCheck ? 'Alternate number cannot be same' : 'Please check your phone no!'">
                             <nz-input-group>
                                 <input type="text" max="10" nz-input formControlName="alt_phone_no"
                                     placeholder="Enter alt phone no" OnlyNumber noSpecialCharacter />
+                                    <div *ngIf="customerForm.get('phone_no').value == customerForm.get('alt_phone_no').value">
+                                        <label class="text-danger">Alternate number cannot be same!</label>
+                                    </div>
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -333,7 +336,7 @@
     <div class="total-section text-center">
         <div class="d-flex justify-content-end m-3">
             <button nz-button class="text-black border-dark px-5" nzType="default" nzGhost>Reset</button>
-            <button nz-button nzType="primary" [nzLoading]="saveBtnLoader" [disabled]="customerForm.invalid" (click)="submitCustomerDetails()"
+            <button nz-button nzType="primary" [nzLoading]="saveBtnLoader" [disabled]="customerForm.invalid || (customerForm.get('phone_no').value == customerForm.get('alt_phone_no').value)" (click)="submitCustomerDetails()"
                 class="ml-3  px-5 text-white border-0">Save</button>
         </div>
     </div>

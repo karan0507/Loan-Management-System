@@ -252,17 +252,7 @@
                                 :
                                 '--' }}</h6>
                         </div>
-                        <div class="col-md-12 d-flex flex-column">
-                            <label class="text-muted">Address</label>
-                            <h6>
-                                {{distributorFirmDetails?.distributor_firm_branch_details ?
-                                (distributorFirmDetails?.distributor_firm_branch_details?.branch_full_address?.branch_full_address
-                                ?
-                                distributorFirmDetails?.distributor_firm_branch_details?.branch_full_address?.branch_full_address
-                                : '') :
-                                '--' }}
-                            </h6>
-                        </div>
+                       
                         <div class="col-md-3 d-flex flex-column">
                             <label class="text-muted">City/State</label>
                             <h6> {{distributorFirmDetails?.distributor_firm_branch_details ?
@@ -280,6 +270,17 @@
                                 distributorFirmDetails?.distributor_firm_branch_details?.branch_city_state?.branch_city_state
                                 : '') :
                                 '--' }}</h6>
+                        </div>
+                        <div class="col-md-12 d-flex flex-column">
+                            <label class="text-muted">Address</label>
+                            <h6>
+                                {{distributorFirmDetails?.distributor_firm_branch_details ?
+                                (distributorFirmDetails?.distributor_firm_branch_details?.branch_full_address?.branch_full_address
+                                ?
+                                distributorFirmDetails?.distributor_firm_branch_details?.branch_full_address?.branch_full_address
+                                : '') :
+                                '--' }}
+                            </h6>
                         </div>
 
                     </div>
@@ -965,3 +966,7 @@
             [nzLoading]="cardLoader['btnLoader']" (click)="updateDistributorStatus()">Update</button>
     </ng-template>
 </section>
+
+<app-common-actions *ngIf="modalAction == 'view'" [isModalOpen]="isModalVisible" [action]="modalAction"
+[_currDocumentData]="_currDocumentData"
+(close)="modalAction = null;_currDocumentData = null; isModalVisible = false;"></app-common-actions>
