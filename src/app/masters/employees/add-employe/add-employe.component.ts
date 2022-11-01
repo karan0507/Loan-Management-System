@@ -17,6 +17,8 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
   isDirty = false;
   branchList: Array<any>;
   branchData: string[] = [];
+  passwordVisible: boolean = false;
+  confirmPasswordVisible: boolean = false;
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router,
     private acRoute: ActivatedRoute) {
   }
