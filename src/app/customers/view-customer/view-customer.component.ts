@@ -113,6 +113,7 @@ export class ViewCustomerComponent implements OnInit {
   custDateValue: any
   custFilterValue: any
   customerTransactionList: any = [  ]
+  customerMatrics:any
 
   // Loan Data Vars
   loanSearchValue: any
@@ -375,6 +376,14 @@ export class ViewCustomerComponent implements OnInit {
           }else if(item.name == "Total Distributors"){
            return {...item, value : this.total_eligible.distributors}
           }
+          // this.dashboardCardData = this.dashboardCardData.map(item => {
+          //   if(item.name == "Total Active Loans"){
+          //    return{...item, value : this.total_eligible.total_active_loan}
+          //   }else if(item.name == "Total Collaterals"){
+          //    return {...item, value : this.total_eligible.total_collateral_loan}
+          //   }else if(item.name == "Total Distributors"){
+          //    return {...item, value : this.total_eligible.distributors}
+          //   }
         })  
         this.customersChartData = [this.total_eligible.total_disbused_loan, this.total_eligible.total_interest_loan , 
         this.total_eligible.total_delayed , this.total_eligible.total_fees_loan ];
