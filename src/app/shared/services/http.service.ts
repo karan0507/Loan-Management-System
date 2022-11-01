@@ -138,6 +138,14 @@ export class HttpService {
     return this.http.get(this.url + '', data);
   }
 
+  public addEditAuthUserData(data) {
+    return this.http.post(this.url + 'internal-admin/add-edit-internal-admin-distributor-authorized-user/', data)
+  }
+
+  public approveRejectAuthUser(data) {
+    return this.http.post(this.url + 'internal-admin/change-internal-admin-distributor-authorized-user-status/', data)
+  }
+
   public veryifyDistributorDocument(data) {
     return this.http.post(this.url + 'internal-admin/verify-internal-admin-distributor-kyc-doc/', data)
   }

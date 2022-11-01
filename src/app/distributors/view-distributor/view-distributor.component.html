@@ -956,7 +956,7 @@
             </a>
             <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu nzSelectable>
-                    <li nz-menu-item>Edit</li>
+                    <li nz-menu-item [routerLink]="'/distributors/edit-distributor'" [queryParams]="{id:_currDistributorId}">Edit</li>
                     <li nz-menu-item>Make Inactive</li>
                     <li nz-menu-item (click)="getAgreement(); isModalOpen = true; isAgreementView = true">Show Agreement
                     </li>
