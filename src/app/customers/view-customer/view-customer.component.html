@@ -18,12 +18,7 @@
                 class="ml-3 text-muted">{{AdminDetails?.customer_details?.email ?
                 AdminDetails?.customer_details?.email:'-' }}</label>
         </div>
-        <nz-select name="value" class="mb-2" [(ngModel)]="currStatus" style="min-width: 10rem;"
-            (nzFocus)="global.getStatus('for_customer')" (ngModelChange)="updateCustomerStatus($event)"
-            nzPlaceHolder="Choose status" nzAllowClear>
-            <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
-            </nz-option>
-        </nz-select>
+        <button nz-button nzType="default" (click)="isModalOpen= true; isUpdateStatus = true">Update Status</button>
     </div>
     <!-- <div class="row">
       
@@ -67,8 +62,9 @@
     <nz-tabset [nzTabPosition]="'top'" [(nzSelectedIndex)]="selectedIndex" (nzSelectChange)="onTabChange($event)"
         [nzTabBarExtraContent]="extraTemplate">
         <ng-template #extraTemplate>
-            <nz-select class="mb-2 mr-2" style="min-width: 10rem;" [(ngModel)]="currDistributor" nzAllowClear
-                (ngModelChange)="multipleAPICall()" (nzFocus)="getDistributorList()" nzPlaceHolder="Filter By Distributor">
+            <nz-select class="mb-2 mr-2 select" [(ngModel)]="currDistributor" nzAllowClear
+                (nzFocus)="getDistributorList()" (ngModelChange)="multipleAPICall()"
+                nzPlaceHolder="Filter By Distributor">
                 <nz-option *ngFor="let item of distributorList" [nzValue]="item?.id" [nzLabel]="item?.firm_name">
                 </nz-option>
             </nz-select>
@@ -291,10 +287,10 @@
                                     </h6>
                                     <span class="font-size-12 mx-3 text-muted">{{item?.document_status ?
                                         item?.document_status:'-'}}</span>
-                                        <!-- *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file" -->
-                                        <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document"
+                                    <!-- *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file" -->
+                                    <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document"
                                         (click)="openKycPhotos(item)">
-                                        <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a>   
+                                        <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a>
                                     <!-- <i nz-icon class="pointer mb-1 " nzType="eye" nzTheme="outline"
                                     (click)="openKycPhotos(item)"></i> -->
                                 </div>
@@ -302,10 +298,10 @@
                                     <h6>{{item?.document_master_name ? item?.document_master_name:'-'}}:
                                         <span *ngIf="item?.document_master_name == 'Aadhar Card'">
                                             {{maskedAadhar ? maskedAadhar:'-'}}
-                                        </span> 
+                                        </span>
                                         <span *ngIf="item?.document_master_name == 'Pan'">
                                             {{maskedPan ? maskedPan:'-'}}
-                                        </span> 
+                                        </span>
                                     </h6>
                                 </div>
                             </div>
@@ -702,8 +698,18 @@
 
 
 <section>
-    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="null"
-        [nzClosable]="isDeleteUser ? false : true " (nzOnCancel)="handleCancel()" [nzFooter]="null">
+    <ng-template #modalFooter>
+        <button nz-button nzType="link" (click)="handleCancel()">Cancel</button>
+
+        <button *ngIf="isUpdateStatus" nz-button nzType="primary"  class=" text-white border-0"
+         [disabled]="currStatus ? false : true" [nzLoading]="cardLoader['btnLoader']" (click)="updateCustomerStatus()">Update</button>
+    </ng-template>
+    <ng-template #modalTitle>
+       Update Status
+    </ng-template>
+    
+    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="isUpdateStatus ? modalTitle : null"
+        [nzClosable]="isDeleteUser ? false : true " (nzOnCancel)="handleCancel()" [nzFooter]="isUpdateStatus ? modalFooter :null">
 
         <section *ngIf="isInActiveUser">
             <div class="d-flex flex-column justify-content-center">
@@ -734,49 +740,82 @@
                 </div>
             </div>
         </section>
+
+        <section *ngIf="isUpdateStatus">
+            <div class="row">
+                <div class="col-md-12 mb-4">
+                    <div class="d-flex row">
+                        <div class="col-md-4">
+                            <h6>Select Status: </h6>
+                        </div>
+                        <div class="col-md-8">
+                            <nz-select name="value" class="mb-2" [(ngModel)]="currStatus" style="min-width: 10rem;"
+                                (nzFocus)="global.getStatus('for_customer')" nzPlaceHolder="Choose status"
+                                nzAllowClear>
+                                <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name"
+                                    [nzValue]="item?.id">
+                                </nz-option>
+                            </nz-select>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="d-flex row">
+                        <div class="col-md-4">
+                            <h6>Remarks:</h6>
+                        </div>
+                        <div class="col-md-8">
+                            <textarea [(ngModel)]="remarks" nz-input placeholder="Enter Remarks"
+                                [nzAutosize]="{ minRows: 3, maxRows: 5 }"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
     </nz-modal>
 </section>
 
 <section>
-  <nz-modal [(nzVisible)]="isVisible" [nzContent]="modalContent" [nzTitle]="kycTitle"
-  (nzOnCancel)="handleCancel()" [nzFooter]="modalFooterApprove">
-  <ng-template #modalContent>
-     <div *ngIf="blankValue.length>0">
-        <p>{{blankValue}}</p>
-     </div>
-     <section *ngIf="blankValue.length==0">
-
-        <section *ngIf="kycStatus==true">
-            <nz-radio-group [(ngModel)]="currentDocumentType" nzButtonStyle="solid">
-                <label class="mb-3 mb-md-0" nz-radio [nzValue]="1">Front View</label>
-                <label class="mb-3 mx-3 mb-md-0" nz-radio [nzValue]="2">Back View</label>
-            </nz-radio-group>
-        </section>
-      
-        <div class="my-5" *ngIf="kycStatus==true" >
-            <!-- <h6> {{ _currDocumentData?.document_master_name }}</h6> -->
-
-            <div *ngIf="currentDocumentType == 1">
-                <embed  [src]="frontFile" class="w-100 h-100">
+    <nz-modal [(nzVisible)]="isVisible" [nzContent]="modalContent" [nzTitle]="kycTitle" (nzOnCancel)="handleCancel()"
+        [nzFooter]="modalFooterApprove">
+        <ng-template #modalContent>
+            <div *ngIf="blankValue.length>0">
+                <p>{{blankValue}}</p>
             </div>
-            <div *ngIf="currentDocumentType == 2">
-                <embed  [src]="backFile" class="w-100 h-100">
-            </div>
-        </div>
-        <div class="my-5" *ngIf="kycStatus==false">
-            <embed  [src]="singleFile" class="w-100 h-100">
-        </div>
-        <div class="d-flex">
-            <p>{{remarks}}</p>
-        </div>
-    </section>
-     <!-- <p>abcd ef gh i</p> -->
-    </ng-template>
+            <section *ngIf="blankValue.length==0">
 
-    <ng-template #modalFooterApprove>
-        <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
-    </ng-template>
+                <section *ngIf="kycStatus==true">
+                    <nz-radio-group [(ngModel)]="currentDocumentType" nzButtonStyle="solid">
+                        <label class="mb-3 mb-md-0" nz-radio [nzValue]="1">Front View</label>
+                        <label class="mb-3 mx-3 mb-md-0" nz-radio [nzValue]="2">Back View</label>
+                    </nz-radio-group>
+                </section>
 
-  </nz-modal>
+                <div class="my-5" *ngIf="kycStatus==true">
+                    <!-- <h6> {{ _currDocumentData?.document_master_name }}</h6> -->
+
+                    <div *ngIf="currentDocumentType == 1">
+                        <embed [src]="frontFile" class="w-100 h-100">
+                    </div>
+                    <div *ngIf="currentDocumentType == 2">
+                        <embed [src]="backFile" class="w-100 h-100">
+                    </div>
+                </div>
+                <div class="my-5" *ngIf="kycStatus==false">
+                    <embed [src]="singleFile" class="w-100 h-100">
+                </div>
+                <div class="d-flex">
+                    <p>{{remarks}}</p>
+                </div>
+            </section>
+            <!-- <p>abcd ef gh i</p> -->
+        </ng-template>
+
+        <ng-template #modalFooterApprove>
+            <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
+        </ng-template>
+
+    </nz-modal>
 
 </section>

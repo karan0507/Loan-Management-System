@@ -16,9 +16,9 @@ export class CheckinComponent implements OnInit {
   api_call_loader = {
     'listLoader': false,
     'accordian': false,
-    'listLoader1':false,
+    'listLoader1': false,
   }
-  vaultsList : any =[]
+  vaultsList: any = []
   isModalOpen: boolean = false
   isCheckPakage: boolean = false
   isDeletePickUp: boolean = false
@@ -34,13 +34,13 @@ export class CheckinComponent implements OnInit {
   checkinDataSet: any = []
   date: any
   currentCustomerData: any;
-  isVisibleImages:boolean=false;
-  imageArray =[];
-  invoiceArray =[];
-  blockImage:any;
-  expandedImage : string="";
-  title:any;
-  insideModal:any;
+  isVisibleImages: boolean = false;
+  imageArray = [];
+  invoiceArray = [];
+  blockImage: any;
+  expandedImage: string = "";
+  title: any;
+  insideModal: any;
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
     differenceInCalendarDays(current, new Date()) > 0;
@@ -77,13 +77,13 @@ export class CheckinComponent implements OnInit {
 
   handleCancel() {
     this.isModalOpen = false;
-    this.insideModal=null;
-    this.isVisibleImages=false;
-    this.imageArray=[];
-    this.blockImage="";
-    this.expandedImage="";
+    this.insideModal = null;
+    this.isVisibleImages = false;
+    this.imageArray = [];
+    this.blockImage = "";
+    this.expandedImage = "";
     // this.isVisibleInvoice=false;
-    this.invoiceArray=[];
+    this.invoiceArray = [];
   }
 
   ngOnInit(): void {
@@ -123,7 +123,7 @@ export class CheckinComponent implements OnInit {
       data['from_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
       data['to_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
     }
-    if(this._currPartner){
+    if (this._currPartner) {
       data['delivery_agent'] = this._currPartner
     }
     data['delivery_type'] = "PICKUP"
@@ -145,9 +145,9 @@ export class CheckinComponent implements OnInit {
   getCollateralDetails(id) {
     this.isModalOpen = true;
     this.isCheckPakage = true
-    this.api_call_loader['listLoader1']=true;
+    this.api_call_loader['listLoader1'] = true;
     this.http.getCollateralCheckinList(id).subscribe((res: any) => {
-      this.api_call_loader['listLoader1']=false;
+      this.api_call_loader['listLoader1'] = false;
       if (res?.success) {
         this.checkinDataSet = res?.data
       }
@@ -162,11 +162,11 @@ export class CheckinComponent implements OnInit {
     this.getCheckingList();
   }
 
-  getVaultsList(){
+  getVaultsList() {
     let data = {}
-    this.http.getVaultList(data).subscribe((res:any)=>{
-      if(res?.success){
-          this.vaultsList = res?.data?.results;
+    this.http.getVaultList(data).subscribe((res: any) => {
+      if (res?.success) {
+        this.vaultsList = res?.data?.results;
       }
     })
   }
@@ -188,6 +188,7 @@ export class CheckinComponent implements OnInit {
 
     if (checked) {
       this.expandSet.add(id);
+      this.getCollateralDetails(id)
       // this.getIdWiseData(this._currentId = id, index);
     } else {
       this.expandSet.delete(id);
@@ -232,7 +233,7 @@ export class CheckinComponent implements OnInit {
     }
   }
 
-  getDeliveryPartner(){
+  getDeliveryPartner() {
     let data = {}
     data['page'] = 1;
     data['limit'] = 30;
@@ -242,75 +243,76 @@ export class CheckinComponent implements OnInit {
     })
   }
 
-  openModal(id){
-    this.title="Images";
-    this.insideModal=true;
-    this.isVisibleImages=true;
+  openModal(id) {
+    this.title = "Images";
+    this.insideModal = true;
+    this.isVisibleImages = true;
     this.fetchAdminCollateralPhotos(id);
   }
 
-  fetchAdminCollateralPhotos(id){
-    this.api_call_loader['button']=true;
-    this.http.viewCollateralPhotos(id).subscribe((res : any)=>{
-      if(res.success){
-        if(res?.data){
+  fetchAdminCollateralPhotos(id) {
+    this.api_call_loader['button'] = true;
+    this.http.viewCollateralPhotos(id).subscribe((res: any) => {
+      if (res.success) {
+        if (res?.data) {
           this.imageArray = res?.data;
-          if(this.imageArray){
-          this.blockImage = this.imageArray[0];}
-         }
-      } else{
-        this.imageArray=[
+          if (this.imageArray) {
+            this.blockImage = this.imageArray[0];
+          }
+        }
+      } else {
+        this.imageArray = [
           "../../../../assets/images/others/Rectangle 3590.svg",
           "../../../../assets/images/others/Rectangle 3591.svg",
           "../../../../assets/images/others/Rectangle 3592.svg",
           "../../../../assets/images/others/Rectangle 3593.svg",
           "../../../../assets/images/others/Rectangle 3594.svg",
         ]
-        this.blockImage=this.imageArray[0];
+        this.blockImage = this.imageArray[0];
         this.message.error(res.message);
         // this.isVisibleImages=false;
       }
-      this.api_call_loader['button']=false;
-    } 
-    )
-  }
-
-  onChangeImage(s){
-    this.expandedImage = s;
-    this.blockImage="";
-   }
-  closeModal(){
-    this.isVisibleImages=false;
-    this.imageArray=[];
-    this.blockImage="";
-    this.expandedImage="";
-    
-  }
-
-  fetchAdminCollateralInvoice(id){
-    this.http.viewCollateralInvoice(id).subscribe((res : any)=>{
-      if(res?.success){
-      if(res?.data){
-       this.invoiceArray = res?.data;
-      }
-    } else{
-      this.invoiceArray=[
-        '../../../assets/images/others/Rectangle 3501.png',
-        '../../../assets/images/others/Rectangle 3502.png',
-        
-      ]
-      this.message.error(res.message);
+      this.api_call_loader['button'] = false;
     }
-  }
     )
   }
 
-    
-  showModalInvoice(id) : void{
+  onChangeImage(s) {
+    this.expandedImage = s;
+    this.blockImage = "";
+  }
+  closeModal() {
+    this.isVisibleImages = false;
+    this.imageArray = [];
+    this.blockImage = "";
+    this.expandedImage = "";
+
+  }
+
+  fetchAdminCollateralInvoice(id) {
+    this.http.viewCollateralInvoice(id).subscribe((res: any) => {
+      if (res?.success) {
+        if (res?.data) {
+          this.invoiceArray = res?.data;
+        }
+      } else {
+        this.invoiceArray = [
+          '../../../assets/images/others/Rectangle 3501.png',
+          '../../../assets/images/others/Rectangle 3502.png',
+
+        ]
+        this.message.error(res.message);
+      }
+    }
+    )
+  }
+
+
+  showModalInvoice(id): void {
     // this.isVisibleInvoice=true;
-    this.title="Invoice";
-    this.insideModal=false;
-    this.isVisibleImages=true;
+    this.title = "Invoice";
+    this.insideModal = false;
+    this.isVisibleImages = true;
     this.fetchAdminCollateralInvoice(id);
   }
 

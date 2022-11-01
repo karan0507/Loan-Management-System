@@ -25,7 +25,8 @@ export class ViewCustomerComponent implements OnInit {
   status:any;
   colstatus:any;
   cardLoader = {
-    'dashboard': false
+    'dashboard': false,
+    'btnLoader':false
   }
   _currCustomerId: any;
   AdminDetails:any;
@@ -159,7 +160,7 @@ export class ViewCustomerComponent implements OnInit {
   isModalOpen: boolean = false
   isDeleteUser: boolean = false
   isInActiveUser: boolean = false
-
+  isUpdateStatus : boolean = false;
   
   ngOnInit(): void {
     this.collateralPage = 1
@@ -223,6 +224,9 @@ export class ViewCustomerComponent implements OnInit {
   handleCancel() {
     this.isDeleteUser = false;
     this.isModalOpen = false;
+    this.isUpdateStatus = false;
+    this.remarks = null;
+    this.currStatus = null
     this.isInActiveUser = false;
     this.isVisible=false;
     this.blankValue="";
@@ -236,15 +240,21 @@ export class ViewCustomerComponent implements OnInit {
     this.router.navigateByUrl('/customer')
   }
 
-  updateCustomerStatus(data) {
+  updateCustomerStatus() {
+    this.cardLoader['btnLoader'] = true;
     let params = {}
-    params['status_id'] = data
+    params['status_id'] = this.currStatus;
+    params['remarks'] = this.remarks
     this.http.activeInActiveCustomer(this._currCustomerId, params).subscribe((res: any) => {
       if (res?.success) {
         this.message.success(res?.message);
+        this.cardLoader['btnLoader'] = false;
       } else {
         this.message.error(res?.message)
+        this.cardLoader['btnLoader'] = false;
       }
+    },error=>{
+      this.cardLoader['btnLoader'] = false;
     })
   }
 
@@ -530,4 +540,13 @@ export class ViewCustomerComponent implements OnInit {
     this.isVisible=true;
   }
   }
+
+  getDistributorList() {
+    this.http.getDistributorsList().subscribe((res: any) => {
+      if (res) {
+        this.distributorList = res?.data?.results
+      }
+    })
+  }
+
 }
