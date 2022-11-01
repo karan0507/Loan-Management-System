@@ -122,11 +122,13 @@ export class GlobalServicesService {
            
             return this.searchList;
       }
-
+     globalLoader:boolean=false;
       getStatus(gateway?) {
+            this.globalLoader=true;
             let data = { status: gateway }
             this.http.getStatusForActions(data).subscribe((res: any) => {
                   if (res?.success) {
+                        this.globalLoader=false;
                         this.statusList = res?.data
                         console.log(this.statusList);
                         

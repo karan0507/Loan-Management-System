@@ -12,18 +12,7 @@ import { HttpService } from 'src/app/shared/services/http.service';
   styleUrls: ['./add-edit-distributor.component.css']
 })
 export class AddEditDistributorComponent implements OnInit, ComponentCanDeactivate {
-
-  // canDeactivate(): boolean;
-
-
-
-  // @HostListener('window:beforeunload', ['$event'])
-  // unloadNotification($event: any) {
-  //     if (!this.canDeactivate()) {
-  //         $event.returnValue =true;
-  //     }
-  // }
-  // Document Vars
+  debounce : any
   finalDocMaster: any = [];
   _currDocumentData: any
   isModalVisible: boolean = false;
@@ -137,7 +126,6 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
         account_number: [null, [Validators.required]],
         ifsc_code: [null, [Validators.required]],
         branch: [null, [Validators.required]],
-        id: [null]
       });
     }
   }
@@ -238,10 +226,13 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
         this.distributorForm.get('email').patchValue(this.currentDistributorDetials?.firm_contact_details?.email ? this.currentDistributorDetials?.firm_contact_details?.email : null)
         this.distributorForm.get('tan_number').patchValue(this.currentDistributorDetials?.tan_number ? this.currentDistributorDetials?.tan_number : null)
 
-        this.currentDistributorDetials.bank_details.forEach(element => {
-         this.addNewBankDetails(element)
-        });
-
+        if(this.currentDistributorDetials?.bank_details){
+          this.currentDistributorDetials?.bank_details.forEach(element => {
+            this.addNewBankDetails(element)
+           });
+        }else{
+          this.addNewBankDetails()
+        }
         // Other Details 
         this.distributorForm.get('daily_credit_limit').patchValue(this.currentDistributorDetials?.credit_limits?.daily_credit_limit ? this.currentDistributorDetials?.credit_limits?.daily_credit_limit : null)
         this.distributorForm.get('max_appr_limit').patchValue(this.currentDistributorDetials?.credit_limits ? this.currentDistributorDetials?.credit_limits?.maximum_loan_amount_per_customer : null)
@@ -317,5 +308,15 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
         this.message.error(res?.message);
       }
     })
+  }
+
+  getBankBranch(data){
+    
+    // clearTimeout(this.debounce);
+    // this.debounce = setTimeout(() => {
+    //       this.http.getBranchFromIFSC(data).subscribe((res:any)=>{
+    //       });
+    // }, 500);
+    
   }
 }

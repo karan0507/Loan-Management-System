@@ -15,7 +15,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
   //  Document Actions and Vars
   isModalVisible: boolean = false;
   modalAction: any;
-
+  altMobileCheck : boolean = false;
   // Aadhar boolean:
   isAadharAvailable: boolean = false;
   currAddrProof: any
@@ -107,7 +107,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
           state: [data?.state?.id, [Validators.min(1)]],
           city: [data?.city, [Validators.required, Validators.min(0)]],
           confirm_address: true,
-          pincode: [data?.pincode, [Validators.required]],
+          pincode: [data?.pincode, [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
           id: [data.id]
         });
       } else {
@@ -117,7 +117,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
           state: [data?.state?.id, [Validators.min(1)]],
           city: [data?.city, [Validators.required, Validators.min(0)]],
           confirm_address: true,
-          pincode: [data?.pincode, [Validators.required]],
+          pincode: [data?.pincode,[Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
           id: [data.id]
         });
       }
@@ -127,7 +127,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
         addr2: [null, [Validators.required, Validators.min(1)]],
         state: [null, [Validators.min(1)]],
         city: [null, [Validators.required, Validators.min(0)]],
-        pincode: [null, [Validators.required]],
+        pincode: [null, [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
         confirm_address: false,
         id: [null]
       });

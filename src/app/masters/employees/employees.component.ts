@@ -207,14 +207,17 @@ export class EmployeesComponent implements OnInit {
 
   //filter by
   filterByValue: any;
-
+  isLoading:boolean=false;
   //get roles
   roleList: any[];
   getRoles() {
+    this.isLoading=true;
     this.http.getRoles().subscribe(res => {
       if (res?.success) {
+        this.isLoading=false;
         this.roleList = res?.data;
       } else {
+        this.isLoading=false;
         this.message.error(res?.message);
       }
     })
@@ -227,9 +230,11 @@ export class EmployeesComponent implements OnInit {
   }
 
   getDesignations(){
+    this.isLoading=true;
     this.http.getDesignations().subscribe((res:any)=>{
     if(res){
       this.deisgnationList = res?.data
+      this.isLoading=false;
     }
     })
   }

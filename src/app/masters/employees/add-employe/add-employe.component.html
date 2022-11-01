@@ -37,6 +37,10 @@
         <nz-select formControlName="associatedTeam" (nzFocus)="getTeamDepartments()" nzPlaceHolder="Please Select Associated Team" (click)="isDirty = true">
           <nz-option *ngFor="let teamDepartment of teamDepartmentList" [nzValue]="teamDepartment.id"
             [nzLabel]="teamDepartment.name"></nz-option>
+            <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+              <span nz-icon nzType="loading" class="loading-icon"></span>
+              Loading Data...
+            </nz-option>
         </nz-select>
         <ng-template #associatedTeamErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please select your Associated Team!</ng-container>
@@ -51,6 +55,10 @@
         <nz-select formControlName="designation" (nzFocus)="getDesignations()" nzPlaceHolder="Please Select Designation" (click)="isDirty = true">
           <nz-option *ngFor="let designation of designationsList" [nzValue]="designation.id"
             [nzLabel]="designation.name"></nz-option>
+            <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+              <span nz-icon nzType="loading" class="loading-icon"></span>
+              Loading Data...
+            </nz-option>
         </nz-select>
         <ng-template #designationErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please select your Designation!</ng-container>
@@ -64,6 +72,10 @@
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="roleErrorTpl">
         <nz-select formControlName="role" (nzFocus)="getRoles()" nzPlaceHolder="Please Select Work Role" (click)="isDirty = true">
           <nz-option *ngFor="let role of roleList" (click)="isDirty = true" [nzValue]="role.id" [nzLabel]="role.name"></nz-option>
+          <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+            <span nz-icon nzType="loading" class="loading-icon"></span>
+            Loading Data...
+          </nz-option>
         </nz-select>
         <ng-template #roleErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please select your Work Role!</ng-container>
@@ -78,7 +90,11 @@
         <nz-select formControlName="reportingManager" nzPlaceHolder="Please Select Reporting Manager" (nzFocus)="getReportingManagers()" (click)="isDirty = true">
           <nz-option class=" text-capitalize" *ngFor="let manager of reportingManagersList" [nzValue]="manager.id"
             [nzLabel]="manager.first_name +' '+ manager.last_name"></nz-option>
-        </nz-select>
+            <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+              <span nz-icon nzType="loading" class="loading-icon"></span>
+              Loading Data...
+            </nz-option>
+          </nz-select>
         <ng-template #reportingManagerErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please select your Reporting Manager!</ng-container>
         </ng-template>
@@ -92,6 +108,10 @@
 
         <nz-select  formControlName="branch" nzMode="multiple"  [nzMaxTagCount]="1" (nzFocus)="getBranches()" nzPlaceHolder="Please select branch" (click)="isDirty = true">
           <nz-option *ngFor="let option of branchList" [nzLabel]="option.branch_name" [nzValue]="option.id"></nz-option>
+          <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+            <span nz-icon nzType="loading" class="loading-icon"></span>
+            Loading Data...
+          </nz-option>
         </nz-select>
       </nz-form-control>
     </nz-form-item>

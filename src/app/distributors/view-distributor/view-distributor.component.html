@@ -252,17 +252,7 @@
                                 :
                                 '--' }}</h6>
                         </div>
-                        <div class="col-md-12 d-flex flex-column">
-                            <label class="text-muted">Address</label>
-                            <h6>
-                                {{distributorFirmDetails?.distributor_firm_branch_details ?
-                                (distributorFirmDetails?.distributor_firm_branch_details?.branch_full_address?.branch_full_address
-                                ?
-                                distributorFirmDetails?.distributor_firm_branch_details?.branch_full_address?.branch_full_address
-                                : '') :
-                                '--' }}
-                            </h6>
-                        </div>
+                       
                         <div class="col-md-3 d-flex flex-column">
                             <label class="text-muted">City/State</label>
                             <h6> {{distributorFirmDetails?.distributor_firm_branch_details ?
@@ -280,6 +270,17 @@
                                 distributorFirmDetails?.distributor_firm_branch_details?.branch_city_state?.branch_city_state
                                 : '') :
                                 '--' }}</h6>
+                        </div>
+                        <div class="col-md-12 d-flex flex-column">
+                            <label class="text-muted">Address</label>
+                            <h6>
+                                {{distributorFirmDetails?.distributor_firm_branch_details ?
+                                (distributorFirmDetails?.distributor_firm_branch_details?.branch_full_address?.branch_full_address
+                                ?
+                                distributorFirmDetails?.distributor_firm_branch_details?.branch_full_address?.branch_full_address
+                                : '') :
+                                '--' }}
+                            </h6>
                         </div>
 
                     </div>
@@ -532,7 +533,7 @@
                                             <ul nz-menu>
                                                 <li nz-menu-item
                                                     [routerLink]="['/distributors/view-distributor/'] + _currDistributorId + ['/edit-auth-user']"
-                                                    [queryParams]="{id:data?.id}">
+                                                    [queryParams]="{id:data?.distributor_user?.user_id}">
                                                     <span class="m-l-5">Edit</span>
                                                 </li>
                                                 <li nz-menu-item (click)="isModalOpen = true; isInActiveUser = true">
@@ -620,28 +621,6 @@
                                     date:'medium') : '-'}}</td>
                                 <td>{{data?.customer_details?.stakeholder_status ?
                                     data?.customer_details?.stakeholder_status : '-'}}</td>
-                                <!-- <td>
-                                    <div>
-                                        <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
-                                            [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
-                                            [nzDropdownMenu]="latestUploadDropDown">
-                                            <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                                        </a>
-                                        <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                            <ul nz-menu>
-                                                <li nz-menu-item>
-                                                    <span class="m-l-5">Edit</span>
-                                                </li>
-                                                <li nz-menu-item (click)="isModalOpen = true; isDeleteUser = true">
-                                                    <span class="m-l-5">Delete</span>
-                                                </li>
-                                                <li nz-menu-item (click)="isModalOpen = true; isInActiveUser = true">
-                                                    <span class="m-l-5">Inactive</span>
-                                                </li>
-                                            </ul>
-                                        </nz-dropdown-menu>
-                                    </div>
-                                </td> -->
                             </tr>
                         </tbody>
                     </nz-table>
@@ -719,28 +698,6 @@
                                 <td>{{data?.tenor_month}}</td>
                                 <td>{{data?.autherization_status}}</td>
                                 <td>{{ data.status }}</td>
-                                <!-- <td>
-                                    <div>
-                                        <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
-                                            [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
-                                            [nzDropdownMenu]="latestUploadDropDown">
-                                            <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                                        </a>
-                                        <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                            <ul nz-menu>
-                                                <li nz-menu-item>
-                                                    <span class="m-l-5">Edit</span>
-                                                </li>
-                                                <li nz-menu-item (click)="isModalOpen = true; isDeleteUser = true">
-                                                    <span class="m-l-5">Delete</span>
-                                                </li>
-                                                <li nz-menu-item (click)="isModalOpen = true; isInActiveUser = true">
-                                                    <span class="m-l-5">Inactive</span>
-                                                </li>
-                                            </ul>
-                                        </nz-dropdown-menu>
-                                    </div>
-                                </td> -->
                             </tr>
                         </tbody>
                     </nz-table>
@@ -825,29 +782,7 @@
                                 <td>{{ data.gold_weight_in_grams ? data.gold_weight_in_grams : '-' }}</td>
                                 <td>{{ data.serial_number ? data.serial_number : '-' }}</td>
                                 <td>{{data?.loan_collateral_status ? data?.loan_collateral_status : '-'}}</td>
-                                <!-- <td>{{ data.status }}</td> -->
-                                <!-- <td>
-                                    <div>
-                                        <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
-                                            [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
-                                            [nzDropdownMenu]="latestUploadDropDown">
-                                            <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                                        </a>
-                                        <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                            <ul nz-menu>
-                                                <li nz-menu-item>
-                                                    <span class="m-l-5">Edit</span>
-                                                </li>
-                                                <li nz-menu-item (click)="isModalOpen = true; isDeleteUser = true">
-                                                    <span class="m-l-5">Delete</span>
-                                                </li>
-                                                <li nz-menu-item (click)="isModalOpen = true; isInActiveUser = true">
-                                                    <span class="m-l-5">Inactive</span>
-                                                </li>
-                                            </ul>
-                                        </nz-dropdown-menu>
-                                    </div>
-                                </td> -->
+                       
                             </tr>
                         </tbody>
                     </nz-table>
@@ -914,28 +849,7 @@
                                 <td>{{ data.serial_number ? data?.serial_number : '--' }}</td>
                                 <td>{{data?.created_at ? (data?.created_at | date:'medium') : '--'}}</td>
                                 <td>{{ data.created_by ? data?.created_by : '--' }}</td>
-                                <!-- <td>
-                                    <div>
-                                        <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
-                                            [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
-                                            [nzDropdownMenu]="latestUploadDropDown">
-                                            <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                                        </a>
-                                        <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                            <ul nz-menu>
-                                                <li nz-menu-item>
-                                                    <span class="m-l-5">Edit</span>
-                                                </li>
-                                                <li nz-menu-item (click)="isModalOpen = true; isDeleteUser = true">
-                                                    <span class="m-l-5">Delete</span>
-                                                </li>
-                                                <li nz-menu-item (click)="isModalOpen = true; isInActiveUser = true">
-                                                    <span class="m-l-5">Inactive</span>
-                                                </li>
-                                            </ul>
-                                        </nz-dropdown-menu>
-                                    </div>
-                                </td> -->
+                          
                             </tr>
                         </tbody>
                     </nz-table>
@@ -956,7 +870,7 @@
             </a>
             <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu nzSelectable>
-                    <li nz-menu-item>Edit</li>
+                    <li nz-menu-item [routerLink]="'/distributors/edit-distributor'" [queryParams]="{id:_currDistributorId}">Edit</li>
                     <li nz-menu-item>Make Inactive</li>
                     <li nz-menu-item (click)="getAgreement(); isModalOpen = true; isAgreementView = true">Show Agreement
                     </li>
@@ -970,10 +884,10 @@
 <section>
     <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzWidth]="isAgreementView ? 800 : 500"
         [nzTitle]="isAgreementView || isAgreementUpload || isUpdateStatus ? title : null"
-        [nzClosable]="isDeleteUser ? false : true " (nzOnCancel)="handleCancel()"
+        [nzClosable]="true " (nzOnCancel)="handleCancel()"
         [nzFooter]="isAgreementView || isUpdateStatus ? footer :null">
 
-        <section *ngIf="isInActiveUser">
+        <!-- <section *ngIf="isInActiveUser">
             <div class="d-flex flex-column justify-content-center">
                 <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
                 <h3 class="text-center my-3">This action will deactivate this account</h3>
@@ -986,29 +900,14 @@
 
                 </div>
             </div>
-        </section>
-        <section *ngIf="isDeleteUser">
-            <div class="d-flex flex-column justify-content-center">
-                <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-                <h3 class="text-center my-3">You are about to delete Distributor details
-                    with UID as DIS-00001</h3>
-                <p class="text-center">This action will delete the details permanently.
-                    Are You Sure? </p>
-                <div class="d-flex justify-content-center">
-                    <button nz-button class="text-black border-dark" (click)="handleCancel()" nzType="default"
-                        nzGhost>Cancel</button>
-                    <button nz-button nzType="primary" class="ml-3  text-white border-0">Ok</button>
-
-                </div>
-            </div>
-        </section>
+        </section> -->
         <section *ngIf="isAgreementView">
             <ng-container *ngIf="_curragreementData">
                 <div style="height:600px">
                     <iframe class="w-100 h-100" [src]="_curragreementData?.agreement" type=""></iframe>
                 </div>
             </ng-container>
-            <label *ngIf="!_curragreementData" class="d-flex text-danger mr-3 align-items-center"><i nz-icon
+            <label *ngIf="!_curragreementData" class="d-flex justify-content-center text-danger mr-3 align-items-center"><i nz-icon
                     class="mr-3" nzType="stop" nzTheme="outline"></i>{{noDataMessage}}</label>
         </section>
         <section *ngIf="isAgreementUpload">
@@ -1067,3 +966,7 @@
             [nzLoading]="cardLoader['btnLoader']" (click)="updateDistributorStatus()">Update</button>
     </ng-template>
 </section>
+
+<app-common-actions *ngIf="modalAction == 'view'" [isModalOpen]="isModalVisible" [action]="modalAction"
+[_currDocumentData]="_currDocumentData"
+(close)="modalAction = null;_currDocumentData = null; isModalVisible = false;"></app-common-actions>

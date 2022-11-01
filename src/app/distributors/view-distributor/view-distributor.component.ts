@@ -14,12 +14,15 @@ import { th } from 'date-fns/locale';
     styleUrls: ['./view-distributor.component.css']
 })
 export class ViewDistributorComponent implements OnInit {
+    _currDocumentData : any;
+    isModalVisible : boolean = false;
+    modalAction : any;
     currStatus: any;
     selectedIndex = 0;
     cardLoader = {
         'dashboard': false,
         'btnLoader': false,
-        'colList':false
+        'colList': false
     }
     //Stacked Area Chart
     themeColors = this.colorConfig.get().colors;
@@ -104,13 +107,13 @@ export class ViewDistributorComponent implements OnInit {
     ]
 
     subCardDatas: any = [
-        { name: 'Total Amount Outstanding', value: '' },
-        { name: 'Total Principal Amount Paid', value: '' },
-        { name: 'Total Amount Disbursed', value: '' },
-        { name: 'Loan Requests', value: '' },
-        { name: 'Verified Users', value: '' },
-        { name: 'Total Users', value: '' },
-        { name: 'Total Payout', value: '' },
+        { name: 'Total Amount Outstanding', value: '0' },
+        { name: 'Total Principal Amount Paid', value: '0' },
+        { name: 'Total Amount Disbursed', value: '0' },
+        { name: 'Loan Requests', value: '0' },
+        { name: 'Verified Users', value: '0' },
+        { name: 'Total Users', value: '0' },
+        { name: 'Total Payout', value: '0' },
     ]
 
     //Documents Data:
@@ -138,9 +141,9 @@ export class ViewDistributorComponent implements OnInit {
 
 
     // Collateral Data Vars
-    colPage:any = 1;
-    colLimit : any ='30';
-    col_total_count : any
+    colPage: any = 1;
+    colLimit: any = '30';
+    col_total_count: any
     collateralSearchValue: any
     collateralDateValue: any
     collateralFilterValue: any
@@ -159,12 +162,12 @@ export class ViewDistributorComponent implements OnInit {
 
 
     dashboardCardData: any = [
-        { name: 'Total Active Customers', value: '', src: '../../../assets/images/icons/Group 147218.svg' },
-        { name: 'Total Active Loans', value: '', src: '../../../assets/images/icons/Group 147220.svg' },
-        { name: 'Loans Due - Next 30 Days', value: '', src: '../../../assets/images/icons/Group 147222.svg' },
-        { name: 'Total Collateral Value (Eligible/Market)', value: '', src: '../../../assets/images/icons/Group 147194.svg' },
-        { name: 'Total Loans Outstanding (Overdue)', value: '', src: '../../../assets/images/icons/Group 147221.svg' },
-        { name: 'Payout Due', value: '' }
+        { name: 'Total Active Customers', value: '0', src: '../../../assets/images/icons/Group 147218.svg' },
+        { name: 'Total Active Loans', value: '0', src: '../../../assets/images/icons/Group 147220.svg' },
+        { name: 'Loans Due - Next 30 Days', value: '0', src: '../../../assets/images/icons/Group 147222.svg' },
+        { name: 'Total Collateral Value (Eligible/Market)', value: '0', src: '../../../assets/images/icons/Group 147194.svg' },
+        { name: 'Total Loans Outstanding (Overdue)', value: '0', src: '../../../assets/images/icons/Group 147221.svg' },
+        { name: 'Payout Due', value: '0' }
     ]
     // console.log(res);
 
@@ -185,7 +188,6 @@ export class ViewDistributorComponent implements OnInit {
 
     // Modal Actions
     isModalOpen: boolean = false
-    isDeleteUser: boolean = false
     isInActiveUser: boolean = false
     isUpdateStatus: boolean = false;
 
@@ -223,7 +225,6 @@ export class ViewDistributorComponent implements OnInit {
     }
 
     handleCancel() {
-        this.isDeleteUser = false;
         this.isModalOpen = false;
         this.isInActiveUser = false
         this.isAgreementUpload = false;
@@ -258,7 +259,7 @@ export class ViewDistributorComponent implements OnInit {
     }
 
     updateDistributorStatus() {
-       this.cardLoader['btnLoader'] = true;
+        this.cardLoader['btnLoader'] = true;
         let data = { 'status_id': this.currStatus }
         data['remarks'] = this.remarks ? this.remarks : ''
         this.http.activeInActiveDistributor(this._currDistributorId, data).subscribe((res: any) => {
@@ -275,11 +276,10 @@ export class ViewDistributorComponent implements OnInit {
 
     multipleApiCall() {
         if (this.selectedIndex == 0) {
-            // this.getDistributorDashboardMetrics()
-            // this.getDistributorDashboardDetails()
+            this.getDistributorDashboardMetrics()
             this.getDistributorAuthorizedUsersList()
             this.getDistributorCustomerList()
-            // this.getDistributorLoansList()
+            this.getDistributorLoansList()
             this.getDistributorCollateralsList()
             this.getDistributorBarcodesList()
         }
@@ -353,7 +353,9 @@ export class ViewDistributorComponent implements OnInit {
     }
 
     getDistributorLoansList() {
-        this.http.getDistributorLoansList(this._currDistributorId).subscribe((res: any) => {
+        let data = {}
+        data['distributor_id'] = this._currDistributorId
+        this.http.getDistributorLoansList(data).subscribe((res: any) => {
             if (res?.success) {
                 // console.log(res);
                 this.loanDataList = res?.data?.results
@@ -363,21 +365,21 @@ export class ViewDistributorComponent implements OnInit {
     }
 
     getDistributorCollateralsList(tableFilter?) {
-        let data={};
+        let data = {};
         if (this.collateralSearchValue) {
             this.colPage = 1;
             data['page'] = this.colPage
             data['keyword'] = this.collateralSearchValue
-          }
-          if (tableFilter) {
+        }
+        if (tableFilter) {
             this.colPage = tableFilter?.pageIndex;
             this.colLimit = tableFilter?.pageSize;
             data['page'] = this.colPage
             data['limit'] = this.colLimit
-          } else {
+        } else {
             data['page'] = this.colPage
             data['limit'] = this.colLimit
-          }
+        }
         this.http.getDistributorCollateralsList(this._currDistributorId).subscribe((res: any) => {
             if (res?.success) {
                 this.collateralDataList = res?.data?.results
@@ -395,6 +397,7 @@ export class ViewDistributorComponent implements OnInit {
             }
         })
     }
+
 }
 
 

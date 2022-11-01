@@ -25,7 +25,8 @@ export class ViewCustomerComponent implements OnInit {
   status:any;
   colstatus:any;
   cardLoader = {
-    'dashboard': false
+    'dashboard': false,
+    'btnLoader':false
   }
   _currCustomerId: any;
   AdminDetails:any;
@@ -112,6 +113,7 @@ export class ViewCustomerComponent implements OnInit {
   custDateValue: any
   custFilterValue: any
   customerTransactionList: any = [  ]
+  customerMatrics:any
 
   // Loan Data Vars
   loanSearchValue: any
@@ -159,7 +161,7 @@ export class ViewCustomerComponent implements OnInit {
   isModalOpen: boolean = false
   isDeleteUser: boolean = false
   isInActiveUser: boolean = false
-
+  isUpdateStatus : boolean = false;
   
   ngOnInit(): void {
     this.collateralPage = 1
@@ -223,6 +225,9 @@ export class ViewCustomerComponent implements OnInit {
   handleCancel() {
     this.isDeleteUser = false;
     this.isModalOpen = false;
+    this.isUpdateStatus = false;
+    this.remarks = null;
+    this.currStatus = null
     this.isInActiveUser = false;
     this.isVisible=false;
     this.blankValue="";
@@ -236,15 +241,21 @@ export class ViewCustomerComponent implements OnInit {
     this.router.navigateByUrl('/customer')
   }
 
-  updateCustomerStatus(data) {
+  updateCustomerStatus() {
+    this.cardLoader['btnLoader'] = true;
     let params = {}
-    params['status_id'] = data
+    params['status_id'] = this.currStatus;
+    params['remarks'] = this.remarks
     this.http.activeInActiveCustomer(this._currCustomerId, params).subscribe((res: any) => {
       if (res?.success) {
         this.message.success(res?.message);
+        this.cardLoader['btnLoader'] = false;
       } else {
         this.message.error(res?.message)
+        this.cardLoader['btnLoader'] = false;
       }
+    },error=>{
+      this.cardLoader['btnLoader'] = false;
     })
   }
 
@@ -346,7 +357,7 @@ export class ViewCustomerComponent implements OnInit {
           for(let i=0;i<this.aadharNo.length - 4;i++){
             mask += '*'
           }
-          this.maskedAadhar = mask + this.aadharNo.slice(7,11)
+          this.maskedAadhar = mask + this.aadharNo.slice(8,12)
         }
         if(this.pan ){
           for(let i=0;i<this.pan.length - 4;i++){
@@ -365,26 +376,22 @@ export class ViewCustomerComponent implements OnInit {
           }else if(item.name == "Total Distributors"){
            return {...item, value : this.total_eligible.distributors}
           }
+          // this.dashboardCardData = this.dashboardCardData.map(item => {
+          //   if(item.name == "Total Active Loans"){
+          //    return{...item, value : this.total_eligible.total_active_loan}
+          //   }else if(item.name == "Total Collaterals"){
+          //    return {...item, value : this.total_eligible.total_collateral_loan}
+          //   }else if(item.name == "Total Distributors"){
+          //    return {...item, value : this.total_eligible.distributors}
+          //   }
         })  
         this.customersChartData = [this.total_eligible.total_disbused_loan, this.total_eligible.total_interest_loan , 
         this.total_eligible.total_delayed , this.total_eligible.total_fees_loan ];
 
-
-
       } else {
         this.message.error(res?.message)
-        this.dashboardCardData = this.dashboardCardData.map(item => {
-          if(item.name == "Total Active Loans"){
-           return{...item, value : 0}
-          }else if(item.name == "Total Collaterals"){
-           return {...item, value : 0}
-          }else if(item.name == "Total Distributors"){
-           return {...item, value : 0}
-          }
-        })  
-        this.customersChartData = [0,0,0,0]
-
       }
+
     })
   }
 
@@ -530,4 +537,13 @@ export class ViewCustomerComponent implements OnInit {
     this.isVisible=true;
   }
   }
+
+  getDistributorList() {
+    this.http.getDistributorsList().subscribe((res: any) => {
+      if (res) {
+        this.distributorList = res?.data?.results
+      }
+    })
+  }
+
 }

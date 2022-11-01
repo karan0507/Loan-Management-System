@@ -135,13 +135,24 @@ export class HttpService {
   }
 
   public getAuthUserDetails(data) {
-    return this.http.get(this.url + '', data);
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-authorized-user-details/'+data);
+  }
+
+  public addEditAuthUserData(data) {
+    return this.http.post(this.url + 'internal-admin/add-edit-internal-admin-distributor-authorized-user/', data)
+  }
+
+  public approveRejectAuthUser(data) {
+    return this.http.post(this.url + 'internal-admin/change-internal-admin-distributor-authorized-user-status/', data)
   }
 
   public veryifyDistributorDocument(data) {
     return this.http.post(this.url + 'internal-admin/verify-internal-admin-distributor-kyc-doc/', data)
   }
 
+  public getBranchFromIFSC(data){
+    return this.http.get(this.url + 'external-api/verify-IFSC-code/',{params: data});
+  }
   // Distributor Metrics
   public getDistributorDashboardMetrics(id) {
     return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-metrics/' + id);
@@ -164,8 +175,8 @@ export class HttpService {
   }
 
   // Distributor loans list
-  public getDistributorLoansList(id) {
-    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-loans-list/' + id);
+  public getDistributorLoansList(data) {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-loans-list/',{params:data});
   }
 
   // Distributor collateral list

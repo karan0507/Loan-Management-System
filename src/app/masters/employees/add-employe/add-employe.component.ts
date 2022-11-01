@@ -145,14 +145,18 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
     }
     return {};
   };
-
+  // Filter Loader
+  isLoading:boolean=false;
   //get team departments
   teamDepartmentList: any[];
   getTeamDepartments() {
+    this.isLoading=true;
     this.http.getTeamDepartments().subscribe(res => {
       if (res?.success) {
+        this.isLoading=false;
         this.teamDepartmentList = res?.data;
       } else {
+        this.isLoading=false;
         this.message.error(res?.message);
       }
     })
@@ -161,10 +165,13 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
   //get designations
   designationsList: any[];
   getDesignations() {
+    this.isLoading=true;
     this.http.getDesignations().subscribe(res => {
       if (res?.success) {
+        this.isLoading=false;
         this.designationsList = res?.data;
       } else {
+        this.isLoading=false;
         this.message.error(res?.message);
       }
     })
@@ -173,10 +180,13 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
   //get roles
   roleList: any[];
   getRoles() {
+    this.isLoading=true;
     this.http.getRoles().subscribe(res => {
       if (res?.success) {
+        this.isLoading=false;
         this.roleList = res?.data;
       } else {
+        this.isLoading=false;
         this.message.error(res?.message);
       }
     })
@@ -185,10 +195,13 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
   //get reporting manager
   reportingManagersList: any[];
   getReportingManagers() {
+    this.isLoading=true;
     this.http.getReportingManagers().subscribe(res => {
       if (res?.success) {
+        this.isLoading=false;
         this.reportingManagersList = res?.data?.results;
       } else {
+        this.isLoading=false;
         this.message.error(res?.message);
       }
     })
@@ -197,13 +210,15 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
   //get branches
 
   getBranches() {
-
+    this.isLoading=true;
     this.http.getBranchList().subscribe((res: any) => {
       if (res?.success) {
+        this.isLoading=false;
         this.branchList = res?.data?.results
-        console.log(typeof (this.branchList));
+        // console.log(typeof (this.branchList));
 
       } else {
+        this.isLoading=false;
         this.message.error(res?.message);
       }
     })
