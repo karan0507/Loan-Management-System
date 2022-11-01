@@ -143,8 +143,8 @@ export class CheckinComponent implements OnInit {
 
 
   getCollateralDetails(id) {
-    this.isModalOpen = true;
-    this.isCheckPakage = true
+    // this.isModalOpen = true;
+    // this.isCheckPakage = true
     this.api_call_loader['listLoader1'] = true;
     this.http.getCollateralCheckinList(id).subscribe((res: any) => {
       this.api_call_loader['listLoader1'] = false;

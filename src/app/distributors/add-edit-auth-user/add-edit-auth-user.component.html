@@ -109,6 +109,34 @@
                         </nz-form-control>
                     </nz-form-item>
                 </div>
+
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Designation
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your Designation">
+                            <nz-select class="mb-xl-0 mb-2 me-2" nzAllowClear style="min-width: 10rem;" formControlName="designation"
+                                (nzFocus)="getDesignations()"  nzPlaceHolder="Select your Designation">
+                                <nz-option *ngFor="let item of designationList"  [nzLabel]="item.name" [nzValue]="item.id">
+                                </nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Designation
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your Designation">
+                            <nz-select class="mb-xl-0 mb-2 me-2" nzAllowClear style="min-width: 10rem;" formControlName="designation"
+                                (nzFocus)="getDesignations()"  nzPlaceHolder="Select your Designation">
+                                <nz-option *ngFor="let item of designationList"  [nzLabel]="item.name" [nzValue]="item.id">
+                                </nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
             </div>
             <nz-divider></nz-divider>
             <section *ngIf="isEdit">

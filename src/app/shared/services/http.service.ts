@@ -135,7 +135,7 @@ export class HttpService {
   }
 
   public getAuthUserDetails(data) {
-    return this.http.get(this.url + '', data);
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-authorized-user-details/'+data);
   }
 
   public addEditAuthUserData(data) {
