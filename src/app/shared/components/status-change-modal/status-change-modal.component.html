@@ -14,7 +14,7 @@
     </ng-template>       
 
             <ng-template #modalFooter>
-                <button nz-button nzType="default" (click)="this.isModalOpen = false">Cancel</button>
+                <button nz-button nzType="default" (click)="this.closeModal.emit(false)">Cancel</button>
                 <button nz-button [disabled]="!status" nzType="primary" (click)="this.statusChange.emit(this.status)" 
                     [nzLoading]="isOkLoading">Save</button>
             </ng-template>
