@@ -137,12 +137,16 @@ customRanges = {
   }
 
   //get distributors
+  isLoading:boolean=false;
   distributors:any[];
   getDistributors(){
+    this.isLoading=true;
     this.http.getDistributorsList().subscribe((res:any)=>{
       if (res?.success) {
+        this.isLoading=false;
         this.distributors = res?.data?.results;
       } else {
+        this.isLoading=false;
         this.message.error(res?.message);
       }
     })
@@ -151,10 +155,13 @@ customRanges = {
   //get customers
   customers:any[];
   getCustomers(){
+    this.isLoading=true;
     this.http.getCustomersList().subscribe((res:any)=>{
       if (res?.success) {
+        this.isLoading=false;
         this.customers = res?.data?.results;
       } else {
+        this.isLoading=false;
         this.message.error(res?.message);
       }
     })

@@ -104,13 +104,13 @@ export class ViewDistributorComponent implements OnInit {
     ]
 
     subCardDatas: any = [
-        { name: 'Total Amount Outstanding', value: '' },
-        { name: 'Total Principal Amount Paid', value: '' },
-        { name: 'Total Amount Disbursed', value: '' },
-        { name: 'Loan Requests', value: '' },
-        { name: 'Verified Users', value: '' },
-        { name: 'Total Users', value: '' },
-        { name: 'Total Payout', value: '' },
+        { name: 'Total Amount Outstanding', value: '0' },
+        { name: 'Total Principal Amount Paid', value: '0' },
+        { name: 'Total Amount Disbursed', value: '0' },
+        { name: 'Loan Requests', value: '0' },
+        { name: 'Verified Users', value: '0' },
+        { name: 'Total Users', value: '0' },
+        { name: 'Total Payout', value: '0' },
     ]
 
     //Documents Data:
@@ -159,12 +159,12 @@ export class ViewDistributorComponent implements OnInit {
 
 
     dashboardCardData: any = [
-        { name: 'Total Active Customers', value: '', src: '../../../assets/images/icons/Group 147218.svg' },
-        { name: 'Total Active Loans', value: '', src: '../../../assets/images/icons/Group 147220.svg' },
-        { name: 'Loans Due - Next 30 Days', value: '', src: '../../../assets/images/icons/Group 147222.svg' },
-        { name: 'Total Collateral Value (Eligible/Market)', value: '', src: '../../../assets/images/icons/Group 147194.svg' },
-        { name: 'Total Loans Outstanding (Overdue)', value: '', src: '../../../assets/images/icons/Group 147221.svg' },
-        { name: 'Payout Due', value: '' }
+        { name: 'Total Active Customers', value: '0', src: '../../../assets/images/icons/Group 147218.svg' },
+        { name: 'Total Active Loans', value: '0', src: '../../../assets/images/icons/Group 147220.svg' },
+        { name: 'Loans Due - Next 30 Days', value: '0', src: '../../../assets/images/icons/Group 147222.svg' },
+        { name: 'Total Collateral Value (Eligible/Market)', value: '0', src: '../../../assets/images/icons/Group 147194.svg' },
+        { name: 'Total Loans Outstanding (Overdue)', value: '0', src: '../../../assets/images/icons/Group 147221.svg' },
+        { name: 'Payout Due', value: '0' }
     ]
     // console.log(res);
 
@@ -185,7 +185,6 @@ export class ViewDistributorComponent implements OnInit {
 
     // Modal Actions
     isModalOpen: boolean = false
-    isDeleteUser: boolean = false
     isInActiveUser: boolean = false
     isUpdateStatus: boolean = false;
 
@@ -223,7 +222,6 @@ export class ViewDistributorComponent implements OnInit {
     }
 
     handleCancel() {
-        this.isDeleteUser = false;
         this.isModalOpen = false;
         this.isInActiveUser = false
         this.isAgreementUpload = false;
@@ -275,11 +273,10 @@ export class ViewDistributorComponent implements OnInit {
 
     multipleApiCall() {
         if (this.selectedIndex == 0) {
-            // this.getDistributorDashboardMetrics()
-            // this.getDistributorDashboardDetails()
+            this.getDistributorDashboardMetrics()
             this.getDistributorAuthorizedUsersList()
             this.getDistributorCustomerList()
-            // this.getDistributorLoansList()
+            this.getDistributorLoansList()
             this.getDistributorCollateralsList()
             this.getDistributorBarcodesList()
         }

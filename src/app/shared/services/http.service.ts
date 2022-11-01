@@ -135,7 +135,15 @@ export class HttpService {
   }
 
   public getAuthUserDetails(data) {
-    return this.http.get(this.url + '', data);
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-authorized-user-details/'+data);
+  }
+
+  public addEditAuthUserData(data) {
+    return this.http.post(this.url + 'internal-admin/add-edit-internal-admin-distributor-authorized-user/', data)
+  }
+
+  public approveRejectAuthUser(data) {
+    return this.http.post(this.url + 'internal-admin/change-internal-admin-distributor-authorized-user-status/', data)
   }
 
   public veryifyDistributorDocument(data) {

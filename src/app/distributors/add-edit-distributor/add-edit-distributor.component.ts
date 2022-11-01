@@ -238,10 +238,11 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
         this.distributorForm.get('email').patchValue(this.currentDistributorDetials?.firm_contact_details?.email ? this.currentDistributorDetials?.firm_contact_details?.email : null)
         this.distributorForm.get('tan_number').patchValue(this.currentDistributorDetials?.tan_number ? this.currentDistributorDetials?.tan_number : null)
 
-        this.currentDistributorDetials.bank_details.forEach(element => {
-         this.addNewBankDetails(element)
-        });
-
+        if(this.currentDistributorDetials?.bank_details){
+          this.currentDistributorDetials?.bank_details.forEach(element => {
+            this.addNewBankDetails(element)
+           });
+        }
         // Other Details 
         this.distributorForm.get('daily_credit_limit').patchValue(this.currentDistributorDetials?.credit_limits?.daily_credit_limit ? this.currentDistributorDetials?.credit_limits?.daily_credit_limit : null)
         this.distributorForm.get('max_appr_limit').patchValue(this.currentDistributorDetials?.credit_limits ? this.currentDistributorDetials?.credit_limits?.maximum_loan_amount_per_customer : null)

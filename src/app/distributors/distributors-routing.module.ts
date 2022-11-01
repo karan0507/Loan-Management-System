@@ -107,7 +107,7 @@ const routes: Routes = [
             }
           },
           {
-            path: 'edit-auth-user',
+            path: ':id/edit-auth-user',
             component: AddEditAuthUserComponent,
             data: {
               title: 'Edit Autherized User',

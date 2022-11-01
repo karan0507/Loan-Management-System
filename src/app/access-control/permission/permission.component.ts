@@ -22,15 +22,17 @@ export class PermissionComponent implements OnInit {
     { id: 1, name: 'Permission' },
     { id: 2, name: 'Role Management' }, 
   ]
-
+  isLoading:boolean=false;
   rolesList: any[];
   getRoleList() {
-
+   this.isLoading=true;
     this.http.getRoles().subscribe((res: any) => {
       if (res?.success) {
+        this.isLoading=false;
         this.rolesList = res?.data;
         // this.api_call_loader['listLoader'] = false;
       } else {
+        this.isLoading=false;
         this.message.error(res?.message)
         // this.api_call_loader['listLoader'] = false;
       }
