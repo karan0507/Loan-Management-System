@@ -130,26 +130,32 @@ Today: [new Date(), new Date()],
     const isValid = !isWhitespace;
     return isValid ? null : { 'whitespace': true };
   }
-  
+   isLoading:boolean=false;
   // get distributors
   distributors:any[];
   getDistributors(){
+    this.isLoading=true;
     this.http.getDistributorsList().subscribe((res:any)=>{
       if (res?.success) {
+        this.isLoading=false;
         this.distributors = res?.data?.results;
       } else {
+        this.isLoading=false;
         this.message.error(res?.message);
       }
     })
   }
-
+  
   // get vaults
   vaults : any[]
   getVaults(){
+    this.isLoading=true;
     this.http.getVaultList(null).subscribe((res)=>{
      if(res?.success){
+      this.isLoading=false;
       this.vaults = res?.data?.results;
      }else{
+      this.isLoading=false;
       this.message.error(res?.message);
      }
     })

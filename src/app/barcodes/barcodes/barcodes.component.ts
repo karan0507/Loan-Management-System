@@ -104,14 +104,17 @@ export class BarcodesComponent implements OnInit {
     this.getBarcodeList();
   }
 
-
+  isLoading:boolean=false;
   // get distributors
   distributors: any[];
   getDistributors() {
+    this.isLoading=true;
     this.http.getDistributorsList().subscribe((res: any) => {
       if (res?.success) {
+        this.isLoading=false;
         this.distributors = res?.data?.results;
       } else {
+        this.isLoading=false;
         this.message.error(res?.message);
       }
     })

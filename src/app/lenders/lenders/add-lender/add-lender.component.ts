@@ -186,13 +186,16 @@ export class AddLenderComponent implements OnInit, ComponentCanDeactivate {
       }
     })
   }
-
+  isLoading:boolean=false;
   statesList: any[];
   getStates() {
+    this.isLoading=true;
     this.http.getStates().subscribe(res => {
       if (res?.success) {
+        this.isLoading=false;
         this.statesList = res?.data;
       } else {
+        this.isLoading=false;
         this.message.error(res?.message);
       }
     })

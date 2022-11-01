@@ -139,10 +139,12 @@ export class CustomersComponent implements OnInit {
     this.currStatus = null;
     this.getCustomersData();
   }
-
+  isLoading:boolean=false;
   getDistributorList() {
+    this.isLoading=true;
     this.http.getDistributorsList().subscribe((res: any) => {
       if (res) {
+        this.isLoading=false;
         this.distributorList = res?.data?.results
       }
     })

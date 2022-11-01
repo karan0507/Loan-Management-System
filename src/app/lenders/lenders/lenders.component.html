@@ -22,6 +22,10 @@
                 <nz-select name="value" class="mb-xl-0 mb-2" [(ngModel)]="status" style="min-width: 10rem;"  (nzFocus)="global.getStatus('for_lender')" (ngModelChange)="getLendersList()" nzPlaceHolder="Choose status" nzAllowClear>
                     <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
                     </nz-option>
+                    <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
+                        <span nz-icon nzType="loading" class="loading-icon"></span>
+                        Loading Data...
+                      </nz-option>
                 </nz-select>
             </div>
         </div>
@@ -112,3 +116,6 @@
     </nz-card>
 
 </section>
+<app-update-line [isUpdateLineModalOpen]="isUpdateLineModalOpen" [LenderLineId]="LenderLineId" [LineList]="LineList" [total]="total" [api_call_loader]="api_call_loader" (closeLine)="closeLineModal($event)" (addLine)="getLineList()"></app-update-line>
+<app-amount-received [isUpdateAmountModalOpen]="isUpdateAmountModalOpen" [amountDetails]="amountDetails" [api_call_loader]="api_call_loader" (closeModal)="closeAmountModal($event)" (addAmount)="getAmountList()"></app-amount-received>
+

@@ -34,6 +34,10 @@
                     (nzFocus)="getDistributors()" (ngModelChange)="getDisbursment()" nzAllowClear nzShowSearch>
                     <nz-option *ngFor="let distributor of distributors;index as i" [nzValue]="distributor?.id"
                         [nzLabel]="distributor?.firm_name"></nz-option>
+                        <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                            <span nz-icon nzType="loading" class="loading-icon"></span>
+                            Loading Data...
+                          </nz-option>
                 </nz-select>   
 
                 <nz-select class="mb-2 mr-2" [(ngModel)]="customerFilter" (nzFocus)="getCustomers()"
@@ -41,6 +45,10 @@
                 nzPlaceHolder="Filter By Customer">
                 <nz-option *ngFor="let customer of customers; index as i" [nzValue]="customer?.id"
                     [nzLabel]="customer?.first_name"></nz-option>
+                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                        <span nz-icon nzType="loading" class="loading-icon"></span>
+                        Loading Data...
+                      </nz-option>
             </nz-select>
             </div>
         </div>
