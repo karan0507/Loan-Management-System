@@ -356,7 +356,7 @@ export class ViewCustomerComponent implements OnInit {
           for(let i=0;i<this.aadharNo.length - 4;i++){
             mask += '*'
           }
-          this.maskedAadhar = mask + this.aadharNo.slice(7,11)
+          this.maskedAadhar = mask + this.aadharNo.slice(8,12)
         }
         if(this.pan ){
           for(let i=0;i<this.pan.length - 4;i++){
@@ -379,22 +379,10 @@ export class ViewCustomerComponent implements OnInit {
         this.customersChartData = [this.total_eligible.total_disbused_loan, this.total_eligible.total_interest_loan , 
         this.total_eligible.total_delayed , this.total_eligible.total_fees_loan ];
 
-
-
       } else {
         this.message.error(res?.message)
-        this.dashboardCardData = this.dashboardCardData.map(item => {
-          if(item.name == "Total Active Loans"){
-           return{...item, value : 0}
-          }else if(item.name == "Total Collaterals"){
-           return {...item, value : 0}
-          }else if(item.name == "Total Distributors"){
-           return {...item, value : 0}
-          }
-        })  
-        this.customersChartData = [0,0,0,0]
-
       }
+
     })
   }
 

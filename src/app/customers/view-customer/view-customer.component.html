@@ -83,7 +83,7 @@
                                     <h5>Total Amount</h5>
                                 </div>
 
-                                <h6 class="text-gray ml-auto">Disbursed Date - <span class=" fw-bold">--</span></h6>
+                                <h6 class="text-gray ml-auto">Disbursed Date <span class=" fw-bold">-</span></h6>
                             </div>
 
 
@@ -781,7 +781,7 @@
         [nzFooter]="modalFooterApprove">
         <ng-template #modalContent>
             <div *ngIf="blankValue.length>0">
-                <p>{{blankValue}}</p>
+                <p class="text-center font-weight-light text-capitalize">{{blankValue}}</p>
             </div>
             <section *ngIf="blankValue.length==0">
 

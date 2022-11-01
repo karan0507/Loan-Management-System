@@ -64,21 +64,21 @@ finalDocMaster : any = []
 
   getAuthorizedUserDetails(){
     if(this.isEdit){
-      this.getDesignation()
+      this.getDesignations()
       this.getStates()
     }
     this.http.getAuthUserDetails(this.currAuthUserId).subscribe((res:any)=>{
       this.currAuthUserDetails = res?.data;
     
-      this.authUserForm.get('full_name').patchValue(this.currAuthUserDetails)
-      this.authUserForm.get('addr_1').patchValue(this.currAuthUserDetails)
-      this.authUserForm.get('addr_2').patchValue(this.currAuthUserDetails)
-      this.authUserForm.get('city').patchValue(this.currAuthUserDetails)
-      this.authUserForm.get('state').patchValue(this.currAuthUserDetails)
-      this.authUserForm.get('pincode').patchValue(this.currAuthUserDetails)
-      this.authUserForm.get('phone_no').patchValue(this.currAuthUserDetails)
-      this.authUserForm.get('designation').patchValue(this.currAuthUserDetails)
-      this.authUserForm.get('email').patchValue(this.currAuthUserDetails)
+      this.authUserForm.get('full_name').patchValue(this.currAuthUserDetails?.full_name)
+      this.authUserForm.get('addr_1').patchValue(this.currAuthUserDetails?.address_line_1)
+      this.authUserForm.get('addr_2').patchValue(this.currAuthUserDetails?.address_line_2)
+      this.authUserForm.get('city').patchValue(this.currAuthUserDetails?.city)
+      this.authUserForm.get('state').patchValue(this.currAuthUserDetails?.state)
+      this.authUserForm.get('pincode').patchValue(this.currAuthUserDetails?.pincode)
+      this.authUserForm.get('phone_no').patchValue(this.currAuthUserDetails?.mobile)
+      this.authUserForm.get('designation').patchValue(this.currAuthUserDetails?.designation?.id)
+      this.authUserForm.get('email').patchValue(this.currAuthUserDetails?.email)
     })
 
   }
