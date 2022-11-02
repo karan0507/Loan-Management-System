@@ -461,7 +461,7 @@ export class HttpService {
   }
 
 
-
+//collatrals
   public getCollateralsList(data) {
     // console.log(data);
     return this.http.get(this.url + 'collateral/collateral_admin-list/', { params: data })
@@ -485,7 +485,13 @@ export class HttpService {
   public getCollateralCheckinList(id) {
     return this.http.get(this.url + `delivery/get-delivery-collateral-list/${id}/`)
   }
+   public addCollatralCheckIn(formData?){
+    return this.http.post(this.url+'collateral/admin-add-collateral-check-in/',formData);
+   }
 
+   public editCollatralCheckIn(formData?,id?){
+     return this.http.put(this.url+'collateral/admin-edit-collateral-check-in/'+id+'/',formData);
+   }
   // public getRepaymentsList(data){
   //   return this.http.get(this.url+'repayments/list',data)
   // }
