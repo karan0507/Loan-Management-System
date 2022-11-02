@@ -64,7 +64,7 @@
                         <td> {{data?.delivery_unique_id ? data?.delivery_unique_id : '-'}} </td>
                         <td> {{data?.number_of_distributor ? data?.number_of_distributor : '-'}}</td>
                         <td>{{data?.number_of_loans ? data?.number_of_loans : '-'}}</td>
-                        <td>{{ data?.branch_name ? data?.branch_name : '-' }}</td>
+                        <td>{{ data?.branch_name?.branch_name ? data?.branch_name?.branch_name : '-' }}</td>
                         <td>{{data?.date ? data?.date + (data?.start_time ? data?.start_time : '') : (data?.start_time ?
                             data?.start_time : '-')}}</td>
                         <td>{{ data?.delivery_status?.name ? data?.delivery_status?.name : '-' }}</td>
@@ -94,34 +94,52 @@
                             </nz-page-header>
                             <nz-card class="mb-md-0 border"
                                 [nzLoading]="_currentId == data.id ? api_calling_loader['accordian'] : null">
-                                <nz-table #rowSelectionTable [nzData]="data?.loans_dataset" [nzFrontPagination]="false">
+                                <nz-table #rowSelectionTable [nzData]="checkinDataSet" [nzFrontPagination]="false"
+                                    [nzLoading]="api_call_loader['listLoader1']">
+                                    <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
                                     <thead>
                                         <tr>
-                                            <th nzWidth="2rem">#</th>
-                                            <th>UID</th>
-                                            <th>#Collaterals</th>
-                                            <th>Disbursed Date</th>
-                                            <th>Disbursed Amt</th>
-                                            <th>Loan Amt</th>
-                                            <th>Due Date</th>
-                                            <th>Tenor(Months)</th>
+                                            <th nzWidth="100px">Sr. no</th>
+                                            <th>Collateral ID</th>
+                                            <th>Distribtor Name</th>
+                                            <th>No. Pieces</th>
+                                            <th>Gross Weight</th>
+                                            <th>Serial number</th>
+                                            <th>Loan ID</th>
+                                            <th>Images</th>
+                                            <th>Invoice</th>
+                                            <th>Vault</th>
+                                            <th>Checked</th>
                                         </tr>
                                     </thead>
             <tbody>
-                <ng-container *ngFor="let item of data?.loans_dataset; index as b">
+                <ng-container *ngFor="let item of checkinDataSet; index as j">
                     <tr>
-                        <td>{{b+1}}</td>
-                        <td>{{item?.loan_unique_id}}</td>
-                        <td>{{item?.number_of_collaterels ? item?.number_of_collaterels : '0'}}</td>
-                        <td>{{item?.disbursed_at ? (item?.disbursed_at | date:'medium'): '-'}}</td>
-                        <td>₹ {{item?.disbursed_amount ? item?.disbursed_amount : '0'}}</td>
-                        <td>₹ {{item?.closing_oustanding_balance ? item?.closing_oustanding_balance : '0'}}</td>
-                        <td>{{item?.loan_detail?.due_date ? item?.loan_detail?.due_date : '-'}}</td>
-                        <td>{{item?.loan_detail?.tenure ? item?.loan_detail?.tenure : '-'}}</td>
+                        <td>{{j+1}}</td>
+                        <td> {{item?.collateral_unique_id ? item?.collateral_unique_id : '-'}} </td>
+                        <td> {{item?.distributor_firm ? item?.distributor_firm?.name : '-'}}</td>
+                        <td>{{item?.gold_number_of_pieces ? item?.gold_number_of_pieces : '-'}}</td>
+                        <td>{{ item?.gold_weight_in_grams ? item?.gold_weight_in_grams : '-' }}</td>
+                        <td>{{item?.serial_number ? item?.serial_number : '-'}}</td>
+                        <td>{{ item?.loan_unique_id ? item?.loan_unique_id : '-' }}</td>
+                        <td><a class=" text-decoration-underline text-dark" (click)="openModal(item?.id)">view</a>
+                        </td>
+                        <td><a class=" text-decoration-underline text-dark"
+                                (click)="showModalInvoice(item?.id)">view</a></td>
+                        <td>
+                            <nz-select (nzFocus)="getVaultsList()" [(ngModel)]="value" name="value"
+                                nzPlaceHolder="Select Vault" nzAllowClear>
+                                <nz-option *ngFor="let item of vaultsList" [nzValue]="item?.id"
+                                    [nzLabel]="item?.vault_code">
+                                </nz-option>
+                            </nz-select>
+                        </td>
+                        <td>
+                            <label nz-checkbox></label>
+                        </td>
                     </tr>
                 </ng-container>
             </tbody>
-
         </nz-table>
 </nz-card>
 <ng-template #loanDetails>
