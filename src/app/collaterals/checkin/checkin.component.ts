@@ -148,6 +148,7 @@ export class CheckinComponent implements OnInit {
   getCollateralDetails(id) {
     // this.isModalOpen = true;
     // this.isCheckPakage = true
+    this.getVaultsList()
     this.checkinDataSet[id]=[];
     this.api_call_loader['listLoader1'] = true;
     this.http.getCollateralCheckinList(id).subscribe((res: any) => {
@@ -332,7 +333,7 @@ export class CheckinComponent implements OnInit {
 
   verifyLoanCollatralVault(id1,placement,id2){
    let checkedValue="";
-    if(this.isChecked[id2]){
+    if(this.isChecked){
        checkedValue="true";
     } else{
       checkedValue="false";
