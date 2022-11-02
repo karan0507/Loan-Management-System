@@ -17,7 +17,7 @@
             <h5 class="mb-0 align-self-center">Email:</h5><label class="ml-3 text-muted">{{currDistributorDetails?.email
                 ? currDistributorDetails?.email : '-'}}</label>
         </div>
-        <button nz-button nzType="default" (click)="isModalOpen= true; isUpdateStatus = true">Update Status</button>
+        <button nz-button nzType="default" (click)="isModalOpen= true; isUpdateStatus = true; statusChangeType = 'firm'">Update Status</button>
 
         <!-- <div class="d-flex align-items-center">
             <nz-select name="value" class="mb-2" [(ngModel)]="currStatus" style="min-width: 10rem;"
@@ -64,9 +64,9 @@
                                     </h5>
                                     <div class="w-100" *ngIf="i == 5">
                                         <div class="d-block">
-                                            <nz-progress nzStrokeLinecap="square" [nzPercent]="item?.value / 1000">
+                                            <nz-progress nzStrokeLinecap="square" [nzPercent]="subCardDatas[6].value ? (((item?.value / subCardDatas[6].value)*100) | number:'1.1-1') : 0">
                                             </nz-progress>
-                                            <label for="">Total Payout ₹ 10,000 </label>
+                                            <label for="">Total Payout ₹ {{subCardDatas[6].value}} </label>
                                         </div>
                                     </div>
                                     <!-- <div class="my-3 w-100" style="position: absolute; bottom:0">
@@ -86,10 +86,10 @@
                             </div>
                             <nz-divider></nz-divider>
                             <div class="d-flex flex-column justify-content-center mx-auto">
-                                <nz-progress nzStrokeLinecap="square" [nzPercent]="23120/ 1000"></nz-progress>
-                                <h6>37.5%</h6>
+                                <nz-progress nzStrokeLinecap="square" [nzPercent]="subCardDatas[1].value ? (subCardDatas[0].value/subCardDatas[1].value)*100 : 0"></nz-progress>
+                                <h6>{{subCardDatas[1].value ? (subCardDatas[0].value/subCardDatas[1].value)*100 : 0}} %</h6>
                                 <label class="font-size-14 text-center">Total Principal Amount Paid</label>
-                                <h3>₹{{subCardDatas[1].value}}</h3>
+                                <h3 class="text-center">₹{{subCardDatas[1].value}}</h3>
                                 <div class="d-flex"><label class="text-muted font-size-14">Total Amount Disbursed
                                         <span class="text-dark font-size-16 font-weight-semibold">
                                             ₹ {{subCardDatas[2].value}}
@@ -123,7 +123,30 @@
                             </div>
                         </nz-card>
                     </div> -->
-
+                    <div class="col-md-6">
+                        <nz-card class="bg-light-gray">
+                            <h5 class="font-weight-bold mb-3">Recent Transactions</h5>
+                            <nz-table #basicTable [nzData]="recenTransactionData" [nzShowPagination]="'false'">
+                                <thead>
+                                    <tr>
+                                        <th>Date & Time</th>
+                                        <th>Customer Name</th>
+                                        <th>Payment Type</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let data of recenTransactionData; index as i">
+                                        <!-- | date: "mediumDate" -->
+                                        <td>{{ data.created_at ? (data?.created_at | date:'medium') : '-'}}</td>
+                                        <td>{{ data.customer_name ? data?.customer_name : '-' }}</td>
+                                        <td>{{ data.payment_type ? data.payment_type : '-' }}</td>
+                                        <td>{{'₹' + (data.amount ? data.amount : '0') }}</td>
+                                    </tr>
+                                </tbody>
+                            </nz-table>
+                        </nz-card>
+                    </div>
                     <div class="col-md-6">
                         <div class="d-flex my-3">
                             <div class="col-md-6  d-flex">
@@ -143,28 +166,7 @@
                                 </div>
                             </div>
                         </div>
-                        <nz-card class="bg-light-gray">
-                            <h5 class="font-weight-bold mb-3">Recent Transactions</h5>
-                            <nz-table #basicTable [nzData]="recenTransactionData" [nzShowPagination]="'false'">
-                                <thead>
-                                    <tr>
-                                        <th>Date & Time</th>
-                                        <th>Customer Name</th>
-                                        <th>Payment Type</th>
-                                        <th>Amount</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr *ngFor="let data of recenTransactionData; index as i">
-                                        <!-- | date: "mediumDate" -->
-                                        <td>{{ data.date_time}}</td>
-                                        <td>{{ data.cust_name ? data?.cust_name : '-' }}</td>
-                                        <td>{{ data.payment_type ? data.payment_type : '-' }}</td>
-                                        <td>{{ data.amount ? data.amount : '-' }}</td>
-                                    </tr>
-                                </tbody>
-                            </nz-table>
-                        </nz-card>
+                        
                     </div>
                 </div>
             </section>
@@ -536,8 +538,8 @@
                                                     [queryParams]="{id:data?.distributor_user?.user_id}">
                                                     <span class="m-l-5">Edit</span>
                                                 </li>
-                                                <li nz-menu-item (click)="isModalOpen = true; isInActiveUser = true">
-                                                    <span class="m-l-5">Inactive</span>
+                                                <li nz-menu-item (click)="isModalOpen = true; isUpdateStatus = true; statusChangeType = 'authUser'">
+                                                    <span class="m-l-5">Update Status</span>
                                                 </li>
                                                 <!-- <li nz-menu-item (click)="isModalOpen = true; isAuthorizeUser = true">
                                                     <span class="m-l-5">Authorize User</span>
@@ -871,7 +873,6 @@
             <nz-dropdown-menu #menu="nzDropdownMenu">
                 <ul nz-menu nzSelectable>
                     <li nz-menu-item [routerLink]="'/distributors/edit-distributor'" [queryParams]="{id:_currDistributorId}">Edit</li>
-                    <li nz-menu-item>Make Inactive</li>
                     <li nz-menu-item (click)="getAgreement(); isModalOpen = true; isAgreementView = true">Show Agreement
                     </li>
                     <li nz-menu-item (click)="isModalOpen = true; isAgreementUpload = true">Upload Agreement</li>
@@ -928,7 +929,7 @@
                         </div>
                         <div class="col-md-8">
                             <nz-select name="value" class="mb-2" [(ngModel)]="currStatus" style="min-width: 10rem;"
-                                (nzFocus)="global.getStatus('for_distributor')" nzPlaceHolder="Choose status"
+                                (nzFocus)="statusChangeType == 'firm' ? global.getStatus('for_distributor') : global.getStatus('for_distributor_user')" nzPlaceHolder="Choose status"
                                 nzAllowClear>
                                 <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name"
                                     [nzValue]="item?.id">

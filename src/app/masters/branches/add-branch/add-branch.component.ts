@@ -138,10 +138,9 @@ export class AddBranchComponent implements OnInit, ComponentCanDeactivate {
 
   onDownloadSampleFile() {
     const downloadloader = this.message.loading('Downloading File..', { nzDuration: 0 }).messageId;
-    this.http.downloadSampleFile().subscribe(data => {
-        saveAs(data, `Sample_file.xlsx`);
-        this.message.remove(downloadloader);
-    })
+    let data = this.http.downloadSampleFile()
+    saveAs(data, `Sample_file.xlsx`);
+    this.message.remove(downloadloader);
   }
 
   onExportPincodes() {

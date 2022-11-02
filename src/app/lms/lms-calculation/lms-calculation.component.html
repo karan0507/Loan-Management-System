@@ -62,7 +62,7 @@
                         <th [rowSpan]="2" nzWidth="5rem">Sr no.</th>
                         <th [rowSpan]="2">Loan ID</th>
                         <th [rowSpan]="2">Name</th>
-                        <th [rowSpan]="2">Compounding</th>
+                        <th [rowSpan]="2">Compounded By</th>
                         <th [rowSpan]="2">Principal Amount</th>
                         <th [rowSpan]="2">Interest(%)</th>
                         <th [rowSpan]="2">Outstanding Amount</th>
@@ -98,7 +98,7 @@
                             data?.loan_detail?.loan_request?.loan_unique_id : '-'}}</td>
                         <td>{{data?.loan_detail?.loan_request?.customer?.first_name ?
                             data?.loan_detail?.loan_request?.customer?.first_name : '-'}}</td>
-                        <td>{{"₹" + (data?.compounded_by ? data?.compounded_by : '0')}}
+                        <td>{{(data?.compounded_by ? data?.compounded_by : '0')}}
                         </td>
                         <td>{{"₹" + (data?.principal_amount ? data?.principal_amount :
                             '0')}}</td>

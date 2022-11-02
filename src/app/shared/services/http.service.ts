@@ -142,8 +142,8 @@ export class HttpService {
     return this.http.post(this.url + 'internal-admin/add-edit-internal-admin-distributor-authorized-user/', data)
   }
 
-  public approveRejectAuthUser(data) {
-    return this.http.post(this.url + 'internal-admin/change-internal-admin-distributor-authorized-user-status/', data)
+  public approveRejectAuthUser(id,data) {
+    return this.http.post(this.url + 'internal-admin/internal-admin-distributor-authorized-user-activate-deactivate/', + id, data)
   }
 
   public veryifyDistributorDocument(data) {
@@ -300,8 +300,8 @@ export class HttpService {
     return this.http.put(this.url + `internal-admin/internal-admin-master-branch-activate-deactivate/${id}?status_id=${statusId}`, {})
 
   }
-  public downloadSampleFile(): Observable<any> {
-    return this.http.get('/assets/imports/assigned_pincodes_list.xlsx/', { responseType: 'blob' })
+  public downloadSampleFile() {
+    return ('/assets/imports/assigned_pincodes_list.xlsx/')
   }
   public exportPincodes(id): Observable<any> {
     return this.http.get(this.url + 'internal-admin/export-pincode-file/' + id, { responseType: 'blob' })
