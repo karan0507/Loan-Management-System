@@ -5,6 +5,8 @@ import { Component, OnInit } from '@angular/core';
 import { Data, Router } from '@angular/router';
 import { differenceInCalendarDays } from 'date-fns';
 import * as moment from 'moment';
+import { FormGroup, Validators, FormBuilder } from '@angular/forms';
+import { stringify } from 'querystring';
 
 @Component({
   selector: 'app-checkin',
@@ -31,7 +33,7 @@ export class CheckinComponent implements OnInit {
   stageStatusList: any = []
   checkPageDataList: any = []
   collateralCheckinList: any = []
-  checkinDataSet: any = []
+  checkinDataSet={} ;
   date: any
   currentCustomerData: any;
   isVisibleImages: boolean = false;
@@ -41,6 +43,7 @@ export class CheckinComponent implements OnInit {
   expandedImage: string = "";
   title: any;
   insideModal: any;
+  
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
     differenceInCalendarDays(current, new Date()) > 0;
@@ -73,7 +76,7 @@ export class CheckinComponent implements OnInit {
   setOfCheckedId = new Set<number>();
   dateFilterValues: any;
   globalBranchData: any;
-  constructor(private http: HttpService, private message: NzMessageService, private router: Router, private global: GlobalServicesService) { }
+  constructor(private formBuilder : FormBuilder,private http: HttpService, private message: NzMessageService, private router: Router, private global: GlobalServicesService) { }
 
   handleCancel() {
     this.isModalOpen = false;
@@ -145,11 +148,16 @@ export class CheckinComponent implements OnInit {
   getCollateralDetails(id) {
     // this.isModalOpen = true;
     // this.isCheckPakage = true
+    this.checkinDataSet[id]=[];
     this.api_call_loader['listLoader1'] = true;
     this.http.getCollateralCheckinList(id).subscribe((res: any) => {
       this.api_call_loader['listLoader1'] = false;
       if (res?.success) {
-        this.checkinDataSet = res?.data
+        // data=res?.data;
+        // this.checkinDataSet = data;
+        // console.log(this.checkinDataSet);
+        // this.isChecked[id]=res?.data.collateral_placement?.is_active;
+        this.checkinDataSet[id]=res?.data;
       }
     })
   }
@@ -183,11 +191,14 @@ export class CheckinComponent implements OnInit {
 
 
   // Table Dropdowns functions
+  
   expandSet = new Set<number>();
   onExpandChange(id: number, checked: boolean, index?): void {
 
     if (checked) {
+      
       this.expandSet.add(id);
+      // console.log(data);
       this.getCollateralDetails(id)
       // this.getIdWiseData(this._currentId = id, index);
     } else {
@@ -314,6 +325,43 @@ export class CheckinComponent implements OnInit {
     this.insideModal = false;
     this.isVisibleImages = true;
     this.fetchAdminCollateralInvoice(id);
+  }
+  vaultValue:any="abc";
+  isChecked:boolean=false;
+
+  verifyLoanCollatralVault(id1,placement,id2){
+   let checkedValue="";
+    if(this.isChecked[id2]){
+       checkedValue="true";
+    } else{
+      checkedValue="false";
+    }
+    console.log(this.vaultValue);
+    // console.log(typeof this.vaultValue);
+     
+    let formData = new FormData();
+    formData.append("loan_collateral",id1);
+    formData.append("vault",this.vaultValue);
+    formData.append("is_active",checkedValue);
+    if(placement==null){
+    this.http.addCollatralCheckIn(formData).subscribe((res:any)=>{
+      if(res?.success){
+      this.message.success(res?.message);
+      this.getCollateralDetails(id2);
+      }else{
+      this.message.error(res?.message);
+      }
+    })
+  } else{
+    this.http.editCollatralCheckIn(formData,placement.id).subscribe((res:any)=>{
+           if(res?.success){
+            this.message.success(res?.message);
+            this.getCollateralDetails(id2);
+           } else{
+            this.message.error(res?.message);
+           }
+    })
+  }
   }
 
 }
