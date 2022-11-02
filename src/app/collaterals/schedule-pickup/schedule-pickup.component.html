@@ -49,7 +49,8 @@
             <nz-form-item class="d-flex justify-content-start text-left flex-wrap col-lg-4">
                 <nz-form-label class="col-md-5 text-left" nzRequired >End Time</nz-form-label>
                 <nz-form-control  class="col-md-7" nzErrorTip="Please select end time">
-                    <nz-time-picker formControlName="endtime" nzAllowClear class="w-100"></nz-time-picker>
+                    <nz-time-picker formControlName="endtime"  [nzDisabledHours]="disabledHours"
+                     nzAllowClear class="w-100"></nz-time-picker>
                 </nz-form-control>
             </nz-form-item>
 
