@@ -61,7 +61,7 @@ export class TransactionTableComponent implements OnInit {
     this.api_loader['listLoader'] = true;
     var data = {}
     var form = new FormData()
-    if(this.customerId && this.loanId){
+    if(this.loanId){
       data['loan_request_id'] = this.loanId;
     }
     if (tableFilter) {
