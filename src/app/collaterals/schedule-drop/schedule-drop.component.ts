@@ -19,6 +19,8 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
   distributorFilter: any;
   isDirty =false;
   currDropId:any
+  valued:any
+  newFormat:any
   isEdit: boolean = false;
   currDropDetails: any;
   branchList: any = [];
@@ -81,10 +83,13 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
       if (res?.success) {
         this.currDropDetails = res?.data[0];
         console.log(this.currDropDetails,"form");
+        this.valued == this.scheduclePickUpForm.get('starttime')
+        this.newFormat = moment(this.valued).format("YYYY-MM-DD h:mm:ss")
         this.scheduclePickUpForm.get('branch').patchValue(this.currDropDetails?.branch_name?.id)
         this.scheduclePickUpForm.get('pick_up_agent').patchValue(this.currDropDetails?.delivery_agent?.id)
         this.scheduclePickUpForm.get('date').patchValue(this.currDropDetails?.date)
-         this.scheduclePickUpForm.get('starttime').patchValue(this.currDropDetails?.start_time)
+        this.scheduclePickUpForm.get('starttime').patchValue(this.newFormat)
+
         
       }
     })

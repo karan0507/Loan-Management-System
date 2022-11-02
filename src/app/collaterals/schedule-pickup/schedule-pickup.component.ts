@@ -44,6 +44,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   isEdit: boolean = false;
   currPickupDetails: any;
   currDeliveryId: any;
+  newFormat:any
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
     differenceInCalendarDays(current, new Date()) < 0;
@@ -88,18 +89,17 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
         // console.log(this.currPickupDetails);
         
         console.log(this.currPickupDetails, "This is current Pickup details");  
-        console.log(this.scheduclePickUpForm.get('starttime'));
-        // console.log(this.scheduclePickUpForm.get('endtime'));
-        console.log(this.currPickupDetails?.start_time);
-        
+        // console.log(this.scheduclePickUpForm.get('starttime'));
+        console.log(this.currPickupDetails?.start_time, "api time");
+        this.valued == this.scheduclePickUpForm.get('starttime')
+        this.newFormat = moment(this.valued).format("YYYY-MM-DD h:mm:ss")
+        console.log(moment(this.valued).format("YYYY-MM-DD h:mm:ss"),"formatted");
         this.scheduclePickUpForm.get('branch').patchValue(this.currPickupDetails?.branch_name?.id)
         this.scheduclePickUpForm.get('pick_up_agent').patchValue(this.currPickupDetails?.delivery_agent?.id)
         this.scheduclePickUpForm.get('date').patchValue(this.currPickupDetails?.date)
-        // moment(this.scheduclePickUpForm.get('starttime') 
-        this.scheduclePickUpForm.get('starttime').patchValue(this.currPickupDetails?.start_time)
+        this.scheduclePickUpForm.get('starttime').patchValue(this.newFormat)
+
         
-        // moment(this.scheduclePickUpForm.get('endtime').value).format("YYYY-MM-DD h:mm:ss")
-        // this.scheduclePickUpForm.get('endtime').patchValue(this.currPickupDetails?.)
         
       }
     })
@@ -213,8 +213,8 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     })
   }
 
-  saveDetails() {
-    // console.log(this.scheduclePickUpForm.get('starttime').value, "req format");
+saveDetails() {
+    // console.log(this.scheduclePickUpForm.get('starttime').value, "form date format");
     
 
     this.isDirty = false;
@@ -246,6 +246,6 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
       this.api_call_loader['btnLoader'] = false;
     })
 
-  }
+   }
 
 }
