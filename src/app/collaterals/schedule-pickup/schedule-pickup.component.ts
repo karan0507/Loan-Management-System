@@ -1,3 +1,4 @@
+import { differenceInCalendarDays } from 'date-fns';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Data, Router, ActivatedRoute } from '@angular/router';
@@ -43,6 +44,9 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   isEdit: boolean = false;
   currPickupDetails: any;
   currDeliveryId: any;
+  disabledDate = (current: Date): boolean =>
+    // Can not select days before today and today
+    differenceInCalendarDays(current, new Date()) < 0;
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
     private acRoute: ActivatedRoute) { }
   canDeactivate(): boolean {
@@ -65,6 +69,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
       }
     })
   }
+
 
   getDeliveryDetails() {
     if (this.isEdit) {

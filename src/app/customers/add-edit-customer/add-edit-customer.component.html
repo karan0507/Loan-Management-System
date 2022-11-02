@@ -242,7 +242,7 @@
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please enter your IFSC Code!">
                             <nz-input-group>
-                                <input type="text" nz-input formControlName="ifsc_code" placeholder="Enter IFSC Code" noSpecialCharacter />
+                                <input type="text" nz-input formControlName="ifsc_code" (keyup)="getBankBranch($event)" placeholder="Enter IFSC Code" noSpecialCharacter />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>

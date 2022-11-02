@@ -13,6 +13,7 @@ import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-
 })
 export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate {
   //  Document Actions and Vars
+  debounce : any
   isModalVisible: boolean = false;
   modalAction: any;
   altMobileCheck : boolean = false;
@@ -285,76 +286,17 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
     })
   }
 
-  // getCustomerDocumentsMaster() {
-  //   this.http.getCustomerDocumentMaster().subscribe((res: any) => {
-  //     if (res?.success) {
-  //       this.finalDocMaster = res?.data['Identity Proof']
-  //       this.addressDocArray = res?.data['Address Proof']
-  //       this.addressDocArray.forEach(element => {
-  //         this.finalDocMaster.push(element)
-  //       });
-  //     }
-  //   })
-  // }
+  getBankBranch(data){
+    console.log(data.target.value);
+    let param = {}
+    param['ifsc_code'] = data.target.value
+    clearTimeout(this.debounce);
+    this.debounce = setTimeout(() => {
+          this.http.getBranchFromIFSC(param).subscribe((res:any)=>{
+          this.customerForm.get('branch').patchValue(res?.data?.BRANCH)
+          });
+    }, 500);
+    
+  }
 
 }
-
-
-
-
-
-
-
-
-
-
- //  Check Aadhar card exist? After patching the values of bank in  get customer method
-//  if (this._currCustomerData?.kycdetail?.aadhar_no?.length > 0) {
-//   this.isAadharAvailable = true
-//   this.customerForm.get('isAadhar').patchValue('true')
-//   this.customerForm.get('aadhar_no').patchValue(this._currCustomerData?.kycdetail?.aadhar_no ? this._currCustomerData?.kycdetail?.aadhar_no : '')
-//   this.updateValidators('true', 'aadhar', 'component')
-// } else {
-//   this.isAadharAvailable = false
-//   this.customerForm.get('isAadhar').patchValue('false')
-//   this.updateValidators('false', 'aadhar', 'component')
-// }
-
-// 
-
-
- // updateValidators(check, type?, check2?) {
-  //   switch (type) {
-  //     case 'aadhar':
-  //       if (check == 'false') {
-  //         this.customerForm.get('aadhar_no').disable();
-  //         this.customerForm.get('aadhar_no').clearValidators();
-          // this.customerForm.get('addr_proof').setValidators(Validators.required)
-          // this.customerForm.get('id_proof').setValidators(Validators.required)
-          // this.customerForm.get('addr_proof').markAsUntouched()
-          // this.customerForm.get('id_proof').markAsUntouched()
-    //       this.customerForm.updateValueAndValidity();
-
-    //     } else if (check == 'true') {
-
-    //       // this.customerForm.get('isAadhar').patchValue('true')
-    //       this.customerForm.get('aadhar_no').enable();
-    //       this.customerForm.get('aadhar_no').markAsUntouched()
-    //       this.customerForm.get('aadhar_no').setValidators([Validators.minLength(12), Validators.maxLength(12), Validators.required]);
-    //       this.customerForm.updateValueAndValidity();
-    //     }
-    //     break;
-
-    //   default:
-    //     break;
-    // }
-
-  //   const invalid = [];
-  //   const controls = this.customerForm.controls;
-  //   for (const name in controls) {
-  //     if (controls[name].invalid) {
-  //       invalid.push(name);
-  //     }
-  //   }
-
-  // }

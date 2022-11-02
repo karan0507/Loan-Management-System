@@ -36,7 +36,7 @@
             <nz-form-item class="d-flex justify-content-start text-left flex-wrap col-lg-4">
                 <nz-form-label  class="col-md-5 text-left" nzRequired >Date</nz-form-label>
                 <nz-form-control  class="col-md-7" nzErrorTip="Please select date">
-                    <nz-date-picker formControlName="date" class="w-100"  (click)="isDirty = true"></nz-date-picker>
+                    <nz-date-picker [nzDisabledDate]="disabledDate" formControlName="date" class="w-100"  (click)="isDirty = true"></nz-date-picker>
                 </nz-form-control>
             </nz-form-item>
 
