@@ -33,7 +33,7 @@ export class CheckinComponent implements OnInit {
   stageStatusList: any = []
   checkPageDataList: any = []
   collateralCheckinList: any = []
-  checkinDataSet={} ;
+  checkinDataSet = {};
   date: any
   currentCustomerData: any;
   isVisibleImages: boolean = false;
@@ -43,7 +43,7 @@ export class CheckinComponent implements OnInit {
   expandedImage: string = "";
   title: any;
   insideModal: any;
-  _currentId : any
+  _currentId: any
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
     differenceInCalendarDays(current, new Date()) > 0;
@@ -64,7 +64,7 @@ export class CheckinComponent implements OnInit {
   isDeleteOpen: boolean = false
 
   // Pagination
-  total_count: any = 6
+  total_count: any;
   page: any = 1
   globalPageSize: any = '30'
 
@@ -76,7 +76,7 @@ export class CheckinComponent implements OnInit {
   setOfCheckedId = new Set<number>();
   dateFilterValues: any;
   globalBranchData: any;
-  constructor(private formBuilder : FormBuilder,private http: HttpService, private message: NzMessageService, private router: Router, private global: GlobalServicesService) { }
+  constructor(private formBuilder: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router, private global: GlobalServicesService) { }
 
   handleCancel() {
     this.isModalOpen = false;
@@ -134,7 +134,7 @@ export class CheckinComponent implements OnInit {
     this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
       if (res?.success) {
         this.collateralCheckinList = res?.data;
-        this.total_count = res?.data.total_count;
+        this.total_count = res?.total_count;
         this.api_call_loader['listLoader'] = false
       } else {
         this.api_call_loader['listLoader'] = false
@@ -149,7 +149,7 @@ export class CheckinComponent implements OnInit {
     // this.isModalOpen = true;
     // this.isCheckPakage = true
     this.getVaultsList()
-    this.checkinDataSet[id]=[];
+    this.checkinDataSet[id] = [];
     this.api_call_loader['listLoader1'] = true;
     this.http.getCollateralCheckinList(id).subscribe((res: any) => {
       this.api_call_loader['listLoader1'] = false;
@@ -158,7 +158,7 @@ export class CheckinComponent implements OnInit {
         // this.checkinDataSet = data;
         // console.log(this.checkinDataSet);
         // this.isChecked[id]=res?.data.collateral_placement?.is_active;
-        this.checkinDataSet[id]=res?.data;
+        this.checkinDataSet[id] = res?.data;
       }
     })
   }
@@ -192,12 +192,12 @@ export class CheckinComponent implements OnInit {
 
 
   // Table Dropdowns functions
-  
+
   expandSet = new Set<number>();
   onExpandChange(id: number, checked: boolean, index?): void {
 
     if (checked) {
-      
+
       this.expandSet.add(id);
       // console.log(data);
       this.getCollateralDetails(id);
@@ -328,42 +328,38 @@ export class CheckinComponent implements OnInit {
     this.isVisibleImages = true;
     this.fetchAdminCollateralInvoice(id);
   }
-  vaultValue:any="abc";
-  isChecked:boolean=false;
+  vaultValue: any;
+  isChecked: boolean = false;
 
-  verifyLoanCollatralVault(id1,placement,id2){
-   let checkedValue="";
-    if(this.isChecked){
-       checkedValue="true";
-    } else{
-      checkedValue="false";
-    }
+  verifyLoanCollatralVault(id1, placement, check, type, parentId) {
     console.log(this.vaultValue);
     // console.log(typeof this.vaultValue);
-     
+
     let formData = new FormData();
-    formData.append("loan_collateral",id1);
-    formData.append("vault",this.vaultValue);
-    formData.append("is_active",checkedValue);
-    if(placement==null){
-    this.http.addCollatralCheckIn(formData).subscribe((res:any)=>{
-      if(res?.success){
-      this.message.success(res?.message);
-      this.getCollateralDetails(id2);
-      }else{
-      this.message.error(res?.message);
-      }
-    })
-  } else{
-    this.http.editCollatralCheckIn(formData,placement.id).subscribe((res:any)=>{
-           if(res?.success){
-            this.message.success(res?.message);
-            this.getCollateralDetails(id2);
-           } else{
-            this.message.error(res?.message);
-           }
-    })
-  }
+    formData.append("loan_collateral", id1);
+    formData.append("vault", placement);
+    formData.append("is_active", check);
+
+    if (type == 'add') {
+      this.http.addCollatralCheckIn(formData).subscribe((res: any) => {
+        if (res?.success) {
+          this.message.success(res?.message);
+          this.getCollateralDetails(parentId);
+        } else {
+          this.message.error(res?.message);
+        }
+      })
+    } else {
+      this.http.editCollatralCheckIn(formData, placement).subscribe((res: any) => {
+        if (res?.success) {
+          this.message.success(res?.message);
+          this.getCollateralDetails(parentId);
+        } else {
+          this.message.error(res?.message);
+        }
+      })
+    }
+
   }
 
 }
