@@ -1,4 +1,4 @@
-import { differenceInCalendarDays } from 'date-fns';
+import { differenceInCalendarDays, setHours } from 'date-fns';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Data, Router, ActivatedRoute } from '@angular/router';
@@ -21,11 +21,11 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   distributorFilter: any;
   valued:any
   arr:any
-  hour:any;
-  min:any
-  sec:any
   finalstartDate:any
-  hourarr:any =[]
+  startTime:number[] = []
+  sInEndTime:any[]
+  selectedHours:any
+
   branchList: any = [];
   diburseList: any = []
   distributorList: any[] = [
@@ -51,6 +51,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   currPickupDetails: any;
   currDeliveryId: any;
   newFormat:any
+  // Starttime:any
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
   differenceInCalendarDays(current, new Date()) < 0;
@@ -77,7 +78,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
       }
     })
 
-    // this.srtdate()
+    // this.disabledtime()
   }
   
 
@@ -100,45 +101,18 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
         let timeArr = this.valued.split(':');
         this.newFormat = new Date().setHours(timeArr[0], timeArr[1],timeArr[2],0);
         this.finalstartDate = new Date(this.newFormat);
-        console.log(this.finalstartDate, "new");
+        // console.log(this.finalstartDate, "new");
         this.scheduclePickUpForm.get('branch').patchValue(this.currPickupDetails?.branch_name?.id)
         this.scheduclePickUpForm.get('pick_up_agent').patchValue(this.currPickupDetails?.delivery_agent?.id)
         this.scheduclePickUpForm.get('date').patchValue(this.currPickupDetails?.date)
         this.scheduclePickUpForm.get('starttime').patchValue(this.finalstartDate); 
 
         
+        
       }
     })
   }
   
-  disabledHours(): any[] {
-    var hr = 3
-    // this.valued = this.scheduclePickUpForm.get('endtime').value
-    // this.arr = this.valued.split(':');
-    // this.hour = parseInt(this.arr[0]);
-    // console.log(this.hour);
-    
-    return []
-    
-  }
-
-  // disabledMinutes(hour: any): any {
-  //   if (hour === this.hour) {
-  //     this.valued = this.scheduclePickUpForm.get('starttime').value
-  //     this.arr = this.valued.split(':');
-  //     this.min = parseInt(this.arr[1]);
-  //     return this.min;
-  //   } 
-  // }
-
-  // disabledSeconds(hour: number, minute: number): number[] {
-  //   if (hour === this.hour && minute === this.min) {
-  //     this.valued = this.scheduclePickUpForm.get('starttime').value
-  //     this.arr = this.valued.split(':');
-  //     this.sec = parseInt(this.arr[2])
-  //     return this.sec
-  //   } 
-  // }
 
   getDisburseLoanList(tableFilter?) {
     if (this.scheduclePickUpForm.get('branch').value == '' || this.scheduclePickUpForm.get('branch').value == null) {
@@ -249,38 +223,63 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   }
 
 saveDetails() {
-     console.log(this.scheduclePickUpForm.get('starttime'), "form date format");
     
+    this.isDirty = false;
+    //find branch name from branch list in getbranches api
+    let mybranchName = this.branchList.find(item => item.id == this.scheduclePickUpForm.value.branch)
+    this.scheduleList.push({ ...this.scheduclePickUpForm.value, branchName: mybranchName.branch_name });
 
-    // this.isDirty = false;
-    // //find branch name from branch list in getbranches api
-    // let mybranchName = this.branchList.find(item => item.id == this.scheduclePickUpForm.value.branch)
-    // this.scheduleList.push({ ...this.scheduclePickUpForm.value, branchName: mybranchName.branch_name });
+    let data = new FormData();
+    data.append('branch', this.scheduclePickUpForm.get('branch').value ? this.scheduclePickUpForm.get('branch').value : '')
+    data.append('delivery_agent', this.scheduclePickUpForm.get('pick_up_agent').value ? this.scheduclePickUpForm.get('pick_up_agent').value : 4)
+    data.append('delivery_type', "PICKUP")
 
-    // let data = new FormData();
-    // data.append('branch', this.scheduclePickUpForm.get('branch').value ? this.scheduclePickUpForm.get('branch').value : '')
-    // data.append('delivery_agent', this.scheduclePickUpForm.get('pick_up_agent').value ? this.scheduclePickUpForm.get('pick_up_agent').value : 4)
-    // data.append('delivery_type', "PICKUP")
+    data.append('start_time', this.scheduclePickUpForm.get('starttime').value ? moment(this.scheduclePickUpForm.get('starttime').value).format("YYYY-MM-DD h:mm:ss") : '')
+    data.append('end_date', this.scheduclePickUpForm.get('endtime').value ? moment(this.scheduclePickUpForm.get('endtime').value).format("YYYY-MM-DD h:mm:ss") : '');
+    data.append('date', this.scheduclePickUpForm.get('date').value ? moment(this.scheduclePickUpForm.get('date').value).format("YYYY-MM-DD") : '');
 
-    // data.append('start_time', this.scheduclePickUpForm.get('starttime').value ? moment(this.scheduclePickUpForm.get('starttime').value).format("YYYY-MM-DD h:mm:ss") : '')
-    // data.append('end_date', this.scheduclePickUpForm.get('endtime').value ? moment(this.scheduclePickUpForm.get('endtime').value).format("YYYY-MM-DD h:mm:ss") : '');
-    // data.append('date', this.scheduclePickUpForm.get('date').value ? moment(this.scheduclePickUpForm.get('date').value).format("YYYY-MM-DD") : '');
-
-    // data.append('disburse_loans', JSON.stringify(Array.from(this.setOfCheckedId)))
-    // this.api_call_loader['btnLoader'] = true;
-    // this.http.schedulePickupDrop(data).subscribe((res: any) => {
-    //   if (res?.success) {
-    //     this.api_call_loader['btnLoader'] = false;
-    //     this.message.success(res?.message);
-    //     this.router.navigateByUrl('/collaterals/pickup')
-    //   } else {
-    //     this.api_call_loader['btnLoader'] = false;
-    //     this.message.error(res?.message)
-    //   }
-    // }, error => {
-    //   this.api_call_loader['btnLoader'] = false;
-    // })
+    data.append('disburse_loans', JSON.stringify(Array.from(this.setOfCheckedId)))
+    this.api_call_loader['btnLoader'] = true;
+    this.http.schedulePickupDrop(data).subscribe((res: any) => {
+      if (res?.success) {
+        this.api_call_loader['btnLoader'] = false;
+        this.message.success(res?.message);
+        this.router.navigateByUrl('/collaterals/pickup')
+      } else {
+        this.api_call_loader['btnLoader'] = false;
+        this.message.error(res?.message)
+      }
+    }, error => {
+      this.api_call_loader['btnLoader'] = false;
+    })
 
    }
 
+
+
+
+  selectedTime (event = null) { 
+    // console.log(event,'this is event');
+    if(!event) return
+    // console.log(event,'this is event');
+    
+    this.selectedHours = new Date(event).getHours();
+    // console.log(selectedHours);
+    
+    for(let i = this.selectedHours; i <= 23; i++){
+      this.startTime.push(i);
+    }
+    // console.log(this.startTime,'start timmmm');
+
+    return  this.startTime;
+    
+  }
+
+  test(){
+   // console.log(this.startTime);
+
+    console.log(this.startTime);
+    
+     return this.startTime
+  }
 }
