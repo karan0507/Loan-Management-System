@@ -95,7 +95,7 @@
                             <nz-card class="mb-md-0 border"
                                 [nzLoading]="_currentId == data.id ? api_calling_loader['accordian'] : null">
                                 <nz-table #rowSelectionTable [nzData]="checkinDataSet" [nzFrontPagination]="false"
-                                    [nzLoading]="api_call_loader['listLoader1']">
+                                    [nzLoading]="_currentId == data.id ? api_call_loader['listLoader1'] : null">
                                     <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
                                     <thead>
                                         <tr>
@@ -110,6 +110,7 @@
                                             <th>Invoice</th>
                                             <th>Vault</th>
                                             <th>Checked</th>
+                                            <th nzRight>Action</th>
                                         </tr>
                                     </thead>
             <tbody>
@@ -137,6 +138,7 @@
                         <td>
                             <label nz-checkbox></label>
                         </td>
+                        <td nzRight>Update</td>
                     </tr>
                 </ng-container>
             </tbody>
