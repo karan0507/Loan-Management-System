@@ -97,7 +97,7 @@
                                 
                                 <nz-table #rowSelectionTable [nzData]="checkinDataSet[data.id]" [nzFrontPagination]="false"
                                 [nzScroll]="{ x: '1500px', y: '60vh' }" 
-                                [nzLoading]="_currentId == data.id ? api_calling_loader['listLoader1'] : null"
+                                [nzLoading]="_currentId == data.id ? api_call_loader['listLoader1'] : null"
                                 >
                                     <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
                                     <thead>
@@ -111,7 +111,7 @@
                                             <th>Loan ID</th>
                                             <th>Images</th>
                                             <th>Invoice</th>
-                                            <th>Vault</th>
+                                            <th nzWidth="14rem">Vault</th>
                                             <th>Checked</th>
                                             <th nzRight>Action</th>
                                         </tr>
@@ -130,7 +130,7 @@
                         </td>
                         <td><a class=" text-decoration-underline text-dark"
                                 (click)="showModalInvoice(item?.id)">view</a></td>
-                        <td>
+                        <td nzWidth="14rem">
                             <nz-select (nzFocus)="getVaultsList()" [(ngModel)]="vaultValue" name="vaultValue"
                                 nzPlaceHolder="Select Vault" nzAllowClear>
                                 <nz-option *ngFor="let item of vaultsList" [nzValue]="item?.id"
@@ -141,9 +141,9 @@
                         <td>
                             <label nz-checkbox [(ngModel)]="isChecked"></label>
                         </td>
-                        <td nzRight *ngIf="!item?.collateral_placement"><button (click)="verifyLoanCollatralVault(item?.id,item?.collateral_placement,data?.id)">
-                            add</button></td>
-                            <td nzRight *ngIf="item?.collateral_placement"><button (click)="verifyLoanCollatralVault(item?.id,item?.collateral_placement,data?.id)">
+                        <td nzRight *ngIf="!item?.collateral_placement"><button nz-button nzType="link" (click)="verifyLoanCollatralVault(item?.id,item?.collateral_placement,data?.id)">
+                            Add</button></td>
+                            <td nzRight *ngIf="item?.collateral_placement"><button  nz-button nzType="link" (click)="verifyLoanCollatralVault(item?.id,item?.collateral_placement,data?.id)">
                                 Update</button></td>   
                     </tr>
                 </ng-container>

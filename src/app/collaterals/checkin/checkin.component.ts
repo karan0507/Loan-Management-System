@@ -43,7 +43,7 @@ export class CheckinComponent implements OnInit {
   expandedImage: string = "";
   title: any;
   insideModal: any;
-  
+  _currentId : any
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
     differenceInCalendarDays(current, new Date()) > 0;
@@ -199,7 +199,8 @@ export class CheckinComponent implements OnInit {
       
       this.expandSet.add(id);
       // console.log(data);
-      this.getCollateralDetails(id)
+      this.getCollateralDetails(id);
+      this._currentId = id
       // this.getIdWiseData(this._currentId = id, index);
     } else {
       this.expandSet.delete(id);
