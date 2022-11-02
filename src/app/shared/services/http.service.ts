@@ -142,8 +142,8 @@ export class HttpService {
     return this.http.post(this.url + 'internal-admin/add-edit-internal-admin-distributor-authorized-user/', data)
   }
 
-  public approveRejectAuthUser(data) {
-    return this.http.post(this.url + 'internal-admin/change-internal-admin-distributor-authorized-user-status/', data)
+  public approveRejectAuthUser(id,data) {
+    return this.http.post(this.url + 'internal-admin/internal-admin-distributor-authorized-user-activate-deactivate/', + id, data)
   }
 
   public veryifyDistributorDocument(data) {
@@ -300,8 +300,8 @@ export class HttpService {
     return this.http.put(this.url + `internal-admin/internal-admin-master-branch-activate-deactivate/${id}?status_id=${statusId}`, {})
 
   }
-  public downloadSampleFile(): Observable<any> {
-    return this.http.get('/assets/imports/assigned_pincodes_list.xlsx/', { responseType: 'blob' })
+  public downloadSampleFile() {
+    return ('/assets/imports/assigned_pincodes_list.xlsx/')
   }
   public exportPincodes(id): Observable<any> {
     return this.http.get(this.url + 'internal-admin/export-pincode-file/' + id, { responseType: 'blob' })
@@ -461,7 +461,7 @@ export class HttpService {
   }
 
 
-
+//collatrals
   public getCollateralsList(data) {
     // console.log(data);
     return this.http.get(this.url + 'collateral/collateral_admin-list/', { params: data })
@@ -485,7 +485,13 @@ export class HttpService {
   public getCollateralCheckinList(id) {
     return this.http.get(this.url + `delivery/get-delivery-collateral-list/${id}/`)
   }
+   public addCollatralCheckIn(formData?){
+    return this.http.post(this.url+'collateral/admin-add-collateral-check-in/',formData);
+   }
 
+   public editCollatralCheckIn(formData?,id?){
+     return this.http.put(this.url+'collateral/admin-edit-collateral-check-in/'+id+'/',formData);
+   }
   // public getRepaymentsList(data){
   //   return this.http.get(this.url+'repayments/list',data)
   // }

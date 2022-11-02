@@ -1,3 +1,4 @@
+import { differenceInCalendarDays } from 'date-fns';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Data, Router, ActivatedRoute } from '@angular/router';
@@ -18,7 +19,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   scheduleList: any[] = [];
   deliveryAgentList: any = []
   distributorFilter: any;
-
+  valued:any
   branchList: any = [];
   diburseList: any = []
   distributorList: any[] = [
@@ -43,6 +44,11 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   isEdit: boolean = false;
   currPickupDetails: any;
   currDeliveryId: any;
+  newFormat:any
+  disabledDate = (current: Date): boolean =>
+    // Can not select days before today and today
+    differenceInCalendarDays(current, new Date()) < 0;
+
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
     private acRoute: ActivatedRoute) { }
   canDeactivate(): boolean {
@@ -66,11 +72,13 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     })
   }
 
+
   getDeliveryDetails() {
     if (this.isEdit) {
       this.getBranches();
       this.getDeliveryPartner();
-      this.getDisburseLoanList
+      this.getDisburseLoanList();
+      
     }
     let data = {}
     data['delivery_type'] = "PICKUP";
@@ -78,10 +86,19 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
       if (res?.success) {
         this.currPickupDetails = res?.data[0];
+        // console.log(this.currPickupDetails);
+        
+        console.log(this.currPickupDetails, "This is current Pickup details");  
+        // console.log(this.scheduclePickUpForm.get('starttime'));
+        console.log(this.currPickupDetails?.start_time, "api time");
+        this.valued == this.scheduclePickUpForm.get('starttime')
+        this.newFormat = moment(this.valued).format("YYYY-MM-DD h:mm:ss")
+        console.log(moment(this.valued).format("YYYY-MM-DD h:mm:ss"),"formatted");
         this.scheduclePickUpForm.get('branch').patchValue(this.currPickupDetails?.branch_name?.id)
         this.scheduclePickUpForm.get('pick_up_agent').patchValue(this.currPickupDetails?.delivery_agent?.id)
-        this.scheduclePickUpForm.get('starttime').patchValue(this.currPickupDetails?.start_time)
-        this.scheduclePickUpForm.get('date').patchValue(this.currPickupDetails?.branch_name?.id)
+        this.scheduclePickUpForm.get('date').patchValue(this.currPickupDetails?.date)
+        this.scheduclePickUpForm.get('starttime').patchValue(this.newFormat)
+
         
         
       }
@@ -196,7 +213,10 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     })
   }
 
-  saveDetails() {
+saveDetails() {
+    // console.log(this.scheduclePickUpForm.get('starttime').value, "form date format");
+    
+
     this.isDirty = false;
     //find branch name from branch list in getbranches api
     let mybranchName = this.branchList.find(item => item.id == this.scheduclePickUpForm.value.branch)
@@ -226,6 +246,6 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
       this.api_call_loader['btnLoader'] = false;
     })
 
-  }
+   }
 
 }

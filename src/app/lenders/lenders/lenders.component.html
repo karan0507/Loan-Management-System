@@ -61,7 +61,7 @@
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
                         <td nzWidth="10rem" class="text-left">
                             <a routerLink="/lenders/child-lenders/view-lender"
-                            [queryParams]="{lenderAdminId: lender.id}">{{lender.display_name}}</a></td>
+                            [queryParams]="{id: lender?.id}">{{lender.display_name}}</a></td>
                         <td>{{lender.lender_code}}</td>
                         <td>{{lender.lender_parent}}</td> 
                         <td>{{lender.created_at | date: "medium"}} </td> 

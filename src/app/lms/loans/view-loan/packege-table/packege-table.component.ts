@@ -77,8 +77,8 @@ export class PackegeTableComponent implements OnInit {
       data['status_id'] = this.status;
     }
     if (this.loanId) {
-      // data['loan_request_id'] = 503;
-      data['loan_request_id'] = this.loanId;
+      data['loan_request_id'] = 503;
+      // data['loan_request_id'] = this.loanId;
     }
 
     this.api_call_loader['listLoader'] = true;
@@ -113,7 +113,7 @@ export class PackegeTableComponent implements OnInit {
      this.insideModal = !isInvoice;
      this.isVisibleImages = true;
      this.imageArray= collateralImages;
-     this.expandedImage = this.imageArray[0]?.collateral_photo_image;
+     this.expandedImage = this.imageArray[0];
    }
  
    closeModal() {

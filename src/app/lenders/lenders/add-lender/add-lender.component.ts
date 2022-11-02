@@ -44,12 +44,12 @@ export class AddLenderComponent implements OnInit, ComponentCanDeactivate {
         email: ['', [Validators.required, Validators.email, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")]],
       }),
       bank: this.fb.group({
-        bankName: ['', [Validators.required]],
-        acNum: ['', [Validators.required,Validators.pattern("^[0-9]*$")]],
-        acHolderName: ['', [Validators.required]],
-        ifscCode: ['', [Validators.required]],
-        branch: ['', [Validators.required]],
-        upiID: ['', [Validators.required]],
+        bankName: [''],
+        acNum: ['', [Validators.pattern("^[0-9]*$")]],
+        acHolderName: [''],
+        ifscCode: [''],
+        branch: [''],
+        upiID: [''],
       }),
       kyc: this.fb.group({
         aadharNum: ['', [Validators.required, Validators.pattern("^[0-9]*$"), Validators.minLength(12), Validators.maxLength(12)]],

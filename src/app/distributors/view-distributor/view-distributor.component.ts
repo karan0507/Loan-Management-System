@@ -15,6 +15,7 @@ import { th } from 'date-fns/locale';
 })
 export class ViewDistributorComponent implements OnInit {
     _currDocumentData : any;
+    statusChangeType:any;
     isModalVisible : boolean = false;
     modalAction : any;
     currStatus: any;
@@ -305,7 +306,7 @@ export class ViewDistributorComponent implements OnInit {
                 // { name: 'Verified Users', value: 921 }
                 // { name: 'Total Payout', value: 921 },
                 this.currDistributorDetails = res?.data?.distributor_firm_details
-
+                this.recenTransactionData = res?.data?.customer_recent_transactions
                 this.dashboardCardData[0].value = res?.data?.total_active_customers ? res?.data?.total_active_customers : '0';
                 this.dashboardCardData[1].value = res?.data?.total_active_loans ? res?.data?.total_active_loans : '0';
                 this.dashboardCardData[2].value = res?.data?.loans_due_next_30_days ? res?.data?.loans_due_next_30_days : '0';
@@ -314,13 +315,15 @@ export class ViewDistributorComponent implements OnInit {
                 this.dashboardCardData[5].value = res?.data?.total_payout_due ? res?.data?.total_payout_due : '0';
 
                 // Sub Card Data
-                this.subCardDatas[0].value = res?.data?.total_outstanding_amount_all_loan ? res?.data?.total_outstanding_amount_all_loan : '0'
-                this.subCardDatas[1].value = res?.data?.total_principal_amount_paid_all_loan ? res?.data?.total_principal_amount_paid_all_loan : '0'
+                this.subCardDatas[0].value = res?.data?.total_outstanding_amount_all_loan ? res?.data?.total_outstanding_amount_all_loan : 0
+                this.subCardDatas[1].value = res?.data?.total_principal_amount_paid_all_loan ? res?.data?.total_principal_amount_paid_all_loan : 0
                 this.subCardDatas[2].value = res?.data?.total_amount_disbursed_all_loan ? res?.data?.total_amount_disbursed_all_loan : '0'
                 this.subCardDatas[3].value = res?.data?.total_loan_requests ? res?.data?.total_loan_requests : '0'
                 this.subCardDatas[4].value = res?.data?.total_verified_customers ? res?.data?.total_verified_customers : '0';
                 this.subCardDatas[5].value = res?.data?.total_customers ? res?.data?.total_customers : '0';
                 this.subCardDatas[6].value = res?.data?.total_payout_amount ? res?.data?.total_payout_amount : '0'
+                console.log('Each',typeof(this.subCardDatas[0].value), this.subCardDatas[1].value,((this.subCardDatas[0].value)/this.subCardDatas[1].value)*100);
+                
             }
         })
     }
