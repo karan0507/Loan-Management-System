@@ -69,7 +69,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
       city: [null, [Validators.required]],
       state: [null, [Validators.required]],
       tan_number: [null, [Validators.required]],
-      pincode: [null, [Validators.required]],
+      pincode: [null, [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
       mobile: [null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
       email: ['', [Validators.required, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")],],
       lat: [null, [Validators.required]],
