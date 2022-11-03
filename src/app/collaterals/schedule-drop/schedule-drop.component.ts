@@ -35,7 +35,11 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
   api_call_loader = {
     'listLoader': false
   }
-  // 
+
+  //drop data
+  dropPage:any
+  dropPageLimit: any = '30';
+  total_count:any 
 
   // Checked:
   checked: boolean = false;
@@ -53,6 +57,9 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
   };
 
   ngOnInit(): void {
+    this.dropPage = 1
+    this.dropPageLimit = '30'
+
     this.scheduclePickUpForm = this.fb.group({
       branch: ['', [Validators.required]],
       pick_up_agent: [null, [Validators.required]],
@@ -109,11 +116,27 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
     data['delivery_type'] = "DROP"
     data['branch'] = this.scheduclePickUpForm.get('branch').value
     this.api_call_loader['listLoader'] = true;
+
+    if (tableFilter) {
+      this.dropPage = tableFilter?.pageIndex;
+      this.dropPageLimit = tableFilter?.pageSize;
+      data['page'] = this.dropPage
+      data['limit'] = this.dropPageLimit
+    }else {
+      data['page'] = this.dropPage
+      data['limit'] = this.dropPageLimit
+    }
+    if(this.distributorFilter){
+      data['page'] = 1;
+      data['distributor_firm'] = this.distributorFilter
+    } 
+
     this.http.getDeliveryDisbursedLoanList(data).subscribe((res: any) => {
       if (res?.success) {
         
         this.diburseList = res?.data
         this.listOfCurrentPageData = this.diburseList
+        this.total_count = res?.total_count
         this.onAllChecked(true)
         this.refreshCheckedStatus();
         this.api_call_loader['listLoader'] = false
@@ -188,6 +211,9 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
     this.http.getDistributorsList().subscribe((res: any) => {
       if (res?.success) {
         this.distributors = res?.data?.results;
+        for(var i=0;i<this.distributors.length;i++){
+          this.distributorFilter = this.distributors[i].id
+        }
       } else {
         this.message.error(res?.message);
       }
