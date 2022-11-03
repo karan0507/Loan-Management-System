@@ -289,7 +289,8 @@ export class ViewDistributorComponent implements OnInit {
     multipleApiCall() {
         this.getDistributorDashboardMetrics()
         if (this.selectedIndex == 0) {
-            this.getDistributorDashboardMetrics()
+            this.getDistributorDashboardMetrics();
+            this.getDistributorDashboardDetails()
             this.getDistributorAuthorizedUsersList()
             this.getDistributorCustomerList()
             this.getDistributorLoansList()

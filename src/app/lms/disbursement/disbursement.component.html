@@ -97,7 +97,7 @@
                         <td>{{item.disbursed_at? (item.disbursed_at | date: 'medium'):'-'}}</td>
                         <td>{{item.action_by?.first_name? item.action_by?.first_name:'-'}}</td>
                         <td>{{item.stakeholder_status?.name? item.stakeholder_status?.name:'-'}}</td>
-                        <td>{{item.stakeholder_status?.name? item.stakeholder_status?.name:'-'}}</td>
+                        <td>{{item.transactions_status ? item.transactions_status:'-'}}</td>
                         <td>{{item.action_at? (item.action_at | date: 'medium'):'-'}} {{item.action_by?.first_name? '/' +  item.action_by?.first_name:'-'}}</td>
                         <td nzRight>
                             <div>
