@@ -282,4 +282,9 @@ saveDetails() {
     
      return this.startTime
   }
+
+  // this.valued = this.currPickupDetails?.start_time
+  // let timeArr = this.valued.split(':');
+  // this.newFormat = new Date().setHours(timeArr[0], timeArr[1],timeArr[2],0);
+  // this.finalstartDate = new Date(this.newFormat);
 }
