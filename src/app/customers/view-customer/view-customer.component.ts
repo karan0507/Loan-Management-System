@@ -75,7 +75,7 @@ export class ViewCustomerComponent implements OnInit {
     backgroundColor: [this.gray],
     pointBackgroundColor: [this.gray]
   }];
-  customersChartLabels: string[] = ['Disbursed Amount', 'Interest', 'Penalty', 'Fees'];
+  customersChartLabels: string[] = ['Loan Amount', 'Interest', 'Penalty', 'Fees'];
 
   customersChartData: any = [10,10,10,10];
   customersChartColors: Array<any> = [{
@@ -387,7 +387,7 @@ export class ViewCustomerComponent implements OnInit {
           //    return {...item, value : this.total_eligible.distributors}
           //   }
         })  
-        this.customersChartData = [this.total_eligible.total_disbused_loan, this.total_eligible.total_interest_loan , 
+        this.customersChartData = [this.total_eligible.loan_amount, this.total_eligible.total_interest_loan , 
         this.total_eligible.total_delayed , this.total_eligible.total_fees_loan ];
         this.api_call_loader['card1'] = false
 

@@ -188,7 +188,7 @@
                             </label>
                             <div class="w-100">
                                 <nz-progress nzStrokeLinecap="square" class="text-danger"
-                                    [nzPercent]="total_eligible?.total_eligible / total_eligible?.total_utilized">
+                                    [nzPercent]="(total_eligible?.total_eligible / total_eligible?.total_utilized)*100">
                                 </nz-progress>
                             </div>
                         </nz-card>
@@ -281,16 +281,16 @@
                     <div class="row">
                         <div class="col-md-4" *ngFor="let item of documentData">
                             <div class="d-block mb-5">
-                                <div class="d-flex">
-                                    <h6>
+                                <div class="d-flex align-items-center my-auto">
+                                    <h6 class="mb-0">
                                         {{item?.document_master_name ? item?.document_master_name:'-'}}
                                     </h6>
                                     <span class="font-size-12 mx-3 text-muted">{{item?.document_status ?
                                         item?.document_status:'-'}}</span>
                                     <!-- *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file" -->
-                                    <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document"
+                                    <a *ngIf="item?.document_file || item?.document_file_front || item?.document_file_back ? true : false" class="d-flex align-self-center text-primary mr-3" nz-tooltip nzTooltipTitle="View Document"
                                         (click)="openKycPhotos(item)">
-                                        <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a>
+                                        <i nz-icon nzType="eye" class="text-primary align-self-center" nzTheme="outline"></i></a>
                                     <!-- <i nz-icon class="pointer mb-1 " nzType="eye" nzTheme="outline"
                                     (click)="openKycPhotos(item)"></i> -->
                                 </div>
