@@ -188,7 +188,7 @@
                             </label>
                             <div class="w-100">
                                 <nz-progress nzStrokeLinecap="square" class="text-danger"
-                                    [nzPercent]="total_eligible?.total_eligible / total_eligible?.total_utilized">
+                                    [nzPercent]="(total_eligible?.total_eligible / total_eligible?.total_utilized)*100">
                                 </nz-progress>
                             </div>
                         </nz-card>
