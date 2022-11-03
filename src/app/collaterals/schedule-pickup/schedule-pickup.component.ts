@@ -1,4 +1,4 @@
-import { differenceInCalendarDays } from 'date-fns';
+import { differenceInCalendarDays, setHours } from 'date-fns';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Data, Router, ActivatedRoute } from '@angular/router';
@@ -19,7 +19,13 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   scheduleList: any[] = [];
   deliveryAgentList: any = []
   distributorFilter: any;
-  valued:any
+  valued: any
+  arr: any
+  finalstartDate: any
+  startTime: number[] = []
+  sInEndTime: any[]
+  selectedHours: any
+
   branchList: any = [];
   diburseList: any = []
   distributorList: any[] = [
@@ -44,7 +50,8 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   isEdit: boolean = false;
   currPickupDetails: any;
   currDeliveryId: any;
-  newFormat:any
+  newFormat: any
+  // Starttime:any
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
     differenceInCalendarDays(current, new Date()) < 0;
@@ -70,6 +77,8 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
         this.getDeliveryDetails();
       }
     })
+
+    // this.disabledtime()
   }
 
 
@@ -78,32 +87,31 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
       this.getBranches();
       this.getDeliveryPartner();
       this.getDisburseLoanList();
-      
+
     }
     let data = {}
     data['delivery_type'] = "PICKUP";
     data['id'] = this.currDeliveryId;
     this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
       if (res?.success) {
+
         this.currPickupDetails = res?.data[0];
-        // console.log(this.currPickupDetails);
-        
-        console.log(this.currPickupDetails, "This is current Pickup details");  
-        // console.log(this.scheduclePickUpForm.get('starttime'));
-        console.log(this.currPickupDetails?.start_time, "api time");
-        this.valued == this.scheduclePickUpForm.get('starttime')
-        this.newFormat = moment(this.valued).format("YYYY-MM-DD h:mm:ss")
-        console.log(moment(this.valued).format("YYYY-MM-DD h:mm:ss"),"formatted");
+        const time = new Date();
+        this.valued = this.currPickupDetails?.start_time
+        let timeArr = this.valued.split(':');
+        this.newFormat = new Date().setHours(timeArr[0], timeArr[1], timeArr[2], 0);
+        this.finalstartDate = new Date(this.newFormat);
         this.scheduclePickUpForm.get('branch').patchValue(this.currPickupDetails?.branch_name?.id)
         this.scheduclePickUpForm.get('pick_up_agent').patchValue(this.currPickupDetails?.delivery_agent?.id)
         this.scheduclePickUpForm.get('date').patchValue(this.currPickupDetails?.date)
         this.scheduclePickUpForm.get('starttime').patchValue(this.newFormat)
+        this.scheduclePickUpForm.get('endtime').patchValue(time.toLocaleString('en-GB'))
 
-        
-        
       }
+      // (moment(this.currPickupDetails?.end_time).format("hh:mm:ss")).toDate()
     })
   }
+
 
   getDisburseLoanList(tableFilter?) {
     if (this.scheduclePickUpForm.get('branch').value == '' || this.scheduclePickUpForm.get('branch').value == null) {
@@ -213,9 +221,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     })
   }
 
-saveDetails() {
-    // console.log(this.scheduclePickUpForm.get('starttime').value, "form date format");
-    
+  saveDetails() {
 
     this.isDirty = false;
     //find branch name from branch list in getbranches api
@@ -246,6 +252,21 @@ saveDetails() {
       this.api_call_loader['btnLoader'] = false;
     })
 
-   }
+  }
 
+
+  test() {
+    console.log(new Date(this.scheduclePickUpForm.get('starttime').value));
+    let disabledTime
+    if (this.scheduclePickUpForm.get('starttime').value) {
+      disabledTime = differenceInCalendarDays(this.scheduclePickUpForm.get('starttime').value, new Date()) < 0;
+    }
+    console.log(disabledTime);
+
+    return disabledTime
+  }
+  disabledTime = (current: Date): boolean =>
+    // Can not select days before today and today
+    differenceInCalendarDays(new Date(this.scheduclePickUpForm.get('starttime').value), new Date()) > 0;
+ 
 }

@@ -332,7 +332,7 @@ export class CheckinComponent implements OnInit {
   isChecked: boolean = false;
 
   verifyLoanCollatralVault(id1, placement, check, type, parentId) {
-    console.log(this.vaultValue);
+    console.log(id1, placement, check, type, parentId);
     // console.log(typeof this.vaultValue);
 
     let formData = new FormData();
@@ -340,25 +340,25 @@ export class CheckinComponent implements OnInit {
     formData.append("vault", placement);
     formData.append("is_active", check);
 
-    if (type == 'add') {
-      this.http.addCollatralCheckIn(formData).subscribe((res: any) => {
-        if (res?.success) {
-          this.message.success(res?.message);
-          this.getCollateralDetails(parentId);
-        } else {
-          this.message.error(res?.message);
-        }
-      })
-    } else {
-      this.http.editCollatralCheckIn(formData, placement).subscribe((res: any) => {
-        if (res?.success) {
-          this.message.success(res?.message);
-          this.getCollateralDetails(parentId);
-        } else {
-          this.message.error(res?.message);
-        }
-      })
-    }
+    // if (type == 'add') {
+    //   this.http.addCollatralCheckIn(formData).subscribe((res: any) => {
+    //     if (res?.success) {
+    //       this.message.success(res?.message);
+    //       this.getCollateralDetails(parentId);
+    //     } else {
+    //       this.message.error(res?.message);
+    //     }
+    //   })
+    // } else {
+    //   this.http.editCollatralCheckIn(formData, parentId).subscribe((res: any) => {
+    //     if (res?.success) {
+    //       this.message.success(res?.message);
+    //       this.getCollateralDetails(parentId);
+    //     } else {
+    //       this.message.error(res?.message);
+    //     }
+    //   })
+    // }
 
   }
 

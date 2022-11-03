@@ -78,7 +78,7 @@
                         </div>
                     </div>
                     <div class="col-md-4 mt-3">
-                        <nz-card class="border h-100">
+                        <nz-card class="border h-100" [nzLoading]="cardLoader['dashboard']">
                             <div class="d-flex flex-column justify-content-center text-center mx-auto">
                                 <label class="font-size-14">Total Amount Outstanding
                                 </label>
@@ -124,7 +124,7 @@
                         </nz-card>
                     </div> -->
                     <div class="col-md-6">
-                        <nz-card class="bg-light-gray">
+                        <nz-card class="bg-light-gray" [nzLoading]="cardLoader['dashboard']">
                             <h5 class="font-weight-bold mb-3">Recent Transactions</h5>
                             <nz-table #basicTable [nzData]="recenTransactionData" [nzShowPagination]="'false'">
                                 <thead>
