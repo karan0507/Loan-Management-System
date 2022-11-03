@@ -90,16 +90,18 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
     this.http.getDeliveryListPickDrop(data).subscribe((res:any)=>{
       if (res?.success) {
         this.currDropDetails = res?.data[0];
+        const time = new Date();
         this.valued = this.currDropDetails?.start_time
         let timeArr = this.valued.split(':');
         this.newFormat = new Date().setHours(timeArr[0], timeArr[1],timeArr[2],0);
-        this.finalstartDate = new Date(this.newFormat);
-        console.log(this.finalstartDate, "new");
+        // this.finalstartDate = new Date(this.newFormat);
         this.scheduclePickUpForm.get('branch').patchValue(this.currDropDetails?.branch_name?.id)
         this.scheduclePickUpForm.get('pick_up_agent').patchValue(this.currDropDetails?.delivery_agent?.id)
         this.scheduclePickUpForm.get('date').patchValue(this.currDropDetails?.date)
-        this.scheduclePickUpForm.get('starttime').patchValue(this.finalstartDate)
-
+        this.scheduclePickUpForm.get('starttime').patchValue(this.newFormat)
+        this.scheduclePickUpForm.get('endtime').patchValue(time.toLocaleString('en-GB'))
+        console.log(this.scheduclePickUpForm.get('pick_up_agent'),"endtime");
+        let temp2 =  this.currDropDetails?.end_time.split(':');
         
       }
     })
@@ -263,4 +265,18 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
 
   }
 
+  test() {
+    console.log(new Date(this.scheduclePickUpForm.get('starttime').value));
+    let disabledTime
+    if (this.scheduclePickUpForm.get('starttime').value) {
+      disabledTime = differenceInCalendarDays(this.scheduclePickUpForm.get('starttime').value, new Date()) < 0;
+    }
+    console.log(disabledTime);
+
+    return disabledTime
+  }
+  disabledTime = (current: Date): boolean =>
+    // Can not select days before today and today
+    differenceInCalendarDays(new Date(this.scheduclePickUpForm.get('starttime').value), new Date()) > 0;
+ 
 }

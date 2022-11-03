@@ -114,6 +114,10 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
         this.scheduclePickUpForm.get('starttime').patchValue(this.newFormat)
         let temp2 =  this.currPickupDetails?.end_time.split(':');
         this.scheduclePickUpForm.get('endtime').patchValue(time.toLocaleString('en-GB'))
+        console.log(time.toLocaleString('en-GB'));
+        
+        console.log(this.scheduclePickUpForm.get('pick_up_agent'),"endtime");
+        
 
       }
       // (moment(this.currPickupDetails?.end_time).format("hh:mm:ss")).toDate()
