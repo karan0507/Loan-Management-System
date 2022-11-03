@@ -36,8 +36,8 @@
             </div>
         </div>
     </nz-card>
-    <nz-tabset [nzTabBarExtraContent]="extraTemplate" [nzTabPosition]="'top'">
-        <nz-tab class="text-gray" *ngFor="let tab of viewDistTabs" [nzTitle]="tab?.name" [nzForceRender]="'true'" (nzSelectChange)="onTabChange($event)">
+    <nz-tabset [nzTabBarExtraContent]="extraTemplate" [nzTabPosition]="'top'" [(nzSelectedIndex)]="selectedIndex" (nzSelectChange)="onTabChange($event)">
+        <nz-tab class="text-gray" *ngFor="let tab of viewDistTabs" [nzTitle]="tab?.name" [nzForceRender]="'true'">
 
             <section *ngIf="tab?.name == 'Dashboard'">
                 <!-- charts  -->
@@ -134,7 +134,7 @@
 
                                     <div class="d-flex justify-content-between align-items-center ">
                                         <h6 class="font-size-14 mb-0">
-                                            Tenor (Days)</h6>
+                                            Tenor (Months)</h6>
                                     </div>
                                     <h3 class="font-weight-semibold font-size-20 mt-3">
                                         <img [src]="'assets/images/icons/Group 147222.svg'" alt=""> {{loanDetails?.tenor ?
@@ -174,12 +174,14 @@
                                     Utilized/ Total Eligible</label> <i nz-icon class="align-self-center ml-3"
                                     nzType="info-circle" nzTheme="outline"></i>
                             </div>
-                            <label class="font-weight-semibold font-size-21 my-3"><span>₹</span>1,00,000
+                            <label class="font-weight-semibold font-size-21 my-3"><span>₹</span>{{loanDetails?.utilized_amount ?
+                                loanDetails?.utilized_amount : '0'}}
                             </label> / <label
-                                class="font-weight-semibold text-muted font-size-16 my-3 ml-1"><span>₹</span>2,00,000
+                                class="font-weight-semibold text-muted font-size-16 my-3 ml-1"><span>₹</span>{{loanDetails?.total_eligible_amount ?
+                                    loanDetails?.total_eligible_amount : '0'}}
                             </label>
                             <div class="w-100">
-                                <nz-progress nzStrokeLinecap="square" class="text-danger" [nzPercent]="20000 / 1000">
+                                <nz-progress nzStrokeLinecap="square" class="text-danger" [nzPercent]="((loanDetails?.utilized_amount / loanDetails?.total_eligible_amount) * 100).toFixed(2)">
                                 </nz-progress>
                             </div>
                         </nz-card>
