@@ -119,7 +119,7 @@ export class HttpService {
   }
 
   public activeInActiveDistributor(id, data?) {
-    return this.http.put(this.url + `internal-admin/internal-admin-distributor-activate-deactivate/${id}?status_id=${data}`,{})
+    return this.http.put(this.url + `internal-admin/internal-admin-distributor-activate-deactivate/${id}`, data)
   }
 
   public getDistributorAgreement(id) {
@@ -500,8 +500,8 @@ export class HttpService {
   public getDisbursementList(formData?, data?): Observable<any> {
     return this.http.post(this.url + 'internal-admin/admin-disbursement-list/', formData, { params: data });
   }
-  public approveLoanRequest(data): Observable<any> {
-    return this.http.post(this.url + 'internal-admin/admin-disbursement-approve/', data);
+  public approveLoanRequest(id,data): Observable<any> {
+    return this.http.post(this.url + 'loan/loan_admin-loan_manual_approval/'+id, data);
   }
   public rejectLoanRequest(data): Observable<any> {
     return this.http.post(this.url + 'internal-admin/admin-disbursement-reject/', data);

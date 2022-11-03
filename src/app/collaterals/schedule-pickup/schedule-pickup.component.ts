@@ -98,9 +98,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
         this.scheduclePickUpForm.get('pick_up_agent').patchValue(this.currPickupDetails?.delivery_agent?.id)
         this.scheduclePickUpForm.get('date').patchValue(this.currPickupDetails?.date)
         this.scheduclePickUpForm.get('starttime').patchValue(this.newFormat)
-
-        
-        
+        this.scheduclePickUpForm.get('endtime').patchValue(moment(this.currPickupDetails?.end_time).format("h:mm:ss"))        
       }
     })
   }
