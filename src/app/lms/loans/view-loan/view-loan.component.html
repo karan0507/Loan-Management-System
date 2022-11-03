@@ -1,46 +1,45 @@
 <nz-card>
+     <!-- loan details  -->
+     <nz-card [nzLoading]="this.cardLoader['dashboard']">
+        <div class="row">
+            <div class="col-md-3 d-flex flex-nowrap">
+                <h5 class="me-1">Loan ID - </h5>
+                <p>{{loanDetails?.loan_unique_id? loanDetails?.loan_unique_id: 'Not Found'}}</p>
+            </div>
+            <div class="col-md-3 d-flex flex-nowrap">
+                <h5 class="me-1">Customer - </h5>
+                <p>{{loanDetails?.customer? loanDetails?.customer:'Not Found'}}</p>
+            </div>
+            <div class="col-md-3 d-flex flex-nowrap">
+                <h5 class="me-1">Loan Date - </h5>
+                <p>{{loanDetails?.loan_date? (loanDetails?.loan_date | date: "mediumDate"): 'Not Found'}}</p>
+            </div>
+            <div class="col-md-3 d-flex flex-nowrap">
+                <h5 class="me-1">Distributor - </h5>
+                <p>{{loanDetails?.distributor_firm? loanDetails?.distributor_firm:'Not Found'}}</p>
+            </div>
+            <div class="col-md-3 d-flex flex-nowrap">
+                <h5 class="me-1">Disbursed Date - </h5>
+                <p>{{loanDetails?.loan_disbursed_date? (loanDetails?.loan_disbursed_date | date: "mediumDate") :'Not Found'}}</p>
+            </div> 
+            <div class="col-md-3 d-flex flex-nowrap">
+                <h5 class="me-1">Due Date - </h5>
+                <p>{{loanDetails?.loan_due_date? (loanDetails?.loan_due_date | date: "mediumDate"): 'Not Found'}}</p>                        
+            </div>
+            <div class="col-md-3 d-flex flex-nowrap">
+                <h5 class="me-1">Collateral Status - </h5>
+                <p>{{loanDetails?.collateral_status? loanDetails?.collateral_status: 'Not Found'}}</p>
+            </div>
+            <div class="col-md-3 d-flex flex-nowrap">
+                <h5 class="me-1">Last Repayment Date - </h5>
+                <p>{{loanDetails?.loan_repayment_date? (loanDetails?.loan_repayment_date | date: "mediumDate"):'Not Found'}}</p>
+            </div>
+        </div>
+    </nz-card>
     <nz-tabset [nzTabBarExtraContent]="extraTemplate" [nzTabPosition]="'top'">
         <nz-tab class="text-gray" *ngFor="let tab of viewDistTabs" [nzTitle]="tab?.name" [nzForceRender]="'true'" (nzSelectChange)="onTabChange($event)">
 
             <section *ngIf="tab?.name == 'Dashboard'">
-                <!-- loan details  -->
-                <nz-card [nzLoading]="this.cardLoader['dashboard']">
-                    <div class="row">
-                        <div class="col-md-3 d-flex flex-nowrap">
-                            <h5 class="me-1">Loan ID - </h5>
-                            <p>{{loanDetails?.loan_unique_id? loanDetails?.loan_unique_id: 'Not Found'}}</p>
-                        </div>
-                        <div class="col-md-3 d-flex flex-nowrap">
-                            <h5 class="me-1">Customer - </h5>
-                            <p>{{loanDetails?.customer? loanDetails?.customer:'Not Found'}}</p>
-                        </div>
-                        <div class="col-md-3 d-flex flex-nowrap">
-                            <h5 class="me-1">Loan Date - </h5>
-                            <p>{{loanDetails?.loan_date? (loanDetails?.loan_date | date: "mediumDate"): 'Not Found'}}</p>
-                        </div>
-                        <div class="col-md-3 d-flex flex-nowrap">
-                            <h5 class="me-1">Distributor - </h5>
-                            <p>{{loanDetails?.distributor_firm? loanDetails?.distributor_firm:'Not Found'}}</p>
-                        </div>
-                        <div class="col-md-3 d-flex flex-nowrap">
-                            <h5 class="me-1">Disbursed Date - </h5>
-                            <p>{{loanDetails?.loan_disbursed_date? (loanDetails?.loan_disbursed_date | date: "mediumDate") :'Not Found'}}</p>
-                        </div> 
-                        <div class="col-md-3 d-flex flex-nowrap">
-                            <h5 class="me-1">Due Date - </h5>
-                            <p>{{loanDetails?.loan_due_date? (loanDetails?.loan_due_date | date: "mediumDate"): 'Not Found'}}</p>                        
-                        </div>
-                        <div class="col-md-3 d-flex flex-nowrap">
-                            <h5 class="me-1">Collateral Status - </h5>
-                            <p>{{loanDetails?.collateral_status? loanDetails?.collateral_status: 'Not Found'}}</p>
-                        </div>
-                        <div class="col-md-3 d-flex flex-nowrap">
-                            <h5 class="me-1">Last Repayment Date - </h5>
-                            <p>{{loanDetails?.loan_repayment_date? (loanDetails?.loan_repayment_date | date: "mediumDate"):'Not Found'}}</p>
-                        </div>
-                    </div>
-                </nz-card>
-
                 <!-- charts  -->
                 <div class="row mb-3">
 
