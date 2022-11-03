@@ -15,7 +15,7 @@
                         placeholder="Search text" />
                 </nz-input-group>
                 <ng-template #suffixIconButton>
-                    <button nz-button nzType="secondary" (click)="getFormLoanData()" nzSearch><i nz-icon
+                    <button nz-button nzType="secondary" (click)="getDropData()" nzSearch><i nz-icon
                             nzType="search"></i></button>
                 </ng-template>
                 <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
@@ -38,8 +38,8 @@
                     <nz-option *ngFor="let distributor of distributorList; index as i" [nzValue]="distributor?.id"
                         [nzLabel]="distributor?.firm_name"></nz-option>
                 </nz-select>
-                <nz-select [(ngModel)]="_currPartner" nzAllowClear nzShowSearch style="min-width: 200px;" class="mb-2 mr-2"
-                    (nzFocus)="getDeliveryPartner()" (ngModelChange)="getDropData()"
+                <nz-select nzAllowClear nzShowSearch style="min-width: 200px;" class="mb-2 mr-2"
+                [(ngModel)]="_currPartner" (nzFocus)="getDeliveryPartner()" (ngModelChange)="getDropData()"
                     nzPlaceHolder="Select Delivery Partner">
                     <nz-option *ngFor="let item of pickupPartner" [nzValue]="item?.id" [nzLabel]="item?.first_name">
                     </nz-option>
