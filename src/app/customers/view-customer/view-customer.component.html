@@ -323,23 +323,23 @@
                     </ng-template>
                 </nz-page-header>
                 <nz-card class="card-bg-light">
-                    <nz-table #basicTable [nzFrontPagination]="false" [nzData]="applicationStatusList">
+                    <nz-table #basicTable [nzData]="applicationStatusList" nzTotal="applicationStatusList?.length">
                         <thead class="text-white">
-                            <tr>
-                                <th>Register</th>
-                                <th>Firm Details</th>
-                                <th>Firm KYC </th>
-                                <th>Bank Verification</th>
-                                <th>User Authorization</th>
+                            <tr >
+                                <th *ngFor="let data of applicationStatusList; index as i">{{data?.name | titlecase}}</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td><i nz-icon nzType="check-circle" class="text-success" nzTheme="fill"></i></td>
-                                <td><i nz-icon nzType="check-circle" class="text-success" nzTheme="fill"></i></td>
+                            <tr >
+                                <td *ngFor="let data of applicationStatusList; index as i"> 
+                                    <i *ngIf="data?.value else danger" nz-icon nzType="check-circle" class="text-success" nzTheme="fill"></i>
+                                <ng-template #danger><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></ng-template>
+                                
+                                </td>
+                                <!-- <td><i nz-icon nzType="check-circle" class="text-success" nzTheme="fill"></i></td>
                                 <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td>
                                 <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td>
-                                <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td>
+                                <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td> -->
                             </tr>
                         </tbody>
                     </nz-table>
