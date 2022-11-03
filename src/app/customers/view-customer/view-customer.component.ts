@@ -346,8 +346,8 @@ export class ViewCustomerComponent implements OnInit {
           //    return {...item, value : this.total_eligible.distributors}
           //   }
         })  
-        this.customersChartData = [this.total_eligible.total_loan_amount, this.total_eligible.total_interest_loan , 
-        this.total_eligible.total_delayed , this.total_eligible.total_fees_loan ];
+        this.customersChartData = [this.total_eligible.total_loan_amount, this.total_eligible.total_interest_loan, 
+        this.total_eligible.total_delayed, this.total_eligible.total_fees_loan ];
         this.api_call_loader['card1'] = false
 
       } else {
