@@ -28,6 +28,7 @@ export class ViewDistributorComponent implements OnInit {
         'authList': false,
         'loans': false,
         'customer': false,
+        'barcode':false
     }
     //Stacked Area Chart
     themeColors = this.colorConfig.get().colors;
@@ -141,6 +142,9 @@ export class ViewDistributorComponent implements OnInit {
     loanSearchValue: any
     loanDateValue: any
     loanFilterValue: any
+    loanPage:any = 1;
+    loanLimit :any = '30'
+    loan_total_count:any
     loanDataList: any = []
 
 
@@ -154,6 +158,12 @@ export class ViewDistributorComponent implements OnInit {
     collateralFilterValue: any
     collateralDataList: any = []
 
+    barPage: any = 1;
+    barLimit: any = '30';
+    bar_total_count: any
+    barcodeSearchValue: any
+    barcodeDateValue: any
+    barcodeFilterValue: any
     barcodeList: any = []
     viewDistTabs = [
         { id: 1, name: 'Dashboard' },
@@ -434,16 +444,44 @@ export class ViewDistributorComponent implements OnInit {
         })
     }
 
-    getDistributorLoansList() {
-        this.cardLoader['loans'] = true
+    getDistributorLoansList(tableFilter?) {
+        this.cardLoader['loans'] = true;
+
         let data = {}
-        data['distributor_id'] = this._currDistributorId
+        if (this.loanSearchValue) {
+            this.loanPage = 1;
+            data['page'] = this.loanPage
+            data['keyword'] = this.loanSearchValue
+        }
+        if (tableFilter) {
+            this.loanPage = tableFilter?.pageIndex;
+            this.loanLimit = tableFilter?.pageSize;
+            data['page'] = this.loanPage
+            data['limit'] = this.loanLimit
+        } else {
+            data['page'] = this.loanPage
+            data['limit'] = this.loanLimit
+        }
+        if (this.loanDateValue?.length > 0) {
+            data['from_date'] = moment(this.loanDateValue[0]).format("YYYY-MM-DD")
+            data['to_date'] = moment(this.loanDateValue[1]).format("YYYY-MM-DD")
+        }
+        if (this.loanFilterValue) {
+            data['status_id'] = this.loanFilterValue
+        }
+        data['distributor_id'] = this._currDistributorId;
+        this.loanDataList = []
         this.http.getDistributorLoansList(data).subscribe((res: any) => {
             if (res?.success) {
                 // console.log(res);
                 this.loanDataList = res?.data?.results
+                this.loan_total_count = res?.data?.total_count
+                this.cardLoader['loans'] = false
+            }else{
                 this.cardLoader['loans'] = false
             }
+        },error=>{
+            this.cardLoader['loans'] = false
         })
     }
 
@@ -464,6 +502,13 @@ export class ViewDistributorComponent implements OnInit {
             data['page'] = this.colPage
             data['limit'] = this.colLimit
         }
+        if (this.collateralDateValue?.length > 0) {
+            data['from_date'] = moment(this.collateralDateValue[0]).format("YYYY-MM-DD")
+            data['to_date'] = moment(this.collateralDateValue[1]).format("YYYY-MM-DD")
+        }
+        if (this.collateralFilterValue) {
+            data['status_id'] = this.collateralFilterValue
+        }
         this.collateralDataList = []
         this.http.getDistributorCollateralsList(this._currDistributorId).subscribe((res: any) => {
             if (res?.success) {
@@ -478,13 +523,41 @@ export class ViewDistributorComponent implements OnInit {
         })
     }
 
-    getDistributorBarcodesList() {
+    getDistributorBarcodesList(tableFilter?) {
+        this.cardLoader['barcode'] = true
+        let data = {};
+        if (this.barcodeSearchValue) {
+            this.barPage = 1;
+            data['page'] = this.barPage
+            data['keyword'] = this.barcodeSearchValue
+        }
+        if (tableFilter) {
+            this.barPage = tableFilter?.pageIndex;
+            this.barLimit = tableFilter?.pageSize;
+            data['page'] = this.barPage
+            data['limit'] = this.barLimit
+        } else {
+            data['page'] = this.barPage
+            data['limit'] = this.barLimit
+        }
+        if (this.barcodeDateValue?.length > 0) {
+            data['from_date'] = moment(this.barcodeDateValue[0]).format("YYYY-MM-DD")
+            data['to_date'] = moment(this.barcodeDateValue[1]).format("YYYY-MM-DD")
+        }
+        if (this.barcodeFilterValue) {
+            data['status_id'] = this.barcodeFilterValue
+        }
+        this.barcodeList = []
         this.http.getDistributorBarcodesList(this._currDistributorId).subscribe((res: any) => {
             if (res?.success) {
                 this.barcodeList = res?.data?.results
-                // console.log(res);
-
+                this.bar_total_count = res?.data?.total_count
+                this.cardLoader['barcode'] = false
+            }else{
+                this.cardLoader['barcode'] = false
             }
+        },error=>{
+            this.cardLoader['barcode'] = false
         })
     }
 
