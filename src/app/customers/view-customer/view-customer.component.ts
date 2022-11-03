@@ -39,7 +39,7 @@ export class ViewCustomerComponent implements OnInit {
   maskedAadhar:any
   maskedPan:any
   pan:any
-  applicationStatusList: any = [{}]
+  applicationStatusList: any = []
   documentData: any = [
     // { id: 1, name: 'Aadhar Card', status: 'pending', label: 'Aadhar No.', value: '****7067' },
     // { id: 2, name: 'PAN Card', status: 'pending', label: 'PAN No.', value: '****3067M' },
@@ -77,7 +77,7 @@ export class ViewCustomerComponent implements OnInit {
   }];
   customersChartLabels: string[] = ['Loan Amount', 'Interest', 'Penalty', 'Fees'];
 
-  customersChartData: any = [10,10,10,10];
+  customersChartData: any = [0,0,0,0];
   customersChartColors: Array<any> = [{
     backgroundColor: [this.red, this.yellow, this.skyblue, this.purple],
     pointBackgroundColor: [this.red, this.yellow, this.skyblue, this.purple,]
@@ -186,41 +186,9 @@ export class ViewCustomerComponent implements OnInit {
         this.selectedIndex = 0
       }
     });
-    this.getCustomerDetails(this._currCustomerId)
-    this.multipleAPICall();
-    this.getCollateralsList();
-    this.getLoanByCustomer();
-    this.getTransactionByCustomer();
-
    
-    // console.log(this.result);
-    
-  //  var CardnameData = [
-  //      'Total Active Loans',
-  //      'Total Collaterals',
-  //      'Total Distributors',
-  //   ]
-  //  var CardsrcData = [
-  //      '../../../assets/images/icons/Group 147222.svg' ,
-  //      '../../../assets/images/icons/Group 147194.svg' ,
-  //      '../../../assets/images/icons/Group 147218.svg' ,
-  //   ]
-
-  //   var cardBoardValue = [
-  //    this.total_eligible.total_active_loan,
-  //    this.total_eligible.total_collateral_loan,
-  //    this.total_eligible.distributors
-  //   ]
-  //   var dashboardCardData = [];
-  //   for (var i=0; i<2; i++){
-  //     dashboardCardData.push(
-  //       {name:CardnameData[i], 
-  //        value:cardBoardValue[i],
-  //        src:CardsrcData[i]
-  //       }
-  //     )
-  //   }  
- 
+    this.multipleAPICall();
+    this.getCustomerDetails(); 
   }
 
   handleCancel() {
@@ -263,42 +231,27 @@ export class ViewCustomerComponent implements OnInit {
   onTabChange(tab) {
     this.selectedIndex = tab?.index
     this.router.navigate([this.router.url.split('?')[0]], { queryParams: { id: this._currCustomerId, tabSection: this.selectedIndex } });
+    this. multipleAPICall()
   }
 
   multipleAPICall() {
     // console.log(this.selectedIndex);
-    
+    // this.getCustomerDetails()
     if (this.selectedIndex == 0) {
-      // this.getCustomerData();
-      // this.getGraphData();
-      // this.getApplicationStatus();
-      // this.getCustomerDetails(this._currCustomerId)
-      // this.getLoanByCustomer();
-      // this.getCollateralsList();
-      // this.getTransactionByCustomer()
+      // this.getCustomerDetails()
+      this.getCollateralsList();
+      this.getLoanByCustomer();
+      this.getTransactionByCustomer();
 
-    } else if (this.selectedIndex) {
-      // this.getLoanByCustomer();
-    } else if (this.selectedIndex) {
-      // this.getCollateralsList();
-    } else if (this.selectedIndex) {
-      // this.getTransactionByCustomer()
+    } else if (this.selectedIndex ==1 ) {
+      this.getLoanByCustomer();
+    } else if (this.selectedIndex == 2) {
+      this.getCollateralsList();
+    } else if (this.selectedIndex == 3) {
+      this.getTransactionByCustomer()
     }
   }
 
-  // List Data
-      // let data = {}
-    // if (tableFilter) {
-    //   console.log(tableFilter?.length > 0);
-      
-    //   this.collateralPage = tableFilter?.pageIndex;
-    //   this.collateralPageLimit = tableFilter?.pageSize;
-    //   data['page'] = this.collateralPage
-    //   data['limit'] = this.collateralPageLimit
-    // } else {
-    //   data['page'] = this.collateralPage
-    //   data['limit'] = this.collateralPageLimit
-    // }
 
   getCollateralsList(tableFilter?) {
    this.api_call_loader['collateraltlistLoader'] = true
@@ -328,6 +281,7 @@ export class ViewCustomerComponent implements OnInit {
       data['status_id'] = this.colstatus;
 
     }
+    this.collateralDataList  = []
     this.http.getCollateralsList(data).subscribe((res: any) => {
       // console.log(res, "col res");
       if (res?.success) {
@@ -342,9 +296,9 @@ export class ViewCustomerComponent implements OnInit {
   }
 
   //customer details
-  getCustomerDetails(_currCustomerId:any){
+  getCustomerDetails(){
     this.api_call_loader['card1'] = true
-    this.http.getCustomerAdminDetails(_currCustomerId).subscribe((res:any) => {
+    this.http.getCustomerAdminDetails(this._currCustomerId).subscribe((res:any) => {
       // console.log(res); 
       if(res?.success){
         this.AdminDetails = res?.data;
@@ -353,6 +307,11 @@ export class ViewCustomerComponent implements OnInit {
         this.kycdetail = res?.data.customer_details?.kycdetail
         this.aadharNo = res?.data.customer_details?.kycdetail?.aadhar_no
         this.pan = res?.data.customer_details?.kycdetail?.pan
+        this.applicationStatusList = res?.data?.application_status;
+
+      //   for (let [key, value] of Object.entries(this.applicationStatusList)) {
+      //     console.log((startCasekey |), value);
+      // }
 
         var mask = '';
         if(this.aadharNo ){
@@ -387,7 +346,7 @@ export class ViewCustomerComponent implements OnInit {
           //    return {...item, value : this.total_eligible.distributors}
           //   }
         })  
-        this.customersChartData = [this.total_eligible.loan_amount, this.total_eligible.total_interest_loan , 
+        this.customersChartData = [this.total_eligible.total_loan_amount, this.total_eligible.total_interest_loan , 
         this.total_eligible.total_delayed , this.total_eligible.total_fees_loan ];
         this.api_call_loader['card1'] = false
 
@@ -431,6 +390,7 @@ export class ViewCustomerComponent implements OnInit {
       data['status_id'] = this.status;
 
     }
+    this.loanDataList = []
     this.http.getCustomerLoans(data).subscribe((res: any) => {
       if (res?.success) {
         // console.log(res,"ress")
@@ -475,7 +435,7 @@ export class ViewCustomerComponent implements OnInit {
     }
     this.http.getCustomerTransactions(data).subscribe((res: any) => {
       //  console.log(res,"new res");
-      
+      this.customerTransactionList = []
       if (res?.success) {
         // console.log(res,"tr data")
          this.customerTransactionList = res?.data?.results;

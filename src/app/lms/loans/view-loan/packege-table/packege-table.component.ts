@@ -77,7 +77,7 @@ export class PackegeTableComponent implements OnInit {
       data['status_id'] = this.status;
     }
     if (this.loanId) {
-      data['loan_request_id'] = 503;
+      data['loan_request_id'] = this.loanId;
       // data['loan_request_id'] = this.loanId;
     }
 

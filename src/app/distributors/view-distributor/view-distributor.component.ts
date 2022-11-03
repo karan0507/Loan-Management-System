@@ -21,6 +21,7 @@ export class ViewDistributorComponent implements OnInit {
     modalAction: any;
     currStatus: any;
     selectedIndex = 0;
+    parentMetricDetails:any
     cardLoader = {
         'dashboard': false,
         'btnLoader': false,
@@ -334,6 +335,7 @@ export class ViewDistributorComponent implements OnInit {
                 // { name: 'Verified Users', value: 921 },
                 // { name: 'Verified Users', value: 921 }
                 // { name: 'Total Payout', value: 921 },
+                this.parentMetricDetails = res?.data
                 this.currDistributorDetails = res?.data?.distributor_firm_details
                 this.recenTransactionData = res?.data?.customer_recent_transactions
                 this.dashboardCardData[0].value = res?.data?.total_active_customers ? res?.data?.total_active_customers : 0;
@@ -365,7 +367,6 @@ export class ViewDistributorComponent implements OnInit {
         this.http.getDistributorDashboardDetails(this._currDistributorId).subscribe((res: any) => {
             if (res?.success) {
                 this.distributorFirmDetails = res?.data
-
             }
         })
     }
