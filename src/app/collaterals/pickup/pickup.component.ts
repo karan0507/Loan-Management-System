@@ -233,6 +233,7 @@ export class PickupComponent implements OnInit {
     let data = {}
     data['page'] = 1;
     data['limit'] = 30
+    data['status_id'] = 1
     this._http.getDistributorsList(data).subscribe((res: any) => {
       if (res?.success) {
         this.distributorList = res?.data?.results

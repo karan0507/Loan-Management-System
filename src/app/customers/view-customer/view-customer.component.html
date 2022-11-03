@@ -144,7 +144,7 @@
                                                 <b class="text-center title text-dark font-size-16 p-3">{{customerChartData?.total_employees
                                                     ? customerChartData?.total_employees : '23212'}}
                                                     +</b> -->
-                                                <canvas ngChartjs [data]="customersChartData"
+                                                <canvas ngChartjs [data]="customersChartData ? customersChartData : 0"
                                                     [labels]="customersChartLabels" [chartType]="customersChartType"
                                                     [colors]="customersChartColors" [options]="customersChartOptions"
                                                     [legend]="false">
@@ -188,7 +188,7 @@
                             </label>
                             <div class="w-100">
                                 <nz-progress nzStrokeLinecap="square" class="text-danger"
-                                    [nzPercent]="(total_eligible?.total_eligible / total_eligible?.total_utilized)*100">
+                                    [nzPercent]="(((total_eligible?.total_utilized / total_eligible?.total_eligible)*100) | number:'1.1-2')">
                                 </nz-progress>
                             </div>
                         </nz-card>
@@ -288,9 +288,11 @@
                                     <span class="font-size-12 mx-3 text-muted">{{item?.document_status ?
                                         item?.document_status:'-'}}</span>
                                     <!-- *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file" -->
-                                    <a *ngIf="item?.document_file || item?.document_file_front || item?.document_file_back ? true : false" class="d-flex align-self-center text-primary mr-3" nz-tooltip nzTooltipTitle="View Document"
-                                        (click)="openKycPhotos(item)">
-                                        <i nz-icon nzType="eye" class="text-primary align-self-center" nzTheme="outline"></i></a>
+                                    <a *ngIf="item?.document_file || item?.document_file_front || item?.document_file_back ? true : false"
+                                        class="d-flex align-self-center text-primary mr-3" nz-tooltip
+                                        nzTooltipTitle="View Document" (click)="openKycPhotos(item)">
+                                        <i nz-icon nzType="eye" class="text-primary align-self-center"
+                                            nzTheme="outline"></i></a>
                                     <!-- <i nz-icon class="pointer mb-1 " nzType="eye" nzTheme="outline"
                                     (click)="openKycPhotos(item)"></i> -->
                                 </div>
@@ -389,11 +391,11 @@
                         </div>
                     </div>
                     <div class="totalCount">
-                        <nz-table #basicTable [nzData]="loanDataList" [nzFrontPagination]="false"
+                        <nz-table #basicTable [nzData]="loanDataList"  [nzTotal]="loan_total_count " [nzFrontPagination]="false"
                             [nzShowSizeChanger]="true" [nzPageIndex]="loanPage" [nzPageSize]="loanPageLimit"
-                            [nzShowTotal]="botTotalCount" [nzTotal]="loan_total_count "
-                            (nzQueryParams)="loanDataList?.length > 0 ? getLoanByCustomer($event) : null"
-                            [nzLoading]="api_call_loader['loanlistLoader']" [nzScroll]="{ x: '1500px', y: '50vh' }">
+                            [nzShowTotal]="botTotalCount" [nzLoading]="api_call_loader['loanlistLoader']"
+                            (nzQueryParams)="loanDataList[0] ? getLoanByCustomer($event) : null"
+                            [nzScroll]="{ x: '1500px', y: '50vh' }">
                             <thead>
                                 <tr>
                                     <th nzWidth="5rem">Sr no.</th>
@@ -504,10 +506,10 @@
                         </div>
                     </div>
                     <div class="totalCount">
-                        <nz-table #basicTable [nzData]="collateralDataList" [nzFrontPagination]="false"
-                            [nzShowSizeChanger]="true" [nzPageIndex]="collateralPage" [nzPageSize]="collateralPageLimit"
-                            (nzQueryParams)="collateralDataList?.length > 0 ? getCollateralsList($event) : null"
-                            [nzShowTotal]="botTotalCount" [nzTotal]="cust_total_count"
+                        <nz-table #basicTable [nzData]="collateralDataList" [nzTotal]="cust_total_count"
+                            [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="collateralPage"
+                            [nzPageSize]="collateralPageLimit" [nzShowTotal]="botTotalCount"
+                            (nzQueryParams)="collateralDataList[0] ? getCollateralsList($event) : null"
                             [nzLoading]="api_call_loader['collateraltlistLoader']"
                             [nzScroll]="{ x: '1500px', y: '50vh' }">
                             <thead>
@@ -701,15 +703,17 @@
     <ng-template #modalFooter>
         <button nz-button nzType="link" (click)="handleCancel()">Cancel</button>
 
-        <button *ngIf="isUpdateStatus" nz-button nzType="primary"  class=" text-white border-0"
-         [disabled]="currStatus ? false : true" [nzLoading]="cardLoader['btnLoader']" (click)="updateCustomerStatus()">Update</button>
+        <button *ngIf="isUpdateStatus" nz-button nzType="primary" class=" text-white border-0"
+            [disabled]="currStatus ? false : true" [nzLoading]="cardLoader['btnLoader']"
+            (click)="updateCustomerStatus()">Update</button>
     </ng-template>
     <ng-template #modalTitle>
-       Update Status
+        Update Status
     </ng-template>
-    
+
     <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="isUpdateStatus ? modalTitle : null"
-        [nzClosable]="isDeleteUser ? false : true " (nzOnCancel)="handleCancel()" [nzFooter]="isUpdateStatus ? modalFooter :null">
+        [nzClosable]="isDeleteUser ? false : true " (nzOnCancel)="handleCancel()"
+        [nzFooter]="isUpdateStatus ? modalFooter :null">
 
         <section *ngIf="isInActiveUser">
             <div class="d-flex flex-column justify-content-center">
@@ -750,8 +754,7 @@
                         </div>
                         <div class="col-md-8">
                             <nz-select name="value" class="mb-2" [(ngModel)]="currStatus" style="min-width: 10rem;"
-                                (nzFocus)="global.getStatus('for_customer')" nzPlaceHolder="Choose status"
-                                nzAllowClear>
+                                (nzFocus)="global.getStatus('for_customer')" nzPlaceHolder="Choose status" nzAllowClear>
                                 <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name"
                                     [nzValue]="item?.id">
                                 </nz-option>

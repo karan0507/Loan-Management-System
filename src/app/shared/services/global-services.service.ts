@@ -89,6 +89,7 @@ export class GlobalServicesService {
                         if(search){
                               data['keyword'] = search; 
                         }
+                        data['status_id'] = 1
                         this.http.getDistributorsList(data).subscribe((res: any) => {
                               if(res?.success){
                                     this.searchList = res?.data?.results
