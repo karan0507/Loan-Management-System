@@ -161,10 +161,10 @@
                                    {{data?.loan_detail?.loan_request?.customer?.first_name ? data?.loan_detail?.loan_request?.customer?.first_name : '-'}}
                                 </td>
                                 <td>{{data?.loan_detail?.loan_request?.loan_unique_id ? data?.loan_detail?.loan_request?.loan_unique_id : '-'}}</td>
-                                <td>{{data?.amount ? data?.amount : '-'}}</td>
-                                <td>-</td>
+                                <td>₹{{data?.loan_detail?.loan_amount ? data?.loan_detail?.loan_amount : '0'}}</td>
+                                <td>₹{{data?.loan_detail?.outstanding_amount ? data?.loan_detail?.outstanding_amount : '0'}}</td>
                                 <td>{{data?.receipt_date ? data?.receipt_date : '-'}}</td>
-                                <td>-</td>
+                                <td>₹{{data?.amount ? data?.amount : '0'}}</td>
                                 <td>-</td>
                                 <td nzRight>{{data?.remarks ? data?.remarks : '-'}}</td>
                                 

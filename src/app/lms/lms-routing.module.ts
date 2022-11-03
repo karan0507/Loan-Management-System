@@ -196,7 +196,7 @@ const routes: Routes = [
         data: {
           title: 'Cash Collection',
           parent: 'LMS',
-          custom_url: 'lms/cash-collections'
+          custom_url: 'lms/cash-collection'
         },
         children: [
           {

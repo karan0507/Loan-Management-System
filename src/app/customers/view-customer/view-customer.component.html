@@ -93,32 +93,32 @@
                                         <div class="col-1 red"></div>
                                         <div style="margin-left:15px;" class="col p-0">
                                             <p>Loan Amount</p>
-                                            <b style="color: black;">{{total_eligible?.total_disbused_loan ?
-                                                total_eligible?.total_disbused_loan : '₹ 0'}} +</b>
+                                            <b style="color: black;">₹{{total_eligible?.total_loan_amount ?
+                                                total_eligible?.total_loan_amount : '0'}} +</b>
                                         </div>
                                     </div>
                                     <div class="row mb-3">
                                         <div class="col-1 yellow"></div>
                                         <div style="margin-left:15px;" class="col p-0">
                                             <p>Interest</p>
-                                            <b style="color: black;">{{total_eligible?.total_interest_loan ?
-                                                total_eligible?.total_interest_loan : '₹ 0'}} +</b>
+                                            <b style="color: black;">₹{{total_eligible?.total_interest_loan ?
+                                                total_eligible?.total_interest_loan : '0'}} +</b>
                                         </div>
                                     </div>
                                     <div class="row mb-3">
                                         <div class="col-1 skyblue"></div>
                                         <div style="margin-left:15px;" class="col p-0">
                                             <p>Penalty</p>
-                                            <b style="color: black;">{{total_eligible?.total_delayed ?
-                                                total_eligible?.total_delayed : '₹ 0'}} +</b>
+                                            <b style="color: black;">₹{{total_eligible?.total_delayed ?
+                                                total_eligible?.total_delayed : '0'}} +</b>
                                         </div>
                                     </div>
                                     <div class="row mb-3">
                                         <div class="col-1 purple"></div>
                                         <div style="margin-left:15px;" class="col p-0">
                                             <p>Fees</p>
-                                            <b style="color: black;">{{total_eligible?.total_fees_loan ?
-                                                total_eligible?.total_fees_loan : '₹ 0'}} +</b>
+                                            <b style="color: black;">₹{{total_eligible?.total_fees_loan ?
+                                                total_eligible?.total_fees_loan : '0'}} +</b>
                                         </div>
                                     </div>
                                 </div>
