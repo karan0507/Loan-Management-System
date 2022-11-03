@@ -120,6 +120,8 @@ getDeliveryAgent(){
   data['role'] = 8
   this.http.getEmployeeList(data).subscribe((res: any) => {
   this.deliveryAgentList = res?.data?.results
+  // console.log(this.deliveryAgentList,"Agent");
+  
   })
 }
 
@@ -133,7 +135,7 @@ getDropData(tableFilter?) {
   if (this.searchValue) {
     this.page = 1;
     data['page'] = this.page
-    data['keyword'] = this.searchValue
+    data['search_param'] = this.searchValue
   }
   if (tableFilter) {
     this.page = tableFilter?.pageIndex;
@@ -149,8 +151,8 @@ getDropData(tableFilter?) {
     data['end_date'] = moment(this.date[1]).format("YYYY-MM-DD")
   }
   data['delivery_type'] = "DROP"
-  if(this.currDeliveryAgent){
-    data['delivery_agent'] = this.currDeliveryAgent
+  if(this._currPartner){
+    data['delivery_agent'] = this._currPartner
   }
   if(this.currDistributor){
     data['distributor_firm'] = this.currDistributor
@@ -160,6 +162,8 @@ getDropData(tableFilter?) {
   }
   this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
     if (res?.success) {
+      // console.log(this.currDeliveryAgent, "del agent");
+      
       this.dropDataSet = res?.data
       this.total_count = res?.total_count
       this.api_call_loader['listLoader'] = false
@@ -185,7 +189,18 @@ getDeliveryPartner() {
   data['limit'] = 30;
   data['role'] = 9
   this.http.getEmployeeList(data).subscribe((res: any) => {
-  this.pickupPartner = res?.data?.results
+    if (res?.success) {
+      this.pickupPartner = res?.data?.results  
+      console.log(this.pickupPartner, "partner");
+      for(var i=0;i<this.pickupPartner.length;i++){
+       this._currPartner = this.pickupPartner[i].id
+       console.log(this._currPartner,"single partner");
+     }
+    } else {
+      this.message.error(res?.message)
+    }
+  
+  
   })
 }
 

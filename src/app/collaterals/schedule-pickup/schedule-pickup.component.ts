@@ -38,7 +38,11 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     'listLoader': false,
     'btnLoader': false
   }
-  // 
+  
+  // pickup data values
+  pickupPage:any = 1 
+  pickupPageLimit: any = '30';
+  total_count:any
 
   // Checked:
   checked: boolean = false;
@@ -62,6 +66,9 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     return !this.isDirty
   };
   ngOnInit(): void {
+    this.pickupPage = 1
+    this.pickupPageLimit = '30'
+
     this.scheduclePickUpForm = this.fb.group({
       branch: [null, [Validators.required]],
       pick_up_agent: [null, [Validators.required]],
@@ -107,6 +114,10 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
         this.scheduclePickUpForm.get('starttime').patchValue(this.newFormat)
         let temp2 =  this.currPickupDetails?.end_time.split(':');
         this.scheduclePickUpForm.get('endtime').patchValue(time.toLocaleString('en-GB'))
+        console.log(time.toLocaleString('en-GB'));
+        
+        console.log(this.scheduclePickUpForm.get('pick_up_agent'),"endtime");
+        
 
       }
       // (moment(this.currPickupDetails?.end_time).format("hh:mm:ss")).toDate()
@@ -124,11 +135,28 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     data['delivery_type'] = "PICKUP"
     data['branch'] = this.scheduclePickUpForm.get('branch').value
     this.api_call_loader['listLoader'] = true;
+
+    if (tableFilter) {
+      this.pickupPage = tableFilter?.pageIndex;
+      this.pickupPageLimit = tableFilter?.pageSize;
+      data['page'] = this.pickupPage
+      data['limit'] = this.pickupPageLimit
+    }else {
+      data['page'] = this.pickupPage
+      data['limit'] = this.pickupPageLimit
+    }
+    if(this.distributorFilter){
+      data['page'] = 1;
+      data['distributor_firm'] = this.distributorFilter
+    } 
+   
+   
     this.http.getDeliveryDisbursedLoanList(data).subscribe((res: any) => {
       if (res?.success) {
 
         this.diburseList = res?.data
         this.listOfCurrentPageData = this.diburseList
+        this.total_count = res?.total_count
         this.onAllChecked(true)
         this.refreshCheckedStatus();
         this.api_call_loader['listLoader'] = false
@@ -204,6 +232,9 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     this.http.getDistributorsList().subscribe((res: any) => {
       if (res?.success) {
         this.distributors = res?.data?.results;
+        for(var i=0;i<this.distributors.length;i++){
+          this.distributorFilter = this.distributors[i].id
+        }
       } else {
         this.message.error(res?.message);
       }
