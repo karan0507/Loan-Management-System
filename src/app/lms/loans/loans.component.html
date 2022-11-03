@@ -23,30 +23,30 @@
                     (ngModelChange)="getLoansList()">
                     <nz-option *ngFor="let distributor of distributors; index as i" [nzValue]="distributor?.firm_name"
                         [nzLabel]="distributor?.firm_name"></nz-option>
-                        <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
-                            <span nz-icon nzType="loading" class="loading-icon"></span>
-                            Loading Data...
-                          </nz-option>
+                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                        <span nz-icon nzType="loading" class="loading-icon"></span>
+                        Loading Data...
+                    </nz-option>
                 </nz-select>
                 <nz-select class="mb-2 me-2" [(ngModel)]="customerFilter" (nzFocus)="getCustomers()"
                     (ngModelChange)="getLoansList()" style="min-width: 10rem;" nzAllowClear nzShowSearch
                     nzPlaceHolder="Filter By Customer">
                     <nz-option *ngFor="let customer of customers; index as i" [nzValue]="customer?.first_name"
                         [nzLabel]="customer?.first_name"></nz-option>
-                        <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
-                            <span nz-icon nzType="loading" class="loading-icon"></span>
-                            Loading Data...
-                          </nz-option>
+                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                        <span nz-icon nzType="loading" class="loading-icon"></span>
+                        Loading Data...
+                    </nz-option>
                 </nz-select>
                 <nz-select name="value" class="mb-2" [(ngModel)]="status" style="min-width: 10rem;"
                     (nzFocus)="global.getStatus('for_lms')" (ngModelChange)="getLoansList()"
                     nzPlaceHolder="Choose status" nzAllowClear nzShowSearch>
-                    <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
-                    </nz-option>
                     <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
-                      </nz-option>
+                    </nz-option>
+                    <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
+                    </nz-option>
                 </nz-select>
             </div>
         </div>
@@ -79,7 +79,9 @@
                         <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                         <td>
-                            <a routerLink="/lms/loans/view-loan/" [queryParams]="{id: loan?.id}">  {{loan.loan_unique_id? loan.loan_unique_id:'-'}} </a></td>
+                            <a routerLink="/lms/loans/view-loan/" [queryParams]="{id: loan?.id}"> {{loan.loan_unique_id?
+                                loan.loan_unique_id:'-'}} </a>
+                        </td>
                         <td nzWidth="10rem" class="text-left">{{loan.firm_name? loan.firm_name:'-'}}</td>
                         <td>{{loan.customer_name ? loan.customer_name :'-'}}</td>
                         <td>₹ {{loan.loan_amount? loan.loan_amount:0}}</td>
@@ -100,7 +102,8 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item routerLink="/lms/loans/view-loan/" [queryParams]="{id: loan?.id}">
+                                        <li nz-menu-item routerLink="/lms/loans/view-loan/"
+                                            [queryParams]="{id: loan?.id}">
                                             <span class="m-l-5">View</span>
                                         </li>
                                     </ul>

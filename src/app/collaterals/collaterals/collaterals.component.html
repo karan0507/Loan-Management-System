@@ -50,13 +50,12 @@
                 <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzPlaceHolder="Filter By Status"
                     [(ngModel)]="status" (ngModelChange)="getCollatralsList()"
                     (nzFocus)="global.getStatus('for_collateral')" nzAllowClear nzShowSearch>
-                    <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
-                    </nz-option>
                     <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                     </nz-option>
-
+                    <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
+                    </nz-option>
                 </nz-select>
                 <!-- </nz-select> -->
             </div>

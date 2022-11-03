@@ -9,9 +9,9 @@
         <div class="d-flex align-items-center">
             <h5 class="mb-0 align-self-center">Mobile no:</h5><label
                 class="ml-3 text-muted">{{currDistributorDetails?.mobile ? currDistributorDetails?.mobile :
-                '-'}}{{currDistributorDetails?.alternate_mobile ? (currDistributorDetails?.mobile ? '/' : '') +
+                ''}}{{currDistributorDetails?.alternate_mobile ? (currDistributorDetails?.mobile ? '/' : '') +
                 currDistributorDetails?.alternate_mobile :
-                '-'}}</label>
+                ''}}</label>
         </div>
         <div class="d-flex align-items-center">
             <h5 class="mb-0 align-self-center">Email:</h5><label class="ml-3 text-muted">{{currDistributorDetails?.email
@@ -455,7 +455,7 @@
                     </div>
                 </nz-card>
 
-                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="appStatus">
+                <!-- <nz-page-header class="w-100 header_bg_dark" [nzTitle]="appStatus">
                     <ng-template #appStatus>
                         <div class="d-flex px-3">
                             <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
@@ -486,7 +486,7 @@
                             </tr>
                         </tbody>
                     </nz-table>
-                </nz-card>
+                </nz-card> -->
             </section>
 
             <!-- Authorized Users -->
@@ -518,7 +518,7 @@
                                 <tr>
                                     <th nzWidth="5rem">Sr no.</th>
                                     <th>Name</th>
-                                    <th>UID</th>
+                                    <!-- <th>UID</th> -->
                                     <th>Mobile</th>
                                     <th>Email</th>
                                     <th>Regd. On </th>
@@ -535,11 +535,11 @@
                                     <td>{{ data.distributor_user?.full_name ? data.distributor_user?.full_name : '-'
                                         }}
                                     </td>
-                                    <td>{{ data?.distributor_user?.distributor_user_code ?
+                                    <!-- <td>{{ data?.distributor_user?.distributor_user_code ?
                                         data?.distributor_user?.distributor_user_code : '-' }}
-                                    </td>
-                                    <td>{{data?.mobile ? data?.mobile : '-'}}</td>
-                                    <td>{{data?.email ? data?.email : '-'}}</td>
+                                    </td> -->
+                                    <td>{{data?.distributor_user?.mobile ? data?.distributor_user?.mobile : '-'}}</td>
+                                    <td>{{data?.distributor_user?.email ? data?.distributor_user?.email : '-'}}</td>
                                     <td>{{ data?.distributor_user?.created_at ? (data?.distributor_user?.created_at |
                                         date:'medium') : '-'}}</td>
                                     <td>{{ data?.stakeholder_status ? data?.stakeholder_status : '-'}}</td>
@@ -629,12 +629,7 @@
                         </div>
                     </div>
                     <div class="totalCount">
-                        <!-- [nzTotal]="auth_total_count"
-                            [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="authPage"
-                            [nzPageSize]="authLimit" [nzShowTotal]="authTotal"
-                            (nzQueryParams)="authorizedUserData[0] ? getDistributorAuthorizedUsersList($event) : null"
-                            [nzLoading]="cardLoader['authList']" 
-                            [nzScroll]="{ x: '1500px', y: '50vh' }" -->
+
                         <ng-template #custTotal>
                             <div *ngIf="cust_total_count" class="font-weight-semibold">
                                 <b>{{cust_total_count ? cust_total_count : 0}} Results Found </b>
@@ -660,11 +655,11 @@
                             </thead>
                             <tbody>
                                 <tr *ngFor="let data of customerDataList; index as i">
-                                    <td nzWidth="5rem" *ngIf="page === 1 else custSrno">{{i+1}}</td>
+                                    <td nzWidth="5rem" *ngIf="custPage === 1 else custSrno">{{i+1}}</td>
                                     <ng-template #custSrno>
                                         <td>{{(i+1)}}</td>
                                     </ng-template>
-                                    <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                                    <td nzWidth="5rem" *ngIf="custPage > 1">{{((custPage-1)*custLimit)+(i+1)}}</td>
                                     <td> <a routerLink="/customer/view-customer" [queryParams]="{id:data.id}">
                                             {{ data?.customer_details?.first_name ? data?.customer_details?.first_name :
                                             '-'
@@ -674,8 +669,8 @@
                                         :
                                         '-' }}</td>
                                     <td>{{ data.number_of_loans ? data.number_of_loans : '-' }}</td>
-                                    <td>{{ data.total_disbursed_amount ? data.total_disbursed_amount : '-' }}</td>
-                                    <td>{{ data.outstanding_amount ? data?.outstanding_amount : '-' }}</td>
+                                    <td>₹{{ data.total_disbursed_amount ? data.total_disbursed_amount : '0' }}</td>
+                                    <td>₹{{ data.outstanding_amount ? data?.outstanding_amount : '0' }}</td>
                                     <td>{{ data.customer_details?.created_at ? (data.customer_details?.created_at |
                                         date:'medium') : '-'}}</td>
                                     <td>{{data?.customer_details?.stakeholder_status ?
@@ -703,67 +698,95 @@
                     <div class="row">
                         <div class="col-md-4 mb-3 d-flex">
                             <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                                <input type="text" nz-input [(ngModel)]="loanSearchValue" placeholder="Search text" />
+                                <input type="text" nz-input [(ngModel)]="loanSearchValue"
+                                    (keyup.enter)="getDistributorLoansList()" placeholder="Search text" />
                             </nz-input-group>
                             <ng-template #suffixIconButton>
-                                <button nz-button nzType="secondary" nzSearch><i nz-icon nzType="search"></i></button>
+                                <button nz-button nzType="secondary" (click)="getDistributorLoansList()" nzSearch><i
+                                        nz-icon nzType="search"></i></button>
                             </ng-template>
-                            <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
-                                class="ml-2">
+                            <button nz-button nzType="primary"
+                                (click)="loanSearchValue = null;loanDateValue = null;loanFilterValue = null;getDistributorLoansList()"
+                                nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter" class="ml-2">
                                 <i nz-icon nzType="undo"></i>
                             </button>
                         </div>
                         <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
-                            <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="loanDateValue">
+                            <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="loanDateValue"
+                                (ngModelChange)="getDistributorLoansList()">
                             </nz-range-picker>
-                            <nz-select class="mb-2" style="min-width: 10rem;" nzAllowClear
-                                nzPlaceHolder="Filter By Status" [(ngModel)]="loanFilterValue">
-                                <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
-                                <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
+                            <nz-select name="value" class="mb-2" [(ngModel)]="loanFilterValue" style="min-width: 10rem;"
+                                (nzFocus)="global.getStatus('for_lms')" (ngModelChange)="getDistributorLoansList()"
+                                nzPlaceHolder="Choose status" nzAllowClear nzShowSearch>
+                                <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
+                                    <span nz-icon nzType="loading" class="loading-icon"></span>
+                                    Loading Data...
+                                </nz-option>
+                                <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name"
+                                    [nzValue]="item?.id">
+                                </nz-option>
                             </nz-select>
                         </div>
                     </div>
-                    <nz-table #basicTable [nzFrontPagination]="false" [nzData]="loanDataList"
-                        [nzLoading]="cardLoader['loans']">
-                        <thead>
-                            <tr>
-                                <th nzWidth="5rem">Sr no.</th>
-                                <th>Name</th>
-                                <th>UID</th>
-                                <th>#Collaterals </th>
-                                <th>Disbursed Amt</th>
-                                <th>Outstanding Amt</th>
-                                <th>Loan Date</th>
-                                <th>Tenor(Months)</th>
-                                <th>Loan Status</th>
-                                <!-- <th>Status</th> -->
-                                <!-- <th>Action</th> -->
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr *ngFor="let data of loanDataList; index as i">
-                                <td nzWidth="5rem" *ngIf="page === 1 else loanSrno">{{i+1}}</td>
-                                <ng-template #loanSrno>
-                                    <td>{{(i+1)}}</td>
-                                </ng-template>
-                                <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                                <td>
-                                    <a routerLink="/lms/loans/view-loan" [queryParams]="{id:data.id}">{{
-                                        data.loan_details.first_name ?
-                                        data.loan_details.first_name : '-' }}</a>
-                                </td>
-                                <td>{{ data.loan_details.loan_unique_id ? data.loan_details.loan_unique_id : '-' }}</td>
-                                <td>{{ data.number_of_collaterals ? data?.number_of_collaterals : '-' }}</td>
-                                <td>₹{{ data.total_disbursed_amount ? data.total_disbursed_amount : '0' }}</td>
-                                <td>₹{{ data.outstanding_amount ? data.outstanding_amount : '0' }}</td>
-                                <td>{{ data.loan_disbursed_date ? (data?.loan_disbursed_date | date :'medium') : '-' }}
-                                </td>
-                                <td>{{data?.tenure}}</td>
-                                <td>{{data?.loan_status ? data?.loan_status : '-'}}</td>
-                                <!-- <td>{{ data.status }}</td> -->
-                            </tr>
-                        </tbody>
-                    </nz-table>
+
+                    <!-- [nzTotal]="auth_total_count"
+                            [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="authPage"
+                            [nzPageSize]="authLimit" [nzShowTotal]="authTotal"
+                            (nzQueryParams)="authorizedUserData[0] ? getDistributorAuthorizedUsersList($event) : null"
+                            [nzLoading]="cardLoader['authList']" 
+                            [nzScroll]="{ x: '1500px', y: '50vh' }" -->
+                    <div class="totalCount">
+                        <ng-template #loanTotal>
+                            <div *ngIf="loan_total_count" class="font-weight-semibold">
+                                <b>{{loan_total_count ? loan_total_count : 0}} Results Found </b>
+                            </div>
+                        </ng-template>
+                        <nz-table #basicTable [nzData]="loanDataList" [nzTotal]="loan_total_count"
+                            [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="loanPage"
+                            [nzPageSize]="loanLimit" [nzShowTotal]="loanTotal"
+                            (nzQueryParams)="authorizedUserData[0] ? getDistributorAuthorizedUsersList($event) : null"
+                            [nzLoading]="cardLoader['loans']" [nzScroll]="{ x: '1500px', y: '50vh' }">
+                            <thead>
+                                <tr>
+                                    <th nzWidth="5rem">Sr no.</th>
+                                    <th>Name</th>
+                                    <th>UID</th>
+                                    <th>#Collaterals </th>
+                                    <th>Requested Amt</th>
+                                    <th>Disbursed Amt</th>
+                                    <th>Outstanding Amt</th>
+                                    <th>Loan Date</th>
+                                    <th>Tenor(Months)</th>
+                                    <th>Loan Status</th>
+                                    <!-- <th>Status</th> -->
+                                    <!-- <th>Action</th> -->
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let data of loanDataList; index as i">
+                                    <td nzWidth="5rem" *ngIf="loanPage === 1 else loanSrno">{{i+1}}</td>
+                                    <td nzWidth="5rem" *ngIf="loanPage > 1">{{((loanPage-1)*loanLimit)+(i+1)}}</td>
+                                    <td>
+                                        <a routerLink="/lms/loans/view-loan" [queryParams]="{id:data.id}">{{
+                                            data.loan_details.first_name ?
+                                            data.loan_details.first_name : '-' }}</a>
+                                    </td>
+                                    <td>{{ data.loan_details.loan_unique_id ? data.loan_details.loan_unique_id : '-' }}
+                                    </td>
+                                    <td>{{ data.number_of_collaterals ? data?.number_of_collaterals : '0' }}</td>
+                                    <td>₹{{data?.loan_request_amount ? data?.loan_request_amount : '0'}}</td>
+                                    <td>₹{{ data.total_disbursed_amount ? data.total_disbursed_amount : '0' }}</td>
+                                    <td>₹{{ data.outstanding_amount ? data.outstanding_amount : '0' }}</td>
+                                    <td>{{ data.loan_disbursed_date ? (data?.loan_disbursed_date | date :'medium') : '-'
+                                        }}
+                                    </td>
+                                    <td>{{data?.tenure}}</td>
+                                    <td>{{data?.loan_status ? data?.loan_status : '-'}}</td>
+                                    <!-- <td>{{ data.status }}</td> -->
+                                </tr>
+                            </tbody>
+                        </nz-table>
+                    </div>
                 </nz-card>
             </section>
 
@@ -787,22 +810,29 @@
                                     [(ngModel)]="collateralSearchValue" placeholder="Search text" />
                             </nz-input-group>
                             <ng-template #suffixIconButton>
-                                <button nz-button nzType="secondary"
-                                    (click)="collateralSearchValue = null;collateralDateValue =null;getDistributorCollateralsList()"
+                                <button nz-button nzType="secondary" (click)="getDistributorCollateralsList()"
                                     nzSearch><i nz-icon nzType="search"></i></button>
                             </ng-template>
-                            <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
-                                class="ml-2">
+                            <button nz-button
+                                (click)="collateralSearchValue = null;collateralDateValue =null;getDistributorCollateralsList()"
+                                nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter" class="ml-2">
                                 <i nz-icon nzType="undo"></i>
                             </button>
                         </div>
                         <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
-                            <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="collateralDateValue">
+                            <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="collateralDateValue"
+                                (ngModelChange)="getDistributorCollateralsList()">
                             </nz-range-picker>
-                            <nz-select class="mb-2" style="min-width: 10rem;" nzAllowClear
-                                nzPlaceHolder="Filter By Status" [(ngModel)]="collateralFilterValue">
-                                <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
-                                <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
+                            <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzPlaceHolder="Filter By Status"
+                                [(ngModel)]="collateralFilterValue" (ngModelChange)="getDistributorCollateralsList()"
+                                (nzFocus)="global.getStatus('for_collateral')" nzAllowClear nzShowSearch>
+                                <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
+                                    <span nz-icon nzType="loading" class="loading-icon"></span>
+                                    Loading Data...
+                                </nz-option>
+                                <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name"
+                                    [nzValue]="item?.id">
+                                </nz-option>
                             </nz-select>
                         </div>
                     </div>
@@ -833,13 +863,10 @@
                             </thead>
                             <tbody>
                                 <tr *ngFor="let data of collateralDataList; index as i">
-                                    <td nzWidth="5rem" *ngIf="page === 1 else collateralSrno">{{i+1}}</td>
-                                    <ng-template #collateralSrno>
-                                        <td>{{i+1}}</td>
-                                    </ng-template>
-                                    <!-- <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                                    <td><a href=""> {{data?.collateral_details ? data?.collateral_details?.first_name :
-                                            ''}}</a></td>
+                                    <td nzWidth="5rem" *ngIf="colPage === 1">{{i+1}}</td>
+                                    <td nzWidth="5rem" *ngIf="colPage > 1">{{((colPage-1)*colLimit)+(i+1)}}</td>
+                                    <td>{{data?.collateral_details ? data?.collateral_details?.first_name :
+                                        ''}}</td>
                                     <!-- {{ data.name ? data.name : '-' }} -->
                                     <td>{{ data?.collateral_details?.collateral_unique_id ?
                                         data?.collateral_details?.collateral_unique_id : '-' }}</td>
@@ -857,8 +884,8 @@
 
             </section>
             <section *ngIf="selectedIndex == 0 || selectedIndex == 6">
-                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="barCodes">
-                    <ng-template #barCodes>
+                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="barCodestitle">
+                    <ng-template #barCodestitle>
                         <div class="d-flex justify-content-between px-3">
                             <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
                             <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
@@ -872,58 +899,75 @@
                         <div class="col-md-4 mb-3 d-flex">
                             <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                                 <input type="text" nz-input [(ngModel)]="collateralSearchValue"
-                                    placeholder="Search text" />
+                                    (keyup.enter)="getDistributorBarcodesList()" placeholder="Search text" />
                             </nz-input-group>
                             <ng-template #suffixIconButton>
-                                <button nz-button nzType="secondary" nzSearch><i nz-icon nzType="search"></i></button>
+                                <button nz-button nzType="secondary" (click)="getDistributorBarcodesList()" nzSearch><i
+                                        nz-icon nzType="search"></i></button>
                             </ng-template>
-                            <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
-                                class="ml-2">
+                            <button nz-button nzType="primary" nzShape="circle"
+                                (click)="collateralSearchValue = null;collateralDateValue = null;collateralFilterValue = null;getDistributorBarcodesList()"
+                                nz-tooltip nzTooltipTitle="Reset Filter" class="ml-2">
                                 <i nz-icon nzType="undo"></i>
                             </button>
                         </div>
                         <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
-                            <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="collateralDateValue">
+                            <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="collateralDateValue"
+                                (ngModelChange)="getDistributorBarcodesList()">
                             </nz-range-picker>
-                            <nz-select class="mb-2" style="min-width: 10rem;" nzAllowClear
-                                nzPlaceHolder="Filter By Status" [(ngModel)]="collateralFilterValue">
-                                <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
-                                <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
+                            <nz-select class="mb-xl-0 mb-2" style="min-width: 20rem;" nzAllowClear nzShowSearch
+                                nzPlaceHolder="Filter By Status" [(ngModel)]="collateralFilterValue"
+                                (ngModelChange)="getDistributorBarcodesList()"
+                                (nzFocus)="global.getStatus('for_barcode')">
+                                <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
+                                    <span nz-icon nzType="loading" class="loading-icon"></span>
+                                    Loading Data...
+                                </nz-option>
+                                <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name"
+                                    [nzValue]="item?.id"></nz-option>
                             </nz-select>
                         </div>
                     </div>
-                    <nz-table #basicTable [nzFrontPagination]="false" [nzData]="barcodeList"
-                        [nzScroll]="{ x: '1500px', y: '50vh' }">
-                        <thead>
-                            <tr>
-                                <th nzWidth="5rem">Sr no.</th>
-                                <th>UID</th>
-                                <th>Serial number</th>
-                                <th>Created At</th>
-                                <th>Created By</th>
-                                <th>Status</th>
-                                <!-- <th>Action</th> -->
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr *ngFor="let data of barcodeList; index as i">
-                                <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
-                                <ng-template #collateralSrno>
-                                    <td>{{i+1}}</td>
-                                </ng-template>
-                                <!-- <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                                <!-- <td><a href=""> </a></td> -->
-                                <td>{{ data.loan_unique_id ? data.loan_unique_id : '--' }}</td>
-                                <td>{{ data.serial_number ? data?.serial_number : '--' }}</td>
-                                <td>{{data?.created_at ? (data?.created_at | date:'medium') : '--'}}</td>
-                                <td>{{ data.created_by ? data?.created_by : '--' }}</td>
-                                <td>{{data?.stakeholder_status ? data?.stakeholder_status : '--'}}</td>
-                            </tr>
-                        </tbody>
-                    </nz-table>
+
+                    <div class="totalCount">
+                        <ng-template #barTotal>
+                            <div *ngIf="bar_total_count" class="font-weight-semibold">
+                                <b>{{bar_total_count ? bar_total_count : 0}} Results Found </b>
+                            </div>
+                        </ng-template>
+                        <nz-table #basicTable [nzData]="barcodeList" [nzTotal]="bar_total_count"
+                            [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="barPage"
+                            [nzPageSize]="barLimit" [nzShowTotal]="barTotal" [nzLoading]="cardLoader['barcode']"
+                            [nzScroll]="{ x: '1500px', y: '50vh' }"
+                            (nzQueryParams)="barcodeList[0] ? getDistributorBarcodesList($event) : null">
+                            <thead>
+                                <tr>
+                                    <th nzWidth="5rem">Sr no.</th>
+                                    <th>UID</th>
+                                    <th>Serial number</th>
+                                    <th>Created At</th>
+                                    <th>Created By</th>
+                                    <th>Status</th>
+                                    <!-- <th>Action</th> -->
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let data of barcodeList; index as i">
+                                    <td nzWidth="5rem" *ngIf="barPage === 1">{{i+1}}</td>
+                                    <td nzWidth="5rem" *ngIf="barPage > 1">{{((barPage-1)*barLimit)+(i+1)}}</td>
+                                    <!-- <td><a href=""> </a></td> -->
+                                    <td>{{ data.loan_unique_id ? data.loan_unique_id : '--' }}</td>
+                                    <td>{{ data.serial_number ? data?.serial_number : '--' }}</td>
+                                    <td>{{data?.created_at ? (data?.created_at | date:'medium') : '--'}}</td>
+                                    <td>{{ data.created_by ? data?.created_by : '--' }}</td>
+                                    <td>{{data?.stakeholder_status ? data?.stakeholder_status : '--'}}</td>
+                                </tr>
+                            </tbody>
+                        </nz-table>
+                    </div>
                 </nz-card>
             </section>
-            <section *ngIf="selectedIndex == 0 || selectedIndex == 7"></section>
+            <!-- <section *ngIf="selectedIndex == 0 || selectedIndex == 7"></section> -->
 
 
 

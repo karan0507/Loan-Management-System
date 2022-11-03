@@ -21,6 +21,9 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   distributorFilter: any;
   valued: any
   arr: any
+
+  valEndTime:any
+  newEndTime:any
   finalstartDate: any
   startTime: number[] = []
   sInEndTime: any[]
@@ -113,10 +116,12 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
         this.scheduclePickUpForm.get('date').patchValue(this.currPickupDetails?.date)
         this.scheduclePickUpForm.get('starttime').patchValue(this.newFormat)
         let temp2 =  this.currPickupDetails?.end_time.split(':');
-        this.scheduclePickUpForm.get('endtime').patchValue(time.toLocaleString('en-GB'))
-        console.log(time.toLocaleString('en-GB'));
+        this.valEndTime = this.currPickupDetails?.end_time
+        let endTimeArr = this.valEndTime.split(':');
+        this.newEndTime = new Date().setHours(endTimeArr[0], endTimeArr[1], endTimeArr[2], 0);
+        this.scheduclePickUpForm.get('endtime').patchValue(this.newEndTime)
+        // this.scheduclePickUpForm.get('endtime').patchValue(time.toLocaleString('en-GB'))
         
-        console.log(this.scheduclePickUpForm.get('pick_up_agent'),"endtime");
         
 
       }

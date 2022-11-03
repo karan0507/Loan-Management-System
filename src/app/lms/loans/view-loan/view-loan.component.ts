@@ -35,11 +35,11 @@ export class ViewLoanComponent implements OnInit {
     pointBackgroundColor: [this.gray]
   }];
 
-  loanChartLabels: string[] = ['Disbursed Amount', 'Interest', 'Penalty', 'Fees'];
+  loanChartLabels: string[] = ['Disbursed Amount', 'Interest Amount', 'Total Delayed', 'Fees', 'Other Changes'];
   loanChartData: Array<Number> = [2312321, 3221123, 1213221, 3221322];
   loanChartColors: Array<any> = [{
-    backgroundColor: [this.red, this.yellow, this.skyblue, this.purple],
-    pointBackgroundColor: [this.red, this.yellow, this.skyblue, this.purple,]
+    backgroundColor: [this.purple, this.yellow, this.red, this.pink, this.gray],
+    pointBackgroundColor: [this.purple, this.yellow, this.red, this.pink, this.gray]
   }];
   loanChartOptions: any = {
     cutoutPercentage: 75,
@@ -120,6 +120,11 @@ export class ViewLoanComponent implements OnInit {
       if (res?.success) {
         this.cardLoader['dashboard'] = false
         this.loanDetails = res?.data?.metrics_data;
+        this.loanChartData[0]=this.loanDetails?.disbursed_amount;
+        this.loanChartData[1]=this.loanDetails?.interest_amount;
+        this.loanChartData[2]=this.loanDetails?.total_delayed_charges;
+        this.loanChartData[3]=this.loanDetails?.fees_amount;
+        this.loanChartData[4]=this.loanDetails?.total_other_charges;
       } else {
         this.message.error(res?.message);
       }
