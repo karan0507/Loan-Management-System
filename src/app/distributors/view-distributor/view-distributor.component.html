@@ -455,7 +455,7 @@
                     </div>
                 </nz-card>
 
-                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="appStatus">
+                <!-- <nz-page-header class="w-100 header_bg_dark" [nzTitle]="appStatus">
                     <ng-template #appStatus>
                         <div class="d-flex px-3">
                             <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
@@ -486,7 +486,7 @@
                             </tr>
                         </tbody>
                     </nz-table>
-                </nz-card>
+                </nz-card> -->
             </section>
 
             <!-- Authorized Users -->
@@ -518,7 +518,7 @@
                                 <tr>
                                     <th nzWidth="5rem">Sr no.</th>
                                     <th>Name</th>
-                                    <th>UID</th>
+                                    <!-- <th>UID</th> -->
                                     <th>Mobile</th>
                                     <th>Email</th>
                                     <th>Regd. On </th>
@@ -535,9 +535,9 @@
                                     <td>{{ data.distributor_user?.full_name ? data.distributor_user?.full_name : '-'
                                         }}
                                     </td>
-                                    <td>{{ data?.distributor_user?.distributor_user_code ?
+                                    <!-- <td>{{ data?.distributor_user?.distributor_user_code ?
                                         data?.distributor_user?.distributor_user_code : '-' }}
-                                    </td>
+                                    </td> -->
                                     <td>{{data?.distributor_user?.mobile ? data?.distributor_user?.mobile : '-'}}</td>
                                     <td>{{data?.distributor_user?.email ? data?.distributor_user?.email : '-'}}</td>
                                     <td>{{ data?.distributor_user?.created_at ? (data?.distributor_user?.created_at |
