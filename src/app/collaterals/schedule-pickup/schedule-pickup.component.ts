@@ -268,5 +268,5 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   disabledTime = (current: Date): boolean =>
     // Can not select days before today and today
     differenceInCalendarDays(new Date(this.scheduclePickUpForm.get('starttime').value), new Date()) > 0;
-
+ 
 }
