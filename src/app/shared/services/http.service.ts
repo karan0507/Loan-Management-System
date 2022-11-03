@@ -164,8 +164,8 @@ export class HttpService {
   }
 
   // Distributor authorized list
-  public getDistributorAuthorizedUsersList(id) {
-    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-authorized-users-list/' + id);
+  public getDistributorAuthorizedUsersList(id,data?) {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-authorized-users-list/' + id,{params:data});
   }
 
 

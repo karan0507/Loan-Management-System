@@ -78,7 +78,8 @@
                     <tr *ngFor="let loan of loansList; index as i">
                         <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                        <td>{{loan.loan_unique_id? loan.loan_unique_id:'-'}}</td>
+                        <td>
+                            <a routerLink="/lms/loans/view-loan/" [queryParams]="{id: loan?.id}">  {{loan.loan_unique_id? loan.loan_unique_id:'-'}} </a></td>
                         <td nzWidth="10rem" class="text-left">{{loan.firm_name? loan.firm_name:'-'}}</td>
                         <td>{{loan.customer_name ? loan.customer_name :'-'}}</td>
                         <td>₹ {{loan.loan_amount? loan.loan_amount:0}}</td>
@@ -99,7 +100,7 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item routerLink="/lms/loans/view-loan/" [queryParams]="{id: loan?.loan_request_id}">
+                                        <li nz-menu-item routerLink="/lms/loans/view-loan/" [queryParams]="{id: loan?.id}">
                                             <span class="m-l-5">View</span>
                                         </li>
                                     </ul>
