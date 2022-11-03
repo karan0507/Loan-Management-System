@@ -7,7 +7,7 @@ import { differenceInCalendarDays } from 'date-fns/esm';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { Data } from '@angular/router';
 import * as moment from 'moment';
-
+import { DomSanitizer } from '@angular/platform-browser';
 @Component({
   selector: 'app-collaterals',
   templateUrl: './collaterals.component.html',
@@ -15,23 +15,23 @@ import * as moment from 'moment';
 })
 export class CollateralsComponent implements OnInit {
 
-constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
+  constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService, public sanitize: DomSanitizer) { }
 
-disabledDate = (current: Date): boolean =>
-// Can not select days before today and today
-differenceInCalendarDays(current, new Date()) > 0;
-customRanges = {
-Today: [new Date(), new Date()],
-'Last 7 days': [new Date().setDate(new Date().getDate() - 7), new Date()],
-'This Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1), new Date()],
-'Last Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 1), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
-'Last 3 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 3), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
-'Last 6 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 6), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
-'This Year': [new Date(new Date().getFullYear(), 0, 1), new Date()],
-// 'Last Year': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 12), new Date(new Date().getFullYear(), new Date().getMonth(), 1)],
-'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
-// d.setMonth(d.getMonth() - 3);
-};
+  disabledDate = (current: Date): boolean =>
+    // Can not select days before today and today
+    differenceInCalendarDays(current, new Date()) > 0;
+  customRanges = {
+    Today: [new Date(), new Date()],
+    'Last 7 days': [new Date().setDate(new Date().getDate() - 7), new Date()],
+    'This Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1), new Date()],
+    'Last Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 1), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'Last 3 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 3), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'Last 6 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 6), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'This Year': [new Date(new Date().getFullYear(), 0, 1), new Date()],
+    // 'Last Year': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 12), new Date(new Date().getFullYear(), new Date().getMonth(), 1)],
+    'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
+    // d.setMonth(d.getMonth() - 3);
+  };
 
 
 
@@ -43,13 +43,13 @@ Today: [new Date(), new Date()],
   dateFilterValues: any;
   page: any
   globalPageSize: any;
-  total_count: any ;
+  total_count: any;
   searchValue: any
-  collatralsList : any =[];
-  distributorFilter:any;
-  vaultsFilter : any;
-  status : any;
-  globalBranchData:any;
+  collatralsList: any = [];
+  distributorFilter: any;
+  vaultsFilter: any;
+  status: any;
+  globalBranchData: any;
   unsubscribeList = { 'branchId': null }
   ngOnInit(): void {
     this.page = 1;
@@ -66,13 +66,13 @@ Today: [new Date(), new Date()],
 
       }
     })
-  } 
- 
+  }
+
   getCollatralsList(tableFilter?) {
     this.api_call_loader['listLoader'] = true
     let data = {}
-    if(this.globalBranchData){
-      data['branch']=this.globalBranchData;
+    if (this.globalBranchData) {
+      data['branch'] = this.globalBranchData;
     }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
@@ -91,16 +91,16 @@ Today: [new Date(), new Date()],
       data['from_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
       data['to_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
     }
-    if(this.distributorFilter){
-      data['distributor_id']=this.distributorFilter;
+    if (this.distributorFilter) {
+      data['distributor_id'] = this.distributorFilter;
     }
-    if(this.vaultsFilter){
-      data['vault']=this.vaultsFilter;
+    if (this.vaultsFilter) {
+      data['vault'] = this.vaultsFilter;
     }
-    if(this.status){
-      data['status_id']=this.status;
+    if (this.status) {
+      data['status_id'] = this.status;
     }
-  
+
     this.api_call_loader['listLoader'] = true;
     this.http.getCollateralsList(data).subscribe((res: any) => {
       if (res?.success) {
@@ -118,46 +118,46 @@ Today: [new Date(), new Date()],
     this.searchValue = null;
     this.dateFilterValues = null;
     this.status = null
-    this.vaultsFilter=null;
-    this.distributorFilter=null;
+    this.vaultsFilter = null;
+    this.distributorFilter = null;
     this.page = 1;
     this.getCollatralsList();
   }
-  
+
 
   public noWhitespaceValidator(control: FormControl) {
     const isWhitespace = (control.value || '').trim().length === 0;
     const isValid = !isWhitespace;
     return isValid ? null : { 'whitespace': true };
   }
-   isLoading:boolean=false;
+  isLoading: boolean = false;
   // get distributors
-  distributors:any[];
-  getDistributors(){
-    this.isLoading=true;
-    this.http.getDistributorsList().subscribe((res:any)=>{
+  distributors: any[];
+  getDistributors() {
+    this.isLoading = true;
+    this.http.getDistributorsList().subscribe((res: any) => {
       if (res?.success) {
-        this.isLoading=false;
+        this.isLoading = false;
         this.distributors = res?.data?.results;
       } else {
-        this.isLoading=false;
+        this.isLoading = false;
         this.message.error(res?.message);
       }
     })
   }
-  
+
   // get vaults
-  vaults : any[]
-  getVaults(){
-    this.isLoading=true;
-    this.http.getVaultList(null).subscribe((res)=>{
-     if(res?.success){
-      this.isLoading=false;
-      this.vaults = res?.data?.results;
-     }else{
-      this.isLoading=false;
-      this.message.error(res?.message);
-     }
+  vaults: any[]
+  getVaults() {
+    this.isLoading = true;
+    this.http.getVaultList(null).subscribe((res) => {
+      if (res?.success) {
+        this.isLoading = false;
+        this.vaults = res?.data?.results;
+      } else {
+        this.isLoading = false;
+        this.message.error(res?.message);
+      }
     })
   }
 
@@ -167,94 +167,95 @@ Today: [new Date(), new Date()],
   // showModal(): void {
   //   this.isVisible = true;
   // }
-  imageArray =[];
-  blockImage:any;
-  expandedImage : string="";
-  invoiceArray =[];
-  insideModal:any;
-  title:any;
-   
-  showModalInvoice(id) : void{
+  imageArray = [];
+  blockImage: any;
+  expandedImage: string = "";
+  invoiceArray = [];
+  insideModal: any;
+  title: any;
+
+  showModalInvoice(id): void {
     // this.isVisibleInvoice=true;
-    this.title="Invoice";
-    this.insideModal=false;
-    this.isVisibleImages=true;
+    this.title = "Invoice";
+    this.insideModal = false;
+    this.isVisibleImages = true;
     this.fetchAdminCollateralInvoice(id);
   }
 
   showModalPhoto(id): void {
-    this.title="Images";
-    this.insideModal=true;
-    this.isVisibleImages=true;
+    this.title = "Images";
+    this.insideModal = true;
+    this.isVisibleImages = true;
     this.fetchAdminCollateralPhotos(id);// this.isVisible = true;
-    
+
   }
-  onChangeImage(s){
+  onChangeImage(s) {
     this.expandedImage = s;
-    this.blockImage="";
-   }
-  closeModal(){
-    this.insideModal=null;
-    this.isVisibleImages=false;
-    this.imageArray=[];
-    this.blockImage="";
-    this.expandedImage="";
+    this.blockImage = "";
+  }
+  closeModal() {
+    this.insideModal = null;
+    this.isVisibleImages = false;
+    this.imageArray = [];
+    this.blockImage = "";
+    this.expandedImage = "";
     // this.isVisibleInvoice=false;
-    this.invoiceArray=[];
-    
-    
+    this.invoiceArray = [];
+
+
   }
   // closeModalInvoice(data){
   //   this.isVisibleInvoice=false;
   //   this.invoiceArray=[];
-    
+
   // }
 
   /// fetch admin photos
-  fetchAdminCollateralPhotos(id){
-    this.api_call_loader['button']=true;
-    this.http.viewCollateralPhotos(id).subscribe((res : any)=>{
-      if(res.success){
-        if(res?.data){
+  fetchAdminCollateralPhotos(id) {
+    this.api_call_loader['button'] = true;
+    this.http.viewCollateralPhotos(id).subscribe((res: any) => {
+      if (res.success) {
+        if (res?.data) {
           this.imageArray = res?.data;
-          if(this.imageArray){
-          this.blockImage = this.imageArray[0];}
-         }
-      } else{
-        this.imageArray=[
+          if (this.imageArray) {
+            this.blockImage = this.imageArray[0];
+          }
+        }
+      } else {
+        this.imageArray = [
           "../../../../assets/images/others/Rectangle 3590.svg",
           "../../../../assets/images/others/Rectangle 3591.svg",
           "../../../../assets/images/others/Rectangle 3592.svg",
           "../../../../assets/images/others/Rectangle 3593.svg",
           "../../../../assets/images/others/Rectangle 3594.svg",
         ]
-        this.blockImage=this.imageArray[0];
+        this.blockImage = this.imageArray[0];
         this.message.error(res.message);
         // this.isVisibleImages=false;
       }
-      this.api_call_loader['button']=false;
-    } 
+      this.api_call_loader['button'] = false;
+    }
     )
   }
   // fetch collateralInvoice
-  fetchAdminCollateralInvoice(id){
-    this.http.viewCollateralInvoice(id).subscribe((res : any)=>{
-      if(res?.success){
-      if(res?.data){
-       this.invoiceArray = res?.data;
+  fetchAdminCollateralInvoice(id) {
+    this.http.viewCollateralInvoice(id).subscribe((res: any) => {
+      if (res?.success) {
+        if (res?.data) {
+          this.invoiceArray = res?.data;
+        }
+      } else {
+        this.invoiceArray = [
+          '../../../assets/images/others/Rectangle 3501.png',
+          '../../../assets/images/others/Rectangle 3502.png',
+
+        ]
+        this.message.error(res.message);
       }
-    } else{
-      this.invoiceArray=[
-        '../../../assets/images/others/Rectangle 3501.png',
-        '../../../assets/images/others/Rectangle 3502.png',
-        
-      ]
-      this.message.error(res.message);
     }
-  }
     )
   }
-// format the date
+  // format the date
   formatDate(date) {
     var d = new Date(date),
       month = '' + (d.getMonth() + 1),
@@ -267,5 +268,5 @@ Today: [new Date(), new Date()],
       day = '0' + day;
 
     return [year, month, day].join('-');
-  }  
+  }
 }

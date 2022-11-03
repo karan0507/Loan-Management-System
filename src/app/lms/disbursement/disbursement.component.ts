@@ -5,6 +5,8 @@ import { GlobalServicesService } from 'src/app/shared/services/global-services.s
 import { HttpService } from 'src/app/shared/services/http.service';
 import * as moment from 'moment';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+// import { threadId } from 'worker_threads';
+import { Router, ActivatedRoute } from '@angular/router';
 
 
 @Component({
@@ -45,10 +47,17 @@ export class DisbursementComponent implements OnInit {
   globalBranchData: any;
   distributorFilter: any;
   customerFilter: any;
-  constructor(private formBuilder: FormBuilder, private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
+  constructor(private acRoute:ActivatedRoute,private formBuilder: FormBuilder, private http: HttpService, private message: NzMessageService, public global: GlobalServicesService,private router : Router) { }
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
+    this.acRoute.queryParams.subscribe((params:any)=>{
+       if(params['tabSection']){
+          this.status=params['tabSection'];
+       }else{
+          this.status='0';
+       }
+    })
     this.global.globalBranchData.subscribe((res: any) => {
       if (res) {
         console.log('res', res)
@@ -205,5 +214,9 @@ export class DisbursementComponent implements OnInit {
     //   }, err => this.api_loader['button'] = false);
     // }
   }
-
+  onTabChange(tabNo){
+    this.status=tabNo;
+    this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.status } });
+    this.getDisbursment();
+  }
 }
