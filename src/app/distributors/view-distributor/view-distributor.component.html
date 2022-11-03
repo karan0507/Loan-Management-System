@@ -907,7 +907,7 @@
                         </thead>
                         <tbody>
                             <tr *ngFor="let data of barcodeList; index as i">
-                                <td nzWidth="5rem" *ngIf="page === 1 else collateralSrno">{{i+1}}</td>
+                                <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                                 <ng-template #collateralSrno>
                                     <td>{{i+1}}</td>
                                 </ng-template>
