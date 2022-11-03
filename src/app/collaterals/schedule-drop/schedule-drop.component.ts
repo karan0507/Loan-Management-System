@@ -35,7 +35,11 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
   api_call_loader = {
     'listLoader': false
   }
-  // 
+
+  //drop data
+  dropPage:any
+  dropPageLimit: any = '30';
+  total_count:any 
 
   // Checked:
   checked: boolean = false;
@@ -53,6 +57,9 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
   };
 
   ngOnInit(): void {
+    this.dropPage = 1
+    this.dropPageLimit = '30'
+
     this.scheduclePickUpForm = this.fb.group({
       branch: ['', [Validators.required]],
       pick_up_agent: [null, [Validators.required]],
@@ -83,16 +90,18 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
     this.http.getDeliveryListPickDrop(data).subscribe((res:any)=>{
       if (res?.success) {
         this.currDropDetails = res?.data[0];
+        const time = new Date();
         this.valued = this.currDropDetails?.start_time
         let timeArr = this.valued.split(':');
         this.newFormat = new Date().setHours(timeArr[0], timeArr[1],timeArr[2],0);
-        this.finalstartDate = new Date(this.newFormat);
-        console.log(this.finalstartDate, "new");
+        // this.finalstartDate = new Date(this.newFormat);
         this.scheduclePickUpForm.get('branch').patchValue(this.currDropDetails?.branch_name?.id)
         this.scheduclePickUpForm.get('pick_up_agent').patchValue(this.currDropDetails?.delivery_agent?.id)
         this.scheduclePickUpForm.get('date').patchValue(this.currDropDetails?.date)
-        this.scheduclePickUpForm.get('starttime').patchValue(this.finalstartDate)
-
+        this.scheduclePickUpForm.get('starttime').patchValue(this.newFormat)
+        this.scheduclePickUpForm.get('endtime').patchValue(time.toLocaleString('en-GB'))
+        console.log(this.scheduclePickUpForm.get('pick_up_agent'),"endtime");
+        let temp2 =  this.currDropDetails?.end_time.split(':');
         
       }
     })
@@ -109,11 +118,27 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
     data['delivery_type'] = "DROP"
     data['branch'] = this.scheduclePickUpForm.get('branch').value
     this.api_call_loader['listLoader'] = true;
+
+    if (tableFilter) {
+      this.dropPage = tableFilter?.pageIndex;
+      this.dropPageLimit = tableFilter?.pageSize;
+      data['page'] = this.dropPage
+      data['limit'] = this.dropPageLimit
+    }else {
+      data['page'] = this.dropPage
+      data['limit'] = this.dropPageLimit
+    }
+    if(this.distributorFilter){
+      data['page'] = 1;
+      data['distributor_firm'] = this.distributorFilter
+    } 
+
     this.http.getDeliveryDisbursedLoanList(data).subscribe((res: any) => {
       if (res?.success) {
         
         this.diburseList = res?.data
         this.listOfCurrentPageData = this.diburseList
+        this.total_count = res?.total_count
         this.onAllChecked(true)
         this.refreshCheckedStatus();
         this.api_call_loader['listLoader'] = false
@@ -188,6 +213,9 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
     this.http.getDistributorsList().subscribe((res: any) => {
       if (res?.success) {
         this.distributors = res?.data?.results;
+        for(var i=0;i<this.distributors.length;i++){
+          this.distributorFilter = this.distributors[i].id
+        }
       } else {
         this.message.error(res?.message);
       }
@@ -237,4 +265,18 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
 
   }
 
+  test() {
+    console.log(new Date(this.scheduclePickUpForm.get('starttime').value));
+    let disabledTime
+    if (this.scheduclePickUpForm.get('starttime').value) {
+      disabledTime = differenceInCalendarDays(this.scheduclePickUpForm.get('starttime').value, new Date()) < 0;
+    }
+    console.log(disabledTime);
+
+    return disabledTime
+  }
+  disabledTime = (current: Date): boolean =>
+    // Can not select days before today and today
+    differenceInCalendarDays(new Date(this.scheduclePickUpForm.get('starttime').value), new Date()) > 0;
+ 
 }

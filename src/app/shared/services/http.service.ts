@@ -170,8 +170,8 @@ export class HttpService {
 
 
   // Distributor customer list
-  public getDistributorCustomerList(id) {
-    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-customers-list/' + id);
+  public getDistributorCustomerList(id,data?) {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-customers-list/' + id,{params:data});
   }
 
   // Distributor loans list

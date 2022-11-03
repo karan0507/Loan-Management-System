@@ -7,6 +7,7 @@ import { GlobalServicesService } from 'src/app/shared/services/global-services.s
 import { HttpService } from 'src/app/shared/services/http.service';
 import { ThemeConstantService } from 'src/app/shared/services/theme-constant.service';
 import { th } from 'date-fns/locale';
+import * as moment from 'moment';
 
 @Component({
     selector: 'app-view-distributor',
@@ -26,7 +27,7 @@ export class ViewDistributorComponent implements OnInit {
         'colList': false,
         'authList': false,
         'loans': false,
-        'customer': false
+        'customer': false,
     }
     //Stacked Area Chart
     themeColors = this.colorConfig.get().colors;
@@ -130,7 +131,10 @@ export class ViewDistributorComponent implements OnInit {
     // Customer Data Vars
     custSearchValue: any
     custDateValue: any
-    custFilterValue: any
+    custFilterValue: any;
+    custPage: any = 1
+    custLimit: any = '30';
+    cust_total_count : any
     customerDataList: any = []
 
     // Loan Data Vars
@@ -215,7 +219,6 @@ export class ViewDistributorComponent implements OnInit {
 
         });
         this.multipleApiCall()
-        this.getDistributorDashboardDetails();
 
     }
 
@@ -274,6 +277,7 @@ export class ViewDistributorComponent implements OnInit {
     }
 
     multipleApiCall() {
+        this.getDistributorDashboardMetrics()
         if (this.selectedIndex == 0) {
             this.getDistributorDashboardMetrics()
             this.getDistributorAuthorizedUsersList()
@@ -292,7 +296,7 @@ export class ViewDistributorComponent implements OnInit {
         } else if (this.selectedIndex == 5) {
             this.getDistributorCollateralsList();
         } else if (this.selectedIndex == 6) {
-            this.getDistributorDashboardDetails();
+            this.getDistributorBarcodesList();
         }
         // else if(this.selectedIndex == 6){
         //     this.getDistributorDashboardDetails();
@@ -391,26 +395,54 @@ export class ViewDistributorComponent implements OnInit {
         })
     }
 
-    getDistributorCustomerList() {
+    getDistributorCustomerList(tableFilter?) {
         this.cardLoader['customer'] = true
-        this.http.getDistributorCustomerList(this._currDistributorId).subscribe((res: any) => {
+        let data = {}
+        if (this.custSearchValue) {
+            this.custPage = 1;
+            data['page'] = this.custPage
+            data['keyword'] = this.custSearchValue
+        }
+        if (tableFilter) {
+            this.custPage = tableFilter?.pageIndex;
+            this.custLimit = tableFilter?.pageSize;
+            data['page'] = this.custPage
+            data['limit'] = this.custLimit
+        } else {
+            data['page'] = this.custPage
+            data['limit'] = this.custLimit
+        }
+        if (this.custDateValue?.length > 0) {
+            data['from_date'] = moment(this.custDateValue[0]).format("YYYY-MM-DD")
+            data['to_date'] = moment(this.custDateValue[1]).format("YYYY-MM-DD")
+        }
+        if (this.custFilterValue) {
+            data['status_id'] = this.custFilterValue
+        }
+
+        this.http.getDistributorCustomerList(this._currDistributorId,data).subscribe((res: any) => {
             if (res?.success) {
                 this.customerDataList = res?.data?.results
+                this.cust_total_count = res?.data?.total_count
                 this.cardLoader['customer'] = false
-
+            }else{
+                this.cardLoader['customer'] = false
             }
+            
+        },error=>{
+            this.cardLoader['customer'] = false
         })
     }
 
     getDistributorLoansList() {
-        this.cardLoader['loans'] = true 
+        this.cardLoader['loans'] = true
         let data = {}
         data['distributor_id'] = this._currDistributorId
         this.http.getDistributorLoansList(data).subscribe((res: any) => {
             if (res?.success) {
                 // console.log(res);
                 this.loanDataList = res?.data?.results
-                this.cardLoader['loans'] = false 
+                this.cardLoader['loans'] = false
             }
         })
     }

@@ -124,7 +124,7 @@ export class PickupComponent implements OnInit {
     if (this.searchValue) {
       this.page = 1;
       data['page'] = this.page
-      data['keyword'] = this.searchValue
+      data['search_param'] = this.searchValue
     }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
