@@ -307,12 +307,14 @@ export class ViewCustomerComponent implements OnInit {
         this.kycdetail = res?.data.customer_details?.kycdetail
         this.aadharNo = res?.data.customer_details?.kycdetail?.aadhar_no
         this.pan = res?.data.customer_details?.kycdetail?.pan
-        this.applicationStatusList = res?.data?.application_status;
-
-      //   for (let [key, value] of Object.entries(this.applicationStatusList)) {
-      //     console.log((startCasekey |), value);
-      // }
-
+        res?.data?.application_status;
+        let array = [];
+        for (let [key, value] of Object.entries(res?.data?.application_status)) {
+          console.log(key.replace(/_/g," "));
+          let temp = key.replace(/_/g," ")
+          array.push({name:temp,value:value})
+      }
+      this.applicationStatusList = array
         var mask = '';
         if(this.aadharNo ){
           for(let i=0;i<this.aadharNo.length - 4;i++){
