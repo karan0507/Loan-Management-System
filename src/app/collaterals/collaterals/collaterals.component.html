@@ -89,6 +89,7 @@
                         <!-- <th nzWidth="10rem"></th> -->
                         <th nzWidth="10rem">Serial Number</th>
                         <th nzWidth="10rem">Current Asset Value</th>
+                        <th nzWidth="10rem">Created At</th>
                         <th nzWidth="10rem">Collateral Status</th>
                         <th nzWidth="10rem">Vault</th>
                         <th nzWidth="10rem">Images</th>
@@ -113,21 +114,22 @@
                         <td nzWidth="10rem">
                             {{item?.estimated_fine_gold_in_grams?item?.estimated_fine_gold_in_grams:'-'}}</td>
                         <td nzWidth="10rem">
-                            ₹{{item?.loan_gold_rate?.loan_gold_rate?item?.loan_gold_rate?.loan_gold_rate:'-'}}</td>
+                            ₹{{item?.loan_gold_rate?.loan_gold_rate ? (item?.loan_gold_rate?.loan_gold_rate| number:'1.1-2'):'-'}}</td>
                         <td nzWidth="10rem">
-                            ₹{{item?.loan_gold_rate?.eligible_computed_value?item?.loan_gold_rate?.eligible_computed_value:'-'}}
+                            ₹{{item?.loan_gold_rate?.eligible_computed_value ? (item?.loan_gold_rate?.eligible_computed_value | number:'1.1-2') :'-'}}
                         </td>
                         <!-- <td nzWidth="10rem"></td>  -->
                         <td nzWidth="10rem">
-                            ₹{{item?.current_gold_rate?.loan_gold_rate?item?.current_gold_rate?.loan_gold_rate:'-'}}
+                            ₹{{item?.current_gold_rate?.loan_gold_rate ? (item?.current_gold_rate?.loan_gold_rate | number:'1.1-2') :'-'}}
                         </td>
                         <td nzWidth="10rem">
-                            ₹{{item?.current_gold_rate?.eligible_computed_value?item?.current_gold_rate?.eligible_computed_value:'-'}}
+                            ₹{{item?.current_gold_rate?.eligible_computed_value ? (item?.current_gold_rate?.eligible_computed_value | number:'1.1-2') : '-'}}
                         </td>
                         <!-- <td nzWidth="10rem"></td> -->
-                        <td nzWidth="10rem">{{item?.serial_number ? item?.serial_number : '-'}}</td>
+                        <td nzWidth="10rem">{{item?.serial_number ? (item?.serial_number | number:'1.1-2') : '-'}}</td>
 
-                        <td nzWidth="10rem">₹ {{item?.asset_value ? item?.asset_value : '-'}}</td>
+                        <td nzWidth="10rem">₹ {{item?.asset_value ? (item?.asset_value | number:'1.1-2') : '-'}}</td>
+                        <td nzWidth="10rem">{{item?.created_at ? (item?.created_at | date:'medium') : '-'}}</td>
                         <td nzWidth="10rem">{{item?.collateral_status ? item?.collateral_status : '-'}}</td>
                         <td nzWidth="10rem">{{item?.vault ? item?.vault : '-'}}</td>
 

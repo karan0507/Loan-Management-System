@@ -16,7 +16,8 @@ export class ViewCustomerComponent implements OnInit {
   api_call_loader = {
     'collateraltlistLoader': false,
     'loan_list': false,
-    'dist_list': false
+    'dist_list': false,
+    'card1':false
   }
   statusList: any = [];
   distributorList : any = []
@@ -342,6 +343,7 @@ export class ViewCustomerComponent implements OnInit {
 
   //customer details
   getCustomerDetails(_currCustomerId:any){
+    this.api_call_loader['card1'] = true
     this.http.getCustomerAdminDetails(_currCustomerId).subscribe((res:any) => {
       // console.log(res); 
       if(res?.success){
@@ -370,11 +372,11 @@ export class ViewCustomerComponent implements OnInit {
         // this.distributers = res?.data?.matrics?.distributors
         this.dashboardCardData = this.dashboardCardData.map(item => {
           if(item.name == "Total Active Loans"){
-           return{...item, value : this.total_eligible.total_active_loan}
+           return{...item, value : this.total_eligible.total_active_loan ? this.total_eligible.total_active_loan: 0}
           }else if(item.name == "Total Collaterals"){
-           return {...item, value : this.total_eligible.total_collateral_loan}
+           return {...item, value : this.total_eligible.total_collateral_loan ? this.total_eligible.total_collateral_loan : 0}
           }else if(item.name == "Total Distributors"){
-           return {...item, value : this.total_eligible.distributors}
+           return {...item, value : this.total_eligible.distributors ? this.total_eligible.distributors: 0}
           }
           // this.dashboardCardData = this.dashboardCardData.map(item => {
           //   if(item.name == "Total Active Loans"){
@@ -387,8 +389,10 @@ export class ViewCustomerComponent implements OnInit {
         })  
         this.customersChartData = [this.total_eligible.total_disbused_loan, this.total_eligible.total_interest_loan , 
         this.total_eligible.total_delayed , this.total_eligible.total_fees_loan ];
+        this.api_call_loader['card1'] = false
 
       } else {
+        this.api_call_loader['card1'] = false
         this.message.error(res?.message)
       }
 

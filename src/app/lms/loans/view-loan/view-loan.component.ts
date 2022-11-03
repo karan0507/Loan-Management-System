@@ -119,7 +119,7 @@ export class ViewLoanComponent implements OnInit {
     this.http.getLMSLoanMetrics(this.loanId).subscribe(res => {
       if (res?.success) {
         this.cardLoader['dashboard'] = false
-        this.loanDetails = res?.data;
+        this.loanDetails = res?.data?.metrics_data;
       } else {
         this.message.error(res?.message);
       }

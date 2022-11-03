@@ -50,6 +50,7 @@ registerLocaleData(en);
         NgxPermissionsModule.forRoot(),
         AgmCoreModule.forRoot({
             apiKey: 'AIzaSyCHCoRrdAnmVi5P4qgbCxhgdQOEovSmrxo',
+            libraries: ['places']
         }),
         CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory })
     ],

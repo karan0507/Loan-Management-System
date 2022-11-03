@@ -34,9 +34,10 @@
         </div>
     </div>
     <div class="totalCount">
+        <!-- (nzCurrentPageDataChange)="onCurrentPageDataChange($event)" -->
         <nz-table #rowSelectionTable [nzData]="collateralCheckinList" [nzTotal]="total_count"
             [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
-            (nzCurrentPageDataChange)="onCurrentPageDataChange($event)" [nzShowTotal]="botTotalCount"
+             [nzShowTotal]="botTotalCount"
             (nzQueryParams)="collateralCheckinList[0] ? getCheckingList($event) : null"
             [nzLoading]="api_call_loader['listLoader']" [nzScroll]="{ x: '1500px', y: '60vh' }">
             <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
@@ -77,10 +78,7 @@
                                     [nzTrigger]="'click'" (click)="getSwitchValue(data)" [nzPlacement]="'bottomRight'"
                                     [nzDropdownMenu]="latestUploadDropDown">
                                     <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                                </a>
-                                <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                    <ul nz-menu>
-                                        <li nz-menu-item (click)="getCollateralDetails(data?.id);">
+                                </a>data.id
                                             <span class="m-l-5">Check Package</span>
                                         </li>
                                     </ul>
@@ -92,10 +90,13 @@
                         <div class="justify-content-center">
                             <nz-page-header class="site-page-header header_bg_dark" [nzTitle]="loanDetails">
                             </nz-page-header>
-                            <nz-card class="mb-md-0 border"
-                                [nzLoading]="_currentId == data.id ? api_calling_loader['accordian'] : null">
-                                <nz-table #rowSelectionTable [nzData]="checkinDataSet" [nzFrontPagination]="false"
-                                    [nzLoading]="_currentId == data.id ? api_call_loader['listLoader1'] : null">
+                            <!-- <nz-card class="mb-md-0 border"> -->
+                                <!-- [nzLoading]="_currentId == data.id ? api_calling_loader['accordian'] : null" -->
+                                
+                                <nz-table #rowSelectionTable [nzData]="checkinDataSet[data.id]" [nzFrontPagination]="false"
+                                [nzScroll]="{ x: '1500px', y: '60vh' }" 
+                                [nzLoading]="_currentId == data.id ? api_call_loader['listLoader1'] : null"
+                                >
                                     <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
                                     <thead>
                                         <tr>
@@ -108,13 +109,13 @@
                                             <th>Loan ID</th>
                                             <th>Images</th>
                                             <th>Invoice</th>
-                                            <th>Vault</th>
+                                            <th nzWidth="14rem">Vault</th>
                                             <th>Checked</th>
                                             <th nzRight>Action</th>
                                         </tr>
                                     </thead>
             <tbody>
-                <ng-container *ngFor="let item of checkinDataSet; index as j">
+                <ng-container *ngFor="let item of checkinDataSet[data.id]; index as j">
                     <tr>
                         <td>{{j+1}}</td>
                         <td> {{item?.collateral_unique_id ? item?.collateral_unique_id : '-'}} </td>
@@ -127,23 +128,26 @@
                         </td>
                         <td><a class=" text-decoration-underline text-dark"
                                 (click)="showModalInvoice(item?.id)">view</a></td>
-                        <td>
-                            <nz-select (nzFocus)="getVaultsList()" [(ngModel)]="value" name="value"
-                                nzPlaceHolder="Select Vault" nzAllowClear>
+                        <td nzWidth="14rem">
+                            <nz-select [(ngModel)]="item.collateral_placement?.vault?.id ? item.collateral_placement.vault.id : vaultValue" name="vaultValue"
+                            (nzFocus)="getVaultsList()"  nzPlaceHolder="Select Vault" nzAllowClear>
                                 <nz-option *ngFor="let item of vaultsList" [nzValue]="item?.id"
                                     [nzLabel]="item?.vault_code">
                                 </nz-option>
                             </nz-select>
                         </td>
                         <td>
-                            <label nz-checkbox></label>
+                            <label nz-checkbox [(ngModel)]="item?.collateral_placement?.is_active ? item?.collateral_placement?.is_active : isChecked"></label>
                         </td>
-                        <td nzRight>Update</td>
+                        <td nzRight *ngIf="!item?.collateral_placement"><button nz-button nzType="link" (click)="verifyLoanCollatralVault(item?.id,vaultValue, isChecked, 'add',data.id)">
+                            Add</button></td>
+                            <td nzRight *ngIf="item?.collateral_placement"><button  nz-button nzType="link" (click)="verifyLoanCollatralVault(item?.id, item?.collateral_placement?.vault?.id,item.collateral_placement.is_active,'edit',data.id)">
+                                Update</button></td>   
                     </tr>
                 </ng-container>
             </tbody>
         </nz-table>
-</nz-card>
+<!-- </nz-card> -->
 <ng-template #loanDetails>
     <div class="ml-md-2">
         <h6 class="mb-0 text-white">
@@ -181,7 +185,6 @@
             </ng-template>
             <nz-table #rowSelectionTable [nzData]="checkinDataSet" [nzFrontPagination]="false"
                 [nzLoading]="api_call_loader['listLoader1']">
-                <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
                 <thead>
                     <tr>
                         <th nzWidth="100px">Sr. no</th>
@@ -212,7 +215,7 @@
                             <td><a class=" text-decoration-underline text-dark"
                                     (click)="showModalInvoice(item?.id)">view</a></td>
                             <td>
-                                <nz-select (nzFocus)="getVaultsList()" [(ngModel)]="value" name="value"
+                                <nz-select  [(ngModel)]="status" (nzFocus)="getVaultsList()" name="value"
                                     nzPlaceHolder="Select Vault" nzAllowClear>
                                     <nz-option *ngFor="let item of vaultsList" [nzValue]="item?.id"
                                         [nzLabel]="item?.vault_code">

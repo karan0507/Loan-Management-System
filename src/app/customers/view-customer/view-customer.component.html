@@ -1,4 +1,4 @@
-<nz-card>
+<nz-card [nzLoading]="api_call_loader['card1']">
     <!-- {{AdminDetails | json}} -->
     <div class="d-flex justify-content-between flex-wrap align-items-center">
         <div class="d-flex">
@@ -76,7 +76,7 @@
                 <div class="row mb-3">
 
                     <div class="col-lg-6 col-12">
-                        <nz-card class="border">
+                        <nz-card class="border" [nzLoading]="api_call_loader['card1']">
                             <div class="d-flex">
                                 <div class="d-flex flex-nowrap justify-content-between">
                                     <i nz-icon nzType="user" nzTheme="outline" class="me-2 font-size-20"></i>
@@ -138,12 +138,12 @@
                                             <div class="text-center chart-container"
                                                 style="width: 250px; height: 250px; position: absolute;">
 
-                                                <div class="text-center title font-size-12">Total No. of Customers
+                                                <!-- <div class="text-center title font-size-12">Total No. of Customers
                                                 </div>
                                                 <br>
                                                 <b class="text-center title text-dark font-size-16 p-3">{{customerChartData?.total_employees
                                                     ? customerChartData?.total_employees : '23212'}}
-                                                    +</b>
+                                                    +</b> -->
                                                 <canvas ngChartjs [data]="customersChartData"
                                                     [labels]="customersChartLabels" [chartType]="customersChartType"
                                                     [colors]="customersChartColors" [options]="customersChartOptions"
@@ -160,21 +160,21 @@
                     <div class="col-lg-6 col-12">
                         <div class="row mb-3">
                             <div class="col-md-4 mb-3" *ngFor="let item of dashboardCardData; let i = index">
-                                <nz-card class="border h-100">
+                                <nz-card class="border h-100" [nzLoading]="api_call_loader['card1']">
 
                                     <div class="d-flex justify-content-between align-items-center ">
                                         <h6 class="font-size-14 mb-0">
-                                            {{item?.name ? item?.name:'-'}}</h6>
+                                            {{item?.name ? item?.name:'0'}}</h6>
                                         <!-- <i nz-icon class="align-self-center"
                                             nzType="info-circle" nzTheme="outline"></i> -->
                                     </div>
                                     <h3 class="font-weight-semibold font-size-30 mt-3">
-                                        <img [src]="item?.src" alt=""> {{item.value ? item.value:'-'}}
+                                        <img [src]="item?.src" alt=""> {{item.value ? item.value:'0'}}
                                     </h3>
                                 </nz-card>
                             </div>
                         </div>
-                        <nz-card class="border">
+                        <nz-card class="border" [nzLoading]="api_call_loader['card1']">
                             <div class="d-flex">
                                 <label class="text-muted font-size-20">
                                     Utilized/ Total Eligible</label> <i nz-icon class="align-self-center ml-3"
