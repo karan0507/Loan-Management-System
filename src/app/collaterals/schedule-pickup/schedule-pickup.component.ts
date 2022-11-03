@@ -1,4 +1,4 @@
-import { differenceInCalendarDays } from 'date-fns';
+import { differenceInCalendarDays, setHours } from 'date-fns';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Data, Router, ActivatedRoute } from '@angular/router';
@@ -20,6 +20,12 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   deliveryAgentList: any = []
   distributorFilter: any;
   valued:any
+  arr:any
+  finalstartDate:any
+  startTime:number[] = []
+  sInEndTime:any[]
+  selectedHours:any
+
   branchList: any = [];
   diburseList: any = []
   distributorList: any[] = [
@@ -45,10 +51,11 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   currPickupDetails: any;
   currDeliveryId: any;
   newFormat:any
+  // Starttime:any
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
-    differenceInCalendarDays(current, new Date()) < 0;
-
+  differenceInCalendarDays(current, new Date()) < 0;
+    
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
     private acRoute: ActivatedRoute) { }
   canDeactivate(): boolean {
@@ -70,8 +77,10 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
         this.getDeliveryDetails();
       }
     })
-  }
 
+    // this.disabledtime()
+  }
+  
 
   getDeliveryDetails() {
     if (this.isEdit) {
@@ -87,13 +96,12 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
       if (res?.success) {
         this.currPickupDetails = res?.data[0];
         // console.log(this.currPickupDetails);
-        
-        console.log(this.currPickupDetails, "This is current Pickup details");  
-        // console.log(this.scheduclePickUpForm.get('starttime'));
         console.log(this.currPickupDetails?.start_time, "api time");
-        this.valued == this.scheduclePickUpForm.get('starttime')
-        this.newFormat = moment(this.valued).format("YYYY-MM-DD h:mm:ss")
-        console.log(moment(this.valued).format("YYYY-MM-DD h:mm:ss"),"formatted");
+        this.valued = this.currPickupDetails?.start_time
+        let timeArr = this.valued.split(':');
+        this.newFormat = new Date().setHours(timeArr[0], timeArr[1],timeArr[2],0);
+        this.finalstartDate = new Date(this.newFormat);
+        // console.log(this.finalstartDate, "new");
         this.scheduclePickUpForm.get('branch').patchValue(this.currPickupDetails?.branch_name?.id)
         this.scheduclePickUpForm.get('pick_up_agent').patchValue(this.currPickupDetails?.delivery_agent?.id)
         this.scheduclePickUpForm.get('date').patchValue(this.currPickupDetails?.date)
@@ -102,6 +110,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
       }
     })
   }
+  
 
   getDisburseLoanList(tableFilter?) {
     if (this.scheduclePickUpForm.get('branch').value == '' || this.scheduclePickUpForm.get('branch').value == null) {
@@ -212,9 +221,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   }
 
 saveDetails() {
-    // console.log(this.scheduclePickUpForm.get('starttime').value, "form date format");
     
-
     this.isDirty = false;
     //find branch name from branch list in getbranches api
     let mybranchName = this.branchList.find(item => item.id == this.scheduclePickUpForm.value.branch)
@@ -246,4 +253,31 @@ saveDetails() {
 
    }
 
+
+
+
+  selectedTime (event = null) { 
+    // console.log(event,'this is event');
+    if(!event) return
+    // console.log(event,'this is event');
+    
+    this.selectedHours = new Date(event).getHours();
+    // console.log(selectedHours);
+    
+    for(let i = this.selectedHours; i <= 23; i++){
+      this.startTime.push(i);
+    }
+    // console.log(this.startTime,'start timmmm');
+
+    return  this.startTime;
+    
+  }
+
+  test(){
+   // console.log(this.startTime);
+
+    console.log(this.startTime);
+    
+     return this.startTime
+  }
 }
