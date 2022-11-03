@@ -660,7 +660,7 @@
                                         <td>{{(i+1)}}</td>
                                     </ng-template>
                                     <td nzWidth="5rem" *ngIf="custPage > 1">{{((custPage-1)*custLimit)+(i+1)}}</td>
-                                    <td> <a routerLink="/customer/view-customer" [queryParams]="{id:data.id}">
+                                    <td> <a routerLink="/customer/view-customer" [queryParams]="{id:data?.customer_details?.id}">
                                             {{ data?.customer_details?.first_name ? data?.customer_details?.first_name :
                                             '-'
                                             }} </a>
