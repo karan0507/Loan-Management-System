@@ -12,7 +12,7 @@ import { HttpService } from 'src/app/shared/services/http.service';
   styleUrls: ['./add-edit-distributor.component.css']
 })
 export class AddEditDistributorComponent implements OnInit, ComponentCanDeactivate {
-  debounce : any
+  debounce: any
   finalDocMaster: any = [];
   _currDocumentData: any
   isModalVisible: boolean = false;
@@ -38,6 +38,8 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
   switchValue: boolean = false;
   branchList: any = [];
   isAddNewBankAcc: boolean = false;
+  lat: any
+  lng: any
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
     private ac_route: ActivatedRoute) { }
 
@@ -67,7 +69,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
       city: [null, [Validators.required]],
       state: [null, [Validators.required]],
       tan_number: [null, [Validators.required]],
-      pincode: [null, [Validators.required]],
+      pincode: [null, [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
       mobile: [null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
       email: ['', [Validators.required, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")],],
       lat: [null, [Validators.required]],
@@ -75,7 +77,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
       license: [null, [Validators.required]],
       // license_copy: [null, [Validators.required]],
       branchId: [null, [Validators.required]],
-      lenders_assigned : [null,[Validators.required]],
+      lenders_assigned: [null, [Validators.required]],
       bankacc_array: this.fb.array([]),
       daily_credit_limit: [null, [Validators.required]],
       max_appr_limit: [null, [Validators.required]],
@@ -226,11 +228,11 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
         this.distributorForm.get('email').patchValue(this.currentDistributorDetials?.firm_contact_details?.email ? this.currentDistributorDetials?.firm_contact_details?.email : null)
         this.distributorForm.get('tan_number').patchValue(this.currentDistributorDetials?.tan_number ? this.currentDistributorDetials?.tan_number : null)
 
-        if(this.currentDistributorDetials?.bank_details){
+        if (this.currentDistributorDetials?.bank_details) {
           this.currentDistributorDetials?.bank_details.forEach(element => {
             this.addNewBankDetails(element)
-           });
-        }else{
+          });
+        } else {
           this.addNewBankDetails()
         }
         // Other Details 
@@ -310,13 +312,13 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     })
   }
 
-  getBankBranch(data){
-    
+  getBankBranch(data) {
+
     // clearTimeout(this.debounce);
     // this.debounce = setTimeout(() => {
     //       this.http.getBranchFromIFSC(data).subscribe((res:any)=>{
     //       });
     // }, 500);
-    
+
   }
 }

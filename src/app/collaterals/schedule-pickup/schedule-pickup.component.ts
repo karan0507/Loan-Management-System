@@ -1,3 +1,4 @@
+import { differenceInCalendarDays, setHours } from 'date-fns';
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Data, Router, ActivatedRoute } from '@angular/router';
@@ -18,6 +19,12 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   scheduleList: any[] = [];
   deliveryAgentList: any = []
   distributorFilter: any;
+  valued: any
+  arr: any
+  finalstartDate: any
+  startTime: number[] = []
+  sInEndTime: any[]
+  selectedHours: any
 
   branchList: any = [];
   diburseList: any = []
@@ -43,6 +50,12 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   isEdit: boolean = false;
   currPickupDetails: any;
   currDeliveryId: any;
+  newFormat: any
+  // Starttime:any
+  disabledDate = (current: Date): boolean =>
+    // Can not select days before today and today
+    differenceInCalendarDays(current, new Date()) < 0;
+
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
     private acRoute: ActivatedRoute) { }
   canDeactivate(): boolean {
@@ -64,29 +77,42 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
         this.getDeliveryDetails();
       }
     })
+
+    // this.disabledtime()
   }
+
 
   getDeliveryDetails() {
     if (this.isEdit) {
       this.getBranches();
       this.getDeliveryPartner();
-      this.getDisburseLoanList
+      this.getDisburseLoanList();
+
     }
     let data = {}
     data['delivery_type'] = "PICKUP";
     data['id'] = this.currDeliveryId;
     this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
       if (res?.success) {
+
         this.currPickupDetails = res?.data[0];
+        const time = new Date();
+        this.valued = this.currPickupDetails?.start_time
+        let timeArr = this.valued.split(':');
+        this.newFormat = new Date().setHours(timeArr[0], timeArr[1], timeArr[2], 0);
+        // this.finalstartDate = new Date(this.newFormat);
         this.scheduclePickUpForm.get('branch').patchValue(this.currPickupDetails?.branch_name?.id)
         this.scheduclePickUpForm.get('pick_up_agent').patchValue(this.currPickupDetails?.delivery_agent?.id)
-        this.scheduclePickUpForm.get('starttime').patchValue(this.currPickupDetails?.start_time)
-        this.scheduclePickUpForm.get('date').patchValue(this.currPickupDetails?.branch_name?.id)
-        
-        
+        this.scheduclePickUpForm.get('date').patchValue(this.currPickupDetails?.date)
+        this.scheduclePickUpForm.get('starttime').patchValue(this.newFormat)
+        let temp2 =  this.currPickupDetails?.end_time.split(':');
+        this.scheduclePickUpForm.get('endtime').patchValue(time.toLocaleString('en-GB'))
+
       }
+      // (moment(this.currPickupDetails?.end_time).format("hh:mm:ss")).toDate()
     })
   }
+
 
   getDisburseLoanList(tableFilter?) {
     if (this.scheduclePickUpForm.get('branch').value == '' || this.scheduclePickUpForm.get('branch').value == null) {
@@ -197,6 +223,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   }
 
   saveDetails() {
+
     this.isDirty = false;
     //find branch name from branch list in getbranches api
     let mybranchName = this.branchList.find(item => item.id == this.scheduclePickUpForm.value.branch)
@@ -228,4 +255,19 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
 
   }
 
+
+  test() {
+    console.log(new Date(this.scheduclePickUpForm.get('starttime').value));
+    let disabledTime
+    if (this.scheduclePickUpForm.get('starttime').value) {
+      disabledTime = differenceInCalendarDays(this.scheduclePickUpForm.get('starttime').value, new Date()) < 0;
+    }
+    console.log(disabledTime);
+
+    return disabledTime
+  }
+  disabledTime = (current: Date): boolean =>
+    // Can not select days before today and today
+    differenceInCalendarDays(new Date(this.scheduclePickUpForm.get('starttime').value), new Date()) > 0;
+ 
 }

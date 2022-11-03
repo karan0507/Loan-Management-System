@@ -26,7 +26,7 @@
                 <nz-form-label nzRequired class="text-left">Delivery Partner</nz-form-label>
                 <nz-form-control  nzErrorTip="Please select delivery dgent">
                     <!-- (nzOnSearch) -->
-                    <nz-select formControlName="pick_up_agent" (nzFocus)="getDeliveryPartner()" (click)="isDirty = true" nzPlaceHolder="Select Delivery Partner">
+                    <nz-select formControlName="pick_up_agent" nzAllowClear (nzFocus)="getDeliveryPartner()" (click)="isDirty = true" nzPlaceHolder="Select Delivery Partner">
                         <nz-option *ngFor="let item of deliveryAgentList" [nzValue]="item?.id" [nzLabel]="item?.first_name"></nz-option>
                         <!-- <nz-option nzValue="SP" nzLabel="raj"></nz-option> -->
                     </nz-select>
@@ -36,20 +36,27 @@
             <nz-form-item class="d-flex justify-content-start text-left flex-wrap col-lg-4">
                 <nz-form-label  class="col-md-5 text-left" nzRequired >Date</nz-form-label>
                 <nz-form-control  class="col-md-7" nzErrorTip="Please select date">
-                    <nz-date-picker formControlName="date" class="w-100"  (click)="isDirty = true"></nz-date-picker>
+                    <nz-date-picker [nzDisabledDate]="disabledDate"  formControlName="date" class="w-100"  (click)="isDirty = true"></nz-date-picker>
                 </nz-form-control>
             </nz-form-item>
 
             <nz-form-item class="d-flex justify-content-start text-left flex-wrap col-lg-4">
                 <nz-form-label class="col-md-5 text-left" nzRequired >Start Time</nz-form-label>
                 <nz-form-control  class="col-md-7" nzErrorTip="Please select start time">
-                    <nz-time-picker formControlName="starttime" class="w-100"  (click)="isDirty = true"></nz-time-picker>
+                    <nz-time-picker formControlName="starttime"  nzAllowClear class="w-100"  (click)="isDirty = true"></nz-time-picker>
                 </nz-form-control>
             </nz-form-item>
+
+
+
+
             <nz-form-item class="d-flex justify-content-start text-left flex-wrap col-lg-4">
                 <nz-form-label class="col-md-5 text-left" nzRequired >End Time</nz-form-label>
-                <nz-form-control  class="col-md-7" nzErrorTip="Please select end time">
-                    <nz-time-picker formControlName="endtime" class="w-100"></nz-time-picker>
+                <nz-form-control  class="col-md-7"   nzErrorTip="Please select end time">
+                    <nz-time-picker   formControlName="endtime"
+                    [nzDisabledHours]="disabledTime"
+                     nzAllowClear class="w-100">
+                    </nz-time-picker>
                 </nz-form-control>
             </nz-form-item>
 
@@ -128,7 +135,8 @@
 <div class="total-section text-center">
     <div class="d-flex justify-content-end m-3">
         <button nz-button class="text-black border-dark px-5" (click)="scheduclePickUpForm.reset()" nzType="default" nzGhost>Reset</button>
-        <button nz-button nzType="primary" [nzLoading]="api_call_loader['btnLoader']" [disabled]="scheduclePickUpForm.invalid || (diburseList?.length <= 0 || setOfCheckedId.size <= 0) ? true :false" class="ml-3  px-5 text-white border-0" (click)="saveDetails()">Save</button>
+        <button nz-button nzType="primary" [disabled]="scheduclePickUpForm.invalid || (diburseList?.length <= 0 || setOfCheckedId.size <= 0) ? true :false" [nzLoading]="api_call_loader['btnLoader']"  class="ml-3  px-5 text-white border-0" (click)="saveDetails()">Save</button>
+        <!-- [disabled]="scheduclePickUpForm.invalid || (diburseList?.length <= 0 || setOfCheckedId.size <= 0) ? true :false" -->
     </div>
 </div>
 

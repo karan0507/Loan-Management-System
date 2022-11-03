@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { Data, Router } from '@angular/router';
+import { ActivatedRoute, Data, Router } from '@angular/router';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import * as moment from 'moment';
 import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
+import { differenceInCalendarDays } from 'date-fns';
 
 @Component({
   selector: 'app-schedule-drop',
@@ -17,6 +18,12 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
   deliveryAgentList : any = []
   distributorFilter: any;
   isDirty =false;
+  currDropId:any
+  valued:any
+  newFormat:any
+  finalstartDate:any
+  isEdit: boolean = false;
+  currDropDetails: any;
   branchList: any = [];
   diburseList: any = []
   distributorList: any[] = [
@@ -35,7 +42,11 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
   indeterminate: boolean = false;
   listOfCurrentPageData: readonly Data[] = [];
   setOfCheckedId = new Set<number>();
-  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router:Router) { }
+
+  disabledDate = (current: Date): boolean =>
+    // Can not select days before today and today
+    differenceInCalendarDays(current, new Date()) < 0;
+  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router:Router, private acRoute: ActivatedRoute) { }
 
   canDeactivate(): boolean{
     return !this.isDirty
@@ -45,13 +56,49 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
     this.scheduclePickUpForm = this.fb.group({
       branch: ['', [Validators.required]],
       pick_up_agent: [null, [Validators.required]],
-      date: [new Date(), [Validators.required]],
-      starttime: [new Date(), [Validators.required]],
-      endtime: [new Date(), [Validators.required]],
+      date: [null, [Validators.required]],
+      starttime: [null, [Validators.required]],
+      endtime: [null, [Validators.required]],
     })
 
+    this.acRoute.queryParams.subscribe((res: any) => {
+      if (res['id']) {
+        this.currDropId = res['id'];
+        this.isEdit = true;
+        this.getDropDetails();
+      }
+    })
+  }
+
+  getDropDetails(){
+    if (this.isEdit) {
+      this.getBranches();
+      this.getDeliveryPartner();
+      this.getDisburseLoanList();
+      
+    }
+    let data = {}
+    data['delivery_type'] = "DROP"
+    data['id'] = this.currDropId;
+    this.http.getDeliveryListPickDrop(data).subscribe((res:any)=>{
+      if (res?.success) {
+        this.currDropDetails = res?.data[0];
+        this.valued = this.currDropDetails?.start_time
+        let timeArr = this.valued.split(':');
+        this.newFormat = new Date().setHours(timeArr[0], timeArr[1],timeArr[2],0);
+        this.finalstartDate = new Date(this.newFormat);
+        console.log(this.finalstartDate, "new");
+        this.scheduclePickUpForm.get('branch').patchValue(this.currDropDetails?.branch_name?.id)
+        this.scheduclePickUpForm.get('pick_up_agent').patchValue(this.currDropDetails?.delivery_agent?.id)
+        this.scheduclePickUpForm.get('date').patchValue(this.currDropDetails?.date)
+        this.scheduclePickUpForm.get('starttime').patchValue(this.finalstartDate)
+
+        
+      }
+    })
 
   }
+
   getDisburseLoanList(tableFilter?) {
     if(this.scheduclePickUpForm.get('branch').value == '' ||  this.scheduclePickUpForm.get('branch').value == null){
       this.diburseList = []

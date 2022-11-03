@@ -14,15 +14,19 @@ import { th } from 'date-fns/locale';
     styleUrls: ['./view-distributor.component.css']
 })
 export class ViewDistributorComponent implements OnInit {
-    _currDocumentData : any;
-    isModalVisible : boolean = false;
-    modalAction : any;
+    _currDocumentData: any;
+    statusChangeType: any;
+    isModalVisible: boolean = false;
+    modalAction: any;
     currStatus: any;
     selectedIndex = 0;
     cardLoader = {
         'dashboard': false,
         'btnLoader': false,
-        'colList': false
+        'colList': false,
+        'authList': false,
+        'loans': false,
+        'customer': false
     }
     //Stacked Area Chart
     themeColors = this.colorConfig.get().colors;
@@ -96,24 +100,21 @@ export class ViewDistributorComponent implements OnInit {
     stackedAreaChartLegend = false;
     stackedAreaChartType = 'line';
     // Table Data
-    authorizedUserData: any = [
-        {
-            "name": "Romin Irani",
-            "uid": "C-00001",
-            "regd_on": "Mar 20, 2022 6:05 PM",
-            "autherization_status": "Authorized",
-            "status": "Pending",
-        },
-    ]
+
+    authSearch: any;
+    authPage: any;
+    authLimit: any;
+    auth_total_count: any
+    authorizedUserData: any = []
 
     subCardDatas: any = [
-        { name: 'Total Amount Outstanding', value: '0' },
-        { name: 'Total Principal Amount Paid', value: '0' },
-        { name: 'Total Amount Disbursed', value: '0' },
-        { name: 'Loan Requests', value: '0' },
-        { name: 'Verified Users', value: '0' },
-        { name: 'Total Users', value: '0' },
-        { name: 'Total Payout', value: '0' },
+        { name: 'Total Amount Outstanding', value: 0 },
+        { name: 'Total Principal Amount Paid', value: 0 },
+        { name: 'Total Amount Disbursed', value: 0 },
+        { name: 'Loan Requests', value: 0 },
+        { name: 'Verified Users', value: 0 },
+        { name: 'Total Users', value: 0 },
+        { name: 'Total Payout', value: 0 },
     ]
 
     //Documents Data:
@@ -158,27 +159,22 @@ export class ViewDistributorComponent implements OnInit {
         { id: 5, name: 'Loans' },
         { id: 6, name: 'Collaterals' },
         { id: 7, name: 'Bar Codes' },
-        { id: 8, name: 'Payout' }]
+        // { id: 8, name: 'Payout' }
+    ]
 
 
     dashboardCardData: any = [
-        { name: 'Total Active Customers', value: '0', src: '../../../assets/images/icons/Group 147218.svg' },
-        { name: 'Total Active Loans', value: '0', src: '../../../assets/images/icons/Group 147220.svg' },
-        { name: 'Loans Due - Next 30 Days', value: '0', src: '../../../assets/images/icons/Group 147222.svg' },
-        { name: 'Total Collateral Value (Eligible/Market)', value: '0', src: '../../../assets/images/icons/Group 147194.svg' },
-        { name: 'Total Loans Outstanding (Overdue)', value: '0', src: '../../../assets/images/icons/Group 147221.svg' },
-        { name: 'Payout Due', value: '0' }
+        { name: 'Total Active Customers', value: 0, src: '../../../assets/images/icons/Group 147218.svg' },
+        { name: 'Total Active Loans', value: 0, src: '../../../assets/images/icons/Group 147220.svg' },
+        { name: 'Loans Due - Next 30 Days', value: 0, src: '../../../assets/images/icons/Group 147222.svg' },
+        { name: 'Total Collateral Value (Eligible/Market)', value: 0, src: '../../../assets/images/icons/Group 147194.svg' },
+        { name: 'Total Loans Outstanding (Overdue)', value: 0, src: '../../../assets/images/icons/Group 147221.svg' },
+        { name: 'Payout Due', value: 0 }
     ]
     // console.log(res);
 
 
-    recenTransactionData: any = [
-        { date_time: '2022-06-03 11:00am', cust_name: 'Rohit Ghosh', payment_type: 'Cheque', amount: '₹ 22,820' },
-        { date_time: '2022-06-03 11:00am', cust_name: 'Rohit Ghosh', payment_type: 'Cheque', amount: '₹ 22,820' },
-        { date_time: '2022-06-03 11:00am', cust_name: 'Rohit Ghosh', payment_type: 'Cheque', amount: '₹ 22,820' },
-        { date_time: '2022-06-03 11:00am', cust_name: 'Rohit Ghosh', payment_type: 'Cheque', amount: '₹ 22,820' },
-        { date_time: '2022-06-03 11:00am', cust_name: 'Rohit Ghosh', payment_type: 'Cheque', amount: '₹ 22,820' }
-    ]
+    recenTransactionData: any = []
 
 
     distributorFirmDetails: any;
@@ -199,16 +195,14 @@ export class ViewDistributorComponent implements OnInit {
     // File Upload:
     fileList: NzUploadFile[] = [];
     currDistributorDetails: any;
-
+    _currAuthUserId: any;
 
     constructor(private colorConfig: ThemeConstantService, public http: HttpService, private ac_route: ActivatedRoute,
         private sanitize: DomSanitizer, public global: GlobalServicesService, private router: Router, public message: NzMessageService) { }
 
     ngOnInit(): void {
-        this.cardLoader['dashboard'] = true
-        setTimeout(() => {
-            this.cardLoader['dashboard'] = false
-        }, 400);
+        this.authPage = 1
+        this.authLimit = '30'
         this.ac_route.queryParams.subscribe((params: any) => {
             if (params['id']) {
                 this._currDistributorId = params['id'];
@@ -222,6 +216,7 @@ export class ViewDistributorComponent implements OnInit {
         });
         this.multipleApiCall()
         this.getDistributorDashboardDetails();
+
     }
 
     handleCancel() {
@@ -230,6 +225,7 @@ export class ViewDistributorComponent implements OnInit {
         this.isAgreementUpload = false;
         this.isAgreementView = false;
         this.isUpdateStatus = false;
+        this.currStatus = null
         this.remarks = null
         this._curragreementData = null;
     }
@@ -260,8 +256,11 @@ export class ViewDistributorComponent implements OnInit {
 
     updateDistributorStatus() {
         this.cardLoader['btnLoader'] = true;
-        let data = { 'status_id': this.currStatus }
-        data['remarks'] = this.remarks ? this.remarks : ''
+        console.log(this.currStatus, this.remarks, this._currDistributorId);
+
+        let data = new FormData();
+        data.append('status_id', this.currStatus)
+        data.append('remarks', this.remarks)
         this.http.activeInActiveDistributor(this._currDistributorId, data).subscribe((res: any) => {
             if (res?.success) {
                 this.message.success(res?.message);
@@ -282,11 +281,27 @@ export class ViewDistributorComponent implements OnInit {
             this.getDistributorLoansList()
             this.getDistributorCollateralsList()
             this.getDistributorBarcodesList()
+        } else if (this.selectedIndex == 1) {
+            this.getDistributorDashboardDetails();
+        } else if (this.selectedIndex == 2) {
+            this.getDistributorAuthorizedUsersList();
+        } else if (this.selectedIndex == 3) {
+            this.getDistributorCustomerList();
+        } else if (this.selectedIndex == 4) {
+            this.getDistributorLoansList();
+        } else if (this.selectedIndex == 5) {
+            this.getDistributorCollateralsList();
+        } else if (this.selectedIndex == 6) {
+            this.getDistributorDashboardDetails();
         }
+        // else if(this.selectedIndex == 6){
+        //     this.getDistributorDashboardDetails();
+        // }
     }
 
 
     getDistributorDashboardMetrics() {
+        this.cardLoader['dashboard'] = true
         this.http.getDistributorDashboardMetrics(this._currDistributorId).subscribe((res: any) => {
             if (res?.success) {
                 // { name: 'Total Active Customers', value: 921, src: '../../../assets/images/icons/Group 147218.svg' },
@@ -305,23 +320,29 @@ export class ViewDistributorComponent implements OnInit {
                 // { name: 'Verified Users', value: 921 }
                 // { name: 'Total Payout', value: 921 },
                 this.currDistributorDetails = res?.data?.distributor_firm_details
-
-                this.dashboardCardData[0].value = res?.data?.total_active_customers ? res?.data?.total_active_customers : '0';
-                this.dashboardCardData[1].value = res?.data?.total_active_loans ? res?.data?.total_active_loans : '0';
-                this.dashboardCardData[2].value = res?.data?.loans_due_next_30_days ? res?.data?.loans_due_next_30_days : '0';
-                this.dashboardCardData[3].value = res?.data?.total_collateral_value_all_loan ? res?.data?.total_collateral_value_all_loan : '0';
-                this.dashboardCardData[4].value = res?.data?.total_loans_outstanding ? res?.data?.total_loans_outstanding : '0';
-                this.dashboardCardData[5].value = res?.data?.total_payout_due ? res?.data?.total_payout_due : '0';
+                this.recenTransactionData = res?.data?.customer_recent_transactions
+                this.dashboardCardData[0].value = res?.data?.total_active_customers ? res?.data?.total_active_customers : 0;
+                this.dashboardCardData[1].value = res?.data?.total_active_loans ? res?.data?.total_active_loans : 0;
+                this.dashboardCardData[2].value = res?.data?.loans_due_next_30_days ? res?.data?.loans_due_next_30_days : 0;
+                this.dashboardCardData[3].value = res?.data?.total_collateral_value_all_loan ? res?.data?.total_collateral_value_all_loan : 0;
+                this.dashboardCardData[4].value = res?.data?.total_loans_outstanding ? res?.data?.total_loans_outstanding : 0;
+                this.dashboardCardData[5].value = res?.data?.total_payout_due ? res?.data?.total_payout_due : 0;
 
                 // Sub Card Data
-                this.subCardDatas[0].value = res?.data?.total_outstanding_amount_all_loan ? res?.data?.total_outstanding_amount_all_loan : '0'
-                this.subCardDatas[1].value = res?.data?.total_principal_amount_paid_all_loan ? res?.data?.total_principal_amount_paid_all_loan : '0'
-                this.subCardDatas[2].value = res?.data?.total_amount_disbursed_all_loan ? res?.data?.total_amount_disbursed_all_loan : '0'
-                this.subCardDatas[3].value = res?.data?.total_loan_requests ? res?.data?.total_loan_requests : '0'
-                this.subCardDatas[4].value = res?.data?.total_verified_customers ? res?.data?.total_verified_customers : '0';
-                this.subCardDatas[5].value = res?.data?.total_customers ? res?.data?.total_customers : '0';
-                this.subCardDatas[6].value = res?.data?.total_payout_amount ? res?.data?.total_payout_amount : '0'
+                this.subCardDatas[0].value = res?.data?.total_outstanding_amount_all_loan ? res?.data?.total_outstanding_amount_all_loan : 0
+                this.subCardDatas[1].value = res?.data?.total_principal_amount_paid_all_loan ? res?.data?.total_principal_amount_paid_all_loan : 0
+                this.subCardDatas[2].value = res?.data?.total_amount_disbursed_all_loan ? res?.data?.total_amount_disbursed_all_loan : 0
+                this.subCardDatas[3].value = res?.data?.total_loan_requests ? res?.data?.total_loan_requests : 0
+                this.subCardDatas[4].value = res?.data?.total_verified_customers ? res?.data?.total_verified_customers : 0;
+                this.subCardDatas[5].value = res?.data?.total_customers ? res?.data?.total_customers : 0;
+                this.subCardDatas[6].value = res?.data?.total_payout_amount ? res?.data?.total_payout_amount : 0
+                this.cardLoader['dashboard'] = false
+            } else {
+                this.cardLoader['dashboard'] = false
             }
+
+        }, error => {
+            this.cardLoader['dashboard'] = false
         })
     }
 
@@ -335,36 +356,67 @@ export class ViewDistributorComponent implements OnInit {
     }
 
 
-    getDistributorAuthorizedUsersList() {
-        this.http.getDistributorAuthorizedUsersList(this._currDistributorId).subscribe((res: any) => {
+    getDistributorAuthorizedUsersList(tableFilter?) {
+        let data = {};
+        this.cardLoader['authList'] = true
+        if (this.authSearch) {
+            this.authPage = 1;
+            data['page'] = this.authPage
+            data['keyword'] = this.authSearch
+        }
+        if (tableFilter) {
+            console.log(tableFilter);
+
+            this.authPage = tableFilter?.pageIndex;
+            this.authLimit = tableFilter?.pageSize;
+            data['page'] = this.authPage
+            data['limit'] = this.authLimit
+        } else {
+            data['page'] = this.authPage
+            data['limit'] = this.authLimit
+        }
+        this.authorizedUserData = []
+        this.http.getDistributorAuthorizedUsersList(this._currDistributorId, data).subscribe((res: any) => {
             if (res?.success) {
                 this.authorizedUserData = res?.data?.results
+                this.auth_total_count = res?.data?.total_count;
+                this.cardLoader['authList'] = false
 
+            } else {
+                this.cardLoader['authList'] = false
             }
+
+        }, error => {
+            this.cardLoader['authList'] = false
         })
     }
 
     getDistributorCustomerList() {
+        this.cardLoader['customer'] = true
         this.http.getDistributorCustomerList(this._currDistributorId).subscribe((res: any) => {
             if (res?.success) {
                 this.customerDataList = res?.data?.results
+                this.cardLoader['customer'] = false
+
             }
         })
     }
 
     getDistributorLoansList() {
+        this.cardLoader['loans'] = true 
         let data = {}
         data['distributor_id'] = this._currDistributorId
         this.http.getDistributorLoansList(data).subscribe((res: any) => {
             if (res?.success) {
                 // console.log(res);
                 this.loanDataList = res?.data?.results
-
+                this.cardLoader['loans'] = false 
             }
         })
     }
 
     getDistributorCollateralsList(tableFilter?) {
+        this.cardLoader['colList'] = true
         let data = {};
         if (this.collateralSearchValue) {
             this.colPage = 1;
@@ -380,11 +432,17 @@ export class ViewDistributorComponent implements OnInit {
             data['page'] = this.colPage
             data['limit'] = this.colLimit
         }
+        this.collateralDataList = []
         this.http.getDistributorCollateralsList(this._currDistributorId).subscribe((res: any) => {
             if (res?.success) {
                 this.collateralDataList = res?.data?.results
-
+                this.col_total_count = res?.data?.total_count;
+                this.cardLoader['colList'] = false
+            } else {
+                this.cardLoader['colList'] = false
             }
+        }, error => {
+            this.cardLoader['colList'] = false;
         })
     }
 

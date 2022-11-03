@@ -1,10 +1,12 @@
 <section>
-    <nz-radio-group class="mb-2" [(ngModel)]="status" (ngModelChange)="getDisbursment()">
+    <nz-radio-group class="mb-2" [(ngModel)]="status" (ngModelChange)="onTabChange($event)">
         <label nz-radio-button nzValue="0"><span>All</span></label>
         <label nz-radio-button nzValue="4"><span>Pending</span></label>
         <label nz-radio-button nzValue="1"><span>Approved</span></label>
         <label nz-radio-button nzValue="2"><span>Reject</span></label>
         <label nz-radio-button nzValue="29"><span>Failed</span></label>
+        <label nz-radio-button nzValue="25"><span>Disbursed</span></label>
+        <label nz-radio-button nzValue="6"><span>Closed</span></label>
     </nz-radio-group>
 
     
@@ -106,10 +108,11 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li *ngIf="status=='0' || status=='2'" nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, false)">
+                                       
+                                        <li *ngIf="status=='0' || status=='2'" nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, false);currLoanID = item?.loan_request?.pk ">
                                             <span class="m-l-5" >Approve</span>
                                         </li>
-                                        <li  *ngIf="status=='0' || status=='1'" nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, true)">
+                                        <li  *ngIf="status=='0' || status=='1'" nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, true); currLoanID = item?.loan_request?.pk">
                                             <span class="m-l-5">Reject</span>
                                         </li>
                                         <li *ngIf="status=='29'" nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, true)">
@@ -138,6 +141,12 @@
         <!-- loan amount form  -->
         <form nz-form [formGroup]="loanApporvalForm">
             <nz-form-item>
+                <nz-form-label [nzSpan]="9" class=" text-left">Eligible Loan Value</nz-form-label>
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
+                    <div>₹ {{eligibleLoanAmount}}</div>
+                </nz-form-control>
+            </nz-form-item>
+            <nz-form-item>
                 <nz-form-label [nzSpan]="9" class=" text-left">Requested Loan Amount</nz-form-label>
                 <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
                     <div>₹ {{requestedLoanAmount}}</div>
@@ -153,12 +162,7 @@
                     </ng-template>
                 </nz-form-control>
             </nz-form-item>
-            <nz-form-item>
-                <nz-form-label [nzSpan]="9" class=" text-left">Eligible Loan Value</nz-form-label>
-                <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
-                    <div>₹ {{eligibleLoanAmount}}</div>
-                </nz-form-control>
-            </nz-form-item>
+            
          
             <nz-form-item>
                 <nz-form-label [nzSpan]="9" class=" text-left">Remark</nz-form-label>

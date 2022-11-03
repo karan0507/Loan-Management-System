@@ -1,7 +1,7 @@
 <section>
     <nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="modalTitle" [nzWidth]="action == 'view' ? '1000px' : '600px'"
         (nzOnCancel)="handleCancel()" [nzFooter]="footerModal">
-        <section *ngIf="_currDocumentData?.require_front_back && action !== 'verify'">
+        <section *ngIf="_currDocumentData?.require_front_back && action !== 'verify'" class="mb-3">
             <nz-radio-group [(ngModel)]="currentDocumentType" nzButtonStyle="solid">
                 <label class="mb-3 mb-md-0" nz-radio [nzValue]="1">Front View</label>
                 <label class="mb-3 mx-3 mb-md-0" nz-radio [nzValue]="2">Back View</label>
@@ -12,7 +12,7 @@
             <div class="d-flex">
                 <h5 class="mr-3">Remarks:</h5><p>{{_currDocumentData?.remarks ? _currDocumentData?.remarks: 'Not added'}}</p>
             </div>
-            <div class="my-5" *ngIf="_currDocumentData?.require_front_back">
+            <div class="my-3" *ngIf="_currDocumentData?.require_front_back">
                 <!-- <h6> {{ _currDocumentData?.document_master_name }}</h6> -->
 
                 <div *ngIf="currentDocumentType == 1">
@@ -22,8 +22,8 @@
                     <embed [src]="src2" class="w-100 h-100">
                 </div>
             </div>
-            <div class="my-5" *ngIf="!(_currDocumentData?.require_front_back)">
-                <embed [src]="src1" class="w-100 h-100">
+            <div class="my-3" *ngIf="!(_currDocumentData?.require_front_back)">
+                <embed [src]="src1" class="w-100">
             </div>
             <div class="d-flex">
                 <p>{{_currDocumentData?.remarks}}</p>
