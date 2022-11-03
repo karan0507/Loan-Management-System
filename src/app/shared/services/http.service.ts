@@ -392,7 +392,7 @@ export class HttpService {
     return this.http.get(this.url + 'loan/fetch-loan-dashboard-packages-list/', { params: data })
   }
   public changeLoanStatus(id, statusId): Observable<any> {
-    return this.http.put(this.url + `loan/loan-admin-activate-deactivate/${id}?status_id=${statusId}`, {})
+    return this.http.put(this.url + `loan/change-loan-admin-status/${id}?status_id=${statusId}`, {})
   }
   public approveRejectLoan() {
     return this.http.get(this.url + '')
