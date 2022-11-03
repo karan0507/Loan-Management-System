@@ -884,8 +884,8 @@
 
             </section>
             <section *ngIf="selectedIndex == 0 || selectedIndex == 6">
-                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="barCodes">
-                    <ng-template #barCodes>
+                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="barCodestitle">
+                    <ng-template #barCodestitle>
                         <div class="d-flex justify-content-between px-3">
                             <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
                             <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
@@ -935,7 +935,7 @@
                                 <b>{{bar_total_count ? bar_total_count : 0}} Results Found </b>
                             </div>
                         </ng-template>
-                        <nz-table #basicTable[nzData]="barcodeList" [nzTotal]="bar_total_count"
+                        <nz-table #basicTable [nzData]="barcodeList" [nzTotal]="bar_total_count"
                             [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="barPage"
                             [nzPageSize]="barLimit" [nzShowTotal]="barTotal" [nzLoading]="cardLoader['barcode']"
                             [nzScroll]="{ x: '1500px', y: '50vh' }"
@@ -967,7 +967,7 @@
                     </div>
                 </nz-card>
             </section>
-            <section *ngIf="selectedIndex == 0 || selectedIndex == 7"></section>
+            <!-- <section *ngIf="selectedIndex == 0 || selectedIndex == 7"></section> -->
 
 
 
