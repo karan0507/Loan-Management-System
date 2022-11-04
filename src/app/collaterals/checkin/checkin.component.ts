@@ -340,25 +340,25 @@ export class CheckinComponent implements OnInit {
     formData.append("vault", placement);
     formData.append("is_active", check);
 
-    // if (type == 'add') {
-    //   this.http.addCollatralCheckIn(formData).subscribe((res: any) => {
-    //     if (res?.success) {
-    //       this.message.success(res?.message);
-    //       this.getCollateralDetails(parentId);
-    //     } else {
-    //       this.message.error(res?.message);
-    //     }
-    //   })
-    // } else {
-    //   this.http.editCollatralCheckIn(formData, parentId).subscribe((res: any) => {
-    //     if (res?.success) {
-    //       this.message.success(res?.message);
-    //       this.getCollateralDetails(parentId);
-    //     } else {
-    //       this.message.error(res?.message);
-    //     }
-    //   })
-    // }
+    if (type == 'add') {
+      this.http.addCollatralCheckIn(formData).subscribe((res: any) => {
+        if (res?.success) {
+          this.message.success(res?.message);
+          this.getCollateralDetails(parentId);
+        } else {
+          this.message.error(res?.message);
+        }
+      })
+    } else {
+      this.http.editCollatralCheckIn(formData, parentId).subscribe((res: any) => {
+        if (res?.success) {
+          this.message.success(res?.message);
+          this.getCollateralDetails(parentId);
+        } else {
+          this.message.error(res?.message);
+        }
+      })
+    }
 
   }
 

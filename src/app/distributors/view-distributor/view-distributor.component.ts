@@ -270,16 +270,21 @@ export class ViewDistributorComponent implements OnInit {
 
     updateDistributorStatus() {
         this.cardLoader['btnLoader'] = true;
-        console.log(this.currStatus, this.remarks, this._currDistributorId);
-
         let data = new FormData();
         data.append('status_id', this.currStatus)
-        data.append('remarks', this.remarks)
-        this.http.activeInActiveDistributor(this._currDistributorId, data).subscribe((res: any) => {
+        data.append('remarks', this.remarks);
+        let httpUrl
+        if(this.statusChangeType == 'firm'){
+            httpUrl = this.http.activeInActiveDistributor(this._currDistributorId, data)
+        }else{
+            httpUrl =  this.http.approveRejectAuthUser(this._currAuthUserId, data)
+        }
+        httpUrl.subscribe((res: any) => {
             if (res?.success) {
                 this.message.success(res?.message);
                 this.cardLoader['btnLoader'] = false;
                 this.handleCancel();
+                this.getDistributorAuthorizedUsersList()
             } else {
                 this.cardLoader['btnLoader'] = false;
                 this.message.error(res?.message)
@@ -353,6 +358,7 @@ export class ViewDistributorComponent implements OnInit {
                 this.subCardDatas[4].value = res?.data?.total_verified_customers ? res?.data?.total_verified_customers : 0;
                 this.subCardDatas[5].value = res?.data?.total_customers ? res?.data?.total_customers : 0;
                 this.subCardDatas[6].value = res?.data?.total_payout_amount ? res?.data?.total_payout_amount : 0
+              
                 this.cardLoader['dashboard'] = false
             } else {
                 this.cardLoader['dashboard'] = false
@@ -431,7 +437,7 @@ export class ViewDistributorComponent implements OnInit {
         if (this.custFilterValue) {
             data['status_id'] = this.custFilterValue
         }
-
+        this.customerDataList = []
         this.http.getDistributorCustomerList(this._currDistributorId,data).subscribe((res: any) => {
             if (res?.success) {
                 this.customerDataList = res?.data?.results
@@ -512,7 +518,7 @@ export class ViewDistributorComponent implements OnInit {
             data['status_id'] = this.collateralFilterValue
         }
         this.collateralDataList = []
-        this.http.getDistributorCollateralsList(this._currDistributorId).subscribe((res: any) => {
+        this.http.getDistributorCollateralsList(this._currDistributorId,data).subscribe((res: any) => {
             if (res?.success) {
                 this.collateralDataList = res?.data?.results
                 this.col_total_count = res?.data?.total_count;
@@ -550,7 +556,7 @@ export class ViewDistributorComponent implements OnInit {
             data['status_id'] = this.barcodeFilterValue
         }
         this.barcodeList = []
-        this.http.getDistributorBarcodesList(this._currDistributorId).subscribe((res: any) => {
+        this.http.getDistributorBarcodesList(this._currDistributorId,data).subscribe((res: any) => {
             if (res?.success) {
                 this.barcodeList = res?.data?.results
                 this.bar_total_count = res?.data?.total_count
@@ -562,6 +568,82 @@ export class ViewDistributorComponent implements OnInit {
             this.cardLoader['barcode'] = false
         })
     }
+
+
+
+    isVisibleImages = false;
+   // isVisibleInvoice = false;
+   // showModal(): void {
+   //   this.isVisible = true;
+   // }
+   imageArray = [];
+   blockImage: any;
+   expandedImage: string = "";
+   invoiceArray = [];
+   insideModal: any;
+   title: any;
+ 
+   showModalInvoice(invoices): void {
+     // this.isVisibleInvoice=true;
+     this.title = "Invoice";
+     this.insideModal = false;
+     this.isVisibleImages = true;
+     console.log(invoices);
+     this.fetchAdminCollateralInvoice(invoices);
+   }
+ 
+   showModalPhoto(photos): void {
+     this.title = "Images";
+     this.insideModal = true;
+     this.isVisibleImages = true;
+     console.log(photos);
+     this.fetchAdminCollateralPhotos(photos);// this.isVisible = true;
+ 
+   }
+   onChangeImage(s) {
+     this.expandedImage = s;
+     this.blockImage = "";
+   }
+   cancelModal() {
+     this.insideModal = null;
+     this.isVisibleImages = false;
+     this.imageArray = [];
+     this.blockImage = "";
+     this.expandedImage = "";
+     // this.isVisibleInvoice=false;
+     this.invoiceArray = [];
+     console.log("cancel");
+ 
+ 
+   }
+   // closeModalInvoice(data){
+   //   this.isVisibleInvoice=false;
+   //   this.invoiceArray=[];
+ 
+   // }
+ 
+   /// fetch admin photos
+   fetchAdminCollateralPhotos(photos) {
+       if (photos) {
+           this.imageArray = photos;
+           if (this.imageArray) {
+             this.blockImage = this.imageArray[0].collateral_photo_image;
+           }
+         
+       } 
+       console.log(photos);
+     
+   }
+   // fetch collateralInvoice
+   fetchAdminCollateralInvoice(id) {
+     
+       if (id) {
+           this.invoiceArray = id;
+         
+       } 
+       console.log(id);
+
+   }
 
 }
 

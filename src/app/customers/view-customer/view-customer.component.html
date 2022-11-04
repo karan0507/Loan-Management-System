@@ -18,7 +18,21 @@
                 class="ml-3 text-muted">{{AdminDetails?.customer_details?.email ?
                 AdminDetails?.customer_details?.email:'-' }}</label>
         </div>
-        <button nz-button nzType="default" (click)="isModalOpen= true; isUpdateStatus = true">Update Status</button>
+
+        <div class="d-flex align-items-center">
+            <h5 class="font-size-12 mr-3">Status:
+                <span class="font-weight-normal text-muted mr-2"> {{AdminDetails?.customer_details?.status ?
+                    AdminDetails?.customer_details?.status : '--'}}</span>
+                <span nz-icon *ngIf="AdminDetails?.customer_details?.status == 'Failed'" nzType="close-circle"
+                    class="align-self-center text-danger" nzTheme="outline"></span>
+                <span nz-icon *ngIf="AdminDetails?.customer_details?.status == 'Approved'" nzType="check-circle"
+                    class="align-self-center text-success" nzTheme="outline"></span>
+                <span nz-icon *ngIf="AdminDetails?.customer_details?.status == 'Pending'" nzType="exclamation-circle"
+                    class="align-self-center text-warning" nzTheme="outline"></span>
+
+            </h5>
+            <button nz-button nzType="default" (click)="isModalOpen= true; isUpdateStatus = true">Update Status</button>
+        </div>
     </div>
     <!-- <div class="row">
       
@@ -323,18 +337,21 @@
                     </ng-template>
                 </nz-page-header>
                 <nz-card class="card-bg-light">
-                    <nz-table #basicTable [nzData]="applicationStatusList" nzTotal="applicationStatusList?.length">
+                    <nz-table #basicTable nzFrontPagination="false" nzShowSizeChanger="false" [nzData]="applicationStatusList" nzTotal="applicationStatusList?.length">
                         <thead class="text-white">
-                            <tr >
-                                <th *ngFor="let data of applicationStatusList; index as i">{{data?.name | titlecase}}</th>
+                            <tr>
+                                <th *ngFor="let data of applicationStatusList; index as i">{{data?.name | titlecase}}
+                                </th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr >
-                                <td *ngFor="let data of applicationStatusList; index as i"> 
-                                    <i *ngIf="data?.value else danger" nz-icon nzType="check-circle" class="text-success" nzTheme="fill"></i>
-                                <ng-template #danger><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></ng-template>
-                                
+                            <tr>
+                                <td *ngFor="let data of applicationStatusList; index as i">
+                                    <i *ngIf="data?.value else danger" nz-icon nzType="check-circle"
+                                        class="text-success" nzTheme="fill"></i>
+                                    <ng-template #danger><i nz-icon nzType="close-circle" class="text-danger"
+                                            nzTheme="fill"></i></ng-template>
+
                                 </td>
                                 <!-- <td><i nz-icon nzType="check-circle" class="text-success" nzTheme="fill"></i></td>
                                 <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td>
@@ -391,9 +408,10 @@
                         </div>
                     </div>
                     <div class="totalCount">
-                        <nz-table #basicTable [nzData]="loanDataList"  [nzTotal]="loan_total_count " [nzFrontPagination]="false"
-                            [nzShowSizeChanger]="true" [nzPageIndex]="loanPage" [nzPageSize]="loanPageLimit"
-                            [nzShowTotal]="botTotalCount" [nzLoading]="api_call_loader['loanlistLoader']"
+                        <nz-table #basicTable [nzData]="loanDataList" [nzTotal]="loan_total_count "
+                            [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="loanPage"
+                            [nzPageSize]="loanPageLimit" [nzShowTotal]="botTotalCount"
+                            [nzLoading]="api_call_loader['loanlistLoader']"
                             (nzQueryParams)="loanDataList[0] ? getLoanByCustomer($event) : null"
                             [nzScroll]="{ x: '1500px', y: '50vh' }">
                             <thead>
@@ -417,9 +435,9 @@
                                     <td *ngIf="loanPage == 1">{{i+1}}</td>
                                     <td *ngIf="loanPage > 1">{{( (loanPage-1) * loanPageLimit) + (i+1)}}</td>
                                     <td>
-                                        <!-- <a routerLink="/lms/loans/view-loan" [queryParams]="{id:data.id}"></a> -->
+                                        <a routerLink="/lms/loans/view-loan" [queryParams]="{id:data.id}">
                                         {{data.loan_details.first_name ? data.loan_details.first_name : '-' }}
-                                        <!-- </a> -->
+                                        </a>
                                     </td>
                                     <td>{{ data.loan_details.loan_unique_id ? data.loan_details.loan_unique_id : '-' }}
                                     </td>
@@ -515,12 +533,28 @@
                             <thead>
                                 <tr>
                                     <th nzWidth="5rem">Sr no.</th>
-                                    <th>Name</th>
-                                    <th>UID</th>
-                                    <th>No. Pieces </th>
-                                    <th>Net weight</th>
-                                    <th>Serial number</th>
-                                    <th>Collateral Status</th>
+                                    <th nzWidth="10rem">Name</th>
+                                    <th nzWidth="10rem">UID</th>
+                                    <th nzWidth="10rem">No. Pieces </th>
+                                    <th nzWidth="10rem">Gross weight</th>
+                                    <th nzWidth="10rem">Net weight</th>
+                                    <th nzWidth="10rem">Purity(1%)</th>
+                                    <th nzWidth="7rem" >Pure Gold</th>
+                                    <th nzWidth="10rem">Gold rate on Date of Loan</th>
+                                    <th nzWidth="10rem" >Eligible Value on Date of Loan</th>
+                                    <th nzWidth="10rem" >Current Gold Rate</th>
+                                    <!-- <th nzWidth="10rem"></th> -->
+                                    <th nzWidth="10rem">Eligible Value Today</th>
+                                    <!-- <th>Net weight</th> -->
+                                    <th nzWidth="10rem">Current Asset Value</th>
+                              <th nzWidth="10rem">Created At</th>
+                        
+                              <th nzWidth="10rem">Vault</th>
+
+                                    <th nzWidth="10rem">Serial number</th>
+                                    <th nzWidth="10rem">Images</th>
+                                    <th nzWidth="10rem">Invoice</th>
+                                    <th nzWidth="10rem">Collateral Status</th>
                                     <!-- <th>Status</th> -->
                                     <!-- <th>Action</th> -->
                                 </tr>
@@ -530,13 +564,41 @@
                                     <td *ngIf="collateralPage == 1">{{i+1}}</td>
                                     <td *ngIf="collateralPage > 1">{{( (collateralPage-1) * collateralPageLimit) +
                                         (i+1)}}</td>
-                                    <td> {{ data?.customer ? data.customer : '-' }}</td>
-                                    <td>{{ data?.collateral_unique_id ? data?.collateral_unique_id : '-' }}</td>
-                                    <td>{{ data?.gold_number_of_pieces ? data?.gold_number_of_pieces: '-' }}</td>
-                                    <td>{{ data?.gold_estimated_net_weight_in_grams ?
+                                    <td nzWidth="10rem"> {{ data?.customer ? data.customer : '-' }}</td>
+                                    <td nzWidth="10rem">{{ data?.collateral_unique_id ? data?.collateral_unique_id : '-' }}</td>
+                                    <td nzWidth="10rem">{{ data?.gold_number_of_pieces ? data?.gold_number_of_pieces: '-' }}</td>
+                                    <td nzWidth="10rem">{{data?.gold_weight_in_grams?data?.gold_weight_in_grams:'-'}}</td>
+                                    <td nzWidth="10rem">{{ data?.gold_estimated_net_weight_in_grams ?
                                         data?.gold_estimated_net_weight_in_grams:'-' }}</td>
-                                    <td>{{ data?.serial_number ? data?.serial_number:'-' }}</td>
-                                    <td>{{data?.collateral_status ? data?.collateral_status:'-'}}</td>
+                                        <td nzWidth="7rem">{{data?.gold_purity_percentage?data?.gold_purity_percentage:'-'}}</td>
+                                        <td nzWidth="10rem">
+                                            {{data?.estimated_fine_gold_in_grams?data?.estimated_fine_gold_in_grams:'-'}}</td>
+                                        <td nzWidth="10rem">
+                                            ₹{{data?.loan_gold_rate?.loan_gold_rate ? (data?.loan_gold_rate?.loan_gold_rate|
+                                            number:'1.1-2'):'-'}}</td>
+                                        <td nzWidth="10rem">
+                                            ₹{{data?.loan_gold_rate?.eligible_computed_value ?
+                                            (data?.loan_gold_rate?.eligible_computed_value | number:'1.1-2') :'-'}}
+                                        </td>
+                                        <!-- <td nzWidth="10rem"></td>  -->
+                                        <td nzWidth="10rem">
+                                            ₹{{data?.current_gold_rate?.loan_gold_rate ? (data?.current_gold_rate?.loan_gold_rate |
+                                            number:'1.1-2') :'-'}}
+                                        </td>
+                                        <td nzWidth="10rem">
+                                            ₹{{data?.current_gold_rate?.eligible_computed_value ?
+                                            (data?.current_gold_rate?.eligible_computed_value | number:'1.1-2') : '-'}}
+                                        </td>
+                                        <td nzWidth="10rem">₹ {{data?.asset_value ? (data?.asset_value | number:'1.1-2') : '-'}}</td>
+                        <td nzWidth="10rem">{{data?.created_at ? (data?.created_at | date:'medium') : '-'}}</td>
+                        <!-- <td nzWidth="10rem">{{item?.collateral_status ? item?.collateral_status : '-'}}</td> -->
+                        <td nzWidth="10rem">{{data?.vault ? data?.vault : '-'}}</td>
+                                        <td nzWidth="10rem">{{ data?.serial_number ? data?.serial_number:'-' }}</td>
+                                    <td nzWidth="10rem"><a (click)="showModalPhoto(data?.id)"
+                                        class=" text-decoration-underline text-dark">View</a></td>
+                                    <td nzWidth="10rem"><a (click)="showModalInvoice(data?.id)"
+                                        class=" text-decoration-underline text-dark">View</a></td>
+                                    <td nzWidth="10rem">{{data?.collateral_status ? data?.collateral_status:'-'}}</td>
                                     <!-- <td>{{ data.status? data.status:'-' }}</td> -->
                                     <!-- <td>
                                         <div>
@@ -576,7 +638,7 @@
 
             </section>
             <!-- Distributors Section -->
-            <section *ngIf="tab?.name == 'Distributors' || tab?.name == 'Dashboard'">
+            <section *ngIf="tab?.name == 'Transaction' || tab?.name == 'Dashboard'">
                 <nz-page-header class="w-100 header_bg_dark" [nzTitle]="custDetails">
                     <ng-template #custDetails>
                         <div class="d-flex justify-content-between px-3">
@@ -647,9 +709,11 @@
                                     <td *ngIf="transactionPage == 1">{{i+1}}</td>
                                     <td *ngIf="transactionPage > 1">{{( (transactionPage-1) * transactionPageLimit) +
                                         (i+1)}}</td>
-                                    <td nzWidth="7rem">{{ data?.custName ? data?.custName : '-' }} <br>
+                                    <td nzWidth="7rem">
+                                        <a routerLink="/lms/transaction/view-transaction" [queryParams]="{id:data.id}">
+                                        {{ data?.custName ? data?.custName : '-' }} <br>
                                         Mob.no:{{data.customer_details.customer_mobile ?
-                                        data.customer_details.customer_mobile:'-'}}</td>
+                                        data.customer_details.customer_mobile:'-'}}</a></td>
                                     <td>{{ data?.txn_type ? data?.txn_type : '-' }}</td>
                                     <td>{{ data?.txn_name ? data?.txn_name : '-' }}</td>
                                     <td>{{ data?.mode_of_payment ? data?.mode_of_payment:'-'}}</td>
@@ -809,7 +873,7 @@
                     <embed [src]="singleFile" class="w-100 h-100">
                 </div>
                 <div class="d-flex">
-                    <p>{{remarks}}</p>
+                   <h5 class="mr-3">Remarks:</h5> <p>{{remarks}}</p>
                 </div>
             </section>
             <!-- <p>abcd ef gh i</p> -->
@@ -820,5 +884,67 @@
         </ng-template>
 
     </nz-modal>
+
+</section>
+
+<section>
+    <nz-modal [(nzVisible)]="isVisibleImages" [nzTitle]="title" [nzBodyStyle]="{height:'70vh', top: '10px'}"
+    [nzWidth]="insideModal ? 1200 : 600" [nzFooter]="modalFooter2" (nzOnCancel)="cancelModal()">
+    <ng-container *nzModalContent>
+
+        <div *ngIf="imageArray.length>0 && insideModal==true" class="h-100">
+            <img [src]="expandedImage.length>0 ? expandedImage : blockImage" class="w-100 h-75" alt="" srcset="">
+            <br>
+            <div class="row12">
+                <div class="column12" *ngFor="let item of imageArray">
+                    <img [src]="item" (click)="onChangeImage(item)">
+                </div>
+            </div>
+
+        </div>
+        <!-- <div class="popup" [ngStyle]="{'display': status==true ? 'block' : 'none' }">
+        <span (click)="status=false">&times;</span>
+        <img [src]="expandedImage.length>0?expandedImage : blockImage" alt="" srcset="">
+    </div> -->
+
+
+        <!-- <section > -->
+        <!-- <div *ngIf="invoiceArray.length==0"><h2 class="text-center text-muted">No data found</h2></div> -->
+        <div class="container overflow-scroll w-100 h-100" *ngIf="invoiceArray.length>0 && insideModal==false">
+            <div class="row gx-5 h-100">
+                <div class="col-md-6 col-sm-6" *ngFor="let item of invoiceArray">
+                    <div class="thumbnail img-responsive h-100">
+                        <embed [src]="sanitize.bypassSecurityTrustResourceUrl(item)" style=" border: 10px solid #fff;
+                    box-shadow: 0 5px 15px rgba(0,0,0,.1); margin-bottom: 5px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- <div class="wrapper" *ngIf="invoiceArray.length>0 && insideModal==false">
+            <div class="img-area">
+                <div class="single-img" *ngFor="let item of invoiceArray"><img [src]="item"></div>
+            </div> -->
+        <!-- (click)="onChangeImage(item) -->
+        <!-- <div class="popup" [ngStyle]="{'display': status==true ? 'block' : 'none' }">
+                <span (click)="status=false">&times;</span>
+                <img [src]="expandedImage" alt="" srcset="">
+            </div> -->
+        <!-- </div> -->
+        <!-- </section> -->
+
+    </ng-container>
+
+
+
+
+
+
+
+    <ng-template #modalFooter2>
+        <button nz-button nzType="default" (click)="cancelModal()">Cancel</button>
+        <!-- <button [disabled]="!changePasswordForm.valid" nz-button nzType="primary" (click)="onClickSubmit()" type="submit"  [nzLoading]="isOkLoading">Update</button> -->
+    </ng-template>
+</nz-modal>
 
 </section>

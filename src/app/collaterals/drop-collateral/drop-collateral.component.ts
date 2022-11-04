@@ -85,7 +85,7 @@ export class DropCollateralComponent implements OnInit {
       }
       if (this.searchValue) {
         data['page'] = 1
-        data['keyword'] = this.searchValue
+        data['search_param'] = this.searchValue
       }
       if (this.dateFilterValues) {
         data['from_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
@@ -100,11 +100,12 @@ export class DropCollateralComponent implements OnInit {
       if(this.status){
         data['status_id']=this.status;
       }
+      data['delivery_type'] = "DROP"
       this.api_call_loader['listLoader'] = true;
-      this.http.getCollateralsList(data).subscribe((res: any) => {
+      this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
         if (res?.success) {
-          this.total_count = res?.data.total_count;
-          this.collatralsList = res?.data.results;
+          this.total_count = res?.total_count;
+          this.collatralsList = res?.data;
           this.api_call_loader['listLoader'] = false
         } else {
           this.message.error(res?.message)
