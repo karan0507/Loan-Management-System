@@ -270,16 +270,21 @@ export class ViewDistributorComponent implements OnInit {
 
     updateDistributorStatus() {
         this.cardLoader['btnLoader'] = true;
-        console.log(this.currStatus, this.remarks, this._currDistributorId);
-
         let data = new FormData();
         data.append('status_id', this.currStatus)
-        data.append('remarks', this.remarks)
-        this.http.activeInActiveDistributor(this._currDistributorId, data).subscribe((res: any) => {
+        data.append('remarks', this.remarks);
+        let httpUrl
+        if(this.statusChangeType == 'firm'){
+            httpUrl = this.http.activeInActiveDistributor(this._currDistributorId, data)
+        }else{
+            httpUrl =  this.http.approveRejectAuthUser(this._currAuthUserId, data)
+        }
+        httpUrl.subscribe((res: any) => {
             if (res?.success) {
                 this.message.success(res?.message);
                 this.cardLoader['btnLoader'] = false;
                 this.handleCancel();
+                this.getDistributorAuthorizedUsersList()
             } else {
                 this.cardLoader['btnLoader'] = false;
                 this.message.error(res?.message)
@@ -431,7 +436,7 @@ export class ViewDistributorComponent implements OnInit {
         if (this.custFilterValue) {
             data['status_id'] = this.custFilterValue
         }
-
+        this.customerDataList = []
         this.http.getDistributorCustomerList(this._currDistributorId,data).subscribe((res: any) => {
             if (res?.success) {
                 this.customerDataList = res?.data?.results

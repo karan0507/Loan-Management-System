@@ -51,7 +51,7 @@
           </nz-select> -->
     </div>
 </nz-card>
-<nz-card>
+<nz-card [nzLoading]="cardLoader['dashboard']">
     <nz-tabset [nzTabBarExtraContent]="extraTemplate" [nzTabPosition]="'top'" [(nzSelectedIndex)]="selectedIndex"
         (nzSelectChange)="onTabChange($event)">
         <nz-tab class="text-gray" *ngFor="let tab of viewDistTabs" [nzTitle]="tab?.name" [nzForceRender]="'true'">
@@ -569,7 +569,7 @@
                                                         <span class="m-l-5">Edit</span>
                                                     </li>
                                                     <li nz-menu-item
-                                                        (click)="isModalOpen = true; isUpdateStatus = true; statusChangeType = 'authUser'">
+                                                        (click)="isModalOpen = true; isUpdateStatus = true; _currAuthUserId = data?.distributor_user?.user_id;statusChangeType = 'authUser'">
                                                         <span class="m-l-5">Update Status</span>
                                                     </li>
                                                     <!-- <li nz-menu-item (click)="isModalOpen = true; isAuthorizeUser = true">

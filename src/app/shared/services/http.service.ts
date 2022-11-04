@@ -143,7 +143,7 @@ export class HttpService {
   }
 
   public approveRejectAuthUser(id,data) {
-    return this.http.post(this.url + 'internal-admin/internal-admin-distributor-authorized-user-activate-deactivate/', + id, data)
+    return this.http.put(this.url + `internal-admin/internal-admin-distributor-authorized-user-activate-deactivate/${id}`, data)
   }
 
   public veryifyDistributorDocument(data) {
