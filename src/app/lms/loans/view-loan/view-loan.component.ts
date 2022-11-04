@@ -36,7 +36,7 @@ export class ViewLoanComponent implements OnInit {
   }];
 
   loanChartLabels: string[] = ['Total Outstanding', 'Total Loan Amt', 'Total Interest', 'Total Fees', 'Total Delayed','Other Changes'];
-  loanChartData: Array<Number> = [0,0,0,0,0,0];
+  loanChartData: any = [1,1,1,1,1,1,];
   loanChartColors: Array<any> = [{
     backgroundColor: [this.skyblue, this.purple, this.yellow, this.pink, this.red, this.gray],
     pointBackgroundColor: [this.skyblue, this.purple, this.yellow, this.pink, this.red, this.gray],
@@ -126,6 +126,8 @@ export class ViewLoanComponent implements OnInit {
         this.loanChartData[3]=this.loanDetails?.fees_amount;
         this.loanChartData[4]=this.loanDetails?.total_delayed_charges;
         this.loanChartData[5]=this.loanDetails?.total_other_charges;
+        console.log(this.loanChartData);
+        
       } else {
         this.message.error(res?.message);
       }
