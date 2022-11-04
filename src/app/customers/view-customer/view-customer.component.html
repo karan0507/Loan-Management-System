@@ -671,9 +671,11 @@
                                     <td *ngIf="transactionPage == 1">{{i+1}}</td>
                                     <td *ngIf="transactionPage > 1">{{( (transactionPage-1) * transactionPageLimit) +
                                         (i+1)}}</td>
-                                    <td nzWidth="7rem">{{ data?.custName ? data?.custName : '-' }} <br>
+                                    <td nzWidth="7rem">
+                                        <a routerLink="/lms/transaction/view-transaction" [queryParams]="{id:data.id}">
+                                        {{ data?.custName ? data?.custName : '-' }} <br>
                                         Mob.no:{{data.customer_details.customer_mobile ?
-                                        data.customer_details.customer_mobile:'-'}}</td>
+                                        data.customer_details.customer_mobile:'-'}}</a></td>
                                     <td>{{ data?.txn_type ? data?.txn_type : '-' }}</td>
                                     <td>{{ data?.txn_name ? data?.txn_name : '-' }}</td>
                                     <td>{{ data?.mode_of_payment ? data?.mode_of_payment:'-'}}</td>
@@ -849,7 +851,7 @@
 
 <section>
     <nz-modal [(nzVisible)]="isVisibleImages" [nzTitle]="title" [nzBodyStyle]="{height:'70vh', top: '10px'}"
-    [nzWidth]="insideModal ? 1200 : 600" [nzFooter]="modalFooter" (nzOnCancel)="closeModal()">
+    [nzWidth]="insideModal ? 1200 : 600" [nzFooter]="modalFooter2" (nzOnCancel)="cancelModal()">
     <ng-container *nzModalContent>
 
         <div *ngIf="imageArray.length>0 && insideModal==true" class="h-100">
@@ -870,7 +872,7 @@
 
         <!-- <section > -->
         <!-- <div *ngIf="invoiceArray.length==0"><h2 class="text-center text-muted">No data found</h2></div> -->
-        <div class="container overflow-scroll h-100" *ngIf="invoiceArray.length>0 && insideModal==false">
+        <div class="container w-100 h-100" *ngIf="invoiceArray.length>0 && insideModal==false">
             <div class="row gx-5 h-100">
                 <div class="col-md-6 col-sm-6" *ngFor="let item of invoiceArray">
                     <div class="thumbnail img-responsive h-100">
@@ -901,8 +903,8 @@
 
 
 
-    <ng-template #modalFooter>
-        <button nz-button nzType="default" (click)="closeModal()">Cancel</button>
+    <ng-template #modalFooter2>
+        <button nz-button nzType="default" (click)="cancelModal()">Cancel</button>
         <!-- <button [disabled]="!changePasswordForm.valid" nz-button nzType="primary" (click)="onClickSubmit()" type="submit"  [nzLoading]="isOkLoading">Update</button> -->
     </ng-template>
 </nz-modal>

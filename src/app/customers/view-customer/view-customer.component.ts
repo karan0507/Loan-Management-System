@@ -546,7 +546,7 @@ export class ViewCustomerComponent implements OnInit {
      this.expandedImage = s;
      this.blockImage = "";
    }
-   closeModal() {
+   cancelModal() {
      this.insideModal = null;
      this.isVisibleImages = false;
      this.imageArray = [];
@@ -554,6 +554,7 @@ export class ViewCustomerComponent implements OnInit {
      this.expandedImage = "";
      // this.isVisibleInvoice=false;
      this.invoiceArray = [];
+     console.log("cancel");
  
  
    }
