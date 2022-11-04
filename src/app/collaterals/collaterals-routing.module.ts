@@ -60,19 +60,19 @@ const routes: Routes = [
           },
         }
       },
-      {
-        path: 'vault-transfer',
-        component: VaultTransferComponent,
-        data: {
-          title: 'Vault Transfer',
-          parent: 'Collaterals',
-          custom_url: 'collaterals',
-          globalCommonData: {
-            hideBranchFilter: false,
-            hidGlobalButton: true,
-          },
-        }
-      },
+      // {
+      //   path: 'vault-transfer',
+      //   component: VaultTransferComponent,
+      //   data: {
+      //     title: 'Vault Transfer',
+      //     parent: 'Collaterals',
+      //     custom_url: 'collaterals',
+      //     globalCommonData: {
+      //       hideBranchFilter: false,
+      //       hidGlobalButton: true,
+      //     },
+      //   }
+      // },
       {
         path: 'drop',
         component: DropComponent,
