@@ -866,6 +866,8 @@
                                     <th>No. Pieces </th>
                                     <th>Net weight</th>
                                     <th>Serial number</th>
+                                    <th>images</th>
+                                    <th>invoice</th>
                                     <th>Collateral Status</th>
                                     <!-- <th>Status</th> -->
                                     <!-- <th>Action</th> -->
@@ -883,6 +885,10 @@
                                     <td>{{ data.gold_number_of_pieces ? data.gold_number_of_pieces : '-' }}</td>
                                     <td>{{ data.gold_weight_in_grams ? data.gold_weight_in_grams : '-' }}</td>
                                     <td>{{ data.serial_number ? data.serial_number : '-' }}</td>
+                                    <td nzWidth="10rem"><a (click)="showModalPhoto(data?.loan_collateral_photo)"
+                                        class=" text-decoration-underline text-dark">View</a></td>
+                                    <td nzWidth="10rem"><a (click)="showModalInvoice(data?.loan_collateral_invoice)"
+                                        class=" text-decoration-underline text-dark">View</a></td>
                                     <td>{{data?.loan_collateral_status ? data?.loan_collateral_status : '-'}}</td>
 
                                 </tr>
@@ -1092,3 +1098,69 @@
 <app-common-actions *ngIf="modalAction == 'view'" [isModalOpen]="isModalVisible" [action]="modalAction"
     [_currDocumentData]="_currDocumentData"
     (close)="modalAction = null;_currDocumentData = null; isModalVisible = false;"></app-common-actions>
+
+
+
+    <section>
+        <nz-modal [(nzVisible)]="isVisibleImages" [nzTitle]="title" [nzBodyStyle]="{height:'70vh', top: '10px'}"
+        [nzWidth]="insideModal ? 1200 : 600" [nzFooter]="modalFooter2" (nzOnCancel)="cancelModal()">
+        <ng-container *nzModalContent>
+    
+            <div *ngIf="imageArray.length>0 && insideModal==true" class="h-100">
+                <img [src]="expandedImage.length>0 ? expandedImage : blockImage" class="w-100 h-75" alt="" srcset="">
+                <br>
+                <div class="row12">
+                    <div class="column12" *ngFor="let item of imageArray">
+                        <img [src]="item?.collateral_photo_image" (click)="onChangeImage(item?.collateral_photo_image)">
+                    </div>
+                </div>
+    
+            </div>
+            <!-- <div class="popup" [ngStyle]="{'display': status==true ? 'block' : 'none' }">
+            <span (click)="status=false">&times;</span>
+            <img [src]="expandedImage.length>0?expandedImage : blockImage" alt="" srcset="">
+        </div> -->
+    
+    
+            <!-- <section > -->
+            <!-- <div *ngIf="invoiceArray.length==0"><h2 class="text-center text-muted">No data found</h2></div> -->
+            <div class="container overflow-scroll w-100 h-100" *ngIf="invoiceArray.length>0 && insideModal==false">
+                <div class="row gx-5 h-100">
+                    <div class="col-md-6 col-sm-6" *ngFor="let item of invoiceArray">
+                        <div class="thumbnail img-responsive h-100">
+                            <embed [src]="sanitize.bypassSecurityTrustResourceUrl(item?.collatreal_invoice_image)" style=" border: 10px solid #fff;
+                        box-shadow: 0 5px 15px rgba(0,0,0,.1); margin-bottom: 5px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- <div class="wrapper" *ngIf="invoiceArray.length>0 && insideModal==false">
+                <div class="img-area">
+                    <div class="single-img" *ngFor="let item of invoiceArray"><img [src]="item"></div>
+                </div> -->
+            <!-- (click)="onChangeImage(item) -->
+            <!-- <div class="popup" [ngStyle]="{'display': status==true ? 'block' : 'none' }">
+                    <span (click)="status=false">&times;</span>
+                    <img [src]="expandedImage" alt="" srcset="">
+                </div> -->
+            <!-- </div> -->
+            <!-- </section> -->
+    
+        </ng-container>
+    
+    
+    
+    
+    
+    
+    
+        <ng-template #modalFooter2>
+            <button nz-button nzType="default" (click)="cancelModal()">Cancel</button>
+            <!-- <button [disabled]="!changePasswordForm.valid" nz-button nzType="primary" (click)="onClickSubmit()" type="submit"  [nzLoading]="isOkLoading">Update</button> -->
+        </ng-template>
+    </nz-modal>
+    
+    </section>
+
+
