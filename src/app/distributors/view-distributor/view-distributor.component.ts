@@ -611,84 +611,57 @@ export class ViewDistributorComponent implements OnInit {
 
 
     isVisibleImages = false;
-    // isVisibleInvoice = false;
-    // showModal(): void {
-    //   this.isVisible = true;
-    // }
-    imageArray = [];
-    blockImage: any;
-    expandedImage: string = "";
-    invoiceArray = [];
-    insideModal: any;
-    title: any;
 
-    showModalInvoice(invoices): void {
-        // this.isVisibleInvoice=true;
-        this.title = "Invoice";
-        this.insideModal = false;
-        this.isVisibleImages = true;
-        console.log(invoices);
-        this.fetchAdminCollateralInvoice(invoices);
-    }
-
-    showModalPhoto(photos): void {
-        this.title = "Images";
-        this.insideModal = true;
-        this.isVisibleImages = true;
-        console.log(photos);
-        this.fetchAdminCollateralPhotos(photos);// this.isVisible = true;
-
-    }
-    onChangeImage(s) {
-        this.expandedImage = s;
-        this.blockImage = "";
-    }
-    cancelModal() {
-        this.insideModal = null;
-        this.isVisibleImages = false;
-        this.imageArray = [];
-        this.blockImage = "";
-        this.expandedImage = "";
-        // this.isVisibleInvoice=false;
-        this.invoiceArray = [];
-        console.log("cancel");
-
-
-    }
-    // closeModalInvoice(data){
-    //   this.isVisibleInvoice=false;
-    //   this.invoiceArray=[];
-
-    // }
-
-    /// fetch admin photos
-    fetchAdminCollateralPhotos(photos) {
-        if (photos) {
-            this.imageArray = photos;
-            if (this.imageArray) {
-                this.blockImage = this.imageArray[0].collateral_photo_image;
-            }
-
-        }
-        console.log(photos);
-
-    }
-    // fetch collateralInvoice
-    fetchAdminCollateralInvoice(id) {
-
-        if (id) {
-            this.invoiceArray = id;
-
-        }
-        console.log(id);
-
-    }
+   imageArray = [];
+   blockImage: any;
+   expandedImage: string = "";
+   invoiceArray = [];
+   insideModal: any;
+   title1: any;
+ 
+   showModalInvoice(invoices): void {
+     // this.isVisibleInvoice=true;
+     this.title1 = "Invoice";
+     this.insideModal = false;
+     this.isVisibleImages = true;
+     this.fetchAdminCollateralInvoice(invoices);
+   }
+ 
+   showModalPhoto(photos): void {
+     this.title1 = "Images";
+     this.insideModal = true;
+     this.isVisibleImages = true;
+     this.fetchAdminCollateralPhotos(photos);// this.isVisible = true;
+ 
+   }
+   onChangeImage(s) {
+     this.expandedImage = s;
+     this.blockImage = "";
+   }
+   cancelModal() {
+     this.insideModal = null;
+     this.isVisibleImages = false;
+     this.imageArray = [];
+     this.blockImage = "";
+     this.expandedImage = "";
+     // this.isVisibleInvoice=false;
+     this.invoiceArray = [];
+  
+   }
+  
+   fetchAdminCollateralPhotos(photos) {
+       if (photos) {
+           this.imageArray = photos;
+           if (this.imageArray) {
+             this.blockImage = this.imageArray[0].collateral_photo_image;
+           }
+       } 
+   }
+   fetchAdminCollateralInvoice(id) {
+       if (id) {
+           this.invoiceArray = id;
+         
+       } 
+   }
 
 }
-
-
-
-// Progreess
-// Paid amount * total_outstanfing_amount/100   (Big card)
-// payout_due * total_payout / 100 ()
-// total_payout_amount
