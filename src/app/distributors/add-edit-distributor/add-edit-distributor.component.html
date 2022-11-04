@@ -109,7 +109,8 @@
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Lenders
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please select your state">
-                            <nz-select  nzMode="multiple" [nzMaxTagCount]="1" (nzFocus)="getLenderList()" nzmul (change)="isDirty = true" formControlName="lenders_assigned"
+                            <nz-select nzMode="multiple" [nzMaxTagCount]="1" (nzFocus)="getLenderList()" nzmul
+                                (change)="isDirty = true" formControlName="lenders_assigned"
                                 nzPlaceHolder="Select Lender">
                                 <nz-option *ngFor="let item of lenderList" [nzValue]="item.id"
                                     [nzLabel]="item.display_name">
@@ -219,14 +220,15 @@
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your longitude">
                             <nz-input-group>
-                                <input type="text" #mapSearchField (change)="isDirty = true" nz-input formControlName="long"
-                                    placeholder="Enter longitude." />
+                                <input type="text" #mapSearchField (change)="isDirty = true" nz-input
+                                    formControlName="long" placeholder="Enter longitude." />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
                 </div>
                 <div class="col-md-12" style="height: 340px;">
-                    <agm-map #gm [latitude]="lat" [longitude]="lng" class="h-100" [zoom]="14" [backgroundColor]="'transparent'">
+                    <agm-map #gm [latitude]="lat" [longitude]="lng" class="h-100" [zoom]="14"
+                        [backgroundColor]="'transparent'">
                         <agm-marker [latitude]="lat" [longitude]="lng" [title]="'Agent'"> </agm-marker>
                     </agm-map>
                     <!-- <google-map>
@@ -265,8 +267,12 @@
                     </nz-form-item>
                 </div> -->
                 <div formArrayName="bankacc_array" *ngFor="let arrayItem of getBankList(distributorForm); let i=index">
-                    <h5 class="font-weight-bold mb-3">{{i == 0 ? 'Primary Bank Details' : 'Secondary Bank Details'}}
-                    </h5>
+                    <div class="d-flex justify-content-between mb-3">
+                        <h5 class="font-weight-bold mb-3">{{i == 0 ? 'Primary Bank Details' : 'Secondary Bank Details'}}
+                        </h5>
+                        <button *ngIf="getBankList(distributorForm).length >= 2" nz-tooltip="Remove Bank Details" nz-button nzType="link" nzSize="small" class="text-danger border"
+                            (click)="removeAddressAt(i)">Remove</button>
+                    </div>
                     <div class="row" [formGroupName]="i">
                         <div class="col-md-6">
                             <nz-form-item>
@@ -298,8 +304,9 @@
                                 </nz-form-label>
                                 <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your IFSC Code">
                                     <nz-input-group>
-                                        <input type="text" nz-input formControlName="ifsc_code" (keyup)="getBankBranch($event)"
-                                            placeholder="Enter IFSC Code" noSpecialCharacter />
+                                        <input type="text" nz-input formControlName="ifsc_code"
+                                            (keyup)="getBankBranch($event)" placeholder="Enter IFSC Code"
+                                            noSpecialCharacter />
                                     </nz-input-group>
                                 </nz-form-control>
                             </nz-form-item>
@@ -344,13 +351,15 @@
                                 </nz-form-control>
                             </nz-form-item>
                         </div> -->
+
+                    </div>
+                    <div class="row">
                         <div class="col-md-12" *ngIf="getBankList(distributorForm).length < 2">
                             <button nz-button (click)="addNewBankDetails()" class="text-primary font-weight-semibold"
                                 nzType="default" nzGhost>+ Add New Bank
                                 Acc</button>
                         </div>
                     </div>
-
                 </div>
 
 
@@ -571,7 +580,8 @@
         <div class="d-flex justify-content-end m-3">
             <button nz-button class="text-black border-dark px-5" nzType="default" nzGhost>Reset</button>
             <button nz-button nzType="primary" class="ml-3  px-5 text-white border-0" [nzLoading]="loadBtn"
-            [disabled]="distributorForm.invalid ? true : false" (click)="submitDistributorDetails($event)">Save</button>
+                [disabled]="distributorForm.invalid ? true : false"
+                (click)="submitDistributorDetails($event)">Save</button>
         </div>
     </div>
 </main>

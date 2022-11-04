@@ -21,7 +21,7 @@ export class ViewDistributorComponent implements OnInit {
     modalAction: any;
     currStatus: any;
     selectedIndex = 0;
-    parentMetricDetails:any
+    parentMetricDetails: any
     cardLoader = {
         'dashboard': false,
         'btnLoader': false,
@@ -29,7 +29,8 @@ export class ViewDistributorComponent implements OnInit {
         'authList': false,
         'loans': false,
         'customer': false,
-        'barcode':false
+        'barcode': false,
+        'lenders' : false
     }
     //Stacked Area Chart
     themeColors = this.colorConfig.get().colors;
@@ -136,16 +137,16 @@ export class ViewDistributorComponent implements OnInit {
     custFilterValue: any;
     custPage: any = 1
     custLimit: any = '30';
-    cust_total_count : any
+    cust_total_count: any
     customerDataList: any = []
 
     // Loan Data Vars
     loanSearchValue: any
     loanDateValue: any
     loanFilterValue: any
-    loanPage:any = 1;
-    loanLimit :any = '30'
-    loan_total_count:any
+    loanPage: any = 1;
+    loanLimit: any = '30'
+    loan_total_count: any
     loanDataList: any = []
 
 
@@ -166,6 +167,15 @@ export class ViewDistributorComponent implements OnInit {
     barcodeDateValue: any
     barcodeFilterValue: any
     barcodeList: any = []
+
+    lenderPage: any = 1;
+    lenderLimit: any = '30';
+    lender_total_count: any
+    lenderSearchValue: any
+    lenderDateValue: any
+    lenderFilterValue: any
+    lenderList: any = []
+
     viewDistTabs = [
         { id: 1, name: 'Dashboard' },
         { id: 2, name: 'Firm Details' },
@@ -174,6 +184,7 @@ export class ViewDistributorComponent implements OnInit {
         { id: 5, name: 'Loans' },
         { id: 6, name: 'Collaterals' },
         { id: 7, name: 'Bar Codes' },
+        { id: 8, name: 'Lenders' }
         // { id: 8, name: 'Payout' }
     ]
 
@@ -274,10 +285,10 @@ export class ViewDistributorComponent implements OnInit {
         data.append('status_id', this.currStatus)
         data.append('remarks', this.remarks);
         let httpUrl
-        if(this.statusChangeType == 'firm'){
+        if (this.statusChangeType == 'firm') {
             httpUrl = this.http.activeInActiveDistributor(this._currDistributorId, data)
-        }else{
-            httpUrl =  this.http.approveRejectAuthUser(this._currAuthUserId, data)
+        } else {
+            httpUrl = this.http.approveRejectAuthUser(this._currAuthUserId, data)
         }
         httpUrl.subscribe((res: any) => {
             if (res?.success) {
@@ -295,13 +306,14 @@ export class ViewDistributorComponent implements OnInit {
     multipleApiCall() {
         this.getDistributorDashboardMetrics()
         if (this.selectedIndex == 0) {
-            this.getDistributorDashboardMetrics();
+            // this.getDistributorDashboardMetrics();
             this.getDistributorDashboardDetails()
             this.getDistributorAuthorizedUsersList()
             this.getDistributorCustomerList()
             this.getDistributorLoansList()
             this.getDistributorCollateralsList()
             this.getDistributorBarcodesList()
+            this.getDistributorLendersList()
         } else if (this.selectedIndex == 1) {
             this.getDistributorDashboardDetails();
         } else if (this.selectedIndex == 2) {
@@ -314,6 +326,8 @@ export class ViewDistributorComponent implements OnInit {
             this.getDistributorCollateralsList();
         } else if (this.selectedIndex == 6) {
             this.getDistributorBarcodesList();
+        } else if (this.selectedIndex == 7) {
+            this.getDistributorLendersList();
         }
         // else if(this.selectedIndex == 6){
         //     this.getDistributorDashboardDetails();
@@ -325,21 +339,7 @@ export class ViewDistributorComponent implements OnInit {
         this.cardLoader['dashboard'] = true
         this.http.getDistributorDashboardMetrics(this._currDistributorId).subscribe((res: any) => {
             if (res?.success) {
-                // { name: 'Total Active Customers', value: 921, src: '../../../assets/images/icons/Group 147218.svg' },
-                // { name: 'Total Active Loans', value: 872, src: '../../../assets/images/icons/Group 147220.svg' },
-                // { name: 'Loans Due - Next 30 Days', value: 872, src: '../../../assets/images/icons/Group 147222.svg' },
-                // { name: 'Total Collateral Value (Eligible/Market)', value: 50000, src: '../../../assets/images/icons/Group 147194.svg' },
-                // { name: 'Total Loans Outstanding (Overdue)', value: 82000, src: '../../../assets/images/icons/Group 147221.svg' },
-                // { name: 'Payout Due', value: 40000 }
-
-
-                // { name: 'Total Amount Outstanding', value: 921 },
-                // { name: 'Total Principal Amount Paid', value: 921 },
-                // { name: 'Total Amount Disbursed', value: 921 },
-                // { name: 'Loan Requests', value: 921 },
-                // { name: 'Verified Users', value: 921 },
-                // { name: 'Verified Users', value: 921 }
-                // { name: 'Total Payout', value: 921 },
+             
                 this.parentMetricDetails = res?.data
                 this.currDistributorDetails = res?.data?.distributor_firm_details
                 this.recenTransactionData = res?.data?.customer_recent_transactions
@@ -358,7 +358,7 @@ export class ViewDistributorComponent implements OnInit {
                 this.subCardDatas[4].value = res?.data?.total_verified_customers ? res?.data?.total_verified_customers : 0;
                 this.subCardDatas[5].value = res?.data?.total_customers ? res?.data?.total_customers : 0;
                 this.subCardDatas[6].value = res?.data?.total_payout_amount ? res?.data?.total_payout_amount : 0
-              
+
                 this.cardLoader['dashboard'] = false
             } else {
                 this.cardLoader['dashboard'] = false
@@ -368,6 +368,7 @@ export class ViewDistributorComponent implements OnInit {
             this.cardLoader['dashboard'] = false
         })
     }
+
 
     getDistributorDashboardDetails() {
         this.http.getDistributorDashboardDetails(this._currDistributorId).subscribe((res: any) => {
@@ -438,19 +439,20 @@ export class ViewDistributorComponent implements OnInit {
             data['status_id'] = this.custFilterValue
         }
         this.customerDataList = []
-        this.http.getDistributorCustomerList(this._currDistributorId,data).subscribe((res: any) => {
+        this.http.getDistributorCustomerList(this._currDistributorId, data).subscribe((res: any) => {
             if (res?.success) {
                 this.customerDataList = res?.data?.results
                 this.cust_total_count = res?.data?.total_count
                 this.cardLoader['customer'] = false
-            }else{
+            } else {
                 this.cardLoader['customer'] = false
             }
-            
-        },error=>{
+
+        }, error => {
             this.cardLoader['customer'] = false
         })
     }
+
 
     getDistributorLoansList(tableFilter?) {
         this.cardLoader['loans'] = true;
@@ -485,10 +487,10 @@ export class ViewDistributorComponent implements OnInit {
                 this.loanDataList = res?.data?.results
                 this.loan_total_count = res?.data?.total_count
                 this.cardLoader['loans'] = false
-            }else{
+            } else {
                 this.cardLoader['loans'] = false
             }
-        },error=>{
+        }, error => {
             this.cardLoader['loans'] = false
         })
     }
@@ -518,7 +520,7 @@ export class ViewDistributorComponent implements OnInit {
             data['status_id'] = this.collateralFilterValue
         }
         this.collateralDataList = []
-        this.http.getDistributorCollateralsList(this._currDistributorId,data).subscribe((res: any) => {
+        this.http.getDistributorCollateralsList(this._currDistributorId, data).subscribe((res: any) => {
             if (res?.success) {
                 this.collateralDataList = res?.data?.results
                 this.col_total_count = res?.data?.total_count;
@@ -556,94 +558,131 @@ export class ViewDistributorComponent implements OnInit {
             data['status_id'] = this.barcodeFilterValue
         }
         this.barcodeList = []
-        this.http.getDistributorBarcodesList(this._currDistributorId,data).subscribe((res: any) => {
+        this.http.getDistributorBarcodesList(this._currDistributorId, data).subscribe((res: any) => {
             if (res?.success) {
                 this.barcodeList = res?.data?.results
                 this.bar_total_count = res?.data?.total_count
                 this.cardLoader['barcode'] = false
-            }else{
+            } else {
                 this.cardLoader['barcode'] = false
             }
-        },error=>{
+        }, error => {
             this.cardLoader['barcode'] = false
         })
     }
 
+    getDistributorLendersList(tableFilter?) {
+        this.cardLoader['lenders'] = true
+        let data = {};
+        if (this.lenderSearchValue) {
+            this.lenderPage = 1;
+            data['page'] = this.lenderPage
+            data['keyword'] = this.lenderSearchValue
+        }
+        if (tableFilter) {
+            this.lenderPage = tableFilter?.pageIndex;
+            this.lenderLimit = tableFilter?.pageSize;
+            data['page'] = this.lenderPage
+            data['limit'] = this.lenderLimit
+        } else {
+            data['page'] = this.lenderPage
+            data['limit'] = this.lenderLimit
+        }
+        // if (this.lenderDateValue?.length > 0) {
+        //     data['from_date'] = moment(this.lenderDateValue[0]).format("YYYY-MM-DD")
+        //     data['to_date'] = moment(this.lenderDateValue[1]).format("YYYY-MM-DD")
+        // }
+
+        data['distributor_id'] = this._currDistributorId
+
+        this.lenderList = []
+        this.http.getDistributorLenderList(data).subscribe((res: any) => {
+            if (res?.success) {
+                this.lenderList = res?.data?.results
+                this.lender_total_count = res?.data?.total_count
+                this.cardLoader['lenders'] = false
+            } else {
+                this.cardLoader['lenders'] = false
+            }
+        }, error => {
+            this.cardLoader['lenders'] = false
+        })
+    }
 
 
     isVisibleImages = false;
-   // isVisibleInvoice = false;
-   // showModal(): void {
-   //   this.isVisible = true;
-   // }
-   imageArray = [];
-   blockImage: any;
-   expandedImage: string = "";
-   invoiceArray = [];
-   insideModal: any;
-   title: any;
- 
-   showModalInvoice(invoices): void {
-     // this.isVisibleInvoice=true;
-     this.title = "Invoice";
-     this.insideModal = false;
-     this.isVisibleImages = true;
-     console.log(invoices);
-     this.fetchAdminCollateralInvoice(invoices);
-   }
- 
-   showModalPhoto(photos): void {
-     this.title = "Images";
-     this.insideModal = true;
-     this.isVisibleImages = true;
-     console.log(photos);
-     this.fetchAdminCollateralPhotos(photos);// this.isVisible = true;
- 
-   }
-   onChangeImage(s) {
-     this.expandedImage = s;
-     this.blockImage = "";
-   }
-   cancelModal() {
-     this.insideModal = null;
-     this.isVisibleImages = false;
-     this.imageArray = [];
-     this.blockImage = "";
-     this.expandedImage = "";
-     // this.isVisibleInvoice=false;
-     this.invoiceArray = [];
-     console.log("cancel");
- 
- 
-   }
-   // closeModalInvoice(data){
-   //   this.isVisibleInvoice=false;
-   //   this.invoiceArray=[];
- 
-   // }
- 
-   /// fetch admin photos
-   fetchAdminCollateralPhotos(photos) {
-       if (photos) {
-           this.imageArray = photos;
-           if (this.imageArray) {
-             this.blockImage = this.imageArray[0].collateral_photo_image;
-           }
-         
-       } 
-       console.log(photos);
-     
-   }
-   // fetch collateralInvoice
-   fetchAdminCollateralInvoice(id) {
-     
-       if (id) {
-           this.invoiceArray = id;
-         
-       } 
-       console.log(id);
+    // isVisibleInvoice = false;
+    // showModal(): void {
+    //   this.isVisible = true;
+    // }
+    imageArray = [];
+    blockImage: any;
+    expandedImage: string = "";
+    invoiceArray = [];
+    insideModal: any;
+    title: any;
 
-   }
+    showModalInvoice(invoices): void {
+        // this.isVisibleInvoice=true;
+        this.title = "Invoice";
+        this.insideModal = false;
+        this.isVisibleImages = true;
+        console.log(invoices);
+        this.fetchAdminCollateralInvoice(invoices);
+    }
+
+    showModalPhoto(photos): void {
+        this.title = "Images";
+        this.insideModal = true;
+        this.isVisibleImages = true;
+        console.log(photos);
+        this.fetchAdminCollateralPhotos(photos);// this.isVisible = true;
+
+    }
+    onChangeImage(s) {
+        this.expandedImage = s;
+        this.blockImage = "";
+    }
+    cancelModal() {
+        this.insideModal = null;
+        this.isVisibleImages = false;
+        this.imageArray = [];
+        this.blockImage = "";
+        this.expandedImage = "";
+        // this.isVisibleInvoice=false;
+        this.invoiceArray = [];
+        console.log("cancel");
+
+
+    }
+    // closeModalInvoice(data){
+    //   this.isVisibleInvoice=false;
+    //   this.invoiceArray=[];
+
+    // }
+
+    /// fetch admin photos
+    fetchAdminCollateralPhotos(photos) {
+        if (photos) {
+            this.imageArray = photos;
+            if (this.imageArray) {
+                this.blockImage = this.imageArray[0].collateral_photo_image;
+            }
+
+        }
+        console.log(photos);
+
+    }
+    // fetch collateralInvoice
+    fetchAdminCollateralInvoice(id) {
+
+        if (id) {
+            this.invoiceArray = id;
+
+        }
+        console.log(id);
+
+    }
 
 }
 
