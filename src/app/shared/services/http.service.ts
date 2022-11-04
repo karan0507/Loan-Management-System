@@ -180,13 +180,13 @@ export class HttpService {
   }
 
   // Distributor collateral list
-  public getDistributorCollateralsList(id) {
-    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-collaterals-list/' + id);
+  public getDistributorCollateralsList(id,data) {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-collaterals-list/' + id,{params:data});
   }
 
   // Distributor barcodes lost
-  public getDistributorBarcodesList(id) {
-    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-barcodes-list/' + id);
+  public getDistributorBarcodesList(id,data?) {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-barcodes-list/' + id,{params:data});
   }
 
 

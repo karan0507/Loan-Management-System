@@ -518,7 +518,7 @@ export class ViewDistributorComponent implements OnInit {
             data['status_id'] = this.collateralFilterValue
         }
         this.collateralDataList = []
-        this.http.getDistributorCollateralsList(this._currDistributorId).subscribe((res: any) => {
+        this.http.getDistributorCollateralsList(this._currDistributorId,data).subscribe((res: any) => {
             if (res?.success) {
                 this.collateralDataList = res?.data?.results
                 this.col_total_count = res?.data?.total_count;
@@ -556,7 +556,7 @@ export class ViewDistributorComponent implements OnInit {
             data['status_id'] = this.barcodeFilterValue
         }
         this.barcodeList = []
-        this.http.getDistributorBarcodesList(this._currDistributorId).subscribe((res: any) => {
+        this.http.getDistributorBarcodesList(this._currDistributorId,data).subscribe((res: any) => {
             if (res?.success) {
                 this.barcodeList = res?.data?.results
                 this.bar_total_count = res?.data?.total_count
