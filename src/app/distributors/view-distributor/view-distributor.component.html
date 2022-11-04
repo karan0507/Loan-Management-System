@@ -19,7 +19,7 @@
         </div>
     
        <div class="d-flex align-items-center">
-        <h5 class="font-size-12 mr-3">Status:
+        <h5 class="font-size-12 mr-3 align-self-center">Status:
            <span class="font-weight-normal text-muted mr-2"> {{parentMetricDetails?.stakeholder_status ? parentMetricDetails?.stakeholder_status : '--'}}</span>
             <span nz-icon *ngIf="parentMetricDetails?.stakeholder_status == 'Failed'"  nzType="close-circle" class="align-self-center text-danger" nzTheme="outline"></span>
             <span nz-icon *ngIf="parentMetricDetails?.stakeholder_status == 'Approved'" nzType="check-circle" class="align-self-center text-success" nzTheme="outline"></span>
@@ -99,10 +99,10 @@
                             <nz-divider></nz-divider>
                             <div class="d-flex flex-column justify-content-center mx-auto">
                                 <nz-progress nzStrokeLinecap="square"
-                                    [nzPercent]="subCardDatas[1].value ? (subCardDatas[0].value/subCardDatas[1].value)*100 : 0">
+                                    [nzPercent]="(((subCardDatas[0].value/(parentMetricDetails?.loan_amount + parentMetricDetails?.interest_amount))*100) | number:'1.1-2') ">
                                 </nz-progress>
-                                <h6>{{subCardDatas[1].value ? ((subCardDatas[0].value/subCardDatas[1].value)*100 |
-                                    number:'1.1-2'): 0}} %
+                                <h6>{{((subCardDatas[0].value/(parentMetricDetails?.loan_amount + parentMetricDetails?.interest_amount))*100 |
+                                    number:'1.1-2')}} %
                                 </h6>
                                 <label class="font-size-14 text-center">Total Principal Amount Paid</label>
                                 <h3 class="text-center">₹{{subCardDatas[1].value ? (subCardDatas[1].value |
@@ -149,6 +149,7 @@
                                         <th>Date & Time</th>
                                         <th>Customer Name</th>
                                         <th>Payment Type</th>
+                                        <th>Status</th>
                                         <th>Amount</th>
                                     </tr>
                                 </thead>
@@ -158,6 +159,7 @@
                                         <td>{{ data.created_at ? (data?.created_at | date:'medium') : '-'}}</td>
                                         <td>{{ data.customer_name ? data?.customer_name : '-' }}</td>
                                         <td>{{ data.payment_type ? data.payment_type : '-' }}</td>
+                                        <td>{{data?.transaction_status ? data?.transaction_status : '-'}}</td>
                                         <td>{{'₹' + (data.amount ? data.amount : '0') }}</td>
                                     </tr>
                                 </tbody>
@@ -763,6 +765,7 @@
                                     <th>UID</th>
                                     <th>#Collaterals </th>
                                     <th>Requested Amt</th>
+                                    <th>Maximum Loan Amt</th>
                                     <th>Disbursed Amt</th>
                                     <th>Outstanding Amt</th>
                                     <th>Loan Date</th>
@@ -785,6 +788,7 @@
                                     </td>
                                     <td>{{ data.number_of_collaterals ? data?.number_of_collaterals : '0' }}</td>
                                     <td>₹{{data?.loan_request_amount ? data?.loan_request_amount : '0'}}</td>
+                                    <td>₹{{data?.maximum_loan_amount ? data?.maximum_loan_amount : '0'}}</td>
                                     <td>₹{{ data.total_disbursed_amount ? data.total_disbursed_amount : '0' }}</td>
                                     <td>₹{{ data.outstanding_amount ? data.outstanding_amount : '0' }}</td>
                                     <td>{{ data.loan_disbursed_date ? (data?.loan_disbursed_date | date :'medium') : '-'
