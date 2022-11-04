@@ -96,7 +96,7 @@
                             <!-- (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.lenders_assigned; title = 'Lenders'" -->
                             <div [ngClass]="data?.lenders_assigned > 0 ? 'pointer' : ''"
                                 [style.pointer-events]="data?.lenders_assigned > 0 ? 'auto' : 'none'"
-                                routerLink="/distributors/view-distributor" [queryParams]="{id:data.id,tabSection:0}">
+                                routerLink="/distributors/view-distributor" [queryParams]="{id:data.id,tabSection:7}">
                                 {{data?.lenders_assigned > 0 ? data?. lenders_assigned : '-' }}
                             </div>
                         </td>
