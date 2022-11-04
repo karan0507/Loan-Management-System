@@ -154,7 +154,8 @@ export class ViewCustomerComponent implements OnInit {
     { id: 1, name: 'Dashboard' },
     { id: 2, name: 'Loans' },
     { id: 3, name: 'Collaterals' },
-    { id: 4, name: 'Distributors' }]
+    { id: 4, name: 'Transaction' },
+  ]
   
 
   paymentOpt: any = 'today'
@@ -511,5 +512,102 @@ export class ViewCustomerComponent implements OnInit {
       }
     })
   }
+
+
+   //modal
+   isVisibleImages = false;
+   // isVisibleInvoice = false;
+   // showModal(): void {
+   //   this.isVisible = true;
+   // }
+   imageArray = [];
+   blockImage: any;
+   expandedImage: string = "";
+   invoiceArray = [];
+   insideModal: any;
+   title: any;
+ 
+   showModalInvoice(id): void {
+     // this.isVisibleInvoice=true;
+     this.title = "Invoice";
+     this.insideModal = false;
+     this.isVisibleImages = true;
+     this.fetchAdminCollateralInvoice(id);
+   }
+ 
+   showModalPhoto(id): void {
+     this.title = "Images";
+     this.insideModal = true;
+     this.isVisibleImages = true;
+     this.fetchAdminCollateralPhotos(id);// this.isVisible = true;
+ 
+   }
+   onChangeImage(s) {
+     this.expandedImage = s;
+     this.blockImage = "";
+   }
+   cancelModal() {
+     this.insideModal = null;
+     this.isVisibleImages = false;
+     this.imageArray = [];
+     this.blockImage = "";
+     this.expandedImage = "";
+     // this.isVisibleInvoice=false;
+     this.invoiceArray = [];
+     console.log("cancel");
+ 
+ 
+   }
+   // closeModalInvoice(data){
+   //   this.isVisibleInvoice=false;
+   //   this.invoiceArray=[];
+ 
+   // }
+ 
+   /// fetch admin photos
+   fetchAdminCollateralPhotos(id) {
+     this.api_call_loader['button'] = true;
+     this.http.viewCollateralPhotos(id).subscribe((res: any) => {
+       if (res.success) {
+         if (res?.data) {
+           this.imageArray = res?.data;
+           if (this.imageArray) {
+             this.blockImage = this.imageArray[0];
+           }
+         }
+       } else {
+         this.imageArray = [
+           "../../../../assets/images/others/Rectangle 3590.svg",
+           "../../../../assets/images/others/Rectangle 3591.svg",
+           "../../../../assets/images/others/Rectangle 3592.svg",
+           "../../../../assets/images/others/Rectangle 3593.svg",
+           "../../../../assets/images/others/Rectangle 3594.svg",
+         ]
+         this.blockImage = this.imageArray[0];
+         this.message.error(res.message);
+         // this.isVisibleImages=false;
+       }
+       this.api_call_loader['button'] = false;
+     }
+     )
+   }
+   // fetch collateralInvoice
+   fetchAdminCollateralInvoice(id) {
+     this.http.viewCollateralInvoice(id).subscribe((res: any) => {
+       if (res?.success) {
+         if (res?.data) {
+           this.invoiceArray = res?.data;
+         }
+       } else {
+         this.invoiceArray = [
+           '../../../assets/images/others/Rectangle 3501.png',
+           '../../../assets/images/others/Rectangle 3502.png',
+ 
+         ]
+         this.message.error(res.message);
+       }
+     }
+     )
+   }
 
 }
