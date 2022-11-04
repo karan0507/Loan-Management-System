@@ -66,7 +66,8 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
     private acRoute: ActivatedRoute) { }
   canDeactivate(): boolean {
-    return !this.isDirty
+    return false;
+    // return !this.isDirty
   };
   ngOnInit(): void {
     this.pickupPage = 1
