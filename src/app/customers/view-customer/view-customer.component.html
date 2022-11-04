@@ -533,14 +533,28 @@
                             <thead>
                                 <tr>
                                     <th nzWidth="5rem">Sr no.</th>
-                                    <th>Name</th>
-                                    <th>UID</th>
-                                    <th>No. Pieces </th>
-                                    <th>Net weight</th>
-                                    <th>Serial number</th>
-                                    <th>Images</th>
-                                    <th>Invoice</th>
-                                    <th>Collateral Status</th>
+                                    <th nzWidth="10rem">Name</th>
+                                    <th nzWidth="10rem">UID</th>
+                                    <th nzWidth="10rem">No. Pieces </th>
+                                    <th nzWidth="10rem">Gross weight</th>
+                                    <th nzWidth="10rem">Net weight</th>
+                                    <th nzWidth="10rem">Purity(1%)</th>
+                                    <th nzWidth="7rem" >Pure Gold</th>
+                                    <th nzWidth="10rem">Gold rate on Date of Loan</th>
+                                    <th nzWidth="10rem" >Eligible Value on Date of Loan</th>
+                                    <th nzWidth="10rem" >Current Gold Rate</th>
+                                    <!-- <th nzWidth="10rem"></th> -->
+                                    <th nzWidth="10rem">Eligible Value Today</th>
+                                    <!-- <th>Net weight</th> -->
+                                    <th nzWidth="10rem">Current Asset Value</th>
+                              <th nzWidth="10rem">Created At</th>
+                        
+                              <th nzWidth="10rem">Vault</th>
+
+                                    <th nzWidth="10rem">Serial number</th>
+                                    <th nzWidth="10rem">Images</th>
+                                    <th nzWidth="10rem">Invoice</th>
+                                    <th nzWidth="10rem">Collateral Status</th>
                                     <!-- <th>Status</th> -->
                                     <!-- <th>Action</th> -->
                                 </tr>
@@ -550,17 +564,41 @@
                                     <td *ngIf="collateralPage == 1">{{i+1}}</td>
                                     <td *ngIf="collateralPage > 1">{{( (collateralPage-1) * collateralPageLimit) +
                                         (i+1)}}</td>
-                                    <td> {{ data?.customer ? data.customer : '-' }}</td>
-                                    <td>{{ data?.collateral_unique_id ? data?.collateral_unique_id : '-' }}</td>
-                                    <td>{{ data?.gold_number_of_pieces ? data?.gold_number_of_pieces: '-' }}</td>
-                                    <td>{{ data?.gold_estimated_net_weight_in_grams ?
+                                    <td nzWidth="10rem"> {{ data?.customer ? data.customer : '-' }}</td>
+                                    <td nzWidth="10rem">{{ data?.collateral_unique_id ? data?.collateral_unique_id : '-' }}</td>
+                                    <td nzWidth="10rem">{{ data?.gold_number_of_pieces ? data?.gold_number_of_pieces: '-' }}</td>
+                                    <td nzWidth="10rem">{{data?.gold_weight_in_grams?data?.gold_weight_in_grams:'-'}}</td>
+                                    <td nzWidth="10rem">{{ data?.gold_estimated_net_weight_in_grams ?
                                         data?.gold_estimated_net_weight_in_grams:'-' }}</td>
-                                    <td>{{ data?.serial_number ? data?.serial_number:'-' }}</td>
-                                    <td><a (click)="showModalPhoto(data?.id)"
+                                        <td nzWidth="7rem">{{data?.gold_purity_percentage?data?.gold_purity_percentage:'-'}}</td>
+                                        <td nzWidth="10rem">
+                                            {{data?.estimated_fine_gold_in_grams?data?.estimated_fine_gold_in_grams:'-'}}</td>
+                                        <td nzWidth="10rem">
+                                            ₹{{data?.loan_gold_rate?.loan_gold_rate ? (data?.loan_gold_rate?.loan_gold_rate|
+                                            number:'1.1-2'):'-'}}</td>
+                                        <td nzWidth="10rem">
+                                            ₹{{data?.loan_gold_rate?.eligible_computed_value ?
+                                            (data?.loan_gold_rate?.eligible_computed_value | number:'1.1-2') :'-'}}
+                                        </td>
+                                        <!-- <td nzWidth="10rem"></td>  -->
+                                        <td nzWidth="10rem">
+                                            ₹{{data?.current_gold_rate?.loan_gold_rate ? (data?.current_gold_rate?.loan_gold_rate |
+                                            number:'1.1-2') :'-'}}
+                                        </td>
+                                        <td nzWidth="10rem">
+                                            ₹{{data?.current_gold_rate?.eligible_computed_value ?
+                                            (data?.current_gold_rate?.eligible_computed_value | number:'1.1-2') : '-'}}
+                                        </td>
+                                        <td nzWidth="10rem">₹ {{data?.asset_value ? (data?.asset_value | number:'1.1-2') : '-'}}</td>
+                        <td nzWidth="10rem">{{data?.created_at ? (data?.created_at | date:'medium') : '-'}}</td>
+                        <!-- <td nzWidth="10rem">{{item?.collateral_status ? item?.collateral_status : '-'}}</td> -->
+                        <td nzWidth="10rem">{{data?.vault ? data?.vault : '-'}}</td>
+                                        <td nzWidth="10rem">{{ data?.serial_number ? data?.serial_number:'-' }}</td>
+                                    <td nzWidth="10rem"><a (click)="showModalPhoto(data?.id)"
                                         class=" text-decoration-underline text-dark">View</a></td>
-                                    <td><a (click)="showModalInvoice(data?.id)"
+                                    <td nzWidth="10rem"><a (click)="showModalInvoice(data?.id)"
                                         class=" text-decoration-underline text-dark">View</a></td>
-                                    <td>{{data?.collateral_status ? data?.collateral_status:'-'}}</td>
+                                    <td nzWidth="10rem">{{data?.collateral_status ? data?.collateral_status:'-'}}</td>
                                     <!-- <td>{{ data.status? data.status:'-' }}</td> -->
                                     <!-- <td>
                                         <div>
@@ -872,7 +910,7 @@
 
         <!-- <section > -->
         <!-- <div *ngIf="invoiceArray.length==0"><h2 class="text-center text-muted">No data found</h2></div> -->
-        <div class="container w-100 h-100" *ngIf="invoiceArray.length>0 && insideModal==false">
+        <div class="container overflow-scroll w-100 h-100" *ngIf="invoiceArray.length>0 && insideModal==false">
             <div class="row gx-5 h-100">
                 <div class="col-md-6 col-sm-6" *ngFor="let item of invoiceArray">
                     <div class="thumbnail img-responsive h-100">
