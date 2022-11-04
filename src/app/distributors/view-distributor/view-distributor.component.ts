@@ -581,11 +581,11 @@ export class ViewDistributorComponent implements OnInit {
    expandedImage: string = "";
    invoiceArray = [];
    insideModal: any;
-   title: any;
+   title1: any;
  
    showModalInvoice(invoices): void {
      // this.isVisibleInvoice=true;
-     this.title = "Invoice";
+     this.title1 = "Invoice";
      this.insideModal = false;
      this.isVisibleImages = true;
     //  console.log(invoices);
@@ -593,7 +593,7 @@ export class ViewDistributorComponent implements OnInit {
    }
  
    showModalPhoto(photos): void {
-     this.title = "Images";
+     this.title1 = "Images";
      this.insideModal = true;
      this.isVisibleImages = true;
     //  console.log(photos);
