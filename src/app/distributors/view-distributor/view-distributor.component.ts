@@ -588,7 +588,7 @@ export class ViewDistributorComponent implements OnInit {
      this.title = "Invoice";
      this.insideModal = false;
      this.isVisibleImages = true;
-     console.log(invoices);
+    //  console.log(invoices);
      this.fetchAdminCollateralInvoice(invoices);
    }
  
@@ -596,7 +596,7 @@ export class ViewDistributorComponent implements OnInit {
      this.title = "Images";
      this.insideModal = true;
      this.isVisibleImages = true;
-     console.log(photos);
+    //  console.log(photos);
      this.fetchAdminCollateralPhotos(photos);// this.isVisible = true;
  
    }
@@ -612,7 +612,7 @@ export class ViewDistributorComponent implements OnInit {
      this.expandedImage = "";
      // this.isVisibleInvoice=false;
      this.invoiceArray = [];
-     console.log("cancel");
+    //  console.log("cancel");
  
  
    }
@@ -636,7 +636,6 @@ export class ViewDistributorComponent implements OnInit {
    }
    // fetch collateralInvoice
    fetchAdminCollateralInvoice(id) {
-     
        if (id) {
            this.invoiceArray = id;
          
