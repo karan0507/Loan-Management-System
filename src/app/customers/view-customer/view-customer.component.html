@@ -18,7 +18,21 @@
                 class="ml-3 text-muted">{{AdminDetails?.customer_details?.email ?
                 AdminDetails?.customer_details?.email:'-' }}</label>
         </div>
-        <button nz-button nzType="default" (click)="isModalOpen= true; isUpdateStatus = true">Update Status</button>
+
+        <div class="d-flex align-items-center">
+            <h5 class="font-size-12 mr-3">Status:
+                <span class="font-weight-normal text-muted mr-2"> {{AdminDetails?.customer_details?.status ?
+                    AdminDetails?.customer_details?.status : '--'}}</span>
+                <span nz-icon *ngIf="AdminDetails?.customer_details?.status == 'Failed'" nzType="close-circle"
+                    class="align-self-center text-danger" nzTheme="outline"></span>
+                <span nz-icon *ngIf="AdminDetails?.customer_details?.status == 'Approved'" nzType="check-circle"
+                    class="align-self-center text-success" nzTheme="outline"></span>
+                <span nz-icon *ngIf="AdminDetails?.customer_details?.status == 'Pending'" nzType="exclamation-circle"
+                    class="align-self-center text-warning" nzTheme="outline"></span>
+
+            </h5>
+            <button nz-button nzType="default" (click)="isModalOpen= true; isUpdateStatus = true">Update Status</button>
+        </div>
     </div>
     <!-- <div class="row">
       
@@ -323,18 +337,21 @@
                     </ng-template>
                 </nz-page-header>
                 <nz-card class="card-bg-light">
-                    <nz-table #basicTable [nzData]="applicationStatusList" nzTotal="applicationStatusList?.length">
+                    <nz-table #basicTable nzFrontPagination="false" nzShowSizeChanger="false" [nzData]="applicationStatusList" nzTotal="applicationStatusList?.length">
                         <thead class="text-white">
-                            <tr >
-                                <th *ngFor="let data of applicationStatusList; index as i">{{data?.name | titlecase}}</th>
+                            <tr>
+                                <th *ngFor="let data of applicationStatusList; index as i">{{data?.name | titlecase}}
+                                </th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr >
-                                <td *ngFor="let data of applicationStatusList; index as i"> 
-                                    <i *ngIf="data?.value else danger" nz-icon nzType="check-circle" class="text-success" nzTheme="fill"></i>
-                                <ng-template #danger><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></ng-template>
-                                
+                            <tr>
+                                <td *ngFor="let data of applicationStatusList; index as i">
+                                    <i *ngIf="data?.value else danger" nz-icon nzType="check-circle"
+                                        class="text-success" nzTheme="fill"></i>
+                                    <ng-template #danger><i nz-icon nzType="close-circle" class="text-danger"
+                                            nzTheme="fill"></i></ng-template>
+
                                 </td>
                                 <!-- <td><i nz-icon nzType="check-circle" class="text-success" nzTheme="fill"></i></td>
                                 <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td>
@@ -391,9 +408,10 @@
                         </div>
                     </div>
                     <div class="totalCount">
-                        <nz-table #basicTable [nzData]="loanDataList"  [nzTotal]="loan_total_count " [nzFrontPagination]="false"
-                            [nzShowSizeChanger]="true" [nzPageIndex]="loanPage" [nzPageSize]="loanPageLimit"
-                            [nzShowTotal]="botTotalCount" [nzLoading]="api_call_loader['loanlistLoader']"
+                        <nz-table #basicTable [nzData]="loanDataList" [nzTotal]="loan_total_count "
+                            [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="loanPage"
+                            [nzPageSize]="loanPageLimit" [nzShowTotal]="botTotalCount"
+                            [nzLoading]="api_call_loader['loanlistLoader']"
                             (nzQueryParams)="loanDataList[0] ? getLoanByCustomer($event) : null"
                             [nzScroll]="{ x: '1500px', y: '50vh' }">
                             <thead>
@@ -809,7 +827,7 @@
                     <embed [src]="singleFile" class="w-100 h-100">
                 </div>
                 <div class="d-flex">
-                    <p>{{remarks}}</p>
+                   <h5 class="mr-3">Remarks:</h5> <p>{{remarks}}</p>
                 </div>
             </section>
             <!-- <p>abcd ef gh i</p> -->
