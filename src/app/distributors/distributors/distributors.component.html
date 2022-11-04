@@ -62,7 +62,7 @@
                         <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                         <td nzWidth="10rem" class="text-left">
-                            <a [routerLink]="['view-distributor']" [queryParams]="{id:data.id}">
+                            <a [routerLink]="['view-distributor']" [queryParams]="{id:data.id,tabSection:0}">
                                 {{ data.firm_name ? data.firm_name : '-' }} </a>
                         </td>
                         <td>{{data?.firm_code}}</td>
@@ -96,7 +96,7 @@
                             <!-- (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.lenders_assigned; title = 'Lenders'" -->
                             <div [ngClass]="data?.lenders_assigned > 0 ? 'pointer' : ''"
                                 [style.pointer-events]="data?.lenders_assigned > 0 ? 'auto' : 'none'"
-                                routerLink="/distributors/view-distributor">
+                                routerLink="/distributors/view-distributor" [queryParams]="{id:data.id,tabSection:0}">
                                 {{data?.lenders_assigned > 0 ? data?. lenders_assigned : '-' }}
                             </div>
                         </td>
@@ -114,7 +114,7 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item [routerLink]="['view-distributor']" [queryParams]="{id:data.id}">
+                                        <li nz-menu-item [routerLink]="['view-distributor']" [queryParams]="{id:data.id,tabSection:0}">
                                             <span class="m-l-5">View</span>
                                         </li>
                                         <li nz-menu-item [routerLink]="['edit-distributor']"

@@ -258,15 +258,15 @@ export const ROUTES: SideNavInterface[] = [
                 icon: '',
                 submenu: []
             },
-            {
-                path: 'collaterals/vault-transfer',
-                permission: '',
-                title: 'Vault Transfer',
-                iconType: 'nzIcon',
-                iconTheme: 'outline',
-                icon: '',
-                submenu: []
-            },
+            // {
+            //     path: 'collaterals/vault-transfer',
+            //     permission: '',
+            //     title: 'Vault Transfer',
+            //     iconType: 'nzIcon',
+            //     iconTheme: 'outline',
+            //     icon: '',
+            //     submenu: []
+            // },
             {
                 path: 'collaterals/drop',
                 permission: '',

@@ -435,9 +435,9 @@
                                     <td *ngIf="loanPage == 1">{{i+1}}</td>
                                     <td *ngIf="loanPage > 1">{{( (loanPage-1) * loanPageLimit) + (i+1)}}</td>
                                     <td>
-                                        <!-- <a routerLink="/lms/loans/view-loan" [queryParams]="{id:data.id}"></a> -->
+                                        <a routerLink="/lms/loans/view-loan" [queryParams]="{id:data.id}">
                                         {{data.loan_details.first_name ? data.loan_details.first_name : '-' }}
-                                        <!-- </a> -->
+                                        </a>
                                     </td>
                                     <td>{{ data.loan_details.loan_unique_id ? data.loan_details.loan_unique_id : '-' }}
                                     </td>
