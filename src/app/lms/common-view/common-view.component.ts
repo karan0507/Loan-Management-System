@@ -18,32 +18,22 @@ export class CommonViewComponent implements OnInit {
     { title: 'Customer Mobile No. :', value: '9876543210' },
     { title: 'Distributor :', value: 'Tanishq' },
     { title: 'Distributor ID :', value: 'D-00001' },
-    { title: 'Eligible Amount Value :', value: '₹ 4330920' },
-    { title: 'Requested Amount Value :', value: '₹ 4330920' },
-    { title: 'Approved Amount Value :', value: '₹ 4330920' },
-    { title: 'Fees :', value: '₹ 4330920' },
-    { title: 'Disbursed Amount :', value: '₹ 4330920' },
-    { title: 'Disbursed At :', value: 'Customer' },
-    { title: 'Added by :', value: 'Rohan' },
+    { title: 'Loan Amount :', value: '₹ 4330920' },
+    { title: 'Outstanding Amount :', value: '₹ 4330920' },
+    { title: 'Txn Name :', value: '₹ 4330920' },
+    { title: 'Txn ID :', value: '₹ 4330920' },
+    { title: 'Txn Status :', value: '₹ 4330920' },
+    { title: 'Txn Entry Type :', value: '₹ 4330920' },
+    { title: 'Txn Type :', value: '₹ 4330920' },
+    { title: 'Payment Mode :', value: '₹ 4330920' },
+    { title: 'Transaction Date :', value: '₹ 4330920' },
+    { title: 'Amount:', value: '₹ 4330920' },
+    { title: 'Remarks :', value: '₹ 4330920' },
+    { title: 'UTR Number :', value: 'Rohan' },
+    { title: 'UPI Id :', value: 'Rohan' },
+    { title: 'status :', value: 'Customer' },
+    { title: 'Approved by :', value: 'Rohan' },
     { title: 'Approved At :', value: 'Nov 20, 2022, 10.38.28 AM' },
-  ]
-
-  payeeDetails: any = [
-    { title: 'Payee Name :', value: 'Disbursment' },
-    { title: 'Payee A/C Holder Name :', value: 'Disbursment' },
-    { title: 'Payee A/C No. :', value: '9876543210' },
-    { title: 'Payee Bank IFSC :', value: 'Disbursment' },
-    { title: 'Payee UPI ID :', value: 'Disbursment' },
-    { title: 'Payee Mobile No. :', value: '9876543210' },
-    { title: 'Payer UPI ID :', value: 'rohanthakur@icici' },
-    { title: 'Bank Name :', value: 'Disbursment' },
-    { title: 'Bank A/C No. :', value: 'Disbursment' },
-    { title: 'Transaction Unique ID :', value: 'Disbursment' },
-    { title: 'Transaction Amount :', value: 'Disbursment' },
-    { title: 'Bank A/C No. :', value: 'Disbursment' },
-    , ,
-
-
   ]
 
   currId: any;
@@ -75,7 +65,21 @@ export class CommonViewComponent implements OnInit {
         this.transactionDetails[3].value = res?.data?.loan_detail?.loan_request?.customer?.mobile_number ? res?.data?.loan_detail?.loan_request?.customer?.mobile_number : '-';
         this.transactionDetails[4].value = res?.data?.loan_detail?.loan_request?.distributor_firm?.firm_name ? res?.data?.loan_detail?.loan_request?.distributor_firm?.firm_name : '-';
         this.transactionDetails[5].value = res?.data?.loan_detail?.loan_request?.distributor_firm?.firm_code ? res?.data?.loan_detail?.loan_request?.distributor_firm?.firm_code : '-';
-        this.transactionDetails[12].value = res?.data?.approved_by_name
+        this.transactionDetails[6].value = '₹ '+res?.data?.loan_detail?.loan_amount? res?.data?.loan_detail?.loan_amount : '0';
+        this.transactionDetails[7].value = '₹ '+res?.data?.loan_detail?.outstanding_amount? res?.data?.loan_detail?.outstanding_amount : '0';
+        this.transactionDetails[8].value = res?.data?.txn_name? res?.data?.txn_name : '-';
+        this.transactionDetails[9].value = res?.data?.txn_unique_id? res?.data?.txn_unique_id : '-';
+        this.transactionDetails[11].value = res?.data?.txn_status? res?.data?.txn_status : '-';
+        this.transactionDetails[12].value = res?.data?.txn_entry_type? res?.data?.txn_entry_type : '-';
+        this.transactionDetails[13].value = res?.data?.txn_type? res?.data?.txn_type : '-';
+        this.transactionDetails[14].value = res?.data?.mode_of_payment? res?.data?.mode_of_payment : '-';
+        this.transactionDetails[15].value = res?.data?.transaction_date? res?.data?.transaction_date : '-';
+        this.transactionDetails[16].value = res?.data?.amount? res?.data?.amount : '-';
+        this.transactionDetails[17].value = res?.data?.remarks? res?.data?.remarks : '-';
+        this.transactionDetails[18].value = res?.data?.utr_number? res?.data?.utr_number : '-';
+        this.transactionDetails[19].value = res?.data?.primary_upi? res?.data?.primary_upi : '-';
+        this.transactionDetails[20].value = res?.data?.status? res?.data?.status : '-';
+        this.transactionDetails[21].value = res?.data?.approved_by_name? res?.data?.approved_by_name : '-';
         // this.transactionDetails[13].value = (moment()res?.data?.created_at | date:'medium')
         // this.transactionDetails[7]['value'] =
         // this.transactionDetails[8]['value'] =

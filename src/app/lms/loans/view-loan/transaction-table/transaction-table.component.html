@@ -61,7 +61,7 @@
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
 
                         <td nzWidth="10rem" class="text-left">
-                            <div>{{data.customer_details?.customer_first_name +' '+ data.customer_details?.customer_last_name}}</div>
+                            <a [routerLink]="'/lms/transaction/view-transaction'" [queryParams]="{id : data?.id}">{{data.customer_details?.customer_first_name +' '+ data.customer_details?.customer_last_name}}</a>
                             <p class="small">Contact no: {{data.customer_details?.customer_mobile}}</p>
                         </td>
                         <td>{{data?.txn_type ? data?.txn_type : '-'}}</td>
