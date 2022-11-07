@@ -189,14 +189,10 @@ export class HttpService {
     return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-barcodes-list/' + id,{params:data});
   }
 
-
-
-
-
-
+public getDistributorLenderList(data){
+  return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-lender-list/',{params:data});
+}
   // Customers API's
-
-
 
   public getCustomersList(data?) {
     return this.http.get(this.url + 'customer/customer_admin-list/', { params: data })

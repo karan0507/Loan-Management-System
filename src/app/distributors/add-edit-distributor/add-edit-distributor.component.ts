@@ -91,6 +91,9 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
   addNewBankDetails(data?) {
     this.bankacc_array.push(this.addBankControls(data))
   }
+  removeAddressAt(i) {
+    this.bankacc_array.removeAt(i);
+  }
 
   get bankacc_array(): FormArray {
     return <FormArray>this.distributorForm.get('bankacc_array');

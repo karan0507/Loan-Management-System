@@ -30,7 +30,7 @@
                 </nz-select>
                 <nz-select class="mr-2 mb-2" [(ngModel)]="currLoan" (nzFocus)="getLoansList()" nzPlaceHolder="Filter by loan"
                     nzShowSearch nzAllowClear (ngModelChange)="lmsCalculationList()">
-                    <nz-option *ngFor="let item of loanList" [nzValue]="item?.loan_unique_id" [nzLabel]="item?.loan_unique_id">
+                    <nz-option *ngFor="let item of loanList" [nzValue]="item?.loan_detail_id" [nzLabel]="item?.loan_unique_id">
                     </nz-option>
                     <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
@@ -108,8 +108,8 @@
                         <td> {{"₹" + (data?.payout_cumulative_amount ?
                             data?.payout_cumulative_amount : '0')}}</td>
                         <td>{{(data?.payout_interest_rate ? data?.payout_interest_rate : '0') + "%" }}</td>
-                        <td>{{"₹" + (data?.payout_interest_rate_amount ?
-                            data?.payout_interest_rate_amount : '0')}}</td>
+                        <td>{{"₹" + (data?.interest_amount ?
+                            data?.interest_amount : '0')}}</td>
                         <td> {{"₹" + (data?.payout_cumulative_amount ? data?.payout_cumulative_amount : '0')}}</td>
                         <td> {{"₹" + (data?.repayment_amount ? data?.repayment_amount : '0')}}</td>
 

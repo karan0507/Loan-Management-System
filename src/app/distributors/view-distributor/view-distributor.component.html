@@ -870,6 +870,8 @@
                                     <th>No. Pieces </th>
                                     <th>Net weight</th>
                                     <th>Serial number</th>
+                                    <th>images</th>
+                                    <th>invoice</th>
                                     <th>Collateral Status</th>
                                     <!-- <th>Status</th> -->
                                     <!-- <th>Action</th> -->
@@ -887,6 +889,10 @@
                                     <td>{{ data.gold_number_of_pieces ? data.gold_number_of_pieces : '-' }}</td>
                                     <td>{{ data.gold_weight_in_grams ? data.gold_weight_in_grams : '-' }}</td>
                                     <td>{{ data.serial_number ? data.serial_number : '-' }}</td>
+                                    <td nzWidth="10rem"><a (click)="showModalPhoto(data?.loan_collateral_photo)"
+                                        class=" text-decoration-underline text-dark">View</a></td>
+                                    <td nzWidth="10rem"><a (click)="showModalInvoice(data?.loan_collateral_invoice)"
+                                        class=" text-decoration-underline text-dark">View</a></td>
                                     <td>{{data?.loan_collateral_status ? data?.loan_collateral_status : '-'}}</td>
 
                                 </tr>
@@ -897,6 +903,7 @@
 
 
             </section>
+            <!-- Barcodes -->
             <section *ngIf="selectedIndex == 0 || selectedIndex == 6">
                 <nz-page-header class="w-100 header_bg_dark" [nzTitle]="barCodestitle">
                     <ng-template #barCodestitle>
@@ -912,7 +919,7 @@
                     <div class="row">
                         <div class="col-md-4 mb-3 d-flex">
                             <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                                <input type="text" nz-input [(ngModel)]="collateralSearchValue"
+                                <input type="text" nz-input [(ngModel)]="barcodeSearchValue"
                                     (keyup.enter)="getDistributorBarcodesList()" placeholder="Search text" />
                             </nz-input-group>
                             <ng-template #suffixIconButton>
@@ -920,17 +927,17 @@
                                         nz-icon nzType="search"></i></button>
                             </ng-template>
                             <button nz-button nzType="primary" nzShape="circle"
-                                (click)="collateralSearchValue = null;collateralDateValue = null;collateralFilterValue = null;getDistributorBarcodesList()"
+                                (click)="barcodeSearchValue = null;barcodeDateValue = null;barcodeFilterValue = null;getDistributorBarcodesList()"
                                 nz-tooltip nzTooltipTitle="Reset Filter" class="ml-2">
                                 <i nz-icon nzType="undo"></i>
                             </button>
                         </div>
                         <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
-                            <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="collateralDateValue"
+                            <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="barcodeDateValue"
                                 (ngModelChange)="getDistributorBarcodesList()">
                             </nz-range-picker>
                             <nz-select class="mb-xl-0 mb-2" style="min-width: 20rem;" nzAllowClear nzShowSearch
-                                nzPlaceHolder="Filter By Status" [(ngModel)]="collateralFilterValue"
+                                nzPlaceHolder="Filter By Status" [(ngModel)]="barcodeFilterValue"
                                 (ngModelChange)="getDistributorBarcodesList()"
                                 (nzFocus)="global.getStatus('for_barcode')">
                                 <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
@@ -981,7 +988,96 @@
                     </div>
                 </nz-card>
             </section>
-            <!-- <section *ngIf="selectedIndex == 0 || selectedIndex == 7"></section> -->
+
+
+            <!-- Lenders -->
+            <section *ngIf="selectedIndex == 0 || selectedIndex == 7">
+                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="Lendertitle">
+                    <ng-template #Lendertitle>
+                        <div class="d-flex justify-content-between px-3">
+                            <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
+                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
+                                Lenders
+                            </h6>
+                        </div>
+                    </ng-template>
+                </nz-page-header>
+                <nz-card class="card-bg-light">
+                    <!-- <div class="row">
+                        <div class="col-md-4 mb-3 d-flex">
+                            <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                                <input type="text" nz-input [(ngModel)]="lenderSearchValue"
+                                    (keyup.enter)="getDistributorLendersList()" placeholder="Search text" />
+                            </nz-input-group>
+                            <ng-template #suffixIconButton>
+                                <button nz-button nzType="secondary" (click)="getDistributorLendersList()" nzSearch><i
+                                        nz-icon nzType="search"></i></button>
+                            </ng-template>
+                            <button nz-button nzType="primary" nzShape="circle"
+                                (click)="lenderSearchValue = null;lenderDateValue = null;lenderFilterValue = null;getDistributorLendersList()"
+                                nz-tooltip nzTooltipTitle="Reset Filter" class="ml-2">
+                                <i nz-icon nzType="undo"></i>
+                            </button>
+                        </div>
+                        <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
+                            <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="collateralDateValue"
+                                (ngModelChange)="getDistributorLendersList()">
+                            </nz-range-picker>
+                            <nz-select class="mb-xl-0 mb-2" style="min-width: 20rem;" nzAllowClear nzShowSearch
+                                nzPlaceHolder="Filter By Status" [(ngModel)]="collateralFilterValue"
+                                (ngModelChange)="getDistributorLendersList()"
+                                (nzFocus)="global.getStatus('for_barcode')">
+                                <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
+                                    <span nz-icon nzType="loading" class="loading-icon"></span>
+                                    Loading Data...
+                                </nz-option>
+                                <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name"
+                                    [nzValue]="item?.id"></nz-option>
+                            </nz-select>
+                        </div>
+                    </div> -->
+
+                    <div class="totalCount">
+                        <ng-template #barTotal>
+                            <div *ngIf="lender_total_count" class="font-weight-semibold">
+                                <b>{{lender_total_count ? lender_total_count : 0}} Results Found </b>
+                            </div>
+                        </ng-template>
+                        <nz-table #basicTable [nzData]="lenderList" [nzTotal]="lender_total_count"
+                            [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="lenderPage"
+                            [nzPageSize]="lenderLimit" [nzShowTotal]="barTotal" [nzLoading]="cardLoader['lenders']"
+                            [nzScroll]="{ x: '1500px', y: '50vh' }"
+                            (nzQueryParams)="lenderList[0] ? getDistributorLendersList($event) : null">
+                            <thead>
+                                <tr>
+                                    <th nzWidth="5rem">Sr no.</th>
+                                    <th>Name</th>
+                                    <th>UID</th>
+                                    <th>Mobile no.</th>
+                                    <th>Line Given</th>
+                                    <th>Received Amt</th>
+                                    <th>Created At</th>
+                                    <th>KYC Status</th>
+                                    <!-- <th>Action</th> -->
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let data of lenderList; index as i">
+                                    <td nzWidth="5rem" *ngIf="lenderPage === 1">{{i+1}}</td>
+                                    <td nzWidth="5rem" *ngIf="lenderPage > 1">{{((lenderPage-1)*lenderLimit)+(i+1)}}</td>
+                                    <td><a routerLink="/lenders/child-lenders/view-lender" [queryParams]="{id:data?.id}">{{data?.display_name ? data?.display_name : '--'}} </a></td>
+                                    <td>{{ data.lender_code ? data.lender_code : '--' }}</td>
+                                    <td>{{ data.phone_number ? data?.phone_number : '--' }}</td>
+                                    <td>{{data?.line_given ? data?.line_given : '--'}}</td>
+                                    <td>{{data?.amt_received ? data?.amt_received : '--'}}</td>
+                                    <td>{{data?.created_at ? (data?.created_at | date:'medium') : '--'}}</td>
+                                    <td>{{data?.verified_kyc ? data?.verified_kyc : '--'}}</td>
+                                </tr>
+                            </tbody>
+                        </nz-table>
+                    </div>
+                </nz-card>
+            </section>
 
 
 
@@ -1096,3 +1192,69 @@
 <app-common-actions *ngIf="modalAction == 'view'" [isModalOpen]="isModalVisible" [action]="modalAction"
     [_currDocumentData]="_currDocumentData"
     (close)="modalAction = null;_currDocumentData = null; isModalVisible = false;"></app-common-actions>
+
+
+
+    <section>
+        <nz-modal [(nzVisible)]="isVisibleImages" [nzTitle]="title1" [nzBodyStyle]="{height:'70vh', top: '10px'}"
+        [nzWidth]="insideModal ? 1200 : 600" [nzFooter]="modalFooter2" (nzOnCancel)="cancelModal()">
+        <ng-container *nzModalContent>
+    
+            <div *ngIf="imageArray.length>0 && insideModal==true" class="h-100">
+                <img [src]="expandedImage.length>0 ? expandedImage : blockImage" class="w-100 h-75" alt="" srcset="">
+                <br>
+                <div class="row12">
+                    <div class="column12" *ngFor="let item of imageArray">
+                        <img [src]="item?.collateral_photo_image" (click)="onChangeImage(item?.collateral_photo_image)">
+                    </div>
+                </div>
+    
+            </div>
+            <!-- <div class="popup" [ngStyle]="{'display': status==true ? 'block' : 'none' }">
+            <span (click)="status=false">&times;</span>
+            <img [src]="expandedImage.length>0?expandedImage : blockImage" alt="" srcset="">
+        </div> -->
+    
+    
+            <!-- <section > -->
+            <!-- <div *ngIf="invoiceArray.length==0"><h2 class="text-center text-muted">No data found</h2></div> -->
+            <div class="container overflow-scroll w-100 h-100" *ngIf="invoiceArray.length>0 && insideModal==false">
+                <div class="row gx-5 h-100">
+                    <div class="col-md-6 col-sm-6" *ngFor="let item of invoiceArray">
+                        <div class="thumbnail img-responsive h-100">
+                            <embed [src]="sanitize.bypassSecurityTrustResourceUrl(item?.collateral_invoice_image)" style=" border: 10px solid #fff;
+                        box-shadow: 0 5px 15px rgba(0,0,0,.1); margin-bottom: 5px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+    
+            <!-- <div class="wrapper" *ngIf="invoiceArray.length>0 && insideModal==false">
+                <div class="img-area">
+                    <div class="single-img" *ngFor="let item of invoiceArray"><img [src]="item"></div>
+                </div> -->
+            <!-- (click)="onChangeImage(item) -->
+            <!-- <div class="popup" [ngStyle]="{'display': status==true ? 'block' : 'none' }">
+                    <span (click)="status=false">&times;</span>
+                    <img [src]="expandedImage" alt="" srcset="">
+                </div> -->
+            <!-- </div> -->
+            <!-- </section> -->
+    
+        </ng-container>
+    
+    
+    
+    
+    
+    
+    
+        <ng-template #modalFooter2>
+            <button nz-button nzType="default" (click)="cancelModal()">Cancel</button>
+            <!-- <button [disabled]="!changePasswordForm.valid" nz-button nzType="primary" (click)="onClickSubmit()" type="submit"  [nzLoading]="isOkLoading">Update</button> -->
+        </ng-template>
+    </nz-modal>
+    
+    </section>
+
+

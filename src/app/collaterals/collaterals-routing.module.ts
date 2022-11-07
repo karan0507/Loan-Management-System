@@ -146,7 +146,7 @@ const routes: Routes = [
           },
           {
             path: 'schedule-pickup',
-            component: SchedulePickupComponent, canDeactivate:[DirtycheckGuard],
+            component: SchedulePickupComponent,
             data: {
               title: 'Schedule Pickup',
               parent: 'Collaterals',
