@@ -40,17 +40,51 @@ export class PermissionComponent implements OnInit {
   }
 
   roleMappings:any[];
-  checkBoxGroup:any[];
+  checkBoxGroup: any = {};
   getRoleMapping() {
-    this.api_call_loader['listLoader'] = true;
+    this.api_call_loader['card'] = true;
     this.http.getRoleMapping(this.roleName).subscribe((res: any) => {
       if (res?.success) {
         this.roleMappings = res?.data?.role_controler_mapping;
-        this.api_call_loader['listLoader'] = false;
+        this.api_call_loader['card'] = false;
+        this.roleMappings.forEach(controller => {
+          controller?.controller_function.forEach(elem => { this.checkBoxGroup[elem.slug_id] = elem.flag });
+        });
       } else {
         this.message.error(res?.message)
-        this.api_call_loader['listLoader'] = false;
+        this.api_call_loader['card'] = false;
       }
     })
+  }
+
+  isOkLoading: boolean;
+  handleOkSubmit(){
+    this.isOkLoading = true;
+    let controler_assigned: any[] = [];
+    for (let i in this.checkBoxGroup) {
+      if (this.checkBoxGroup[i] === true) {
+        controler_assigned.push(parseInt(i));
+      }
+    }
+
+    let formData = new FormData();
+    formData.append('role_id', this.roleName);
+    formData.append('controler_assigned', JSON.stringify(controler_assigned));
+
+    this.http.postRoleMapping(formData).subscribe(res => {
+       this.isOkLoading = false;
+      if (res?.success) {
+        this.message.success(res?.message);
+        this.getRoleMapping();
+      } else {
+        this.message.error(res?.message);
+      }
+    }, err=> this.isOkLoading = false);
+  }
+
+  onReset(){
+    this.roleMappings.forEach(controller => {
+      controller?.controller_function.forEach(elem => { this.checkBoxGroup[elem.slug_id] = false });
+    });
   }
 }

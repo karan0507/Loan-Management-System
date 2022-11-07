@@ -122,8 +122,13 @@
             <nz-divider></nz-divider>
 
 
-            <div formArrayName="addrPrrof" *ngFor="let arrayItem of get_addressList(customerForm); let i=index">
-                <h5 class="font-weight-bold mb-3">Address Details {{i+1}}</h5>
+            <div formArrayName="addrPrrof" *ngFor="let arrayItem of get_addressList(customerForm); let i=index">      
+                <div class="d-flex justify-content-between mb-3">
+                    <h5 class="font-weight-bold mb-3">Address Details {{i+1}} <span></span></h5>
+                    <button *ngIf="get_addressList(customerForm).length >= 2 && !(checkStatus(arrayItem.controls.confirm_address))" nz-tooltip="Remove Address" nz-button nzType="link" nzSize="small" class="text-danger border"
+                        (click)="removeAddressAt(i)">Remove</button>
+                </div>
+                <!-- <h5 class="font-weight-bold mb-3">Address Details {{i+1}}</h5> -->
                 <div [formGroupName]="i">
                     <!-- <div class="col-12 d-flex justify-content-between">
                         <nz-form-label class="text-left" nzNoColon>Priority {{k+1}}</nz-form-label>
@@ -199,6 +204,9 @@
                                     </nz-input-group>
                                 </nz-form-control>
                             </nz-form-item>
+                        </div>
+                        <div class="col-md-6">
+                            <label nz-radio formControlName="confirm_address">Is Primary</label>
                         </div>
                     </div>
                 </div>

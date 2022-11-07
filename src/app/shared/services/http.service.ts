@@ -449,6 +449,9 @@ public getDistributorLenderList(data){
   public getRoleMapping(id): Observable<any> {
     return this.http.get(this.url + 'platform_central/get-role_controler_mapping/' + id)
   }
+  public postRoleMapping(formData): Observable<any> {
+    return this.http.post(this.url + 'platform_central/post-role_controler_mapping/', formData)
+  }
   public addRole(formData): Observable<any> {
     return this.http.post(this.url + 'platform_central/post-roles/', formData)
   }
