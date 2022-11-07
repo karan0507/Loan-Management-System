@@ -14,7 +14,11 @@
             <nz-form-item class="d-flex justify-content-between flex-wrap col-lg-4 text-left">
                <nz-form-label nzRequired >Branch Name</nz-form-label>
                 <nz-form-control  nzErrorTip="Please select branch">
-                    <nz-select formControlName="branch" nzAllowClear (nzFocus)="getBranches()" (click)="isDirty = true" (ngModelChange)="getDisburseLoanList()" class="w-100"
+                    <nz-select formControlName="branch" nzAllowClear nzShowSearch
+                    (nzFocus)="getBranches()" 
+                    (nzOnSearch)="branchList = global.getDataForKeyEvent('branch',$event)"
+                    (ngModelChange)="getDisburseLoanList()"
+                    (click)="isDirty = true"  class="w-100"
                         nzPlaceHolder="Select Branch">
                         <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
                             <span nz-icon nzType="loading" class="loading-icon"></span>

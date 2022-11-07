@@ -6,6 +6,7 @@ import { HttpService } from 'src/app/shared/services/http.service';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import * as moment from 'moment';
 import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 // import { Observable } from 'rxjs';
 
 
@@ -58,7 +59,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   currPickupDetails: any;
   currDeliveryId: any;
   newFormat: any
-
+  branchesList: any[];
   isLoading: boolean = false;
   // Starttime:any
   disabledDate = (current: Date): boolean =>
@@ -66,7 +67,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     differenceInCalendarDays(current, new Date()) < 0;
 
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
-    private acRoute: ActivatedRoute) { }
+    private acRoute: ActivatedRoute, public global: GlobalServicesService,) { }
   canDeactivate(): boolean {
     return false;
     // return !this.isDirty
