@@ -109,7 +109,7 @@
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Lenders
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please select your state">
-                            <nz-select nzMode="multiple" [nzMaxTagCount]="1" (nzFocus)="getLenderList()" nzmul
+                            <nz-select (nzFocus)="getLenderList()" nzmul
                                 (change)="isDirty = true" formControlName="lenders_assigned"
                                 nzPlaceHolder="Select Lender">
                                 <nz-option *ngFor="let item of lenderList" [nzValue]="item.id"
