@@ -4,8 +4,8 @@
 </div> -->
 <section>
     <nz-card>
-        <div class="row mb-3">
-            <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
+        <div class="row">
+            <div class="col-xl-4 mb-2 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="searchButton">
                     <input type="text" [(ngModel)]="searchValue" nz-input placeholder="Search by firm name"
                         (keyup.enter)="getDistributorsList()" />
@@ -19,10 +19,10 @@
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
-            <div class="col-xl-8 mb-3  d-flex justify-content-xl-end flex-wrap">
+            <div class="col-xl-8 mb-2  d-flex justify-content-xl-end flex-wrap">
                 <nz-range-picker style="min-width: 10rem;" [(ngModel)]="globalDateRangeFilterData"
                     [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" (ngModelChange)="getDistributorsList()"
-                    [(ngModel)]="globalDateRangeFilterData" class="mb-xl-0 mb-2 me-2"></nz-range-picker>
+                    [(ngModel)]="globalDateRangeFilterData" class="mb-2 me-2"></nz-range-picker>
                     <nz-select name="value" class="mb-2" [(ngModel)]="status" style="min-width: 10rem;"  (nzFocus)="global.getStatus('for_distributor')" (ngModelChange)="getDistributorsList()" nzPlaceHolder="Choose status" nzAllowClear>
                         <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
                         </nz-option>

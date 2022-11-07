@@ -13,15 +13,15 @@ import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-
 })
 export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate {
   //  Document Actions and Vars
-  debounce : any
+  debounce: any
   isModalVisible: boolean = false;
   modalAction: any;
-  altMobileCheck : boolean = false;
+  altMobileCheck: boolean = false;
   // Aadhar boolean:
   isAadharAvailable: boolean = false;
   currAddrProof: any
   currIdProof: any
-  isDirty =false;
+  isDirty = false;
   // aadharMaster: any = []
 
   //kyc documents:
@@ -44,7 +44,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
   constructor(private fb: FormBuilder, private http: HttpService, public global: GlobalServicesService, private message: NzMessageService,
     private acroute: ActivatedRoute, private route: Router) { }
   states: any;
-  canDeactivate(): boolean{
+  canDeactivate(): boolean {
     return !this.isDirty
   };
   ngOnInit(): void {
@@ -90,7 +90,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
   addNewAddress(data?) {
     this.addrPrrof.push(this.addAddressControls(data))
   }
-  
+
   get addrPrrof(): FormArray {
     return <FormArray>this.customerForm.get('addrPrrof');
   }
@@ -98,6 +98,11 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
   get_addressList(form) {
     return form.controls.addrPrrof.controls;
   }
+
+  removeAddressAt(i) {
+    this.addrPrrof.removeAt(i);
+  }
+
 
   private addAddressControls(data?): FormGroup {
     if (data) {
@@ -107,9 +112,9 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
           addr2: [data?.address_2, [Validators.required, Validators.min(1)]],
           state: [data?.state?.id, [Validators.min(1)]],
           city: [data?.city, [Validators.required, Validators.min(0)]],
-          confirm_address: true,
+          confirm_address: [data?.confirm_address, [Validators.required]],
           pincode: [data?.pincode, [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
-          id: [data.id]
+          id: [data.id],
         });
       } else {
         return this.fb.group({
@@ -117,9 +122,9 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
           addr2: [data?.address_2, [Validators.required, Validators.min(1)]],
           state: [data?.state?.id, [Validators.min(1)]],
           city: [data?.city, [Validators.required, Validators.min(0)]],
-          confirm_address: true,
-          pincode: [data?.pincode,[Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
-          id: [data.id]
+          confirm_address: [data?.confirm_address, [Validators.required]],
+          pincode: [data?.pincode, [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
+          id: [data.id],
         });
       }
     } else {
@@ -129,13 +134,15 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
         state: [null, [Validators.min(1)]],
         city: [null, [Validators.required, Validators.min(0)]],
         pincode: [null, [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
-        confirm_address: false,
-        id: [null]
+        confirm_address: [false, [Validators.required]],
+        id: [null],
       });
     }
   }
 
-
+  checkStatus(data) {
+    return data.value
+  }
 
 
 
@@ -196,7 +203,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
   // Submit Button API Call
   submitCustomerDetails() {
     console.log(this.customerForm.value);
-      this.isDirty= false;
+    this.isDirty = false;
     if (this.isEdit) {
       let formData = new FormData
       formData.append('customer_id', this._currCustomerId)
@@ -229,7 +236,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
           this.message.error(res?.message)
           this.saveBtnLoader = false
         }
-      },error=>{
+      }, error => {
         this.saveBtnLoader = false
       })
     } else {
@@ -286,17 +293,19 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
     })
   }
 
-  getBankBranch(data){
-    console.log(data.target.value);
+  getBankBranch(data) {
+    if (data?.length < 11) {
+      return
+    }
     let param = {}
     param['ifsc_code'] = data.target.value
     clearTimeout(this.debounce);
     this.debounce = setTimeout(() => {
-          this.http.getBranchFromIFSC(param).subscribe((res:any)=>{
-          this.customerForm.get('branch').patchValue(res?.data?.BRANCH)
-          });
+      this.http.getBranchFromIFSC(param).subscribe((res: any) => {
+        this.customerForm.get('branch').patchValue(res?.data?.BRANCH)
+      });
     }, 500);
-    
+
   }
 
 }
