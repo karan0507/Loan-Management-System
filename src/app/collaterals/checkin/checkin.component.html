@@ -132,7 +132,7 @@
                             <nz-select [(ngModel)]="item.collateral_placement?.vault?.id ? item.collateral_placement.vault.id : vaultValue" name="vaultValue"
                             (nzFocus)="getVaultsList()"  nzPlaceHolder="Select Vault" nzAllowClear>
                                 <nz-option *ngFor="let item of vaultsList" [nzValue]="item?.id"
-                                    [nzLabel]="item?.vault_code">
+                                    [nzLabel]="item?.vault_name + ' ' + item?.vault_code">
                                 </nz-option>
                             </nz-select>
                         </td>
