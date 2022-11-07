@@ -58,6 +58,8 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   currPickupDetails: any;
   currDeliveryId: any;
   newFormat: any
+
+  isLoading: boolean = false;
   // Starttime:any
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
@@ -181,11 +183,18 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     data['page'] = 1;
     data['limit'] = 30;
     data['role'] = 9;
+    this.isLoading = true;
     if (this.scheduclePickUpForm.get('branch').value) {
       data['filter_by_branch'] = this.scheduclePickUpForm.get('branch').value;
     }
     this.http.getEmployeeList(data).subscribe((res: any) => {
+      if(res?.success){
+        this.isLoading = false;
       this.deliveryAgentList = res?.data?.results
+      }else {
+        this.isLoading = false;
+        this.message.error(res?.message)
+      }
     })
   }
 
@@ -235,25 +244,32 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   // get distributors
   distributors: any[];
   getDistributors() {
+    this.isLoading = true;
     this.http.getDistributorsList().subscribe((res: any) => {
       if (res?.success) {
+        this.isLoading = false;
         this.distributors = res?.data?.results;
         for(var i=0;i<this.distributors.length;i++){
           this.distributorFilter = this.distributors[i].id
         }
       } else {
+        this.isLoading = false;
         this.message.error(res?.message);
       }
     })
   }
 
   getBranches() {
+    this.isLoading = true;
+
     this.http.getBranchList().subscribe((res: any) => {
       if (res?.success) {
+        this.isLoading = false;
         this.branchList = res?.data?.results;
 
 
       } else {
+        this.isLoading = false;
         this.message.error(res?.message);
       }
     })

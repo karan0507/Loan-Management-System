@@ -12,7 +12,7 @@ import { HttpService } from 'src/app/shared/services/http.service';
   styleUrls: ['./drop-collateral.component.css']
 })
 export class DropCollateralComponent implements OnInit {
-
+  isLoading: boolean = false;
   constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
 
   disabledDate = (current: Date): boolean =>
@@ -50,6 +50,7 @@ export class DropCollateralComponent implements OnInit {
     globalBranchData:any;
     currCustomer : any;
     customersList : any = []
+
     ngOnInit(): void {
       this.page = 1;
   
@@ -137,10 +138,13 @@ export class DropCollateralComponent implements OnInit {
     // get distributors
     distributors:any[];
     getDistributors(){
+      this.isLoading = true;
       this.http.getDistributorsList().subscribe((res:any)=>{
         if (res?.success) {
+          this.isLoading = false;
           this.distributors = res?.data?.results;
         } else {
+          this.isLoading = false;
           this.message.error(res?.message);
         }
       })
@@ -270,9 +274,14 @@ export class DropCollateralComponent implements OnInit {
       let data = { }
       data['page'] = 1;
       data['limit'] = 30
+      this.isLoading = true;
         this.http.getCustomersList(data).subscribe((res:any)=>{
           if(res?.success){
+            this.isLoading = false;
             this.customersList = res?.data?.results;
+            } else {
+              this.isLoading = false;
+              this.message.error(res?.message)
             }
         })
     }

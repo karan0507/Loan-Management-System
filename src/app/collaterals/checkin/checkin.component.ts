@@ -44,6 +44,7 @@ export class CheckinComponent implements OnInit {
   title: any;
   insideModal: any;
   _currentId: any
+  isLoading: boolean = false;
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
     differenceInCalendarDays(current, new Date()) > 0;
@@ -173,9 +174,14 @@ export class CheckinComponent implements OnInit {
 
   getVaultsList() {
     let data = {}
+    this.isLoading = true;
     this.http.getVaultList(data).subscribe((res: any) => {
       if (res?.success) {
+        this.isLoading = false;
         this.vaultsList = res?.data?.results;
+      }else {
+        this.isLoading = false;
+        this.message.error(res?.message)
       }
     })
   }
@@ -251,8 +257,16 @@ export class CheckinComponent implements OnInit {
     data['page'] = 1;
     data['limit'] = 30;
     data['role'] = 9
+    this.isLoading = true;
     this.http.getEmployeeList(data).subscribe((res: any) => {
-      this.pickupPartner = res?.data?.results
+      if(res?.success){
+        this.isLoading = false;
+        this.pickupPartner = res?.data?.results
+      }else {
+        this.isLoading = false;
+        this.message.error(res?.message)
+      }
+
     })
   }
 

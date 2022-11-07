@@ -27,6 +27,10 @@
             <nz-select [(ngModel)]="_currPartner" nzAllowClear nzShowSearch style="min-width: 200px;" class="mb-2 mr-2"
                 (nzFocus)="getDeliveryPartner()" (ngModelChange)="getCheckingList()"
                 nzPlaceHolder="Select Delivery Partner">
+                <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                    <span nz-icon nzType="loading" class="loading-icon"></span>
+                    Loading Data...
+                </nz-option>
                 <nz-option *ngFor="let item of pickupPartner" [nzValue]="item?.id" [nzLabel]="item?.first_name">
                 </nz-option>
                 <!-- <nz-option nzValue="SP" nzLabel="raj"></nz-option> -->
@@ -131,6 +135,10 @@
                         <td nzWidth="14rem">
                             <nz-select [(ngModel)]="item.collateral_placement?.vault?.id ? item.collateral_placement.vault.id : vaultValue" name="vaultValue"
                             (nzFocus)="getVaultsList()"  nzPlaceHolder="Select Vault" nzAllowClear>
+                            <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                                <span nz-icon nzType="loading" class="loading-icon"></span>
+                                Loading Data...
+                            </nz-option>
                                 <nz-option *ngFor="let item of vaultsList" [nzValue]="item?.id"
                                     [nzLabel]="item?.vault_code">
                                 </nz-option>

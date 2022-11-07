@@ -26,24 +26,26 @@
                 <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzPlaceHolder="Filter By Vault"
                     [(ngModel)]="vaultsFilter" (nzFocus)="getVaults()" (ngModelChange)="getCollatralsList()"
                     nzAllowClear nzShowSearch>
-                    <nz-option *ngFor="let vault of vaults; index as i" [nzValue]="vault?.id"
-                        [nzLabel]="vault?.vault_name"></nz-option>
                     <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                     </nz-option>
+                    <nz-option *ngFor="let vault of vaults; index as i" [nzValue]="vault?.id"
+                        [nzLabel]="vault?.vault_name"></nz-option>
+                    
                     <!-- <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
                     <nz-option [nzValue]="'no'" nzLabel="No"></nz-option> -->
                 </nz-select>
                 <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzPlaceHolder="Filter By Distributor"
                     [(ngModel)]="distributorFilter" (nzFocus)="getDistributors()" (ngModelChange)="getCollatralsList()"
                     nzAllowClear nzShowSearch>
-                    <nz-option *ngFor="let distributor of distributors; index as i" [nzValue]="distributor?.id"
-                        [nzLabel]="distributor?.firm_name"></nz-option>
                     <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                     </nz-option>
+                    <nz-option *ngFor="let distributor of distributors; index as i" [nzValue]="distributor?.id"
+                        [nzLabel]="distributor?.firm_name"></nz-option>
+                    
                     <!-- <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
                     <nz-option [nzValue]="'no'" nzLabel="No"></nz-option> -->
                 </nz-select>
