@@ -10,7 +10,7 @@ import { HttpService } from 'src/app/shared/services/http.service';
 })
 export class ReportComponent implements OnInit {
 
-  tableData:any = [];
+  tableData:any = [''];
   total_count: any = 3;
   page: any = 1
   globalPageSize: any = 30;
