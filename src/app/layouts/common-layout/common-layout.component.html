@@ -35,8 +35,10 @@
                             <nz-option *ngFor="let a_branch of branchData;" [nzLabel]="a_branch.branch_name"
                                 [nzValue]="a_branch?.id"></nz-option>
                         </nz-select>
-                        <button nz-button nzType="primary" [routerLink]="'/' + globalCommonData?.btn_url" *ngIf="!globalCommonData?.hidGlobalButton"
-                            class=" text-white border-0">{{globalCommonData?.btn_name}}</button>
+                        <ng-container *ngIf="!globalCommonData?.hidGlobalButton">
+                            <button nz-button nzType="primary" [routerLink]="'/' + globalCommonData?.btn_url" 
+                            *ngxPermissionsOnly="globalCommonData?.slug_name" class=" text-white border-0">{{globalCommonData?.btn_name}}</button>
+                        </ng-container>
                     </ng-container>
                 </div>
             </div>

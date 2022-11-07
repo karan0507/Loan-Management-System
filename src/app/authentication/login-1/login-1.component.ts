@@ -111,6 +111,8 @@ export class Login1Component {
                                           // var check_token_exists = JSON.parse(localStorage.getItem('kvix_user_data')).permissions;
                                           // check_token_exists.push('')
                                     }
+                                    console.log(this.mappingData);
+                                    
                                     this.http.setPermissionValue(this.mappingData);
                                     // this.UserPermissionDataSubscription = this.http.globalUserPermissionsData.subscribe((value) => {
                                     //       value.push(this.mappingData)
