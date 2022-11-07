@@ -150,7 +150,7 @@
                                             Interest Rate</h6>
                                     </div>
                                     <h3 class="font-weight-semibold font-size-20 mt-3">
-                                        <img [src]="'assets/images/icons/Group 147194.svg'" alt=""> {{loanDetails?.interest_rate ?
+                                        <img [src]="'assets/images/icons/icon4.svg'" alt=""> {{loanDetails?.interest_rate ?
                                             loanDetails?.interest_rate : '0'}} %
                                     </h3>
                                 </nz-card>
@@ -160,10 +160,10 @@
 
                                     <div class="d-flex justify-content-between align-items-center ">
                                         <h6 class="font-size-14 mb-0">
-                                            Due Date</h6>
+                                            No. Of Collaterals</h6>
                                     </div>
                                     <h3 class="font-weight-semibold font-size-20 mt-3">
-                                        <img [src]="'assets/images/icons/Group 147218.svg'" alt=""> {{loanDetails?.loan_due_date? (loanDetails?.loan_due_date | date: "mediumDate"): 'Not Found'}}
+                                        <img [src]="'assets/images/icons/Group 147194.svg'" alt=""> {{loanDetails?.collateral_count? loanDetails?.collateral_count : '0'}}
                                     </h3>
                                 </nz-card>
                             </div>
