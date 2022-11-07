@@ -25,7 +25,9 @@
             <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getCheckingList()" nzAllowClear -->
             <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
             <nz-select [(ngModel)]="_currPartner" nzAllowClear nzShowSearch style="min-width: 200px;" class="mb-2 mr-2"
-                (nzFocus)="getDeliveryPartner()" (ngModelChange)="getCheckingList()"
+                (nzFocus)="getDeliveryPartner()" 
+                (nzOnSearch)="pickupPartner = global.getDataForKeyEvent('delivery_partner',$event,'PICKUP')"
+                (ngModelChange)="getCheckingList()"
                 nzPlaceHolder="Select Delivery Partner">
                 <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
                     <span nz-icon nzType="loading" class="loading-icon"></span>

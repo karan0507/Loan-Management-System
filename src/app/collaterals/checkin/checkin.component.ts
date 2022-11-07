@@ -77,7 +77,7 @@ export class CheckinComponent implements OnInit {
   setOfCheckedId = new Set<number>();
   dateFilterValues: any;
   globalBranchData: any;
-  constructor(private formBuilder: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router, private global: GlobalServicesService) { }
+  constructor(private formBuilder: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router, public global: GlobalServicesService) { }
 
   handleCancel() {
     this.isModalOpen = false;

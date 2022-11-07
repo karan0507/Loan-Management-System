@@ -6,6 +6,7 @@ import { NzMessageService } from 'ng-zorro-antd/message';
 import * as moment from 'moment';
 import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
 import { differenceInCalendarDays } from 'date-fns';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 
 @Component({
   selector: 'app-schedule-drop',
@@ -52,7 +53,8 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
     differenceInCalendarDays(current, new Date()) < 0;
-  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router:Router, private acRoute: ActivatedRoute) { }
+  constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router:Router, private acRoute: ActivatedRoute, 
+    public global: GlobalServicesService) { }
 
   canDeactivate(): boolean{
     return !this.isDirty

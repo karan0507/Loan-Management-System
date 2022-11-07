@@ -14,7 +14,13 @@
             <nz-form-item class="col-lg-4 text-left">
                <nz-form-label class="col-md-4" nzRequired >Branch Name</nz-form-label>
                 <nz-form-control class="col-md-8" nzErrorTip="Please select branch">
-                    <nz-select formControlName="branch" nzAllowClear (nzFocus)="getBranches()" (click)="isDirty = true" (ngModelChange)="getDisburseLoanList()" class="w-100"
+                    <nz-select formControlName="branch" nzAllowClear 
+                    (nzFocus)="branchList = global.getDataForKeyEvent('branch',null)" 
+                    nzShowSearch
+                    (keyup)="branchList = global.getDataForKeyEvent('branch',$event.target.value)"
+                    (nzOnSearch)="branchList = global.getDataForKeyEvent('branch',$event)"
+                    (click)="isDirty = true" 
+                    (ngModelChange)="getDisburseLoanList()" class="w-100"
                         nzPlaceHolder="Select Branch">
                         <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
                             <span nz-icon nzType="loading" class="loading-icon"></span>
@@ -30,7 +36,11 @@
                 <nz-form-label class="col-md-4"  nzRequired >Delivery Partner</nz-form-label>
                 <nz-form-control  class="col-md-8" nzErrorTip="Please select delivery dgent">
                     <!-- (nzOnSearch) -->
-                    <nz-select formControlName="pick_up_agent" nzAllowClear nzShowSearch (nzFocus)="getDeliveryPartner()" nzPlaceHolder="Select Delivery Partner">
+                    <nz-select formControlName="pick_up_agent" nzAllowClear nzShowSearch 
+                    (nzFocus)="getDeliveryPartner()" 
+                    (keyup)="deliveryAgentList = global.getDataForKeyEvent('delivery_partner',$event.target.value, 'DROP')"
+                    (nzOnSearch)="deliveryAgentList = global.getDataForKeyEvent('delivery_partner',$event, 'DROP')"
+                    nzPlaceHolder="Select Delivery Partner">
                         <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
                             <span nz-icon nzType="loading" class="loading-icon"></span>
                             Loading Data...
@@ -91,7 +101,13 @@
         <div><h5 >Loans Disbursed :</h5></div>
         <div>
             <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 20rem;" nzAllowClear nzPlaceHolder="Filter By Distributor"
-            [(ngModel)]="distributorFilter" (nzFocus)="getDistributors()" (ngModelChange)="getDisburseLoanList()">
+            [(ngModel)]="distributorFilter" 
+            (nzFocus)="getDistributors()" 
+            nzShowSearch
+            (keyup)="distributors = global?.getDataForKeyEvent('distributor',$event.target.value)"
+            (nzOnSearch)="distributors = global?.getDataForKeyEvent('distributor',$event)"
+
+            (ngModelChange)="getDisburseLoanList()">
             <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
                 <span nz-icon nzType="loading" class="loading-icon"></span>
                 Loading Data...

@@ -21,14 +21,13 @@
             <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
                 <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 20rem;" nzAllowClear nzShowSearch
                     nzPlaceHolder="Filter By Distributor" [(ngModel)]="distributorFilter"
-                    (nzFocus)="distributors = global.getDataForKeyEvent('distributor', null)"
-                    (nzOnSearch)="distributors = global.getDataForKeyEvent('distributor',$event)"
-                    (ngModelChange)="getBarcodeList()">
-                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
-                        <span nz-icon nzType="loading" class="loading-icon"></span>
-                        Loading Data...
-                    </nz-option>
-                    <nz-option *ngFor="let distributor of global.searchList; index as i" [nzValue]="distributor?.id"
+                    (nzFocus)="distributors = global.getDataForKeyEvent('distributor')" (keyup)="distributors = global.getDataForKeyEvent('distributor',$event.target.value)" 
+                     (ngModelChange)="getBarcodeList()">
+                     <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                         <span nz-icon nzType="loading" class="loading-icon"></span>
+                         Loading Data...
+                       </nz-option>
+                    <nz-option *ngFor="let distributor of distributors; index as i" [nzValue]="distributor?.id"
                         [nzLabel]="distributor?.firm_name"></nz-option>
                 </nz-select>
                 <nz-select class="mb-xl-0 mb-2" style="min-width: 20rem;" nzAllowClear nzShowSearch
