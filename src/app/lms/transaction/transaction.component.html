@@ -26,7 +26,7 @@
                 <nz-range-picker [(ngModel)]="dateFilterValues" [nzRanges]="customRanges"
                     (ngModelChange)="getTransactionList()" [nzDisabledDate]="disabledDate" class="mb-xl-0 mb-2 me-2"
                     style="min-width: 10rem;"></nz-range-picker>
-                <nz-select class="mb-xl-0 me-2 mb-2" style="min-width: 10rem;" nzAllowClear [(ngModel)]="currTransactionType"
+                <nz-select  class="mb-xl-0 me-2 mb-2" style="min-width: 20rem;" nzAllowClear [(ngModel)]="currTransactionType"
                     (ngModelChange)="getTransactionList()" 
                     nzPlaceHolder="Filter By Transaction Type">
                     <nz-option [nzValue]="'Repayment'" nzLabel="Repayment"></nz-option>
@@ -34,7 +34,7 @@
                     <nz-option [nzValue]="'Disbursement'" nzLabel="Disbursement"></nz-option>
                     <!-- <nz-option [nzValue]="'Debit'" nzLabel="Debit"></nz-option> -->
                 </nz-select>
-                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzAllowClear [(ngModel)]="currPayStatus"
+                <nz-select class="mb-xl-0 mb-2" style="min-width: 20rem;" nzAllowClear [(ngModel)]="currPayStatus"
                     (ngModelChange)="getTransactionList()" 
                     nzPlaceHolder="Filter By Payment Status">
                     <nz-option [nzValue]="'SUCCESS'" nzLabel="SUCCESS"></nz-option>
