@@ -1,3 +1,4 @@
+import { NgxPermissionsModule } from 'ngx-permissions';
 import { AgmCoreModule } from '@agm/core';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -26,6 +27,7 @@ import { SharedModule } from '../shared/shared.module';
     NgChartjsModule,
     SharedModule,
     AgmCoreModule,
+    NgxPermissionsModule
     // googlemapmo
   ]
 })

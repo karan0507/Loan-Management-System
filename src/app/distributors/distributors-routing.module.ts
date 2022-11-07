@@ -1,3 +1,4 @@
+import { NgxPermissionsGuard } from 'ngx-permissions';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { DirtycheckGuard } from '../shared/services/dirtycheck.guard';
@@ -14,11 +15,17 @@ const routes: Routes = [
       parent: 'Distributors',
       title: 'Distributors List',
       custom_url: 'distributors',
+      canActivate: [NgxPermissionsGuard],
       globalCommonData:{
         hideBranchFilter : false,
         hidGlobalButton : false,
         btn_name: '+ Add Distributor',
-        btn_url:'distributors/add-distributor'
+        btn_url:'distributors/add-distributor',
+        slug_name:'add _distributor',
+         permissions: {
+                only: 'view_distributor',
+                redirectTo: 'authentication/error-1'
+            }
         },
     }
   },
