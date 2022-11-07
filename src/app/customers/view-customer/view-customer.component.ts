@@ -307,8 +307,10 @@ export class ViewCustomerComponent implements OnInit {
         this.documentData = res?.data?.customer_details?.kycdocument;
         this.kycdetail = res?.data.customer_details?.kycdetail
         this.aadharNo = res?.data.customer_details?.kycdetail?.aadhar_no
-        this.pan = res?.data.customer_details?.kycdetail?.pan
+        this.pan = res?.data?.customer_details?.kycdetail?.pan_no
         res?.data?.application_status;
+        console.log(this.pan,"pan");
+
         let array = [];
         for (let [key, value] of Object.entries(res?.data?.application_status)) {
           console.log(key.replace(/_/g," "));
