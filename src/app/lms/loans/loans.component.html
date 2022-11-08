@@ -23,10 +23,20 @@
                     (nzFocus)=" global.getDataForKeyEvent('distributor', null)"
                     (nzOnSearch)=" global.getDataForKeyEvent('distributor',$event)"
                     (ngModelChange)="getLoansList()">
+<<<<<<< HEAD
 
                     <nz-option *ngFor="let distributor of global.searchList; index as i"
                         [nzValue]="distributor?.firm_name" [nzLabel]="distributor?.firm_name"></nz-option>
                         </nz-select>    
+=======
+                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                        <span nz-icon nzType="loading" class="loading-icon"></span>
+                        Loading Data...
+                    </nz-option>
+                    <nz-option *ngFor="let distributor of distributors; index as i" [nzValue]="distributor?.firm_name"
+                        [nzLabel]="distributor?.firm_name"></nz-option>
+                </nz-select>
+>>>>>>> c2aaed3b3e288d610e8591e4e1d3f79c0455d78d
 
                 <nz-select class="mb-2 me-2" [(ngModel)]="customerFilter"
                     (nzFocus)="global.getDataForKeyEvent('customer', null)"
@@ -40,6 +50,7 @@
                         [nzLabel]="customer?.first_name"></nz-option>   
                     
                 </nz-select>
+
                 <nz-select name="value" class="mb-2" [(ngModel)]="status" style="min-width: 10rem;"
                     (nzFocus)="global.getStatus('for_lms')" (ngModelChange)="getLoansList()"
                     nzPlaceHolder="Choose status" nzAllowClear nzShowSearch>
