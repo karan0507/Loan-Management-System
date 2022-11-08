@@ -76,9 +76,6 @@ export class GlobalServicesService {
             clearTimeout(this.debounce);
             this.debounce = setTimeout(() => {
                   let data = {}
-                  data['page'] = 1;
-                  data['limit'] = '30';
-                  // data['keyword'] = search;
                   if (type == 'branch') {
                         data['keyword'] = search;
                         this.http.getBranchList(data).subscribe((res: any) => {
@@ -136,10 +133,34 @@ export class GlobalServicesService {
                         if (search) {
                               data['keyword'] = search;
                         }
-                        data['status_id'] = 1
+                        // data['status_id'] = 1
                         this.http.getParentLendersList(data).subscribe((res: any) => {
                               if (res?.success) {
                                     this.searchList = res?.data?.results
+                              }
+                        })
+
+                  }
+                  if (type == 'role') {
+                        if (search) {
+                              data['keyword'] = search;
+                        }
+                        data['status_id'] = 1
+                        this.http.getRoles().subscribe((res: any) => {
+                              if (res?.success) {
+                                    this.searchList = res?.data;
+                              }
+                        })
+
+                  }
+                  if (type == 'designation') {
+                        if (search) {
+                              data['keyword'] = search;
+                        }
+                        data['status_id'] = 1
+                        this.http.getDesignations().subscribe((res: any) => {
+                              if (res?.success) {
+                                    this.searchList = res?.data;
                               }
                         })
 
