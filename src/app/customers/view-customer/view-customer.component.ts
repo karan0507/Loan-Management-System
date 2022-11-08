@@ -220,6 +220,7 @@ export class ViewCustomerComponent implements OnInit {
       if (res?.success) {
         this.message.success(res?.message);
         this.cardLoader['btnLoader'] = false;
+        this.handleCancel()
       } else {
         this.message.error(res?.message)
         this.cardLoader['btnLoader'] = false;
