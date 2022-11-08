@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { NzUploadChangeParam, NzUploadFile } from 'ng-zorro-antd/upload';
 import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
 
 @Component({
@@ -16,7 +17,7 @@ export class AddLenderComponent implements OnInit, ComponentCanDeactivate {
   addLenderForm: FormGroup;
   isDirty =false;
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router,
-    private acRoute: ActivatedRoute,
+    private acRoute: ActivatedRoute, public global: GlobalServicesService
     ) {  
   }
   canDeactivate(): boolean{
@@ -68,6 +69,7 @@ export class AddLenderComponent implements OnInit, ComponentCanDeactivate {
 
     if(this.isEditMode){
       this.getStates();
+      this.getLenders();
       this.setValuesForEdit();
     }
   }
@@ -178,6 +180,10 @@ export class AddLenderComponent implements OnInit, ComponentCanDeactivate {
     }
     this.addLenderForm.get('lender').setValidators([Validators.required]);
     this.addLenderForm.get('lender').updateValueAndValidity();
+    this.getLenders();
+  }
+
+  getLenders(){
     this.http.getParentLendersList().subscribe(res=>{
       if (res?.success) {
         this.parentLenderList = res?.data?.results;

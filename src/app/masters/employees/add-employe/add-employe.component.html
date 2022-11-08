@@ -22,20 +22,12 @@
       </nz-form-control>
     </nz-form-item>
 
-    <!-- employeeCode
-    <nz-form-item class="col-lg-6">
-      <nz-form-label [nzSpan]="9" nzRequired class="text-left">Employee Code</nz-form-label>
-      <nz-form-control [nzSpan]="14" >
-        <input nz-input formControlName="employeeCode" (change)="isDirty = true"/>
-      </nz-form-control>
-    </nz-form-item> -->
-
     <!-- associatedTeam -->
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Associated Team</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="associatedTeamErrorTpl">
-        <nz-select formControlName="associatedTeam" (nzFocus)="getTeamDepartments()" nzPlaceHolder="Please Select Associated Team" (click)="isDirty = true">
-          <nz-option *ngFor="let teamDepartment of teamDepartmentList" [nzValue]="teamDepartment.id"
+        <nz-select formControlName="associatedTeam" nzShowSearch nzAllowClear (nzFocus)=" global.getDataForKeyEvent('team', null)" (nzOnSearch)="global.getDataForKeyEvent('team',$event)" nzPlaceHolder="Please Select Associated Team" (click)="isDirty = true">
+          <nz-option *ngFor="let teamDepartment of global.searchList" [nzValue]="teamDepartment.id"
             [nzLabel]="teamDepartment.name"></nz-option>
             <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
               <span nz-icon nzType="loading" class="loading-icon"></span>
@@ -52,8 +44,8 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Designation</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="designationErrorTpl">
-        <nz-select formControlName="designation" (nzFocus)="getDesignations()" nzPlaceHolder="Please Select Designation" (click)="isDirty = true">
-          <nz-option *ngFor="let designation of designationsList" [nzValue]="designation.id"
+        <nz-select formControlName="designation" nzShowSearch nzAllowClear (nzFocus)=" global.getDataForKeyEvent('designation', null)" (nzOnSearch)="global.getDataForKeyEvent('designation',$event)" nzPlaceHolder="Please Select Designation" (click)="isDirty = true">
+          <nz-option *ngFor="let designation of  global.searchList" [nzValue]="designation.id"
             [nzLabel]="designation.name"></nz-option>
             <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
               <span nz-icon nzType="loading" class="loading-icon"></span>
@@ -70,8 +62,8 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Work Role</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="roleErrorTpl">
-        <nz-select formControlName="role" (nzFocus)="getRoles()" nzPlaceHolder="Please Select Work Role" (click)="isDirty = true">
-          <nz-option *ngFor="let role of roleList" (click)="isDirty = true" [nzValue]="role.id" [nzLabel]="role.name"></nz-option>
+        <nz-select formControlName="role" nzShowSearch nzAllowClear (nzFocus)=" global.getDataForKeyEvent('role', null)" (nzOnSearch)="global.getDataForKeyEvent('role',$event)" nzPlaceHolder="Please Select Work Role" (click)="isDirty = true">
+          <nz-option *ngFor="let role of  global.searchList" (click)="isDirty = true" [nzValue]="role.id" [nzLabel]="role.name"></nz-option>
           <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
             <span nz-icon nzType="loading" class="loading-icon"></span>
             Loading Data...
@@ -86,10 +78,10 @@
     <!-- reportingManager -->
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Reporting Manager</nz-form-label>
-      <nz-form-control [nzSpan]="14" (nzFocus)="getReportingManagers()" [nzErrorTip]="reportingManagerErrorTpl">
-        <nz-select formControlName="reportingManager" nzPlaceHolder="Please Select Reporting Manager" (nzFocus)="getReportingManagers()" (click)="isDirty = true">
-          <nz-option class=" text-capitalize" *ngFor="let manager of reportingManagersList" [nzValue]="manager.id"
-            [nzLabel]="manager.first_name +' '+ manager.last_name"></nz-option>
+      <nz-form-control [nzSpan]="14"  [nzErrorTip]="reportingManagerErrorTpl">
+        <nz-select formControlName="reportingManager" nzShowSearch nzAllowClear nzPlaceHolder="Please Select Reporting Manager" (nzFocus)=" global.getDataForKeyEvent('manager', null)" (nzOnSearch)="global.getDataForKeyEvent('manager',$event)" (click)="isDirty = true">
+          <nz-option class=" text-capitalize" *ngFor="let manager of  global.searchList" [nzValue]="manager.id"
+            [nzLabel]="manager?.first_name +' '+ manager?.last_name"></nz-option>
             <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
               <span nz-icon nzType="loading" class="loading-icon"></span>
               Loading Data...
@@ -104,10 +96,10 @@
     <!-- branch -->
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Assign Branch</nz-form-label>
-      <nz-form-control [nzSpan]="14" (nzFocus)="getBranches()" nzErrorTip="Please select Branch">
+      <nz-form-control [nzSpan]="14"  nzErrorTip="Please select Branch">
 
-        <nz-select  formControlName="branch" nzMode="multiple"  [nzMaxTagCount]="1" (nzFocus)="getBranches()" nzPlaceHolder="Please select branch" (click)="isDirty = true">
-          <nz-option *ngFor="let option of branchList" [nzLabel]="option.branch_name" [nzValue]="option.id"></nz-option>
+        <nz-select  formControlName="branch"  nzMode="multiple"  [nzMaxTagCount]="1" (nzFocus)=" global.getDataForKeyEvent('branch', null)" (nzOnSearch)="global.getDataForKeyEvent('branch',$event)" nzPlaceHolder="Please select branch" (click)="isDirty = true" nzShowSearch nzAllowClear>
+          <nz-option *ngFor="let option of global.searchList" [nzLabel]="option.branch_name" [nzValue]="option.id"></nz-option>
           <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
             <span nz-icon nzType="loading" class="loading-icon"></span>
             Loading Data...
