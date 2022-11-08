@@ -23,7 +23,7 @@
                     nzPlaceHolder="Filter By Distributor" [(ngModel)]="distributorFilter"
                     (nzFocus)=" global.getDataForKeyEvent('distributor', null)" (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)" 
                      (ngModelChange)="getBarcodeList()" nzAllowClear nzShowSearch>
-                     <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                     <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                          <span nz-icon nzType="loading" class="loading-icon"></span>
                          Loading Data...
                        </nz-option>
@@ -122,7 +122,7 @@
                     (nzFocus)=" global.getDataForKeyEvent('distributor', null)" (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)">
                         <nz-option *ngFor="let distributor of global.searchList" [nzValue]="distributor.id"
                             [nzLabel]="distributor.firm_name"></nz-option>
-                        <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                        <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                             <span nz-icon nzType="loading" class="loading-icon"></span>
                             Loading Data...
                         </nz-option>

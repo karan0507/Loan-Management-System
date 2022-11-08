@@ -64,12 +64,12 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">State</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="stateErrorTpl">
-        <nz-select formControlName="state" nzShowSearch nzAllowClear (nzFocus)=" global.getDataForKeyEvent('state', null)" (nzOnSearch)="global.getDataForKeyEvent('state',$event)" nzPlaceHolder="Select State"  (click)="isDirty = true">
-          <nz-option *ngFor="let state of statesList" [nzValue]="state?.id" [nzLabel]="state?.name"></nz-option>
+        <nz-select formControlName="state" nzShowSearch nzAllowClear (nzFocus)="getStates()"  nzPlaceHolder="Select State"  (click)="isDirty = true">
           <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
             <span nz-icon nzType="loading" class="loading-icon"></span>
             Loading Data...
           </nz-option>
+          <nz-option *ngFor="let state of statesList" [nzValue]="state?.id" [nzLabel]="state?.name"></nz-option>
         </nz-select>
         <ng-template #stateErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please Select your State!</ng-container>
@@ -103,8 +103,12 @@
     <nz-form-item class="col-lg-6" *ngIf="lenderType=='Child'">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Select Lender</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="lenderErrorTpl">
-        <nz-select formControlName="lender" nzShowSearch nzAllowClear nzPlaceHolder="Select Lender" (nzFocus)=" global.getDataForKeyEvent('lender', null)" (nzOnSearch)="global.getDataForKeyEvent('lender',$event)" (click)="isDirty = true">
-          <nz-option *ngFor="let lender of global.searchList" [nzValue]="lender?.id" [nzLabel]="lender?.display_name"></nz-option>
+        <nz-select formControlName="lender" nzShowSearch nzAllowClear nzPlaceHolder="Select Lender" (nzFocus)="getLenders()" (nzOnSearch)="global.getDataForKeyEvent('lender',$event)" (click)="isDirty = true">
+          <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+            <span nz-icon nzType="loading" class="loading-icon"></span>
+            Loading Data...
+          </nz-option>
+          <nz-option *ngFor="let lender of parentLenderList" [nzValue]="lender?.id" [nzLabel]="lender?.display_name"></nz-option>
         </nz-select>
         <ng-template #lenderErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please Select Lender!</ng-container>

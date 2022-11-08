@@ -48,12 +48,12 @@
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">State</nz-form-label>
         <nz-form-control [nzSpan]="14"  [nzErrorTip]="stateErrorTpl">
-          <nz-select class="w-100" nzShowSearch nzAllowClear (nzFocus)=" global.getDataForKeyEvent('state', null)" (nzOnSearch)="global.getDataForKeyEvent('state',$event)"  nzPlaceHolder="Select State" formControlName="state" (change)="isDirty = true" nzShowSearch nzAllowClear>
+          <nz-select class="w-100" nzShowSearch nzAllowClear (nzFocus)="getStates()"  nzPlaceHolder="Select State" formControlName="state" (change)="isDirty = true" nzShowSearch nzAllowClear>
             <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
               <span nz-icon nzType="loading" class="loading-icon"></span>
               Loading Data...
             </nz-option>
-            <nz-option *ngFor="let item of global.searchList" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
+            <nz-option *ngFor="let item of states" [nzValue]="item?.id" [nzLabel]="item?.name"></nz-option>
           </nz-select>
           <ng-template #stateErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please select state!</ng-container>
@@ -81,22 +81,22 @@
               <label nz-radio [nzValue]="2" (click)="isDirty = true" >Assign Lender</label>
             </nz-radio-group>
             <div class="my-3">
-              <nz-select nzShowSearch nzAllowClear *ngIf="this.addVaultForm.get('branchLenderToggle').value=='1'" (nzFocus)=" global.getDataForKeyEvent('branch', null)" (nzOnSearch)="global.getDataForKeyEvent('branch',$event)"  formControlName="branch_value"
+              <nz-select nzShowSearch nzAllowClear *ngIf="this.addVaultForm.get('branchLenderToggle').value=='1'" (nzFocus)="getBranches()"  formControlName="branch_value"
                nzMode="multiple"  nzPlaceHolder="Select Branch" (click)="isDirty = true">
                <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
                  <span nz-icon nzType="loading" class="loading-icon"></span>
                  Loading Data...
                </nz-option>
-                <nz-option *ngFor="let branch of global.searchList" [nzValue]="branch.id" [nzLabel]="branch.branch_name">
+                <nz-option *ngFor="let branch of branchList" [nzValue]="branch.id" [nzLabel]="branch.branch_name">
                 </nz-option>
               </nz-select>
-              <nz-select nzShowSearch nzAllowClear *ngIf="this.addVaultForm.get('branchLenderToggle').value=='2'" (nzFocus)=" global.getDataForKeyEvent('lender', null)" (nzOnSearch)="global.getDataForKeyEvent('lender',$event)"  (change)="isDirty = true"
+              <nz-select nzShowSearch nzAllowClear *ngIf="this.addVaultForm.get('branchLenderToggle').value=='2'" (nzFocus)="getLenderList()"  (change)="isDirty = true"
               formControlName="lender_value" nzPlaceHolder="Select Lender">
               <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
                 <span nz-icon nzType="loading" class="loading-icon"></span>
                 Loading Data...
               </nz-option>
-                <nz-option *ngFor="let item of global.searchList" [nzValue]="item.id" [nzLabel]="item.display_name">
+                <nz-option *ngFor="let item of lenderList" [nzValue]="item.id" [nzLabel]="item.display_name">
                 </nz-option>
               </nz-select>
             </div>
