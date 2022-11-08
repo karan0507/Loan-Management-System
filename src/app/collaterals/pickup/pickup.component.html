@@ -32,15 +32,25 @@
                 <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
                 <nz-select class="mb-2 mr-2" style="min-width: 20rem;" nzAllowClear nzShowSearch
                     nzPlaceHolder="Filter By Distributor"   [(ngModel)]="currDistributor" 
-                    (nzFocus)="getDistributors()"
+                    (nzFocus)="distributorList = globalService?.getDataForKeyEvent('distributor',null)"
                     (nzOnSearch)="distributorList = globalService?.getDataForKeyEvent('distributor',$event)" 
                      (ngModelChange)="getPickupData()">
+                     <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                        <span nz-icon nzType="loading" class="loading-icon"></span>
+                        Loading Data...
+                    </nz-option>
                     <nz-option *ngFor="let distributor of distributorList; index as i" [nzValue]="distributor?.id"
                         [nzLabel]="distributor?.firm_name"></nz-option>
                 </nz-select>
                 <nz-select [(ngModel)]="_currPartner" nzAllowClear nzShowSearch style="min-width: 200px;" class="mb-2 mr-2"
-                    (nzFocus)="getDeliveryPartner()" (ngModelChange)="getPickupData()"
+                    (nzFocus)="getDeliveryPartner()"
+                    (nzOnSearch)="pickupPartner = globalService?.getDataForKeyEvent('delivery_partner',$event,'PICKUP')"
+                    (ngModelChange)="getPickupData()"
                     nzPlaceHolder="Select Delivery Partner">
+                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                        <span nz-icon nzType="loading" class="loading-icon"></span>
+                        Loading Data...
+                    </nz-option>
                     <nz-option *ngFor="let item of pickupPartner" [nzValue]="item?.id" [nzLabel]="item?.first_name">
                     </nz-option>
                     <!-- <nz-option nzValue="SP" nzLabel="raj"></nz-option> -->
