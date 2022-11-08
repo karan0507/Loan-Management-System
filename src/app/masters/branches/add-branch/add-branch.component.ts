@@ -6,6 +6,7 @@ import { Observable } from 'rxjs';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { saveAs } from 'file-saver';
 import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 
 @Component({
   selector: 'app-add-branch',
@@ -17,7 +18,7 @@ export class AddBranchComponent implements OnInit, ComponentCanDeactivate {
   addBranchForm: FormGroup;
   isDirty =false;
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router,
-    private acRoute: ActivatedRoute) {
+    private acRoute: ActivatedRoute,  public global: GlobalServicesService) {
   }
   canDeactivate(): boolean{
     return !this.isDirty

@@ -4,7 +4,7 @@
     </div>
     <nz-card>
         <div class="row mb-3">
-            <div class="col-xl-3 mb-xl-0 mb-2 d-flex">
+            <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                     <input type="text" [(ngModel)]="searchValue" nz-input placeholder="Search by name, mobile"
                         (keyup.enter)="getPayoutList()" />
@@ -18,7 +18,7 @@
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
-            <div class="col-xl-9 mb-3 d-flex justify-content-xl-end flex-wrap">
+            <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
                 <!-- <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear nzShowSearch
                     nzPlaceHolder="Filter By Distributor" [(ngModel)]="distributorFilter" (nzFocus)="getDistributors()"
                     (ngModelChange)="getPayoutList()">
@@ -146,9 +146,8 @@
                 <nz-form-label [nzSpan]="9" class=" text-left">Loan Detail</nz-form-label>
                 <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
 
-                    <nz-select class="w-100" nzPlaceHolder="Select Loan" formControlName="loan_detail" nzShowSearch
-                        nzAllowClear (nzFocus)="getLoansList()" (click)="isDirty = true">
-                        <nz-option *ngFor="let item of loanList" [nzValue]="item?.loan_detail_id" [nzLabel]="item?.loan_unique_id">
+                    <nz-select class="w-100" nzPlaceHolder="Select Loan" formControlName="loan_detail" nzShowSearch nzAllowClear (nzFocus)=" global.getDataForKeyEvent('loan', null)" (nzOnSearch)="global.getDataForKeyEvent('loan',$event)"  (click)="isDirty = true">
+                        <nz-option *ngFor="let item of global.searchList" [nzValue]="item?.loan_detail_id" [nzLabel]="item?.loan_unique_id">
                         </nz-option>
                     </nz-select>
 

@@ -7,15 +7,15 @@ const routes: Routes = [
     {
         path: 'home',
         component: DashboardComponent,
-        // canActivate: [NgxPermissionsGuard],
+        canActivate: [NgxPermissionsGuard],
         data: {
             title: 'Dashboard',
             headerDisplay: "none",
             parent: 'Dashboard',
-            // permissions: {
-            //     only: 'view_dashboard',
-            //     redirectTo: 'authentication/error-1'
-            // }
+            permissions: {
+                only: 'view_dashboard',
+                redirectTo: 'authentication/error-1'
+            }
         }
     }
 ];

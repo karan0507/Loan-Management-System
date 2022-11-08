@@ -37,6 +37,8 @@ date: any
 currentCustomerData: any;
 currDistributor:any;
 distributorList : any = [];
+isLoading: boolean = false;
+
 
 disabledDate = (current: Date): boolean =>
   // Can not select days before today and today
@@ -188,8 +190,10 @@ getDeliveryPartner() {
   data['page'] = 1;
   data['limit'] = 30;
   data['role'] = 9
+  this.isLoading = true;
   this.http.getEmployeeList(data).subscribe((res: any) => {
     if (res?.success) {
+      this.isLoading = false;
       this.pickupPartner = res?.data?.results  
       console.log(this.pickupPartner, "partner");
       for(var i=0;i<this.pickupPartner.length;i++){
@@ -197,6 +201,7 @@ getDeliveryPartner() {
        console.log(this._currPartner,"single partner");
      }
     } else {
+      this.isLoading = false;
       this.message.error(res?.message)
     }
   
@@ -264,10 +269,13 @@ getDistributors(){
   let data = {}
    data['page'] = 1;
    data['limit'] = 30
+   this.isLoading = true;
   this.http.getDistributorsList(data).subscribe((res: any) => {
     if(res?.success){
+      this.isLoading = false;
       this.distributorList = res?.data?.results
     }else{
+      this.isLoading = false;
       this.message.error(res?.message)
     }  
 })

@@ -67,6 +67,8 @@ export class PickupComponent implements OnInit {
   events: any
   isCalendarView: boolean = false;
   globalBranchData: any;
+  isLoading: boolean = false;
+
   unsubscribeList = { 'branchId': null };
 
   constructor(private router: Router, private acroute: ActivatedRoute, public globalService: GlobalServicesService, private _http: HttpService,
@@ -103,12 +105,21 @@ export class PickupComponent implements OnInit {
   }
 
   getDeliveryPartner() {
+
     let data = {}
     data['page'] = 1;
     data['limit'] = 30;
     data['role'] = 9
+    this.isLoading = true;
     this._http.getEmployeeList(data).subscribe((res: any) => {
-      this.pickupPartner = res?.data?.results
+      if(res?.success){
+        this.isLoading = false;
+        this.pickupPartner = res?.data?.results
+      }else {
+        this.isLoading = false;
+        this.message.error(res?.message)
+      }
+      
     })
   }
 
@@ -229,15 +240,19 @@ export class PickupComponent implements OnInit {
     this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.selectedIndex } });
     this.getPickupData()
   }
+
   getDistributors() {
     let data = {}
     data['page'] = 1;
     data['limit'] = 30
     data['status_id'] = 1
+    this.isLoading = true;
     this._http.getDistributorsList(data).subscribe((res: any) => {
       if (res?.success) {
+        this.isLoading = false;
         this.distributorList = res?.data?.results
       } else {
+        this.isLoading = false;
         this.message.error(res?.message)
       }
     })

@@ -9,12 +9,14 @@
     </ng-template>
 </nz-page-header>
 <section *ngFor="let data of authTableData; index as i">
-<nz-card class="bg-light-gray mb-0">
+<nz-card class="bg-light-gray mb-0" [nzLoading]="api_loader['listLoader']">
     <div class="d-flex justify-content-between">
         <h6 class="my-2">{{data.rule_text}}</h6>
         <div class="d-flex">
-            <h6 class="my-2" *ngIf="i==0">₹ {{data.value}}</h6>
+            <h6 class="my-2" *ngIf="i==0 ">₹ {{data.value}}</h6>
             <h6 class="my-2" *ngIf="i==1"> {{(Math.floor(data.value))}}</h6>
+            <h6 class="my-2" *ngIf="i==2">{{data.value}}%</h6>
+            
             <a class="text-dark font-size-20 ms-4" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
                 [nzPlacement]="'bottomRight'" [nzDropdownMenu]="editDropDown1">
                 <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
@@ -52,19 +54,20 @@
     </div>
 </nz-card> -->
 
-<nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="formValue==0? modalTitle1: modalTitle2" [nzContent]="modalContent" [nzFooter]="modalFooter"
+<nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="modalTitle" [nzContent]="modalContent" [nzFooter]="modalFooter"
     [nzClosable]="true" [nzWidth]="600" (nzOnCancel)="handlecancel()">
 
-    <ng-template #modalTitle1>Edit Maximum Loan Amount</ng-template>
+    <!-- <ng-template #modalTitle1>Edit Maximum Loan Amount</ng-template>
     <ng-template #modalTitle2>
         <div>Edit Maximum No. of Loans</div>
         <p class=" font-size-12">Maximum No. of Loans Per Cusomer</p>
     </ng-template>
+    <ng-template #modalTitle1>Edit Maximum Loan Am</ng-template> -->
     <ng-template #modalContent>
         <!-- loan amount form  -->
-        <form nz-form [formGroup]="loanAmountForm" *ngIf="formValue==0">
+        <form nz-form [formGroup]="loanAmountForm" *ngIf="formValue==0 || formValue==2">
             <nz-form-item>
-                <nz-form-label [nzSpan]="24" class=" text-left">Current Maximum Loan Amount</nz-form-label>
+                <nz-form-label [nzSpan]="24" class=" text-left">{{formlabel1}}</nz-form-label>
                 <nz-form-control [nzSpan]="24" >
                     <input type="text" nz-input formControlName="currentLoanAmount" readonly placeholder="Type New Value" />
                     <!-- <span class="text-primary" *ngIf="rupeesValue.length>0">{{'₹'+(rupeesValue)}}</span> -->
@@ -74,7 +77,7 @@
                 </nz-form-control>
             </nz-form-item>
             <nz-form-item>
-                <nz-form-label [nzSpan]="24" class=" text-left">New Maximum Loan Amount</nz-form-label>
+                <nz-form-label [nzSpan]="24" class=" text-left">{{formlabel2}}</nz-form-label>
                 <nz-form-control [nzSpan]="24" [nzErrorTip]="amountErrorTpl">
                     <input type="text" nz-input formControlName="newLoanAmount" placeholder="Type New Value" allowDecimal/>
                     <!-- <span class="text-primary" *ngIf="rupeesValue.length>0">{{'₹'+(rupeesValue)}}</span> -->
@@ -113,7 +116,7 @@
         <button nz-button nzType="default" (click)="handlecancel()">Cancel</button>
         <button nz-button  nzType="primary" *ngIf="formValue==0" [disabled]="!loanAmountForm.valid" (click)="onSave($event)" [nzLoading]="isOkLoading">Save</button>
         <button nz-button  nzType="primary" *ngIf="formValue==1" [disabled]="!NumOfloanForm.valid" (click)="onSave($event)" [nzLoading]="isOkLoading">Save</button>
-
+        <button nz-button  nzType="primary" *ngIf="formValue==2" [disabled]="!loanAmountForm.valid" (click)="onSave($event)" [nzLoading]="isOkLoading">Save</button>
     </ng-template>
 
 </nz-modal>

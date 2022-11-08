@@ -44,6 +44,11 @@ const routes: Routes = [
             hidGlobalButton: false,
             btn_name: '+ Schedule Pickup',
             btn_url: '/collaterals/pickup/schedule-pickup'
+            // slug_name:'add _distributor',
+            // permissions: {
+            //   only: 'view_distributor',
+            //   redirectTo: 'authentication/error-1'
+            // }
           },
         }
       },

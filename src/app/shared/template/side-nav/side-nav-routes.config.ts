@@ -2,7 +2,7 @@ import { SideNavInterface } from '../../interfaces/side-nav.type';
 export const ROUTES: SideNavInterface[] = [
     {
         path: '/dashboard/home',
-        permission: '',
+        permission: 'view_dashboard',
         title: 'Dashboard',
         iconType: 'nzIcon',
         iconTheme: 'outline',
@@ -11,7 +11,7 @@ export const ROUTES: SideNavInterface[] = [
     },
     {
         path: 'masters',
-        permission: '',
+        permission: 'view_masters',
         title: 'Masters',
         iconType: 'nzIcon',
         iconTheme: 'outline',
@@ -19,7 +19,7 @@ export const ROUTES: SideNavInterface[] = [
         submenu: [
             {
                 path: 'masters/employee',
-                permission: '',
+                permission: 'view_employee',
                 title: 'Employees',
                 iconType: '',
                 icon: '',
@@ -37,7 +37,7 @@ export const ROUTES: SideNavInterface[] = [
             // },
             {
                 path: 'masters/branches',
-                permission: '',
+                permission: 'view_branches',
                 title: 'Branches',
                 iconType: '',
                 icon: '',
@@ -46,7 +46,7 @@ export const ROUTES: SideNavInterface[] = [
             },
             {
                 path: 'masters/vaults',
-                permission: '',
+                permission: 'view_vaults',
                 title: 'Vaults',
                 iconType: '',
                 icon: '',
@@ -55,7 +55,7 @@ export const ROUTES: SideNavInterface[] = [
             },
             {
                 path: 'masters/scheme',
-                permission: '',
+                permission: 'view_scheme',
                 title: 'Schemes',
                 iconType: '',
                 icon: '',
@@ -66,7 +66,7 @@ export const ROUTES: SideNavInterface[] = [
     },
     {
         path: 'distributors',
-        permission: '',
+        permission: 'view_distributor',
         title: 'Distributors',
         iconType: 'nzIcon',
         iconTheme: 'outline',
@@ -75,7 +75,7 @@ export const ROUTES: SideNavInterface[] = [
     },
     {
         path: 'customer',
-        permission: '',
+        permission: 'view_customer',
         title: 'Customer',
         iconType: 'nzIcon',
         iconTheme: 'outline',
@@ -84,7 +84,7 @@ export const ROUTES: SideNavInterface[] = [
     },
     {
         path: 'lms',
-        permission: '',
+        permission: 'view_lms',
         title: 'LMS',
         iconType: 'nzIcon',
         iconTheme: 'outline',
@@ -101,7 +101,7 @@ export const ROUTES: SideNavInterface[] = [
             },
             {
                 path: 'lms/loans',
-                permission: '',
+                permission: 'view_loans',
                 title: 'Loans',
                 iconType: '',
                 icon: '',
@@ -110,7 +110,7 @@ export const ROUTES: SideNavInterface[] = [
             },
             {
                 path: 'lms/transaction',
-                permission: '',
+                permission: 'view_transactions',
                 title: 'Transaction',
                 iconType: '',
                 icon: '',
@@ -129,7 +129,7 @@ export const ROUTES: SideNavInterface[] = [
             },
             {
                 path: 'lms/repayments',
-                permission: '',
+                permission: 'view_repayments',
                 title: 'Repayments',
                 iconType: '',
                 icon: '',
@@ -139,7 +139,7 @@ export const ROUTES: SideNavInterface[] = [
           
             {
                 path: 'lms/cash-collection',
-                permission: '',
+                permission: 'view_cash_collections',
                 title: 'Cash Collection',
                 iconType: '',
                 icon: '',
@@ -148,7 +148,7 @@ export const ROUTES: SideNavInterface[] = [
             },
             {
                 path: 'lms/lms-calculation',
-                permission: '',
+                permission: 'view_lms_calculations',
                 title: 'LMS Calculation',
                 iconType: '',
                 icon: '',
@@ -157,7 +157,7 @@ export const ROUTES: SideNavInterface[] = [
             },
             {
                 path: 'lms/escrow-statement',
-                permission: '',
+                permission: 'view_escrowstatement',
                 title: 'Escrow Statement',
                 iconType: '',
                 icon: '',
@@ -178,7 +178,7 @@ export const ROUTES: SideNavInterface[] = [
         submenu: [
             {
                 path: '/lenders/parent-lenders',
-                permission: '',
+                permission: 'view_parent_lender',
                 title: 'Lender Parent',
                 iconType: '',
                 icon: '',
@@ -187,7 +187,7 @@ export const ROUTES: SideNavInterface[] = [
             },
             {
                 path: '/lenders/child-lenders',
-                permission: '',
+                permission: 'view_lenders',
                 title: 'Lender',
                 iconType: '',
                 icon: '',

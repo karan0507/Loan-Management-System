@@ -1,7 +1,3 @@
-<!-- <div class="header_breadcrumb_section justify-content-md-end">
-    <button nz-button nzType="primary" [routerLink]="['add-customer']" class=" text-white border-0">+ Add
-        Customer</button>
-</div> -->
 <nz-card>
     <div class="row mb-3">
         <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
@@ -21,7 +17,7 @@
         <div class="col-xl-8 mb-0 d-flex justify-content-xl-end flex-wrap">
             <nz-range-picker [(ngModel)]="date" [(ngModel)]="globalDateRangeFilterData" [nzDisabledDate]="disabledDate"
                 (ngModelChange)="getCustomersData()" class="mb-2 mr-2" [nzRanges]="customRanges"></nz-range-picker>
-            <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getCustomersData()" nzAllowClear -->
+             <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getCustomersData()" nzAllowClear -->
             <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
         <nz-select class="mb-2 mr-2" style="min-width: 10rem;" [(ngModel)]="currDistributor" nzAllowClear
             (ngModelChange)="getCustomersData()" (nzFocus)="getDistributorList()" (keyup.enter)="global" nzPlaceHolder="Filter By Distributor">
@@ -113,7 +109,7 @@
                                 <ul nz-menu>
                                     <!-- [routerLink]="['edit-form']" [queryParams]="{id: data?.id}" -->
                                     <!-- *ngxPermissionsOnly="['edit_application']" -->
-                                    <li nz-menu-item [routerLink]="['view-customer']" [queryParams]="{id:data.id}">
+                                    <li nz-menu-item *ngxPermissionsOnly="['']" [routerLink]="['view-customer']" [queryParams]="{id:data.id}">
                                         <span class="m-l-5">View Customer</span>
                                     </li>
                                     <li nz-menu-item [routerLink]="['edit-customer']" [queryParams]="{id:data.id}">

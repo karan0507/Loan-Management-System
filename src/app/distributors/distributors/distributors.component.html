@@ -24,12 +24,12 @@
                     [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" (ngModelChange)="getDistributorsList()"
                     [(ngModel)]="globalDateRangeFilterData" class="mb-2 me-2"></nz-range-picker>
                     <nz-select name="value" class="mb-2" [(ngModel)]="status" style="min-width: 10rem;"  (nzFocus)="global.getStatus('for_distributor')" (ngModelChange)="getDistributorsList()" nzPlaceHolder="Choose status" nzAllowClear>
-                        <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
-                        </nz-option>
                         <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
                             <span nz-icon nzType="loading" class="loading-icon"></span>
                             Loading Data...
                           </nz-option>
+                        <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
+                        </nz-option>
                     </nz-select>
             </div>
         </div>
@@ -114,10 +114,10 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item [routerLink]="['view-distributor']" [queryParams]="{id:data.id,tabSection:0}">
+                                        <li nz-menu-item *ngxPermissionsOnly="'view_distributor'" [routerLink]="['view-distributor']" [queryParams]="{id:data.id,tabSection:0}">
                                             <span class="m-l-5">View</span>
                                         </li>
-                                        <li nz-menu-item [routerLink]="['edit-distributor']"
+                                        <li nz-menu-item [routerLink]="['edit-distributor']" *ngxPermissionsOnly="'edit_distributor'"
                                             [queryParams]="{id:data.id}">
                                             <span class="m-l-5">Edit</span>
                                         </li>
