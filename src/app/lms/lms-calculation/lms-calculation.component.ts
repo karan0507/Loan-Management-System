@@ -109,43 +109,9 @@ constructor(private http: HttpService, private message: NzMessageService, public
     this.currLoan = null;
     this.lmsCalculationList();
   }
-  isLoading:boolean=false;
-  getDistributotrsList() {
-    this.isLoading=true;
-    this.http.getDistributorsList().subscribe((res: any) => {
-      if(res?.success){
-      this.isLoading=false;
-      this.distributorList = res?.data?.results
-      }else{
-        this.isLoading=false;
-      }
-    })
-  }
+ 
 
-  getCustomerList(){
-    this.isLoading=true;
-    this.http.getCustomersList().subscribe((res:any)=>{
-      if(res?.success){
-          this.isLoading=false;
-          this.customerList = res?.data?.results
-      } else{
-        this.isLoading=false;
-      }
-    })
-  }
-  getLoansList(){
-    this.isLoading=true;
-    let data = {}
-    data['page'] = 1
-    data['limit'] = 30
-    this.http.getLMSLoansList(data).subscribe((res:any)=>{
-      if(res?.success){
-        this.isLoading=false;
-          this.loanList = res?.data?.results
-      } else{
-        this.isLoading=false;
-      }
-    })
-  }
+  
+  
 
 }

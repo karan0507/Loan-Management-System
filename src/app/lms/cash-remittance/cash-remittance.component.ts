@@ -151,19 +151,7 @@ openLoansModal(data){
 }
 
 isLoading:boolean=false;
-distributors:any[];
-getDistributors(){
-  this.isLoading=true;
-  this.http.getDistributorsList().subscribe((res:any)=>{
-    if (res?.success) {
-      this.isLoading=false;
-      this.distributors = res?.data?.results;
-    } else {
-      this.message.error(res?.message);
-      this.isLoading=false;
-    }
-  })
-}
+
 
 ngOnDestroy(): void {
   this.unsubscribeList['branchId']?.unsubscribe()

@@ -23,7 +23,7 @@
                     (nzFocus)="global.getDataForKeyEvent('customer', null)"
                     (nzOnSearch)=" global.getDataForKeyEvent('customer',$event)" nzPlaceHolder="FIlter by Customer"
                     nzShowSearch nzAllowClear (ngModelChange)="lmsCalculationList()">
-                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                     </nz-option>
@@ -36,7 +36,7 @@
                     (nzFocus)=" global.getDataForKeyEvent('loan', null)"
                     (nzOnSearch)="global.getDataForKeyEvent('loan',$event)" nzPlaceHolder="Filter by loan" nzShowSearch
                     nzAllowClear (ngModelChange)="lmsCalculationList()">
-                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                     </nz-option>
@@ -50,7 +50,7 @@
                     (nzOnSearch)=" global.getDataForKeyEvent('distributor',$event)"
                     nzPlaceHolder="Filter By Distributor List" [(ngModel)]="currDistributor" nzShowSearch nzAllowClear
                     (ngModelChange)="lmsCalculationList()">
-                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                     </nz-option>
