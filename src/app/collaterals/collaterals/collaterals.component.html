@@ -24,10 +24,12 @@
                 </nz-range-picker>
 
                 <nz-select class="mb-2 ml-md-2 mr-md-2" style="min-width: 10rem;" nzPlaceHolder="Filter By Vault" [(ngModel)]="vaultsFilter"
-                    (nzFocus)="getVaults()" (nzFocus)=" global.getDataForKeyEvent('vault', null)"
-                    (nzOnSearch)="global.getDataForKeyEvent('vault',$event)" (ngModelChange)="getCollatralsList()"
+                    (nzFocus)="getVaults()" 
+                    (nzFocus)=" global.getDataForKeyEvent('vault', null)"
+                    (nzOnSearch)="global.getDataForKeyEvent('vault',$event)" 
+                    (ngModelChange)="getCollatralsList()"
                     nzAllowClear nzShowSearch>
-                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                     </nz-option>
@@ -42,7 +44,7 @@
                     (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)" 
                     (ngModelChange)="getCollatralsList()"
                     nzAllowClear nzShowSearch>
-                    <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
+                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                     </nz-option>
