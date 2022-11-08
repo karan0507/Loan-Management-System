@@ -36,15 +36,15 @@ _currDocumentData : any;
 
   ngOnInit(): void {
     this.authUserForm = this.fb.group({
-      full_name:[null, [Validators.required, Validators.pattern('^[a-zA-Z \-\']+')]],
-      addr_1:[null, [Validators.required]],
-      addr_2:[null, [Validators.required]],
-      city: [null, [Validators.required]],
-      state: [null, [Validators.required]],
-      pincode: [null, [Validators.required]],
-      phone_no: [null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
-      designation: [null, [Validators.required]],
-      email: ['', [Validators.required, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")]],
+      full_name:[null, [Validators.pattern('^[a-zA-Z \-\']+')]],
+      addr_1:[null],
+      addr_2:[null],
+      city: [null],
+      state: [null],
+      pincode: [null],
+      phone_no: [null, [Validators.pattern('^[6-9][0-9]{9}$')]],
+      designation: [null],
+      email: ['', [Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")]],
       password: [null],
       confirm_password: [null],
     })
