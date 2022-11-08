@@ -13,8 +13,9 @@
     <div class="d-flex justify-content-between">
         <h6 class="my-2">{{data.rule_text}}</h6>
         <div class="d-flex">
-            <h6 class="my-2" *ngIf="i==0">₹ {{data.value}}</h6>
+            <h6 class="my-2" *ngIf="i==0 || i==2">₹ {{data.value}}</h6>
             <h6 class="my-2" *ngIf="i==1"> {{(Math.floor(data.value))}}</h6>
+            
             <a class="text-dark font-size-20 ms-4" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
                 [nzPlacement]="'bottomRight'" [nzDropdownMenu]="editDropDown1">
                 <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
