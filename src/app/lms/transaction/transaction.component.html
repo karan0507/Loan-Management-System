@@ -56,6 +56,7 @@
                             <th nzWidth="10rem" class="text-left">User Details</th>
                             <th nzWidth="10rem" class="text-left">Distributor</th>
                             <th>Transaction ID</th>
+                            <th>Transaction Name</th>
                             <!-- <th>Transaction Status</th> -->
                             <th>Transaction type</th>
                             <th>Manual Upload</th>
@@ -83,6 +84,7 @@
                                 {{data?.loan_detail?.loan_request?.distributor_firm?.firm_name ?
                                 data?.loan_detail?.loan_request?.distributor_firm?.firm_name : '-'}}</td>
                             <td>{{data?.txn_unique_id ? data?.txn_unique_id : '-'}}</td>
+                            <td>{{data?.txn_name ? data?.txn_name : '-'}}</td>
                             <!-- <td>{{data.transaction_status}}</td> -->
                             <td>{{data?.txn_type ? data?.txn_type : '-'}}</td>
                             <td><span nz-icon nzType="close-circle" nzTheme="outline"></span></td>
