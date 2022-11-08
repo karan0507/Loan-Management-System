@@ -29,14 +29,18 @@ export class AuthorizationPolicyComponent implements OnInit {
   authTableData:any;
   loanAmountForm: FormGroup;
   NumOfloanForm: any;
+  percentageLoanform:any;
+  api_loader={listLoader : false};
 
   ngOnInit(): void {
    this.getAuthorizationPolicy();
   }
 
   getAuthorizationPolicy(){
+    this.api_loader['listLoader']=true;
     this.http.getAuthorizationPolicy().subscribe((res:any)=>{
         if(res?.success){
+          this.api_loader['listLoader']=false;
            this.authTableData = res?.data;
           //  console.log(this.authTableData);
            this.loanAmount.text=this.authTableData[0].rule_text;
@@ -44,6 +48,7 @@ export class AuthorizationPolicyComponent implements OnInit {
            this.NumOfLoanPerCustomer["text"]=this.authTableData[1].rule_text;
            this.NumOfLoanPerCustomer["value"]=this.authTableData[1].value;
         }else{
+          this.api_loader['listLoader']=false;
           this.authTableData = res?.data;
           // console.log(this.authTableData);
           
@@ -54,18 +59,33 @@ export class AuthorizationPolicyComponent implements OnInit {
   formValue:number;
   pk:any;
   currentamount:any;
+  formlabel1;
+  formlabel2;
+  modalTitle:any;
   openModal(formValue,id,amount) {
     this.isModalOpen=true;
     this.currentamount=amount
     this.formValue=formValue
     this.pk=id;
     if(formValue==0){
+      this.modalTitle="Edit Maximum Loan Amount"
+      this.formlabel1="Current Maximum Loan Amount";
+      this.formlabel2="New Maximum Loan Amount";
+      this.loanAmountForm = this.formBuilder.group({
+        currentLoanAmount: [this.currentamount],
+        newLoanAmount: [null, [Validators.required, Validators.pattern("^[0-9.]*$")]],
+      });
+    } else if(formValue==2){
+      this.modalTitle="Edit Maximum Percentage Of Loan Value"
+      this.formlabel1="Current Percentage Of  Loan Value"
+      this.formlabel2="New Percentage of Loan Value"
       this.loanAmountForm = this.formBuilder.group({
         currentLoanAmount: [this.currentamount],
         newLoanAmount: [null, [Validators.required, Validators.pattern("^[0-9.]*$")]],
       });
     }
     else{
+      this.modalTitle="Edit Maximum No. Of Loans"
       this.NumOfloanForm = this.formBuilder.group({
         currentNumOFLoan: [this.currentamount],
         newNumOFLoan: ['', [Validators.required, Validators.pattern("^[0-9.]*$")]],
@@ -77,6 +97,7 @@ export class AuthorizationPolicyComponent implements OnInit {
     this.isModalOpen = false;
     this.loanAmountForm.reset();
     this.pk=null;
+    this.isOkLoading=false;
 
   }
 
@@ -86,7 +107,7 @@ export class AuthorizationPolicyComponent implements OnInit {
     // this.formValue = event;
     // console.log(event);
     
-    if(event == 0){
+    if(event == 0 || event==2){
       let formData = new FormData();
       formData.append('authorization_pk',this.pk);
       formData.append('value', this.loanAmountForm.get('newLoanAmount').value);

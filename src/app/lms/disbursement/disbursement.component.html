@@ -35,7 +35,7 @@
                     [(ngModel)]="distributorFilter" (nzFocus)="global.getDataForKeyEvent('distributor', null)"
                     (nzOnSearch)=" global.getDataForKeyEvent('distributor',$event)" (ngModelChange)="getDisbursment()"
                     nzAllowClear nzShowSearch>
-                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                     </nz-option>
@@ -48,7 +48,7 @@
                     (nzFocus)=" global.getDataForKeyEvent('customer', null)"
                     (nzOnSearch)="global.getDataForKeyEvent('customer',$event)" (ngModelChange)="getDisbursment()"
                     style="min-width: 20rem;" nzAllowClear nzShowSearch nzPlaceHolder="Filter By Customer">
-                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                     </nz-option>

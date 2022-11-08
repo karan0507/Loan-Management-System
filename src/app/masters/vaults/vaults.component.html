@@ -35,7 +35,7 @@
                 (nzOnSearch)="global.getDataForKeyEvent('lender',$event)"
                 [(ngModel)]="lenderId" nzShowSearch nzAllowClear
                     (ngModelChange)="getVaultsList()" nzPlaceHolder="Filter By Lenders">
-                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                       </nz-option>

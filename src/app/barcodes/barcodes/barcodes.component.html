@@ -24,12 +24,11 @@
                     (nzFocus)=" global.getDataForKeyEvent('distributor', null)" (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)" 
                     (ngModelChange)="getBarcodeList()" nzAllowClear nzShowSearch>
 
+                     <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
+                         <span nz-icon nzType="loading" class="loading-icon"></span>
+                         Loading Data...
+                       </nz-option>
 
-                    
-                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
-                        <span nz-icon nzType="loading" class="loading-icon"></span>
-                        Loading Data...
-                    </nz-option>
                     <nz-option *ngFor="let distributor of global.searchList; index as i" [nzValue]="distributor?.id"
 
                         [nzLabel]="distributor?.firm_name"></nz-option>
@@ -123,11 +122,10 @@
                 <nz-form-label [nzSpan]="9" class=" text-left">Select Firm</nz-form-label>
                 <nz-form-control [nzSpan]="14" [nzErrorTip]="firmErrorTpl">
                     <nz-select formControlName="firm" nzPlaceHolder="Please Select Distributor"
-                        (nzFocus)="getDistributors()"
-                        (keyup)="distributors = global.getDataForKeyEvent('distributor',$event.target.value)">
-                        <nz-option *ngFor="let distributor of distributors" [nzValue]="distributor.id"
+                    (nzFocus)=" global.getDataForKeyEvent('distributor', null)" (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)">
+                        <nz-option *ngFor="let distributor of global.searchList" [nzValue]="distributor.id"
                             [nzLabel]="distributor.firm_name"></nz-option>
-                        <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                        <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                             <span nz-icon nzType="loading" class="loading-icon"></span>
                             Loading Data...
                         </nz-option>

@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { Observable } from 'rxjs';
 import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
 
 @Component({
@@ -20,7 +21,7 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
   passwordVisible: boolean = false;
   confirmPasswordVisible: boolean = false;
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router,
-    private acRoute: ActivatedRoute) {
+    private acRoute: ActivatedRoute, public global: GlobalServicesService) {
   }
   canDeactivate(): boolean {
     return !this.isDirty

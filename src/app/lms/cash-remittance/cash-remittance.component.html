@@ -25,7 +25,7 @@
                     (nzFocus)=" global.getDataForKeyEvent('distributor', null)"
                     (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)"
                     (ngModelChange)="getCashRemittanceList()" nzAllowClear nzShowSearch>
-                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                       </nz-option>
