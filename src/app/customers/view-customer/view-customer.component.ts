@@ -213,9 +213,9 @@ export class ViewCustomerComponent implements OnInit {
 
   updateCustomerStatus() {
     this.cardLoader['btnLoader'] = true;
-    let params = {}
-    params['status_id'] = this.currStatus;
-    params['remarks'] = this.remarks
+    let params = new FormData()
+    params.append('status_id',this.currStatus)
+    params.append('remarks', this.remarks)
     this.http.activeInActiveCustomer(this._currCustomerId, params).subscribe((res: any) => {
       if (res?.success) {
         this.message.success(res?.message);
