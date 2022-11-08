@@ -23,36 +23,31 @@
                     (nzFocus)="distributors = global.getDataForKeyEvent('distributor', null)"
                     (nzOnSearch)="distributors = global.getDataForKeyEvent('distributor',$event)"
                     (ngModelChange)="getLoansList()">
-<<<<<<< HEAD
-                    <nz-option *ngFor="let distributor of global.searchList; index as i"
-                        [nzValue]="distributor?.firm_name" [nzLabel]="distributor?.firm_name"></nz-option>
-=======
->>>>>>> 3c1862b7a5450af1b9201aee960798aa9aad808b
                     <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                     </nz-option>
-                    <nz-option *ngFor="let distributor of distributors; index as i" [nzValue]="distributor?.firm_name"
-                        [nzLabel]="distributor?.firm_name"></nz-option>
+
+                    <nz-option *ngFor="let distributor of global.searchList; index as i"
+                        [nzValue]="distributor?.firm_name" [nzLabel]="distributor?.firm_name"></nz-option>
+
+                  
+                    
                 </nz-select>
-<<<<<<< HEAD
+
                 <nz-select class="mb-2 me-2" [(ngModel)]="customerFilter"
                     (nzFocus)="global.getDataForKeyEvent('customer', null)"
                     (nzOnSearch)=" global.getDataForKeyEvent('customer',$event)" (ngModelChange)="getLoansList()"
                     style="min-width: 10rem;" nzAllowClear nzShowSearch nzPlaceHolder="Filter By Customer">
-                    <nz-option *ngFor="let customer of global.searchList; index as i" [nzValue]="customer?.first_name"
-                        [nzLabel]="customer?.first_name"></nz-option>
-=======
-                <nz-select class="mb-2 me-2" [(ngModel)]="customerFilter" (nzFocus)="getCustomers()"
-                    (ngModelChange)="getLoansList()" style="min-width: 10rem;" nzAllowClear nzShowSearch
-                    nzPlaceHolder="Filter By Customer">
->>>>>>> 3c1862b7a5450af1b9201aee960798aa9aad808b
                     <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                     </nz-option>
-                    <nz-option *ngFor="let customer of customers; index as i" [nzValue]="customer?.first_name"
+                    <nz-option *ngFor="let customer of global.searchList; index as i" [nzValue]="customer?.first_name"
                         [nzLabel]="customer?.first_name"></nz-option>
+
+                   
+                    
                 </nz-select>
                 <nz-select name="value" class="mb-2" [(ngModel)]="status" style="min-width: 10rem;"
                     (nzFocus)="global.getStatus('for_lms')" (ngModelChange)="getLoansList()"
