@@ -113,8 +113,12 @@ constructor(private http: HttpService, private message: NzMessageService, public
   getDistributotrsList() {
     this.isLoading=true;
     this.http.getDistributorsList().subscribe((res: any) => {
+      if(res?.success){
       this.isLoading=false;
       this.distributorList = res?.data?.results
+      }else{
+        this.isLoading=false;
+      }
     })
   }
 
@@ -124,6 +128,8 @@ constructor(private http: HttpService, private message: NzMessageService, public
       if(res?.success){
           this.isLoading=false;
           this.customerList = res?.data?.results
+      } else{
+        this.isLoading=false;
       }
     })
   }
@@ -136,6 +142,8 @@ constructor(private http: HttpService, private message: NzMessageService, public
       if(res?.success){
         this.isLoading=false;
           this.loanList = res?.data?.results
+      } else{
+        this.isLoading=false;
       }
     })
   }
