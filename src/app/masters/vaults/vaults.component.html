@@ -31,13 +31,15 @@
                     <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
                     </nz-option>
                 </nz-select>
-                <nz-select class=" mb-xl-0 mb-2" style="min-width: 10rem;" (nzFocus)="getLendersList()" [(ngModel)]="lenderId" nzAllowClear
+                <nz-select class=" mb-xl-0 mb-2" style="min-width: 10rem;" (nzFocus)=" global.getDataForKeyEvent('lender', null)"
+                (nzOnSearch)="global.getDataForKeyEvent('lender',$event)"
+                [(ngModel)]="lenderId" nzShowSearch nzAllowClear
                     (ngModelChange)="getVaultsList()" nzPlaceHolder="Filter By Lenders">
                     <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                       </nz-option>
-                    <nz-option *ngFor="let lender of lendersList; index as i" [nzValue]="lender.id" [nzLabel]="lender.display_name"></nz-option>
+                    <nz-option *ngFor="let lender of global.searchList; index as i" [nzValue]="lender.id" [nzLabel]="lender.display_name"></nz-option>
                 </nz-select>
             </div>
         </div> 

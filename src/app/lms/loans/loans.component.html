@@ -45,6 +45,7 @@
                     <nz-option *ngFor="let customer of customers; index as i" [nzValue]="customer?.first_name"
                         [nzLabel]="customer?.first_name"></nz-option>
                 </nz-select>
+
                 <nz-select name="value" class="mb-2" [(ngModel)]="status" style="min-width: 10rem;"
                     (nzFocus)="global.getStatus('for_lms')" (ngModelChange)="getLoansList()"
                     nzPlaceHolder="Choose status" nzAllowClear nzShowSearch>
