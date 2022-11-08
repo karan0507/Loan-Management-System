@@ -20,12 +20,12 @@
                     [nzRanges]="customRanges" [(ngModel)]="dateFilterValues" (ngModelChange)="getLendersList()">
                 </nz-range-picker>
                 <nz-select name="value" class="mb-xl-0 mb-2" [(ngModel)]="status" style="min-width: 10rem;"  (nzFocus)="global.getStatus('for_lender')" (ngModelChange)="getLendersList()" nzPlaceHolder="Choose status" nzAllowClear>
-                    <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
-                    </nz-option>
                     <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                       </nz-option>
+                    <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
+                    </nz-option>
                 </nz-select>
             </div>
         </div>
