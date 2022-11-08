@@ -2,7 +2,7 @@ import { SideNavInterface } from '../../interfaces/side-nav.type';
 export const ROUTES: SideNavInterface[] = [
     {
         path: '/dashboard/home',
-        permission: '',
+        permission: 'view_dashboard',
         title: 'Dashboard',
         iconType: 'nzIcon',
         iconTheme: 'outline',
@@ -66,7 +66,7 @@ export const ROUTES: SideNavInterface[] = [
     },
     {
         path: 'distributors',
-        permission: '',
+        permission: 'view_distributor',
         title: 'Distributors',
         iconType: 'nzIcon',
         iconTheme: 'outline',
