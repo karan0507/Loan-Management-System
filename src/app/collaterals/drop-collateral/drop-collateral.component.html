@@ -18,7 +18,7 @@
                 (ngModelChange)="getCollatralsList()" [nzRanges]="customRanges"
                 ></nz-range-picker>
 
-                <nz-select class="mb-2 ml-md-2 mr-md-2" style="min-width: 10rem;"  nzPlaceHolder="Filter By Customer"
+                <nz-select class="mb-2 ml-md-2 mr-md-2" style="min-width: 10rem;" nzShowSearch nzPlaceHolder="Filter By Customer"
                 [(ngModel)]="currCustomer" 
                 (nzFocus)="getCustomers()" 
                 (nzOnSearch)="global?.getDataForKeyEvent('customer',$event)"
@@ -33,8 +33,8 @@
                 </nz-select>
                 <nz-select class="mb-2 ml-md-0" style="min-width: 10rem;"  nzPlaceHolder="Filter By Distributor"
                 [(ngModel)]="distributorFilter" 
-                (nzFocus)="distributors = global.getDataForKeyEvent('distributor', null)" 
-                (nzOnSearch)="distributors = global?.getDataForKeyEvent('distributor',$event)"
+                (nzFocus)="global.getDataForKeyEvent('distributor', null)" 
+                (nzOnSearch)="global?.getDataForKeyEvent('distributor',$event)"
                 (ngModelChange)="getCollatralsList()" nzAllowClear nzShowSearch>
                 <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
                     <span nz-icon nzType="loading" class="loading-icon"></span>
