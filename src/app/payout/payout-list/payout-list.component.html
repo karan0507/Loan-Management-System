@@ -146,9 +146,8 @@
                 <nz-form-label [nzSpan]="9" class=" text-left">Loan Detail</nz-form-label>
                 <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
 
-                    <nz-select class="w-100" nzPlaceHolder="Select Loan" formControlName="loan_detail" nzShowSearch
-                        nzAllowClear (nzFocus)="getLoansList()" (click)="isDirty = true">
-                        <nz-option *ngFor="let item of loanList" [nzValue]="item?.loan_detail_id" [nzLabel]="item?.loan_unique_id">
+                    <nz-select class="w-100" nzPlaceHolder="Select Loan" formControlName="loan_detail" nzShowSearch nzAllowClear (nzFocus)=" global.getDataForKeyEvent('loan', null)" (nzOnSearch)="global.getDataForKeyEvent('loan',$event)"  (click)="isDirty = true">
+                        <nz-option *ngFor="let item of global.searchList" [nzValue]="item?.loan_detail_id" [nzLabel]="item?.loan_unique_id">
                         </nz-option>
                     </nz-select>
 

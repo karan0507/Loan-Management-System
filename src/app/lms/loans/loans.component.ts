@@ -152,18 +152,5 @@ customRanges = {
     })
   }
 
-  //get customers
-  customers:any[];
-  getCustomers(){
-    this.isLoading=true;
-    this.http.getCustomersList().subscribe((res:any)=>{
-      if (res?.success) {
-        this.isLoading=false;
-        this.customers = res?.data?.results;
-      } else {
-        this.isLoading=false;
-        this.message.error(res?.message);
-      }
-    })
-  }
+ 
 }

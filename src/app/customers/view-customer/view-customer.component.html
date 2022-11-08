@@ -422,6 +422,7 @@
                                     <th>#Collaterals </th>
                                     <th>Disbursed Amt</th>
                                     <th>Outstanding Amt</th>
+                                    <th>Request Amount</th>
                                     <th>Loan Date</th>
                                     <th>Tenor(Months)</th>
                                     <th>Loan Status</th>
@@ -444,6 +445,7 @@
                                     <td>{{ data.number_of_collaterals ? data.number_of_collaterals :'-' }}</td>
                                     <td>{{ data.total_disbursed_amount ? data.total_disbursed_amount :'-'}}</td>
                                     <td>{{ data.outstanding_amount ? data.outstanding_amount :'-'}}</td>
+                                    <td>{{data.loan_request_amount ? data.loan_request_amount : '-'}}</td>
                                     <td>{{ data.loan_disbursed_date |date:'medium'}}</td>
                                     <td>{{data.tenure ?data.tenure :'-'}}</td>
                                     <td>{{data.loan_status ? data.loan_status :'-'}}</td>

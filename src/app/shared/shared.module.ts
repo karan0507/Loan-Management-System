@@ -20,6 +20,7 @@ import { SpecialCharacterDirective } from './directives/special-character.direct
 import { StatusChangeModalComponent } from './components/status-change-modal/status-change-modal.component';
 // import { ConfirmDialogComponent } from './components/check-guard-modal/confirm-dialog/confirm-dialog.component';
 import { AllowDecimalDirective } from './directives/allow-only-number-decimal.directive';
+import { CollatralsImagesInvoiceComponent } from './components/collatrals-images-invoice/collatrals-images-invoice.component';
 
 
 @NgModule({
@@ -59,7 +60,8 @@ import { AllowDecimalDirective } from './directives/allow-only-number-decimal.di
         AvoidNumbersDirective,
         SpecialCharacterDirective,
         StatusChangeModalComponent,
-        AllowDecimalDirective
+        AllowDecimalDirective,
+        CollatralsImagesInvoiceComponent
         // ConfirmDialogComponent
     ],
     providers: [

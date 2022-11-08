@@ -3,8 +3,8 @@
         <button nz-button nzType="primary" routerLink="/lenders/add-lender">Export</button>
     </div>
     <nz-card>
-        <div class="row mb-3">
-            <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
+        <div class="row">
+            <div class="col-xl-4 mb-2 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                     <input type="text" [(ngModel)]="searchValue" nz-input placeholder="Search by name, mobile"
                         (keyup.enter)="getCollatralsList()" />
@@ -18,36 +18,42 @@
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
-            <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
-                <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="dateFilterValues"
+            <div class="col-xl-8 mb-2 d-flex justify-content-xl-end flex-wrap">
+                <nz-range-picker style="min-width: 10rem;" [(ngModel)]="dateFilterValues" class="mb-2 me-2 mr-md-0"
                     [nzDisabledDate]="disabledDate" (ngModelChange)="getCollatralsList()" [nzRanges]="customRanges">
                 </nz-range-picker>
-                <!-- <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Vault "> -->
-                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzPlaceHolder="Filter By Vault"
-                    [(ngModel)]="vaultsFilter" (nzFocus)="getVaults()" (ngModelChange)="getCollatralsList()"
+
+                <nz-select class="mb-2 ml-md-2 mr-md-2" style="min-width: 10rem;" nzPlaceHolder="Filter By Vault" [(ngModel)]="vaultsFilter"
+                    (nzFocus)="getVaults()" 
+                    (nzFocus)=" global.getDataForKeyEvent('vault', null)"
+                    (nzOnSearch)="global.getDataForKeyEvent('vault',$event)" 
+                    (ngModelChange)="getCollatralsList()"
                     nzAllowClear nzShowSearch>
-                    <nz-option *ngFor="let vault of vaults; index as i" [nzValue]="vault?.id"
-                        [nzLabel]="vault?.vault_name"></nz-option>
-                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                     </nz-option>
-                    <!-- <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
-                    <nz-option [nzValue]="'no'" nzLabel="No"></nz-option> -->
+                    <nz-option *ngFor="let vault of global.searchList; index as i" [nzValue]="vault?.id"
+                        [nzLabel]="vault?.vault_name">
+                    </nz-option>
                 </nz-select>
-                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzPlaceHolder="Filter By Distributor"
-                    [(ngModel)]="distributorFilter" (nzFocus)="getDistributors()" (ngModelChange)="getCollatralsList()"
+
+                <nz-select class="mb-2 ml-2 ml-md-0" style="min-width: 10rem;" nzPlaceHolder="Filter by Distributor"
+                    [(ngModel)]="distributorFilter" 
+                    (nzFocus)=" global.getDataForKeyEvent('distributor', null)"
+                    (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)" 
+                    (ngModelChange)="getCollatralsList()"
                     nzAllowClear nzShowSearch>
-                    <nz-option *ngFor="let distributor of distributors; index as i" [nzValue]="distributor?.id"
+                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
+                        <span nz-icon nzType="loading" class="loading-icon"></span>
+                        Loading Data...
+                    </nz-option>
+                    <nz-option *ngFor="let distributor of global.searchList;index as i" [nzValue]="distributor?.id"
                         [nzLabel]="distributor?.firm_name"></nz-option>
-                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
-                        <span nz-icon nzType="loading" class="loading-icon"></span>
-                        Loading Data...
-                    </nz-option>
-                    <!-- <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
-                    <nz-option [nzValue]="'no'" nzLabel="No"></nz-option> -->
+
+
                 </nz-select>
-                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzPlaceHolder="Filter By Status"
+                <nz-select class="mb-2 mb-2 ml-md-0" style="min-width: 10rem;" nzPlaceHolder="Filter By Status"
                     [(ngModel)]="status" (ngModelChange)="getCollatralsList()"
                     (nzFocus)="global.getStatus('for_collateral')" nzAllowClear nzShowSearch>
                     <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
@@ -73,7 +79,7 @@
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
                         <th nzWidth="10rem">Customer</th>
-                        <th nzWidth="7rem">Firm Name</th>
+                        <th nzWidth="14rem">Firm Name</th>
                         <th nzWidth="10rem">UID</th>
                         <th nzWidth="7rem">No. Pieces</th>
                         <th nzWidth="7rem">Gross weight(Grams)</th>
@@ -102,7 +108,7 @@
                         <!-- <td *ngIf="page === 1">{{i+1}}</td>
                     <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
                         <td nzWidth="10rem">{{item?.customer ? item?.customer : '-'}}</td>
-                        <td nzWidth="10rem">{{item?.distributor ? item?.distributor : '-'}} </td>
+                        <td nzWidth="14rem">{{item?.distributor ? item?.distributor : '-'}} </td>
                         <td nzWidth="7rem">{{item?.collateral_unique_id ? item?.collateral_unique_id : '-'}}</td>
                         <td nzWidth="7rem">{{item?.gold_number_of_pieces?item?.gold_number_of_pieces:'-'}}</td>
                         <td nzWidth="7rem">{{item?.gold_weight_in_grams?item?.gold_weight_in_grams:'-'}}</td>

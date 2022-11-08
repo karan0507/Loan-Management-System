@@ -71,18 +71,23 @@ export class GlobalServicesService {
             }, 500);
       }
 
+      isLoading: boolean = false;
       getDataForKeyEvent(type, search?, delivery_type?) {
-            // console.log(search);
+           this.searchList=[];
+            this.isLoading = true;
             clearTimeout(this.debounce);
             this.debounce = setTimeout(() => {
                   let data = {}
-                  data['page'] = 1;
-                  data['limit'] = '30';
-                  // data['keyword'] = search;
                   if (type == 'branch') {
-                        data['keyword'] = search;
+                        if (search) {
+                              data['keyword'] = search;
+                        }
+                        // data['status_id'] = 1
                         this.http.getBranchList(data).subscribe((res: any) => {
-                              this.searchList = res?.data?.results
+                              if (res?.success) {
+                                    this.searchList = res?.data?.results;
+                                    this.isLoading=false;
+                              }
                         })
                   }
                   if (type == 'distributor') {
@@ -92,7 +97,8 @@ export class GlobalServicesService {
                         data['status_id'] = 1
                         this.http.getDistributorsList(data).subscribe((res: any) => {
                               if (res?.success) {
-                                    this.searchList = res?.data?.results
+                                    this.searchList = res?.data?.results;
+                                    this.isLoading=false;
                               }
                         })
 
@@ -101,10 +107,11 @@ export class GlobalServicesService {
                         if (search) {
                               data['keyword'] = search;
                         }
-                        data['status_id'] = 1
+                        // data['status_id'] = 1
                         this.http.getCustomersList(data).subscribe((res: any) => {
                               if (res?.success) {
-                                    this.searchList = res?.data?.results
+                                    this.searchList = res?.data?.results;
+                                    this.isLoading=false;
                               }
                         })
                   }
@@ -112,10 +119,11 @@ export class GlobalServicesService {
                         if (search) {
                               data['keyword'] = search;
                         }
-                        data['status_id'] = 1
+                        // data['status_id'] = 1
                         this.http.getLMSLoansList(data).subscribe((res: any) => {
                               if (res?.success) {
-                                    this.searchList = res?.data?.results
+                                    this.searchList = res?.data?.results;
+                                    this.isLoading=false;
                               }
                         })
 
@@ -124,10 +132,11 @@ export class GlobalServicesService {
                         if (search) {
                               data['keyword'] = search;
                         }
-                        data['status_id'] = 1
+                        // data['status_id'] = 1
                         this.http.getVaultList(data).subscribe((res: any) => {
                               if (res?.success) {
-                                    this.searchList = res?.data?.results
+                                    this.searchList = res?.data?.results;
+                                    this.isLoading=false;
                               }
                         })
 
@@ -136,10 +145,76 @@ export class GlobalServicesService {
                         if (search) {
                               data['keyword'] = search;
                         }
-                        data['status_id'] = 1
+                        // data['status_id'] = 1
                         this.http.getParentLendersList(data).subscribe((res: any) => {
                               if (res?.success) {
-                                    this.searchList = res?.data?.results
+                                    this.searchList = res?.data?.results;
+                                    this.isLoading=false;
+                              }
+                        })
+
+                  }
+                  if (type == 'role') {
+                        if (search) {
+                              data['keyword'] = search;
+                        }
+                        data['status_id'] = 1
+                        this.http.getRoles().subscribe((res: any) => {
+                              if (res?.success) {
+                                    this.searchList = res?.data;
+                                    this.isLoading=false;
+                              }
+                        })
+
+                  }
+                  if (type == 'designation') {
+                        if (search) {
+                              data['keyword'] = search;
+                        }
+                        data['status_id'] = 1
+                        this.http.getDesignations().subscribe((res: any) => {
+                              if (res?.success) {
+                                    this.searchList = res?.data;
+                                    this.isLoading=false;
+                              }
+                        })
+
+                  }
+                  if (type == 'team') {
+                        if (search) {
+                              data['keyword'] = search;
+                        }
+                        data['status_id'] = 1
+                        this.http.getTeamDepartments().subscribe((res: any) => {
+                              if (res?.success) {
+                                    this.searchList = res?.data;
+                                    this.isLoading=false;
+                              }
+                        })
+
+                  }
+                  if (type == 'manager') {
+                        if (search) {
+                              data['keyword'] = search;
+                        }
+                        data['status_id'] = 1
+                        this.http.getReportingManagers().subscribe((res: any) => {
+                              if (res?.success) {
+                                    this.searchList = res?.data?.results;
+                                    this.isLoading=false;
+                              }
+                        })
+
+                  }
+                  if (type == 'state') {
+                        if (search) {
+                              data['keyword'] = search;
+                        }
+                        data['status_id'] = 1
+                        this.http.getStates().subscribe((res: any) => {
+                              if (res?.success) {
+                                    this.searchList = res?.data;
+                                    this.isLoading=false;
                               }
                         })
 
@@ -158,6 +233,7 @@ export class GlobalServicesService {
                         this.http.getParentLendersList(data).subscribe((res: any) => {
                               if (res?.success) {
                                     this.searchList = res?.data?.results
+                                    this.isLoading=false;
                               }
                         })
 

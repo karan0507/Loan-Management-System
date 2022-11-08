@@ -3,8 +3,8 @@
         Pickup</button>
 </div> -->
 <nz-card>
-    <div class="row mb-3">
-        <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
+    <div class="row">
+        <div class="col-xl-4 mb-2 d-flex">
             <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                 <input type="text" [(ngModel)]="searchValue" (keyup.enter)="getCheckingList()" nz-input
                     placeholder="Search text" />
@@ -18,16 +18,21 @@
                 <i nz-icon nzType="undo"></i>
             </button>
         </div>
-        <div class="col-xl-8 mb-0 d-flex justify-content-xl-end flex-wrap">
-            <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="date"
+        <div class="col-xl-8 mb-2 d-flex justify-content-xl-end flex-wrap">
+            <nz-range-picker class="mb-2 me-2 mr-md-2" style="min-width: 10rem;" [(ngModel)]="date"
                 [nzDisabledDate]="disabledDate" (ngModelChange)="getCheckingList()" [nzRanges]="customRanges">
             </nz-range-picker>
-            <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getCheckingList()" nzAllowClear -->
-            <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
-            <nz-select [(ngModel)]="_currPartner" nzAllowClear nzShowSearch style="min-width: 200px;" class="mb-2 mr-2"
-                (nzFocus)="getDeliveryPartner()" (ngModelChange)="getCheckingList()"
+       
+            <nz-select [(ngModel)]="_currPartner" nzAllowClear nzShowSearch style="min-width: 10rem" class="mb-2"
+                (nzFocus)="global.getDataForKeyEvent('delivery_partner',null,'PICKUP')" 
+                (nzOnSearch)="global.getDataForKeyEvent('delivery_partner',$event,'PICKUP')"
+                (ngModelChange)="getCheckingList()"
                 nzPlaceHolder="Select Delivery Partner">
-                <nz-option *ngFor="let item of pickupPartner" [nzValue]="item?.id" [nzLabel]="item?.first_name">
+                <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
+                    <span nz-icon nzType="loading" class="loading-icon"></span>
+                    Loading Data...
+                </nz-option>
+                <nz-option *ngFor="let item of global.searchList" [nzValue]="item?.id" [nzLabel]="item?.first_name">
                 </nz-option>
                 <!-- <nz-option nzValue="SP" nzLabel="raj"></nz-option> -->
             </nz-select>
@@ -131,6 +136,10 @@
                         <td nzWidth="14rem">
                             <nz-select [(ngModel)]="item.collateral_placement?.vault?.id ? item.collateral_placement.vault.id : vaultValue" name="vaultValue"
                             (nzFocus)="getVaultsList()"  nzPlaceHolder="Select Vault" nzAllowClear>
+                            <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                                <span nz-icon nzType="loading" class="loading-icon"></span>
+                                Loading Data...
+                            </nz-option>
                                 <nz-option *ngFor="let item of vaultsList" [nzValue]="item?.id"
                                     [nzLabel]="item?.vault_name + ' ' + item?.vault_code">
                                 </nz-option>

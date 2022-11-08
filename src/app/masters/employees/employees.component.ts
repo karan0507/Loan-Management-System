@@ -104,9 +104,9 @@ export class EmployeesComponent implements OnInit {
       data['end_date'] = end_date;
     }
 
-    if (this.filterByValue) {
+    if (this.filterByRoles) {
       data['page'] = 1
-      data['role'] = this.filterByValue;
+      data['role'] = this.filterByRoles;
     }
     if (this._currDesignation) {
       data['page'] = 1
@@ -128,7 +128,7 @@ export class EmployeesComponent implements OnInit {
   resetFilters() {
     this.searchValue = null;
     this.dateFilterValues = null;
-    this.filterByValue = null;
+    this.filterByRoles = null;
     this.status = null
     this._currDesignation = null;
     this.getEmployeeList();
@@ -206,22 +206,8 @@ export class EmployeesComponent implements OnInit {
   }
 
   //filter by
-  filterByValue: any;
+  filterByRoles: any;
   isLoading:boolean=false;
-  //get roles
-  roleList: any[];
-  getRoles() {
-    this.isLoading=true;
-    this.http.getRoles().subscribe(res => {
-      if (res?.success) {
-        this.isLoading=false;
-        this.roleList = res?.data;
-      } else {
-        this.isLoading=false;
-        this.message.error(res?.message);
-      }
-    })
-  }
 
   handleCancel(){
     this.isShowPasswordModalOpen = false;

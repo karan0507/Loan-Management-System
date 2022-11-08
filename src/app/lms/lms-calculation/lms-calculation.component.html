@@ -19,32 +19,44 @@
                 <nz-range-picker [(ngModel)]="dateFilterValues" [nzRanges]="customRanges"
                     (ngModelChange)="lmsCalculationList()" [nzDisabledDate]="disabledDate" class="mb-xl-0 mb-2 me-2"
                     style="min-width: 10rem;"></nz-range-picker>
-                <nz-select class="mr-2 mb-2"[(ngModel)]="currCustomer" (nzFocus)="getCustomerList()" nzPlaceHolder="FIlter by Customer"
-                     nzShowSearch nzAllowClear (ngModelChange)="lmsCalculationList()">
-                    <nz-option *ngFor="let item of customerList" [nzValue]="item?.id" [nzLabel]="item?.first_name + item?.customer_code">
-                    </nz-option>
-                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
-                        <span nz-icon nzType="loading" class="loading-icon"></span>
-                        Loading Data...
-                      </nz-option>
-                </nz-select>
-                <nz-select class="mr-2 mb-2" [(ngModel)]="currLoan" (nzFocus)="getLoansList()" nzPlaceHolder="Filter by loan"
+                <nz-select class="mr-2 mb-2" style="min-width: 20rem;" [(ngModel)]="currCustomer"
+                    (nzFocus)="global.getDataForKeyEvent('customer', null)"
+                    (nzOnSearch)=" global.getDataForKeyEvent('customer',$event)" nzPlaceHolder="FIlter by Customer"
                     nzShowSearch nzAllowClear (ngModelChange)="lmsCalculationList()">
-                    <nz-option *ngFor="let item of loanList" [nzValue]="item?.loan_detail_id" [nzLabel]="item?.loan_unique_id">
-                    </nz-option>
-                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
-                      </nz-option>
+                    </nz-option>
+                    <nz-option *ngFor="let item of global.searchList" [nzValue]="item?.id"
+                        [nzLabel]="item?.first_name + item?.customer_code">
+                    </nz-option>
+
                 </nz-select>
-                <nz-select class="mr-2 mb-2" (nzFocus)="getDistributotrsList()" nzPlaceHolder="Select firm name"
-                   [(ngModel)]="currDistributor" nzShowSearch nzAllowClear (ngModelChange)="lmsCalculationList()">
-                    <nz-option *ngFor="let item of distributorList" [nzValue]="item?.id" [nzLabel]="item?.firm_name">
-                    </nz-option>
-                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                <nz-select class="mr-2 mb-2" style="min-width: 20rem;" [(ngModel)]="currLoan"
+                    (nzFocus)=" global.getDataForKeyEvent('loan', null)"
+                    (nzOnSearch)="global.getDataForKeyEvent('loan',$event)" nzPlaceHolder="Filter by loan" nzShowSearch
+                    nzAllowClear (ngModelChange)="lmsCalculationList()">
+                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
-                      </nz-option>
+                    </nz-option>
+                    <nz-option *ngFor="let item of global.searchList" [nzValue]="item?.loan_detail_id"
+                        [nzLabel]="item?.loan_unique_id">
+                    </nz-option>
+
+                </nz-select>
+                <nz-select class="mr-2 mb-2" style="min-width: 20rem;"
+                    (nzFocus)="global.getDataForKeyEvent('distributor', null)"
+                    (nzOnSearch)=" global.getDataForKeyEvent('distributor',$event)"
+                    nzPlaceHolder="Filter By Distributor List" [(ngModel)]="currDistributor" nzShowSearch nzAllowClear
+                    (ngModelChange)="lmsCalculationList()">
+                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
+                        <span nz-icon nzType="loading" class="loading-icon"></span>
+                        Loading Data...
+                    </nz-option>
+                    <nz-option *ngFor="let item of global.searchList" [nzValue]="item?.id" [nzLabel]="item?.firm_name">
+                    </nz-option>
+
                 </nz-select>
             </div>
         </div>

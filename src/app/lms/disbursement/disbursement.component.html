@@ -9,7 +9,7 @@
         <label nz-radio-button nzValue="6"><span>Closed</span></label>
     </nz-radio-group>
 
-    
+
 
     <nz-card>
         <div class="row mb-3">
@@ -31,27 +31,31 @@
                 <nz-range-picker [(ngModel)]="dateFilterValues" [nzRanges]="customRanges"
                     (ngModelChange)="getDisbursment()" [nzDisabledDate]="disabledDate" class="mb-2 mr-2"
                     style="min-width: 10rem;"></nz-range-picker>
-                    <nz-select class="mb-2 mr-2" style="min-width: 20rem;"
-                    nzPlaceHolder="Filter by Distributor List" [(ngModel)]="distributorFilter"
-                    (nzFocus)="getDistributors()" (ngModelChange)="getDisbursment()" nzAllowClear nzShowSearch>
-                    <nz-option *ngFor="let distributor of distributors;index as i" [nzValue]="distributor?.id"
-                        [nzLabel]="distributor?.firm_name"></nz-option>
-                        <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
-                            <span nz-icon nzType="loading" class="loading-icon"></span>
-                            Loading Data...
-                          </nz-option>
-                </nz-select>   
-
-                <nz-select class="mb-2 mr-2" [(ngModel)]="customerFilter" (nzFocus)="getCustomers()"
-                (ngModelChange)="getDisbursment()" style="min-width: 20rem;" nzAllowClear nzShowSearch
-                nzPlaceHolder="Filter By Customer">
-                <nz-option *ngFor="let customer of customers; index as i" [nzValue]="customer?.id"
-                    [nzLabel]="customer?.first_name"></nz-option>
-                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                <nz-select class="mb-2 mr-2" style="min-width: 20rem;" nzPlaceHolder="Filter by Distributor List"
+                    [(ngModel)]="distributorFilter" (nzFocus)="global.getDataForKeyEvent('distributor', null)"
+                    (nzOnSearch)=" global.getDataForKeyEvent('distributor',$event)" (ngModelChange)="getDisbursment()"
+                    nzAllowClear nzShowSearch>
+                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
-                      </nz-option>
-            </nz-select>
+                    </nz-option>
+                    <nz-option *ngFor="let distributor of global.searchList;index as i" [nzValue]="distributor?.id"
+                        [nzLabel]="distributor?.firm_name"></nz-option>
+
+                </nz-select>
+
+                <nz-select class="mb-2 mr-2" [(ngModel)]="customerFilter"
+                    (nzFocus)=" global.getDataForKeyEvent('customer', null)"
+                    (nzOnSearch)="global.getDataForKeyEvent('customer',$event)" (ngModelChange)="getDisbursment()"
+                    style="min-width: 20rem;" nzAllowClear nzShowSearch nzPlaceHolder="Filter By Customer">
+                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
+                        <span nz-icon nzType="loading" class="loading-icon"></span>
+                        Loading Data...
+                    </nz-option>
+                    <nz-option *ngFor="let customer of global.searchList; index as i" [nzValue]="customer?.id"
+                        [nzLabel]="customer?.first_name"></nz-option>
+
+                </nz-select>
             </div>
         </div>
 
@@ -86,9 +90,11 @@
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                         <td>{{item.loan_request?.loan_unique_id? item.loan_request?.loan_unique_id:'-'}}</td>
                         <td>{{item.disbursement_unique_id? item.disbursement_unique_id:'-'}}</td>
-                        <td>{{item.loan_request?.customer?.first_name? item.loan_request?.customer?.first_name:'-'}}</td>
+                        <td>{{item.loan_request?.customer?.first_name? item.loan_request?.customer?.first_name:'-'}}
+                        </td>
                         <!-- <td>{{item.loan_request?.customer?.customer_code? item.loan_request?.customer?.customer_code:'-'}}</td> -->
-                        <td>{{item.loan_request?.distributor_firm?.firm_name? item.loan_request?.distributor_firm?.firm_name:'-'}}</td>
+                        <td>{{item.loan_request?.distributor_firm?.firm_name?
+                            item.loan_request?.distributor_firm?.firm_name:'-'}}</td>
                         <td>₹ {{item.eligible_loan_value? item.eligible_loan_value:0}}</td>
                         <td>₹ {{item.requested_loan_value? item.requested_loan_value:0}}</td>
                         <td>₹ {{item.approved_loan_value? item.approved_loan_value:0}}</td>
@@ -98,7 +104,8 @@
                         <td>{{item.action_by?.first_name? item.action_by?.first_name:'-'}}</td>
                         <td>{{item.stakeholder_status?.name ? item.stakeholder_status?.name:'-'}}</td>
                         <td>{{item.transactions_status ? item.transactions_status:'-'}}</td>
-                        <td>{{item.action_at? (item.action_at | date: 'medium'):'-'}} {{item.action_by?.first_name? '/' +  item.action_by?.first_name:'-'}}</td>
+                        <td>{{item.action_at? (item.action_at | date: 'medium'):'-'}} {{item.action_by?.first_name? '/'
+                            + item.action_by?.first_name:'-'}}</td>
                         <td nzRight>
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
@@ -108,14 +115,17 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                       
-                                        <li *ngIf="status=='0' || status=='2'" nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, false);currLoanID = item?.loan_request?.pk ">
-                                            <span class="m-l-5" >Approve</span>
+
+                                        <li *ngIf="status=='0' || status=='2'" nz-menu-item
+                                            (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, false);currLoanID = item?.loan_request?.pk ">
+                                            <span class="m-l-5">Approve</span>
                                         </li>
-                                        <li  *ngIf="status=='0' || status=='1'" nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, true); currLoanID = item?.loan_request?.pk">
+                                        <li *ngIf="status=='0' || status=='1'" nz-menu-item
+                                            (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, true); currLoanID = item?.loan_request?.pk">
                                             <span class="m-l-5">Reject</span>
                                         </li>
-                                        <li *ngIf="status=='29'" nz-menu-item (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, true)">
+                                        <li *ngIf="status=='29'" nz-menu-item
+                                            (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, true)">
                                             <span class="m-l-5">Re-Initiation</span>
                                         </li>
                                     </ul>
@@ -134,8 +144,9 @@
     </nz-card>
 </section>
 
-<nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="isRejectModal ? 'Reject Loan Request' : 'Approve Loan Request'" [nzContent]="modalContent" [nzFooter]="modalFooter"
-    [nzClosable]="true" [nzWidth]="600" (nzOnCancel)=" this.isModalOpen = false">
+<nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="isRejectModal ? 'Reject Loan Request' : 'Approve Loan Request'"
+    [nzContent]="modalContent" [nzFooter]="modalFooter" [nzClosable]="true" [nzWidth]="600"
+    (nzOnCancel)=" this.isModalOpen = false">
 
     <ng-template #modalContent>
         <!-- loan amount form  -->
@@ -158,16 +169,18 @@
                     <input type="text" nz-input formControlName="amount" placeholder="Loan Amount" allowDecimal />
                     <ng-template #amountErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input Loan Amount!</ng-container>
-                        <ng-container *ngIf="control.hasError('max')">Approved Loan Amount cannot be more than Eligible Loan Value</ng-container>
+                        <ng-container *ngIf="control.hasError('max')">Approved Loan Amount cannot be more than Eligible
+                            Loan Value</ng-container>
                     </ng-template>
                 </nz-form-control>
             </nz-form-item>
-            
-         
+
+
             <nz-form-item>
                 <nz-form-label [nzSpan]="9" class=" text-left">Remark</nz-form-label>
                 <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
-                    <textarea type="text" nz-input formControlName="remark" placeholder="Remarks" cols="10" rows="5"></textarea>
+                    <textarea type="text" nz-input formControlName="remark" placeholder="Remarks" cols="10"
+                        rows="5"></textarea>
                     <ng-template #amountErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input remark!</ng-container>
                     </ng-template>

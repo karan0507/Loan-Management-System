@@ -26,12 +26,12 @@
                 <nz-select name="value" class="mb-xl-0 mb-2" [(ngModel)]="status" style="min-width: 10rem;"
                     (nzFocus)="global.getStatus('for_scheme')" (ngModelChange)="getSchemeList()"
                     nzPlaceHolder="Choose status" nzAllowClear>
-                    <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
-                    </nz-option>
                     <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
-                      </nz-option>
+                    </nz-option>
+                    <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
+                    </nz-option>
                 </nz-select>
             </div>
         </div>
@@ -67,9 +67,10 @@
                         <td>{{ data.loan_scheme_code ? data.loan_scheme_code : '-' }}</td>
                         <td>
                             <div *ngFor="let schemeDetail of data.loan_schemes">
-                                {{schemeDetail.minimum_value +' - '+
-                                schemeDetail.maximum_value +' : '+ schemeDetail.interest_rate_monthly+'% P.M ('
-                                +schemeDetail.interest_rate_yearly+'% P.A)'}}
+                                <div>{{schemeDetail.minimum_value +' - '+
+                                    schemeDetail.maximum_value}}</div>
+                                <div>{{schemeDetail.interest_rate_monthly + '% P.M'}}</div>
+                                <div>{{'(' + schemeDetail.interest_rate_yearly+'% P.A)'}}</div>
                             </div>
                         </td>
                         <td>{{ data.activate_date ? data?.activate_date : '-' }}</td>
