@@ -9,8 +9,8 @@
 
 <section>
     <nz-card>
-        <div class="row mb-3">
-            <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
+        <div class="row">
+            <div class="col-xl-4 mb-2 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                     <input type="text" [(ngModel)]="searchValue" (keyup.enter)="getPickupData()" nz-input
                         placeholder="Search text" />
@@ -24,34 +24,33 @@
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
-            <div class="col-xl-8 mb-0 d-flex justify-content-xl-end flex-wrap">
-                <nz-range-picker class="mb-2 mr-2" style="min-width: 10rem;" [(ngModel)]="date"
+            <div class="col-xl-8 mb-2 d-flex justify-content-xl-end flex-wrap">
+                <nz-range-picker style="min-width: 10rem;" [(ngModel)]="date"  class="mb-2 me-2 mr-md-0"
                     [nzDisabledDate]="disabledDate" (ngModelChange)="getPickupData()" [nzRanges]="customRanges">
                 </nz-range-picker>
-                <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getPickupData()" nzAllowClear -->
-                <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
-                <nz-select class="mb-2 mr-2" style="min-width: 20rem;" nzAllowClear nzShowSearch
+                
+                <nz-select class="mb-2 ml-md-2 mr-md-2" style="min-width: 10rem;" nzAllowClear nzShowSearch
                     nzPlaceHolder="Filter By Distributor"   [(ngModel)]="currDistributor" 
-                    (nzFocus)="distributorList = globalService?.getDataForKeyEvent('distributor',null)"
-                    (nzOnSearch)="distributorList = globalService?.getDataForKeyEvent('distributor',$event)" 
+                    (nzFocus)="globalService?.getDataForKeyEvent('distributor',null)"
+                    (nzOnSearch)="globalService?.getDataForKeyEvent('distributor',$event)" 
                      (ngModelChange)="getPickupData()">
-                     <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                     <nz-option *ngIf="globalService.isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                     </nz-option>
-                    <nz-option *ngFor="let distributor of distributorList; index as i" [nzValue]="distributor?.id"
+                    <nz-option *ngFor="let distributor of globalService.searchList; index as i" [nzValue]="distributor?.id"
                         [nzLabel]="distributor?.firm_name"></nz-option>
                 </nz-select>
-                <nz-select [(ngModel)]="_currPartner" nzAllowClear nzShowSearch style="min-width: 200px;" class="mb-2 mr-2"
-                    (nzFocus)="getDeliveryPartner()"
-                    (nzOnSearch)="pickupPartner = globalService?.getDataForKeyEvent('delivery_partner',$event,'PICKUP')"
+                <nz-select [(ngModel)]="_currPartner" nzAllowClear nzShowSearch style="min-width: 10rem;" class="mb-2 mr-2"
+                    (nzFocus)="globalService?.getDataForKeyEvent('delivery_partner',null,'PICKUP')"
+                    (nzOnSearch)="globalService?.getDataForKeyEvent('delivery_partner',$event,'PICKUP')"
                     (ngModelChange)="getPickupData()"
                     nzPlaceHolder="Select Delivery Partner">
-                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                    <nz-option *ngIf="globalService.isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                     </nz-option>
-                    <nz-option *ngFor="let item of pickupPartner" [nzValue]="item?.id" [nzLabel]="item?.first_name">
+                    <nz-option *ngFor="let item of globalService.searchList" [nzValue]="item?.id" [nzLabel]="item?.first_name">
                     </nz-option>
                     <!-- <nz-option nzValue="SP" nzLabel="raj"></nz-option> -->
                 </nz-select>
@@ -72,7 +71,8 @@
             <nz-table [nzData]="pickupDataset" [nzTotal]="total_count" [nzFrontPagination]="false"
                 [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
                 [nzShowTotal]="botTotalCount" (nzQueryParams)="pickupDataset[0] ? getPickupData($event) : null"
-                [nzLoading]="api_call_loader['listLoader']">
+                [nzLoading]="api_call_loader['listLoader']"
+                [nzScroll]="{ x: '1500px', y: '60vh' }">
                 <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
                 <thead>
                     <tr>
