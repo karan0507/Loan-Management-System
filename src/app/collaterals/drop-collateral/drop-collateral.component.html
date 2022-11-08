@@ -20,14 +20,14 @@
 
                 <nz-select class="mb-2 ml-md-2 mr-md-2" style="min-width: 10rem;" nzShowSearch nzPlaceHolder="Filter By Customer"
                 [(ngModel)]="currCustomer" 
-                (nzFocus)="getCustomers()" 
+                (nzOnSearch)="global?.getDataForKeyEvent('customer',null)"
                 (nzOnSearch)="global?.getDataForKeyEvent('customer',$event)"
                 (ngModelChange)="getCollatralsList()" nzAllowClear>
                 <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
                     <span nz-icon nzType="loading" class="loading-icon"></span>
                     Loading Data...
                 </nz-option>
-                    <nz-option *ngFor="let item of customersList; index as i" [nzValue]="item?.id" [nzLabel]="item?.first_name"></nz-option>
+                    <nz-option *ngFor="let item of global.searchList index as i" [nzValue]="item?.id" [nzLabel]="item?.first_name"></nz-option>
                     <!-- <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
                     <nz-option [nzValue]="'no'" nzLabel="No"></nz-option> -->
                 </nz-select>
