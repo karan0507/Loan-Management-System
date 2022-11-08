@@ -28,7 +28,7 @@
                 (nzFocus)=" global.getDataForKeyEvent('role', null)"
                     [(ngModel)]="filterByRoles" (ngModelChange)="getEmployeeList()" nzAllowClear nzShowSearch
                     nzPlaceHolder="Filter By Role">
-                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                       </nz-option>
@@ -38,7 +38,7 @@
                 <nz-select class="mb-xl-2 mb-2" style="min-width: 10rem;" [(ngModel)]="_currDesignation"
                 (nzFocus)=" global.getDataForKeyEvent('designation', null)" (ngModelChange)="getEmployeeList()"
                     nzPlaceHolder="Filter By Designation" nzAllowClear nzShowSearch>
-                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                       </nz-option>

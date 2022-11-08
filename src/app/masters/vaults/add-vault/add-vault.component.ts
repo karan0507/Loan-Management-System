@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 
 @Component({
   selector: 'app-add-vault',
@@ -18,7 +19,7 @@ export class AddVaultComponent implements OnInit, ComponentCanDeactivate {
   isDirty =false;
 
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router,
-    private acRoute: ActivatedRoute) {
+    private acRoute: ActivatedRoute,  public global: GlobalServicesService) {
   }
 
   canDeactivate(): boolean{
