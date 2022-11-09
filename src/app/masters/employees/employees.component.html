@@ -34,7 +34,7 @@
                       </nz-option>
                     <nz-option *ngFor="let role of global.searchList" [nzValue]="role.id" [nzLabel]="role.name"></nz-option>
                 </nz-select>
-
+ 
                 <nz-select class="mb-xl-2 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="_currDesignation"
                 (nzFocus)=" global.getDataForKeyEvent('designation', null)" (ngModelChange)="getEmployeeList()"
                     nzPlaceHolder="Filter By Designation" nzAllowClear nzShowSearch>
