@@ -16,6 +16,7 @@ import { CheckinComponent } from './checkin/checkin.component';
 import { AgmCoreModule } from '@agm/core';
 import { SharedModule } from '../shared/shared.module';
 import { DropCollateralComponent } from './drop-collateral/drop-collateral.component';
+import { NgxPermissionsModule } from 'ngx-permissions';
 // import { InvoiceComponent } from './collaterals/invoice-component/invoice.component';
 // import { ImagesComponent } from './collaterals/images-component/images.component';
 
@@ -30,7 +31,8 @@ import { DropCollateralComponent } from './drop-collateral/drop-collateral.compo
     DemoNgZorroAntdModule,
     SharedModule,
     AgmCoreModule,
-    CalendarModule
+    CalendarModule,
+    NgxPermissionsModule
   ]
 })
 export class CollateralsModule { }

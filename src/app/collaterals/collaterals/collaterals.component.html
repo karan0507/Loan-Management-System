@@ -1,6 +1,6 @@
 <section>
     <div class="d-flex justify-content-end mb-3">
-        <button nz-button nzType="primary" routerLink="/lenders/add-lender">Export</button>
+        <button  nz-button nzType="primary" *ngxPermissionsOnly="'export_collaterals'" routerLink="/lenders/add-lender">Export</button>
     </div>
     <nz-card>
         <div class="row">
@@ -143,10 +143,12 @@
                         <td nzWidth="10rem">{{item?.vault ? item?.vault : '-'}}</td>
 
 
-                        <td nzWidth="10rem"><a (click)="showModalPhoto(item?.id)"
-                                class=" text-decoration-underline text-dark">View</a></td>
-                        <td nzRight nzWidth="10rem"><a (click)="showModalInvoice(item?.id)"
-                                class=" text-decoration-underline text-dark">View</a></td>
+                        <td nzWidth="10rem" *ngxPermissionsOnly="'view_collateral_images'">
+                            <a (click)="showModalPhoto(item?.id)" class=" text-decoration-underline text-dark">View</a>
+                        </td>
+                        <td nzRight nzWidth="10rem" *ngxPermissionsOnly="'view_collaterals_invocies'">
+                            <a (click)="showModalInvoice(item?.id)" class=" text-decoration-underline text-dark">View</a>
+                        </td>
                     </tr>
                 </tbody>
             </nz-table>
