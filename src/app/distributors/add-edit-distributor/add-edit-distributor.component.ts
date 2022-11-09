@@ -62,28 +62,28 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
 
     this.distributorForm = this.fb.group({
       firm_code: [null, { disabled: true }],
-      firm_name: [null, [Validators.required]],
-      firm_type: [null, [Validators.required]],
-      address_line_1: [null, [Validators.required]],
-      address_line_2: [null, [Validators.required]],
-      city: [null, [Validators.required]],
-      state: [null, [Validators.required]],
-      tan_number: [null, [Validators.required]],
-      pincode: [null, [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
-      mobile: [null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
-      email: ['', [Validators.required, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")],],
-      lat: [null, [Validators.required]],
-      long: [null, [Validators.required]],
-      license: [null, [Validators.required]],
-      // license_copy: [null, [Validators.required]],
-      branchId: [null, [Validators.required]],
-      lenders_assigned: [null, [Validators.required]],
+      firm_name: [null],
+      firm_type: [null],
+      address_line_1: [null],
+      address_line_2: [null],
+      city: [null],
+      state: [null],
+      tan_number: [null],
+      pincode: [null, [Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
+      mobile: [null, [Validators.pattern('^[6-9][0-9]{9}$')]],
+      email: ['', [Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")],],
+      lat: [null],
+      long: [null],
+      license: [null],
+      // license_copy: [null],
+      branchId: [null],
+      lenders_assigned: [null],
       bankacc_array: this.fb.array([]),
-      daily_credit_limit: [null, [Validators.required]],
-      max_appr_limit: [null, [Validators.required]],
-      no_disbursement: [null, [Validators.required]],
-      overall_credit: [null, [Validators.required]],
-      // switch: [false, [Validators.required]]
+      daily_credit_limit: [null],
+      max_appr_limit: [null],
+      no_disbursement: [null],
+      overall_credit: [null],
+      // switch: [false]
     })
   }
 
@@ -107,30 +107,30 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     if (data) {
       if (this.isEdit) {
         return this.fb.group({
-          account_holder_name: [data?.account_holder_name, [Validators.required]],
-          bank_name: [data?.bank_name, [Validators.required]],
-          account_number: [data?.account_number, [Validators.required]],
-          ifsc_code: [data?.ifsc_code, [Validators.required]],
-          branch: [data?.branch, [Validators.required]],
+          account_holder_name: [data?.account_holder_name],
+          bank_name: [data?.bank_name],
+          account_number: [data?.account_number],
+          ifsc_code: [data?.ifsc_code],
+          branch: [data?.branch],
           id: [data.id]
         });
       } else {
         return this.fb.group({
-          account_holder_name: [data?.account_holder_name, [Validators.required]],
-          bank_name: [data?.bank_name, [Validators.required]],
-          account_number: [data?.account_number, [Validators.required]],
-          ifsc_code: [data?.ifsc_code, [Validators.required]],
-          branch: [data?.branch, [Validators.required]],
+          account_holder_name: [data?.account_holder_name],
+          bank_name: [data?.bank_name],
+          account_number: [data?.account_number],
+          ifsc_code: [data?.ifsc_code],
+          branch: [data?.branch],
           id: [data.id]
         });
       }
     } else {
       return this.fb.group({
-        account_holder_name: [null, [Validators.required]],
-        bank_name: [null, [Validators.required]],
-        account_number: [null, [Validators.required]],
-        ifsc_code: [null, [Validators.required]],
-        branch: [null, [Validators.required]],
+        account_holder_name: [null],
+        bank_name: [null],
+        account_number: [null],
+        ifsc_code: [null],
+        branch: [null],
       });
     }
   }
