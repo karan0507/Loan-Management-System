@@ -92,7 +92,7 @@ export const ROUTES: SideNavInterface[] = [
         submenu: [
             {
                 path: 'lms/authorization-policy',
-                permission: '',
+                permission: 'edit_auth_policy',
                 title: 'Authorization Policy',
                 iconType: '',
                 icon: '',
@@ -120,7 +120,7 @@ export const ROUTES: SideNavInterface[] = [
             
             {
                 path: 'lms/disbursement',
-                permission: '',
+                permission: 'view_disbursement',
                 title: 'Disbursement',
                 iconType: '',
                 icon: '',
