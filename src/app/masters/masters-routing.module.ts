@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { NgxPermissionsGuard } from 'ngx-permissions';
 import { DirtycheckGuard } from '../shared/services/dirtycheck.guard';
 import { AddBranchComponent } from './branches/add-branch/add-branch.component';
 import { BranchesComponent } from './branches/branches.component';
@@ -28,12 +29,17 @@ const routes: Routes = [
         data: {
           title: 'Employees',
           parent: 'Masters',
+          canActivate: [NgxPermissionsGuard],
           globalCommonData: {
             hideBranchFilter: false,
             hidGlobalButton: false,
             btn_name: '+ Add Employee',
-            btn_url: '/masters/employee/add-employee'
-            
+            btn_url: '/masters/employee/add-employee',
+            slug_name:'add_employee',
+            permissions: {
+              only: 'view_employee',
+              redirectTo: 'authentication/error-1'
+          }
           },
         }
       },
@@ -51,11 +57,17 @@ const routes: Routes = [
         data: {
           title: 'Branches',
           parent: 'Masters',
+          canActivate: [NgxPermissionsGuard],
           globalCommonData: {
             hideBranchFilter: true,
             hidGlobalButton: false,
             btn_name: '+ Add Branch',
-            btn_url: '/masters/branches/add-branch'
+            btn_url: '/masters/branches/add-branch',
+            slug_name:'add_branches',
+            permissions: {
+              only: 'view_branches',
+              redirectTo: 'authentication/error-1'
+          }
           },
         }
       },
@@ -65,11 +77,17 @@ const routes: Routes = [
         data: {
           title: 'Vaults',
           parent: 'Masters',
+          canActivate: [NgxPermissionsGuard],
           globalCommonData: {
             hideBranchFilter: false,
             hidGlobalButton: false,
             btn_name: '+ Add Vault',
-            btn_url: '/masters/vaults/add-vault'
+            btn_url: '/masters/vaults/add-vault',
+            slug_name:'add_vaults',
+            permissions: {
+              only: 'view_vaults',
+              redirectTo: 'authentication/error-1'
+          }
           },
         }
       },
@@ -79,11 +97,17 @@ const routes: Routes = [
         data: {
           title: 'Schemes',
           parent: 'Masters',
+          canActivate: [NgxPermissionsGuard],
           globalCommonData: {
             hideBranchFilter: false,
             hidGlobalButton: false,
             btn_name: '+ Add Schemes',
-            btn_url: '/masters/scheme/add-scheme'
+            btn_url: '/masters/scheme/add-scheme',
+            slug_name:'edit_scheme',
+            permissions: {
+              only: 'view_scheme',
+              redirectTo: 'authentication/error-1'
+          }
           },
         }
       },

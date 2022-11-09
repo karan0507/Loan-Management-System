@@ -21,6 +21,7 @@ import { ViewSchemeComponent } from './scheme/view-scheme/view-scheme.component'
 import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import { SharedModule } from '../shared/shared.module';
 import { SchemeDetailsComponent } from './scheme/add-edit-scheme/scheme-details/scheme-details.component';
+import { NgxPermissionsModule } from 'ngx-permissions';
 
 
 @NgModule({
@@ -31,7 +32,8 @@ import { SchemeDetailsComponent } from './scheme/add-edit-scheme/scheme-details/
     ReactiveFormsModule,
     FormsModule,
     DemoNgZorroAntdModule,
-    SharedModule  
+    SharedModule,
+    NgxPermissionsModule
   ] 
 })
 export class MastersModule { }

@@ -16,8 +16,8 @@
         <nz-dropdown-menu #editMenu="nzDropdownMenu">
             <ul nz-menu>
                 <li nz-menu-item routerLink="/masters/vaults/edit-vault"
-                [queryParams]="{id: details?.id}">Edit</li>
-                <li nz-menu-item (click)="isModalOpen=true">Change Status</li>
+                [queryParams]="{id: details?.id}" *ngxPermissionsOnly="'edit_vaults'">Edit</li>
+                <li nz-menu-item (click)="isModalOpen=true" *ngxPermissionsOnly="'change_vault_status'">Change Status</li>
             </ul>
         </nz-dropdown-menu>
     </div>

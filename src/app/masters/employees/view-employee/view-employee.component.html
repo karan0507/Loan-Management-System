@@ -15,9 +15,9 @@
 
         <nz-dropdown-menu #editMenu="nzDropdownMenu">
             <ul nz-menu>
-                <li nz-menu-item routerLink="/masters/employee/edit-employee" [queryParams]="{id: details?.id}">Edit
+                <li nz-menu-item routerLink="/masters/employee/edit-employee" *ngxPermissionsOnly="'edit_employee'" [queryParams]="{id: details?.id}">Edit
                 </li>
-                <li nz-menu-item (click)="isModalOpen=true">Change Status</li>
+                <li nz-menu-item (click)="isModalOpen=true" *ngxPermissionsOnly="'change_employee_status'">Change Status</li>
             </ul>
         </nz-dropdown-menu>
     </div>

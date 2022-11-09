@@ -16,8 +16,8 @@
         <nz-dropdown-menu #editMenu="nzDropdownMenu">
             <ul nz-menu>
                 <li nz-menu-item [routerLink]="['/masters/scheme/add-scheme']"
-                [queryParams]="{id: details?.id}">Edit</li>
-                <li nz-menu-item (click)="isModalOpen=true">Change Status</li>
+                [queryParams]="{id: details?.id}" *ngxPermissionsOnly="'edit_scheme'">Edit</li>
+                <li nz-menu-item (click)="isModalOpen=true" *ngxPermissionsOnly="'change_scheme_status'">Change Status</li>
             </ul>
         </nz-dropdown-menu>
     </div>
