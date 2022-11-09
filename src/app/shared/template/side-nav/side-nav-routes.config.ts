@@ -170,7 +170,7 @@ export const ROUTES: SideNavInterface[] = [
     },
     {
         path: 'lenders',
-        permission: 'view_lender',
+        permission: 'view_lenders',
         title: 'Lenders',
         iconType: 'nzIcon',
         iconTheme: 'outline',
