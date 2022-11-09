@@ -311,16 +311,16 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   }
 
 
-  test() {
-    console.log(new Date(this.scheduclePickUpForm.get('starttime').value));
-    let disabledTime
-    if (this.scheduclePickUpForm.get('starttime').value) {
-      disabledTime = differenceInCalendarDays(this.scheduclePickUpForm.get('starttime').value, new Date()) < 0;
-    }
-    console.log(disabledTime);
+  // test() {
+  //   console.log(new Date(this.scheduclePickUpForm.get('starttime').value));
+  //   let disabledTime
+  //   if (this.scheduclePickUpForm.get('starttime').value) {
+  //     disabledTime = differenceInCalendarDays(this.scheduclePickUpForm.get('starttime').value, new Date()) < 0;
+  //   }
+  //   console.log(disabledTime);
 
-    return disabledTime
-  }
+  //   return disabledTime
+  // }
   // disabledTime = (current: Date): boolean =>
   //   // Can not select days before today and today
   //   differenceInCalendarDays(new Date(this.scheduclePickUpForm.get('starttime').value), new Date()) > 0;
