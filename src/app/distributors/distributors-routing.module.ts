@@ -21,7 +21,7 @@ const routes: Routes = [
         hidGlobalButton : false,
         btn_name: '+ Add Distributor',
         btn_url:'distributors/add-distributor',
-        slug_name:'add _distributor',
+        slug_name:'add_distributor',
          permissions: {
                 only: 'view_distributor',
                 redirectTo: 'authentication/error-1'

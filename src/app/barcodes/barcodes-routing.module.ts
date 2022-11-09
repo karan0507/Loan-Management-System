@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { NgxPermissionsGuard } from 'ngx-permissions';
 import { BarcodesComponent } from './barcodes/barcodes.component';
 
 const routes: Routes = [
@@ -9,9 +10,14 @@ const routes: Routes = [
     data: {
       title: 'Barcode',
       parent: 'Barcode',
+      canActivate: [NgxPermissionsGuard],
       globalCommonData:{
         hideBranchFilter : true,
         hidGlobalButton : true,
+        permissions: {
+          only: 'view_barcode',
+          redirectTo: 'authentication/error-1'
+      }
         },
     }
   }

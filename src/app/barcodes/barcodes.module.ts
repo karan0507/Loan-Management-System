@@ -7,6 +7,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DemoNgZorroAntdModule } from '../ng-zorro-antd.module';
 import { SharedModule } from '../shared/shared.module';
 import { AgmCoreModule } from '@agm/core';
+import { NgxPermissionsModule } from 'ngx-permissions';
 
 
 @NgModule({
@@ -18,7 +19,8 @@ import { AgmCoreModule } from '@agm/core';
     FormsModule,
     DemoNgZorroAntdModule,
     SharedModule,
-    AgmCoreModule
+    AgmCoreModule,
+    NgxPermissionsModule
   ]
 })
 export class BarcodesModule { }

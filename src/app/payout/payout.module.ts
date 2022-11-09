@@ -6,6 +6,7 @@ import { PayoutListComponent } from './payout-list/payout-list.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { DemoNgZorroAntdModule } from '../ng-zorro-antd.module';
 import { SharedModule } from '../shared/shared.module';
+import { NgxPermissionsModule } from 'ngx-permissions';
 
 @NgModule({
   declarations: [PayoutListComponent],
@@ -16,6 +17,7 @@ import { SharedModule } from '../shared/shared.module';
     FormsModule,
     DemoNgZorroAntdModule,
     SharedModule,
+    NgxPermissionsModule
   ]
 })
 export class PayoutModule { }

@@ -1,6 +1,6 @@
 <section>
     <nz-card [nzLoading]="isEditMode ? api_call_loader['listLoader']: null">
-        <div class="d-flex justify-content-end mb-3">
+        <div class="d-flex justify-content-end mb-3" *ngxPermissionsOnly="'add_role'">
             <button nz-button nzType="primary" (click)="showModal(false)">+ Add Role</button>
         </div>
 
@@ -28,8 +28,8 @@
                     <td>
                         <div class="row">
 
-                            <i nz-icon nzType="edit" nzTheme="outline" class="col-6 pointer" (click)="showModal(true, item?.id)"></i>
-                            <i nz-icon nzType="delete" nzTheme="outline" class="col-6 pointer"></i>
+                            <i nz-icon nzType="edit" nzTheme="outline" class="col-6 pointer" (click)="showModal(true, item?.id)" *ngxPermissionsOnly="'edit_role'"></i>
+                            <i nz-icon nzType="delete" nzTheme="outline" class="col-6 pointer" *ngxPermissionsOnly="'delete_role'"></i>
                         </div>
                     </td>
                 </tr>

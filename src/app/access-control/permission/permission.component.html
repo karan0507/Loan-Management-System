@@ -1,78 +1,81 @@
 <nz-tabset [nzTabPosition]="'top'">
     <nz-tab class="text-gray" *ngFor="let tab of viewTabs" [nzTitle]="tab?.name" [nzForceRender]="'true'">
 
-        <section *ngIf="tab?.name == 'Permission'">
-            <nz-card>
-                <div class="row mb-4">
-                    <div class="col-lg-6">
-                        <nz-form-item>
-                            <nz-form-label [nzSpan]="9" class="text-left">Select Preferred Role
-                            </nz-form-label>
-                            <nz-form-control [nzSpan]="14" >
-                                <nz-select class="mb-lg-0 mb-2" style="min-width: 10rem;" [(ngModel)]="roleName"
-                                     nzShowSearch nzAllowClear (nzFocus)=" global.getDataForKeyEvent('role', null)" (nzOnSearch)="global.getDataForKeyEvent('role',$event)" (ngModelChange)="getRoleMapping()" nzPlaceHolder="Select Role">
-                                    <nz-option *ngFor="let role of global.searchList; index as i" [nzValue]="role?.id" [nzLabel]="role?.name"></nz-option>
-                                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
-                                        <span nz-icon nzType="loading" class="loading-icon"></span>
-                                        Loading Data...
-                                      </nz-option>
-                                </nz-select>
-                            </nz-form-control> 
-                        </nz-form-item>
-                    </div>
-                    <div class="col-lg-6" *ngIf="false"> 
-                        <nz-form-item>
-                            <nz-form-label [nzSpan]="9" class="text-left">Select Section
-                            </nz-form-label>
-                            <nz-form-control [nzSpan]="14" >
-                                <nz-select nzPlaceHolder="Select Section" nzAllowClear>
-                                    <nz-option nzValue="Master-Branch" nzLabel="Master-Branch"></nz-option>
-                                    <nz-option nzValue="Distributor" nzLabel="Distributor"></nz-option>
-                                </nz-select>
-                            </nz-form-control>
-                        </nz-form-item>
-                    </div>
-                </div>
-                
-                <nz-card [nzBorderless]="true" [nzLoading]="api_call_loader['card']">
-                    <div class="row" *ngIf="roleName">
-                        <div class="col-lg-4" *ngFor="let roleMap of roleMappings; index as i">
-                            <nz-page-header class="w-100 header_bg_light" [nzTitle]="appStatus">
-                                <ng-template #appStatus>
-                                    <div class="d-flex px-3">
-                                        <h6 class="mb-0 align-self-center font-weight-semmibold text-primary d-flex align-items-center" nz-checkbox>
-                                            {{roleMap?.module}}
-                                        </h6>
-                                    </div>
-                                </ng-template>
-                            </nz-page-header>
-                            <nz-card class="bg-light card_border">
-                                <ol style="list-style-type: 1;">
-                                    <li class="m-3 font-size-16" *ngFor="let controller of roleMap?.controller_function; index as j">
-                                        <label nz-checkbox class="px-3 text-capitalize " [(ngModel)]="checkBoxGroup[controller.slug_id]">{{controller.display_name?.replaceAll('_', ' ')}}</label>
-                                    </li>
-                                </ol>
-                            </nz-card>
+        <ng-container *ngxPermissionsOnly="'view_role_management'">
+            <section *ngIf="tab?.name == 'Permission'">
+                <nz-card>
+                    <div class="row mb-4">
+                        <div class="col-lg-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="9" class="text-left">Select Preferred Role
+                                </nz-form-label>
+                                <nz-form-control [nzSpan]="14" >
+                                    <nz-select class="mb-lg-0 mb-2" style="min-width: 10rem;" [(ngModel)]="roleName"
+                                         nzShowSearch nzAllowClear (nzFocus)=" global.getDataForKeyEvent('role', null)" (nzOnSearch)="global.getDataForKeyEvent('role',$event)" (ngModelChange)="getRoleMapping()" nzPlaceHolder="Select Role">
+                                        <nz-option *ngFor="let role of global.searchList; index as i" [nzValue]="role?.id" [nzLabel]="role?.name"></nz-option>
+                                        <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
+                                            <span nz-icon nzType="loading" class="loading-icon"></span>
+                                            Loading Data...
+                                          </nz-option>
+                                    </nz-select>
+                                </nz-form-control> 
+                            </nz-form-item>
+                        </div>
+                        <div class="col-lg-6" *ngIf="false"> 
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="9" class="text-left">Select Section
+                                </nz-form-label>
+                                <nz-form-control [nzSpan]="14" >
+                                    <nz-select nzPlaceHolder="Select Section" nzAllowClear>
+                                        <nz-option nzValue="Master-Branch" nzLabel="Master-Branch"></nz-option>
+                                        <nz-option nzValue="Distributor" nzLabel="Distributor"></nz-option>
+                                    </nz-select>
+                                </nz-form-control>
+                            </nz-form-item>
                         </div>
                     </div>
+                    
+                    <nz-card [nzBorderless]="true" [nzLoading]="api_call_loader['card']">
+                        <div class="row" *ngIf="roleName">
+                            <div class="col-lg-4" *ngFor="let roleMap of roleMappings; index as i">
+                                <nz-page-header class="w-100 header_bg_light" [nzTitle]="appStatus">
+                                    <ng-template #appStatus>
+                                        <div class="d-flex px-3">
+                                            <h6 class="mb-0 align-self-center font-weight-semmibold text-primary d-flex align-items-center" nz-checkbox>
+                                                {{roleMap?.module}}
+                                            </h6>
+                                        </div>
+                                    </ng-template>
+                                </nz-page-header>
+                                <nz-card class="bg-light card_border">
+                                    <ol style="list-style-type: 1;">
+                                        <li class="m-3 font-size-16" *ngFor="let controller of roleMap?.controller_function; index as j">
+                                            <label nz-checkbox class="px-3 text-capitalize " [(ngModel)]="checkBoxGroup[controller.slug_id]">{{controller.display_name?.replaceAll('_', ' ')}}</label>
+                                        </li>
+                                    </ol>
+                                </nz-card>
+                            </div>
+                        </div>
+                    </nz-card>
+                    
                 </nz-card>
-                
-            </nz-card>
-            <div class="total-section" *ngIf="roleName">
-                <div class="d-flex justify-content-end m-3">
-                    <button nz-button nzType="default" class="px-5 text-black border-dark"
-                       (click)="onReset()" >Reset</button>
-                    <button nz-button nzType="primary" class="ml-3  px-5 text-white border-0" [nzLoading]="isOkLoading" (click)="handleOkSubmit()">Save</button>
-                    <!-- (click)="handleOkSubmit()"
-                        [nzLoading]="isOkLoading" [disabled]="schemeForm.invalid" -->
+                <div class="total-section" *ngIf="roleName">
+                    <div class="d-flex justify-content-end m-3">
+                        <button nz-button nzType="default" class="px-5 text-black border-dark"
+                           (click)="onReset()" >Reset</button>
+                        <button nz-button nzType="primary" class="ml-3  px-5 text-white border-0" [nzLoading]="isOkLoading" (click)="handleOkSubmit()">Save</button>
+                        <!-- (click)="handleOkSubmit()"
+                            [nzLoading]="isOkLoading" [disabled]="schemeForm.invalid" -->
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </ng-container>
 
-        <section *ngIf="tab?.name == 'Role Management'">
-            <app-role-management></app-role-management>
-            
-        </section>
+        <ng-container *ngxPermissionsOnly="'view_distributor'">
+            <section *ngIf="tab?.name == 'Role Management'">
+                <app-role-management></app-role-management>
+            </section>
+        </ng-container>
 
     </nz-tab>
 </nz-tabset>

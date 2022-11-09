@@ -1,5 +1,5 @@
 <section>
-    <div class="d-flex justify-content-end mb-3">
+    <div class="d-flex justify-content-end mb-3" *ngxPermissionsOnly="'generate_barcode'">
         <button nz-button nzType="primary" (click)="openModal(false)">+ Generate Barcode</button>
     </div>
     <nz-card>
@@ -84,13 +84,13 @@
                                         <li nz-menu-item>
                                             <!-- <a href="data" class="btn clss"
                   target="_self" download>Download</a> -->
-                                            <a (click)="downloadMethod(item?.bar_code_image)" class="m-l-5">Download
+                                            <a (click)="downloadMethod(item?.bar_code_image)" class="m-l-5" *ngxPermissionsOnly="'download_barcode'">Download
                                                 Barcode</a>
                                         </li>
-                                        <li nz-menu-item (click)="openModal(true, item?.id)">
+                                        <li nz-menu-item (click)="openModal(true, item?.id)" *ngxPermissionsOnly="'barcode_status_change'">
                                             <span class="m-l-5">Status change</span>
                                         </li>
-                                        <li nz-menu-item>
+                                        <li nz-menu-item *ngxPermissionsOnly="'print_barcode'">
                                             <span class="m-l-5">Print</span>
                                         </li>
                                     </ul>

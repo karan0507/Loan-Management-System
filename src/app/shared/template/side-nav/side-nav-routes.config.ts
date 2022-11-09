@@ -92,7 +92,7 @@ export const ROUTES: SideNavInterface[] = [
         submenu: [
             {
                 path: 'lms/authorization-policy',
-                permission: 'edit_auth_policy',
+                permission: 'view_authorization_policy',
                 title: 'Authorization Policy',
                 iconType: '',
                 icon: '',
@@ -110,7 +110,7 @@ export const ROUTES: SideNavInterface[] = [
             },
             {
                 path: 'lms/transaction',
-                permission: 'view_transactions',
+                permission: 'view_transaction',
                 title: 'Transaction',
                 iconType: '',
                 icon: '',
@@ -139,7 +139,7 @@ export const ROUTES: SideNavInterface[] = [
           
             {
                 path: 'lms/cash-collection',
-                permission: 'view_cash_collections',
+                permission: 'view_cash_collection',
                 title: 'Cash Collection',
                 iconType: '',
                 icon: '',
@@ -170,7 +170,7 @@ export const ROUTES: SideNavInterface[] = [
     },
     {
         path: 'lenders',
-        permission: '',
+        permission: 'view_lenders',
         title: 'Lenders',
         iconType: 'nzIcon',
         iconTheme: 'outline',
@@ -187,7 +187,7 @@ export const ROUTES: SideNavInterface[] = [
             },
             {
                 path: '/lenders/child-lenders',
-                permission: 'view_lenders',
+                permission: 'view_child_lender',
                 title: 'Lender',
                 iconType: '',
                 icon: '',
@@ -207,7 +207,7 @@ export const ROUTES: SideNavInterface[] = [
     // },
     {
         path: 'barcodes',
-        permission: '',
+        permission: 'view_barcode',
         title: 'Barcode',
         iconType: 'nzIcon',
         iconTheme: 'outline',
@@ -216,7 +216,7 @@ export const ROUTES: SideNavInterface[] = [
     },
     {
         path: 'payouts',
-        permission: '',
+        permission: 'view_payout',
         title: 'Payout',
         iconType: 'nzIcon',
         iconTheme: 'outline',
@@ -225,7 +225,7 @@ export const ROUTES: SideNavInterface[] = [
     },
     {
         path: 'collaterals',
-        permission: '',
+        permission: 'view_collateral',
         title: 'Collaterals',
         iconType: 'nzIcon',
         iconTheme: 'outline',
@@ -233,7 +233,7 @@ export const ROUTES: SideNavInterface[] = [
         submenu: [
             {
                 path: 'collaterals/collaterals',
-                permission: '',
+                permission: 'view_collaterals',
                 title: 'Collaterals',
                 iconType: 'nzIcon',
                 iconTheme: 'outline',
@@ -242,7 +242,7 @@ export const ROUTES: SideNavInterface[] = [
             },
             {
                 path: 'collaterals/pickup',
-                permission: '',
+                permission: 'view_pickup',
                 title: 'Pickup',
                 iconType: 'nzIcon',
                 iconTheme: 'outline',
@@ -251,7 +251,7 @@ export const ROUTES: SideNavInterface[] = [
             },
             {
                 path: 'collaterals/checkin',
-                permission: '',
+                permission: 'view_collateral_checkin',
                 title: 'Collateral Check-in',
                 iconType: 'nzIcon',
                 iconTheme: 'outline',
@@ -269,7 +269,7 @@ export const ROUTES: SideNavInterface[] = [
             // },
             {
                 path: 'collaterals/drop',
-                permission: '',
+                permission: 'view_drop',
                 title: 'Drop',
                 iconType: 'nzIcon',
                 iconTheme: 'outline',
@@ -278,7 +278,7 @@ export const ROUTES: SideNavInterface[] = [
             },
             {
                 path: 'collaterals/drop-request',
-                permission: '',
+                permission: 'view_drop_request',
                 title: 'Drop Request',
                 iconType: 'nzIcon',
                 iconTheme: 'outline',
@@ -316,7 +316,7 @@ export const ROUTES: SideNavInterface[] = [
     // },
     {
         path: 'report',
-        permission: '',
+        permission: 'view_report',
         title: 'Reports',
         iconType: 'nzIcon',
         iconTheme: 'outline',
@@ -325,7 +325,7 @@ export const ROUTES: SideNavInterface[] = [
     },
     {
         path: 'access-control/permissions',
-        permission: '',
+        permission: 'view_access_control',
         title: 'Access Control',
         iconType: 'nzIcon',
         iconTheme: 'outline',

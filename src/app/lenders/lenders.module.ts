@@ -13,6 +13,7 @@ import { UpdateLineComponent } from './lenders/update-line/update-line.component
 import { UploadDocumentComponent } from './lenders/upload-document/upload-document.component';
 import { SharedModule } from '../shared/shared.module';
 import { AvoidNumbersDirective } from '../shared/directives/avoid-numbers.directive';
+import { NgxPermissionsModule } from 'ngx-permissions';
 
 
 @NgModule({
@@ -23,7 +24,8 @@ import { AvoidNumbersDirective } from '../shared/directives/avoid-numbers.direct
     ReactiveFormsModule,
     FormsModule,
     DemoNgZorroAntdModule,
-    SharedModule
+    SharedModule,
+    NgxPermissionsModule
   ]
 })
 export class LendersModule { }
