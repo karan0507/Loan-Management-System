@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { NgxPermissionsGuard } from 'ngx-permissions';
 import { DirtycheckGuard } from '../shared/services/dirtycheck.guard';
 import { AddLenderComponent } from './lenders/add-lender/add-lender.component';
 import { LendersComponent } from './lenders/lenders.component';
@@ -19,11 +20,17 @@ const routes: Routes = [
         data: {
           title: 'Lender',
           parent: 'Lenders',
+          canActivate: [NgxPermissionsGuard],
           globalCommonData: {
             hideBranchFilter: true,
             hidGlobalButton: false,
             btn_name: '+ Add Lenders',
-            btn_url: '/lenders/child-lenders/add-lender'
+            btn_url: '/lenders/child-lenders/add-lender',
+            slug_name:'add_lender',
+            permissions: {
+              only: 'view_child_lender',
+              redirectTo: 'authentication/error-1'
+          }
           },
         }
       },
@@ -33,11 +40,17 @@ const routes: Routes = [
         data: {
           title: 'Parent Lenders',
           parent: 'Lenders',
+          canActivate: [NgxPermissionsGuard],
           globalCommonData: {
             hideBranchFilter: true,
             hidGlobalButton: false,
             btn_name: '+ Add Lenders',
-            btn_url: '/lenders/parent-lenders/add-lender'
+            btn_url: '/lenders/parent-lenders/add-lender',
+            slug_name:'add_lender',
+            permissions: {
+              only: 'view_parent_lender',
+              redirectTo: 'authentication/error-1'
+          }
           },
         }
       }

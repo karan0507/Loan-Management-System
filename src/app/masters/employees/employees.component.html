@@ -34,7 +34,7 @@
                       </nz-option>
                     <nz-option *ngFor="let role of global.searchList" [nzValue]="role.id" [nzLabel]="role.name"></nz-option>
                 </nz-select>
-
+ 
                 <nz-select class="mb-xl-2 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="_currDesignation"
                 (nzFocus)=" global.getDataForKeyEvent('designation', null)" (ngModelChange)="getEmployeeList()"
                     nzPlaceHolder="Filter By Designation" nzAllowClear nzShowSearch>
@@ -117,21 +117,21 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item routerLink="/masters/employee/view-employee"
+                                        <li nz-menu-item routerLink="/masters/employee/view-employee" *ngxPermissionsOnly="'view_employee_dashboard'"
                                             [queryParams]="{id: employee.id}">
                                             <span class="m-l-5">View</span>
                                         </li>
-                                        <li nz-menu-item routerLink="/masters/employee/edit-employee"
+                                        <li nz-menu-item routerLink="/masters/employee/edit-employee"  *ngxPermissionsOnly="'edit_employee'"
                                             [queryParams]="{id: employee.id}">
                                             <span class="m-l-5">Edit</span>
                                         </li>
                                         <li nz-menu-item
-                                            (click)="openShowPasswordModal(employee?.id, employee.employee_code)">
+                                            (click)="openShowPasswordModal(employee?.id, employee.employee_code)"> *ngxPermissionsOnly="'view_password'"
                                             <span class="m-l-5">View Password</span>
                                         </li>
 
                                         <li nz-menu-item
-                                            (click)="openChangePasswordModal(employee.first_name, employee.id, employee.employee_code)">
+                                            (click)="openChangePasswordModal(employee.first_name, employee.id, employee.employee_code)"> *ngxPermissionsOnly="'change_employee_status'"
                                             <span class="m-l-5">Change
                                                 Password</span>
                                         </li>
