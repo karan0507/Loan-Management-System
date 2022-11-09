@@ -1,6 +1,6 @@
 
 <nz-card  [nzLoading]="cardLoader">
-    <div class="text-right mb-3 d-flex justify-content-end">
+    <div class="text-right mb-3 d-flex flex-wrap justify-content-end">
         <label class="d-flex justify-content-end font-size-14 align-self-center text-muted mb-3 mr-3 mb-md-0 "> Status:
             <span class="text-dark mx-3">{{details?.status ? details?.status : 'Not Found'}}</span>
             <span nz-icon *ngIf="details?.status == 'Inactive'"  nzType="close-circle" class="align-self-center text-danger" nzTheme="outline"></span>
