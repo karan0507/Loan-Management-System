@@ -354,8 +354,9 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     let seconds = parseInt(moment(this.scheduclePickUpForm.get('starttime').value).format("ss"));
     let arr =[]
     if(hour===hours && minute===minutes){
-       for(let i=0;i<seconds;i++){
+       for(let i=0;i<=seconds;i++){
         arr.push(i);
+        
        }
        return arr;
     } else{

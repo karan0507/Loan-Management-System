@@ -66,7 +66,7 @@
                         <th>Transaction ID</th>
                         <th>No. of Loans</th>
                         <th>Status</th>
-                        <th>Remarks</th>
+                        <th *ngxPermissionsOnly="'view_remarks'">Remarks</th>
                         <th nzWidth="5rem" nzRight>Action</th>
                     </tr>
                 </thead>
@@ -83,7 +83,7 @@
                         <td><a style="color: #5e8bf6" (click)="openLoansModal(data?.cash_loans)">{{data?.cash_loans?.length ? data?.cash_loans?.length : '-'}}</a></td>
                         <td>{{data?.stakeholder_status?.name ?
                                 data?.stakeholder_status?.name : '-'}}</td>
-                        <td><a style="color: #5e8bf6"
+                        <td *ngxPermissionsOnly="'view_remarks'"><a style="color: #5e8bf6"
                                 (click)="openRemarksModel(data?.remarks)">{{data?.remarks ?
                                 data?.remarks : '-'}}</a></td>
 
@@ -96,7 +96,7 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item routerLink="view-cash-collection"
+                                        <li nz-menu-item *ngxPermissionsOnly="'view_cash_collection'" routerLink="view-cash-collection"
                                             [queryParams]="{id: data.pk}">
                                             <span class="m-l-5">View</span>
                                         </li>
