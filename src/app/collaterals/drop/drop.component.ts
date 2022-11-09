@@ -104,7 +104,6 @@ ngOnInit(): void {
 
     }
   })
-  // this.getDropData()
 }
 
 getTabSets(){
@@ -122,7 +121,6 @@ getDeliveryAgent(){
   data['role'] = 8
   this.http.getEmployeeList(data).subscribe((res: any) => {
   this.deliveryAgentList = res?.data?.results
-  // console.log(this.deliveryAgentList,"Agent");
   
   })
 }
@@ -164,8 +162,6 @@ getDropData(tableFilter?) {
   }
   this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
     if (res?.success) {
-      // console.log(this.currDeliveryAgent, "del agent");
-      
       this.dropDataSet = res?.data
       this.total_count = res?.total_count
       this.api_call_loader['listLoader'] = false

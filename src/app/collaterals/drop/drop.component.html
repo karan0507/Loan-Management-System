@@ -25,11 +25,11 @@
             </div>
             
             <div class="col-xl-8 mb-2 d-flex justify-content-xl-end flex-wrap">
-                <nz-range-picker class="mb-2 me-2 mr-md-0" style="min-width: 10rem;" [(ngModel)]="date"
+                <nz-range-picker class="mb-2 me-2 mr-md-0" [(ngModel)]="date" style="min-width: 10rem"
                     [nzDisabledDate]="disabledDate" (ngModelChange)="getDropData()" [nzRanges]="customRanges">
                 </nz-range-picker>
               
-                <nz-select class="mb-2 ml-md-2 mr-md-2" style="min-width: 10rem;" nzAllowClear nzShowSearch
+                <nz-select class="mb-2 ml-md-2 mr-md-2" style="min-width: 10rem" nzAllowClear nzShowSearch
                     nzPlaceHolder="Filter By Distributor"   [(ngModel)]="currDistributor" 
                     (nzFocus)="global.getDataForKeyEvent('distributor', null)"
                     (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)" 

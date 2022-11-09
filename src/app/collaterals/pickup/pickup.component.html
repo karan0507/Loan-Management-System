@@ -25,11 +25,14 @@
                 </button>
             </div>
             <div class="col-xl-8 mb-2 d-flex justify-content-xl-end flex-wrap">
-                <nz-range-picker style="min-width: 10rem;" [(ngModel)]="date"  class="mb-2 me-2 mr-md-0"
+                <!-- <nz-range-picker style="min-width: 20rem;" [(ngModel)]="date"  class="mb-2 me-2 mr-md-0"
+                    [nzDisabledDate]="disabledDate" (ngModelChange)="getPickupData()" [nzRanges]="customRanges">
+                </nz-range-picker> -->
+                <nz-range-picker style="min-width: 10rem" [(ngModel)]="date"  class="mb-2 me-2 mr-md-0"
                     [nzDisabledDate]="disabledDate" (ngModelChange)="getPickupData()" [nzRanges]="customRanges">
                 </nz-range-picker>
                 
-                <nz-select class="mb-2 ml-md-2 mr-md-2" style="min-width: 10rem;" nzAllowClear nzShowSearch
+                <nz-select class="mb-2 ml-md-2 mr-md-2" style="min-width: 10rem" nzAllowClear nzShowSearch
                     nzPlaceHolder="Filter By Distributor"   [(ngModel)]="currDistributor" 
                     (nzFocus)="globalService?.getDataForKeyEvent('distributor',null)"
                     (nzOnSearch)="globalService?.getDataForKeyEvent('distributor',$event)" 
@@ -41,7 +44,7 @@
                     <nz-option *ngFor="let distributor of globalService.searchList; index as i" [nzValue]="distributor?.id"
                         [nzLabel]="distributor?.firm_name"></nz-option>
                 </nz-select>
-                <nz-select [(ngModel)]="_currPartner" nzAllowClear nzShowSearch style="min-width: 10rem;" class="mb-2 mr-2"
+                <nz-select [(ngModel)]="_currPartner" nzAllowClear nzShowSearch style="min-width: 10rem" class="mb-2 mr-2"
                     (nzFocus)="globalService?.getDataForKeyEvent('delivery_partner',null,'PICKUP')"
                     (nzOnSearch)="globalService?.getDataForKeyEvent('delivery_partner',$event,'PICKUP')"
                     (ngModelChange)="getPickupData()"
