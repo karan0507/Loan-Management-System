@@ -18,6 +18,8 @@ export class ViewLendersComponent implements OnInit {
   constructor(private router: Router, private acRoute: ActivatedRoute, private http: HttpService, private message: NzMessageService, private sanitize: DomSanitizer) { }
   //modal
   isDocumentModalOpen: boolean = false;
+  isModalOpen: boolean = false;
+  isOkLoading:boolean=false;
   ngOnInit(): void {
     this.getLenderDetails();
     // this.onDownloadAgreement();
@@ -118,6 +120,20 @@ export class ViewLendersComponent implements OnInit {
         this.message.error(res?.message);
       }
     }, err => { })
+  }
+
+  onStatusChange(data){
+    this.isOkLoading=true;
+    this.http.makeBranchActiveInactive(this.viewId, data.status).subscribe(res=>{
+      if (res?.success) {
+        this.getLenderDetails();
+        this.message.success(res?.message);
+        this.isOkLoading=false;
+        this.isModalOpen=false;
+      } else {
+        this.message.error(res?.message);
+      }
+    }, err=>  this.isOkLoading=false)
   }
   
 }
