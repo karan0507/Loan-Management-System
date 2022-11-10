@@ -137,31 +137,8 @@ export class DropCollateralComponent implements OnInit {
     
     // get distributors
     distributors:any[];
-    getDistributors(){
-      this.isLoading = true;
-      this.http.getDistributorsList().subscribe((res:any)=>{
-        if (res?.success) {
-          this.isLoading = false;
-          this.distributors = res?.data?.results;
-        } else {
-          this.isLoading = false;
-          this.message.error(res?.message);
-        }
-      })
-    }
-  
     // get vaults
     vaults : any[]
-    getVaults(){
-      this.http.getVaultList(null).subscribe((res)=>{
-       if(res?.success){
-        this.vaults = res?.data?.results;
-       }else{
-        this.message.error(res?.message);
-       }
-      })
-    }
-  
     //modal
     isVisibleImages = false;
     // isVisibleInvoice = false;

@@ -120,18 +120,12 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item *ngxPermissionsOnly="'view_pickup'" [routerLink]="['view-pickup']" [queryParams]="{id:data.id}">
+                                        <li nz-menu-item *ngxPermissionsOnly="'view_pickup_dashboard'" [routerLink]="['view-pickup']" [queryParams]="{id:data.id}">
                                             <span class="m-l-5">View</span>
                                         </li>
                                         <li nz-menu-item *ngxPermissionsOnly="'edit_pickup'" [routerLink]="['edit-pickup']" [queryParams]="{id:data.id}">
                                             <span class="m-l-5">Edit</span>
                                         </li>
-                                        <!-- <li nz-menu-item >
-                                                <span class="m-l-5">Delete</span>
-                                            </li> -->
-                                        <!-- <li nz-menu-item (click)="isModalOpen = true; isCheckPakage = true">
-                                                <span class="m-l-5">Check Package</span>
-                                            </li> -->
                                     </ul>
                                 </nz-dropdown-menu>
                             </td>

@@ -133,40 +133,9 @@ export class CollateralsComponent implements OnInit {
   isLoading: boolean = false;
   // get distributors
   distributors: any[];
-  getDistributors() {
-    this.isLoading = true;
-    this.http.getDistributorsList().subscribe((res: any) => {
-      if (res?.success) {
-        this.isLoading = false;
-        this.distributors = res?.data?.results;
-      } else {
-        this.isLoading = false;
-        this.message.error(res?.message);
-      }
-    })
-  }
-
-  // get vaults
-  vaults: any[]
-  getVaults() {
-    this.isLoading = true;
-    this.http.getVaultList(null).subscribe((res) => {
-      if (res?.success) {
-        this.isLoading = false;
-        this.vaults = res?.data?.results;
-      } else {
-        this.isLoading = false;
-        this.message.error(res?.message);
-      }
-    })
-  }
 
   //modal
   isVisibleImages = false;
-  // isVisibleInvoice = false;
-  // showModal(): void {
-  //   this.isVisible = true;
-  // }
   imageArray = [];
   blockImage: any;
   expandedImage: string = "";
@@ -204,11 +173,6 @@ export class CollateralsComponent implements OnInit {
 
 
   }
-  // closeModalInvoice(data){
-  //   this.isVisibleInvoice=false;
-  //   this.invoiceArray=[];
-
-  // }
 
   /// fetch admin photos
   fetchAdminCollateralPhotos(id) {
