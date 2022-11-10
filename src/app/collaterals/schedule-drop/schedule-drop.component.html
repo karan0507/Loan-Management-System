@@ -61,12 +61,6 @@
                     <nz-time-picker formControlName="starttime" nzAllowClear class="w-100" (click)="isDirty = true"></nz-time-picker>
                 </nz-form-control>
             </nz-form-item>
-            <!-- <nz-form-item class="col-lg-4">
-                <nz-form-label class="col-md-4" nzRequired >End Time (Approx)</nz-form-label>
-                <nz-form-control  class="col-md-8" nzErrorTip="Please select end time">
-                    <nz-time-picker formControlName="endtime" nzAllowClear class="w-100" (click)="isDirty = true"></nz-time-picker>
-                </nz-form-control>
-            </nz-form-item> -->
 
             <nz-form-item class="d-flex justify-content-start text-left flex-wrap col-lg-4">
                 <nz-form-label class="col-md-5 text-left" nzRequired >End Time (Approx)</nz-form-label>
@@ -79,16 +73,6 @@
                     </nz-time-picker>
                 </nz-form-control>
             </nz-form-item>
-
-            <!-- <nz-form-item class="col-lg-4">
-                <nz-form-label  class="col-md-4" nzRequired >Distributor</nz-form-label>
-                <nz-form-control  class="col-md-8" nzErrorTip="Please select branch">
-                    <nz-select formControlName="distributor" nzPlaceHolder="Select Branch">
-                        <nz-option *ngFor="let item of distributorList" [nzLabel]="item?.label" [nzValue]="item?.value">
-                        </nz-option>
-                    </nz-select>
-                </nz-form-control>
-            </nz-form-item> -->
         </div>
     </form>
    
@@ -110,8 +94,6 @@
                 Loading Data...
             </nz-option>
             <nz-option *ngFor="let distributor of global.searchList; index as i" [nzValue]="distributor?.id" [nzLabel]="distributor?.firm_name"></nz-option>
-            <!-- <nz-option [nzValue]="'yes'" nzLabel="Yes"></nz-option>
-            <nz-option [nzValue]="'no'" nzLabel="No"></nz-option> -->
         </nz-select>
         </div>
       </div>

@@ -77,15 +77,12 @@ handleCancel() {
 ngOnInit(): void {
   this.getPickupData()
 }
-
 getPickupData(tableFilter?) {
-
 }
 
-resetFilters() {
-
+resetFilters(){
+  this.searchValue = null
 }
-
 
 // Table Dropdowns functions
 expandSet = new Set<number>();
