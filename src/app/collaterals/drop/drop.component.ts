@@ -113,18 +113,6 @@ getTabSets(){
   })
 }
 
-getDeliveryAgent(){
-  
-  let data = {}
-  data['page'] = 1;
-  data['limit'] = 30;
-  data['role'] = 8
-  this.http.getEmployeeList(data).subscribe((res: any) => {
-  this.deliveryAgentList = res?.data?.results
-  
-  })
-}
-
 
 getDropData(tableFilter?) {
   this.api_call_loader['listLoader'] = true
@@ -177,32 +165,6 @@ this.searchValue = null;
 this.date = null;
 this.currDeliveryAgent = null;
 this.getDropData();
-}
-
-
-getDeliveryPartner() {
-    
-  let data = {}
-  data['page'] = 1;
-  data['limit'] = 30;
-  data['role'] = 9
-  this.isLoading = true;
-  this.http.getEmployeeList(data).subscribe((res: any) => {
-    if (res?.success) {
-      this.isLoading = false;
-      this.pickupPartner = res?.data?.results  
-      console.log(this.pickupPartner, "partner");
-      for(var i=0;i<this.pickupPartner.length;i++){
-       this._currPartner = this.pickupPartner[i].id
-       console.log(this._currPartner,"single partner");
-     }
-    } else {
-      this.isLoading = false;
-      this.message.error(res?.message)
-    }
-  
-  
-  })
 }
 
 // Table Dropdowns functions

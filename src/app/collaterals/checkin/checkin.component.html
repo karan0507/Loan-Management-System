@@ -77,27 +77,12 @@
                         <td>{{data?.delivery_agent ? data?.delivery_agent?.first_name + (data?.delivery_agent?.last_name
                             ? data?.delivery_agent?.last_name : '') : (data?.delivery_agent?.last_name ?
                             data?.delivery_agent?.last_name : '-')}} </td>
-                        <!-- <td>
-                            <div>
-                                <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
-                                    [nzTrigger]="'click'" (click)="getSwitchValue(data)" [nzPlacement]="'bottomRight'"
-                                    [nzDropdownMenu]="latestUploadDropDown">
-                                    <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                                </a>data.id
-                                            <span class="m-l-5">Check Package</span>
-                                        </li>
-                                    </ul>
-                                </nz-dropdown-menu>
-                            </div>
-                        </td> -->
                     </tr>
                     <tr [nzExpand]="expandSet.has(data.id)">
                         <div class="justify-content-center">
                             <nz-page-header class="site-page-header header_bg_dark" [nzTitle]="loanDetails">
                             </nz-page-header>
-                            <!-- <nz-card class="mb-md-0 border"> -->
-                                <!-- [nzLoading]="_currentId == data.id ? api_calling_loader['accordian'] : null" -->
-                                
+                           
                                 <nz-table #rowSelectionTable [nzData]="checkinDataSet[data.id]" [nzFrontPagination]="false"
                                 [nzScroll]="{ x: '1500px', y: '60vh' }" 
                                 [nzLoading]="_currentId == data.id ? api_call_loader['listLoader1'] : null"

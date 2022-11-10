@@ -178,9 +178,6 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
 
 
   getDeliveryPartner() {
-    // if (!this.scheduclePickUpForm.get('branch').value) {
-    //   return this.message.warning("No Branch selected")
-    // }
     let data = {}
     data['page'] = 1;
     data['limit'] = 30;
@@ -310,22 +307,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
 
   }
 
-
-  // test() {
-  //   console.log(new Date(this.scheduclePickUpForm.get('starttime').value));
-  //   let disabledTime
-  //   if (this.scheduclePickUpForm.get('starttime').value) {
-  //     disabledTime = differenceInCalendarDays(this.scheduclePickUpForm.get('starttime').value, new Date()) < 0;
-  //   }
-  //   console.log(disabledTime);
-
-  //   return disabledTime
-  // }
-  // disabledTime = (current: Date): boolean =>
-  //   // Can not select days before today and today
-  //   differenceInCalendarDays(new Date(this.scheduclePickUpForm.get('starttime').value), new Date()) > 0;
   disabledTime = ()=>{
-    // moment(this.scheduclePickUpForm.get('starttime').value).format("H");
     let hours = parseInt(moment(this.scheduclePickUpForm.get('starttime').value).format("H"));
     let arr=[];
     for(let i =0;i<hours;i++){

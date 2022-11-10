@@ -225,7 +225,7 @@ export const ROUTES: SideNavInterface[] = [
     },
     {
         path: 'collaterals',
-        permission: 'view_collateral',
+        permission: 'view_collaterals',
         title: 'Collaterals',
         iconType: 'nzIcon',
         iconTheme: 'outline',
@@ -233,7 +233,7 @@ export const ROUTES: SideNavInterface[] = [
         submenu: [
             {
                 path: 'collaterals/collaterals',
-                permission: 'view_collaterals',
+                permission: 'view_collaterals_list',
                 title: 'Collaterals',
                 iconType: 'nzIcon',
                 iconTheme: 'outline',
