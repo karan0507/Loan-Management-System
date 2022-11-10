@@ -15,7 +15,7 @@
                     class="align-self-center text-warning" nzTheme="outline"></span>
 
             </h5>
-            <button nz-button nzType="default" (click)="isModalOpen= true; isUpdateStatus = true">Update Status</button>
+            <button *ngxPermissionsOnly="'change_customer_status'" nz-button nzType="default" (click)="isModalOpen= true; isUpdateStatus = true">Update Status</button>
         </div>
     </div>
     <div class="d-flex justify-content-between flex-wrap my-3 align-items-center">
@@ -107,7 +107,7 @@
             <nz-option *ngFor="let item of distributorList" [nzValue]="item?.id" [nzLabel]="item?.firm_name">
             </nz-option>
         </nz-select>   
-            <button nz-button nzType="link" class="ml-3 border" [routerLink]="['/customer/edit-customer']" [queryParams]="{id:_currCustomerId}">Edit</button>
+            <button *ngxPermissionsOnly="'edit_customer'" nz-button nzType="link" class="ml-3 border" [routerLink]="['/customer/edit-customer']" [queryParams]="{id:_currCustomerId}">Edit</button>
            </div>
         </ng-template>
 
@@ -185,9 +185,9 @@
                                                 <b class="text-center title text-dark font-size-16 p-3">{{customerChartData?.total_employees
                                                     ? customerChartData?.total_employees : '23212'}}
                                                     +</b> -->
-                                                <canvas ngChartjs [data]="customersChartData ? customersChartData : 0"
-                                                    [labels]="customersChartLabels" [chartType]="customersChartType"
-                                                    [colors]="customersChartColors" [options]="customersChartOptions"
+                                                <canvas ngChartjs [data]="isChartData ? dummyData : customersChartData"
+                                                    [labels]="isChartData ? dummyDataLabels : customersChartLabels" [chartType]="customersChartType"
+                                                    [colors]="isChartData ? dummyDataColors : customersChartColors" [options]="customersChartOptions"
                                                     [legend]="false">
                                                 </canvas>
                                             </div>

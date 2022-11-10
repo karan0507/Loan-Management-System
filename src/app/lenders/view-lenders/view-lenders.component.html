@@ -1,50 +1,61 @@
 <nz-card [nzLoading]="cardLoader">
-    <div class="row">
-        <div class="col-md-3">
+    <div class="d-flex justify-content-between flex-wrap align-items-center">
             <div class="d-flex">
                 <i routerLink="/lenders/child-lenders" nz-icon nzType="arrow-left"
                     class="pointer mr-3 align-self-center" nzTheme="outline"></i>
                 <h5 class="mb-0 align-self-center text-capitalize">{{lender?.display_name? lender?.display_name: 'Not Found'}}</h5>
             </div>
-        </div>
-        <div class="col-md-3">
+        <div class="d-flex align-items-center">
             <div class="d-flex justify-content-center">
                 <h5 class="mb-0 align-self-center">Lender ID :
                 </h5><label class="ml-3 text-muted">{{lender?.lender_code? lender?.lender_code: 'Not Found'}}</label>
             </div>
         </div>
-        <div class="col-md-3">
+        <div class="d-flex align-items-center">
             <div class="d-flex justify-content-center">
                 <h5 class="mb-0 align-self-center">Parent Lender :</h5><label
                     class="ml-3 text-muted">{{lender?.lender_parent_id?.lender_name?
                     lender?.lender_parent_id?.lender_name: 'Not Found'}}</label>
             </div>
         </div>
-        <div class="col-md-2 text-end d-flex justify-content-end">
+        <div class="d-flex align-items-center">
+            <h5 class="font-size-12 mr-3">Status:
+                <span class="font-weight-normal text-muted mr-2"> {{lender?.customer_details?.status ?
+                    lender?.customer_details?.status : '--'}}</span>
+                <span nz-icon *ngIf="lender?.customer_details?.status == 'Failed'" nzType="close-circle"
+                    class="align-self-center text-danger" nzTheme="outline"></span>
+                <span nz-icon *ngIf="lender?.customer_details?.status == 'Approved'" nzType="check-circle"
+                    class="align-self-center text-success" nzTheme="outline"></span>
+                <span nz-icon *ngIf="lender?.customer_details?.status == 'Pending'" nzType="exclamation-circle"
+                    class="align-self-center text-warning" nzTheme="outline"></span>
+
+            </h5>
             <button class="text-muted" [nzTrigger]="'click'" [nzClickHide]="false" nz-button nz-dropdown
-                [nzDropdownMenu]="editMenu">
-                Select Actions
-                <span nz-icon nzType="down"></span>
-            </button>
-            <nz-dropdown-menu #editMenu="nzDropdownMenu">
-                <ul nz-menu>
-                    <li nz-menu-item routerLink="/lenders/child-lenders/edit-lender" [queryParams]="{id: lender?.id}"  *ngxPermissionsOnly="'edit_lender'">
-                        Edit</li>
-                    <label for="agreement-upload" nz-menu-item  *ngxPermissionsOnly="'upload_lender_agreement'">
-                        Upload Agreement <input
-                        id="agreement-upload"
-                        type="file" 
-                        accept=".pdf"
-                        style="display:none"
-                        (change)="onFileSelect($event.target.files)">
-                    </label>
-                    <li nz-menu-item  *ngxPermissionsOnly="'show_lender_agreement'">
-                        <a  (click)="onDownloadAgreement()">View Agreement</a></li>
-                </ul>
-            </nz-dropdown-menu>
+            [nzDropdownMenu]="editMenu">
+            Select Actions
+            <span nz-icon nzType="down"></span>
+        </button>
+        <nz-dropdown-menu #editMenu="nzDropdownMenu">
+            <ul nz-menu>
+                <li nz-menu-item routerLink="/lenders/child-lenders/edit-lender" [queryParams]="{id: lender?.id}"  *ngxPermissionsOnly="'edit_lender'">
+                    Edit</li>
+                <li nz-menu-item (click)="isModalOpen=true" *ngxPermissionsOnly="'change_lender_status'">Change Status</li>
+                <label for="agreement-upload" nz-menu-item  *ngxPermissionsOnly="'upload_lender_agreement'">
+                    Upload Agreement <input
+                    id="agreement-upload"
+                    type="file" 
+                    accept=".pdf"
+                    style="display:none"
+                    (change)="onFileSelect($event.target.files)">
+                </label>
+                <li nz-menu-item  *ngxPermissionsOnly="'show_lender_agreement'">
+                    <a  (click)="onDownloadAgreement()">View Agreement</a></li>
+            </ul>
+        </nz-dropdown-menu>
         </div>
     </div>
 </nz-card>
+<app-status-change-modal [isModalOpen]="isModalOpen" [stackHolder]="'for_lms'" [isOkLoading]="isOkLoading" (statusChange)="onStatusChange($event)" (closeModal)="isModalOpen= $event"></app-status-change-modal>
 
 <section class="table-responsive">
     <table class="table table-borderless">

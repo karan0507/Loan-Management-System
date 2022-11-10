@@ -40,9 +40,9 @@ export class ViewEmployeeComponent implements OnInit {
     })
   }
 
-  onStatusChange(status){
+  onStatusChange(data){
     this.isOkLoading=true;
-    this.http.makeEmployeeActiveInactive(this.employeeId, status).subscribe(res=>{
+    this.http.makeEmployeeActiveInactive(this.employeeId, data.status).subscribe(res=>{
       if (res?.success) {
         this.getEmployeesDetail();
         this.message.success(res?.message);

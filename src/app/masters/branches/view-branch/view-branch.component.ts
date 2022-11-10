@@ -39,9 +39,9 @@ export class ViewBranchComponent implements OnInit {
     })
   }
 
-  onStatusChange(status){
+  onStatusChange(data){
     this.isOkLoading=true;
-    this.http.makeBranchActiveInactive(this.branchId, status).subscribe(res=>{
+    this.http.makeBranchActiveInactive(this.branchId, data.status).subscribe(res=>{
       if (res?.success) {
         this.getBranchDetails();
         this.message.success(res?.message);
