@@ -38,7 +38,8 @@ import { CollatralsImagesInvoiceComponent } from './components/collatrals-images
         AvoidNumbersDirective,
         SpecialCharacterDirective,
         StatusChangeModalComponent,
-        AllowDecimalDirective
+        AllowDecimalDirective,
+        CollatralsImagesInvoiceComponent
     ],
     imports: [
         RouterModule,
