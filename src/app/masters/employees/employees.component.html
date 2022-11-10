@@ -126,12 +126,12 @@
                                             <span class="m-l-5">Edit</span>
                                         </li>
                                         <li nz-menu-item
-                                            (click)="openShowPasswordModal(employee?.id, employee.employee_code)"> *ngxPermissionsOnly="'view_password'"
+                                            (click)="openShowPasswordModal(employee?.id, employee.employee_code)" *ngxPermissionsOnly="'view_password'"> 
                                             <span class="m-l-5">View Password</span>
                                         </li>
 
                                         <li nz-menu-item
-                                            (click)="openChangePasswordModal(employee.first_name, employee.id, employee.employee_code)"> *ngxPermissionsOnly="'change_employee_status'"
+                                            (click)="openChangePasswordModal(employee.first_name, employee.id, employee.employee_code)" *ngxPermissionsOnly="'change_employee_status'"> 
                                             <span class="m-l-5">Change
                                                 Password</span>
                                         </li>
