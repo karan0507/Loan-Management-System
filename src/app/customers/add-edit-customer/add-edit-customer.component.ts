@@ -179,8 +179,6 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
       if (res?.success) {
         this._currCustomerData = res?.data;
         this.finalDocMaster = res?.data?.kycdocument;
-        console.log(this.finalDocMaster);
-
         this.customerForm.get('full_name').patchValue(this._currCustomerData?.first_name ? this._currCustomerData?.first_name + ' ' + (this._currCustomerData?.middle_name ? this._currCustomerData?.middle_name + ' ' + (this._currCustomerData?.last_name ? this._currCustomerData?.last_name : ' ') : ' ') : null)
         this.customerForm.get('firm_name').patchValue(this._currCustomerData?.distributor[0]?.distributor_firm_id)
         this.customerForm.get('firm_code').patchValue(this._currCustomerData?.customer_code)
@@ -221,14 +219,12 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
 
   // Submit Button API Call
   submitCustomerDetails() {
-    console.log(this.customerForm.value);
     this.isDirty = false;
     if (this.isEdit) {
       let formData = new FormData
       formData.append('customer_id', this._currCustomerId)
       formData.append('customer_full_name', this.customerForm.get('full_name').value);
       formData.append('firm_name', this.customerForm.get('firm_name').value);
-      console.log(this.customerForm.get('addrPrrof').value)
       formData.append('addr_proof', JSON.stringify(this.customerForm.get('addrPrrof').value));
       // formData.append('address_line_1', this.customerForm.get('adddr_1').value);
       // formData.append('address_line_2', this.customerForm.get('addr_2').value);

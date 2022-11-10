@@ -109,10 +109,10 @@
                                 <ul nz-menu>
                                     <!-- [routerLink]="['edit-form']" [queryParams]="{id: data?.id}" -->
                                     <!-- *ngxPermissionsOnly="['edit_application']" -->
-                                    <li nz-menu-item *ngxPermissionsOnly="view_distributor" [routerLink]="['view-customer']" [queryParams]="{id:data.id}">
+                                    <li nz-menu-item *ngxPermissionsOnly="'view_customer_dashboard'" [routerLink]="['view-customer']" [queryParams]="{id:data.id}">
                                         <span class="m-l-5">View Customer</span>
                                     </li>
-                                    <li nz-menu-item *ngxPermissionsOnly="edit_distributor" [routerLink]="['edit-customer']" [queryParams]="{id:data.id}">
+                                    <li nz-menu-item *ngxPermissionsOnly="'edit_customer'"  [routerLink]="['edit-customer']" [queryParams]="{id:data.id}">
                                         <span class="m-l-5">Edit</span>
                                     </li>
                                     <!-- nz-popconfirm

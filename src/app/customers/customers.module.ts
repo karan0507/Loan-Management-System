@@ -1,3 +1,4 @@
+import { NgxPermissionsModule } from 'ngx-permissions';
 import { ThemeConstantService } from './../shared/services/theme-constant.service';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -21,7 +22,8 @@ import { SharedModule } from '../shared/shared.module';
     ReactiveFormsModule,
     DemoNgZorroAntdModule,
     NgChartjsModule,
-    SharedModule
+    SharedModule,
+    NgxPermissionsModule
   ],
   providers: [
     ThemeConstantService,

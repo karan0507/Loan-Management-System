@@ -17,7 +17,8 @@ const routes: Routes = [
         hideBranchFilter : false,
         hidGlobalButton : false,
         btn_name: '+ Add Customer',
-        btn_url:'/customer/add-customer'
+        btn_url:'/customer/add-customer',
+        slug_name:'add_customer'
         },
     }
   },

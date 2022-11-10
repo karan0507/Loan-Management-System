@@ -127,7 +127,6 @@ export class Login1Component {
 
                         }, (err) => {
                               this.api_calling_loader = false
-                              console.log(err)
                         })
                   }
             }
@@ -153,8 +152,6 @@ export class Login1Component {
                   this.message.error('new password and retype password should be match')
                   return false
             }
-            console.log(this.forgetForm.value.email);
-            
             let data = {
                   'email': this.forgetForm.value.email,
                   'otp': this.otpBoxValue,
@@ -174,7 +171,6 @@ export class Login1Component {
                   }
             }, (err) => {
                   this.api_calling['confirmOtp'] = false
-                  console.log(err)
             })
       }
 

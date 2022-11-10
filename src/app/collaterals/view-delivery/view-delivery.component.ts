@@ -76,9 +76,7 @@ export class ViewDeliveryComponent implements OnInit {
   // Table Dropdowns functions
   expandSet = new Set<number>();
   onExpandChange(id: number, checked: boolean, index?): void {
-    console.log(this.deliveryDataList[index]);
     // this.deliveryDataList[index]['loanDetails'] = [1, 2, 3, 4, 5]
-    console.log(this.deliveryDataList[index]);
     if (checked) {
       this.expandSet.add(id);
       // this.getIdWiseData(this._currentId = id, index);

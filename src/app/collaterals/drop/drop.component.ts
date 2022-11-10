@@ -190,11 +190,9 @@ getDeliveryPartner() {
   this.http.getEmployeeList(data).subscribe((res: any) => {
     if (res?.success) {
       this.isLoading = false;
-      this.pickupPartner = res?.data?.results  
-      console.log(this.pickupPartner, "partner");
+      this.pickupPartner = res?.data?.results 
       for(var i=0;i<this.pickupPartner.length;i++){
        this._currPartner = this.pickupPartner[i].id
-       console.log(this._currPartner,"single partner");
      }
     } else {
       this.isLoading = false;
