@@ -73,10 +73,7 @@ export class ScheduleDropComponent implements OnInit {
     this.indeterminate = listOfEnabledData.some(({ id }) => this.setOfCheckedId.has(id)) && !this.checked;
   }
 
-  saveDetails(){
-    console.log(this.scheduclePickUpForm.value);
-    
-  }
+  saveDetails(){ }
 
 }
 

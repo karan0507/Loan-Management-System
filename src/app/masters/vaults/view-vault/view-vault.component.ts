@@ -37,9 +37,9 @@ export class ViewVaultComponent implements OnInit {
     })
   }
 
-  onStatusChange(status){
+  onStatusChange(data){
     this.isOkLoading=true;
-    this.http.makeVaultAcitiveInactive(this.vaultId, status).subscribe(res=>{
+    this.http.makeVaultAcitiveInactive(this.vaultId, data.status).subscribe(res=>{
       if (res?.success) {
         this.getVaultDetails();
         this.message.success(res?.message);

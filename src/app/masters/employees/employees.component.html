@@ -86,7 +86,7 @@
                         <!-- <td nzWidth="5rem">{{i+1}}</td> -->
                         <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                        <td nzWidth="10rem" class="text-left">
+                        <td nzWidth="10rem" class="text-left text-wrap">
                             <a routerLink="/masters/employee/view-employee"
                                 [queryParams]="{id: employee.id}">{{employee.first_name}}</a>
                         </td>
@@ -94,8 +94,8 @@
                         <td class="pointer" (click)="employee.branches_assigned?.length? openCountModal(i): ''">
                             {{employee.branches_assigned ? employee.branches_assigned?.length : '0'}}
                         </td>
-                        <td nzWidth="10rem" class="text-left">+91 {{employee.mobile}}</td>
-                        <td nzWidth="10rem" class="text-left">{{employee.email}}</td>
+                        <td nzWidth="10rem" class="text-left text-wrap">+91 {{employee.mobile}}</td>
+                        <td nzWidth="10rem" class="text-left text-wrap">{{employee.email}}</td>
                         <td>
                             {{employee.role?.role}}
                             <span nz-icon nzType="info-circle" *ngIf="employee.role?.role" class="pointer ms-1"
@@ -103,7 +103,7 @@
                         </td>
                         <td>{{employee.designation?.designation? employee.designation?.designation :'-'}}</td>
 
-                        <td>{{employee.created_at? (employee.created_at | date: 'medium') :'-'}}</td>
+                        <td class="text-wrap">{{employee.created_at? (employee.created_at | date: 'medium') :'-'}}</td>
 
                         <td>{{ employee.created_by?.name?employee.created_by?.name:'-'}}</td>
                         <td nzRight>{{employee.status? employee.status :'-'}}</td>
@@ -126,12 +126,12 @@
                                             <span class="m-l-5">Edit</span>
                                         </li>
                                         <li nz-menu-item
-                                            (click)="openShowPasswordModal(employee?.id, employee.employee_code)"> *ngxPermissionsOnly="'view_password'"
+                                            (click)="openShowPasswordModal(employee?.id, employee.employee_code)" *ngxPermissionsOnly="'view_password'"> 
                                             <span class="m-l-5">View Password</span>
                                         </li>
 
                                         <li nz-menu-item
-                                            (click)="openChangePasswordModal(employee.first_name, employee.id, employee.employee_code)"> *ngxPermissionsOnly="'change_employee_status'"
+                                            (click)="openChangePasswordModal(employee.first_name, employee.id, employee.employee_code)" *ngxPermissionsOnly="'change_employee_status'"> 
                                             <span class="m-l-5">Change
                                                 Password</span>
                                         </li>

@@ -19,6 +19,7 @@ export class ViewCustomerComponent implements OnInit {
     'dist_list': false,
     'card1':false
   }
+  isChartData  : boolean = false;
   statusList: any = [];
   distributorList : any = []
   currStatus: any;
@@ -69,7 +70,7 @@ export class ViewCustomerComponent implements OnInit {
   skyblue = this.themeColors.skyblue;
   orange = this.themeColors.orange;
 
-  dummyData: number[] = [1];
+  dummyData: number[] = [0];
   dummyDataLabels: string[] = ['No Data To Show'];
   dummyDataColors: Array<any> = [{
     backgroundColor: [this.gray],
@@ -238,7 +239,6 @@ export class ViewCustomerComponent implements OnInit {
   }
 
   multipleAPICall() {
-    // console.log(this.selectedIndex);
     // this.getCustomerDetails()
     if (this.selectedIndex == 0) {
       // this.getCustomerDetails()
@@ -286,7 +286,6 @@ export class ViewCustomerComponent implements OnInit {
     }
     this.collateralDataList  = []
     this.http.getCollateralsList(data).subscribe((res: any) => {
-      // console.log(res, "col res");
       if (res?.success) {
         this.collateralDataList = res?.data?.results
         this.cust_total_count = res?.data?.total_count
@@ -302,7 +301,6 @@ export class ViewCustomerComponent implements OnInit {
   getCustomerDetails(){
     this.api_call_loader['card1'] = true
     this.http.getCustomerAdminDetails(this._currCustomerId).subscribe((res:any) => {
-      // console.log(res); 
       if(res?.success){
         this.AdminDetails = res?.data;
         this.addressDetails = res?.data?.customer_details?.address_mapping;
@@ -311,11 +309,9 @@ export class ViewCustomerComponent implements OnInit {
         this.aadharNo = res?.data.customer_details?.kycdetail?.aadhar_no
         this.pan = res?.data?.customer_details?.kycdetail?.pan_no
         res?.data?.application_status;
-        console.log(this.pan,"pan");
 
         let array = [];
         for (let [key, value] of Object.entries(res?.data?.application_status)) {
-          console.log(key.replace(/_/g," "));
           let temp = key.replace(/_/g," ")
           array.push({name:temp,value:value})
       }
@@ -333,7 +329,6 @@ export class ViewCustomerComponent implements OnInit {
           }
           this.maskedPan = mask + this.pan.slice(6,10)
         }
-        // console.log(this.maskedAadhar);
         this.total_eligible = res?.data?.matrics;
         // this.distributers = res?.data?.matrics?.distributors
         this.dashboardCardData = this.dashboardCardData.map(item => {
@@ -355,6 +350,13 @@ export class ViewCustomerComponent implements OnInit {
         })  
         this.customersChartData = [this.total_eligible.total_loan_amount, this.total_eligible.total_interest_loan, 
         this.total_eligible.total_delayed, this.total_eligible.total_fees_loan ];
+        if(this.customersChartData.every(item=> item == 0)){
+          this.isChartData = true;
+          console.log(true);
+          
+        }else{
+          this.isChartData = false;
+        }
         this.api_call_loader['card1'] = false
 
       } else {
@@ -368,8 +370,7 @@ export class ViewCustomerComponent implements OnInit {
  
   
   getLoanByCustomer(tableFilter?){
-    // console.log(this.status,"tableFilter");
-    
+  
     this.api_call_loader['loanlistLoader'] = true
     let data = {};
     data['customer_id'] = this._currCustomerId;
@@ -400,11 +401,9 @@ export class ViewCustomerComponent implements OnInit {
     this.loanDataList = []
     this.http.getCustomerLoans(data).subscribe((res: any) => {
       if (res?.success) {
-        // console.log(res,"ress")
         this.loanDataList = res?.data?.results
         this.loan_total_count = res?.data?.total_count
          this.api_call_loader['loanlistLoader'] = false
-        //  console.log(this.loan_total_count);
          
       } else {
         this.message.error(res?.message)
@@ -441,10 +440,8 @@ export class ViewCustomerComponent implements OnInit {
       data['payment_status'] = this.currPayStatus
     }
     this.http.getCustomerTransactions(data).subscribe((res: any) => {
-      //  console.log(res,"new res");
       this.customerTransactionList = []
       if (res?.success) {
-        // console.log(res,"tr data")
          this.customerTransactionList = res?.data?.results;
          this.customerTransactionList = this.customerTransactionList.map(item => {
           return {...item, custName:`${item.customer_details.customer_first_name} ${item.customer_details.customer_last_name}`}
@@ -558,9 +555,6 @@ export class ViewCustomerComponent implements OnInit {
      this.expandedImage = "";
      // this.isVisibleInvoice=false;
      this.invoiceArray = [];
-     console.log("cancel");
- 
- 
    }
    // closeModalInvoice(data){
    //   this.isVisibleInvoice=false;
