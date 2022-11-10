@@ -185,9 +185,9 @@
                                                 <b class="text-center title text-dark font-size-16 p-3">{{customerChartData?.total_employees
                                                     ? customerChartData?.total_employees : '23212'}}
                                                     +</b> -->
-                                                <canvas ngChartjs [data]="customersChartData == [0,0,0,0] ? dummyData : customersChartData"
-                                                    [labels]="customersChartData == [0,0,0,0] ? dummyDataLabels : customersChartLabels" [chartType]="customersChartType"
-                                                    [colors]="customersChartData == [0,0,0,0] ? dummyDataColors : customersChartColors" [options]="customersChartOptions"
+                                                <canvas ngChartjs [data]="isChartData ? dummyData : customersChartData"
+                                                    [labels]="isChartData ? dummyDataLabels : customersChartLabels" [chartType]="customersChartType"
+                                                    [colors]="isChartData ? dummyDataColors : customersChartColors" [options]="customersChartOptions"
                                                     [legend]="false">
                                                 </canvas>
                                             </div>

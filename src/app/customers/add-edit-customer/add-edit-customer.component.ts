@@ -80,7 +80,8 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
       alt_phone_no: [null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
       dob:[null],
       occupation:[null],
-      relation:[null],
+      relation_type:[null],
+      relation_name:[null],
       account_holder_name: [null, [Validators.required, Validators.pattern('^[a-zA-Z \-\']+')]],
       bank_name: [null, [Validators.required, Validators.pattern('^[a-zA-Z \-\']+')]],
       ac_number: [null, [Validators.required]],
@@ -195,8 +196,11 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
         this.customerForm.get('email').patchValue(this._currCustomerData?.email)
         this.customerForm.get('phone_no').patchValue(this._currCustomerData?.mobile_number)
         this.customerForm.get('alt_phone_no').patchValue(this._currCustomerData?.alternate_mobile_number)
-
-
+        this.customerForm.get('dob').patchValue(this._currCustomerData?.dob)
+        this.customerForm.get('occupation').patchValue(this._currCustomerData?.occupation)
+        this.customerForm.get('relation_type').patchValue(this._currCustomerData?.relationship_type)
+        this.customerForm.get('relation_name').patchValue(this._currCustomerData?.relationship_name)
+     
         // Patch Bank Details:
         this.customerForm.get('account_holder_name').patchValue(this._currCustomerData?.bank?.account_holder_name ? this._currCustomerData?.bank?.account_holder_name : '')
         this.customerForm.get('bank_name').patchValue(this._currCustomerData?.bank?.bank_name ? this._currCustomerData?.bank?.bank_name : '')
@@ -234,8 +238,12 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
       formData.append('email', this.customerForm.get('email').value)
       formData.append('mobile', this.customerForm.get('phone_no').value)
       formData.append('alternate_mobile_number', this.customerForm.get('alt_phone_no').value)
-
+      formData.append('dob', this.customerForm.get('dob').value)
+      formData.append('relationship_type', this.customerForm.get('relation_type').value)
+      formData.append('relationship_name', this.customerForm.get('relation_name').value)
+      formData.append('occupation', this.customerForm.get('occupation').value)
       // bank data
+  
       formData.append('account_holder_name', this.customerForm.get('account_holder_name').value)
       formData.append('bank_name', this.customerForm.get('bank_name').value)
       formData.append('account_number', this.customerForm.get('ac_number').value)

@@ -19,6 +19,7 @@ export class ViewCustomerComponent implements OnInit {
     'dist_list': false,
     'card1':false
   }
+  isChartData  : boolean = false;
   statusList: any = [];
   distributorList : any = []
   currStatus: any;
@@ -349,6 +350,13 @@ export class ViewCustomerComponent implements OnInit {
         })  
         this.customersChartData = [this.total_eligible.total_loan_amount, this.total_eligible.total_interest_loan, 
         this.total_eligible.total_delayed, this.total_eligible.total_fees_loan ];
+        if(this.customersChartData.every(item=> item == 0)){
+          this.isChartData = true;
+          console.log(true);
+          
+        }else{
+          this.isChartData = false;
+        }
         this.api_call_loader['card1'] = false
 
       } else {
