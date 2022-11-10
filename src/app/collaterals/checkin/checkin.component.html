@@ -19,7 +19,7 @@
             </button>
         </div>
         <div class="col-xl-8 mb-2 d-flex justify-content-xl-end flex-wrap">
-            <nz-range-picker class="mb-2 me-2 mr-md-2" style="min-width: 10rem;" [(ngModel)]="date"
+            <nz-range-picker class="mb-2 me-2 mr-md-2" style="min-width: 10rem" [(ngModel)]="date"
                 [nzDisabledDate]="disabledDate" (ngModelChange)="getCheckingList()" [nzRanges]="customRanges">
             </nz-range-picker>
        
@@ -77,27 +77,12 @@
                         <td>{{data?.delivery_agent ? data?.delivery_agent?.first_name + (data?.delivery_agent?.last_name
                             ? data?.delivery_agent?.last_name : '') : (data?.delivery_agent?.last_name ?
                             data?.delivery_agent?.last_name : '-')}} </td>
-                        <!-- <td>
-                            <div>
-                                <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
-                                    [nzTrigger]="'click'" (click)="getSwitchValue(data)" [nzPlacement]="'bottomRight'"
-                                    [nzDropdownMenu]="latestUploadDropDown">
-                                    <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                                </a>data.id
-                                            <span class="m-l-5">Check Package</span>
-                                        </li>
-                                    </ul>
-                                </nz-dropdown-menu>
-                            </div>
-                        </td> -->
                     </tr>
                     <tr [nzExpand]="expandSet.has(data.id)">
                         <div class="justify-content-center">
                             <nz-page-header class="site-page-header header_bg_dark" [nzTitle]="loanDetails">
                             </nz-page-header>
-                            <!-- <nz-card class="mb-md-0 border"> -->
-                                <!-- [nzLoading]="_currentId == data.id ? api_calling_loader['accordian'] : null" -->
-                                
+                           
                                 <nz-table #rowSelectionTable [nzData]="checkinDataSet[data.id]" [nzFrontPagination]="false"
                                 [nzScroll]="{ x: '1500px', y: '60vh' }" 
                                 [nzLoading]="_currentId == data.id ? api_call_loader['listLoader1'] : null"
@@ -129,11 +114,13 @@
                         <td>{{ item?.gold_weight_in_grams ? item?.gold_weight_in_grams : '-' }}</td>
                         <td>{{item?.serial_number ? item?.serial_number : '-'}}</td>
                         <td>{{ item?.loan_unique_id ? item?.loan_unique_id : '-' }}</td>
-                        <td><a class=" text-decoration-underline text-dark" (click)="openModal(item?.id)">view</a>
+                        <td *ngxPermissionsOnly="'collateralI_checkin_images'"><a class=" text-decoration-underline text-dark" (click)="openModal(item?.id)">view</a>
                         </td>
-                        <td><a class=" text-decoration-underline text-dark"
-                                (click)="showModalInvoice(item?.id)">view</a></td>
-                        <td nzWidth="14rem">
+                        <td *ngxPermissionsOnly="'collateralI_checkin_invoice'">
+                            <a class=" text-decoration-underline text-dark"
+                            (click)="showModalInvoice(item?.id)">view</a>
+                        </td>
+                        <td nzWidth="14rem" *ngxPermissionsOnly="'collateralI_checkin_select_vault'" >
                             <nz-select [(ngModel)]="item.collateral_placement?.vault?.id ? item.collateral_placement.vault.id : vaultValue" name="vaultValue"
                             (nzFocus)="getVaultsList()"  nzPlaceHolder="Select Vault" nzAllowClear>
                             <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
@@ -145,12 +132,12 @@
                                 </nz-option>
                             </nz-select>
                         </td>
-                        <td>
+                        <td *ngxPermissionsOnly="'collateralI_checkin_checkbox'">
                             <label nz-checkbox [(ngModel)]="item?.collateral_placement?.is_active ? item?.collateral_placement?.is_active : isChecked"></label>
                         </td>
                         <td nzRight *ngIf="!item?.collateral_placement"><button nz-button nzType="link" (click)="verifyLoanCollatralVault(item?.id,vaultValue, isChecked, 'add',data.id)">
                             Add</button></td>
-                            <td nzRight *ngIf="item?.collateral_placement"><button  nz-button nzType="link" (click)="verifyLoanCollatralVault(item?.id, item?.collateral_placement?.vault?.id,item.collateral_placement.is_active,'edit',data.id)">
+                            <td nzRight *ngIf="item?.collateral_placement" ><button *ngxPermissionsOnly="'collateralI_checkin_update'"  nz-button nzType="link" (click)="verifyLoanCollatralVault(item?.id, item?.collateral_placement?.vault?.id,item.collateral_placement.is_active,'edit',data.id)">
                                 Update</button></td>   
                     </tr>
                 </ng-container>

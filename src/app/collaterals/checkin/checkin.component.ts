@@ -56,7 +56,6 @@ export class CheckinComponent implements OnInit {
     'Last 3 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 3), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
     'Last 6 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 6), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
     'This Year': [new Date(new Date().getFullYear(), 0, 1), new Date()],
-    // 'Last Year': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 12), new Date(new Date().getFullYear(), new Date().getMonth(), 1)],
     'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
     // d.setMonth(d.getMonth() - 3);
   };
@@ -91,7 +90,6 @@ export class CheckinComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // vault?.id,  vault?.name vault?.is_active
     this.page = 1;
     this.globalPageSize = '30';
     this.global.globalBranchData.subscribe((res: any) => {
@@ -144,8 +142,6 @@ export class CheckinComponent implements OnInit {
     })
   }
 
-
-
   getCollateralDetails(id) {
     // this.isModalOpen = true;
     // this.isCheckPakage = true
@@ -155,10 +151,6 @@ export class CheckinComponent implements OnInit {
     this.http.getCollateralCheckinList(id).subscribe((res: any) => {
       this.api_call_loader['listLoader1'] = false;
       if (res?.success) {
-        // data=res?.data;
-        // this.checkinDataSet = data;
-        // console.log(this.checkinDataSet);
-        // this.isChecked[id]=res?.data.collateral_placement?.is_active;
         this.checkinDataSet[id] = res?.data;
       }
     })
@@ -196,16 +188,13 @@ export class CheckinComponent implements OnInit {
     return this.switchValue
   }
 
-
   // Table Dropdowns functions
 
   expandSet = new Set<number>();
   onExpandChange(id: number, checked: boolean, index?): void {
 
     if (checked) {
-
       this.expandSet.add(id);
-      // console.log(data);
       this.getCollateralDetails(id);
       this._currentId = id
       // this.getIdWiseData(this._currentId = id, index);
@@ -250,24 +239,6 @@ export class CheckinComponent implements OnInit {
       this.isDeleteOpen = true
       this.currentCustomerData = data
     }
-  }
-
-  getDeliveryPartner() {
-    let data = {}
-    data['page'] = 1;
-    data['limit'] = 30;
-    data['role'] = 9
-    this.isLoading = true;
-    this.http.getEmployeeList(data).subscribe((res: any) => {
-      if(res?.success){
-        this.isLoading = false;
-        this.pickupPartner = res?.data?.results
-      }else {
-        this.isLoading = false;
-        this.message.error(res?.message)
-      }
-
-    })
   }
 
   openModal(id) {
@@ -346,9 +317,6 @@ export class CheckinComponent implements OnInit {
   isChecked: boolean = false;
 
   verifyLoanCollatralVault(id1, placement, check, type, parentId) {
-    console.log(id1, placement, check, type, parentId);
-    // console.log(typeof this.vaultValue);
-
     let formData = new FormData();
     formData.append("loan_collateral", id1);
     formData.append("vault", placement);

@@ -104,7 +104,6 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
         this.scheduclePickUpForm.get('date').patchValue(this.currDropDetails?.date)
         this.scheduclePickUpForm.get('starttime').patchValue(this.newFormat)
         this.scheduclePickUpForm.get('endtime').patchValue(time.toLocaleString('en-GB'))
-        console.log(this.scheduclePickUpForm.get('pick_up_agent'),"endtime");
         let temp2 =  this.currDropDetails?.end_time.split(':');
         
       }
@@ -266,7 +265,6 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
     data.append('date',this.scheduclePickUpForm.get('date').value ? moment(this.scheduclePickUpForm.get('date').value).format("YYYY-MM-DD") : '');
 
     data.append('disburse_loans',JSON.stringify(Array.from(this.setOfCheckedId)))
-    console.log(this.setOfCheckedId); 
     this.http.schedulePickupDrop(data).subscribe((res:any)=>{
       if(res?.success){
         this.api_call_loader['btnLoader'] = false;
@@ -282,18 +280,42 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
 
   }
 
-  test() {
-    console.log(new Date(this.scheduclePickUpForm.get('starttime').value));
-    let disabledTime
-    if (this.scheduclePickUpForm.get('starttime').value) {
-      disabledTime = differenceInCalendarDays(this.scheduclePickUpForm.get('starttime').value, new Date()) < 0;
+  disabledTime = ()=>{
+    let hours = parseInt(moment(this.scheduclePickUpForm.get('starttime').value).format("H"));
+    let arr=[];
+    for(let i =0;i<hours;i++){
+       arr.push(i);
     }
-    console.log(disabledTime);
-
-    return disabledTime
+    return arr;
+   
   }
-  disabledTime = (current: Date): boolean =>
-    // Can not select days before today and today
-    differenceInCalendarDays(new Date(this.scheduclePickUpForm.get('starttime').value), new Date()) > 0;
+  disabledMinutes=(hour:number)=>{
+    let hours = parseInt(moment(this.scheduclePickUpForm.get('starttime').value).format("H"));
+    let minutes = parseInt(moment(this.scheduclePickUpForm.get('starttime').value).format("mm"));
+    let arr=[]; 
+    if(hour===hours){
+       for(let i=0;i<minutes;i++){
+        arr.push(i);
+       }
+       return arr;
+     } else{
+      return [];
+     }
+    
+  }
+  disabledSeconds=(hour:number,minute : number)=>{
+    let hours = parseInt(moment(this.scheduclePickUpForm.get('starttime').value).format("H"));
+    let minutes = parseInt(moment(this.scheduclePickUpForm.get('starttime').value).format("mm"));
+    let seconds = parseInt(moment(this.scheduclePickUpForm.get('starttime').value).format("ss"));
+    let arr =[]
+    if(hour===hours && minute===minutes){
+       for(let i=0;i<seconds;i++){
+        arr.push(i);
+       }
+       return arr;
+    } else{
+    return [];}
+    
+  }
  
 }

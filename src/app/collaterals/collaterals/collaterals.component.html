@@ -1,10 +1,10 @@
 <section>
     <div class="d-flex justify-content-end mb-3">
-        <button nz-button nzType="primary" routerLink="/lenders/add-lender">Export</button>
+        <button  nz-button nzType="primary" *ngxPermissionsOnly="'export_collaterals'" routerLink="/lenders/add-lender">Export</button>
     </div>
     <nz-card>
         <div class="row">
-            <div class="col-xl-4 mb-2 d-flex">
+            <div class="col-xl-4  mb-2 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                     <input type="text" [(ngModel)]="searchValue" nz-input placeholder="Search by name, mobile"
                         (keyup.enter)="getCollatralsList()" />
@@ -13,8 +13,8 @@
                     <button nz-button nzType="secondary" (click)="getCollatralsList()" nzSearch><i nz-icon
                             nzType="search"></i></button>
                 </ng-template>
-                <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
-                    class="ml-2" (click)="resetFilters()">
+                <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter" class="ml-2"
+                     (click)="resetFilters()">
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
@@ -23,8 +23,8 @@
                     [nzDisabledDate]="disabledDate" (ngModelChange)="getCollatralsList()" [nzRanges]="customRanges">
                 </nz-range-picker>
 
-                <nz-select class="mb-2 ml-md-2 mr-md-2" style="min-width: 10rem;" nzPlaceHolder="Filter By Vault" [(ngModel)]="vaultsFilter"
-                    (nzFocus)="getVaults()" 
+                <nz-select class="mb-2 ml-md-2 mr-md-2" style="min-width: 10rem" nzPlaceHolder="Filter By Vault" [(ngModel)]="vaultsFilter"
+                     
                     (nzFocus)=" global.getDataForKeyEvent('vault', null)"
                     (nzOnSearch)="global.getDataForKeyEvent('vault',$event)" 
                     (ngModelChange)="getCollatralsList()"
@@ -38,7 +38,7 @@
                     </nz-option>
                 </nz-select>
 
-                <nz-select class="mb-2 ml-2 ml-md-0" style="min-width: 10rem;" nzPlaceHolder="Filter by Distributor"
+                <nz-select class="mb-2 ml-2 ml-md-0" style="min-width: 10rem" nzPlaceHolder="Filter by Distributor"
                     [(ngModel)]="distributorFilter" 
                     (nzFocus)=" global.getDataForKeyEvent('distributor', null)"
                     (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)" 
@@ -89,9 +89,7 @@
                         <th nzWidth="10rem">Gold rate on Date of Loan</th>
                         <th nzWidth="10rem">Eligible Value on Date of Loan</th>
                         <th nzWidth="10rem">Current Gold Rate</th>
-                        <!-- <th nzWidth="10rem"></th> -->
                         <th nzWidth="10rem">Eligible Value Today</th>
-                        <!-- <th nzWidth="10rem"></th> -->
                         <th nzWidth="10rem">Serial Number</th>
                         <th nzWidth="10rem">Current Asset Value</th>
                         <th nzWidth="10rem">Created At</th>
@@ -105,8 +103,6 @@
                     <tr *ngFor="let item of collatralsList; index as i">
                         <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                        <!-- <td *ngIf="page === 1">{{i+1}}</td>
-                    <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
                         <td nzWidth="10rem">{{item?.customer ? item?.customer : '-'}}</td>
                         <td nzWidth="14rem">{{item?.distributor ? item?.distributor : '-'}} </td>
                         <td nzWidth="7rem">{{item?.collateral_unique_id ? item?.collateral_unique_id : '-'}}</td>
@@ -143,10 +139,12 @@
                         <td nzWidth="10rem">{{item?.vault ? item?.vault : '-'}}</td>
 
 
-                        <td nzWidth="10rem"><a (click)="showModalPhoto(item?.id)"
-                                class=" text-decoration-underline text-dark">View</a></td>
-                        <td nzRight nzWidth="10rem"><a (click)="showModalInvoice(item?.id)"
-                                class=" text-decoration-underline text-dark">View</a></td>
+                        <td nzWidth="10rem" *ngxPermissionsOnly="'view_collateral_images'">
+                            <a (click)="showModalPhoto(item?.id)" class=" text-decoration-underline text-dark">View</a>
+                        </td>
+                        <td nzRight nzWidth="10rem" *ngxPermissionsOnly="'view_collaterals_invocies'">
+                            <a (click)="showModalInvoice(item?.id)" class=" text-decoration-underline text-dark">View</a>
+                        </td>
                     </tr>
                 </tbody>
             </nz-table>

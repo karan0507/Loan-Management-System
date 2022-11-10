@@ -104,25 +104,6 @@ export class PickupComponent implements OnInit {
     })
   }
 
-  getDeliveryPartner() {
-
-    let data = {}
-    data['page'] = 1;
-    data['limit'] = 30;
-    data['role'] = 9
-    this.isLoading = true;
-    this._http.getEmployeeList(data).subscribe((res: any) => {
-      if(res?.success){
-        this.isLoading = false;
-        this.pickupPartner = res?.data?.results
-      }else {
-        this.isLoading = false;
-        this.message.error(res?.message)
-      }
-      
-    })
-  }
-
   getPickupData(tableFilter?) {
     this.api_call_loader['listLoader'] = true
     let data = {}
@@ -241,21 +222,6 @@ export class PickupComponent implements OnInit {
     this.getPickupData()
   }
 
-  getDistributors() {
-    let data = {}
-    data['page'] = 1;
-    data['limit'] = 30
-    data['status_id'] = 1
-    this.isLoading = true;
-    this._http.getDistributorsList(data).subscribe((res: any) => {
-      if (res?.success) {
-        this.isLoading = false;
-        this.distributorList = res?.data?.results
-      } else {
-        this.isLoading = false;
-        this.message.error(res?.message)
-      }
-    })
-  }
+
 }
 

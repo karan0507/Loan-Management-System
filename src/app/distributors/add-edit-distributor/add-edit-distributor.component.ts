@@ -160,7 +160,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     data.append('firm_license_number', this.distributorForm.get('license').value);
     // data.append('license_copy', this._currentFileName);
     data.append('distributor_firm_branch', JSON.stringify([this.distributorForm.get('branchId').value]));
-    data.append('lenders_assigned', JSON.stringify(this.distributorForm.get('lenders_assigned').value));
+    data.append('lenders_assigned', JSON.stringify([this.distributorForm.get('lenders_assigned').value]));
 
     data.append('add_bank_account', JSON.stringify(this.distributorForm.get('bankacc_array').value))
 

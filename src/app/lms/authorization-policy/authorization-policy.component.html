@@ -23,7 +23,7 @@
             </a>
             <nz-dropdown-menu #editDropDown1="nzDropdownMenu">
                 <ul nz-menu>
-                    <li nz-menu-item (click)="openModal(i,data?.pk,data?.value)">
+                    <li *ngxPermissionsOnly="'edit_loan_customer'" nz-menu-item (click)="openModal(i,data?.pk,data?.value)">
                         <span class="m-l-5">Edit</span>
                     </li>
                 </ul>

@@ -15,7 +15,7 @@
                         + (currDeliveryData?.start_time ? currDeliveryData?.start_time : '') : ''}}</b> </label>
             </div>
             <div class="col-md-3">
-                <label class="font-size-14">Delivery-up Status - <b>{{currDeliveryData?.delivery_status?.name ?
+                <label *ngxPermissionsOnly="'view_collateral_images'" class="font-size-14">Delivery-up Status - <b>{{currDeliveryData?.delivery_status?.name ?
                         currDeliveryData?.delivery_status?.name : '-'}} </b> </label>
             </div>
         </div>
@@ -34,7 +34,7 @@
             <nz-card class="h-100">
                 <div class="d-flex justify-content-between align-items-center">
                     <h4 class="mb-5 font-weight-semibold">Delivery Tracking</h4>
-                    <nz-select [(ngModel)]="currStatus" nzAllowClear nzShowSearch style="min-width: 20rem;" class="mb-5"
+                    <nz-select [(ngModel)]="currStatus" *ngxPermissionsOnly="'drop_update_status'" nzAllowClear nzShowSearch style="min-width: 20rem;" class="mb-5"
                         (nzFocus)="getStatusList()" (ngModelChange)="updateStatusDelivery()"
                         nzPlaceHolder="Update status">
                         <nz-option *ngFor="let item of statusList" [nzValue]="item?.id" [nzLabel]="item?.name">

@@ -30,7 +30,7 @@ export class ViewDistributorComponent implements OnInit {
         'loans': false,
         'customer': false,
         'barcode': false,
-        'lenders' : false
+        'lenders': false
     }
     //Stacked Area Chart
     themeColors = this.colorConfig.get().colors;
@@ -202,7 +202,7 @@ export class ViewDistributorComponent implements OnInit {
 
     recenTransactionData: any = []
 
-
+    _currentFileName: any;
     distributorFirmDetails: any;
 
     paymentOpt: any = 'today'
@@ -244,6 +244,33 @@ export class ViewDistributorComponent implements OnInit {
 
     }
 
+    beforeUploadName = (file: NzUploadFile): boolean => {
+
+        if (!((file?.type == 'pdf') || (file?.type == 'application/pdf'))) {
+            this.fileList = [];
+            this._currentFileName = null;
+            this.message.error('Please check the file type')
+            return false
+        }
+        this.fileList = [];
+        this.fileList = this.fileList.concat(file);
+        this._currentFileName = file;
+        return false;
+    };
+
+    uploadAgreement() {
+        let data = new FormData()
+        data.append('distributor_firm',this._currDistributorId);
+        data.append('document_file', this._currentFileName)
+        this.http.uploadDistributorAgreement(data).subscribe((res: any) => {
+            if (res?.succeess) {
+                this.isModalOpen = false;
+                this.isAgreementUpload = false;
+                this._currentFileName = null;
+            }
+        })
+    }
+
     handleCancel() {
         this.isModalOpen = false;
         this.isInActiveUser = false
@@ -259,7 +286,7 @@ export class ViewDistributorComponent implements OnInit {
         this.http.getDistributorAgreement(this._currDistributorId).subscribe((res: any) => {
             if (res?.success) {
                 if (res?.data) {
-                    this._curragreementData = res?.data
+                    this._curragreementData = res?.data?.agreement
                     this._curragreementData['agreement'] = this.sanitize.bypassSecurityTrustResourceUrl(res?.data?.agreement)
                 }
             } else {
@@ -267,11 +294,6 @@ export class ViewDistributorComponent implements OnInit {
             }
         })
     }
-
-    beforeUpload = (file: NzUploadFile): boolean => {
-        this.fileList = this.fileList.concat(file);
-        return false;
-    };
 
     onTabChange(tab) {
         this.selectedIndex = tab?.index
@@ -339,7 +361,7 @@ export class ViewDistributorComponent implements OnInit {
         this.cardLoader['dashboard'] = true
         this.http.getDistributorDashboardMetrics(this._currDistributorId).subscribe((res: any) => {
             if (res?.success) {
-             
+
                 this.parentMetricDetails = res?.data
                 this.currDistributorDetails = res?.data?.distributor_firm_details
                 this.recenTransactionData = res?.data?.customer_recent_transactions
@@ -612,56 +634,56 @@ export class ViewDistributorComponent implements OnInit {
 
     isVisibleImages = false;
 
-   imageArray = [];
-   blockImage: any;
-   expandedImage: string = "";
-   invoiceArray = [];
-   insideModal: any;
-   title1: any;
- 
-   showModalInvoice(invoices): void {
-     // this.isVisibleInvoice=true;
-     this.title1 = "Invoice";
-     this.insideModal = false;
-     this.isVisibleImages = true;
-     this.fetchAdminCollateralInvoice(invoices);
-   }
- 
-   showModalPhoto(photos): void {
-     this.title1 = "Images";
-     this.insideModal = true;
-     this.isVisibleImages = true;
-     this.fetchAdminCollateralPhotos(photos);// this.isVisible = true;
- 
-   }
-   onChangeImage(s) {
-     this.expandedImage = s;
-     this.blockImage = "";
-   }
-   cancelModal() {
-     this.insideModal = null;
-     this.isVisibleImages = false;
-     this.imageArray = [];
-     this.blockImage = "";
-     this.expandedImage = "";
-     // this.isVisibleInvoice=false;
-     this.invoiceArray = [];
-  
-   }
-  
-   fetchAdminCollateralPhotos(photos) {
-       if (photos) {
-           this.imageArray = photos;
-           if (this.imageArray) {
-             this.blockImage = this.imageArray[0].collateral_photo_image;
-           }
-       } 
-   }
-   fetchAdminCollateralInvoice(id) {
-       if (id) {
-           this.invoiceArray = id;
-         
-       } 
-   }
+    imageArray = [];
+    blockImage: any;
+    expandedImage: string = "";
+    invoiceArray = [];
+    insideModal: any;
+    title1: any;
+
+    showModalInvoice(invoices): void {
+        // this.isVisibleInvoice=true;
+        this.title1 = "Invoice";
+        this.insideModal = false;
+        this.isVisibleImages = true;
+        this.fetchAdminCollateralInvoice(invoices);
+    }
+
+    showModalPhoto(photos): void {
+        this.title1 = "Images";
+        this.insideModal = true;
+        this.isVisibleImages = true;
+        this.fetchAdminCollateralPhotos(photos);// this.isVisible = true;
+
+    }
+    onChangeImage(s) {
+        this.expandedImage = s;
+        this.blockImage = "";
+    }
+    cancelModal() {
+        this.insideModal = null;
+        this.isVisibleImages = false;
+        this.imageArray = [];
+        this.blockImage = "";
+        this.expandedImage = "";
+        // this.isVisibleInvoice=false;
+        this.invoiceArray = [];
+
+    }
+
+    fetchAdminCollateralPhotos(photos) {
+        if (photos) {
+            this.imageArray = photos;
+            if (this.imageArray) {
+                this.blockImage = this.imageArray[0].collateral_photo_image;
+            }
+        }
+    }
+    fetchAdminCollateralInvoice(id) {
+        if (id) {
+            this.invoiceArray = id;
+
+        }
+    }
 
 }

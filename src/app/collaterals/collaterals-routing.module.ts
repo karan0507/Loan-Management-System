@@ -10,6 +10,7 @@ import { ScheduleDropComponent } from './schedule-drop/schedule-drop.component';
 import { SchedulePickupComponent } from './schedule-pickup/schedule-pickup.component';
 import { VaultTransferComponent } from './vault-transfer/vault-transfer.component';
 import { ViewDeliveryComponent } from './view-delivery/view-delivery.component';
+import { NgxPermissionsGuard } from 'ngx-permissions';
 
 const routes: Routes = [
 
@@ -39,16 +40,17 @@ const routes: Routes = [
           title: 'Pickup',
           parent: 'Collaterals',
           custom_url: 'collaterals/pickup',
+          canActivate: [NgxPermissionsGuard],
           globalCommonData: {
             hideBranchFilter: false,
             hidGlobalButton: false,
             btn_name: '+ Schedule Pickup',
-            btn_url: '/collaterals/pickup/schedule-pickup'
-            // slug_name:'add _distributor',
-            // permissions: {
-            //   only: 'view_distributor',
-            //   redirectTo: 'authentication/error-1'
-            // }
+            btn_url: '/collaterals/pickup/schedule-pickup',
+            slug_name:'add_schedule_pickup',
+            permissions: {
+              only: 'view_pickup',
+              redirectTo: 'authentication/error-1'
+            }
           },
         }
       },
@@ -89,7 +91,12 @@ const routes: Routes = [
             hideBranchFilter: false,
             hidGlobalButton: false,
             btn_name: '+ Schedule Drop',
-            btn_url: '/collaterals/drop/schedule-drop'
+            btn_url: '/collaterals/drop/schedule-drop',
+            slug_name:'add_schedule_drop',
+            permissions: {
+              only: 'view_drop',
+              redirectTo: 'authentication/error-1'
+            }
           },
         }
       },

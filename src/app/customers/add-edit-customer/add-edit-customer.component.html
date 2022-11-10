@@ -79,6 +79,41 @@
                         </nz-form-control>
                     </nz-form-item>
                 </div>
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Relation
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24" [nzErrorTip]="'Please enter relation!'">
+                            <nz-input-group>
+                                <input type="text" max="10" nz-input formControlName="relation"
+                                    placeholder="Enter your relation" />
+                            </nz-input-group>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Occupation
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24" [nzErrorTip]="'Please select occupation!'">
+                            <nz-input-group>
+                                <input type="text" max="10" nz-input formControlName="occupation"
+                                    placeholder="Select your occupation" />
+                            </nz-input-group>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Date of Birth
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24" [nzErrorTip]="'Please select Date of birth'">
+                            <nz-input-group>
+                                <nz-date-picker formControlName="dob" [nzDisabledDate]="disabledDate"></nz-date-picker>
+                            </nz-input-group>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
             </div>
 
             <!-- <nz-divider></nz-divider>
@@ -122,10 +157,12 @@
             <nz-divider></nz-divider>
 
 
-            <div formArrayName="addrPrrof" *ngFor="let arrayItem of get_addressList(customerForm); let i=index">      
+            <div formArrayName="addrPrrof" *ngFor="let arrayItem of get_addressList(customerForm); let i=index">
                 <div class="d-flex justify-content-between mb-3">
                     <h5 class="font-weight-bold mb-3">Address Details {{i+1}} <span></span></h5>
-                    <button *ngIf="get_addressList(customerForm).length >= 2 && !(checkStatus(arrayItem.controls.confirm_address))" nz-tooltip="Remove Address" nz-button nzType="link" nzSize="small" class="text-danger border"
+                    <button
+                        *ngIf="get_addressList(customerForm).length >= 2 && !(checkStatus(arrayItem.controls.confirm_address))"
+                        nz-tooltip="Remove Address" nz-button nzType="link" nzSize="small" class="text-danger border"
                         (click)="removeAddressAt(i)">Remove</button>
                 </div>
                 <!-- <h5 class="font-weight-bold mb-3">Address Details {{i+1}}</h5> -->
@@ -219,7 +256,8 @@
             </div>
             <nz-divider></nz-divider>
 
-            <h5 class="font-weight-bold mb-3">Bank Details <span class="ml-3 text-muted font-size-12">(Penny Drop: {{_currCustomerData?.bank?.has_bank_detail ? ' Passed' : ' Failed'}})</span></h5>
+            <h5 class="font-weight-bold mb-3">Bank Details <span class="ml-3 text-muted font-size-12">(Penny Drop:
+                    {{_currCustomerData?.bank?.has_bank_detail ? ' Passed' : ' Failed'}})</span></h5>
             <div class="row">
                 <div class="col-md-6">
                     <nz-form-item>
@@ -375,11 +413,11 @@
         (close)="modalAction = null;_currDocumentData = null; isModalVisible = false;"></app-common-actions>
     <app-common-actions *ngIf="modalAction == 'verify'" [isModalOpen]="isModalVisible" [action]="modalAction"
         [_currDocumentData]="_currDocumentData"
-        (close)="modalAction = null;_currDocumentData = null; isModalVisible = false; getCustomerDetails()">
+        (close)="modalAction = null;_currDocumentData = null; isModalVisible = false;">
     </app-common-actions>
     <app-common-actions *ngIf="modalAction == 'upload'" [isModalOpen]="isModalVisible" [action]="modalAction"
         [_currDocumentData]="_currDocumentData"
-        (close)="modalAction = null;_currDocumentData = null; isModalVisible = false; getCustomerDetails()">
+        (close)="modalAction = null;_currDocumentData = null; isModalVisible = false;">
     </app-common-actions>
 </section>
 
