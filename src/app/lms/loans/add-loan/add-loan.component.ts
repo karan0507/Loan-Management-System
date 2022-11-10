@@ -10,10 +10,12 @@ import { ActivatedRoute } from '@angular/router';
 export class AddLoanComponent implements OnInit {
 
   addLoanForm: FormGroup;
-
+  isDirty =false;
   constructor(private fb: FormBuilder,private ac_route: ActivatedRoute) { 
   }
-
+  canDeactivate(): boolean{
+    return !this.isDirty
+  }
   ngOnInit(): void {
     console.log(this.ac_route);
     this.addLoanForm = this.fb.group({
@@ -24,6 +26,14 @@ export class AddLoanComponent implements OnInit {
         pureGold: ['', [Validators.required]],
         goldRate: ['', [Validators.required]],
         noOfpieces: ['', [Validators.required]],
+      }),
+      bank: this.fb.group({
+        bankName: [''],
+        acNum: ['', [Validators.pattern("^[0-9]*$")]],
+        acHolderName: [''],
+        ifscCode: [''],
+        branch: [''],
+        upiID: [''],
       }),
       documents: this.fb.group({
         picturesFile: ['', [Validators.required]],

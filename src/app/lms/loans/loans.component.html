@@ -102,7 +102,7 @@
                         <td>₹ {{loan.loan_amount? loan.loan_amount:0}}</td>
                         <td>₹ {{loan.outstanding_amount? loan.outstanding_amount:0}}
                         </td>
-                        <td>{{loan.loan_disbursement_date ? (loan.loan_disbursement_date | date: "medium") : '-'}}</td>
+                        <td>{{loan.loan_disbursement_date ? (loan.loan_disbursement_date | date: "mediumDate") : '-'}}</td>
                         <td>{{loan.loan_due_date ? (loan.loan_due_date | date: "MMM d, y") : '-'}} </td>
                         <td class="pointer" (click)="isSchemeModalOpen=true">{{loan.loan_scheme_name?
                             loan.loan_scheme_name:'-'}}</td>

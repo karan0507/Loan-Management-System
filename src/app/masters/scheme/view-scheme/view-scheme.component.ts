@@ -40,9 +40,9 @@ export class ViewSchemeComponent implements OnInit {
     })
   }
 
-  onStatusChange(status){
+  onStatusChange(data){
     this.isOkLoading=true;
-    this.http.makeSchemeAcitiveInactive(this.schemeId, status).subscribe(res=>{
+    this.http.makeSchemeAcitiveInactive(this.schemeId, data.status).subscribe(res=>{
       if (res?.success) {
         this.getSchemeDetails();
         this.message.success(res?.message);

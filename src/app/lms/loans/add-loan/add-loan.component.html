@@ -1,11 +1,11 @@
 <nz-card>
     <form nz-form [formGroup]="addLoanForm" class="row">
-         
+
         <nz-form-item class="col-lg-6">
             <nz-form-label [nzSpan]="9" nzRequired class="text-left">customer Name</nz-form-label>
-            <nz-form-control [nzSpan]="14" >
-                <input nz-input  />
-                
+            <nz-form-control [nzSpan]="14">
+                <input nz-input />
+
             </nz-form-control>
         </nz-form-item>
 
@@ -14,7 +14,7 @@
             <!-- Branch Name -->
             <nz-form-item class="col-lg-6">
                 <nz-form-label [nzSpan]="9" nzRequired class="text-left">Gross Weight(grams)</nz-form-label>
-                <nz-form-control [nzSpan]="14"  [nzErrorTip]="grossWeightErrorTpl">
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="grossWeightErrorTpl">
                     <input nz-input formControlName="grossWeight" />
                     <ng-template #grossWeightErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input Gross Weight!</ng-container>
@@ -24,7 +24,7 @@
 
             <nz-form-item class="col-lg-6">
                 <nz-form-label [nzSpan]="9" nzRequired class="text-left">Net Weight(grams)</nz-form-label>
-                <nz-form-control [nzSpan]="14"  [nzErrorTip]="netWeightErrorTpl">
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="netWeightErrorTpl">
                     <input nz-input formControlName="netWeight" />
                     <ng-template #netWeightErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input Net Weight!</ng-container>
@@ -34,7 +34,7 @@
 
             <nz-form-item class="col-lg-6">
                 <nz-form-label [nzSpan]="9" nzRequired class="text-left">Purity Percentage(%)</nz-form-label>
-                <nz-form-control [nzSpan]="14"  [nzErrorTip]="purityPercentErrorTpl">
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="purityPercentErrorTpl">
                     <input nz-input formControlName="purityPercent" />
                     <ng-template #purityPercentErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input Purity Percentage!
@@ -45,7 +45,7 @@
 
             <nz-form-item class="col-lg-6">
                 <nz-form-label [nzSpan]="9" nzRequired class="text-left">Pure Gold(grams)</nz-form-label>
-                <nz-form-control [nzSpan]="14"  [nzErrorTip]="pureGoldErrorTpl">
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="pureGoldErrorTpl">
                     <input nz-input formControlName="pureGold" />
                     <ng-template #pureGoldErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input Pure Gold!</ng-container>
@@ -55,7 +55,7 @@
 
             <nz-form-item class="col-lg-6">
                 <nz-form-label [nzSpan]="9" nzRequired class="text-left">Gold rate/10gms</nz-form-label>
-                <nz-form-control [nzSpan]="14"  [nzErrorTip]="goldRateErrorTpl">
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="goldRateErrorTpl">
                     <input nz-input formControlName="goldRate" />
                     <ng-template #goldRateErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input Gold rate!</ng-container>
@@ -65,7 +65,7 @@
 
             <nz-form-item class="col-lg-6">
                 <nz-form-label [nzSpan]="9" nzRequired class="text-left">Number of pieces</nz-form-label>
-                <nz-form-control [nzSpan]="14"  [nzErrorTip]="piecesErrorTpl">
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="piecesErrorTpl">
                     <input nz-input formControlName="noOfpieces" />
                     <ng-template #piecesErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input Number of pieces!</ng-container>
@@ -77,7 +77,72 @@
             </div>
         </div>
 
-        
+        <h5 class="my-3">Bank Details</h5>
+        <div formGroupName="bank" class="row">
+            <nz-form-item class="col-lg-6">
+                <nz-form-label [nzSpan]="9" nzRequired class="text-left">Bank Name</nz-form-label>
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="bankNameErrorTpl">
+                    <input nz-input formControlName="bankName" placeholder="Enter Bank Name"
+                        (change)="isDirty = true" />
+                    <ng-template #bankNameErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please input your bank name!</ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item class="col-lg-6">
+                <nz-form-label [nzSpan]="9" nzRequired class="text-left">A/C Holder Name</nz-form-label>
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="acHolderNameErrorTpl">
+                    <input nz-input formControlName="acHolderName" placeholder="Enter A/C Holder Name"
+                        noSpecialCharacter avoidNumbers />
+                    <ng-template #acHolderNameErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please input your Ac. Holder Name!
+                        </ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item class="col-lg-6">
+                <nz-form-label [nzSpan]="9" nzRequired class="text-left">A/C number</nz-form-label>
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="acNumErrorTpl">
+                    <input nz-input formControlName="acNum" placeholder="Enter A/C number" (change)="isDirty = true" />
+                    <ng-template #acNumErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please input your A/C number!</ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item class="col-lg-6">
+                <nz-form-label [nzSpan]="9" nzRequired class="text-left">IFSC Code</nz-form-label>
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="ifscCodeErrorTpl">
+                    <input nz-input formControlName="ifscCode" placeholder="Enter IFSC Code" noSpecialCharacter />
+                    <ng-template #ifscCodeErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please input your IFSC code!</ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item class="col-lg-6">
+                <nz-form-label [nzSpan]="9" nzRequired class="text-left">Branch</nz-form-label>
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="branchErrorTpl">
+                    <input nz-input formControlName="branch" placeholder="Enter Branch" (change)="isDirty = true" />
+                    <ng-template #branchErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please input your branch!</ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+
+            <nz-form-item class="col-lg-6">
+                <nz-form-label [nzSpan]="9" nzRequired class="text-left">UPI ID</nz-form-label>
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="upiIDErrorTpl">
+                    <input nz-input formControlName="upiID" placeholder="Enter UPI ID" (change)="isDirty = true" />
+                    <ng-template #upiIDErrorTpl let-control>
+                        <ng-container *ngIf="control.hasError('required')">Please input your UPI ID!</ng-container>
+                    </ng-template>
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+
         <!-- <div formGroupName="documents" class="row">
             <nz-form-item class="col-lg-6">
                 <nz-form-label [nzSpan]="9" nzRequired class="text-left">Collateral Invoice</nz-form-label>
@@ -105,30 +170,28 @@
         </div> -->
         <h5 class="my-4">Collateral Documents</h5>
         <div class="row my-3">
-         <div class="col-md-4 my-5">
-            <div class="d-flex justify-space-around align-items-center">
-                <label class="font-weight-semibold  mr-5">collatral invoice<span
-                        class="text-muted font-size-12 font-weight-normal"></span></label>
-            <div class="d-flex align-items-center mr-3">
-                <a class="text-primary mr-3"
-                                    nz-tooltip nzTooltipTitle="Upload Document">
-                                    <i nz-icon nzType="upload" nzTheme="outline"></i></a>
-                <a class="text-primary mr-3">add more</a>                    
-            </div>
-            </div>
+            <div class="col-md-4 my-5">
+                <div class="d-flex justify-space-around align-items-center">
+                    <label class="font-weight-semibold  mr-5">collatral invoice<span
+                            class="text-muted font-size-12 font-weight-normal"></span></label>
+                    <div class="d-flex align-items-center mr-3">
+                        <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="Upload Document">
+                            <i nz-icon nzType="upload" nzTheme="outline"></i></a>
+                        <a class="text-primary mr-3">add more</a>
+                    </div>
+                </div>
             </div>
             <div class="col-md-4 my-5">
-            <div class="d-flex justify-space-around align-items-center">
-                <label class="font-weight-semibold  mr-5"> collatral Pictures<span
-                    class="text-muted font-size-12 font-weight-normal"></span></label>
-             <div class="d-flex align-items-center mr-3">
-                <a class="text-primary mr-3"
-                                    nz-tooltip nzTooltipTitle="Upload Document">
-                                    <i nz-icon nzType="upload" nzTheme="outline"></i></a>
-                <a class="text-primary mr-3">add more</a>                    
+                <div class="d-flex justify-space-around align-items-center">
+                    <label class="font-weight-semibold  mr-5"> collatral Pictures<span
+                            class="text-muted font-size-12 font-weight-normal"></span></label>
+                    <div class="d-flex align-items-center mr-3">
+                        <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="Upload Document">
+                            <i nz-icon nzType="upload" nzTheme="outline"></i></a>
+                        <a class="text-primary mr-3">add more</a>
+                    </div>
+                </div>
             </div>
-            </div>
-         </div>
         </div>
 
         <h5 class="my-4">Scheme Details</h5>
@@ -145,7 +208,7 @@
 
             <nz-form-item class="col-lg-6">
                 <nz-form-label [nzSpan]="9" nzRequired class="text-left">Interest Scheme</nz-form-label>
-                <nz-form-control [nzSpan]="14"  [nzErrorTip]="interestSchemeErrorTpl">
+                <nz-form-control [nzSpan]="14" [nzErrorTip]="interestSchemeErrorTpl">
                     <nz-select formControlName="interestScheme" nzPlaceHolder="Select Scheme">
                         <nz-option nzValue="male" nzLabel="male"></nz-option>
                         <nz-option nzValue="female" nzLabel="female"></nz-option>
@@ -161,32 +224,32 @@
 
     </form>
 
-    
-        <!-- for tables  -->
 
-        <div class="my-3">
-            <nz-table #columnTable [nzData]="['']" [nzShowSizeChanger]="false" [nzFrontPagination]="false"
-                [nzPageIndex]="1" [nzPageSize]="10">
-                <!-- Lender Table  -->
-                <thead>
-                    <tr>
-                        <th>Min day </th>
-                        <th>Max day</th>
-                        <th>Rate Of Interest/th>
-                        <th>Minium Gold weight</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td style="border: 1px solid black ;">0</td>
-                        <td style="border: 1px solid black ;">30</td>
-                        <td style="border: 1px solid black ;">5%</td>
-                        <td style="border:1px solid black ;">100g,</td>
-                    </tr>
-                </tbody>
-            </nz-table>
-        </div>
-    
+    <!-- for tables  -->
+
+    <div class="my-3">
+        <nz-table #columnTable [nzData]="['']" [nzShowSizeChanger]="false" [nzFrontPagination]="false" [nzPageIndex]="1"
+            [nzPageSize]="10">
+            <!-- Lender Table  -->
+            <thead>
+                <tr>
+                    <th>Min day </th>
+                    <th>Max day</th>
+                    <th>Rate Of Interest/th>
+                    <th>Minium Gold weight</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="border: 1px solid black ;">0</td>
+                    <td style="border: 1px solid black ;">30</td>
+                    <td style="border: 1px solid black ;">5%</td>
+                    <td style="border:1px solid black ;">100g,</td>
+                </tr>
+            </tbody>
+        </nz-table>
+    </div>
+
 </nz-card>
 
 <div class="total-section text-center">
