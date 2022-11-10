@@ -155,10 +155,6 @@ export class CheckinComponent implements OnInit {
     this.http.getCollateralCheckinList(id).subscribe((res: any) => {
       this.api_call_loader['listLoader1'] = false;
       if (res?.success) {
-        // data=res?.data;
-        // this.checkinDataSet = data;
-        // console.log(this.checkinDataSet);
-        // this.isChecked[id]=res?.data.collateral_placement?.is_active;
         this.checkinDataSet[id] = res?.data;
       }
     })
@@ -205,7 +201,6 @@ export class CheckinComponent implements OnInit {
     if (checked) {
 
       this.expandSet.add(id);
-      // console.log(data);
       this.getCollateralDetails(id);
       this._currentId = id
       // this.getIdWiseData(this._currentId = id, index);
@@ -346,9 +341,6 @@ export class CheckinComponent implements OnInit {
   isChecked: boolean = false;
 
   verifyLoanCollatralVault(id1, placement, check, type, parentId) {
-    console.log(id1, placement, check, type, parentId);
-    // console.log(typeof this.vaultValue);
-
     let formData = new FormData();
     formData.append("loan_collateral", id1);
     formData.append("vault", placement);

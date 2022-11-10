@@ -1,5 +1,5 @@
 <section>
-    <div class="d-flex justify-content-end mb-3">
+    <div class="d-flex justify-content-end mb-3" *ngxPermissionsOnly="'generate_payout'">
         <button nz-button nzType="primary" (click)="openModal(false)">+ Generate Payout</button>
     </div>
     <nz-card>
@@ -91,7 +91,7 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item (click)="openModal(true, item?.id)">
+                                        <li nz-menu-item (click)="openModal(true, item?.id)" *ngxPermissionsOnly="'payout_status_change'">
                                             <span class="m-l-5">Status change</span>
                                         </li>
                                     </ul>

@@ -127,7 +127,7 @@ export class HttpService {
   }
 
   public uploadDistributorAgreement(data?) {
-    return this.http.put(this.url + 'internal-admin/upload-internal-admin-distributor-agreement/', data)
+    return this.http.post(this.url + 'internal-admin/upload-internal-admin-distributor-agreement/', data)
   }
 
   public uploadDistributorKycDocuments(data?) {

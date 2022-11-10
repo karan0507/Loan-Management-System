@@ -22,8 +22,8 @@
     </button>
     <nz-dropdown-menu #editMenu="nzDropdownMenu">
         <ul nz-menu>
-            <li nz-menu-item (click)="openModal()">Approve</li>
-            <li nz-menu-item (click)="openRejectModal()">Reject</li>
+            <li *ngxPermissionsOnly="'reject_cash_collection'" nz-menu-item (click)="openModal()">Approve</li>
+            <li *ngxPermissionsOnly="'reject_cash_collection'" nz-menu-item (click)="openRejectModal()">Reject</li>
         </ul>
     </nz-dropdown-menu>  
 

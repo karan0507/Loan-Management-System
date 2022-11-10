@@ -28,9 +28,9 @@
             </button>
             <nz-dropdown-menu #editMenu="nzDropdownMenu">
                 <ul nz-menu>
-                    <li nz-menu-item routerLink="/lenders/child-lenders/edit-lender" [queryParams]="{id: lender?.id}">
+                    <li nz-menu-item routerLink="/lenders/child-lenders/edit-lender" [queryParams]="{id: lender?.id}"  *ngxPermissionsOnly="'edit_lender'">
                         Edit</li>
-                    <label for="agreement-upload" nz-menu-item>
+                    <label for="agreement-upload" nz-menu-item  *ngxPermissionsOnly="'upload_lender_agreement'">
                         Upload Agreement <input
                         id="agreement-upload"
                         type="file" 
@@ -38,7 +38,7 @@
                         style="display:none"
                         (change)="onFileSelect($event.target.files)">
                     </label>
-                    <li nz-menu-item >
+                    <li nz-menu-item  *ngxPermissionsOnly="'show_lender_agreement'">
                         <a  (click)="onDownloadAgreement()">View Agreement</a></li>
                 </ul>
             </nz-dropdown-menu>

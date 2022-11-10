@@ -116,13 +116,15 @@
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
 
-                                        <li *ngIf="status=='0' || status=='2'" nz-menu-item
+                                        <li *ngxPermissionsOnly="'approve_disbursement'" > <div *ngIf="status=='0' || status=='2'" nz-menu-item
                                             (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, false);currLoanID = item?.loan_request?.pk ">
                                             <span class="m-l-5">Approve</span>
+                                            </div>
                                         </li>
-                                        <li *ngIf="status=='0' || status=='1'" nz-menu-item
+                                        <li *ngxPermissionsOnly="'reject_disbursement'"> <div *ngIf="status=='0' || status=='1'" nz-menu-item
                                             (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, true); currLoanID = item?.loan_request?.pk">
                                             <span class="m-l-5">Reject</span>
+                                            </div>
                                         </li>
                                         <li *ngIf="status=='29'" nz-menu-item
                                             (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, true)">

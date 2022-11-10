@@ -73,6 +73,8 @@
                 <nz-form-control  class="col-md-7"   nzErrorTip="Please select end time">
                     <nz-time-picker   formControlName="endtime"
                     [nzDisabledHours]="disabledTime"
+                    [nzDisabledMinutes]="disabledMinutes"
+                    [nzDisabledSeconds]="disabledSeconds"
                      nzAllowClear class="w-100">
                     </nz-time-picker>
                 </nz-form-control>

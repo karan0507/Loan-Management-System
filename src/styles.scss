@@ -268,7 +268,16 @@ rotateimg180 {
 .nz-list-item {
     border: 0% !important;
 }
-
+@media only screen and (max-width: 998px) {
+    .header_bg_dark{
+        width: 50%;
+    }
+}
+@media only screen and (max-width: 768px) {
+    .header_bg_dark{
+        width: 75%;
+    }
+}
 @media only screen and (max-width: 500px) {
     .ant-calendar-range {
         width: 276px;
@@ -281,5 +290,8 @@ rotateimg180 {
             float: left;
             border-top: 1px solid #e8e8e8;
         }
+    }
+    .header_bg_dark{
+        width: 100%;
     }
 }

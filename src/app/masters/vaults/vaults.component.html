@@ -104,11 +104,11 @@
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
                                         <li nz-menu-item [routerLink]="['/masters/vaults/view-vaults']"
-                                            [queryParams]="{id: vaults.id}">
+                                            [queryParams]="{id: vaults.id}" *ngxPermissionsOnly="'view_vault_dashboard'">
                                             <span class="m-l-5">View</span>
                                         </li>
                                         <li nz-menu-item routerLink="/masters/vaults/edit-vault"
-                                            [queryParams]="{id: vaults.id}">
+                                            [queryParams]="{id: vaults.id}" *ngxPermissionsOnly="'edit_vaults'">
                                             <span class="m-l-5">Edit</span>
                                         </li>
                                         <li nz-menu-item (click)="openAcDcModal(vaults.id)" *ngIf="false">

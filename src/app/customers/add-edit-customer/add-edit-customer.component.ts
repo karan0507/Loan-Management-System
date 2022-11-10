@@ -5,6 +5,7 @@ import { HttpService } from 'src/app/shared/services/http.service';
 import { Component, OnInit, SimpleChanges } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
+import { differenceInCalendarDays } from 'date-fns';
 
 @Component({
   selector: 'app-add-edit-customer',
@@ -44,6 +45,22 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
   constructor(private fb: FormBuilder, private http: HttpService, public global: GlobalServicesService, private message: NzMessageService,
     private acroute: ActivatedRoute, private route: Router) { }
   states: any;
+  disabledDate = (current: Date): boolean =>
+    // Can not select days before today and today
+    differenceInCalendarDays(current, new Date()) > 0;
+  customRanges = {
+    Today: [new Date(), new Date()],
+    'Last 7 days': [new Date().setDate(new Date().getDate() - 7), new Date()],
+    'This Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1), new Date()],
+    'Last Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 1), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'Last 3 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 3), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'Last 6 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 6), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'This Year': [new Date(new Date().getFullYear(), 0, 1), new Date()],
+    // 'Last Year': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 12), new Date(new Date().getFullYear(), new Date().getMonth(), 1)],
+    'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
+    // d.setMonth(d.getMonth() - 3);
+  };
+ 
   canDeactivate(): boolean {
     return !this.isDirty
   };
@@ -61,7 +78,9 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
       phone_no: [null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
       email: ['', [Validators.required, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")],],
       alt_phone_no: [null, [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
-
+      dob:[null],
+      occupation:[null],
+      relation:[null],
       account_holder_name: [null, [Validators.required, Validators.pattern('^[a-zA-Z \-\']+')]],
       bank_name: [null, [Validators.required, Validators.pattern('^[a-zA-Z \-\']+')]],
       ac_number: [null, [Validators.required]],
@@ -235,6 +254,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
         } else {
           this.message.error(res?.message)
           this.saveBtnLoader = false
+          this.getCustomerDetails()
         }
       }, error => {
         this.saveBtnLoader = false
