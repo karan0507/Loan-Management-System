@@ -15,7 +15,6 @@ export class StatusChangeModalComponent implements OnInit {
   @Input() stackHolder:string;
   @Output() statusChange= new EventEmitter<any>();
   @Output() closeModal= new EventEmitter<boolean>();
-  status:any;
   statusForm:FormGroup;
   ngOnInit(): void {
     this.statusForm = this.fb.group({
@@ -25,8 +24,8 @@ export class StatusChangeModalComponent implements OnInit {
   }
 
   onStatusChange(){
-    
-    this.statusChange.emit(this.status);
+    console.log(this.statusForm.value);
+    // this.statusChange.emit(this.statusForm);
   }
 
 }

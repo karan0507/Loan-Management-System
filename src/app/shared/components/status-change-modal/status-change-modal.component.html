@@ -6,7 +6,7 @@
                 <nz-form-item>
                     <nz-form-label [nzSpan]="9" class=" text-left">Select Status</nz-form-label>
                     <nz-form-control [nzSpan]="14">
-                        <nz-select name="value" formControlName="status" class="mb-xl-0 mb-2" [(ngModel)]="status" style="min-width: 10rem;"  (nzFocus)="global.getStatus(stackHolder)" nzPlaceHolder="Choose status" nzAllowClear>
+                        <nz-select name="value" formControlName="status" class="mb-xl-0 mb-2" style="min-width: 10rem;"  (nzFocus)="global.getStatus(stackHolder)" nzPlaceHolder="Choose status" nzAllowClear>
                             <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
                             </nz-option>
                         </nz-select>
@@ -25,7 +25,7 @@
 
             <ng-template #modalFooter>
                 <button nz-button nzType="default" (click)="this.closeModal.emit(false)">Cancel</button>
-                <button nz-button [disabled]="statusForm.invalid" nzType="primary" (click)="this.statusChange.emit(this.status)" 
+                <button nz-button [disabled]="statusForm.invalid" nzType="primary" (click)="this.statusChange.emit(statusForm.value)" 
                     [nzLoading]="isOkLoading">Save</button>
             </ng-template>
     </nz-modal>
