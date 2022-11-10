@@ -7,6 +7,7 @@ import { NzMessageService } from 'ng-zorro-antd/message';
 import * as moment from 'moment';
 import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
+import { format } from 'path';
 // import { Observable } from 'rxjs';
 
 
@@ -320,8 +321,48 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
 
     return disabledTime
   }
-  disabledTime = (current: Date): boolean =>
-    // Can not select days before today and today
-    differenceInCalendarDays(new Date(this.scheduclePickUpForm.get('starttime').value), new Date()) > 0;
+  // disabledTime = (current: Date): boolean =>
+  //   // Can not select days before today and today
+  //   differenceInCalendarDays(new Date(this.scheduclePickUpForm.get('starttime').value), new Date()) > 0;
+  disabledTime = ()=>{
+    // moment(this.scheduclePickUpForm.get('starttime').value).format("H");
+    let hours = parseInt(moment(this.scheduclePickUpForm.get('starttime').value).format("H"));
+    let arr=[];
+    for(let i =0;i<hours;i++){
+       arr.push(i);
+    }
+    return arr;
+   
+  }
+  disabledMinutes=(hour:number)=>{
+    let hours = parseInt(moment(this.scheduclePickUpForm.get('starttime').value).format("H"));
+    let minutes = parseInt(moment(this.scheduclePickUpForm.get('starttime').value).format("mm"));
+    let arr=[]; 
+    if(hour===hours){
+       for(let i=0;i<minutes;i++){
+        arr.push(i);
+       }
+       return arr;
+     } else{
+      return [];
+     }
+    
+  }
+  disabledSeconds=(hour:number,minute : number)=>{
+    let hours = parseInt(moment(this.scheduclePickUpForm.get('starttime').value).format("H"));
+    let minutes = parseInt(moment(this.scheduclePickUpForm.get('starttime').value).format("mm"));
+    let seconds = parseInt(moment(this.scheduclePickUpForm.get('starttime').value).format("ss"));
+    let arr =[]
+    if(hour===hours && minute===minutes){
+       for(let i=0;i<=seconds;i++){
+        arr.push(i);
+        
+       }
+       return arr;
+    } else{
+    return [];}
+    
+  }
+  
  
 }

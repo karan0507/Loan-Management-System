@@ -1,6 +1,7 @@
 import { NgChartjsModule } from 'ng-chartjs';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { NgxPermissionsModule } from 'ngx-permissions';
 
 import { LmsRoutingModule } from './lms-routing.module';
 import { LoansComponent } from './loans/loans.component';
@@ -33,7 +34,8 @@ import { PackegeTableComponent } from './loans/view-loan/packege-table/packege-t
     FormsModule,
     DemoNgZorroAntdModule,
     NgChartjsModule,
-    SharedModule
+    SharedModule,
+    NgxPermissionsModule,
   ],
   providers:[ThemeConstantService]
 })

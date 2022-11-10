@@ -13,13 +13,14 @@ import { RepaymentsComponent } from './repayments/repayments.component';
 import { TransactionComponent } from './transaction/transaction.component';
 import { CashRemittanceComponent } from './cash-remittance/cash-remittance.component';
 import { ViewCashRemittanceComponent } from './cash-remittance/view-cash-remittance/view-cash-remittance.component';
-
+import { NgxPermissionsGuard } from 'ngx-permissions';
 const routes: Routes = [
   {
     path: '',
     data: {
       parent: 'LMS',
-      custom_url:'/lms/loans'
+      custom_url:'/lms/loans',
+      
     },
     children: [
       {
