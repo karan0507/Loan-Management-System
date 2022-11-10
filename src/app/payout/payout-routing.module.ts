@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
+import { NgxPermissionsGuard } from 'ngx-permissions';
 import { PayoutListComponent } from './payout-list/payout-list.component';
 
 const routes: Routes = [
@@ -9,9 +10,14 @@ const routes: Routes = [
     data: {
       title: 'Payout',
       parent: 'Payout',
+      canActivate: [NgxPermissionsGuard],
       globalCommonData:{
         hideBranchFilter : true,
         hidGlobalButton : true,
+        permissions: {
+          only: 'view_payout',
+          redirectTo: 'authentication/error-1'
+      }
         },
     }
   }

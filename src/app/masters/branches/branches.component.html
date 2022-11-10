@@ -17,7 +17,7 @@
                     class="ml-2" (click)="resetFilters()">
                     <i nz-icon nzType="undo"></i>
                 </button>
-            </div>
+            </div> 
             <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
                 <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="dateFilterValues"
                     [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" (ngModelChange)="getBranchList()">
@@ -108,11 +108,11 @@
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
                                         <li nz-menu-item [routerLink]="['/masters/branches/view-branch']"
-                                            [queryParams]="{id: branch.id}">
+                                            [queryParams]="{id: branch.id}" *ngxPermissionsOnly="'view_branch_dashboard'">
                                             <span class="m-l-5">View</span>
                                         </li>
                                         <li nz-menu-item [routerLink]="['/masters/branches/edit-branch']"
-                                            [queryParams]="{id: branch.id}">
+                                            [queryParams]="{id: branch.id}" *ngxPermissionsOnly="'edit_branches'">
                                             <span class="m-l-5">Edit</span>
                                         </li>
                                        <li nz-menu-item (click)="openAcDcModal(branch.id)" *ngIf="false">
