@@ -86,8 +86,7 @@ export class CommonActionsComponent implements OnInit {
     if (type == 'upload') {
       this.btnLoader = true;
       let formData = new FormData();
-      // console.log(this._currDocumentData?.cus_currCustomerId, this._currDocumentData?.cus_currCustomerId);
-      
+     
       formData.append('customer_id', this._currDocumentData?.customerId)
       formData.append('document_master_id', this._currDocumentData?.document_master)
 

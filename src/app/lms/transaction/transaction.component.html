@@ -115,7 +115,7 @@
                                     <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                         <ul nz-menu>
                                             <!-- (click)="isModalOpen = true; isDeleteTransaction = true;" -->
-                                            <li nz-menu-item [routerLink]="'view-transaction'"
+                                            <li *ngxPermissionsOnly="'view_transaction_dashboard'" nz-menu-item [routerLink]="'view-transaction'"
                                                 [queryParams]="{id:data.pk}">
                                                 <span class="m-l-5">View</span>
                                             </li>

@@ -18,6 +18,14 @@ const routes: Routes = [
     path: '',
     data: {
       parent: 'Collaterals',
+      canActivate: [NgxPermissionsGuard],
+      globalCommonData: {
+        permissions: {
+          only: 'view_collaterals',
+          redirectTo: 'authentication/error-1'
+        }
+      },
+      
     },
     children: [
       {

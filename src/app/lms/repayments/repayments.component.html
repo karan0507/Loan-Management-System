@@ -80,7 +80,7 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item [routerLink]="'view-repayments'" [queryParams]="{id:data.pk}">
+                                        <li *ngxPermissionsOnly="'view_repayments_dashboard'" nz-menu-item [routerLink]="'view-repayments'" [queryParams]="{id:data.pk}">
                                             <span class="m-l-5">View</span>
                                         </li>
                                     </ul>
