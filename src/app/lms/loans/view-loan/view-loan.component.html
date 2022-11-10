@@ -34,6 +34,10 @@
                 <h5 class="me-1">Last Repayment Date - </h5>
                 <p>{{loanDetails?.loan_repayment_date? (loanDetails?.loan_repayment_date | date: "mediumDate"):'Not Found'}}</p>
             </div>
+            <div class="col-md-3 d-flex flex-nowrap">
+                <h5 class="me-1">Purpose - </h5>
+                <p>{{loanDetails?.loan_purpose? loanDetails?.loan_purpose:'Not Found'}}</p>
+            </div>
         </div>
     </nz-card>
     <nz-tabset [nzTabBarExtraContent]="extraTemplate" [nzTabPosition]="'top'" [(nzSelectedIndex)]="selectedIndex" (nzSelectChange)="onTabChange($event)">
