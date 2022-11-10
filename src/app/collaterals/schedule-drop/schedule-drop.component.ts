@@ -252,8 +252,8 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
   saveDetails() {
     this.isDirty = false;
     //find branch name from branch list in getbranches api
-    let mybranchName = this.branchList.find(item => item.id == this.scheduclePickUpForm.value.branch)
-    this.scheduleList.push({ ...this.scheduclePickUpForm.value, branchName: mybranchName.branch_name });
+    // let mybranchName = this.branchList.find(item => item.id == this.scheduclePickUpForm.value.branch)
+    // this.scheduleList.push({ ...this.scheduclePickUpForm.value, branchName: mybranchName.branch_name });
    
     let data = new FormData();
     data.append('branch',this.scheduclePickUpForm.get('branch').value ? this.scheduclePickUpForm.get('branch').value : '')
