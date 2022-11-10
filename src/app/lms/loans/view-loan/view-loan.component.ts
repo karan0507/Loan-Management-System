@@ -90,12 +90,17 @@ export class ViewLoanComponent implements OnInit {
     this.getLoanMetrics()
   }
 
-  onStatusChange(status){
+  onStatusChange(data){
     this.api_call_loader['button']=true;
-    this.http.changeLoanStatus(this.loanId, status).subscribe(res=>{
+    let formData = new FormData();
+    formData.append('loan_request_id', this.loanId);
+    formData.append('loan_status_id', data.status);
+    formData.append('remark', data.remark);
+    this.http.changeLoanStatus(formData).subscribe(res=>{
       if (res?.success) {
         this.message.success(res?.message);
         this.api_call_loader['button']=false;
+        this.getLoanMetrics();
         this.isModalOpen=false;
       } else {
         this.message.error(res?.message);

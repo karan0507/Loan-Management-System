@@ -387,8 +387,8 @@ public getDistributorLenderList(data){
   public viewLMSLoanPackages(data): Observable<any> {
     return this.http.get(this.url + 'loan/fetch-loan-dashboard-packages-list/', { params: data })
   }
-  public changeLoanStatus(id, statusId): Observable<any> {
-    return this.http.put(this.url + `loan/change-loan-admin-status/${id}?status_id=${statusId}`, {})
+  public changeLoanStatus(formData): Observable<any> {
+    return this.http.put(this.url + `loan/change-loan-admin-status/`, formData)
   }
   public approveRejectLoan() {
     return this.http.get(this.url + '')
