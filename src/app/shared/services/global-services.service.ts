@@ -229,8 +229,9 @@ export class GlobalServicesService {
                         if (delivery_type == 'DROP') {
                               data['delivery_type'] = "DROP";
                         }
-                        data['status_id'] = 1
-                        this.http.getParentLendersList(data).subscribe((res: any) => {
+                        data['status_id'] = 17;
+                        data['role'] = 9;
+                        this.http.getEmployeeList(data).subscribe((res: any) => {
                               if (res?.success) {
                                     this.searchList = res?.data?.results
                                     this.isLoading=false;
