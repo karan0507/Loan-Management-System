@@ -6,6 +6,7 @@ import { Component, OnInit, SimpleChanges } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
 import { differenceInCalendarDays } from 'date-fns';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-add-edit-customer',
@@ -238,7 +239,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
       formData.append('email', this.customerForm.get('email').value)
       formData.append('mobile', this.customerForm.get('phone_no').value)
       formData.append('alternate_mobile_number', this.customerForm.get('alt_phone_no').value)
-      formData.append('dob', this.customerForm.get('dob').value)
+      formData.append('dob', moment(this.customerForm.get('dob').value).format("YYYY-MM-DD"))
       formData.append('relationship_type', this.customerForm.get('relation_type').value)
       formData.append('relationship_name', this.customerForm.get('relation_name').value)
       formData.append('occupation', this.customerForm.get('occupation').value)
