@@ -272,11 +272,32 @@ rotateimg180 {
     .header_bg_dark{
         width: 50%;
     }
+    .ant-calendar-range {
+        width: 276px !important;
+        .ant-calendar-range-part {
+          width: 100% !important;
+        }
+        .ant-calendar-range-right {
+          float: left !important;
+          border-top: 1px solid #e8e8e8 !important;
+        }
+      }
 }
 @media only screen and (max-width: 768px) {
     .header_bg_dark{
         width: 75%;
     }
+
+    .ant-calendar-range {
+        width: 276px !important;
+        .ant-calendar-range-part {
+          width: 100% !important;
+        }
+        .ant-calendar-range-right {
+          float: left !important;
+          border-top: 1px solid #e8e8e8 !important;
+        }
+      }
 }
 @media only screen and (max-width: 500px) {
     .ant-calendar-range {
@@ -294,4 +315,14 @@ rotateimg180 {
     .header_bg_dark{
         width: 100%;
     }
+    .ant-calendar-range {
+        width: 276px !important;
+        .ant-calendar-range-part {
+          width: 100% !important;
+        }
+        .ant-calendar-range-right {
+          float: left !important;
+          border-top: 1px solid #e8e8e8 !important;
+        }
+      }
 }

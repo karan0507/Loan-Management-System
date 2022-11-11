@@ -35,13 +35,14 @@
                         </div>
                     </div>
                     
+                    <!-- controllers  -->
                     <nz-card [nzBorderless]="true" [nzLoading]="api_call_loader['card']">
                         <div class="row" *ngIf="roleName">
                             <div class="col-lg-4" *ngFor="let roleMap of roleMappings; index as i">
                                 <nz-page-header class="w-100 header_bg_light" [nzTitle]="appStatus">
                                     <ng-template #appStatus>
-                                        <div class="d-flex px-3">
-                                            <h6 class="mb-0 align-self-center font-weight-semmibold text-primary d-flex align-items-center" nz-checkbox>
+                                        <div class="d-flex px-3" >
+                                            <h6 class="mb-0 align-self-center font-weight-semmibold text-primary d-flex align-items-center" nz-checkbox [(ngModel)]="moduleCheckbox[roleMap?.module]" (ngModelChange)="onModuleCheckbox(roleMap)">
                                                 {{roleMap?.module}}
                                             </h6>
                                         </div>
