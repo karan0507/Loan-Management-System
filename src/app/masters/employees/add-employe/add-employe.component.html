@@ -26,7 +26,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Employee Code</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="codeErrorTpl">
-        <input nz-input noSpecialCharacter avoidNumbers placeholder="Enter Employee Code" formControlName="employeeCode" (change)="isDirty = true"/>
+        <input nz-input   placeholder="Enter Employee Code" formControlName="employeeCode" (change)="isDirty = true"/>
         <ng-template #codeErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your Employee code!</ng-container>
         </ng-template>
