@@ -25,16 +25,16 @@
 
 <section>
     <div class="row mt-3 mb-5">
-        <div class="col-md-6">
+        <div class="col-lg-6" style="height: 350px; margin: auto;">
             <agm-map #gm [latitude]="lat" [longitude]="lng" class="h-100" [zoom]="14" [backgroundColor]="'transparent'">
                 <agm-marker [latitude]="lat" [longitude]="lng" [title]="'Agent'"> </agm-marker>
             </agm-map>
         </div>
-        <div class="col-md-6">
+        <div class="col-lg-6">
             <nz-card class="h-100">
                 <div class="d-flex justify-content-between align-items-center">
                     <h4 class="mb-5 font-weight-semibold">Delivery Tracking</h4>
-                    <nz-select [(ngModel)]="currStatus" *ngxPermissionsOnly="'drop_update_status'" nzAllowClear nzShowSearch style="min-width: 20rem;" class="mb-5"
+                    <nz-select [(ngModel)]="currStatus" *ngxPermissionsOnly="'drop_update_status'" nzAllowClear nzShowSearch style="min-width: 10rem;" class="mb-5"
                         (nzFocus)="getStatusList()" (ngModelChange)="updateStatusDelivery()"
                         nzPlaceHolder="Update status">
                         <nz-option *ngFor="let item of statusList" [nzValue]="item?.id" [nzLabel]="item?.name">
@@ -109,6 +109,7 @@
                                 [nzLoading]="_currentId == data.id ? api_calling_loader['accordian'] : null">
                                 <nz-table #rowSelectionTable
                                     [nzData]="data?.loans_dataset"
+                                    [nzScroll]="{ x: '1500px', y: '60vh' }"
                                     [nzFrontPagination]="false">
                                     <thead>
                                         <tr>
