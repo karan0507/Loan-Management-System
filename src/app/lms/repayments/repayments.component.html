@@ -17,9 +17,9 @@
             </div>
             <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
                 <nz-range-picker [(ngModel)]="dateFilterValues" [nzRanges]="customRanges"
-                    (ngModelChange)="getRepaymentsList()" [nzDisabledDate]="disabledDate" class="mb-xl-0 mb-2 me-2"
+                    (ngModelChange)="getRepaymentsList()" [nzDisabledDate]="disabledDate" class=" mb-2 me-2"
                     style="min-width: 10rem;"></nz-range-picker>
-                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzAllowClear [(ngModel)]="currPayStatus"
+                <nz-select class="mb-2 mr-2" style="min-width: 10rem;" nzAllowClear [(ngModel)]="currPayStatus"
                     (ngModelChange)="getRepaymentsList()" nzPlaceHolder="Filter By Payment Status">
                     <nz-option [nzValue]="'SUCCESS'" nzLabel="SUCCESS"></nz-option>
                     <nz-option [nzValue]="'FAILED'" nzLabel="FAILED"></nz-option>
