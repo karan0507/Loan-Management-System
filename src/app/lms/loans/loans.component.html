@@ -85,7 +85,7 @@
                         <th>Due Date </th>
                         <th>Scheme Name</th>
                         <th>Branch Name</th>
-                        <th nzRight>Loan Status</th>
+                        <th >Loan Status</th>
                         <th nzRight>Action</th>
                     </tr>
                 </thead>
@@ -107,7 +107,7 @@
                         <td class="pointer" (click)="isSchemeModalOpen=true">{{loan.loan_scheme_name?
                             loan.loan_scheme_name:'-'}}</td>
                         <td>{{loan?.branch_name ? loan?.branch_name : '-'}}</td>
-                        <td nzRight>{{loan.loan_status? loan.loan_status:'-'}}</td>
+                        <td>{{loan.loan_status? loan.loan_status:'-'}}</td>
                         <td nzRight>
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
