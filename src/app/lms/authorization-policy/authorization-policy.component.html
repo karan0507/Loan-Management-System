@@ -34,7 +34,7 @@
                             <div *ngxPermissionsOnly="'edit_auth_policy'" nz-menu-item (click)="openModal(i,data?.pk,data?.value)"> <span class="m-l-5">Edit</span> </div>
                         </ng-container>
                         <ng-container *ngIf="i==1"> <div *ngxPermissionsOnly="'edit_loan_customer'" nz-menu-item (click)="openModal(i,data?.pk,data?.value)"> <span class="m-l-5">Edit</span> </div></ng-container>
-                        <ng-container *ngIf="i==2"> <div *ngxPermissionsOnly="'edit_max_eligible_loan'" nz-menu-item (click)="openModal(i,data?.pk,data?.value)"> <span class="m-l-5">Edit</span> </div></ng-container>
+                        <ng-container *ngIf="i==2"> <div *ngxPermissionsOnly="'edt_max_eligible_loan'" nz-menu-item (click)="openModal(i,data?.pk,data?.value)"> <span class="m-l-5">Edit</span> </div></ng-container>
                     
                         
                     </li>
