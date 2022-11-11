@@ -2,39 +2,39 @@
      <!-- loan details  -->
      <nz-card [nzLoading]="this.cardLoader['dashboard']">
         <div class="row">
-            <div class="col-md-3 d-flex flex-nowrap">
+            <div class="col-md-3 d-flex flex-wrap">
                 <h5 class="me-1">Loan ID - </h5>
                 <p>{{loanDetails?.loan_unique_id? loanDetails?.loan_unique_id: 'Not Found'}}</p>
             </div>
-            <div class="col-md-3 d-flex flex-nowrap">
+            <div class="col-md-3 d-flex flex-wrap">
                 <h5 class="me-1">Customer - </h5>
                 <p>{{loanDetails?.customer? loanDetails?.customer:'Not Found'}}</p>
             </div>
-            <div class="col-md-3 d-flex flex-nowrap">
+            <div class="col-md-3 d-flex flex-wrap">
                 <h5 class="me-1">Loan Date - </h5>
                 <p>{{loanDetails?.loan_date? (loanDetails?.loan_date | date: "mediumDate"): 'Not Found'}}</p>
             </div>
-            <div class="col-md-3 d-flex flex-nowrap">
+            <div class="col-md-3 d-flex flex-wrap">
                 <h5 class="me-1">Distributor - </h5>
                 <p>{{loanDetails?.distributor_firm? loanDetails?.distributor_firm:'Not Found'}}</p>
             </div>
-            <div class="col-md-3 d-flex flex-nowrap">
+            <div class="col-md-3 d-flex flex-wrap">
                 <h5 class="me-1">Disbursed Date - </h5>
                 <p>{{loanDetails?.loan_disbursed_date? (loanDetails?.loan_disbursed_date | date: "mediumDate") :'Not Found'}}</p>
             </div> 
-            <div class="col-md-3 d-flex flex-nowrap">
+            <div class="col-md-3 d-flex flex-wrap">
                 <h5 class="me-1">Due Date - </h5>
                 <p>{{loanDetails?.loan_due_date? (loanDetails?.loan_due_date | date: "mediumDate"): 'Not Found'}}</p>                        
             </div>
-            <div class="col-md-3 d-flex flex-nowrap">
+            <div class="col-md-3 d-flex flex-wrap">
                 <h5 class="me-1">Collateral Status - </h5>
                 <p>{{loanDetails?.collateral_status? loanDetails?.collateral_status: 'Not Found'}}</p>
             </div>
-            <div class="col-md-3 d-flex flex-nowrap">
+            <div class="col-md-3 d-flex flex-wrap">
                 <h5 class="me-1">Last Repayment Date - </h5>
                 <p>{{loanDetails?.loan_repayment_date? (loanDetails?.loan_repayment_date | date: "mediumDate"):'Not Found'}}</p>
             </div>
-            <div class="col-md-3 d-flex flex-nowrap">
+            <div class="col-md-3 d-flex flex-wrap">
                 <h5 class="me-1">Purpose - </h5>
                 <p>{{loanDetails?.loan_purpose? loanDetails?.loan_purpose:'Not Found'}}</p>
             </div>
@@ -60,56 +60,56 @@
 
 
                             <div class="d-flex justify-content-between">
-                                <div class="row col-lg-8">
-                                    <div class="row mb-3 col-lg-6">
-                                        <div class="col-1 skyblue "></div>
-                                        <div style="margin-left:15px;" class="col p-0">
-                                            <p>Total Outstanding</p>
-                                            <b style="color: black;">₹{{loanDetails?.utilized_amount? loanDetails?.utilized_amount: '0'}}</b>
-                                        </div>
+                                <div class="row col-xl-8 col-12">
+                                    <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
+                                            <div class="col-1 skyblue"></div>
+                                            <div style="margin-left:15px;" class="col-11 p-0">
+                                                <p>Total Outstanding</p>
+                                                <b style="color: black;">₹{{loanDetails?.utilized_amount? loanDetails?.utilized_amount: '0'}}</b>
+                                            </div>                                        
                                     </div>
-                                    <div class="row mb-3 col-lg-6">
+                                    <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
                                         <div class="col-1 purple"></div>
-                                        <div style="margin-left:15px;" class="col p-0">
+                                        <div style="margin-left:15px;" class="col-11 p-0">
                                             <p>Total Loan Amt</p>
                                             <b style="color: black;">₹{{loanDetails?.loan_amount ?
                                                 loanDetails?.loan_amount : '0'}}</b>
                                         </div>
                                     </div>
-                                    <div class="row mb-3 col-lg-6">
+                                    <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
                                         <div class="col-1  yellow"></div>
-                                        <div style="margin-left:15px;" class="col p-0">
+                                        <div style="margin-left:15px;" class="col-11 p-0">
                                             <p>Total Interest</p>
                                             <b style="color: black;">₹{{loanDetails?.interest_amount ?
                                                 loanDetails?.interest_amount : '0'}}</b>
                                         </div>
                                     </div>
-                                    <div class="row mb-3 col-lg-6">
+                                    <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
                                         <div class="col-1 pink"></div>
-                                        <div style="margin-left:15px;" class="col p-0">
+                                        <div style="margin-left:15px;" class="col-11 p-0">
                                             <p>Total Fees</p>
                                             <b style="color: black;">₹{{loanDetails?.fees_amount ?
                                                 loanDetails?.fees_amount : '0'}}</b>
                                         </div>
                                     </div>
-                                    <div class="row mb-3 col-lg-6">
+                                    <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
                                         <div class="col-1 red"></div>
-                                        <div style="margin-left:15px;" class="col p-0">
+                                        <div style="margin-left:15px;" class="col-11 p-0">
                                             <p>Total Delayed</p>
                                             <b style="color: black;">₹{{loanDetails?.total_delayed_charges ?
                                                 loanDetails?.total_delayed_charges : '0'}}</b>
                                         </div>
                                     </div>
-                                    <div class="row mb-3 col-lg-6">
+                                    <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
                                         <div class="col-1 grey"></div>
-                                        <div style="margin-left:15px;" class="col p-0">
+                                        <div style="margin-left:15px;" class="col-11 p-0">
                                             <p>Other Charges</p>
                                             <b style="color: black;">₹{{loanDetails?.total_other_charges ?
                                                 loanDetails?.total_other_charges : '0'}}</b>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="col-lg-4">
+                                <div class="col-xl-4 col-12">
                                     <div class="text-center chart-container ml-auto"
                                         style="width:220px;height:220px;position:relative;">
                                         <div class="col-md-7 d-flex justify-content-center">
@@ -243,31 +243,30 @@
         </nz-tab>
     </nz-tabset>
     <ng-template #extraTemplate>
-        <div class="d-flex py-2 d-flex justify-content-end align-items-center">
-            <label class="d-flex justify-content-end font-size-14 align-self-center text-muted mr-3 mb-3 mb-md-0 "> Status:
-                <span class="text-dark mx-3">{{loanDetails?.loan_status? loanDetails?.loan_status:'Not Found'}}</span>
+        <div class="d-flex py-2 justify-content-end align-items-center flex-column flex-lg-row">
+            <label class="d-flex justify-content-end font-size-14 align-self-center text-muted mr-0 mr-lg-3 mb-3 mb-md-0  flex-column flex-lg-row"> Status:
+                <span class="text-dark mx-0 mx-lg-3">{{loanDetails?.loan_status? loanDetails?.loan_status:'Not Found'}}</span>
                 <span nz-icon *ngIf="loanDetails?.loan_status == 'Approved'" nzType="check-circle" class="align-self-center text-success" nzTheme="outline"></span>
                 <span nz-icon *ngIf="loanDetails?.loan_status == 'Rejected'"  nzType="close-circle" class="align-self-center text-danger" nzTheme="outline"></span>
                 <span nz-icon *ngIf="loanDetails?.loan_status == 'Pending'" nzType="exclamation-circle"  class="align-self-center text-warning" nzTheme="outline"></span>
             </label>
-                <button [nzTrigger]="'click'" class="text-muted" [nzClickHide]="false" nz-button nz-dropdown
+             <button [nzTrigger]="'click'" class="text-muted" [nzClickHide]="false" nz-button nz-dropdown
                     [nzDropdownMenu]="editMenu">
                     Select Actions
                     <span nz-icon nzType="down"></span>
-                </button>
-            
-                <nz-dropdown-menu #editMenu="nzDropdownMenu">
-                    <ul nz-menu>
-                        <li nz-menu-item routerLink="/lms/loans/edit-loan"
-                        [queryParams]="{id: details?.id}">Edit</li>
-                        <li nz-menu-item>Upload Agreement</li>
-                        <li nz-menu-item routerLink="/lms/loans/loan-approval"
-                        [queryParams]="{id : details?.id}"
-                        >View Agreement</li>
-                        <li nz-menu-item (click)="isModalOpen=true">Change Status</li>
-                    </ul>
-                </nz-dropdown-menu>
+            </button>
         </div>
+        <nz-dropdown-menu #editMenu="nzDropdownMenu">
+            <ul nz-menu>
+                <li nz-menu-item routerLink="/lms/loans/edit-loan"
+                [queryParams]="{id: details?.id}">Edit</li>
+                <li nz-menu-item>Upload Agreement</li>
+                <li nz-menu-item routerLink="/lms/loans/loan-approval"
+                [queryParams]="{id : details?.id}"
+                >View Agreement</li>
+                <li nz-menu-item (click)="isModalOpen=true">Change Status</li>
+            </ul>
+        </nz-dropdown-menu>
 
     </ng-template> 
 </nz-card>

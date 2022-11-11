@@ -42,6 +42,7 @@ export class PermissionComponent implements OnInit {
 
   roleMappings:any[];
   checkBoxGroup: any = {};
+  moduleCheckbox:any={};
   getRoleMapping() {
     this.api_call_loader['card'] = true;
     this.http.getRoleMapping(this.roleName).subscribe((res: any) => {
@@ -49,13 +50,22 @@ export class PermissionComponent implements OnInit {
         this.roleMappings = res?.data?.role_controler_mapping;
         this.api_call_loader['card'] = false;
         this.roleMappings.forEach(controller => {
-          controller?.controller_function.forEach(elem => { this.checkBoxGroup[elem.slug_id] = elem.flag });
+          let isAllChecked:boolean=false;
+          controller?.controller_function.forEach(elem => { 
+            this.checkBoxGroup[elem.slug_id] = elem.flag;
+            isAllChecked=elem.flag; 
+          });
+          this.moduleCheckbox[controller?.module]=isAllChecked;
         });
       } else {
         this.message.error(res?.message)
         this.api_call_loader['card'] = false;
       }
     })
+  }
+
+  onModuleCheckbox(module:any){
+    module?.controller_function.forEach(elem=> this.checkBoxGroup[elem.slug_id]=this.moduleCheckbox[module?.module]);
   }
 
   isOkLoading: boolean;
