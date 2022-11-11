@@ -66,18 +66,20 @@ constructor(private formBuilder: FormBuilder,private http: HttpService, private 
     // this.total_count=this.tableData.length;
     this.api_loader["listLoader"]=true;
     let data = new FormData();
+    let paramData={};
     if(this.globalBranchData){
       data.append('branch',this.globalBranchData);
     }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
-      data.append('page', this.page)
-      data.append('limit', this.globalPageSize)
+      paramData['page'] = this.page
+      paramData['limit'] = this.globalPageSize
     }
     else {
-      data.append('page', this.page)
-      data.append('limit', this.globalPageSize)
+     
+      paramData['page'] = this.page
+      paramData['limit'] = this.globalPageSize
     }
     if (this.dateFilterValues?.length > 0) {
       data.append('start_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
@@ -85,7 +87,8 @@ constructor(private formBuilder: FormBuilder,private http: HttpService, private 
     }
     if (this.searchValue) {
       this.page = 1;
-      data.append('page', this.page)
+      // data.append('page', this.page)
+      paramData['page'] = this.page
       data.append('search_param', this.searchValue)
     }
     if(this.status){
@@ -94,7 +97,7 @@ constructor(private formBuilder: FormBuilder,private http: HttpService, private 
     if(this.distributorFilter){
       data.append('distributor_firm',this.distributorFilter);
     }
-    this.http.getCashRemittanceList(data).subscribe((res:any)=>{
+    this.http.getCashRemittanceList(data,paramData).subscribe((res:any)=>{
       if(res?.success){
         this.tableData = res?.data;
         this.total_count = res?.total_count

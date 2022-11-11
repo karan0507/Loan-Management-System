@@ -10,21 +10,33 @@
 </nz-page-header>
 <section *ngFor="let data of authTableData; index as i">
 <nz-card class="bg-light-gray mb-0" [nzLoading]="api_loader['listLoader']">
-    <div class="d-flex justify-content-between">
-        <h6 class="my-2">{{data.rule_text}}</h6>
+    <div class="d-flex flex-nowrap justify-content-between">
+        <div class="d-flex flex-wrap justify-content-between w-100">
+            <h6 class="my-2">{{data.rule_text}}</h6>
+
+            <div class="justify-content-end d-flex">
+                 <h6 class="my-2" *ngIf="i==0 ">₹ {{data.value}}</h6>
+               
+               <h6 class="my-2" *ngIf="i==1"> {{(Math.floor(data.value))}}</h6>
+               <h6 class="my-2" *ngIf="i==2">{{data.value}}%</h6>
+            </div>
+        </div>
+        
         <div class="d-flex">
-            <h6 class="my-2" *ngIf="i==0 ">₹ {{data.value}}</h6>
-            <h6 class="my-2" *ngIf="i==1"> {{(Math.floor(data.value))}}</h6>
-            <h6 class="my-2" *ngIf="i==2">{{data.value}}%</h6>
-            
             <a class="text-dark font-size-20 ms-4" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
                 [nzPlacement]="'bottomRight'" [nzDropdownMenu]="editDropDown1">
                 <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
             </a>
             <nz-dropdown-menu #editDropDown1="nzDropdownMenu">
                 <ul nz-menu>
-                    <li *ngxPermissionsOnly="'edit_loan_customer'" nz-menu-item (click)="openModal(i,data?.pk,data?.value)">
-                        <span class="m-l-5">Edit</span>
+                    <li >
+                        <ng-container *ngIf="i==0">
+                            <div *ngxPermissionsOnly="'edit_auth_policy'" nz-menu-item (click)="openModal(i,data?.pk,data?.value)"> <span class="m-l-5">Edit</span> </div>
+                        </ng-container>
+                        <ng-container *ngIf="i==1"> <div *ngxPermissionsOnly="'edit_loan_customer'" nz-menu-item (click)="openModal(i,data?.pk,data?.value)"> <span class="m-l-5">Edit</span> </div></ng-container>
+                        <ng-container *ngIf="i==2"> <div *ngxPermissionsOnly="'edit_max_eligible_loan'" nz-menu-item (click)="openModal(i,data?.pk,data?.value)"> <span class="m-l-5">Edit</span> </div></ng-container>
+                    
+                        
                     </li>
                 </ul>
             </nz-dropdown-menu>
