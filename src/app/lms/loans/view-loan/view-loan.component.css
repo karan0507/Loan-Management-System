@@ -155,3 +155,6 @@ p .rupee {
     inline-size: 200px;
     overflow-wrap: break-word;
 }
+.col-1{
+    max-width: 5% !important;
+}
