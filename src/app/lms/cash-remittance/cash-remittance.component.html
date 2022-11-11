@@ -149,7 +149,7 @@
     (nzOnCancel)="handleCancel()">
     <ng-template #modalTitleLoan>No of loans- {{loanData.length}}</ng-template>
     <ng-template #modalContentLoan>
-        <nz-table [nzShowRowSelection]="false" [nzData]="loanData" [nzFrontPagination]="true">
+        <nz-table #smallTable [nzShowRowSelection]="false" [nzData]="loanData" [nzFrontPagination]="true"  [nzShowPagination]="false">
             <thead>
                 <tr>
                     <th>Loan Id</th>
