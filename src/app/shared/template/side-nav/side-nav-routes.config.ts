@@ -148,7 +148,7 @@ export const ROUTES: SideNavInterface[] = [
             },
             {
                 path: 'lms/lms-calculation',
-                permission: 'view_lms_calculations',
+                permission: 'view_lms_calculation',
                 title: 'LMS Calculation',
                 iconType: '',
                 icon: '',
