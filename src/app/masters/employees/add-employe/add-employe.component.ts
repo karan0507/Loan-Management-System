@@ -43,6 +43,7 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
     this.addEmployeeForm = this.fb.group({
       firstName: ['', [Validators.required]],
       lastName: ['', [Validators.required]],
+      employeeCode: ['', [Validators.required]],
       associatedTeam: ['', [Validators.required]],
       designation: ['', [Validators.required]],
       role: ['', [Validators.required]],
@@ -65,7 +66,7 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
     let formData = new FormData();
     formData.append('first_name', this.addEmployeeForm.get('firstName').value);
     formData.append('last_name', this.addEmployeeForm.get('lastName').value);
-    // formData.append('employee_code', this.addEmployeeForm.get('employeeCode').value);
+    formData.append('employee_code', this.addEmployeeForm.get('employeeCode').value);
     formData.append('email', this.addEmployeeForm.get('email').value);
     formData.append('mobile', this.addEmployeeForm.get('mobileNum').value);
     formData.append('associated_team', this.addEmployeeForm.get('associatedTeam').value);

@@ -1,9 +1,9 @@
 <section>
     <nz-card>
         <div class="row mb-3">
-            <div class="col-xl-4  mb-xl-0 mb-2 d-flex">
+            <div class="col-xl-4  mb-xl-0 col-12 mb-2 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                    <input type="text" nz-input placeholder="Search text" [(ngModel)]="searchValue"
+                    <input type="text" nz-input placeholder="Search Text" [(ngModel)]="searchValue"
                         (keyup.enter)="getCashRemittanceList()" />
                 </nz-input-group>
                 <ng-template #suffixIconButton>
@@ -17,11 +17,11 @@
             </div>
             <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
                 <nz-range-picker [(ngModel)]="dateFilterValues" [nzRanges]="customRanges"
-                    (ngModelChange)="getCashRemittanceList()" [nzDisabledDate]="disabledDate" class="mb-xl-0 mb-2 me-2"
+                    (ngModelChange)="getCashRemittanceList()" [nzDisabledDate]="disabledDate" class=" mb-2 me-2"
                     style="min-width: 10rem;"></nz-range-picker>
 
-                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 20rem;" 
-                    nzPlaceHolder="Filter by Distributor List" [(ngModel)]="distributorFilter"  
+                <nz-select class=" mb-2 me-2" style="min-width: 10rem;" 
+                    nzPlaceHolder="Filter By Distributor" [(ngModel)]="distributorFilter"  
                     (nzFocus)=" global.getDataForKeyEvent('distributor', null)"
                     (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)"
                     (ngModelChange)="getCashRemittanceList()" nzAllowClear nzShowSearch>
@@ -35,7 +35,7 @@
                      
                 </nz-select>
 
-                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width : 20rem" nzPlaceHolder="Filter By status"
+                <nz-select class="mb-2 me-2" style="min-width : 10rem" nzPlaceHolder="Filter By Status"
                     [(ngModel)]="status" (nzFocus)="global.getStatus('for_lms')"
                     (ngModelChange)="getCashRemittanceList()" nzAllowClear nzShowSearch>
                     <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
@@ -66,7 +66,7 @@
                         <th>Transaction ID</th>
                         <th>No. of Loans</th>
                         <th>Status</th>
-                        <th *ngxPermissionsOnly="'view_remarks'">Remarks</th>
+                        <th nzWidth="5rem" *ngxPermissionsOnly="'view_remarks'">Remarks</th>
                         <th nzWidth="5rem" nzRight>Action</th>
                     </tr>
                 </thead>
@@ -83,7 +83,7 @@
                         <td><a style="color: #5e8bf6" (click)="openLoansModal(data?.cash_loans)">{{data?.cash_loans?.length ? data?.cash_loans?.length : '-'}}</a></td>
                         <td>{{data?.stakeholder_status?.name ?
                                 data?.stakeholder_status?.name : '-'}}</td>
-                        <td *ngxPermissionsOnly="'view_remarks'"><a style="color: #5e8bf6"
+                        <td nzWidth="5rem" *ngxPermissionsOnly="'view_remarks'"><a style="color: #5e8bf6"
                                 (click)="openRemarksModel(data?.remarks)">{{data?.remarks ?
                                 data?.remarks : '-'}}</a></td>
 
@@ -149,7 +149,7 @@
     (nzOnCancel)="handleCancel()">
     <ng-template #modalTitleLoan>No of loans- {{loanData.length}}</ng-template>
     <ng-template #modalContentLoan>
-        <nz-table [nzShowRowSelection]="false" [nzData]="loanData">
+        <nz-table #smallTable [nzShowRowSelection]="false" [nzData]="loanData" [nzFrontPagination]="true"  [nzShowPagination]="false">
             <thead>
                 <tr>
                     <th>Loan Id</th>
