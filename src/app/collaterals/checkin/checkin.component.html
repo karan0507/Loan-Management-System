@@ -135,9 +135,9 @@
                         <td *ngxPermissionsOnly="'collateralI_checkin_checkbox'">
                             <label nz-checkbox [(ngModel)]="item?.collateral_placement?.is_active ? item?.collateral_placement?.is_active : isChecked"></label>
                         </td>
-                        <td nzRight *ngIf="!item?.collateral_placement"><button nz-button nzType="link" (click)="verifyLoanCollatralVault(item?.id,vaultValue, isChecked, 'add',data.id)">
+                        <td nzRight *ngIf="!item?.collateral_placement"><button nz-button nzType="link" (click)="verifyLoanCollatralVault(item?.collateral_placement?.id,vaultValue, isChecked, 'add',data.id)">
                             Add</button></td>
-                            <td nzRight *ngIf="item?.collateral_placement" ><button *ngxPermissionsOnly="'collateralI_checkin_update'"  nz-button nzType="link" (click)="verifyLoanCollatralVault(item?.id, item?.collateral_placement?.vault?.id,item.collateral_placement.is_active,'edit',data.id)">
+                            <td nzRight *ngIf="item?.collateral_placement" ><button *ngxPermissionsOnly="'collateralI_checkin_update'"  nz-button nzType="link" (click)="verifyLoanCollatralVault(item?.collateral_placement?.id, item?.collateral_placement?.vault?.id,item.collateral_placement.is_active,'edit',data.id)">
                                 Update</button></td>   
                     </tr>
                 </ng-container>

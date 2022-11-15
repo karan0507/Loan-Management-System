@@ -74,13 +74,12 @@
                                     </div>
                                     <h5 class="font-weight-semibold font-size-24 my-3">
                                         <img *ngIf="i !== 5" [src]="item?.src" alt="">
-                                        <span *ngIf="i == 3 || i == 5">₹</span>
+                                        <span *ngIf="i == 3 || i == 4 || i== 5">₹</span>
                                         {{item?.value}}
                                     </h5>
                                     <div class="w-100" *ngIf="i == 5">
                                         <div class="d-block">
-                                            <nz-progress nzStrokeLinecap="square"
-                                                [nzPercent]="subCardDatas[7].value">
+                                            <nz-progress nzStrokeLinecap="square" [nzPercent]="subCardDatas[7].value">
                                             </nz-progress>
                                             <label for="">Total Payout ₹ {{subCardDatas[7].value}} </label>
                                         </div>
@@ -103,11 +102,11 @@
                             <nz-divider></nz-divider>
                             <div class="d-flex flex-column justify-content-center mx-auto">
                                 <nz-progress nzStrokeLinecap="square"
-                                    [nzPercent]="(((subCardDatas[1].value/(parentMetricDetails?.loan_amount + parentMetricDetails?.interest_amount))*100) | number:'1.1-2') ">
+                                    [nzPercent]="((((parentMetricDetails?.loan_amount + parentMetricDetails?.interest_amount)/subCardDatas[1].value)*100) | number:'1.1-2') ">
                                 </nz-progress>
-                                <h6>{{ subCardDatas[1].value ? ((subCardDatas[1].value/(parentMetricDetails?.loan_amount
-                                    + parentMetricDetails?.interest_amount))*100 |
-                                    number:'1.1-2') : 0}} %
+                                <h6>{{ subCardDatas[1].value ? ((((parentMetricDetails?.loan_amount +
+                                    parentMetricDetails?.interest_amount)/subCardDatas[1].value)*100) | number:'1.1-2')
+                                    : 0}} %
                                 </h6>
                                 <label class="font-size-14 text-center">Total Principal Amount Paid</label>
                                 <h3 class="text-center">₹{{subCardDatas[1].value ? (subCardDatas[1].value |
@@ -148,7 +147,8 @@
                     <div class="col-xl-6 col-12">
                         <nz-card class="bg-light-gray" [nzLoading]="cardLoader['dashboard']">
                             <h5 class="font-weight-bold mb-3">Recent Transactions</h5>
-                            <nz-table #basicTable [nzData]="recenTransactionData" [nzShowPagination]="'false'">
+                            <nz-table #basicTable [nzData]="recenTransactionData" [nzShowPagination]="'false'"
+                                [nzScroll]="{ x: '1500px', y: '30vh' }">
                                 <thead>
                                     <tr>
                                         <th>Date & Time</th>
@@ -472,7 +472,7 @@
                     </div>
                 </nz-card>
 
-                <!-- <nz-page-header class="w-100 header_bg_dark" [nzTitle]="appStatus">
+                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="appStatus">
                     <ng-template #appStatus>
                         <div class="d-flex px-3">
                             <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
@@ -483,27 +483,31 @@
                     </ng-template>
                 </nz-page-header>
                 <nz-card class="card-bg-light">
-                    <nz-table #basicTable [nzFrontPagination]="false" [nzData]="applicationStatusList">
+                    <nz-table #basicTable nzFrontPagination="false" nzShowSizeChanger="false"
+                        [nzData]="applicationStatusList" nzTotal="applicationStatusList?.length">
                         <thead class="text-white">
                             <tr>
-                                <th>Register</th>
-                                <th>Firm Details</th>
-                                <th>Firm KYC </th>
-                                <th>Bank Verification</th>
-                                <th>User Authorization</th>
+                                <th *ngFor="let data of applicationStatusList; index as i">{{data?.name | titlecase}}
+                                </th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><i nz-icon nzType="check-circle" class="text-success" nzTheme="fill"></i></td>
-                                <td><i nz-icon nzType="check-circle" class="text-success" nzTheme="fill"></i></td>
+                                <td *ngFor="let data of applicationStatusList; index as i">
+                                    <i *ngIf="data?.value else danger" nz-icon nzType="check-circle"
+                                        class="text-success" nzTheme="fill"></i>
+                                    <ng-template #danger><i nz-icon nzType="close-circle" class="text-danger"
+                                            nzTheme="fill"></i></ng-template>
+
+                                </td>
+                                <!-- <td><i nz-icon nzType="check-circle" class="text-success" nzTheme="fill"></i></td>
                                 <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td>
                                 <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td>
-                                <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td>
+                                <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td> -->
                             </tr>
                         </tbody>
                     </nz-table>
-                </nz-card> -->
+                </nz-card>
             </section>
 
             <!-- Authorized Users -->
@@ -539,9 +543,12 @@
                                     <th>Mobile</th>
                                     <th>Email</th>
                                     <th>Regd. On </th>
+                                    <th>SMS Updates</th>
+                                    <th>Whatsapp Updates</th>
+                                    <th>Designation</th>
                                     <th>Authorization Status</th>
                                     <!-- <th>Status</th> -->
-                                    <th>Action</th>
+                                    <th nzRight>Action</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -559,9 +566,24 @@
                                     <td>{{data?.distributor_user?.email ? data?.distributor_user?.email : '-'}}</td>
                                     <td>{{ data?.distributor_user?.created_at ? (data?.distributor_user?.created_at |
                                         date:'medium') : '-'}}</td>
+                                    <td>
+                                        <i *ngIf="data?.distributor_user?.sms_updates else nosmsUpdate" nz-icon
+                                            nzType="check-circle" class="text-success" nzTheme="fill"></i>
+                                        <ng-template #nosmsUpdate><i nz-icon nzType="close-circle" class="text-danger"
+                                                nzTheme="fill"></i></ng-template>
+
+                                    </td>
+                                    <td>
+                                        <i *ngIf="data?.distributor_user?.whatsapp_updates else nowhatsappUpdate"
+                                            nz-icon nzType="check-circle" class="text-success" nzTheme="fill"></i>
+                                        <ng-template #nowhatsappUpdate><i nz-icon nzType="close-circle"
+                                                class="text-danger" nzTheme="fill"></i></ng-template>
+                                    </td>
+                                    <td>{{data?.distributor_user?.designation ? data?.distributor_user?.designation :
+                                        '-'}}</td>
                                     <td>{{ data?.stakeholder_status ? data?.stakeholder_status : '-'}}</td>
                                     <!-- <td>{{ data?.distributor_user?.status ? data?.distributor_user?.status : '-'}}</td> -->
-                                    <td>
+                                    <td nzRight>
                                         <div>
                                             <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
                                                 [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
@@ -611,7 +633,7 @@
                 </nz-page-header>
                 <nz-card class="card-bg-light">
                     <div class="row">
-                        <div class="col-md-4 mb-3 d-flex">
+                        <div class="col-md-4 mb-2 d-flex">
                             <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                                 <input type="text" nz-input [(ngModel)]="custSearchValue"
                                     (keyup.enter)="getDistributorCustomerList()" placeholder="Search text" />
@@ -626,8 +648,8 @@
                                 <i nz-icon nzType="undo"></i>
                             </button>
                         </div>
-                        <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
-                            <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="custDateValue"
+                        <div class="col-md-8 mb-2  d-flex justify-content-md-end flex-wrap">
+                            <nz-range-picker style="min-width: 10rem;" class="mr-2 mb-2" [(ngModel)]="custDateValue"
                                 (ngModelChange)="getDistributorCustomerList()">
                             </nz-range-picker>
                             <nz-select name="value" class="mb-2" [(ngModel)]="custFilterValue" style="min-width: 10rem;"
@@ -714,7 +736,7 @@
                 </nz-page-header>
                 <nz-card class="card-bg-light">
                     <div class="row">
-                        <div class="col-md-4 mb-3 d-flex">
+                        <div class="col-md-4 mb-2 d-flex">
                             <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                                 <input type="text" nz-input [(ngModel)]="loanSearchValue"
                                     (keyup.enter)="getDistributorLoansList()" placeholder="Search text" />
@@ -729,8 +751,8 @@
                                 <i nz-icon nzType="undo"></i>
                             </button>
                         </div>
-                        <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
-                            <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="loanDateValue"
+                        <div class="col-md-8 mb-2  d-flex justify-content-md-end flex-wrap">
+                            <nz-range-picker style="min-width: 10rem;" class="mr-2 mb-2" [(ngModel)]="loanDateValue"
                                 (ngModelChange)="getDistributorLoansList()">
                             </nz-range-picker>
                             <nz-select name="value" class="mb-2" [(ngModel)]="loanFilterValue" style="min-width: 10rem;"
@@ -824,7 +846,7 @@
                 </nz-page-header>
                 <nz-card class="card-bg-light">
                     <div class="row">
-                        <div class="col-md-4 mb-3 d-flex">
+                        <div class="col-md-4 mb-2 d-flex">
                             <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                                 <input type="text" nz-input (keyup.enter)="getDistributorCollateralsList()"
                                     [(ngModel)]="collateralSearchValue" placeholder="Search text" />
@@ -839,11 +861,11 @@
                                 <i nz-icon nzType="undo"></i>
                             </button>
                         </div>
-                        <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
-                            <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="collateralDateValue"
+                        <div class="col-md-8 mb-2  d-flex justify-content-md-end flex-wrap">
+                            <nz-range-picker style="min-width: 10rem;" class="mr-2 mb-2" [(ngModel)]="collateralDateValue"
                                 (ngModelChange)="getDistributorCollateralsList()">
                             </nz-range-picker>
-                            <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzPlaceHolder="Filter By Status"
+                            <nz-select class="mb-2" style="min-width: 10rem;" nzPlaceHolder="Filter By Status"
                                 [(ngModel)]="collateralFilterValue" (ngModelChange)="getDistributorCollateralsList()"
                                 (nzFocus)="global.getStatus('for_collateral')" nzAllowClear nzShowSearch>
                                 <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
@@ -923,7 +945,7 @@
                 </nz-page-header>
                 <nz-card class="card-bg-light">
                     <div class="row">
-                        <div class="col-md-4 mb-3 d-flex">
+                        <div class="col-md-4 mb-2 d-flex">
                             <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                                 <input type="text" nz-input [(ngModel)]="barcodeSearchValue"
                                     (keyup.enter)="getDistributorBarcodesList()" placeholder="Search text" />
@@ -938,11 +960,11 @@
                                 <i nz-icon nzType="undo"></i>
                             </button>
                         </div>
-                        <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
-                            <nz-range-picker style="min-width: 10rem;" class="mx-3" [(ngModel)]="barcodeDateValue"
+                        <div class="col-md-8 mb-2  d-flex justify-content-md-end flex-wrap">
+                            <nz-range-picker style="min-width: 10rem;" class="mr-2 mb-2" [(ngModel)]="barcodeDateValue"
                                 (ngModelChange)="getDistributorBarcodesList()">
                             </nz-range-picker>
-                            <nz-select class="mb-xl-0 mb-2" style="min-width: 20rem;" nzAllowClear nzShowSearch
+                            <nz-select class="mb-2" style="min-width: 20rem;" nzAllowClear nzShowSearch
                                 nzPlaceHolder="Filter By Status" [(ngModel)]="barcodeFilterValue"
                                 (ngModelChange)="getDistributorBarcodesList()"
                                 (nzFocus)="global.getStatus('for_barcode')">
@@ -1199,8 +1221,8 @@
         <button *ngIf="isUpdateStatus" nz-button nzType="primary" class=" text-white border-0"
             [nzLoading]="cardLoader['btnLoader']" (click)="updateDistributorStatus()">Update</button>
 
-        <button nz-button *ngIf="isAgreementUpload" [disabled]="!_currentFileName" nzType="primary" class=" text-white border-0"
-            (click)="uploadAgreement()">Save</button>
+        <button nz-button *ngIf="isAgreementUpload" [disabled]="!_currentFileName" nzType="primary"
+            class=" text-white border-0" (click)="uploadAgreement()">Save</button>
 
     </ng-template>
 </section>
