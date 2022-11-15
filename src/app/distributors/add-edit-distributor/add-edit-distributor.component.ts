@@ -61,28 +61,29 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     })
 
     this.distributorForm = this.fb.group({
-      firm_code: [null, { disabled: true }],
-      firm_name: [null],
-      firm_type: [null],
-      address_line_1: [null],
-      address_line_2: [null],
-      city: [null],
-      state: [null],
-      tan_number: [null],
-      pincode: [null, [Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
-      mobile: [null, [Validators.pattern('^[6-9][0-9]{9}$')]],
+      firm_code: ['', { disabled: true }],
+      firm_name: [''],
+      firm_type: [''],
+      address_line_1: [''],
+      address_line_2: [''],
+      city: [''],
+      state: [''],
+      tan_number: [''],
+      pincode: ['', [Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
+      mobile: ['', [Validators.pattern('^[6-9][0-9]{9}$')]],
       email: ['', [Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")],],
-      lat: [null],
-      long: [null],
-      license: [null],
-      // license_copy: [null],
-      branchId: [null],
-      lenders_assigned: [null],
+      lat: [''],
+      long: [''],
+      license: [''],
+      // license_copy: [''],
+      branchId: [''],
+      lenders_assigned: [''],
       bankacc_array: this.fb.array([]),
-      daily_credit_limit: [null],
-      max_appr_limit: [null],
-      no_disbursement: [null],
-      overall_credit: [null],
+      daily_credit_limit: [''],
+      max_appr_limit: [''],
+      no_disbursement: [''],
+      overall_credit: [''],
+      distributorpercent:['']
       // switch: [false]
     })
   }
@@ -126,11 +127,11 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
       }
     } else {
       return this.fb.group({
-        account_holder_name: [null],
-        bank_name: [null],
-        account_number: [null],
-        ifsc_code: [null],
-        branch: [null],
+        account_holder_name: [''],
+        bank_name: [''],
+        account_number: [''],
+        ifsc_code: [''],
+        branch: [''],
       });
     }
   }
@@ -152,9 +153,9 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     data.append('city', this.distributorForm.get('city').value);
     data.append('state', this.distributorForm.get('state').value);
     data.append('pincode', this.distributorForm.get('pincode').value);
-    data.append('mobile', this.distributorForm.get('mobile').value);
-    data.append('email', this.distributorForm.get('email').value);
-    data.append('tan_number', this.distributorForm.get('tan_number').value);
+    data.append('mobile', this.distributorForm.get('mobile').value ? this.distributorForm.get('mobile').value: '');
+    data.append('email', this.distributorForm.get('email').value ?  this.distributorForm.get('email').value : '');
+    data.append('tan_number', this.distributorForm.get('tan_number').value ? this.distributorForm.get('tan_number').value: '');
     data.append('latitude', this.distributorForm.get('lat').value);
     data.append('longitude', this.distributorForm.get('long').value);
     data.append('firm_license_number', this.distributorForm.get('license').value);
@@ -164,10 +165,10 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
 
     data.append('add_bank_account', JSON.stringify(this.distributorForm.get('bankacc_array').value))
 
-    data.append('daily_credit_limit', this.distributorForm.get('daily_credit_limit').value);
-    data.append('overall_credit_limit', this.distributorForm.get('overall_credit').value);
-    data.append('number_of_disbursements_per_day', this.distributorForm.get('no_disbursement').value);
-    data.append('maximum_loan_amount_per_customer', this.distributorForm.get('max_appr_limit').value);
+    data.append('daily_credit_limit', this.distributorForm.get('daily_credit_limit').value ? this.distributorForm.get('daily_credit_limit').value : '');
+    data.append('overall_credit_limit', this.distributorForm.get('overall_credit').value ? this.distributorForm.get('overall_credit').value : '');
+    data.append('number_of_disbursements_per_day', this.distributorForm.get('no_disbursement').value ? this.distributorForm.get('no_disbursement').value : '');
+    data.append('maximum_loan_amount_per_customer', this.distributorForm.get('max_appr_limit').value ?  this.distributorForm.get('max_appr_limit').value : '');
     // data.append('is_active', this.distributorForm.get('switch').value ? 'Active' : 'Inactive')
 
     this.http.addEditDistributor(data).subscribe((res: any) => {
@@ -207,6 +208,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     this.getFirmType();
     this.getStates();
     this.getBranches()
+    this.getLenderList()
     this.http.getDistributorsDetails(this.currentDistributorID).subscribe((res: any) => {
       if (res?.success) {
         this.distributorForm.markAllAsTouched()
@@ -215,21 +217,24 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
         this.distributorForm.get('firm_code').patchValue(this.currentDistributorDetials.firm_code ? this.currentDistributorDetials.firm_code : '')
         this.distributorForm.get('firm_name').patchValue(this.currentDistributorDetials.firm_name ? this.currentDistributorDetials.firm_name : '')
         this.distributorForm.get('firm_type').patchValue(this.currentDistributorDetials?.firm_type ? this.currentDistributorDetials?.firm_type : '')
-        this.distributorForm.get('address_line_1').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.address_line_1 : null)
-        this.distributorForm.get('address_line_2').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.address_line_2 : null)
-        this.distributorForm.get('city').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.city : null)
-        this.distributorForm.get('state').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.state : null)
+        this.distributorForm.get('address_line_1').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.address_line_1 : '')
+        this.distributorForm.get('address_line_2').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.address_line_2 : '')
+        this.distributorForm.get('city').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.city : '')
+        this.distributorForm.get('state').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.state : '')
 
-        this.distributorForm.get('license').patchValue(this.currentDistributorDetials?.firm_license_number ? this.currentDistributorDetials?.firm_license_number : null)
-        this.distributorForm.get('lat').patchValue(this.currentDistributorDetials?.latitude ? this.currentDistributorDetials?.latitude : null)
-        this.distributorForm.get('long').patchValue(this.currentDistributorDetials?.longitude ? this.currentDistributorDetials?.longitude : null)
-        // this.distributorForm.get('license_copy').patchValue(this.currentDistributorDetials?.firm_license_copy ? this.currentDistributorDetials?.firm_license_copy : null)
-        this.distributorForm.get('branchId').patchValue(this.currentDistributorDetials?.branch_assigned?.branch_name ? this.currentDistributorDetials?.branch_assigned?.branch_name : null)
-
-        this.distributorForm.get('pincode').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.pincode : null)
-        this.distributorForm.get('mobile').patchValue(this.currentDistributorDetials?.firm_contact_details?.mobile ? this.currentDistributorDetials?.firm_contact_details?.mobile : null)
-        this.distributorForm.get('email').patchValue(this.currentDistributorDetials?.firm_contact_details?.email ? this.currentDistributorDetials?.firm_contact_details?.email : null)
-        this.distributorForm.get('tan_number').patchValue(this.currentDistributorDetials?.tan_number ? this.currentDistributorDetials?.tan_number : null)
+        this.distributorForm.get('license').patchValue(this.currentDistributorDetials?.firm_license_number ? this.currentDistributorDetials?.firm_license_number : '')
+        this.distributorForm.get('lat').patchValue(this.currentDistributorDetials?.latitude ? this.currentDistributorDetials?.latitude : '')
+        this.distributorForm.get('long').patchValue(this.currentDistributorDetials?.longitude ? this.currentDistributorDetials?.longitude : '')
+        // this.distributorForm.get('license_copy').patchValue(this.currentDistributorDetials?.firm_license_copy ? this.currentDistributorDetials?.firm_license_copy : '')
+        this.distributorForm.get('branchId').patchValue(this.currentDistributorDetials?.branch_assigned?.branch_name ? this.currentDistributorDetials?.branch_assigned?.branch_name : '')
+        this.distributorForm.get('lenders_assigned').patchValue(this.currentDistributorDetials?.lender_details ? this.currentDistributorDetials?.lender_details[0]?.lender_assigned?.lenders_assigned_id : '')
+        
+        
+        
+        this.distributorForm.get('pincode').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.pincode : '')
+        this.distributorForm.get('mobile').patchValue(this.currentDistributorDetials?.firm_contact_details?.mobile ? this.currentDistributorDetials?.firm_contact_details?.mobile : '')
+        this.distributorForm.get('email').patchValue(this.currentDistributorDetials?.firm_contact_details?.email ? this.currentDistributorDetials?.firm_contact_details?.email : '')
+        this.distributorForm.get('tan_number').patchValue(this.currentDistributorDetials?.tan_number ? this.currentDistributorDetials?.tan_number : '')
 
         if (this.currentDistributorDetials?.bank_details) {
           this.currentDistributorDetials?.bank_details.forEach(element => {
@@ -239,10 +244,10 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
           this.addNewBankDetails()
         }
         // Other Details 
-        this.distributorForm.get('daily_credit_limit').patchValue(this.currentDistributorDetials?.credit_limits?.daily_credit_limit ? this.currentDistributorDetials?.credit_limits?.daily_credit_limit : null)
-        this.distributorForm.get('max_appr_limit').patchValue(this.currentDistributorDetials?.credit_limits ? this.currentDistributorDetials?.credit_limits?.maximum_loan_amount_per_customer : null)
-        this.distributorForm.get('no_disbursement').patchValue(this.currentDistributorDetials?.credit_limits ? this.currentDistributorDetials?.credit_limits?.number_of_disbursements_per_day : null)
-        this.distributorForm.get('overall_credit').patchValue(this.currentDistributorDetials?.credit_limits ? this.currentDistributorDetials?.credit_limits?.overall_credit_limit : null)
+        this.distributorForm.get('daily_credit_limit').patchValue(this.currentDistributorDetials?.credit_limits?.daily_credit_limit ? this.currentDistributorDetials?.credit_limits?.daily_credit_limit : '')
+        this.distributorForm.get('max_appr_limit').patchValue(this.currentDistributorDetials?.credit_limits ? this.currentDistributorDetials?.credit_limits?.maximum_loan_amount_per_customer : '')
+        this.distributorForm.get('no_disbursement').patchValue(this.currentDistributorDetials?.credit_limits ? this.currentDistributorDetials?.credit_limits?.number_of_disbursements_per_day : '')
+        this.distributorForm.get('overall_credit').patchValue(this.currentDistributorDetials?.credit_limits ? this.currentDistributorDetials?.credit_limits?.overall_credit_limit : '')
 
         this.cardLoader = false
       } else {

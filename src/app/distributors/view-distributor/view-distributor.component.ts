@@ -131,7 +131,7 @@ export class ViewDistributorComponent implements OnInit {
     ]
 
     // App Status:
-    applicationStatusList: any = [{}]
+    applicationStatusList: any = []
     // Customer Data Vars
     custSearchValue: any
     custDateValue: any
@@ -239,10 +239,8 @@ export class ViewDistributorComponent implements OnInit {
             } else {
                 this.selectedIndex = 0
             }
-
+            this.multipleApiCall()
         });
-        this.multipleApiCall()
-
     }
 
     beforeUploadName = (file: NzUploadFile): boolean => {
@@ -261,7 +259,7 @@ export class ViewDistributorComponent implements OnInit {
 
     uploadAgreement() {
         let data = new FormData()
-        data.append('distributor_firm',this._currDistributorId);
+        data.append('distributor_firm', this._currDistributorId);
         data.append('document_file', this._currentFileName)
         this.http.uploadDistributorAgreement(data).subscribe((res: any) => {
             if (res?.succeess) {
@@ -323,6 +321,9 @@ export class ViewDistributorComponent implements OnInit {
                 this.cardLoader['btnLoader'] = false;
                 this.message.error(res?.message)
             }
+        }, error => {
+            this.cardLoader['btnLoader'] = false;
+            this.handleCancel();
         })
     }
 
@@ -381,7 +382,13 @@ export class ViewDistributorComponent implements OnInit {
                 this.subCardDatas[4].value = res?.data?.total_verified_customers ? res?.data?.total_verified_customers : 0;
                 this.subCardDatas[5].value = res?.data?.total_customers ? res?.data?.total_customers : 0;
                 this.subCardDatas[6].value = res?.data?.total_payout_amount ? res?.data?.total_payout_amount : 0
-                this.subCardDatas[7].value = res?.data?.total_payout_percentage ? res?.data?.total_payout_percentage : 0
+                this.subCardDatas[7].value = res?.data?.total_payout_percentage ? res?.data?.total_payout_percentage : 0;
+                let array = [];
+                for (let [key, value] of Object.entries(res?.data?.application_status_steps)) {
+                    let temp = key.replace(/_/g, " ")
+                    array.push({ name: temp, value: value })
+                }
+                this.applicationStatusList = array;
                 this.cardLoader['dashboard'] = false
             } else {
                 this.cardLoader['dashboard'] = false
@@ -396,7 +403,8 @@ export class ViewDistributorComponent implements OnInit {
     getDistributorDashboardDetails() {
         this.http.getDistributorDashboardDetails(this._currDistributorId).subscribe((res: any) => {
             if (res?.success) {
-                this.distributorFirmDetails = res?.data
+                this.distributorFirmDetails = res?.data;
+
             }
         })
     }

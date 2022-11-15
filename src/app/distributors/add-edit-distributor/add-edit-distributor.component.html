@@ -162,7 +162,7 @@
 
                 <div class="col-md-6">
                     <nz-form-item>
-                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>TAN Number
+                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>PAN Number
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your tan number">
                             <nz-input-group>
@@ -494,6 +494,19 @@
                         </nz-form-control>
                     </nz-form-item>
                 </div>
+                <div class="col-md-6">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Distributor Percent
+                        </nz-form-label>
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check max approval limit">
+                            <nz-input-group nzAddOnAfter="%" >
+                                <input type="number"  nz-input formControlName="distributorpercent"
+                                    placeholder="Enter max approval limit" (change)="isDirty = true" />
+                            </nz-input-group>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                
             </div>
 
         </form>
