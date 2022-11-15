@@ -118,6 +118,7 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
         this.addEmployeeForm.get('lastName').setValue(data.last_name);
         this.addEmployeeForm.get('email').setValue(data.email);
         this.addEmployeeForm.get('mobileNum').setValue(data.mobile);
+        this.addEmployeeForm.get('employeeCode').setValue(data.employee_code);
         this.addEmployeeForm.get('associatedTeam').setValue(data.associated_team);
         this.addEmployeeForm.get('designation').setValue(data.designation?.id);
         this.addEmployeeForm.get('reportingManager').setValue(data.reporting_manager);
