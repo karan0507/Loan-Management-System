@@ -297,7 +297,7 @@ public getDistributorLenderList(data){
 
   }
   public downloadSampleFile() {
-    return ('/assets/imports/assigned_pincodes_list.xlsx/')
+    // return (`/assets/imports/assigned_pincodes_list.xlsx`, { responseType: 'blob' as 'json' })
   }
   public exportPincodes(id): Observable<any> {
     return this.http.get(this.url + 'internal-admin/export-pincode-file/' + id, { responseType: 'blob' })

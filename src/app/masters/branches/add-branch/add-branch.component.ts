@@ -1,3 +1,4 @@
+import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -18,7 +19,7 @@ export class AddBranchComponent implements OnInit, ComponentCanDeactivate {
   addBranchForm: FormGroup;
   isDirty =false;
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router,
-    private acRoute: ActivatedRoute,  public global: GlobalServicesService) {
+    private acRoute: ActivatedRoute,  public global: GlobalServicesService, private https:HttpClient) {
   }
   canDeactivate(): boolean{
     return !this.isDirty
@@ -139,8 +140,11 @@ export class AddBranchComponent implements OnInit, ComponentCanDeactivate {
 
   onDownloadSampleFile() {
     const downloadloader = this.message.loading('Downloading File..', { nzDuration: 0 }).messageId;
-    let data = this.http.downloadSampleFile()
-    saveAs(data,'assigned_pincodes_list.xlsx');
+    // 'src/assets/Imports/assigned_pincodes_list.xlsx'
+  //  let data <Blob,''>= (`src/assets/Imports/assigned_pincodes_list.xlsx`)
+    let data = this.https.get('../assets/Imports/assigned_pincodes_list.xlsx',{responseType: "blob"}).subscribe(result => {
+      saveAs(result, 'assigned_pincodes_list.xlsx');
+    })
     this.message.remove(downloadloader);
   }
 
