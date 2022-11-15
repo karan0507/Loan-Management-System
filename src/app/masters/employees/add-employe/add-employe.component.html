@@ -134,7 +134,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Email ID</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="emailErrorTpl">
-        <input nz-input formControlName="email" placeholder="xyz@gmail.com" type="email" (change)="isDirty = true" />
+        <input autocomplete="off" nz-input formControlName="email" placeholder="xyz@gmail.com" type="email" (change)="isDirty = true" />
         <ng-template #emailErrorTpl let-control>
           <ng-container *ngIf="control.hasError('email') || control.hasError('pattern')">The input is not valid E-mail!</ng-container>
           <ng-container *ngIf="control.hasError('required')">Please input your E-mail!</ng-container>
@@ -148,7 +148,7 @@
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Password</nz-form-label>
         <nz-form-control [nzSpan]="14"  nzErrorTip="Please input your password!">
           <nz-input-group [nzSuffix]="suffixTemplate">
-            <input [type]="passwordVisible ? 'text' : 'password'" nz-input formControlName="password" (ngModelChange)="validateConfirmPassword()" (change)="isDirty = false" placeholder="Enter your password"/>
+            <input autocomplete="off" [type]="passwordVisible ? 'text' : 'password'" nz-input formControlName="password" (ngModelChange)="validateConfirmPassword()" (change)="isDirty = false" placeholder="Enter your password"/>
           </nz-input-group> 
           <ng-template #suffixTemplate>
             <i nz-icon [nzType]="passwordVisible ? 'eye-invisible' : 'eye'" (click)="passwordVisible = !passwordVisible"></i>
