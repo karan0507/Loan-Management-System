@@ -29,7 +29,7 @@
                 </nz-option>
                     <nz-option *ngFor="let item of global.searchList index as i" [nzValue]="item?.id" [nzLabel]="item?.first_name"></nz-option>
                 </nz-select>
-                <nz-select class="mb-2 ml-md-0" style="min-width: 10rem;"  nzPlaceHolder="Filter By Distributor"
+                <nz-select class="mb-2 ml-md-0" style="min-width: 10rem;"  nzPlaceHolder="Filter By Jeweller Partner"
                 [(ngModel)]="distributorFilter" 
                 (nzFocus)="global.getDataForKeyEvent('distributor', null)" 
                 (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)"
@@ -52,7 +52,7 @@
                 <tr>
                     <th nzWidth="100px">Sr. no</th>
                     <th>Drop ID</th>
-                    <th># Distributor</th>
+                    <th># Jeweller Partner</th>
                     <th># Loans</th>
                     <th>Branch name</th>
                     <th>Scheduled Date/Time</th>

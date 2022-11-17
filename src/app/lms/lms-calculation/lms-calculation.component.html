@@ -48,7 +48,7 @@
                 <nz-select class="mr-2 mb-2" style="min-width: 20rem;"
                     (nzFocus)="global.getDataForKeyEvent('distributor', null)"
                     (nzOnSearch)=" global.getDataForKeyEvent('distributor',$event)"
-                    nzPlaceHolder="Filter By Distributor" [(ngModel)]="currDistributor" nzShowSearch nzAllowClear
+                    nzPlaceHolder="Filter By Jeweller Partner" [(ngModel)]="currDistributor" nzShowSearch nzAllowClear
                     (ngModelChange)="lmsCalculationList()">
                     <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>

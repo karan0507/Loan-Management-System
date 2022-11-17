@@ -30,7 +30,7 @@
                 </nz-range-picker>
                 
                 <nz-select class="mb-2 ml-md-2 mr-md-2" style="min-width: 10rem" nzAllowClear nzShowSearch
-                    nzPlaceHolder="Filter By Distributor"   [(ngModel)]="currDistributor" 
+                    nzPlaceHolder="Filter By Jeweller Partner"   [(ngModel)]="currDistributor" 
                     (nzFocus)="globalService?.getDataForKeyEvent('distributor',null)"
                     (nzOnSearch)="globalService?.getDataForKeyEvent('distributor',$event)" 
                      (ngModelChange)="getPickupData()">
@@ -83,7 +83,7 @@
                             </th> -->
                         <th nzWidth="100px">Sr. no</th>
                         <th>Pickup ID</th>
-                        <th>No. of Distributor</th>
+                        <th># Jeweller Partner</th>
                         <th>Loans</th>
                         <th>Branch name</th>
                         <th>Scheduled Date / Time</th>
@@ -208,7 +208,7 @@
         <section *ngIf="isDeletePickUp">
             <div class="d-flex flex-column justify-content-center">
                 <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-                <h3 class="text-center my-3">You are about to delete Distributor details
+                <h3 class="text-center my-3">You are about to delete Jeweller Partner details
                     with UID as DIS-00001</h3>
                 <p class="text-center">This action will delete the details permanently.
                     Are You Sure? </p>

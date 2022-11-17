@@ -83,7 +83,7 @@
     <div nz-row nzAlign="middle" class="d-flex justify-content-between align-items-center mb-2">
         <div><h5 >Loans Disbursed :</h5></div>
         <div>
-            <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Distributor"
+            <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Jeweller Partner"
             [(ngModel)]="distributorFilter" nzShowSearch
             (nzFocus)="global.getDataForKeyEvent('distributor',null)" 
             (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)"
@@ -112,7 +112,7 @@
                             (nzCheckedChange)="diburseList[0] ? onAllChecked($event) : false">
                         </th>
                         <th nzWidth="100px">#</th>
-                        <th>Distributor</th>
+                        <th>Jeweller Partner</th>
                         <th>Location</th>
                         <th>Loan ID</th>
                         <th>Customer Name</th>

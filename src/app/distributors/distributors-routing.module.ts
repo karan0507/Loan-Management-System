@@ -12,14 +12,14 @@ const routes: Routes = [
     path: '',
     component: DistributorsComponent,
     data: {
-      parent: 'Distributors',
-      title: 'Distributors List',
+      parent: 'Jeweller Partner',
+      title: 'Jeweller Partner List',
       custom_url: 'distributors',
       canActivate: [NgxPermissionsGuard],
       globalCommonData:{
         hideBranchFilter : false,
         hidGlobalButton : false,
-        btn_name: '+ Add Distributor',
+        btn_name: '+ Add Jeweller Partner',
         btn_url:'distributors/add-distributor',
         slug_name:'add_distributor',
          permissions: {
@@ -32,8 +32,8 @@ const routes: Routes = [
   {
     path: '',
     data: {
-      parent: 'Distributors',
-      title: 'Distributors List',
+      parent: 'Jeweller Partner',
+      title: 'Jeweller Partner List',
       custom_url: 'distributors'
     },
     children:[
@@ -41,8 +41,8 @@ const routes: Routes = [
         path: 'add-distributor',
         component: AddEditDistributorComponent, canDeactivate:[DirtycheckGuard],
         data: {
-          title: 'Add Distributors',
-          parent: 'Distributors',
+          title: 'Add Jeweller Partner',
+          parent: 'Jeweller Partner',
           custom_url: 'add-distributor',
           globalCommonData:{
           hideBranchFilter : true,
@@ -55,8 +55,8 @@ const routes: Routes = [
         path: 'edit-distributor',
         component: AddEditDistributorComponent, canDeactivate:[DirtycheckGuard],
         data: {
-          title: 'Edit Distributors',
-          parent: 'Distributors',
+          title: 'Edit Jeweller Partner',
+          parent: 'Jeweller Partner',
           custom_url: 'edit-distributor',
           globalCommonData:{
             hideBranchFilter : true,
@@ -68,8 +68,8 @@ const routes: Routes = [
         path: 'view-distributor',
         component: ViewDistributorComponent,
         data: {
-          title: 'View Distributors',
-          parent: 'Distributors',
+          title: 'View Jeweller Partner',
+          parent: 'Jeweller Partner',
           globalCommonData:{
             hideBranchFilter : true,
             hidGlobalButton : true,
@@ -84,16 +84,16 @@ const routes: Routes = [
   {
     path: '',
     data: {
-      parent: 'Distributors',
-      title: 'Distributors List',
+      parent: 'Jeweller Partner',
+      title: 'Jeweller Partner List',
       custom_url: 'distributors'
     },
     children:[
       {
         path: 'view-distributor',
         data: {
-          title: 'View Distributors',
-          parent: 'Distributors',
+          title: 'View Jeweller Partner',
+          parent: 'Jeweller Partner',
           custom_url: 'distributors/view-distributor/:id',
           globalCommonData:{
             hideBranchFilter : true,
@@ -106,7 +106,7 @@ const routes: Routes = [
             component: AddEditAuthUserComponent,
             data: {
               title: 'Add Autherized User',
-              parent: 'Distributors',
+              parent: 'Jeweller Partner',
               globalCommonData:{
                 hideBranchFilter : true,
                 hidGlobalButton : true,
@@ -118,7 +118,7 @@ const routes: Routes = [
             component: AddEditAuthUserComponent,
             data: {
               title: 'Edit Autherized User',
-              parent: 'Distributors',
+              parent: 'Jeweller Partner',
               globalCommonData:{
                 hideBranchFilter : true,
                 hidGlobalButton : true,

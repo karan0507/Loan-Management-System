@@ -20,7 +20,7 @@
             </div>
             <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
                 <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 20rem;" nzAllowClear nzShowSearch
-                    nzPlaceHolder="Filter By Distributor" [(ngModel)]="distributorFilter"
+                    nzPlaceHolder="Filter By Jeweller Partner" [(ngModel)]="distributorFilter"
                     (nzFocus)=" global.getDataForKeyEvent('distributor', null)" (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)" 
                     (ngModelChange)="getBarcodeList()" nzAllowClear nzShowSearch>
 
@@ -56,7 +56,7 @@
                         <th nzWidth="5rem">Sr no.</th>
                         <th>Serial number</th>
                         <th>Loan ID</th>
-                        <th>Distributor Name</th>
+                        <th>Jeweller Partner Name</th>
                         <th>Date/Time</th>
                         <th>Status</th>
                         <th nzWidth="5rem" nzRight>Action</th>
@@ -123,7 +123,7 @@
             <nz-form-item>
                 <nz-form-label [nzSpan]="9" class=" text-left">Select Firm</nz-form-label>
                 <nz-form-control [nzSpan]="14" [nzErrorTip]="firmErrorTpl">
-                    <nz-select formControlName="firm" nzPlaceHolder="Please Select Distributor"
+                    <nz-select formControlName="firm" nzPlaceHolder="Please Select Jeweller Partner"
                     (nzFocus)=" global.getDataForKeyEvent('distributor', null)" (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)">
                         <nz-option *ngFor="let distributor of global.searchList" [nzValue]="distributor.id"
                             [nzLabel]="distributor.firm_name"></nz-option>
@@ -133,7 +133,7 @@
                         </nz-option>
                     </nz-select>
                     <ng-template #firmErrorTpl let-control>
-                        <ng-container *ngIf="control.hasError('required')">Please select your firm/distributor!
+                        <ng-container *ngIf="control.hasError('required')">Please select your firm/Jeweller Partner!
                         </ng-container>
                     </ng-template>
                 </nz-form-control>

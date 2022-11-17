@@ -95,7 +95,7 @@ export class HttpService {
     return this.http.get(this.url + 'platform_central/get-reporting-manager/')
   }
 
-  // Distributors API's
+  // Jeweller Partner API's
 
   /* Masters API Get Firms typs */
   public getFirmType() {

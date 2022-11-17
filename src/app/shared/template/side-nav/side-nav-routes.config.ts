@@ -67,7 +67,7 @@ export const ROUTES: SideNavInterface[] = [
     {
         path: 'distributors',
         permission: 'view_distributor',
-        title: 'Distributors',
+        title: 'Jeweller Partner',
         iconType: 'nzIcon',
         iconTheme: 'outline',
         icon: 'user',

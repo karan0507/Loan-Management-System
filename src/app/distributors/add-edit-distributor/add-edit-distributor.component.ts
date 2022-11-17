@@ -31,7 +31,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
   loadBtn: boolean = false;
   states: []
   cardLoader: boolean = true;
-  // Edit Distributors Vars
+  // Edit Jeweller Partner Vars
   currentDistributorID: any
   isEdit: boolean = false;
   currentDistributorDetials
@@ -162,7 +162,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     data.append('pincode', this.distributorForm.get('pincode').value);
     data.append('mobile', this.distributorForm.get('mobile').value ? this.distributorForm.get('mobile').value: '');
     data.append('email', this.distributorForm.get('email').value ?  this.distributorForm.get('email').value : '');
-    data.append('tan_number', this.distributorForm.get('tan_number').value ? this.distributorForm.get('tan_number').value: '');
+    data.append('pan_number', this.distributorForm.get('tan_number').value ? this.distributorForm.get('tan_number').value: '');
     data.append('latitude', this.distributorForm.get('lat').value);
     data.append('longitude', this.distributorForm.get('long').value);
     data.append('firm_license_number', this.distributorForm.get('license').value);
@@ -241,7 +241,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
         this.distributorForm.get('pincode').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.pincode : '')
         this.distributorForm.get('mobile').patchValue(this.currentDistributorDetials?.firm_contact_details?.mobile ? this.currentDistributorDetials?.firm_contact_details?.mobile : '')
         this.distributorForm.get('email').patchValue(this.currentDistributorDetials?.firm_contact_details?.email ? this.currentDistributorDetials?.firm_contact_details?.email : '')
-        this.distributorForm.get('tan_number').patchValue(this.currentDistributorDetials?.tan_number ? this.currentDistributorDetials?.tan_number : '')
+        this.distributorForm.get('tan_number').patchValue(this.currentDistributorDetials?.tan_number ? this.currentDistributorDetials?.pan_number : '')
 
         if (this.currentDistributorDetials?.bank_details) {
           this.currentDistributorDetials?.bank_details.forEach(element => {
