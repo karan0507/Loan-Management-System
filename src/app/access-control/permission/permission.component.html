@@ -51,7 +51,7 @@
                                 <nz-card class="bg-light card_border">
                                     <ol style="list-style-type: 1;">
                                         <li class="m-3 font-size-16" *ngFor="let controller of roleMap?.controller_function; index as j">
-                                            <label nz-checkbox class="px-3 text-capitalize " [(ngModel)]="checkBoxGroup[controller.slug_id]">{{controller.display_name?.replaceAll('_', ' ')}}</label>
+                                            <label nz-checkbox class="px-3 text-capitalize align-items-center" [(ngModel)]="checkBoxGroup[controller.slug_id]">{{controller.display_name?.replaceAll('_', ' ')}}</label>
                                         </li>
                                     </ol>
                                 </nz-card>
