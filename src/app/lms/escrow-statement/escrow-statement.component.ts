@@ -47,29 +47,7 @@ customRanges = {
   //   "emailAddress":"romin.k.irani@gmail.com"
   //   },
   // ]
-  tableData=[{
-    "transaction_date":"May 18, 2022, 12:45:51 PM",
-    "type" : "DR",
-    "amount" : "5000",
-    "transaction_id":"16516641",
-    "loan_id" : "L-00001",
-    "remarks" :"UPI/054151/ICICI",
-    "cheque_no" :"0351-5894ll",
-    "balance" : "500000",
-    "value_date":"02-02-2020"
-  },
-  {
-    "transaction_date":"May 18, 2022, 12:45:51 PM",
-    "type" : "DR",
-    "amount" : "5000",
-    "transaction_id":"16516641",
-    "loan_id" : "L-00001",
-    "remarks" :"UPI/054151/ICICI",
-    "cheque_no" :"0351-5894ll",
-    "balance" : "500000",
-    "value_date":"02-02-2020"
-  },
-]
+  tableData=[]
 total_count = this.tableData.length;
 page:any;
 globalPageSize: any ;
@@ -106,9 +84,10 @@ globalPageSize: any ;
     }
    this.http.getEscrowStatementList(data).subscribe((res:any)=>{
     if(res?.success){
-      this.tableData = []
+      this.tableData = res?.data
+      this.total_count = res?.total_count
       this.api_loader['listLoader'] = false;
-      this.tableData = res?.data?.results
+     
     } else{
       this.api_loader['listLoader']=false;
     }
