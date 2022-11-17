@@ -21,7 +21,7 @@
                     style="min-width: 10rem;"></nz-range-picker>
 
                 <nz-select class=" mb-2 me-2" style="min-width: 10rem;" 
-                    nzPlaceHolder="Filter By Distributor" [(ngModel)]="distributorFilter"  
+                    nzPlaceHolder="Filter By Jeweller Partner" [(ngModel)]="distributorFilter"  
                     (nzFocus)=" global.getDataForKeyEvent('distributor', null)"
                     (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)"
                     (ngModelChange)="getCashRemittanceList()" nzAllowClear nzShowSearch>
@@ -60,7 +60,7 @@
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
-                        <th>Distributor</th>
+                        <th>Jeweller Partner</th>
                         <th>Amount</th>
                         <th>Date and Time</th>
                         <th>Transaction ID</th>

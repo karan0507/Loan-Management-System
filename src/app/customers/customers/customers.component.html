@@ -20,7 +20,7 @@
              <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getCustomersData()" nzAllowClear -->
             <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
         <nz-select class="mb-2 mr-2" style="min-width: 10rem;" [(ngModel)]="currDistributor" nzAllowClear
-            (ngModelChange)="getCustomersData()" (nzFocus)="getDistributorList()" (keyup.enter)="global" nzPlaceHolder="Filter By Distributor">
+            (ngModelChange)="getCustomersData()" (nzFocus)="getDistributorList()" (keyup.enter)="global" nzPlaceHolder="Filter By Jeweller Partner">
             <nz-option *ngFor="let item of distributorList" [nzValue]="item?.id" [nzLabel]="item?.firm_name"></nz-option>
             <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
                 <span nz-icon nzType="loading" class="loading-icon"></span>
@@ -56,7 +56,7 @@
                     <th >Mobile No.</th>
                     <th >Branch Name</th>
                     <th>#Loans</th>
-                    <th >#Distributors</th>
+                    <th ># Jeweller Partner</th>
                     <th>Total Loan Amount</th>
                     <th>Outstanding Amt</th>
                     <th >Created On</th>
@@ -88,7 +88,6 @@
                             </div>
                         </td>
                         <td >
-                            <!-- (click)="isCountModal = true; _currCountData = data?.distributor; title = 'Distributors'" -->
                             <div [ngClass]="data?.distributor?.length > 0 ? 'pointer' : ''" [style.pointer-events]="data?.distributor?.length > 0 ? 'auto' : 'none'" [routerLink]="['view-customer']" [queryParams]="{id:data.id, tabSection:3}">
                                 {{data?.distributor?.length > 0 ? (data?.distributor?.length) : '-' }}
                             </div>
@@ -414,37 +413,3 @@
 </ng-template>
 </div>
 </nz-card>
-
-<section>
-    <nz-modal [(nzVisible)]="isCountModal" nzClassName="titleContent"
-        [nzTitle]="modalTitle" (nzOnCancel)="handleCancel()" [nzFooter]="null">
-        <nz-table #basicTable [nzData]="_currCountData" [nzTotal]="totalCount2" [nzFrontPagination]="false"
-        [nzShowSizeChanger]="false">
-                <thead>
-                    <tr>
-                        <th nzWidth="5rem">Sr no.</th>
-                        <th>{{title == 'Loans'? 'Loans Unique Id' : (title == 'Distributors' ? 'Distributors Firm Name' : '')}}</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let data of _currCountData; index as i">
-                        <td nzWidth="5rem">{{i+1}}</td>
-                        <td *ngIf="title == 'Loans'">
-                          {{data?.loan_unique_id}}
-                        </td>
-                        <td *ngIf="title == 'Distributors'">
-                           {{data?.distributor_firm_name ? data?.distributor_firm_name : ''}}
-                        </td>
-                    </tr>
-                </tbody>
-            </nz-table>
-            <ng-template #modalTitle>
-                <div class="border-none"></div>
-                <div *ngIf="isCountModal">
-                    <h4 class="mb-0 align-self-center">{{title + ' List'}}</h4>
-                </div>
-            </ng-template>
-</nz-modal>
-    <app-common-actions [isModalOpen]="isDeleteOpen" (close)="isDeleteOpen = false" [action]="'delete'"
-        *ngIf="isDeleteOpen"></app-common-actions>
-</section>

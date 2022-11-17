@@ -103,7 +103,7 @@
            <div class="d-flex justify-content-between">
             <nz-select class="mb-2 mr-2 select" [(ngModel)]="currDistributor" nzAllowClear
             (nzFocus)="getDistributorList()" (ngModelChange)="multipleAPICall()"
-            nzPlaceHolder="Filter By Distributor">
+            nzPlaceHolder="Filter By Jeweller Partner">
             <nz-option *ngFor="let item of distributorList" [nzValue]="item?.id" [nzLabel]="item?.firm_name">
             </nz-option>
         </nz-select>   
@@ -666,7 +666,7 @@
 
 
             </section>
-            <!-- Distributors Section -->
+            <!-- Jeweller Partner Section -->
             <section *ngIf="tab?.name == 'Transaction' || tab?.name == 'Dashboard'">
                 <nz-page-header class="w-100 header_bg_dark" [nzTitle]="custDetails">
                     <ng-template #custDetails>
@@ -825,7 +825,7 @@
         <section *ngIf="isDeleteUser">
             <div class="d-flex flex-column justify-content-center">
                 <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-                <h3 class="text-center my-3">You are about to delete Distributor details
+                <h3 class="text-center my-3">You are about to delete Jeweller Partner details
                     with UID as DIS-00001</h3>
                 <p class="text-center">This action will delete the details permanently.
                     Are You Sure? </p>
