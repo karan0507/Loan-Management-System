@@ -313,7 +313,7 @@ public getDistributorLenderList(data){
   }
   public exportPincodes(id): Observable<any> {
     return this.http.get(this.url + 'internal-admin/export-pincode-file/' + id, { responseType: 'blob' })
-  }
+  } 
 
   public validatePincodesFile(formData): Observable<any> {
     return this.http.post(this.url + 'internal-admin/validate-pincode-file/', formData)

@@ -140,8 +140,6 @@ export class AddBranchComponent implements OnInit, ComponentCanDeactivate {
 
   onDownloadSampleFile() {
     const downloadloader = this.message.loading('Downloading File..', { nzDuration: 0 }).messageId;
-    // 'src/assets/Imports/assigned_pincodes_list.xlsx'
-  //  let data <Blob,''>= (`src/assets/Imports/assigned_pincodes_list.xlsx`)
     let data = this.https.get('../assets/Imports/assigned_pincodes_list.xlsx',{responseType: "blob"}).subscribe(result => {
       saveAs(result, 'assigned_pincodes_list.xlsx');
     })
