@@ -105,6 +105,13 @@ export class HttpService {
   public addEditDistributor(data?) {
     return this.http.post(this.url + 'internal-admin/add-edit-internal-admin-distributor/', data)
   }
+  public uploadDistBankDoc(id,data?) {
+    return this.http.post(this.url + 'distributor/distributor-bank-upload-check/'+id+'/', data)
+  }
+
+  public updateDistFirmBankStatus(data) {
+    return this.http.put(this.url + 'internal-admin/internal-admin-distributor-bankstatement_status_toggle', data)
+  }
 
   public getDistributorsList(data?) {
     return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-list/', { params: data })
@@ -168,6 +175,11 @@ export class HttpService {
     return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-authorized-users-list/' + id,{params:data});
   }
 
+  // Distributor User designation type
+  
+  public getDistUserDesignation(data) {
+    return this.http.get(this.url + 'platform_central/get-dropdown_list/' ,{params:data});
+  }
 
   // Distributor customer list
   public getDistributorCustomerList(id,data?) {
@@ -466,10 +478,6 @@ public getDistributorLenderList(data){
     return this.http.get(this.url + 'collateral/collateral_admin-list/', { params: data })
 
   }
-
-
-  
-
   public viewCollateralStatus(id) {
     return this.http.get(this.url + '' + id)
   }
@@ -491,6 +499,11 @@ public getDistributorLenderList(data){
    public editCollatralCheckIn(formData?,id?){
      return this.http.put(this.url+'collateral/admin-edit-collateral-check-in/'+id+'/',formData);
    }
+
+   public collateralCheckout(id){
+    return this.http.put(this.url+'collateral/admin-collateral-check-out/'+id+'/',{});
+  }
+  
   // public getRepaymentsList(data){
   //   return this.http.get(this.url+'repayments/list',data)
   // }

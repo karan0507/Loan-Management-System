@@ -114,6 +114,17 @@ export class CollateralsComponent implements OnInit {
     })
   }
 
+  collateralCheckout(id){
+    this.http.collateralCheckout(id).subscribe((res:any)=>{
+      if(res.success){
+        this.message.success(res?.message)
+        this.getCollatralsList()
+      }else{
+        this.message.error(res?.message)
+      }
+    })
+  }
+
   resetFilters() {
     this.searchValue = null;
     this.dateFilterValues = null;

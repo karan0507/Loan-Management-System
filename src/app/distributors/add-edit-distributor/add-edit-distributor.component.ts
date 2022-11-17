@@ -79,11 +79,11 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
       branchId: [''],
       lenders_assigned: [''],
       bankacc_array: this.fb.array([]),
-      daily_credit_limit: [''],
-      max_appr_limit: [''],
-      no_disbursement: [''],
-      overall_credit: [''],
-      distributorpercent:['']
+      daily_credit_limit: ['',[Validators.required]],
+      max_appr_limit: ['',[Validators.required]],
+      no_disbursement: ['',[Validators.required]],
+      overall_credit: ['',[Validators.required]],
+      // distributorpercent:['']
       // switch: [false]
     })
   }
@@ -113,7 +113,10 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
           account_number: [data?.account_number],
           ifsc_code: [data?.ifsc_code],
           branch: [data?.branch],
-          id: [data.id]
+          id: [data.id],
+          bank_document_status:[data?.bank_document_status],
+          remarks : [data?.remarks],
+          upload_cheque:[data?.upload_cheque]
         });
       } else {
         return this.fb.group({
@@ -122,7 +125,11 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
           account_number: [data?.account_number],
           ifsc_code: [data?.ifsc_code],
           branch: [data?.branch],
-          id: [data.id]
+          id: [data.id],
+          bank_document_status:[data?.bank_document_status],
+          remarks : [data?.remarks],
+          upload_cheque:[data?.upload_cheque]
+
         });
       }
     } else {
@@ -321,7 +328,13 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
   }
 
   getBankBranch(data) {
-
+    if(this.distributorForm.controls.bankacc_array.value[data]?.id){
+      return true
+    }else{
+      return false
+    }
+    console.log(this.distributorForm.controls.bankacc_array.value[data]?.id);
+    
     // clearTimeout(this.debounce);
     // this.debounce = setTimeout(() => {
     //       this.http.getBranchFromIFSC(data).subscribe((res:any)=>{

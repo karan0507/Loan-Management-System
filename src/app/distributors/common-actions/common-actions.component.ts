@@ -24,25 +24,35 @@ export class CommonActionsComponent implements OnInit {
   _currentFileName: any
   _currentFileName2: any;
   fileListSecond: any = []
-  src1:any
-  src2:any
-
+  src1: any
+  src2: any
+  isBankDoc: boolean = false;
   btnLoader: boolean = false;
   constructor(public http: HttpService, public message: NzMessageService, public sanitize: DomSanitizer) { }
 
   ngOnInit(): void {
     console.log(this.isModalOpen, this.action, this._currDocumentData);
+    if (this._currDocumentData?.isBankDoc) {
+      this.isBankDoc = true;
+    } else {
+      this.isBankDoc = false
+    }
+
     if (this._currDocumentData?.require_front_back) {
       this.isDoubleSide = true;
     } else {
       this.isDoubleSide = false;
     }
-    if(this.action == 'view'){
-      if(this._currDocumentData?.require_front_back){
-        this.src1 = this.sanatizeUrlToSafe(this._currDocumentData?.document_file_front)
-        this.src2 = this.sanatizeUrlToSafe(this._currDocumentData?.document_file_back)
-      }else{
-        this.src1 = this.sanatizeUrlToSafe(this._currDocumentData?.document_file)
+    if (this.isBankDoc) {
+      this.src1 = this.sanatizeUrlToSafe(this._currDocumentData?.upload_cheque)
+    } else {
+      if (this.action == 'view') {
+        if (this._currDocumentData?.require_front_back) {
+          this.src1 = this.sanatizeUrlToSafe(this._currDocumentData?.document_file_front)
+          this.src2 = this.sanatizeUrlToSafe(this._currDocumentData?.document_file_back)
+        } else {
+          this.src1 = this.sanatizeUrlToSafe(this._currDocumentData?.document_file)
+        }
       }
     }
   }
@@ -89,52 +99,87 @@ export class CommonActionsComponent implements OnInit {
       this.btnLoader = true;
       let formData = new FormData();
       // console.log(this._currDocumentData?.cus_currCustomerId, this._currDocumentData?.cus_currCustomerId);
-      
-      // formData.append('distributor_user', this._currDocumentData?.distributor_user)
-      formData.append('distributor_firm', this._currDocumentData?.distributor_firm)
-      if(this._currDocumentData?.kyc_document_id){
-      formData.append('id', this._currDocumentData?.kyc_document_id)
-      }
 
-      formData.append('document_master', this._currDocumentData?.document_master)
-      if (this._currDocumentData?.require_front_back) {
-        formData.append('document_file_front', this._currentFileName);
-        if (this._currentFileName2 && (this._currentFileName2?.status !== 'removed')) {
-          formData.append('document_file_back', this._currentFileName2)
-        }
+      // formData.append('distributor_user', this._currDocumentData?.distributor_user)
+      if (this.isBankDoc) {
+        formData.append('upload_cheque', this._currentFileName);
+        this.http.uploadDistBankDoc(this._currDocumentData.id, formData).subscribe((res: any) => {
+          if (res.success) {
+            this.message.success(res?.message)
+            this.btnLoader = false;
+            this.handleCancel()
+          } else {
+            this.btnLoader = false;
+            this.message.error(res?.message)
+            this.handleCancel();
+          }
+        })
       } else {
-        formData.append('document_file', this._currentFileName)
-      }
-      this.http.uploadDistributorKycDocuments(formData).subscribe((res: any) => {
-        if (res?.success) {
-          this.message.success(res?.message)
-          this.btnLoader = false;
-          this.handleCancel()
-        } else {
-          this.btnLoader = false;
-          this.message.error(res?.message)
-          this.handleCancel();
+        formData.append('distributor_firm', this._currDocumentData?.distributor_firm)
+        if (this._currDocumentData?.kyc_document_id) {
+          formData.append('id', this._currDocumentData?.kyc_document_id)
         }
-      })
+
+        formData.append('document_master', this._currDocumentData?.document_master)
+        if (this._currDocumentData?.require_front_back) {
+          formData.append('document_file_front', this._currentFileName);
+          if (this._currentFileName2 && (this._currentFileName2?.status !== 'removed')) {
+            formData.append('document_file_back', this._currentFileName2)
+          }
+        } else {
+          formData.append('document_file', this._currentFileName)
+        }
+        this.http.uploadDistributorKycDocuments(formData).subscribe((res: any) => {
+          if (res?.success) {
+            this.message.success(res?.message)
+            this.btnLoader = false;
+            this.handleCancel()
+          } else {
+            this.btnLoader = false;
+            this.message.error(res?.message)
+            this.handleCancel();
+          }
+        })
+      }
     }
-    else if(type == 'verify'){
+    else if (type == 'verify') {
       this.btnLoader = true;
       let formData = new FormData();
-      formData.append('distributor_firm', this._currDocumentData?.distributor_firm)
-      formData.append('kyc_document_id', this._currDocumentData?.kyc_document_id)
-      formData.append('document_status', (this.verifyStatus == 1 ? 'Approved' : 'Rejected'))
-      console.log(this.verifyStatus, this._currDocumentData?.distributor_firm, this._currDocumentData?.document_master);
-      this.http.veryifyDistributorDocument(formData).subscribe((res:any)=>{
-        if(res?.success){
-          this.message.success(res?.message);
-          this.btnLoader = false;
-          this.handleCancel();
-        }else{
-          this.message.success(res?.message);
-          this.btnLoader = false;
-          this.handleCancel();
-        }
-      })
+      if (this.isBankDoc) {
+
+        formData.append('document_status', (this.verifyStatus == 1 ? 'Approved' : 'Rejected'))
+        formData.append('distributor_firm_id', this._currDocumentData.distributor_firm_id)
+        formData.append('bank_id', this._currDocumentData.id)
+        formData.append('remark', this.remarks)
+        this.http.updateDistFirmBankStatus(formData).subscribe((res:any)=>{
+          if(res?.success){   this.message.success(res?.message);
+            this.btnLoader = false;
+            this.handleCancel();
+          } else {
+            this.message.success(res?.message);
+            this.btnLoader = false;
+            this.handleCancel();
+          }
+        })
+
+
+      } else {
+        formData.append('distributor_firm', this._currDocumentData?.distributor_firm)
+        formData.append('kyc_document_id', this._currDocumentData?.kyc_document_id)
+        formData.append('document_status', (this.verifyStatus == 1 ? 'Approved' : 'Rejected'))
+        console.log(this.verifyStatus, this._currDocumentData?.distributor_firm, this._currDocumentData?.document_master);
+        this.http.veryifyDistributorDocument(formData).subscribe((res: any) => {
+          if (res?.success) {
+            this.message.success(res?.message);
+            this.btnLoader = false;
+            this.handleCancel();
+          } else {
+            this.message.success(res?.message);
+            this.btnLoader = false;
+            this.handleCancel();
+          }
+        })
+      }
     }
   }
 }

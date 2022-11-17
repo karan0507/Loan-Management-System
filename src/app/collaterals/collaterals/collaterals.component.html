@@ -82,10 +82,10 @@
                         <th nzWidth="14rem">Firm Name</th>
                         <th nzWidth="10rem">UID</th>
                         <th nzWidth="7rem">No. Pieces</th>
-                        <th nzWidth="7rem">Gross weight(Grams)</th>
-                        <th nzWidth="7rem">Net weight(Grams)</th>
-                        <th nzWidth="7rem">Purity(1%)</th>
-                        <th nzWidth="10rem">Pure Gold(Grams)</th>
+                        <th nzWidth="7rem">Gross weight (Grams)</th>
+                        <th nzWidth="7rem">Net weight (Grams)</th>
+                        <th nzWidth="7rem">Purity (1%)</th>
+                        <th nzWidth="10rem">Pure Gold (Grams)</th>
                         <th nzWidth="10rem">Gold rate on Date of Loan</th>
                         <th nzWidth="10rem">Eligible Value on Date of Loan</th>
                         <th nzWidth="10rem">Current Gold Rate</th>
@@ -97,6 +97,7 @@
                         <th nzWidth="10rem">Vault</th>
                         <th nzWidth="10rem">Images</th>
                         <th nzWidth="10rem" nzRight>Invoices</th>
+                        <th nzWidth="10rem" nzRight>Action</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -144,6 +145,11 @@
                         </td>
                         <td nzRight nzWidth="10rem" *ngxPermissionsOnly="'view_collaterals_invocies'">
                             <a (click)="showModalInvoice(item?.id)" class=" text-decoration-underline text-dark">View</a>
+                        </td>
+                        <td nzRight nzWidth="10rem">
+                            <button *ngIf="item?.collateral_status == 'With KVIX' && item?.vault; else noCheckOutAction" (click)="collateralCheckout(item?.id)" nz-button nzType="link" class="ml-3 border">Checkout</button>
+                            <ng-template #noCheckOutAction>No Action</ng-template>
+                            
                         </td>
                     </tr>
                 </tbody>

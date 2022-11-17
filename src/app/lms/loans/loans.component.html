@@ -30,10 +30,6 @@
 
                     <nz-option *ngFor="let distributor of global.searchList; index as i"
                         [nzValue]="distributor?.firm_name" [nzLabel]="distributor?.firm_name"></nz-option>
-
-
-
-
                 </nz-select>
 
 
@@ -85,7 +81,7 @@
                         <th>Due Date </th>
                         <th>Scheme Name</th>
                         <th>Branch Name</th>
-                        <th >Loan Status</th>
+                        <th>Loan Status</th>
                         <th nzRight>Action</th>
                     </tr>
                 </thead>
@@ -102,7 +98,8 @@
                         <td>₹ {{loan.loan_amount? loan.loan_amount:0}}</td>
                         <td>₹ {{loan.outstanding_amount? loan.outstanding_amount:0}}
                         </td>
-                        <td>{{loan.loan_disbursement_date ? (loan.loan_disbursement_date | date: "mediumDate") : '-'}}</td>
+                        <td>{{loan.loan_disbursement_date ? (loan.loan_disbursement_date | date: "mediumDate") : '-'}}
+                        </td>
                         <td>{{loan.loan_due_date ? (loan.loan_due_date | date: "MMM d, y") : '-'}} </td>
                         <td class="pointer" (click)="isSchemeModalOpen=true">{{loan.loan_scheme_name?
                             loan.loan_scheme_name:'-'}}</td>
