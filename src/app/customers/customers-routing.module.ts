@@ -1,3 +1,4 @@
+import { NgxPermissionsGuard } from 'ngx-permissions';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { DirtycheckGuard } from '../shared/services/dirtycheck.guard';
@@ -9,10 +10,15 @@ const routes: Routes = [
   {
     path: '',
     component: CustomersComponent,
+    canActivate: [NgxPermissionsGuard],
     data: {
       parent: 'Customer',
       title: 'Customers List',
       custom_url: 'customer',
+      permissions: {
+        only: 'view_customer',
+        redirectTo: 'authentication/error-1'
+    },
       globalCommonData:{
         hideBranchFilter : false,
         hidGlobalButton : false,
