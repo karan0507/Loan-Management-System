@@ -222,7 +222,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
         this._currCustomerData = res?.data;
         this.getDistributotrsList(res?.data.distributor[0]?.distributor_firm_name)
         this.finalDocMaster = res?.data?.kycdocument;
-        this.customerForm.get('full_name').patchValue(this._currCustomerData?.first_name ? this._currCustomerData?.first_name + ' ' + (this._currCustomerData?.middle_name ? this._currCustomerData?.middle_name + ' ' + (this._currCustomerData?.last_name ? this._currCustomerData?.last_name : ' ') : ' ') : null)
+        this.customerForm.get('full_name').patchValue(this._currCustomerData?.first_name ? this._currCustomerData?.first_name + ' ' + (this._currCustomerData?.middle_name ? this._currCustomerData?.middle_name + ' ' + (this._currCustomerData?.last_name ? this._currCustomerData?.last_name : ' ') : (this._currCustomerData?.last_name ? this._currCustomerData?.last_name : ' ')) : (this._currCustomerData?.middle_name ? this._currCustomerData?.middle_name + ' ' + (this._currCustomerData?.last_name ? this._currCustomerData?.last_name : ' ') : (this._currCustomerData?.last_name ? this._currCustomerData?.last_name : ' ')))
        
         this.customerForm.get('firm_code').patchValue(this._currCustomerData?.customer_code)
         if (this._currCustomerData?.address_mapping?.length > 0) {
@@ -238,10 +238,10 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
         this.customerForm.get('email').patchValue(this._currCustomerData?.email)
         this.customerForm.get('phone_no').patchValue(this._currCustomerData?.mobile_number)
         this.customerForm.get('alt_phone_no').patchValue(this._currCustomerData?.alternate_mobile_number)
-        this.customerForm.get('dob').patchValue(this._currCustomerData?.dob)
-        this.customerForm.get('occupation').patchValue(this._currCustomerData?.occupation)
-        this.customerForm.get('relation_type').patchValue(this._currCustomerData?.relationship_type)
-        this.customerForm.get('relation_name').patchValue(this._currCustomerData?.relationship_name)
+        this.customerForm.get('dob').patchValue(this._currCustomerData?.customer_other_detail?.dob)
+        this.customerForm.get('occupation').patchValue(this._currCustomerData?.customer_other_detail?.occupation)
+        this.customerForm.get('relation_type').patchValue(this._currCustomerData?.customer_other_detail?.relationship_type)
+        this.customerForm.get('relation_name').patchValue(this._currCustomerData?.customer_other_detail?.relationship_name)
         this.customerForm.get('firm_name').patchValue(this._currCustomerData?.distributor[0]?.distributor_firm_id)
         // Patch Bank Details:
         this.customerForm.get('account_holder_name').patchValue(this._currCustomerData?.bank?.account_holder_name ? this._currCustomerData?.bank?.account_holder_name : '')
