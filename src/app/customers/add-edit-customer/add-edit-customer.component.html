@@ -30,8 +30,14 @@
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your firm name!">
                             <!-- (nzFocus)="" (keyup)="" -->
-                            <nz-select class="w-100" (nzFocus)="getDistributotrsList()" nzPlaceHolder="Select firm name"
+                            <nz-select class="w-100" (nzFocus)="getDistributotrsList()"
+                                (nzOnSearch)="getDistributotrsList($event)" nzPlaceHolder="Select firm name"
                                 (click)="isDirty= true" formControlName="firm_name" nzShowSearch nzAllowClear>
+                                <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
+                                    <span nz-icon nzType="loading" class="loading-icon"></span>
+                                    Loading Data...
+                                </nz-option>
+
                                 <nz-option *ngFor="let item of distributorList" [nzValue]="item?.id"
                                     [nzLabel]="item?.firm_name"></nz-option>
                             </nz-select>
@@ -85,8 +91,11 @@
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" [nzErrorTip]="'Please enter relation!'">
                             <nz-input-group>
-                                <input type="text" max="10" nz-input formControlName="relation_type"
-                                    placeholder="Enter your relation" />
+                                <nz-select class="w-100" nzPlaceHolder="Select firm name" (click)="isDirty= true"
+                                    formControlName="relation_type" nzShowSearch nzAllowClear>
+                                    <nz-option *ngFor="let item of relationShipData" [nzValue]="item?.id"
+                                        [nzLabel]="item?.relation"></nz-option>
+                                </nz-select>
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -109,8 +118,13 @@
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" [nzErrorTip]="'Please select occupation!'">
                             <nz-input-group>
-                                <input type="text" max="10" nz-input formControlName="occupation"
-                                    placeholder="Select your occupation" />
+                                <nz-select class="w-100" nzPlaceHolder="Select firm name" (click)="isDirty= true"
+                                    formControlName="occupation" nzShowSearch nzAllowClear>
+                                    <nz-option *ngFor="let item of occupationData" [nzValue]="item?.id"
+                                        [nzLabel]="item?.occupation"></nz-option>
+                                </nz-select>
+                                <!-- <input type="text" max="10" nz-input formControlName="occupation"
+                                    placeholder="Select your occupation" /> -->
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
@@ -411,7 +425,8 @@
     </nz-card>
     <div class="total-section text-center">
         <div class="d-flex justify-content-end m-3">
-            <button nz-button class="text-black border-dark px-5" nzType="default" (click)="customerForm.reset()" nzGhost>Reset</button>
+            <button nz-button class="text-black border-dark px-5" nzType="default" (click)="customerForm.reset()"
+                nzGhost>Reset</button>
             <button nz-button nzType="primary" [nzLoading]="saveBtnLoader"
                 [disabled]="customerForm.invalid || (customerForm.get('phone_no').value == customerForm.get('alt_phone_no').value)"
                 (click)="submitCustomerDetails()" class="ml-3  px-5 text-white border-0">Save</button>
@@ -432,5 +447,3 @@
         (close)="modalAction = null;_currDocumentData = null; isModalVisible = false;">
     </app-common-actions>
 </section>
-
-

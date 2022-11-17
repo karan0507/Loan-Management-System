@@ -81,14 +81,18 @@ _currDocumentData : any;
       this.authUserForm.get('state').patchValue(this.currAuthUserDetails?.state)
       this.authUserForm.get('pincode').patchValue(this.currAuthUserDetails?.pincode)
       this.authUserForm.get('phone_no').patchValue(this.currAuthUserDetails?.mobile)
-      this.authUserForm.get('designation').patchValue(this.currAuthUserDetails?.designation?.designation_id)
+      this.authUserForm.get('designation').patchValue(this.currAuthUserDetails?.distributor_user_designation?.distributor_user_designation_id)
       this.authUserForm.get('email').patchValue(this.currAuthUserDetails?.email)
     })
 
   }
 
   getDesignations(){
-    this.http.getDesignations().subscribe((res:any)=>{
+    let data = {
+      'dropdown_for':'distributor',
+      'field_name':'designation'
+    }
+    this.http.getDistUserDesignation(data).subscribe((res:any)=>{
       if(res?.success){
         this.designationList = res?.data
       }

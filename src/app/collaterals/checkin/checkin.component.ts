@@ -76,6 +76,7 @@ export class CheckinComponent implements OnInit {
   setOfCheckedId = new Set<number>();
   dateFilterValues: any;
   globalBranchData: any;
+  currVault : any
   constructor(private formBuilder: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router, public global: GlobalServicesService) { }
 
   handleCancel() {
@@ -152,6 +153,15 @@ export class CheckinComponent implements OnInit {
       this.api_call_loader['listLoader1'] = false;
       if (res?.success) {
         this.checkinDataSet[id] = res?.data;
+       this.checkinDataSet[id].forEach(element => {
+         if(element.collateral_placement){
+          element.collateral_placement['old_name'] = element.collateral_placement?.vault.vault_name + ' ' + element.collateral_placement?.vault.vault_code;
+          element.collateral_placement['curr_vault'] =  null
+         }else{
+          element.collateral_placement = {id:null,is_active: false, vault :  {id: null}, curr_vault:null}
+         }
+       });
+        console.log(this.checkinDataSet[id])
       }
     })
   }
@@ -316,9 +326,11 @@ export class CheckinComponent implements OnInit {
   vaultValue: any;
   isChecked: boolean = false;
 
-  verifyLoanCollatralVault(id1, placement, check, type, parentId) {
+  verifyLoanCollatralVault(id1, placement, check, type,collateralId, parentId) {
+    console.log(id1, placement, check, type,collateralId, parentId);
+    
     let formData = new FormData();
-    formData.append("loan_collateral", id1);
+    formData.append("loan_collateral", collateralId);
     formData.append("vault", placement);
     formData.append("is_active", check);
 
@@ -326,13 +338,13 @@ export class CheckinComponent implements OnInit {
       this.http.addCollatralCheckIn(formData).subscribe((res: any) => {
         if (res?.success) {
           this.message.success(res?.message);
-          this.getCollateralDetails(parentId);
+          // this.getCollateralDetails(parentId);
         } else {
           this.message.error(res?.message);
         }
       })
     } else {
-      this.http.editCollatralCheckIn(formData, parentId).subscribe((res: any) => {
+      this.http.editCollatralCheckIn(formData, id1).subscribe((res: any) => {
         if (res?.success) {
           this.message.success(res?.message);
           this.getCollateralDetails(parentId);
@@ -342,6 +354,10 @@ export class CheckinComponent implements OnInit {
       })
     }
 
+  }
+
+  getVaultValues(type?){
+    return false
   }
 
 }

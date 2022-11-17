@@ -264,7 +264,7 @@
                 <li nz-menu-item routerLink="/lms/loans/loan-approval"
                 [queryParams]="{id : details?.id}"
                 >View Agreement</li>
-                <li nz-menu-item (click)="isModalOpen=true">Change Status</li>
+                <li nz-menu-item *ngIf="loanDetails?.loan_status !== 'Disbursed' || loanDetails?.loan_status !== 'Closed' || loanDetails?.loan_status !== 'Rejected'" (click)="isModalOpen=true">Change Status</li>
             </ul>
         </nz-dropdown-menu>
 

@@ -99,7 +99,7 @@
                                             <th>Loan ID</th>
                                             <th>Images</th>
                                             <th>Invoice</th>
-                                            <th nzWidth="14rem">Vault</th>
+                                            <th nzWidth="20rem">Vault</th>
                                             <th>Checked</th>
                                             <th nzRight>Action</th>
                                         </tr>
@@ -120,24 +120,27 @@
                             <a class=" text-decoration-underline text-dark"
                             (click)="showModalInvoice(item?.id)">view</a>
                         </td>
-                        <td nzWidth="14rem" *ngxPermissionsOnly="'collateralI_checkin_select_vault'" >
-                            <nz-select [(ngModel)]="item.collateral_placement?.vault?.id ? item.collateral_placement.vault.id : vaultValue" name="vaultValue"
+                        <td nzWidth="20rem" *ngxPermissionsOnly="'collateralI_checkin_select_vault'" >
+                           <div class="d-flex flex-column">
+                            <h5 *ngIf="item.collateral_placement?.vault.id"> {{item.collateral_placement?.old_name }}</h5>
+                            <nz-select [(ngModel)]="item.collateral_placement.curr_vault"
                             (nzFocus)="getVaultsList()"  nzPlaceHolder="Select Vault" nzAllowClear>
-                            <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                            <!-- <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
                                 <span nz-icon nzType="loading" class="loading-icon"></span>
                                 Loading Data...
-                            </nz-option>
+                            </nz-option> -->
                                 <nz-option *ngFor="let item of vaultsList" [nzValue]="item?.id"
                                     [nzLabel]="item?.vault_name + ' ' + item?.vault_code">
                                 </nz-option>
                             </nz-select>
+                           </div>
                         </td>
                         <td *ngxPermissionsOnly="'collateralI_checkin_checkbox'">
-                            <label nz-checkbox [(ngModel)]="item?.collateral_placement?.is_active ? item?.collateral_placement?.is_active : isChecked"></label>
+                            <label nz-checkbox [(ngModel)]="item?.collateral_placement.is_active"></label>
                         </td>
-                        <td nzRight *ngIf="!item?.collateral_placement"><button nz-button nzType="link" (click)="verifyLoanCollatralVault(item?.collateral_placement?.id,vaultValue, isChecked, 'add',data.id)">
+                        <td nzRight *ngIf="!item?.collateral_placement?.id"><button nz-button nzType="link" (click)="verifyLoanCollatralVault(item?.collateral_placement?.id,item.collateral_placement.curr_vault, item?.collateral_placement.is_active, 'add',item.id,data.id)">
                             Add</button></td>
-                            <td nzRight *ngIf="item?.collateral_placement" ><button *ngxPermissionsOnly="'collateralI_checkin_update'"  nz-button nzType="link" (click)="verifyLoanCollatralVault(item?.collateral_placement?.id, item?.collateral_placement?.vault?.id,item.collateral_placement.is_active,'edit',data.id)">
+                            <td nzRight *ngIf="item?.collateral_placement?.id" ><button *ngxPermissionsOnly="'collateralI_checkin_update'"  nz-button nzType="link" (click)="verifyLoanCollatralVault(item?.collateral_placement?.id, item.collateral_placement.curr_vault,item.collateral_placement.is_active,'edit',item.id,data.id)">
                                 Update</button></td>   
                     </tr>
                 </ng-container>
