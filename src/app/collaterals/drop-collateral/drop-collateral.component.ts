@@ -98,15 +98,12 @@ export class DropCollateralComponent implements OnInit {
       if(this.currCustomer){
         data['customer_id']=this.currCustomer;
       }
-      if(this.status){
-        data['status_id']=this.status;
-      }
-      data['delivery_type'] = "DROP"
+      // data['delivery_type'] = "DROP"
       this.api_call_loader['listLoader'] = true;
-      this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
+      this.http.getCollateralDropRequestList(data).subscribe((res: any) => {
         if (res?.success) {
-          this.total_count = res?.total_count;
           this.collatralsList = res?.data;
+          this.total_count = res?.total_count;
           this.api_call_loader['listLoader'] = false
         } else {
           this.message.error(res?.message)

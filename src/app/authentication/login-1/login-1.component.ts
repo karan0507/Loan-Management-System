@@ -101,11 +101,13 @@ export class Login1Component {
                                           let temp = JSON.parse(localStorage.getItem('kvix_user_data')).role_permission?.role_controler_mapping;
                                           for (let i = 0; i < temp.length; i++) {
                                               for (let j = 0; j < temp[i]?.controller_function?.length; j++) {
+                                                console.log(temp[i].controller_function[j]);
+                                                
                                                   check_token_exists.push(temp[i].controller_function[j])
                                               }
                                           }
                                           for (let i = 0; i < check_token_exists.length; i++) {
-                                              this.mappingData.push(check_token_exists[i]?.slug_name);
+                                              if(check_token_exists[i]?.flag){this.mappingData.push(check_token_exists[i]?.slug_name);}    
                                           }
 
                                           // var check_token_exists = JSON.parse(localStorage.getItem('kvix_user_data')).permissions;

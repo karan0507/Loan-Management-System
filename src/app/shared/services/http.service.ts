@@ -409,6 +409,11 @@ public getDistributorLenderList(data){
     return this.http.get(this.url + '')
   }
 
+  public getEscrowStatementList(data) {
+    return this.http.get(this.url + 'internal-admin/admin-escrow-statement/', {params:data});
+  }
+  
+
   // Lenders
   public getParentLendersList(data?): Observable<any> {
     return this.http.get(this.url + 'lender/lender_admin-parent_list/', { params: data })
@@ -503,6 +508,10 @@ public getDistributorLenderList(data){
    public collateralCheckout(id){
     return this.http.put(this.url+'collateral/admin-collateral-check-out/'+id+'/',{});
   }
+
+  public getCollateralDropRequestList(data) {
+    return this.http.get(this.url + `internal-admin/admin-get-loan-collateral-return-request-list/`,{params:data})
+  }
   
   // public getRepaymentsList(data){
   //   return this.http.get(this.url+'repayments/list',data)
@@ -520,9 +529,7 @@ public getDistributorLenderList(data){
   }
 
 
-  public getEscrowStatementList(data) {
-    return this.http.get(this.url + 'esrow-statement/list', data);
-  }
+
   public getTransactionList(data, form?) {
     return this.http.post(this.url + 'internal-admin/admin-global-transactions-list/', form, { params: data });
   }

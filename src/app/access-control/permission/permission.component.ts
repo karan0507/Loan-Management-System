@@ -44,6 +44,7 @@ export class PermissionComponent implements OnInit {
   checkBoxGroup: any = {};
   moduleCheckbox:any={};
   getRoleMapping() {
+    if(!this.roleName){return}
     this.api_call_loader['card'] = true;
     this.http.getRoleMapping(this.roleName).subscribe((res: any) => {
       if (res?.success) {
