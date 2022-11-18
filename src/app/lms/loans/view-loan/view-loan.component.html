@@ -20,11 +20,11 @@
             </div>
             <div class="col-md-3 d-flex flex-wrap">
                 <h5 class="me-1">Disbursed Date - </h5>
-                <p>{{loanDetails?.loan_disbursed_date? (loanDetails?.loan_disbursed_date | date: "mediumDate") :'Not Found'}}</p>
+                <p>{{loanDetails?.loan_disbursed_date && loanDetails?.loan_status == 'Disbursed' ? (loanDetails?.loan_disbursed_date | date: "mediumDate") :'Not Found'}}</p>
             </div> 
             <div class="col-md-3 d-flex flex-wrap">
                 <h5 class="me-1">Due Date - </h5>
-                <p>{{loanDetails?.loan_due_date? (loanDetails?.loan_due_date | date: "mediumDate"): 'Not Found'}}</p>                        
+                <p>{{loanDetails?.loan_due_date  && loanDetails?.loan_status == 'Disbursed' ? (loanDetails?.loan_due_date | date: "mediumDate"): 'Not Found'}}</p>                        
             </div>
             <div class="col-md-3 d-flex flex-wrap">
                 <h5 class="me-1">Collateral Status - </h5>
@@ -32,7 +32,7 @@
             </div>
             <div class="col-md-3 d-flex flex-wrap">
                 <h5 class="me-1">Last Repayment Date - </h5>
-                <p>{{loanDetails?.loan_repayment_date? (loanDetails?.loan_repayment_date | date: "mediumDate"):'Not Found'}}</p>
+                <p>{{loanDetails?.loan_repayment_date  && loanDetails?.loan_status == 'Disbursed' ? (loanDetails?.loan_repayment_date | date: "mediumDate"):'Not Found'}}</p>
             </div>
             <div class="col-md-3 d-flex flex-wrap">
                 <h5 class="me-1">Purpose - </h5>
