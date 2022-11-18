@@ -149,7 +149,7 @@
                             <a (click)="showModalInvoice(item?.id)" class=" text-decoration-underline text-dark">View</a>
                         </td>
                         <td nzRight nzWidth="10rem">
-                            <button *ngIf="item?.collateral_status == 'Checked In - At Vault' && item?.vault; else noCheckOutAction" (click)="collateralCheckout(item?.id)" nz-button nzType="link" class="ml-3 border">Checkout</button>
+                            <button *ngIf="item?.collateral_status == 'Checked In - At Vault' && item?.vault; else noCheckOutAction" (click)="collateralCheckout(item?.collateral_placement_id)" nz-button nzType="link" class="ml-3 border">Checkout</button>
                             <ng-template #noCheckOutAction>No Action</ng-template>
                             
                         </td>
