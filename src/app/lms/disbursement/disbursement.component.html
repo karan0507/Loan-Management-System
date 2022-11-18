@@ -109,7 +109,10 @@
                         <td>{{item.action_at? (item.action_at | date: 'medium'):'-'}} {{item.action_by?.first_name? '/'
                             + item.action_by?.first_name:'-'}}</td>
                         <td nzRight>
-                            <div>
+                            <ng-template #noAction>
+                                <span nz-icon nzType="stop" class="text-danger mr-2" nzTheme="outline"></span>
+                            </ng-template>
+                            <div *ngIf="!(item.stakeholder_status?.name == 'Pending' || item.stakeholder_status?.name == 'Closed' || item.stakeholder_status?.name == 'Disbursed'); else noAction">
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
                                     [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
                                     [nzDropdownMenu]="latestUploadDropDown">
