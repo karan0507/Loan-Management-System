@@ -4,9 +4,31 @@
         <i (click)="onBack()" nz-icon nzType="arrow-left" class="pointer mr-3 align-self-center"
         nzTheme="outline"></i>
         <div class="d-flex align-items-center">
-            <h5 class="font-size-12 mr-3">Status:
-                <span class="font-weight-normal text-muted mr-2"> {{AdminDetails?.customer_details?.status ?
-                    AdminDetails?.customer_details?.status : '--'}}</span>
+           
+            <button *ngxPermissionsOnly="'change_customer_status'" nz-button nzType="default" (click)="isModalOpen= true; isUpdateStatus = true">Update Status</button>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 d-flex align-items-center">
+            <h5 class="mb-0 align-self-center">Customer Name:<label
+                class="ml-3 text-muted">{{AdminDetails?.customer_details?.first_name ?
+                AdminDetails?.customer_details?.first_name :'-'}}</label></h5>
+        </div>
+        <div class="col-md-3 d-flex align-items-center">
+            <h5 class="mb-0 align-self-center">Mobile no:</h5><label
+                class="ml-3 text-muted">{{AdminDetails?.customer_details?.mobile_number ?
+                AdminDetails?.customer_details?.mobile_number:'-'}} /
+                {{AdminDetails?.customer_details?.alternate_mobile_number}}</label>
+        </div>
+        <div class="col-md-3 d-flex">
+            <h5 class="mb-0 align-self-center">Email:</h5><label
+                class="ml-3 text-muted">{{AdminDetails?.customer_details?.email ?
+                AdminDetails?.customer_details?.email:'-' }}</label>
+        </div>
+        <div class="col-md-3 d-flex">
+            <h5 class="mr-3">Status:
+                <label class="font-weight-normal text-muted mx-2"> {{AdminDetails?.customer_details?.status ?
+                    AdminDetails?.customer_details?.status : '--'}}</label>
                 <span nz-icon *ngIf="AdminDetails?.customer_details?.status == 'Failed'" nzType="close-circle"
                     class="align-self-center text-danger" nzTheme="outline"></span>
                 <span nz-icon *ngIf="AdminDetails?.customer_details?.status == 'Approved'" nzType="check-circle"
@@ -15,24 +37,6 @@
                     class="align-self-center text-warning" nzTheme="outline"></span>
 
             </h5>
-            <button *ngxPermissionsOnly="'change_customer_status'" nz-button nzType="default" (click)="isModalOpen= true; isUpdateStatus = true">Update Status</button>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-4 d-flex">
-            <h5 class="mb-0 align-self-center">{{AdminDetails?.customer_details?.first_name ?
-                AdminDetails?.customer_details?.first_name :'-'}}</h5>
-        </div>
-        <div class="col-md-4 d-flex">
-            <h5 class="mb-0 align-self-center">Mobile no:</h5><label
-                class="ml-3 text-muted">{{AdminDetails?.customer_details?.mobile_number ?
-                AdminDetails?.customer_details?.mobile_number:'-'}} /
-                {{AdminDetails?.customer_details?.alternate_mobile_number}}</label>
-        </div>
-        <div class="col-md-4 d-flex">
-            <h5 class="mb-0 align-self-center">Email:</h5><label
-                class="ml-3 text-muted">{{AdminDetails?.customer_details?.email ?
-                AdminDetails?.customer_details?.email:'-' }}</label>
         </div>
        </div>
    <div class="row mt-3">
@@ -451,6 +455,7 @@
                                     <th>Outstanding Amt</th>
                                     <th>Request Amount</th>
                                     <th>Loan Date</th>
+                                    <th>Disbursement Date</th>
                                     <th>Tenor(Months)</th>
                                     <th>Loan Status</th>
                                     <!-- <th>Status</th> -->
@@ -470,11 +475,12 @@
                                     <td>{{ data.loan_details.loan_unique_id ? data.loan_details.loan_unique_id : '-' }}
                                     </td>
                                     <td>{{ data.number_of_collaterals ? data.number_of_collaterals :'-' }}</td>
-                                    <td>{{ data.total_disbursed_amount ? data.total_disbursed_amount :'-'}}</td>
-                                    <td>{{ data.outstanding_amount ? data.outstanding_amount :'-'}}</td>
-                                    <td>{{data.loan_request_amount ? data.loan_request_amount : '-'}}</td>
-                                    <td>{{ data.loan_disbursed_date |date:'medium'}}</td>
-                                    <td>{{data.tenure ?data.tenure :'-'}}</td>
+                                    <td>₹{{ data.total_disbursed_amount ? data.total_disbursed_amount :'0'}}</td>
+                                    <td>₹{{ data.outstanding_amount ? data.outstanding_amount :'0'}}</td>
+                                    <td>₹{{data.loan_request_amount ? data.loan_request_amount : '0'}}</td>
+                                    <td>{{data.created_at ?  (data.created_at | date:'medium') : '-'}}</td>
+                                    <td>{{data?.loan_disbursed_date  ? (data?.loan_disbursed_date | date:'medium') : '-'}}</td>
+                                    <td>{{data.tenure ? data.tenure :'0'}}</td>
                                     <td>{{data.loan_status ? data.loan_status :'-'}}</td>
                                     <!-- <td>{{ data.loan_detailsstatus ? data.loan_detailsstatus :'-' }}</td> -->
                                     <!-- <td>
