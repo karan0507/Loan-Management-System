@@ -62,7 +62,6 @@ export class EmployeesComponent implements OnInit {
 
     this.global.globalBranchData.subscribe((res: any) => {
       if (res) {
-        console.log('res', res)
         this.globalBranchData = res;
         this.getEmployeeList();
       }
@@ -241,7 +240,19 @@ export class EmployeesComponent implements OnInit {
     this.http.getRoleMapping(role?.id).subscribe((res)=>{
       if (res?.success) {
         this.cardLoader=false;
-        this.roleMappings = res?.data?.role_controler_mapping.find(elem=> elem.module=='Employee').controller_function;
+        let dataset = []
+        for (let i = 0; i < res?.data?.role_controler_mapping.length; i++) {
+          let element = res?.data?.role_controler_mapping[i];
+          for (let j = 0; j < element?.controller_function?.length; j++) {
+            let temp = element?.controller_function[j];
+            if(temp.flag){
+              dataset.push(temp)
+            }
+            
+          }
+        }
+        this.roleMappings = dataset
+        // this.roleMappings = res?.data?.role_controler_mapping.find(elem=> elem.module=='Employee').controller_function;        
       } else {
         this.message.error(res?.message);
       }
