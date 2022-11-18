@@ -81,6 +81,7 @@
                         <th nzWidth="10rem">Customer</th>
                         <th nzWidth="14rem">Firm Name</th>
                         <th nzWidth="10rem">UID</th>
+                        <th  nzWidth="10rem">Loan Id</th>
                         <th nzWidth="7rem">No. Pieces</th>
                         <th nzWidth="7rem">Gross weight (Grams)</th>
                         <th nzWidth="7rem">Net weight (Grams)</th>
@@ -106,7 +107,8 @@
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                         <td nzWidth="10rem">{{item?.customer ? item?.customer : '-'}}</td>
                         <td nzWidth="14rem">{{item?.distributor ? item?.distributor : '-'}} </td>
-                        <td nzWidth="7rem">{{item?.collateral_unique_id ? item?.collateral_unique_id : '-'}}</td>
+                        <td  nzWidth="10rem">{{item?.collateral_unique_id ? item?.collateral_unique_id : '-'}}</td>
+                        <td  nzWidth="10rem">{{item?.loan_request_id ? item?.loan_request_id : '-'}}</td>
                         <td nzWidth="7rem">{{item?.gold_number_of_pieces?item?.gold_number_of_pieces:'-'}}</td>
                         <td nzWidth="7rem">{{item?.gold_weight_in_grams?item?.gold_weight_in_grams:'-'}}</td>
                         <td nzWidth="7rem">
