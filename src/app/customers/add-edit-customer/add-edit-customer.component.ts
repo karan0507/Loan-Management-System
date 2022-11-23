@@ -196,7 +196,6 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
         city: ['', [Validators.required, Validators.min(0)]],
         pincode: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
         confirm_address: [false, [Validators.required]],
-        id: [''],
       });
     }
   }
@@ -292,7 +291,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
       this.http.addEditCustomerDetails(formData).subscribe((res: any) => {
         if (res?.success) {
           this.saveBtnLoader = false
-          this.message.error(res?.message)
+          this.message.success(res?.message)
         } else {
           this.message.error(res?.message)
           this.saveBtnLoader = false

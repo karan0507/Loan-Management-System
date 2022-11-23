@@ -57,8 +57,9 @@
                     <th >Branch Name</th>
                     <th>#Loans</th>
                     <th ># Jeweller Partner</th>
-                    <th>Total Loan Amount</th>
-                    <th>Outstanding Amt</th>
+                    <th>Total Loan Amount Outstanding</th>
+                    <th>Total Principle Amount Outstanding </th>
+                    <th>Total Interest Amount Outstanding</th>
                     <th >Created On</th>
                     <th>Created By</th>
                     <th nzRight>Status</th>
@@ -96,6 +97,8 @@
                         </td>
                         <td>₹{{ data?.outstanding_amount ? data?.outstanding_amount :
                             '0' }}</td>
+                            <td>₹{{ data?.outstanding_amount ? data?.outstanding_amount :
+                                '0' }}</td>
                         <td >{{ data?.created_at ? (data?.created_at | date: "medium") : '--' }}</td>
                         <td>{{(data?.created_by ?  ' ' + data?.created_by  : '-')}}</td>
                         <td nzRight>{{data?.status ? data?.status : ''}}</td>
