@@ -194,321 +194,7 @@
                     </div>
                 </div>
             </section>
-            <section *ngIf="selectedIndex == 0 || selectedIndex == 1">
-                <nz-page-header class="header_bg_dark" [nzTitle]="firmDetails">
-                    <ng-template #firmDetails>
-                        <div class="d-flex px-3">
-                            <i nz-icon nzType="idcard" class="mr-3 align-self-center text-white" nzTheme="outline"></i>
-                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
-                                Firm Details
-                            </h6>
-                        </div>
-                    </ng-template>
-                </nz-page-header>
-                <nz-card class="card-bg-light">
-                    <div class="row">
-                        <div class="col-md-3 d-flex flex-column">
-                            <label class="text-muted">Firm Name</label>
-                            <h6>{{distributorFirmDetails?.distributor_firm_address_details ?
-                                (distributorFirmDetails?.distributor_firm_address_details?.firm_name?.firm_name ?
-                                distributorFirmDetails?.distributor_firm_address_details?.firm_name?.firm_name : '') :
-                                '--' }}</h6>
-                        </div>
-                        <div class="col-md-3 d-flex flex-column">
-                            <label class="text-muted">Firm Type</label>
-                            <h6>{{distributorFirmDetails?.distributor_firm_address_details ?
-                                (distributorFirmDetails?.distributor_firm_address_details?.firm_type?.firm_type ?
-                                distributorFirmDetails?.distributor_firm_address_details?.firm_type?.firm_type : '') :
-                                '--' }}</h6>
-                        </div>
-                        <div class="col-md-3 d-flex flex-column">
-                            <label class="text-muted">City</label>
-                            <h6>{{distributorFirmDetails?.distributor_firm_address_details ?
-                                (distributorFirmDetails?.distributor_firm_address_details?.city ?
-                                distributorFirmDetails?.distributor_firm_address_details?.city : '') :
-                                '--' }}</h6>
-                        </div>
-                        <div class="col-md-3 d-flex flex-column">
-                            <label class="text-muted">Pincode</label>
-                            <h6>{{distributorFirmDetails?.distributor_firm_address_details ?
-                                (distributorFirmDetails?.distributor_firm_address_details?.pincode ?
-                                distributorFirmDetails?.distributor_firm_address_details?.pincode : '') :
-                                '--' }}</h6>
-                        </div>
-                        <div class="col-md-12 d-flex flex-column">
-                            <label class="text-muted">Address</label>
-                            <h6>
-                                {{distributorFirmDetails?.distributor_firm_address_details ?
-                                (distributorFirmDetails?.distributor_firm_address_details?.firm_full_address?.firm_full_address
-                                ?
-                                distributorFirmDetails?.distributor_firm_address_details?.firm_full_address?.firm_full_address
-                                : '') :
-                                '--' }}
-                            </h6>
-                        </div>
-                    </div>
-                </nz-card>
 
-                <nz-page-header class="header_bg_dark" [nzTitle]="branchDetails">
-                    <ng-template #branchDetails>
-                        <div class="d-flex px-3">
-                            <i nz-icon nzType="idcard" class="mr-3 align-self-center text-white" nzTheme="outline"></i>
-                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
-                                Branch Details
-                            </h6>
-                        </div>
-                    </ng-template>
-                </nz-page-header>
-                <nz-card class="card-bg-light">
-
-                    <div class="row">
-                        <div class="col-md-3 d-flex flex-column">
-                            <label class="text-muted">Branch Name</label>
-                            <h6> {{distributorFirmDetails?.distributor_firm_branch_details ?
-                                (distributorFirmDetails?.distributor_firm_branch_details?.branch_name?.branch_name ?
-                                distributorFirmDetails?.distributor_firm_branch_details?.branch_name?.branch_name : '')
-                                :
-                                '--' }}</h6>
-                        </div>
-                        <div class="col-md-3 d-flex flex-column">
-                            <label class="text-muted">Branch Code</label>
-                            <h6> {{distributorFirmDetails?.distributor_firm_branch_details ?
-                                (distributorFirmDetails?.distributor_firm_branch_details?.branch_code?.branch_code ?
-                                distributorFirmDetails?.distributor_firm_branch_details?.branch_code?.branch_code : '')
-                                :
-                                '--' }}</h6>
-                        </div>
-
-                        <div class="col-md-3 d-flex flex-column">
-                            <label class="text-muted">City/State</label>
-                            <h6> {{distributorFirmDetails?.distributor_firm_branch_details ?
-                                (distributorFirmDetails?.distributor_firm_branch_details?.branch_city_state?.branch_city_state
-                                ?
-                                distributorFirmDetails?.distributor_firm_branch_details?.branch_city_state?.branch_city_state
-                                : '') :
-                                '--' }}</h6>
-                        </div>
-                        <div class="col-md-3 d-flex flex-column">
-                            <label class="text-muted">Pincode</label>
-                            <h6>{{distributorFirmDetails?.distributor_firm_branch_details ?
-                                (distributorFirmDetails?.distributor_firm_branch_details?.pincode?.pincode
-                                ?
-                                distributorFirmDetails?.distributor_firm_branch_details?.pincode?.pincode
-                                : '') :
-                                '--' }}</h6>
-                        </div>
-                        <div class="col-md-12 d-flex flex-column">
-                            <label class="text-muted">Address</label>
-                            <h6>
-                                {{distributorFirmDetails?.distributor_firm_branch_details ?
-                                (distributorFirmDetails?.distributor_firm_branch_details?.branch_full_address?.branch_full_address
-                                ?
-                                distributorFirmDetails?.distributor_firm_branch_details?.branch_full_address?.branch_full_address
-                                : '') :
-                                '--' }}
-                            </h6>
-                        </div>
-
-                    </div>
-                </nz-card>
-                <!-- Contact Details -->
-                <nz-page-header class="header_bg_dark" [nzTitle]="contactDetails">
-                    <ng-template #contactDetails>
-                        <div class="d-flex px-3">
-                            <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
-                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
-                                Contact Details
-                            </h6>
-                        </div>
-                    </ng-template>
-                </nz-page-header>
-                <nz-card class="card-bg-light">
-                    <div class="row">
-                        <div class="col-md-4 d-flex flex-column">
-                            <label class="text-muted">Mobile no</label>
-                            <h6>
-                                {{distributorFirmDetails?.distributor_firm_contact_details ?
-                                (distributorFirmDetails?.distributor_firm_contact_details?.mobile ?
-                                distributorFirmDetails?.distributor_firm_contact_details?.mobile : '-') :
-                                '--' }}
-                            </h6>
-                        </div>
-                        <div class="col-md-4 d-flex flex-column">
-                            <label class="text-muted">Alternate Mobile no</label>
-                            <h6>
-                                {{distributorFirmDetails?.distributor_firm_contact_details ?
-                                (distributorFirmDetails?.distributor_firm_contact_details?.alternate_mobile ?
-                                distributorFirmDetails?.distributor_firm_contact_details?.alternate_mobile : '--') :
-                                '--' }}
-                            </h6>
-                        </div>
-                        <div class="col-md-4 d-flex flex-column">
-                            <label class="text-muted">Email</label>
-                            <h6>
-                                {{distributorFirmDetails?.distributor_firm_contact_details ?
-                                (distributorFirmDetails?.distributor_firm_contact_details?.email ?
-                                distributorFirmDetails?.distributor_firm_contact_details?.email : '--') :
-                                '--' }}
-                            </h6>
-                        </div>
-                    </div>
-                </nz-card>
-
-                <!-- Credit Details -->
-                <nz-page-header class="header_bg_dark" [nzTitle]="creditDetails">
-                    <ng-template #creditDetails>
-                        <div class="d-flex px-3">
-                            <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
-                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
-                                Credit Details
-                            </h6>
-                        </div>
-                    </ng-template>
-                </nz-page-header>
-                <nz-card class="card-bg-light">
-                    <div class="row">
-                        <div class="col-md-3 d-flex flex-column">
-                            <label class="text-muted">Overall Credit Limit</label>
-                            <h6> {{distributorFirmDetails?.distributor_firm_credit_details ?
-                                (distributorFirmDetails?.distributor_firm_credit_details?.overall_credit_limit ?
-                                distributorFirmDetails?.distributor_firm_credit_details?.overall_credit_limit : '') :
-                                '--' }}</h6>
-                        </div>
-                        <div class="col-md-3 d-flex flex-column">
-                            <label class="text-muted">No. of Disbursement per day</label>
-                            <h6>
-                                {{distributorFirmDetails?.distributor_firm_credit_details ?
-                                (distributorFirmDetails?.distributor_firm_credit_details?.number_of_disbursements_per_day
-                                ?
-                                distributorFirmDetails?.distributor_firm_credit_details?.number_of_disbursements_per_day
-                                : '') :
-                                '--' }}
-                            </h6>
-                        </div>
-                        <div class="col-md-3 d-flex flex-column">
-                            <label class="text-muted">Max Loan Amount</label>
-                            <h6> {{distributorFirmDetails?.distributor_firm_credit_details ?
-                                (distributorFirmDetails?.distributor_firm_credit_details?.maximum_loan_amount_per_customer
-                                ?
-                                distributorFirmDetails?.distributor_firm_credit_details?.maximum_loan_amount_per_customer
-                                : '') :
-                                '--' }}</h6>
-                        </div>
-                        <div class="col-md-3 d-flex flex-column">
-                            <label class="text-muted">Daily Credit Limit</label>
-                            <h6> {{distributorFirmDetails?.distributor_firm_credit_details ?
-                                (distributorFirmDetails?.distributor_firm_credit_details?.daily_credit_limit ?
-                                distributorFirmDetails?.distributor_firm_credit_details?.daily_credit_limit : '') :
-                                '--' }}</h6>
-                        </div>
-                    </div>
-                </nz-card>
-
-                <nz-page-header class="header_bg_dark" [nzTitle]="bankDetails">
-                    <ng-template #bankDetails>
-                        <div class="d-flex px-3">
-                            <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
-                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
-                                Bank Details
-                            </h6>
-                        </div>
-                    </ng-template>
-                </nz-page-header>
-                <nz-card class="card-bg-light">
-                    <div *ngFor="let item of distributorFirmDetails?.distributor_firm_bank_details">
-                        <div class="row">
-                            <div class="col-md-3 d-flex flex-column">
-                                <label class="text-muted">Account Number</label>
-                                <h6>{{item?.account_number ? item?.account_number: '--' }}</h6>
-                            </div>
-                            <div class="col-md-3 d-flex flex-column">
-                                <label class="text-muted">Bank Name</label>
-                                <h6>{{item?.bank_name ? item?.bank_name: '--' }}</h6>
-                            </div>
-
-                            <div class="col-md-3 d-flex flex-column">
-                                <label class="text-muted">IFSC Code</label>
-                                <h6>{{item?.ifsc_code ? item?.ifsc_code: '--' }}</h6>
-                            </div>
-                            <div class="col-md-3 d-flex flex-column">
-                                <label class="text-muted">Branch Address</label>
-                                <h6>{{item?.branch_address ? item?.branch_address: '--' }}</h6>
-                            </div>
-                        </div>
-                    </div>
-                </nz-card>
-
-                <nz-page-header class="header_bg_dark" [nzTitle]="docDetails">
-                    <ng-template #docDetails>
-                        <div class="d-flex px-3">
-                            <i nz-icon nzType="file" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
-                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
-                                Document Details
-                            </h6>
-                        </div>
-                    </ng-template>
-                </nz-page-header>
-                <nz-card class="card-bg-light">
-                    <div class="row">
-                        <div class="col-md-4"
-                            *ngFor="let item of distributorFirmDetails?.distributor_firm_document_details">
-                            <div class="d-block mb-5">
-                                <div class="d-flex">
-                                    <h6>
-                                        {{item?.document_master}}
-                                    </h6>
-                                    <span class="font-size-12 mx-3 text-muted">{{item?.document_status}}</span>
-                                    <!-- <i nz-icon class="pointer mb-1 " nzType="eye" nzTheme="outline"></i> -->
-                                    <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document"
-                                        *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file"
-                                        (click)="_currDocumentData = item; isModalVisible = true; modalAction = 'view';">
-                                        <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a>
-                                </div>
-                                <!-- <div class="d-flex" *ngIf="item.id !== 4">
-                                    <h6>{{item?.name + item?.value}}</h6>
-                                </div> -->
-                            </div>
-                        </div>
-                    </div>
-                </nz-card>
-
-                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="appStatus">
-                    <ng-template #appStatus>
-                        <div class="d-flex px-3">
-                            <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
-                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
-                                Application Status
-                            </h6>
-                        </div>
-                    </ng-template>
-                </nz-page-header>
-                <nz-card class="card-bg-light">
-                    <nz-table #basicTable nzFrontPagination="false" nzShowSizeChanger="false"
-                        [nzData]="applicationStatusList" nzTotal="applicationStatusList?.length">
-                        <thead class="text-white">
-                            <tr>
-                                <th *ngFor="let data of applicationStatusList; index as i">{{data?.name | titlecase}}
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td *ngFor="let data of applicationStatusList; index as i">
-                                    <i *ngIf="data?.value else danger" nz-icon nzType="check-circle"
-                                        class="text-success" nzTheme="fill"></i>
-                                    <ng-template #danger><i nz-icon nzType="close-circle" class="text-danger"
-                                            nzTheme="fill"></i></ng-template>
-
-                                </td>
-                                <!-- <td><i nz-icon nzType="check-circle" class="text-success" nzTheme="fill"></i></td>
-                                <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td>
-                                <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td>
-                                <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td> -->
-                            </tr>
-                        </tbody>
-                    </nz-table>
-                </nz-card>
-            </section>
 
             <!-- Authorized Users -->
             <section *ngIf="selectedIndex == 0 || selectedIndex == 2">
@@ -1107,6 +793,323 @@
                             </tbody>
                         </nz-table>
                     </div>
+                </nz-card>
+            </section>
+
+            
+            <section *ngIf="selectedIndex == 0 || selectedIndex == 1">
+                <nz-page-header class="header_bg_dark" [nzTitle]="firmDetails">
+                    <ng-template #firmDetails>
+                        <div class="d-flex px-3">
+                            <i nz-icon nzType="idcard" class="mr-3 align-self-center text-white" nzTheme="outline"></i>
+                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
+                                Firm Details
+                            </h6>
+                        </div>
+                    </ng-template>
+                </nz-page-header>
+                <nz-card class="card-bg-light">
+                    <div class="row">
+                        <div class="col-md-3 d-flex flex-column">
+                            <label class="text-muted">Firm Name</label>
+                            <h6>{{distributorFirmDetails?.distributor_firm_address_details ?
+                                (distributorFirmDetails?.distributor_firm_address_details?.firm_name?.firm_name ?
+                                distributorFirmDetails?.distributor_firm_address_details?.firm_name?.firm_name : '') :
+                                '--' }}</h6>
+                        </div>
+                        <div class="col-md-3 d-flex flex-column">
+                            <label class="text-muted">Firm Type</label>
+                            <h6>{{distributorFirmDetails?.distributor_firm_address_details ?
+                                (distributorFirmDetails?.distributor_firm_address_details?.firm_type?.firm_type ?
+                                distributorFirmDetails?.distributor_firm_address_details?.firm_type?.firm_type : '') :
+                                '--' }}</h6>
+                        </div>
+                        <div class="col-md-3 d-flex flex-column">
+                            <label class="text-muted">City</label>
+                            <h6>{{distributorFirmDetails?.distributor_firm_address_details ?
+                                (distributorFirmDetails?.distributor_firm_address_details?.city ?
+                                distributorFirmDetails?.distributor_firm_address_details?.city : '') :
+                                '--' }}</h6>
+                        </div>
+                        <div class="col-md-3 d-flex flex-column">
+                            <label class="text-muted">Pincode</label>
+                            <h6>{{distributorFirmDetails?.distributor_firm_address_details ?
+                                (distributorFirmDetails?.distributor_firm_address_details?.pincode ?
+                                distributorFirmDetails?.distributor_firm_address_details?.pincode : '') :
+                                '--' }}</h6>
+                        </div>
+                        <div class="col-md-12 d-flex flex-column">
+                            <label class="text-muted">Address</label>
+                            <h6>
+                                {{distributorFirmDetails?.distributor_firm_address_details ?
+                                (distributorFirmDetails?.distributor_firm_address_details?.firm_full_address?.firm_full_address
+                                ?
+                                distributorFirmDetails?.distributor_firm_address_details?.firm_full_address?.firm_full_address
+                                : '') :
+                                '--' }}
+                            </h6>
+                        </div>
+                    </div>
+                </nz-card>
+
+                <nz-page-header class="header_bg_dark" [nzTitle]="branchDetails">
+                    <ng-template #branchDetails>
+                        <div class="d-flex px-3">
+                            <i nz-icon nzType="idcard" class="mr-3 align-self-center text-white" nzTheme="outline"></i>
+                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
+                                Branch Details
+                            </h6>
+                        </div>
+                    </ng-template>
+                </nz-page-header>
+                <nz-card class="card-bg-light">
+
+                    <div class="row">
+                        <div class="col-md-3 d-flex flex-column">
+                            <label class="text-muted">Branch Name</label>
+                            <h6> {{distributorFirmDetails?.distributor_firm_branch_details ?
+                                (distributorFirmDetails?.distributor_firm_branch_details?.branch_name?.branch_name ?
+                                distributorFirmDetails?.distributor_firm_branch_details?.branch_name?.branch_name : '')
+                                :
+                                '--' }}</h6>
+                        </div>
+                        <div class="col-md-3 d-flex flex-column">
+                            <label class="text-muted">Branch Code</label>
+                            <h6> {{distributorFirmDetails?.distributor_firm_branch_details ?
+                                (distributorFirmDetails?.distributor_firm_branch_details?.branch_code?.branch_code ?
+                                distributorFirmDetails?.distributor_firm_branch_details?.branch_code?.branch_code : '')
+                                :
+                                '--' }}</h6>
+                        </div>
+
+                        <div class="col-md-3 d-flex flex-column">
+                            <label class="text-muted">City/State</label>
+                            <h6> {{distributorFirmDetails?.distributor_firm_branch_details ?
+                                (distributorFirmDetails?.distributor_firm_branch_details?.branch_city_state?.branch_city_state
+                                ?
+                                distributorFirmDetails?.distributor_firm_branch_details?.branch_city_state?.branch_city_state
+                                : '') :
+                                '--' }}</h6>
+                        </div>
+                        <div class="col-md-3 d-flex flex-column">
+                            <label class="text-muted">Pincode</label>
+                            <h6>{{distributorFirmDetails?.distributor_firm_branch_details ?
+                                (distributorFirmDetails?.distributor_firm_branch_details?.pincode?.pincode
+                                ?
+                                distributorFirmDetails?.distributor_firm_branch_details?.pincode?.pincode
+                                : '') :
+                                '--' }}</h6>
+                        </div>
+                        <div class="col-md-12 d-flex flex-column">
+                            <label class="text-muted">Address</label>
+                            <h6>
+                                {{distributorFirmDetails?.distributor_firm_branch_details ?
+                                (distributorFirmDetails?.distributor_firm_branch_details?.branch_full_address?.branch_full_address
+                                ?
+                                distributorFirmDetails?.distributor_firm_branch_details?.branch_full_address?.branch_full_address
+                                : '') :
+                                '--' }}
+                            </h6>
+                        </div>
+
+                    </div>
+                </nz-card>
+                <!-- Contact Details -->
+                <nz-page-header class="header_bg_dark" [nzTitle]="contactDetails">
+                    <ng-template #contactDetails>
+                        <div class="d-flex px-3">
+                            <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
+                                Contact Details
+                            </h6>
+                        </div>
+                    </ng-template>
+                </nz-page-header>
+                <nz-card class="card-bg-light">
+                    <div class="row">
+                        <div class="col-md-4 d-flex flex-column">
+                            <label class="text-muted">Mobile no</label>
+                            <h6>
+                                {{distributorFirmDetails?.distributor_firm_contact_details ?
+                                (distributorFirmDetails?.distributor_firm_contact_details?.mobile ?
+                                distributorFirmDetails?.distributor_firm_contact_details?.mobile : '-') :
+                                '--' }}
+                            </h6>
+                        </div>
+                        <div class="col-md-4 d-flex flex-column">
+                            <label class="text-muted">Alternate Mobile no</label>
+                            <h6>
+                                {{distributorFirmDetails?.distributor_firm_contact_details ?
+                                (distributorFirmDetails?.distributor_firm_contact_details?.alternate_mobile ?
+                                distributorFirmDetails?.distributor_firm_contact_details?.alternate_mobile : '--') :
+                                '--' }}
+                            </h6>
+                        </div>
+                        <div class="col-md-4 d-flex flex-column">
+                            <label class="text-muted">Email</label>
+                            <h6>
+                                {{distributorFirmDetails?.distributor_firm_contact_details ?
+                                (distributorFirmDetails?.distributor_firm_contact_details?.email ?
+                                distributorFirmDetails?.distributor_firm_contact_details?.email : '--') :
+                                '--' }}
+                            </h6>
+                        </div>
+                    </div>
+                </nz-card>
+
+                <!-- Credit Details -->
+                <nz-page-header class="header_bg_dark" [nzTitle]="creditDetails">
+                    <ng-template #creditDetails>
+                        <div class="d-flex px-3">
+                            <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
+                                Credit Details
+                            </h6>
+                        </div>
+                    </ng-template>
+                </nz-page-header>
+                <nz-card class="card-bg-light">
+                    <div class="row">
+                        <div class="col-md-3 d-flex flex-column">
+                            <label class="text-muted">Overall Credit Limit</label>
+                            <h6> {{distributorFirmDetails?.distributor_firm_credit_details ?
+                                (distributorFirmDetails?.distributor_firm_credit_details?.overall_credit_limit ?
+                                distributorFirmDetails?.distributor_firm_credit_details?.overall_credit_limit : '') :
+                                '--' }}</h6>
+                        </div>
+                        <div class="col-md-3 d-flex flex-column">
+                            <label class="text-muted">No. of Disbursement per day</label>
+                            <h6>
+                                {{distributorFirmDetails?.distributor_firm_credit_details ?
+                                (distributorFirmDetails?.distributor_firm_credit_details?.number_of_disbursements_per_day
+                                ?
+                                distributorFirmDetails?.distributor_firm_credit_details?.number_of_disbursements_per_day
+                                : '') :
+                                '--' }}
+                            </h6>
+                        </div>
+                        <div class="col-md-3 d-flex flex-column">
+                            <label class="text-muted">Max Loan Amount</label>
+                            <h6> {{distributorFirmDetails?.distributor_firm_credit_details ?
+                                (distributorFirmDetails?.distributor_firm_credit_details?.maximum_loan_amount_per_customer
+                                ?
+                                distributorFirmDetails?.distributor_firm_credit_details?.maximum_loan_amount_per_customer
+                                : '') :
+                                '--' }}</h6>
+                        </div>
+                        <div class="col-md-3 d-flex flex-column">
+                            <label class="text-muted">Daily Credit Limit</label>
+                            <h6> {{distributorFirmDetails?.distributor_firm_credit_details ?
+                                (distributorFirmDetails?.distributor_firm_credit_details?.daily_credit_limit ?
+                                distributorFirmDetails?.distributor_firm_credit_details?.daily_credit_limit : '') :
+                                '--' }}</h6>
+                        </div>
+                    </div>
+                </nz-card>
+
+                <nz-page-header class="header_bg_dark" [nzTitle]="bankDetails">
+                    <ng-template #bankDetails>
+                        <div class="d-flex px-3">
+                            <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
+                                Bank Details
+                            </h6>
+                        </div>
+                    </ng-template>
+                </nz-page-header>
+                <nz-card class="card-bg-light">
+                    <div *ngFor="let item of distributorFirmDetails?.distributor_firm_bank_details">
+                        <div class="row">
+                            <div class="col-md-3 d-flex flex-column">
+                                <label class="text-muted">Account Number</label>
+                                <h6>{{item?.account_number ? item?.account_number: '--' }}</h6>
+                            </div>
+                            <div class="col-md-3 d-flex flex-column">
+                                <label class="text-muted">Bank Name</label>
+                                <h6>{{item?.bank_name ? item?.bank_name: '--' }}</h6>
+                            </div>
+
+                            <div class="col-md-3 d-flex flex-column">
+                                <label class="text-muted">IFSC Code</label>
+                                <h6>{{item?.ifsc_code ? item?.ifsc_code: '--' }}</h6>
+                            </div>
+                            <div class="col-md-3 d-flex flex-column">
+                                <label class="text-muted">Branch Address</label>
+                                <h6>{{item?.branch_address ? item?.branch_address: '--' }}</h6>
+                            </div>
+                        </div>
+                    </div>
+                </nz-card>
+
+                <nz-page-header class="header_bg_dark" [nzTitle]="docDetails">
+                    <ng-template #docDetails>
+                        <div class="d-flex px-3">
+                            <i nz-icon nzType="file" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
+                                Document Details
+                            </h6>
+                        </div>
+                    </ng-template>
+                </nz-page-header>
+                <nz-card class="card-bg-light">
+                    <div class="row">
+                        <div class="col-md-4"
+                            *ngFor="let item of distributorFirmDetails?.distributor_firm_document_details">
+                            <div class="d-block mb-5">
+                                <div class="d-flex">
+                                    <h6>
+                                        {{item?.document_master}}
+                                    </h6>
+                                    <span class="font-size-12 mx-3 text-muted">{{item?.document_status}}</span>
+                                    <!-- <i nz-icon class="pointer mb-1 " nzType="eye" nzTheme="outline"></i> -->
+                                    <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document"
+                                        *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file"
+                                        (click)="_currDocumentData = item; isModalVisible = true; modalAction = 'view';">
+                                        <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a>
+                                </div>
+                                <!-- <div class="d-flex" *ngIf="item.id !== 4">
+                                    <h6>{{item?.name + item?.value}}</h6>
+                                </div> -->
+                            </div>
+                        </div>
+                    </div>
+                </nz-card>
+
+                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="appStatus">
+                    <ng-template #appStatus>
+                        <div class="d-flex px-3">
+                            <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
+                                Application Status
+                            </h6>
+                        </div>
+                    </ng-template>
+                </nz-page-header>
+                <nz-card class="card-bg-light">
+                    <nz-table #basicTable nzFrontPagination="false" nzShowSizeChanger="false"
+                        [nzData]="applicationStatusList" nzTotal="applicationStatusList?.length">
+                        <thead class="text-white">
+                            <tr>
+                                <th *ngFor="let data of applicationStatusList; index as i">{{data?.name | titlecase}}
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td *ngFor="let data of applicationStatusList; index as i">
+                                    <i *ngIf="data?.value else danger" nz-icon nzType="check-circle"
+                                        class="text-success" nzTheme="fill"></i>
+                                    <ng-template #danger><i nz-icon nzType="close-circle" class="text-danger"
+                                            nzTheme="fill"></i></ng-template>
+
+                                </td>
+                                <!-- <td><i nz-icon nzType="check-circle" class="text-success" nzTheme="fill"></i></td>
+                                <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td>
+                                <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td>
+                                <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td> -->
+                            </tr>
+                        </tbody>
+                    </nz-table>
                 </nz-card>
             </section>
 
