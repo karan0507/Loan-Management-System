@@ -3,38 +3,42 @@
         <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
             <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                 <input type="text" [(ngModel)]="searchValue" (keyup.enter)="getCustomersData()" nz-input
-                    placeholder="Search text"/>
+                    placeholder="Search text" />
             </nz-input-group>
             <ng-template #suffixIconButton>
                 <button nz-button nzType="secondary" (click)="getCustomersData()" nzSearch><i nz-icon
                         nzType="search"></i></button>
             </ng-template>
             <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
-            (click)="resetFilters()" class="ml-2">
-            <i nz-icon nzType="undo"></i>
-        </button>
+                (click)="resetFilters()" class="ml-2">
+                <i nz-icon nzType="undo"></i>
+            </button>
         </div>
         <div class="col-xl-8 mb-0 d-flex justify-content-xl-end flex-wrap">
             <nz-range-picker [(ngModel)]="date" [(ngModel)]="globalDateRangeFilterData" [nzDisabledDate]="disabledDate"
                 (ngModelChange)="getCustomersData()" class="mb-2 mr-2" [nzRanges]="customRanges"></nz-range-picker>
-             <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getCustomersData()" nzAllowClear -->
+            <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getCustomersData()" nzAllowClear -->
             <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
-        <nz-select class="mb-2 mr-2" style="min-width: 10rem;" [(ngModel)]="currDistributor" nzAllowClear
-            (ngModelChange)="getCustomersData()" (nzFocus)="getDistributorList()" (keyup.enter)="global" nzPlaceHolder="Filter By Jeweller Partner">
-            <nz-option *ngFor="let item of distributorList" [nzValue]="item?.id" [nzLabel]="item?.firm_name"></nz-option>
-            <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
-                <span nz-icon nzType="loading" class="loading-icon"></span>
-                Loading Data...
-              </nz-option>
-        </nz-select>
-        <nz-select name="value" class="mb-2" [(ngModel)]="currStatus" style="min-width: 10rem;"  (nzFocus)="statusList = global.getStatus('for_customer')" (ngModelChange)="getCustomersData()" nzPlaceHolder="Choose status" nzAllowClear>
-            <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
-            </nz-option>
-            <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
-                <span nz-icon nzType="loading" class="loading-icon"></span>
-                Loading Data...
-              </nz-option>
-        </nz-select>
+            <nz-select class="mb-2 mr-2" style="min-width: 10rem;" [(ngModel)]="currDistributor" nzAllowClear
+                (ngModelChange)="getCustomersData()" (nzFocus)="getDistributorList()" (keyup.enter)="global"
+                nzPlaceHolder="Filter By Jeweller Partner">
+                <nz-option *ngFor="let item of distributorList" [nzValue]="item?.id" [nzLabel]="item?.firm_name">
+                </nz-option>
+                <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                    <span nz-icon nzType="loading" class="loading-icon"></span>
+                    Loading Data...
+                </nz-option>
+            </nz-select>
+            <nz-select name="value" class="mb-2" [(ngModel)]="currStatus" style="min-width: 10rem;"
+                (nzFocus)="statusList = global.getStatus('for_customer')" (ngModelChange)="getCustomersData()"
+                nzPlaceHolder="Choose status" nzAllowClear>
+                <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
+                </nz-option>
+                <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
+                    <span nz-icon nzType="loading" class="loading-icon"></span>
+                    Loading Data...
+                </nz-option>
+            </nz-select>
         </div>
     </div>
     <div class="totalCount">
@@ -50,21 +54,21 @@
                         [nzIndeterminate]=" customersDataset[0] ? indeterminate : false"
                         (nzCheckedChange)="customersDataset[0] ? onAllChecked($event) : false">
                     </th> -->
-                    <th>Sr. No</th>
-                    <th  class="text-left">Name</th>
+                    <th nzWidth="4rem">Sr. No</th>
+                    <th nzWidth="8rem" class="text-left">Name</th>
                     <th nzWidth="8rem">Cust ID</th>
-                    <th >Mobile No.</th>
-                    <th >Branch Name</th>
-                    <th>#Loans</th>
-                    <th ># Jeweller Partner</th>
-                    <th>Total Loan Amount Outstanding</th>
-                    <th>Total Principle Amount Outstanding </th>
-                    <th>Total Interest Amount Outstanding</th>
-                    <th >Created On</th>
-                    <th>Created By</th>
-                    <th nzRight>Status</th>
+                    <th nzWidth="8rem">Mobile No.</th>
+                    <th nzWidth="8rem">Branch Name</th>
+                    <th nzWidth="8rem">#Loans</th>
+                    <th nzWidth="8rem"># Jeweller Partner</th>
+                    <th nzWidth="10rem">Total Loan Amount Outstanding</th>
+                    <th nzWidth="10rem">Total Principle Amount Outstanding </th>
+                    <th nzWidth="10rem">Total Interest Outstanding</th>
+                    <th nzWidth="8rem">Created On</th>
+                    <th nzWidth="8rem" >Created By</th>
+                    <th nzWidth="8rem" nzRight>Status</th>
                     <!-- <th>Remarks</th> -->
-                    <th nzRight>Action</th>
+                    <th nzWidth="8rem" nzRight>Action</th>
                 </tr>
             </thead>
             <tbody>
@@ -74,35 +78,43 @@
                             (nzExpandChange)="onExpandChange(data.id, $event, i)"></td> -->
                         <!-- <td nzWidth="2rem" [nzChecked]="setOfCheckedId.has(data.id)" [nzDisabled]="data.disabled"
                             (nzCheckedChange)="onItemChecked(data.id, $event)"></td> -->
-                        <td *ngIf="page == 1">{{i+1}}</td>
-                        <td *ngIf="page > 1">{{( (page-1) * globalPageSize) + (i+1)}}</td>
-                        <td  class="text-left">
-                            <a [routerLink]="['view-customer']" [queryParams]="{id:data.id}">  {{ (data?.first_name ? data?.first_name : '')  + ' ' + (data?.middle_name ? data?.middle_name : '' ) + ' ' + (data?.last_name ? data?.last_name : '') }}</a>  
-                            </td>
+                        <td nzWidth="4rem" *ngIf="page == 1">{{i+1}}</td>
+                        <td nzWidth="4rem" *ngIf="page > 1">{{( (page-1) * globalPageSize) + (i+1)}}</td>
+                        <td nzWidth="8rem" class="text-left">
+                            <a [routerLink]="['view-customer']" [queryParams]="{id:data.id}"> {{ (data?.first_name ?
+                                data?.first_name : '') + ' ' + (data?.middle_name ? data?.middle_name : '' ) + ' ' +
+                                (data?.last_name ? data?.last_name : '') }}</a>
+                        </td>
                         <td nzWidth="8rem" class="text-left">{{data?.customer_code}}</td>
-                        <td >{{data?.mobile_number}}    </td>
-                        <td >{{data?.branch?.branch_name ? data?.branch?.branch_name : '--'}}</td>
-                        <td>
+                        <td nzWidth="8rem">{{data?.mobile_number}} </td>
+                        <td nzWidth="8rem">{{data?.branch?.branch_name ? data?.branch?.branch_name : '--'}}</td>
+                        <td nzWidth="8rem">
                             <!-- isCountModal = true; _currCountData = data?.loans; title = 'Loans' -->
-                            <div [ngClass]="data?.loans?.length > 0 ? 'pointer' : ''" [style.pointer-events]="data?.loans?.length > 0 ? 'auto' : 'none'" [routerLink]="['view-customer']" [queryParams]="{id:data.id, tabSection:1}">
+                            <div [ngClass]="data?.loans?.length > 0 ? 'pointer' : ''"
+                                [style.pointer-events]="data?.loans?.length > 0 ? 'auto' : 'none'"
+                                [routerLink]="['view-customer']" [queryParams]="{id:data.id, tabSection:1}">
                                 {{data?.loans?.length > 0 ? (data?.loans?.length) : '-' }}
                             </div>
                         </td>
-                        <td >
-                            <div [ngClass]="data?.distributor?.length > 0 ? 'pointer' : ''" [style.pointer-events]="data?.distributor?.length > 0 ? 'auto' : 'none'" [routerLink]="['view-customer']" [queryParams]="{id:data.id, tabSection:3}">
+                        <td nzWidth="8rem">
+                            <div [ngClass]="data?.distributor?.length > 0 ? 'pointer' : ''"
+                                [style.pointer-events]="data?.distributor?.length > 0 ? 'auto' : 'none'"
+                                [routerLink]="['view-customer']" [queryParams]="{id:data.id, tabSection:3}">
                                 {{data?.distributor?.length > 0 ? (data?.distributor?.length) : '-' }}
                             </div>
                         </td>
-                        <td>₹{{data?.total_loan_amount ? data?.total_loan_amount : '0'}}
+
+                        <!-- Need to add the new 3 cols Value here for next 3 td's -->
+                        <td nzWidth="10rem">₹{{data?.total_loan_amount ? data?.total_loan_amount : '0'}}
                         </td>
-                        <td>₹{{ data?.outstanding_amount ? data?.outstanding_amount :
+                        <td nzWidth="10rem">₹{{ data?.outstanding_amount ? data?.outstanding_amount :
                             '0' }}</td>
-                            <td>₹{{ data?.outstanding_amount ? data?.outstanding_amount :
-                                '0' }}</td>
-                        <td >{{ data?.created_at ? (data?.created_at | date: "medium") : '--' }}</td>
-                        <td>{{(data?.created_by ?  ' ' + data?.created_by  : '-')}}</td>
-                        <td nzRight>{{data?.status ? data?.status : ''}}</td>
-                        <td nzRight>
+                        <td nzWidth="10rem">₹{{ data?.outstanding_amount ? data?.outstanding_amount :
+                            '0' }}</td>
+                        <td nzWidth="8rem">{{ data?.created_at ? (data?.created_at | date: "medium") : '--' }}</td>
+                        <td nzWidth="8rem" >{{(data?.created_by ? ' ' + data?.created_by : '-')}}</td>
+                        <td nzWidth="8rem" nzRight>{{data?.status ? data?.status : ''}}</td>
+                        <td nzWidth="8rem" nzRight>
                             <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false" [nzTrigger]="'click'"
                                 [nzPlacement]="'bottomRight'" [nzDropdownMenu]="latestUploadDropDown">
                                 <i nz-icon nzType="ellipsis" theme="outline"></i>
@@ -111,10 +123,12 @@
                                 <ul nz-menu>
                                     <!-- [routerLink]="['edit-form']" [queryParams]="{id: data?.id}" -->
                                     <!-- *ngxPermissionsOnly="['edit_application']" -->
-                                    <li nz-menu-item *ngxPermissionsOnly="'view_customer_dashboard'" [routerLink]="['view-customer']" [queryParams]="{id:data.id}">
+                                    <li nz-menu-item *ngxPermissionsOnly="'view_customer_dashboard'"
+                                        [routerLink]="['view-customer']" [queryParams]="{id:data.id}">
                                         <span class="m-l-5">View Customer</span>
                                     </li>
-                                    <li nz-menu-item *ngxPermissionsOnly="'edit_customer'"  [routerLink]="['edit-customer']" [queryParams]="{id:data.id}">
+                                    <li nz-menu-item *ngxPermissionsOnly="'edit_customer'"
+                                        [routerLink]="['edit-customer']" [queryParams]="{id:data.id}">
                                         <span class="m-l-5">Edit</span>
                                     </li>
                                     <!-- nz-popconfirm

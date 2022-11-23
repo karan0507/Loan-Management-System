@@ -148,7 +148,7 @@ export class ViewCustomerComponent implements OnInit {
 
   dashboardCardData:any =[ 
     { name: 'Total Active Loans', value:2, src: '../../../assets/images/icons/Group 147222.svg' },
-  { name: 'Total Collaterals', value:2,src: '../../../assets/images/icons/Group 147194.svg' },
+  { name: 'Total Collaterals Peices', value:2,src: '../../../assets/images/icons/Group 147194.svg' },
   { name: 'Total Jeweller Partner', value:2, src: '../../../assets/images/icons/Group 147218.svg' },
 ]
   viewDistTabs = [
@@ -334,7 +334,7 @@ export class ViewCustomerComponent implements OnInit {
         this.dashboardCardData = this.dashboardCardData.map(item => {
           if(item.name == "Total Active Loans"){
            return{...item, value : this.total_eligible.total_active_loan ? this.total_eligible.total_active_loan: 0}
-          }else if(item.name == "Total Collaterals"){
+          }else if(item.name == "Total Collaterals Peices"){
            return {...item, value : this.total_eligible.total_collateral_loan ? this.total_eligible.total_collateral_loan : 0}
           }else if(item.name == "Total Jeweller Partner"){
            return {...item, value : this.total_eligible.distributors ? this.total_eligible.distributors: 0}

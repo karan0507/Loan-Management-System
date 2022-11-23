@@ -49,7 +49,7 @@ export class TransactionComponent implements OnInit {
   isApproveTransaction: boolean = false;
   dateFilterValues: any;
   selectedIndex: number;
-  currTransactionType : any = null;
+  currTransactionType: any = null;
   tableRadio: string = 'all';
 
   ngOnInit(): void {
@@ -58,7 +58,7 @@ export class TransactionComponent implements OnInit {
     this.ac_route.queryParams.subscribe((params: any) => {
       if (params['tabSection']) {
         this.selectedIndex = Number(params['tabSection'])
-        
+
       } else {
         this.selectedIndex = 0
       }
@@ -74,33 +74,33 @@ export class TransactionComponent implements OnInit {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
       data['page'] = this.page
-      data['limit']= this.globalPageSize
+      data['limit'] = this.globalPageSize
     }
     else {
       data['page'] = this.page
-      data['limit']= this.globalPageSize
+      data['limit'] = this.globalPageSize
     }
     if (this.dateFilterValues?.length > 0) {
-      form.append('from_date',moment(this.dateFilterValues[0]).format("YYYY-MM-DD")) 
-      form.append('to_date',moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
+      form.append('from_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
+      form.append('to_date', moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
     }
-    if(this.currTransactionType){
-      form.append('txn_type',this.currTransactionType)
+    if (this.currTransactionType) {
+      form.append('txn_type', this.currTransactionType)
     }
     if (this.searchValue) {
       this.page = 1;
-      data['page']= this.page
-      form.append('search_param',this.searchValue)
+      data['page'] = this.page
+      form.append('search_param', this.searchValue)
     }
     // data['txn_type' "Disbursement")
     if (this.selectedIndex) {
-      form.append('txn_entry_type',(this.selectedIndex == 1 || this.selectedIndex == 3) ? "CREDIT" : "DEBIT");
+      form.append('txn_entry_type', (this.selectedIndex == 1 || this.selectedIndex == 3) ? "CREDIT" : "DEBIT");
       // data['txn_entry_type'this.selectedIndex == 1 ? "CREDIT" : "DEBIT")
     }
     if (this.currPayStatus) {
       form.append('payment_status', this.currPayStatus)
     } else if (this.selectedIndex >= 3) {
-      form.append('payment_status',"IN PROGRESS")
+      form.append('payment_status', "IN PROGRESS")
     }
 
 
@@ -149,4 +149,26 @@ export class TransactionComponent implements OnInit {
     this.getTransactionList()
   }
 
+  exportTransactionList() {
+    let params = {}
+    if (this.searchValue) {
+      params['keyword'] = this.searchValue
+    }
+    if (this.dateFilterValues?.length > 0) {
+      params['start_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
+      params['end_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
+    }
+    if (this.currPayStatus) {
+      params['txn_status'] = this.currPayStatus
+    }
+    if (this.currTransactionType) {
+      params['txn_type'] = this.currTransactionType
+    }
+    this.http.exportCommonLMSData(params).subscribe((res: any) => {
+      if (res) {
+        this.global.lmsGlobalExportLists('transaction', res)
+      }
+    })
+
+  }
 }

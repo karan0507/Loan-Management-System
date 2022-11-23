@@ -1,6 +1,7 @@
 import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators, FormBuilder } from '@angular/forms';
 import { differenceInCalendarDays } from 'date-fns';
+import * as moment from 'moment';
 import { valueFunctionProp } from 'ng-zorro-antd/core/util';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
@@ -78,8 +79,8 @@ export class LendersComponent implements OnInit {
     }
 
     if (this.dateFilterValues && (this.dateFilterValues[0])) {
-      let start_date = this.formatDate(this.dateFilterValues[0]);
-      let end_date = this.formatDate(this.dateFilterValues[1]);
+      let start_date = moment(this.dateFilterValues[0]).format("YYYY-MM-DD");
+      let end_date = moment(this.dateFilterValues[1]).format("YYYY-MM-DD");
       data['from_date'] = start_date;
       data['to_date'] = end_date;
     }
@@ -173,20 +174,6 @@ export class LendersComponent implements OnInit {
   }
   //date filter
   dateFilterValues: any;
-
-  formatDate(date) {
-    var d = new Date(date),
-      month = '' + (d.getMonth() + 1),
-      day = '' + d.getDate(),
-      year = d.getFullYear();
-
-    if (month.length < 2)
-      month = '0' + month;
-    if (day.length < 2)
-      day = '0' + day;
-
-    return [year, month, day].join('-');
-  }
 
   //filter by
   status: any;

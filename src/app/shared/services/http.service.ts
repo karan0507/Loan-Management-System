@@ -251,6 +251,11 @@ public getDistributorLenderList(data){
     return this.http.get(this.url + `loan/fetch-loan-dashboard-transactions-list/`, {params: data})
   }
 
+  public exportCommonLMSData(data){
+    return this.http.get(this.url + `internal-admin/admin-export-transaction/`, {params: data,responseType: 'blob'})
+  }
+  
+
   public getCustomerAdminDetails(id){
     return this.http.get(this.url + `customer/customer_admin-detail_dashboard/`+id)
   }
@@ -408,7 +413,9 @@ public getDistributorLenderList(data){
   public changeLoanDetails() {
     return this.http.get(this.url + '')
   }
-
+  public exportLoanDetails(data) {
+    return this.http.get(this.url + ``, {params: data,responseType: 'blob'})
+  }
   public getEscrowStatementList(data) {
     return this.http.get(this.url + 'internal-admin/admin-escrow-statement/', {params:data});
   }

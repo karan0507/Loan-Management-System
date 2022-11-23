@@ -58,8 +58,8 @@
                         <td>{{data.credit ? 'CR' : 'DR'}}</td>
                         <td>{{'₹' + (data.amount ? data.amount : '0')}}</td>
                         <td>{{data?.source_id ? data?.source_id : '-' }}</td>
-                        <td>{{data.transaction_id ? data.transaction_id : '-'}}</td>
-                        <td>{{data.loan_id ? data.loan_id : '-'}}</td>
+                        <td>{{data?.kvix_transaction_data ? data?.kvix_transaction_data.transaction_id : '-'}}</td>
+                        <td>{{data?.kvix_transaction_data ? data?.kvix_transaction_data?.loan_request_id : '-'}}</td>
                         <td>{{data.payer_name ? data.payer_name : '-'}}</td>
                         <td>{{data.payer_account ? data.payer_account : '-'}}</td>
                         <td>{{data.payer_ifsc ? data.payer_ifsc : '-'}}</td>
