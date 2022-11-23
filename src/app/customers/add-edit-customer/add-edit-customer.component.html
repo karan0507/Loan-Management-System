@@ -18,9 +18,9 @@
                     <nz-form-item>
                         <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left">Customer Code
                         </nz-form-label>
-                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your firm code!">
+                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your customer code!">
                             <input type="text" [readonly]="true" nz-input formControlName="firm_code"
-                                placeholder="Firm Code" (change)="isDirty= true" />
+                                placeholder="Customer Code" (change)="isDirty= true" />
                         </nz-form-control>
                     </nz-form-item>
                 </div>
@@ -100,10 +100,10 @@
                     <nz-form-item>
                         <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Relation Name
                         </nz-form-label>
-                        <nz-form-control [nzSm]="16" [nzXs]="24" [nzErrorTip]="'Please enter name!'">
+                        <nz-form-control [nzSm]="16" [nzXs]="24" [nzErrorTip]="'Please select relation type'">
                             <nz-input-group [nzAddOnBefore]="relationPre">
                                 <ng-template #relationPre>
-                                    <nz-select class="mr-2" nzPlaceHolder="Select firm name" (click)="isDirty= true"
+                                    <nz-select class="mr-2" nzPlaceHolder="Select relation type" (click)="isDirty= true"
                                     formControlName="relation_type" nzShowSearch nzAllowClear>
                                     <nz-option *ngFor="let item of relationShipData" [nzValue]="item?.id"
                                         [nzLabel]="item?.relation"></nz-option>
@@ -121,7 +121,7 @@
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" [nzErrorTip]="'Please select occupation!'">
                             <nz-input-group>
-                                <nz-select class="w-100" nzPlaceHolder="Select firm name" (click)="isDirty= true"
+                                <nz-select class="w-100" nzPlaceHolder="Select occupation type" (click)="isDirty= true"
                                     formControlName="occupation" nzShowSearch nzAllowClear>
                                     <nz-option *ngFor="let item of occupationData" [nzValue]="item?.id"
                                         [nzLabel]="item?.occupation"></nz-option>
@@ -145,44 +145,6 @@
                 </div>
             </div>
 
-            <!-- <nz-divider></nz-divider>
-            <h5 class="font-weight-bold">Contact Details</h5>
-            <div class="row">
-                <div class="col-md-6">
-                    <nz-form-item>
-                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Phone no
-                        </nz-form-label>
-                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your phone no!">
-                            <nz-input-group>
-                                <input type="text" nz-input formControlName="phone_no" placeholder="Enter Phone no" />
-                            </nz-input-group>
-                        </nz-form-control>
-                    </nz-form-item>
-                </div>
-                <div class="col-md-6">
-                    <nz-form-item>
-                        <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" nzRequired>Email
-                        </nz-form-label>
-                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your email!">
-                            <nz-input-group>
-                                <input type="text" nz-input formControlName="email" placeholder="Enter Email" />
-                            </nz-input-group>
-                        </nz-form-control>
-                    </nz-form-item>
-                </div>
-                <div class="col-md-6">
-                    <nz-form-item>
-                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Alternate Phone no
-                        </nz-form-label>
-                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your phone no!">
-                            <nz-input-group>
-                                <input type="text" max="10" nz-input formControlName="alt_phone_no"
-                                    placeholder="Enter alt phone no" />
-                            </nz-input-group>
-                        </nz-form-control>
-                    </nz-form-item>
-                </div>
-            </div> -->
             <nz-divider></nz-divider>
 
 
