@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { differenceInCalendarDays } from 'date-fns';
+import * as moment from 'moment';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
@@ -81,8 +82,8 @@ customRanges = {
       data['keyword'] = this.searchValue
     }
     if (this.dateFilterValues && (this.dateFilterValues[0])) {
-      let start_date = this.formatDate(this.dateFilterValues[0]);
-      let end_date = this.formatDate(this.dateFilterValues[1]);
+      let start_date =  moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
+      let end_date = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
       data['start_date'] = start_date;
       data['end_date'] = end_date;
     }
@@ -110,22 +111,7 @@ customRanges = {
   }
 
    //date filter
-   dateFilterValues: any;
-
-   formatDate(date) {
-     var d = new Date(date),
-       month = '' + (d.getMonth() + 1),
-       day = '' + d.getDate(),
-       year = d.getFullYear();
- 
-     if (month.length < 2)
-       month = '0' + month;
-     if (day.length < 2)
-       day = '0' + day;
- 
-     return [year, month, day].join('-');
-   }
- 
+   dateFilterValues: any; 
 
   resetFilters() {
     this.searchValue = null;
@@ -152,5 +138,32 @@ customRanges = {
     })
   }
 
+  exportLoanList() {
+    let params = {}
+    if (this.searchValue) {
+      params['keyword'] = this.searchValue
+    }
+    if (this.dateFilterValues?.length > 0) {
+      params['start_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
+      params['end_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
+    }
+    if (this.distributorFilter) {
+      params['txn_status'] = this.distributorFilter
+    }
+    if (this.customerFilter) {
+      params['txn_type'] = this.customerFilter
+    }
+
+    if (this.status) {
+      params['txn_type'] = this.status
+    }
+
+    this.http.exportCommonLMSData(params).subscribe((res: any) => {
+      if (res) {
+        this.global.lmsGlobalExportLists('LoanList', res)
+      }
+    })
+
+  }
  
 }

@@ -54,6 +54,12 @@ export class GlobalServicesService {
             this.message.remove(generateloader);
       }
 
+      lmsGlobalExportLists(fileName, data) {
+            const generateloader = this.message.loading('Generating File..', { nzDuration: 0 }).messageId;
+            FileSaver.saveAs(data, fileName + `.xlsx`)
+            this.message.remove(generateloader);
+      }
+
       exportMasterSectionModule(res, section, file_formate?) {
             const pdfBlob = new Blob([res], { type: "application/pdf" })
             const blob = new Blob([res], { type: 'application/pdf' });
@@ -73,7 +79,7 @@ export class GlobalServicesService {
 
       isLoading: boolean = false;
       getDataForKeyEvent(type, search?, delivery_type?) {
-           this.searchList=[];
+            this.searchList = [];
             this.isLoading = true;
             clearTimeout(this.debounce);
             this.debounce = setTimeout(() => {
@@ -86,7 +92,7 @@ export class GlobalServicesService {
                         this.http.getBranchList(data).subscribe((res: any) => {
                               if (res?.success) {
                                     this.searchList = res?.data?.results;
-                                    this.isLoading=false;
+                                    this.isLoading = false;
                               }
                         })
                   }
@@ -98,7 +104,7 @@ export class GlobalServicesService {
                         this.http.getDistributorsList(data).subscribe((res: any) => {
                               if (res?.success) {
                                     this.searchList = res?.data?.results;
-                                    this.isLoading=false;
+                                    this.isLoading = false;
                               }
                         })
 
@@ -111,7 +117,7 @@ export class GlobalServicesService {
                         this.http.getCustomersList(data).subscribe((res: any) => {
                               if (res?.success) {
                                     this.searchList = res?.data?.results;
-                                    this.isLoading=false;
+                                    this.isLoading = false;
                               }
                         })
                   }
@@ -123,7 +129,7 @@ export class GlobalServicesService {
                         this.http.getLMSLoansList(data).subscribe((res: any) => {
                               if (res?.success) {
                                     this.searchList = res?.data?.results;
-                                    this.isLoading=false;
+                                    this.isLoading = false;
                               }
                         })
 
@@ -136,7 +142,7 @@ export class GlobalServicesService {
                         this.http.getVaultList(data).subscribe((res: any) => {
                               if (res?.success) {
                                     this.searchList = res?.data?.results;
-                                    this.isLoading=false;
+                                    this.isLoading = false;
                               }
                         })
 
@@ -149,7 +155,7 @@ export class GlobalServicesService {
                         this.http.getParentLendersList(data).subscribe((res: any) => {
                               if (res?.success) {
                                     this.searchList = res?.data?.results;
-                                    this.isLoading=false;
+                                    this.isLoading = false;
                               }
                         })
 
@@ -162,7 +168,7 @@ export class GlobalServicesService {
                         this.http.getRoles().subscribe((res: any) => {
                               if (res?.success) {
                                     this.searchList = res?.data;
-                                    this.isLoading=false;
+                                    this.isLoading = false;
                               }
                         })
 
@@ -175,7 +181,7 @@ export class GlobalServicesService {
                         this.http.getDesignations().subscribe((res: any) => {
                               if (res?.success) {
                                     this.searchList = res?.data;
-                                    this.isLoading=false;
+                                    this.isLoading = false;
                               }
                         })
 
@@ -188,7 +194,7 @@ export class GlobalServicesService {
                         this.http.getTeamDepartments().subscribe((res: any) => {
                               if (res?.success) {
                                     this.searchList = res?.data;
-                                    this.isLoading=false;
+                                    this.isLoading = false;
                               }
                         })
 
@@ -201,7 +207,7 @@ export class GlobalServicesService {
                         this.http.getReportingManagers().subscribe((res: any) => {
                               if (res?.success) {
                                     this.searchList = res?.data?.results;
-                                    this.isLoading=false;
+                                    this.isLoading = false;
                               }
                         })
 
@@ -214,7 +220,7 @@ export class GlobalServicesService {
                         this.http.getStates().subscribe((res: any) => {
                               if (res?.success) {
                                     this.searchList = res?.data;
-                                    this.isLoading=false;
+                                    this.isLoading = false;
                               }
                         })
 
@@ -234,7 +240,7 @@ export class GlobalServicesService {
                         this.http.getEmployeeList(data).subscribe((res: any) => {
                               if (res?.success) {
                                     this.searchList = res?.data?.results
-                                    this.isLoading=false;
+                                    this.isLoading = false;
                               }
                         })
 
@@ -245,19 +251,19 @@ export class GlobalServicesService {
       }
 
       globalLoader: boolean = false;
-      getStatus(gateway?,currStatus?) {
+      getStatus(gateway?, currStatus?) {
             this.statusList = []
             this.globalLoader = true;
             let data = { status: gateway }
             this.http.getStatusForActions(data).subscribe((res: any) => {
                   if (res?.success) {
                         this.globalLoader = false;
-                        if(currStatus == 'Approved' && (gateway == 'for_distributor' || gateway == 'for_distributor_user' ||gateway == 'for_customer')){
-                              this.statusList = [res?.data?.find(item=>item?.name == 'Block')]
-                        }else{
+                        if (currStatus == 'Approved' && (gateway == 'for_distributor' || gateway == 'for_distributor_user' || gateway == 'for_customer')) {
+                              this.statusList = [res?.data?.find(item => item?.name == 'Block')]
+                        } else {
                               this.statusList = res?.data
                         }
-                        
+
                   }
             })
       }

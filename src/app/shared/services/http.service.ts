@@ -251,6 +251,11 @@ public getDistributorLenderList(data){
     return this.http.get(this.url + `loan/fetch-loan-dashboard-transactions-list/`, {params: data})
   }
 
+  public exportCommonLMSData(data){
+    return this.http.get(this.url + `internal-admin/admin-export-transaction/`, {params: data,responseType: 'blob'})
+  }
+  
+
   public getCustomerAdminDetails(id){
     return this.http.get(this.url + `customer/customer_admin-detail_dashboard/`+id)
   }

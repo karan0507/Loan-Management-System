@@ -5,6 +5,7 @@ import { HttpService } from 'src/app/shared/services/http.service';
 import { differenceInCalendarDays } from 'date-fns';
 import { Router } from '@angular/router';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-branches',
@@ -75,8 +76,8 @@ export class BranchesComponent implements OnInit {
     }
 
     if (this.dateFilterValues && (this.dateFilterValues[0])) {
-      let start_date = this.formatDate(this.dateFilterValues[0]);
-      let end_date = this.formatDate(this.dateFilterValues[1]);
+      let start_date = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
+      let end_date = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
       data['start_date'] = start_date;
       data['end_date'] = end_date;
     }
@@ -140,21 +141,7 @@ export class BranchesComponent implements OnInit {
 
   //date filter
   dateFilterValues: any;
-
-  formatDate(date) {
-    var d = new Date(date),
-      month = '' + (d.getMonth() + 1),
-      day = '' + d.getDate(),
-      year = d.getFullYear();
-
-    if (month.length < 2)
-      month = '0' + month;
-    if (day.length < 2)
-      day = '0' + day;
-
-    return [year, month, day].join('-');
-  }
-
+  
   //filter by
   status:any;
 
