@@ -28,19 +28,25 @@
             <nz-table #rowSelectionTable [nzData]="tableData" [nzTotal]="total_count" [nzFrontPagination]="false"
                 [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
                 (nzQueryParams)="tableData[0] ? getEsrowStatement($event) : null" [nzShowTotal]="botTotalCount"
-                [nzLoading]="api_loader['listLoader']" [nzScroll]="{ x: '1500px', y: '50vh' }">
+                [nzLoading]="api_loader['listLoader']" [nzScroll]="{ x: '1400px', y: '50vh' }">
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
                         <th>Transaction Date</th>
                         <th>Type</th>
                         <th>Amount</th>
+                        <th>Payout Id</th>
                         <th>Transaction ID</th>
                         <th>Loan ID</th>
+                        <th>Payer Name</th>
+                        <th>Payer Acc</th>
+                        <th>Payeer IFSC</th>
+                        <th>UTR</th>
+                        <th>Status</th>
                         <th>Remarks</th>
                         <th>Cheque no</th>
-                        <th>Balance</th>
-                        <th>Value Date</th>
+                        <th nzRight>Balance</th>
+                        <th nzRight>Value Date</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -48,26 +54,21 @@
 
                         <td *ngIf="page == 1">{{i+1}}</td>
                         <td *ngIf="page > 1">{{( (page-1) * globalPageSize) + (i+1)}}</td>
-                        <!-- <td>1</td>
-                    <td>May 18, 2022, 12:45:51 PM</td>
-                    <td>DR</td>
-                    <td>₹ {{(500)}}</td>
-                    <td>16516641</td>
-                    <td>L-00001</td>
-                    <td>UPI/054151/ICICI</td>
-                    <td>-</td>
-                    <td>₹ {{(50000)}}</td>
-                    <td>02-02-2020</td> -->
-
-                        <td>{{data.transaction_datetime ? (data.transaction_datetime | date:'meduim') : '--' }}</td>
+                        <td>{{data.transaction_datetime ? (data.transaction_datetime | date:'medium') : '--' }}</td>
                         <td>{{data.credit ? 'CR' : 'DR'}}</td>
                         <td>{{'₹' + (data.amount ? data.amount : '0')}}</td>
-                        <td>{{data.transaction_id}}</td>
-                        <td>{{data.loan_id}}</td>
+                        <td>{{data?.source_id ? data?.source_id : '-' }}</td>
+                        <td>{{data.transaction_id ? data.transaction_id : '-'}}</td>
+                        <td>{{data.loan_id ? data.loan_id : '-'}}</td>
+                        <td>{{data.payer_name ? data.payer_name : '-'}}</td>
+                        <td>{{data.payer_account ? data.payer_account : '-'}}</td>
+                        <td>{{data.payer_ifsc ? data.payer_ifsc : '-'}}</td>
+                        <td>{{data.utr ? data.utr : '-'}}</td>
+                        <td>{{data?.status ? data?.status : '-'}}</td>
                         <td>{{data.remarks}}</td>
                         <td>{{data.cheque_no}}</td>
-                        <td>{{data.balance}}</td>
-                        <td>{{data.value_date}}</td>
+                        <td nzRight>{{data.balance}}</td>
+                        <td nzRight>{{data.value_date}}</td>
                     </tr>
                 </tbody>
             </nz-table>

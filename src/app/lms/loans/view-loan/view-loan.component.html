@@ -1,6 +1,10 @@
 <nz-card>
      <!-- loan details  -->
      <nz-card [nzLoading]="this.cardLoader['dashboard']">
+        <div class="d-flex justify-content-start">
+        <h4>    <i (click)="onBack()" nz-icon nzType="arrow-left" class="pointer font-weight-bold mr-3 mb-3 align-self-center"
+            nzTheme="outline"></i></h4>
+        </div>
         <div class="row">
             <div class="col-md-3 d-flex flex-wrap">
                 <h5 class="me-1">Loan ID - </h5>
@@ -259,18 +263,29 @@
         <nz-dropdown-menu #editMenu="nzDropdownMenu">
             <ul nz-menu>
                 <li nz-menu-item routerLink="/lms/loans/edit-loan"
-                [queryParams]="{id: details?.id}">Edit</li>
+                [queryParams]="{id: loanId}">Edit</li>
                 <li nz-menu-item>Upload Agreement</li>
-                <li nz-menu-item routerLink="/lms/loans/loan-approval"
-                [queryParams]="{id : details?.id}"
+                <li nz-menu-item (click)="isModalVisible= true"
                 >View Agreement</li>
-                <li nz-menu-item *ngIf="loanDetails?.loan_status !== 'Disbursed' || loanDetails?.loan_status !== 'Closed' || loanDetails?.loan_status !== 'Rejected'" (click)="isModalOpen=true">Change Status</li>
+                <li nz-menu-item *ngIf="!(loanDetails?.loan_status == 'Disbursed' || loanDetails?.loan_status == 'Closed' || loanDetails?.loan_status == 'Approved' || loanDetails?.loan_status == 'Rejected')" (click)="isModalOpen=true">Change Status</li>
             </ul>
         </nz-dropdown-menu>
 
     </ng-template> 
 </nz-card>
-
+<nz-modal [(nzVisible)]="isModalVisible" nzClassName="titleContent" [nzBodyStyle]="{height:'100vh', top: '10px'}"
+[nzWidth]="1000" [nzTitle]="'View Agreement'" [nzClosable]="true "
+(nzOnCancel)="handleCancel()" [nzFooter]="footer">
+<ng-container *ngIf="loanAgreement">
+    <div class="h-100">
+        <iframe class="w-100 h-100" [src]="loanAgreement" type=""></iframe>
+    </div>
+</ng-container>
+<label *ngIf="!loanAgreement"
+    class="d-flex justify-content-center text-danger mr-3 align-items-center"><i nz-icon class="mr-3"
+        nzType="stop" nzTheme="outline"></i>{{'No Agreement Available'}}</label>
+</nz-modal>
+<ng-template #footer></ng-template>
 
 <section>
    <app-status-change-modal [isModalOpen]="isModalOpen" [stackHolder]="'for_lms'" [isOkLoading]="api_call_loader['button']" (statusChange)="onStatusChange($event)" (closeModal)="isModalOpen= $event"></app-status-change-modal>

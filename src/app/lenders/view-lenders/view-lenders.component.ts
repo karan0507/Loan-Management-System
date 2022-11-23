@@ -124,7 +124,8 @@ export class ViewLendersComponent implements OnInit {
 
   onStatusChange(data){
     this.isOkLoading=true;
-    this.http.makeBranchActiveInactive(this.viewId, data.status).subscribe(res=>{
+    let params = {status_id:data.status}
+    this.http.changeLenderStatus(this.viewId, params).subscribe((res : any)=>{
       if (res?.success) {
         this.getLenderDetails();
         this.message.success(res?.message);

@@ -1,3 +1,4 @@
+import { DomSanitizer } from '@angular/platform-browser';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
@@ -58,9 +59,10 @@ export class ViewLoanComponent implements OnInit {
     { name: 'Interest Rate', value: '8 %', src: '../../../assets/images/icons/Group 147194.svg' },
     { name: 'Due Date', value: '5th Nov 2022', src: '../../../assets/images/icons/Group 147218.svg' },
   ]
-
+  loanAgreement:any;
+  isModalVisible : boolean = false;
   constructor(private router: Router, public colorConfig: ThemeConstantService, public global: GlobalServicesService,
-    public http: HttpService, private message: NzMessageService, private acroute: ActivatedRoute) {
+    public http: HttpService, private message: NzMessageService, private acroute: ActivatedRoute, private sanitisee:DomSanitizer) {
 
   }
   // Modal Actions
@@ -89,6 +91,9 @@ export class ViewLoanComponent implements OnInit {
     });
     this.getLoanMetrics()
   }
+  onBack(){
+    this.router.navigateByUrl('/lms/loans')
+  }
 
   onStatusChange(data){
     this.api_call_loader['button']=true;
@@ -109,6 +114,7 @@ export class ViewLoanComponent implements OnInit {
   }
 
   handleCancel() {
+    this.isModalVisible = false;
     this.isModalOpen = false;
   }
 
@@ -123,6 +129,7 @@ export class ViewLoanComponent implements OnInit {
   getLoanMetrics(){
     this.http.getLMSLoanMetrics(this.loanId).subscribe(res => {
       if (res?.success) {
+        this.loanAgreement = this.sanitisee.bypassSecurityTrustResourceUrl(res?.data?.metrics_data?.loan_agreement)
         this.cardLoader['dashboard'] = false
         this.loanDetails = res?.data?.metrics_data;
         this.loanChartData[0]=this.loanDetails?.utilized_amount;

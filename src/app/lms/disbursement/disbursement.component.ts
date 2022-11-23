@@ -1,3 +1,4 @@
+import { NzModalService } from 'ng-zorro-antd/modal';
 import { Component, OnInit } from '@angular/core';
 import { differenceInCalendarDays } from 'date-fns';
 import { NzMessageService } from 'ng-zorro-antd/message';
@@ -47,7 +48,8 @@ export class DisbursementComponent implements OnInit {
   globalBranchData: any;
   distributorFilter: any;
   customerFilter: any;
-  constructor(private acRoute:ActivatedRoute,private formBuilder: FormBuilder, private http: HttpService, private message: NzMessageService, public global: GlobalServicesService,private router : Router) { }
+  constructor(private acRoute:ActivatedRoute,private formBuilder: FormBuilder, private http: HttpService, private message: NzMessageService,
+    public modal:NzModalService, public global: GlobalServicesService,private router : Router) { }
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
@@ -141,6 +143,7 @@ export class DisbursementComponent implements OnInit {
   requestedLoanAmount: number;
   pk: any;
   isRejectModal: boolean = false;
+
   openModal(eligibleLoanAmount, requestedLoanAmount, id, isReject) {
     this.requestedLoanAmount = requestedLoanAmount;
     this.eligibleLoanAmount = eligibleLoanAmount;
@@ -155,12 +158,13 @@ export class DisbursementComponent implements OnInit {
     this.isRejectModal ? this.loanApporvalForm.get('amount').clearValidators() : '';
   }
 
-  onSubmit() {
+  onSubmit(forced) {
     this.api_loader['button'] = true;
     let formData = new FormData();
     formData.append('remark', this.loanApporvalForm.get('remark').value);
     formData.append('loan_action', this.isRejectModal ? 'Rejected' : 'Approved');
     formData.append('approved_loan_amount', this.loanApporvalForm.get('amount').value);
+    formData.append('is_validate_only', forced ? 'NO' : 'YES')
 
     this.http.approveLoanRequest(this.currLoanID, formData).subscribe(res => {
       if (res?.success) {
@@ -171,21 +175,18 @@ export class DisbursementComponent implements OnInit {
       } else {
         this.message.error(res?.message);
         this.api_loader['button'] = false;
+        this.modal.confirm({
+          nzTitle: 'Are you sure ',  /*+ this.party_name + '?'*/
+          nzContent: 'You want to disbuse the loan',
+          nzOkText: 'Proceed',
+          nzOkType: 'primary',
+          nzOkDanger: true,
+          nzOnOk: () => this.onSubmit('NO'),
+          nzCancelText: 'No',
+          nzOnCancel: () => console.log('Cancel')
+      });
       }
-    }, err => this.api_loader['button'] = false);
-    //  else {
-    //   this.http.rejectLoanRequest(formData).subscribe(res => {
-    //     if (res?.success) {
-    //       this.api_loader['button'] = false;
-    //       this.message.success(res?.message);
-    //       this.getDisbursment();
-    //       this.isModalOpen = false;
-    //     } else {
-    //       this.message.error(res?.message);
-    //       this.api_loader['button'] = false;
-    //     }
-    //   }, err => this.api_loader['button'] = false);
-    // }
+    }, err => this.api_loader['button'] = false);  
   }
   onTabChange(tabNo){
     this.status=tabNo;

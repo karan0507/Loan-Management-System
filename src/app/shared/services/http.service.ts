@@ -460,7 +460,9 @@ public getDistributorLenderList(data){
   public veryifyLenderDocument(data) {
     return this.http.put(this.url + 'lender/lender_admin-verify_kyc_document/', data)
   }
-
+  public changeLenderStatus(id,data) {
+    return this.http.put(this.url + 'lender/lender_admin-toggle_status/'+ id, data)
+  }
 
   // Access Control
   public getRoleMapping(id): Observable<any> {

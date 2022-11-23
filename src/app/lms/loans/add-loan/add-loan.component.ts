@@ -11,12 +11,18 @@ export class AddLoanComponent implements OnInit {
 
   addLoanForm: FormGroup;
   isDirty =false;
+  currentLoanId:any
   constructor(private fb: FormBuilder,private ac_route: ActivatedRoute) { 
   }
   canDeactivate(): boolean{
     return !this.isDirty
   }
   ngOnInit(): void {
+    this.ac_route.queryParams.subscribe((params: any) => {
+      if (params['id']) {
+        this.currentLoanId = params['id']
+      }
+    })
     console.log(this.ac_route);
     this.addLoanForm = this.fb.group({
       collateral: this.fb.group({

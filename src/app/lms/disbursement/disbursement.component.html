@@ -6,7 +6,7 @@
         <label nz-radio-button nzValue="2"><span>Reject</span></label>
         <label nz-radio-button nzValue="29"><span>Failed</span></label>
         <label nz-radio-button nzValue="25"><span>Disbursed</span></label>
-        <label nz-radio-button nzValue="6"><span>Closed</span></label>
+        <!-- <label nz-radio-button nzValue="6"><span>Closed</span></label> -->
     </nz-radio-group>
 
 
@@ -112,7 +112,7 @@
                             <ng-template #noAction>
                                 <span nz-icon nzType="stop" class="text-danger mr-2" nzTheme="outline"></span>
                             </ng-template>
-                            <div *ngIf="!(item.stakeholder_status?.name == 'Rejected' || item.stakeholder_status?.name == 'Closed' || item.stakeholder_status?.name == 'Disbursed'); else noAction">
+                            <div *ngIf="!(item.stakeholder_status?.name == 'Rejected' || item.stakeholder_status?.name == 'Closed' || item.stakeholder_status?.name == 'Disbursed' || (item.stakeholder_status?.name == 'Approved' && item.transactions_status == 'IN PROGRESS')); else noAction">
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
                                     [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
                                     [nzDropdownMenu]="latestUploadDropDown">

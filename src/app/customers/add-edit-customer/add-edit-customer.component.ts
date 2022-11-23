@@ -117,7 +117,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
       // state: ['', [Validators.required]],
       // pincode: ['', [Validators.minLength(6), Validators.maxLength(6), Validators.required]],
       phone_no: ['', [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
-      email: ['', [Validators.required, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")],],
+      email: ['', [Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")],],
       alt_phone_no: ['', [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
       dob: [''],
       occupation: [''],
@@ -128,7 +128,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
       ac_number: ['', [Validators.required]],
       ifsc_code: ['', [Validators.required]],
       branch: ['', [Validators.required]],
-      upi_id: ['', [Validators.required]],
+      upi_id: [''],
       aadhar_no: ["", [Validators.minLength(12), Validators.maxLength(12)]],
       // isAadhar: ["true", [Validators.required]],
       // addr_proof: [''],
@@ -272,11 +272,6 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
       formData.append('customer_full_name', this.customerForm.get('full_name').value);
       formData.append('firm_name', this.customerForm.get('firm_name').value);
       formData.append('addr_proof', JSON.stringify(this.customerForm.get('addrPrrof').value));
-      // formData.append('address_line_1', this.customerForm.get('adddr_1').value);
-      // formData.append('address_line_2', this.customerForm.get('addr_2').value);
-      // formData.append('city', this.customerForm.get('city').value);
-      // formData.append('state', this.customerForm.get('state').value)
-      // formData.append('pincode', this.customerForm.get('pincode').value)
       formData.append('email', this.customerForm.get('email').value)
       formData.append('mobile', this.customerForm.get('phone_no').value)
       formData.append('alternate_mobile_number', this.customerForm.get('alt_phone_no').value)
@@ -297,6 +292,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
       this.http.addEditCustomerDetails(formData).subscribe((res: any) => {
         if (res?.success) {
           this.saveBtnLoader = false
+          this.message.error(res?.message)
         } else {
           this.message.error(res?.message)
           this.saveBtnLoader = false
@@ -309,16 +305,13 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
       let formData = new FormData
       formData.append('customer_full_name', this.customerForm.get('full_name').value);
       formData.append('firm_name', this.customerForm.get('firm_name').value);
-      // formData.append('address_line_1', this.customerForm.get('adddr_1').value);
-      // formData.append('address_line_2', this.customerForm.get('addr_2').value);
-      // formData.append('city', this.customerForm.get('city').value);
-      // formData.append('state', this.customerForm.get('state').value)
-      // formData.append('pincode', this.customerForm.get('pincode').value)
       formData.append('email', this.customerForm.get('email').value)
       formData.append('mobile', this.customerForm.get('phone_no').value)
       formData.append('alternate_mobile_number', this.customerForm.get('alt_phone_no').value)
-
-      // bank data
+      formData.append('dob', moment(this.customerForm.get('dob').value).format("YYYY-MM-DD"))
+      formData.append('relationship_type', this.customerForm.get('relation_type').value)
+      formData.append('relationship_name', this.customerForm.get('relation_name').value)
+      formData.append('occupation', this.customerForm.get('occupation').value)
       formData.append('account_holder_name', this.customerForm.get('account_holder_name').value)
       formData.append('bank_name', this.customerForm.get('bank_name').value)
       formData.append('account_number', this.customerForm.get('ac_number').value)
