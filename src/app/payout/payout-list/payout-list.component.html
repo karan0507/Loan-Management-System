@@ -118,7 +118,7 @@
                 <!-- date  -->
                 <nz-form-label [nzSpan]="24" class=" text-left">Start Date</nz-form-label>
                 <nz-form-control [nzSpan]="24" [nzErrorTip]="dateErrorTpl">
-                    <nz-date-picker class="w-100" [nzDisabledDate]="disabledDate" formControlName="start_date" nz-input>
+                    <nz-date-picker class="w-100" formControlName="start_date" nz-input>
                     </nz-date-picker>
                     <ng-template #dateErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please select start date!</ng-container>
@@ -129,7 +129,7 @@
                 <!-- date  -->
                 <nz-form-label [nzSpan]="24" class=" text-left">End Date</nz-form-label>
                 <nz-form-control [nzSpan]="24" [nzErrorTip]="dateErrorTpl">
-                    <nz-date-picker class="w-100" [nzDisabledDate]="disabledDate" formControlName="end_date" nz-input>
+                    <nz-date-picker class="w-100" formControlName="end_date" nz-input>
                     </nz-date-picker>
                     <ng-template #dateErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please select end date!</ng-container>

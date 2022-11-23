@@ -1,5 +1,5 @@
-<nz-modal [(nzVisible)]="isVisibleImages" [nzTitle]="title" [nzBodyStyle]="{height:'70vh', top: '10px'}"
-    [nzWidth]="insideModal ? 1200 : 600" [nzFooter]="modalFooter" (nzOnCancel)="handleCancel()">
+<nz-modal [(nzVisible)]="isVisibleImages" [nzTitle]="title" [nzBodyStyle]="{height:'80vh', top: '10px'}"
+    [nzWidth]="800" [nzFooter]="modalFooter" (nzOnCancel)="handleCancel()">
     <ng-container *nzModalContent>
 
         <div *ngIf="imageArray.length>0 && insideModal==true" class="h-100">

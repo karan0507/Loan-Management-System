@@ -30,7 +30,7 @@
                     class="align-self-center text-warning" nzTheme="outline"></span>
 
             </h5>
-            <button nz-button nzType="default"
+            <button *ngIf="!(parentMetricDetails?.stakeholder_status == 'Rejected' ||  parentMetricDetails?.stakeholder_status == 'Block')" nz-button nzType="default"
                 (click)="isModalOpen= true; isUpdateStatus = true; statusChangeType = 'firm'">Update Status</button>
         </div>
 
@@ -1184,7 +1184,7 @@
                         </div>
                         <div class="col-md-8">
                             <nz-select name="value" class="mb-2" [(ngModel)]="currStatus" style="min-width: 10rem;"
-                                (nzFocus)="statusChangeType == 'firm' ? global.getStatus('for_distributor') : global.getStatus('for_distributor_user')"
+                                (nzFocus)="statusChangeType == 'firm' ? global.getStatus('for_distributor',parentMetricDetails?.stakeholder_status) : global.getStatus('for_distributor_user')"
                                 nzPlaceHolder="Choose status" nzAllowClear>
                                 <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name"
                                     [nzValue]="item?.id">
@@ -1281,12 +1281,6 @@
             <!-- </section> -->
 
         </ng-container>
-
-
-
-
-
-
 
         <ng-template #modalFooter2>
             <button nz-button nzType="default" (click)="cancelModal()">Cancel</button>

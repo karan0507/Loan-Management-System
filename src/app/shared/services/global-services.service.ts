@@ -245,14 +245,19 @@ export class GlobalServicesService {
       }
 
       globalLoader: boolean = false;
-      getStatus(gateway?) {
+      getStatus(gateway?,currStatus?) {
             this.statusList = []
             this.globalLoader = true;
             let data = { status: gateway }
             this.http.getStatusForActions(data).subscribe((res: any) => {
                   if (res?.success) {
                         this.globalLoader = false;
-                        this.statusList = res?.data
+                        if(currStatus == 'Approved' && (gateway == 'for_distributor' || gateway == 'for_distributor_user' ||gateway == 'for_customer')){
+                              this.statusList = [res?.data?.find(item=>item?.name == 'Block')]
+                        }else{
+                              this.statusList = res?.data
+                        }
+                        
                   }
             })
       }

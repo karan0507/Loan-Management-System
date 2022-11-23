@@ -58,7 +58,7 @@
                 </div>
                 <div class="col-md-6">
                     <nz-form-item>
-                        <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" nzRequired>Email
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left">Email
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your email!">
                             <nz-input-group>
@@ -85,28 +85,31 @@
                         </nz-form-control>
                     </nz-form-item>
                 </div>
-                <div class="col-md-6">
+                <!-- <div class="col-md-6">
                     <nz-form-item>
                         <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Relation Type
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" [nzErrorTip]="'Please enter relation!'">
                             <nz-input-group>
-                                <nz-select class="w-100" nzPlaceHolder="Select firm name" (click)="isDirty= true"
-                                    formControlName="relation_type" nzShowSearch nzAllowClear>
-                                    <nz-option *ngFor="let item of relationShipData" [nzValue]="item?.id"
-                                        [nzLabel]="item?.relation"></nz-option>
-                                </nz-select>
+                               
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
-                </div>
+                </div> -->
                 <div class="col-md-6">
                     <nz-form-item>
                         <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Relation Name
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" [nzErrorTip]="'Please enter name!'">
-                            <nz-input-group>
-                                <input type="text" max="10" nz-input formControlName="relation_name"
+                            <nz-input-group [nzAddOnBefore]="relationPre">
+                                <ng-template #relationPre>
+                                    <nz-select class="mr-2" nzPlaceHolder="Select firm name" (click)="isDirty= true"
+                                    formControlName="relation_type" nzShowSearch nzAllowClear>
+                                    <nz-option *ngFor="let item of relationShipData" [nzValue]="item?.id"
+                                        [nzLabel]="item?.relation"></nz-option>
+                                </nz-select>
+                                </ng-template>
+                                <input type="text" max="10"  nz-input  formControlName="relation_name"
                                     placeholder="Enter your name" />
                             </nz-input-group>
                         </nz-form-control>
@@ -347,7 +350,7 @@
                 </div>
                 <div class="col-md-6">
                     <nz-form-item>
-                        <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" nzRequired>UPI ID
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left">UPI ID
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please enter UPI ID!">
                             <nz-input-group>
@@ -425,7 +428,8 @@
     </nz-card>
     <div class="total-section text-center">
         <div class="d-flex justify-content-end m-3">
-            <button nz-button class="text-black border-dark px-5" nzType="default" (click)="customerForm.reset()"
+            <button nz-button nzType="link" routerLink="/customer/view-customer" [queryParams]="{id:_currCustomerId}">View Dashboard</button>
+            <button nz-button class="text-black border-dark px-5 ml-3" nzType="default" (click)="customerForm.reset()"
                 nzGhost>Reset</button>
             <button nz-button nzType="primary" [nzLoading]="saveBtnLoader"
                 [disabled]="customerForm.invalid || (customerForm.get('phone_no').value == customerForm.get('alt_phone_no').value)"
