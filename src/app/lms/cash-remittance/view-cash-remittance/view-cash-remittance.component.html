@@ -61,7 +61,7 @@
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">Jeweller Partner Mobile No</label>
-                        <h6> {{remittanceData?.action_by?.mobile ? remittanceData?.action_by?.mobile : "-"}}</h6>
+                        <h6> {{remittanceData?.distributor_firm?.mobile ? remittanceData?.distributor_firm?.mobile : "-"}}</h6>
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">No of Loans</label>
@@ -73,7 +73,7 @@
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">Date & Time</label>
-                        <h6>{{remittanceData?.action_at ?( remittanceData?.action_at | date : "medium") :'-'}}</h6>
+                        <h6>{{remittanceData?.created_at ?( remittanceData?.created_at | date : "medium") :'-'}}</h6>
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">Transaction ID</label>

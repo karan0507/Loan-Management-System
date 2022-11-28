@@ -141,7 +141,7 @@
                                         <div style="margin-left:15px;" class="col p-0">
                                             <p>Loan Amount</p>
                                             <b style="color: black;">₹{{total_eligible?.total_loan_amount ?
-                                                total_eligible?.total_loan_amount : '0'}} +</b>
+                                                total_eligible?.total_loan_amount : '0'}} </b>
                                         </div>
                                     </div>
                                     <div class="row mb-3">
@@ -149,7 +149,7 @@
                                         <div style="margin-left:15px;" class="col p-0">
                                             <p>Interest</p>
                                             <b style="color: black;">₹{{total_eligible?.total_interest_loan ?
-                                                total_eligible?.total_interest_loan : '0'}} +</b>
+                                                total_eligible?.total_interest_loan : '0'}} </b>
                                         </div>
                                     </div>
                                     <div class="row mb-3">
@@ -157,7 +157,7 @@
                                         <div style="margin-left:15px;" class="col p-0">
                                             <p>Penalty</p>
                                             <b style="color: black;">₹{{total_eligible?.total_delayed ?
-                                                total_eligible?.total_delayed : '0'}} +</b>
+                                                total_eligible?.total_delayed : '0'}} </b>
                                         </div>
                                     </div>
                                     <div class="row mb-3">
@@ -165,37 +165,47 @@
                                         <div style="margin-left:15px;" class="col p-0">
                                             <p>Fees</p>
                                             <b style="color: black;">₹{{total_eligible?.total_fees_loan ?
-                                                total_eligible?.total_fees_loan : '0'}} +</b>
+                                                total_eligible?.total_fees_loan : '0'}} </b>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
+
+
+
+                                    <!-- <div class="text-center chart-container ml-auto"
+                                    style="width:220px;height:220px;position:relative;">
+                                    <div class="col-md-7 d-flex justify-content-center">
+                                        <div class="text-center chart-container"
+                                            style="width: 250px; height: 250px; position: absolute;">
+                                          
+                                            <canvas ngChartjs [data]="loanChartData"
+                                                [labels]="loanChartLabels" [chartType]="loanChartType"
+                                                [colors]="loanChartColors"
+                                                [options]="loanChartOptions" [legend]="false">
+                                            </canvas>
+                                        </div>
+                                    </div>
+                                </div> -->
+
+
                                     <div class="text-center chart-container ml-auto"
                                         style="width:220px;height:220px;position:relative;">
                                         <div class="col-md-7 d-flex justify-content-center">
-                                            <!-- <div class="text-center chart-container"
-                                        style="width: 250px; height: 250px; position: absolute;">
-                                        <b class="w-100 text-center no-data-title" style="color: black">No Data
-                                            To Show</b>
-                                        <canvas ngChartjs [data]="dummyData" [labels]="dummyDataLabels"
-                                            [chartType]="customersChartType" [colors]="dummyDataColors"
-                                            [options]="customersChartOptions" [legend]="false">
-                                        </canvas>
-                                    </div> -->
+
                                             <div class="text-center chart-container"
                                                 style="width: 250px; height: 250px; position: absolute;">
 
-                                                <!-- <div class="text-center title font-size-12">Total No. of Customers
-                                                </div>
-                                                <br>
-                                                <b class="text-center title text-dark font-size-16 p-3">{{customerChartData?.total_employees
-                                                    ? customerChartData?.total_employees : '23212'}}
-                                                    +</b> -->
-                                                <canvas ngChartjs [data]="isChartData ? dummyData : customersChartData"
-                                                    [labels]="isChartData ? dummyDataLabels : customersChartLabels"
+                                                <!-- <canvas ngChartjs [data]="dummyData" [labels]="dummyDataLabels"
+                                                    [chartType]="customersChartType" [colors]="dummyDataColors"
+                                                    [options]="''">
+                                                </canvas> -->
+                                                <!-- <b *ngIf="!isChartData" class="w-100 text-center" style="color: black">No Data To Show</b> -->
+                                                <canvas ngChartjs [data]="isChartData ? customersChartData : dummyData"
+                                                    [labels]="isChartData ? customersChartLabels : dummyDataLabels"
                                                     [chartType]="customersChartType"
-                                                    [colors]="isChartData ? dummyDataColors : customersChartColors"
-                                                    [options]="customersChartOptions" [legend]="false">
+                                                    [colors]="isChartData ? customersChartColors : dummyDataColors "
+                                                    [options]="isChartData ? customersChartOptions : ''" [legend]="false">
                                                 </canvas>
                                             </div>
                                         </div>
@@ -303,8 +313,9 @@
                                     <th>Request Amount</th>
                                     <th>Created At</th>
                                     <th>Disbursement Date</th>
+                                    <th>Due Date</th>
                                     <th>Tenor(Months)</th>
-                                    <th>Loan Status</th>
+                                    <th nzRight>Loan Status</th>
                                     <!-- <th>Status</th> -->
                                     <!-- <th>Action</th> -->
                                 </tr>
@@ -327,6 +338,8 @@
                                     <td>₹{{data.loan_request_amount ? data.loan_request_amount : '0'}}</td>
                                     <td>{{data.created_at ? (data.created_at | date:'medium') : '-'}}</td>
                                     <td>{{data?.loan_disbursed_date ? (data?.loan_disbursed_date | date:'medium') :
+                                        '-'}}</td>
+                                    <td>{{data?.loan_due_date ? (data?.loan_due_date | date:'medium') :
                                         '-'}}</td>
                                     <td>{{data.tenure ? data.tenure :'0'}}</td>
                                     <td>{{data.loan_status ? data.loan_status :'-'}}</td>
@@ -399,7 +412,7 @@
                                     <th nzWidth="10rem">No. Pieces </th>
                                     <th nzWidth="10rem">Gross weight</th>
                                     <th nzWidth="10rem">Net weight</th>
-                                    <th nzWidth="10rem">Purity(1%)</th>
+                                    <th nzWidth="10rem">Purity(%)</th>
                                     <th nzWidth="7rem">Pure Gold</th>
                                     <th nzWidth="10rem">Gold rate on Date of Loan</th>
                                     <th nzWidth="10rem">Eligible Value on Date of Loan</th>
@@ -574,8 +587,8 @@
                 </nz-card>
             </section>
 
-              <!-- Secondary  details -->
-              <section *ngIf="selectedIndex == 0">
+            <!-- Secondary  details -->
+            <section *ngIf="selectedIndex == 0">
                 <nz-page-header class="header_bg_dark" [nzTitle]="firmDetails">
                     <ng-template #firmDetails>
                         <div class="d-flex px-3">
@@ -705,7 +718,8 @@
                     </ng-template>
                 </nz-page-header>
                 <nz-card class="card-bg-light">
-                    <nz-table #basicTable nzFrontPagination="false" nzShowSizeChanger="false" [nzData]="applicationStatusList" nzTotal="applicationStatusList?.length">
+                    <nz-table #basicTable nzFrontPagination="false" nzShowSizeChanger="false"
+                        [nzData]="applicationStatusList" nzTotal="applicationStatusList?.length">
                         <thead class="text-white">
                             <tr>
                                 <th *ngFor="let data of applicationStatusList; index as i">{{data?.name | titlecase}}

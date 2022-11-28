@@ -70,11 +70,11 @@ export class ViewCustomerComponent implements OnInit {
   skyblue = this.themeColors.skyblue;
   orange = this.themeColors.orange;
 
-  dummyData: number[] = [0];
+  dummyData: number[] = [0.1];
   dummyDataLabels: string[] = ['No Data To Show'];
   dummyDataColors: Array<any> = [{
-    backgroundColor: [this.gray],
-    pointBackgroundColor: [this.gray]
+      backgroundColor: [this.gray],
+      pointBackgroundColor: [this.gray]
   }];
   customersChartLabels: string[] = ['Loan Amount', 'Interest', 'Penalty', 'Fees'];
 
@@ -351,12 +351,13 @@ export class ViewCustomerComponent implements OnInit {
         this.customersChartData = [this.total_eligible.total_loan_amount, this.total_eligible.total_interest_loan, 
         this.total_eligible.total_delayed, this.total_eligible.total_fees_loan ];
         if(this.customersChartData.every(item=> item == 0)){
-          this.isChartData = true;
-          console.log(true);
-          
-        }else{
           this.isChartData = false;
+        }else{
+          this.isChartData = true;
         }
+
+        console.log(this.isChartData);
+          
         this.api_call_loader['card1'] = false
 
       } else {

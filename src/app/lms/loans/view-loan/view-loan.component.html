@@ -107,9 +107,17 @@
                                     <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
                                         <div class="col-1 grey"></div>
                                         <div style="margin-left:15px;" class="col-11 p-0">
-                                            <p>Other Charges</p>
-                                            <b style="color: black;">₹{{loanDetails?.total_other_charges ?
-                                                loanDetails?.total_other_charges : '0'}}</b>
+                                            <p>Repayments</p>
+                                            <b style="color: black;">₹{{loanDetails?.repayment_amount ?
+                                                loanDetails?.repayment_amount : '0'}}</b>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
+                                        <div class="col-1 green"></div>
+                                        <div style="margin-left:15px;" class="col-11 p-0">
+                                            <p>Disbursement Amount</p>
+                                            <b style="color: black;">₹{{loanDetails?.disbursed_amount ?
+                                                loanDetails?.disbursed_amount : '0'}}</b>
                                         </div>
                                     </div>
                                 </div>
@@ -179,17 +187,17 @@
                         <nz-card class="border" [nzLoading]="this.cardLoader['dashboard']">
                             <div class="d-flex">
                                 <label class="text-muted font-size-20">
-                                    Utilized/ Total Eligible</label> <i nz-icon class="align-self-center ml-3"
+                                    Utilized/ Total Outstanding</label> <i nz-icon class="align-self-center ml-3"
                                     nzType="info-circle" nzTheme="outline"></i>
                             </div>
                             <label class="font-weight-semibold font-size-21 my-3"><span>₹</span>{{loanDetails?.utilized_amount ?
                                 loanDetails?.utilized_amount : '0'}}
                             </label> / <label
-                                class="font-weight-semibold text-muted font-size-16 my-3 ml-1"><span>₹</span>{{loanDetails?.total_eligible_amount ?
-                                    loanDetails?.total_eligible_amount : '0'}}
+                                class="font-weight-semibold text-muted font-size-16 my-3 ml-1"><span>₹</span>{{loanDetails?.outstanding_amount ?
+                                    loanDetails?.outstanding_amount : '0'}}
                             </label>
                             <div class="w-100">
-                                <nz-progress nzStrokeLinecap="square" class="text-danger" [nzPercent]="((loanDetails?.utilized_amount / loanDetails?.total_eligible_amount) * 100).toFixed(2)">
+                                <nz-progress nzStrokeLinecap="square" class="text-danger" [nzPercent]="((loanDetails?.utilized_amount / loanDetails?.outstanding_amount) * 100).toFixed(2)">
                                 </nz-progress>
                             </div>
                         </nz-card>
@@ -210,7 +218,7 @@
                         </div>
                     </ng-template>
                 </nz-page-header>
-               <app-transaction-table [loanId]="loanId"></app-transaction-table>
+               <app-transaction-table [loanId]="loanId" [isTabCall]="tab?.name == 'Transactions' ? true : false"></app-transaction-table>
             </section>
 
             <!-- Collaterals Section -->

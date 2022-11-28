@@ -41,6 +41,7 @@ export class TransactionTableComponent implements OnInit {
   currPayStatus: any = null;
   @Input() loanId:any;
   @Input() customerId:any;
+  @Input() isTabCall:boolean;
   constructor(public global: GlobalServicesService, private http: HttpService, private ac_route: ActivatedRoute, private router: Router) { }
   //modal
   isModalOpen: boolean = false;
@@ -52,8 +53,12 @@ export class TransactionTableComponent implements OnInit {
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = 30;
+    if(this.isTabCall){
+      this.getTransactionList();
+    }else{
+      this.getTransactionList();
+    }
     
-    this.getTransactionList();
   }
 
 

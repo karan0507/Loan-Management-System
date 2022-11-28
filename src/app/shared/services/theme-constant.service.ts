@@ -32,7 +32,7 @@ export class ThemeConstantService {
             geekBlueLight: 'rgba(47, 84, 235, 0.1)',
             purple: '#886cff',
             purpleLight: 'rgba(136, 108, 255, 0.1)',
-            gray: '#53535f',
+            gray: '#929292',
             grayLight: '#77838f',
             grayLighter: '#ededed',
             grayLightest: '#f1f2f3',

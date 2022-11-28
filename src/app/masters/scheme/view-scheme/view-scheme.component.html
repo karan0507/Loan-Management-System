@@ -73,21 +73,23 @@
             </nz-page-header>
             <nz-table #basicTable [nzData]="schemeList" [nzTotal]="total_count" [nzFrontPagination]="false"
                 [nzShowSizeChanger]="false" class="p-0"
-                [nzScroll]="{ x: '', y: '50vh' }">
+                [nzScroll]="{ x: '1500px', y: '50vh' }">
                     <thead>
                         <tr>
                             <th>Minimum Value</th>
                             <th>Maximum Value </th>
-                            <th>Rate of Interest</th> 
-                            <th>Minimum Gold Weight</th>
+                            <th>Interest Rate Monthly</th> 
+                            <th>Interest Rate Yearly</th> 
+                            <th>Compounded By</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr *ngFor="let item of schemeList; index as i">
                             <td>{{item?.minimum_value}}</td>
                             <td>{{item?.maximum_value}} </td>
-                            <td>{{item?.interest_rate_monthly}}%</td>
-                            <td>{{item?.interest_rate_yearly}}</td>
+                            <td>{{item?.interest_rate_monthly ? item?.interest_rate_monthly : '0'}}%</td>
+                            <td>{{item?.interest_rate_yearly ? item?.interest_rate_yearly : '0'}}%</td>
+                            <td>{{item?.compounded_by ? item?.compounded_by : '-'}}</td>
                         </tr>
                     </tbody>
                 </nz-table>
