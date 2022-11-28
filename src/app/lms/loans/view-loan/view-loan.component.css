@@ -30,7 +30,11 @@
     background: #36CBCB;
     border-radius: 50px;
 }
-
+.green {
+    width: 3px;
+    background: #52c41a;
+    border-radius: 50px;
+}
 .orange {
     width: 3px;
     background: #f29e31;

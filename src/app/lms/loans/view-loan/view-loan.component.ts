@@ -15,7 +15,7 @@ export class ViewLoanComponent implements OnInit {
     
   // Chart Data Sets For Dummy 
   themeColors = this.colorConfig.get().colors;
-  gray = this.themeColors.limeLight;
+  gray = this.themeColors.gray;
   blue = this.themeColors.blue;
   blueLight = this.themeColors.blueLight;
   cyan = this.themeColors.cyan;
@@ -28,7 +28,7 @@ export class ViewLoanComponent implements OnInit {
   yellow = this.themeColors.yellow;
   skyblue = this.themeColors.skyblue;
   orange = this.themeColors.orange;
-
+green = this.themeColors.green;
   dummyData: number[] = [1];
   dummyDataLabels: string[] = ['No Data To Show'];
   dummyDataColors: Array<any> = [{
@@ -36,11 +36,11 @@ export class ViewLoanComponent implements OnInit {
     pointBackgroundColor: [this.gray]
   }];
 
-  loanChartLabels: string[] = ['Total Outstanding', 'Total Loan Amt', 'Total Interest', 'Total Fees', 'Total Delayed','Other Changes'];
-  loanChartData: any = [1,1,1,1,1,1,];
+  loanChartLabels: string[] = ['Total Outstanding', 'Total Loan Amt', 'Total Interest', 'Total Fees', 'Total Delayed','Repayments', 'Disbursed Amount'];
+  loanChartData: any = [0,0,0,0,0,0,0];
   loanChartColors: Array<any> = [{
-    backgroundColor: [this.skyblue, this.purple, this.yellow, this.pink, this.red, this.gray],
-    pointBackgroundColor: [this.skyblue, this.purple, this.yellow, this.pink, this.red, this.gray],
+    backgroundColor: [this.skyblue, this.purple, this.yellow, this.pink, this.red, this.gray,this.green],
+    pointBackgroundColor: [this.skyblue, this.purple, this.yellow, this.pink, this.red, this.gray,this.green],
   }];
   loanChartOptions: any = {
     cutoutPercentage: 75,
@@ -137,7 +137,8 @@ export class ViewLoanComponent implements OnInit {
         this.loanChartData[2]=this.loanDetails?.interest_amount;
         this.loanChartData[3]=this.loanDetails?.fees_amount;
         this.loanChartData[4]=this.loanDetails?.total_delayed_charges;
-        this.loanChartData[5]=this.loanDetails?.total_other_charges;
+        this.loanChartData[5]=this.loanDetails?.repayment_amount;
+        this.loanChartData[6]=this.loanDetails?.disbursed_amount;
         console.log(this.loanChartData);
         
       } else {

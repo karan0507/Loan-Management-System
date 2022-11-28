@@ -1,5 +1,5 @@
 <nz-card>
-    <div class="row mb-3">
+    <div class="row mb-2">
         <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
             <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                 <input type="text" [(ngModel)]="searchValue" nz-input placeholder="Search by name, mobile"
@@ -14,7 +14,7 @@
                 <i nz-icon nzType="undo"></i>
             </button>
         </div>
-        <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
+        <div class="col-xl-8 mb-2 d-flex justify-content-xl-end flex-wrap">
             <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="dateFilterValues"
                 [nzDisabledDate]="disabledDate" (ngModelChange)="getCollatralsList()" [nzRanges]="customRanges">
             </nz-range-picker>
@@ -52,8 +52,8 @@
                     <th nzWidth="10rem">Customer</th>
                     <th nzWidth="10rem">UID</th>
                     <th nzWidth="7rem">No. Pieces</th>
-                    <th nzWidth="7rem">gold weight (grams)</th>
-                    <th nzWidth="7rem">Est. Net weight (grams)</th>
+                    <th nzWidth="7rem">Gold weight (grams)</th>
+                    <th nzWidth="7rem">Net weight (grams)</th>
                     <th nzWidth="7rem">Purity(%)</th>
                     <th nzWidth="10rem">Serial Number</th>
                     <th nzWidth="10rem">Collateral Status</th>

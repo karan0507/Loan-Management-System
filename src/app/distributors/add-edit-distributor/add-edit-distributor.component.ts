@@ -79,10 +79,10 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
       branchId: [''],
       lenders_assigned: [''],
       bankacc_array: this.fb.array([]),
-      daily_credit_limit: ['',[Validators.required]],
-      max_appr_limit: ['',[Validators.required]],
-      no_disbursement: ['',[Validators.required]],
-      overall_credit: ['',[Validators.required]],
+      daily_credit_limit: ['',[Validators.required, Validators.min(1)]],
+      max_appr_limit: ['',[Validators.required,Validators.min(1)]],
+      no_disbursement: ['',[Validators.required,Validators.min(0)]],
+      overall_credit: ['',[Validators.required,Validators.min(1)]],
       // distributorpercent:['']
       // switch: [false]
     })

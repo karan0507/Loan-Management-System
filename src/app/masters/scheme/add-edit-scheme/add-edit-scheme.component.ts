@@ -28,10 +28,12 @@ export class AddEditSchemeComponent implements OnInit, ComponentCanDeactivate {
     'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
     // d.setMonth(d.getMonth() - 3);
   };
-
+  schemeDetailsList:any = []
   schemeForm: FormGroup
   isDirty =false;
-
+  page: any = 1
+  globalPageSize: any = 30;
+  total_count: any
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService,
     private route: Router, private acRoute: ActivatedRoute) { }
 
@@ -111,6 +113,7 @@ export class AddEditSchemeComponent implements OnInit, ComponentCanDeactivate {
     this.http.getSpecificScheme(this.editId).subscribe(res => {
       if (res?.success) {
         const data = res?.data;
+        this.schemeDetailsList = res?.data?.loan_schemes;
         this.schemeForm.get('scheme_name').setValue(data?.scheme_name);
         this.schemeForm.get('activate_date').setValue(data?.activate_date);
         this.schemeForm.get('deactivate_date').setValue(data?.deactivate_date);

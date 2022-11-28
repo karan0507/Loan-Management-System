@@ -56,9 +56,13 @@
                     </div>
                 </ng-template>
             </nz-page-header>
-      
-            <nz-table #basicTable [nzData]="['']"  [nzFrontPagination]="false" 
-                [nzShowSizeChanger]="false" class="p-0"
+            <!-- <nz-table #basicTable [nzData]="loansList" [nzTotal]="total_count" [nzFrontPagination]="false"
+            [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize" [nzPageIndex]="page"
+            [nzShowTotal]="botTotalCount" (nzQueryParams)="loansList[0] ? getLoansList($event) : ''"
+            [nzScroll]="{ x: '1500px', y: '50vh' }" [nzLoading]="api_call_loader['listLoader']"> -->
+            <nz-table #basicTable [nzData]="schemeDetailsList" [nzTotal]="total_count" [nzFrontPagination]="false" 
+            [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize" [nzPageIndex]="page"
+            [nzShowTotal]="botTotalCount"
                 [nzScroll]="{ x: '1500px', y: '50vh' }">
                     <thead>
                         <tr>
@@ -77,9 +81,10 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <!-- *ngFor="let branch of details?.branch; index as i" -->
-                        <tr >
-                            <td>{{'1'}}</td>
+                        <!-- *ngFor="let branch of schemeDetailsList; index as i" -->
+                        <tr *ngFor="let branch of schemeDetailsList; index as i">
+                            <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                            <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                             <td>{{'₹ 1,00,000'}}</td>
                             <td>{{'₹ 2,00,000'}} </td>
                             <td>{{'90'}} </td>
@@ -113,13 +118,19 @@
                         </tr>
                     </tbody>
                 </nz-table>
-                <div class="d-flex align-items-center mb-4">
+                <ng-template #botTotalCount>
+                    <div class="d-flex justify-content-start font-weight-semibold">
+                        <b class="mr-3">{{total_count}} Results Found </b>
+                        <button nz-button nzType="primary" class="ml-auto  px-5 text-white border-0" (click)="openSchemeDetailsModal(false)">+Add</button>
+                    </div>
+                </ng-template>
+                <!-- <div class="d-flex align-items-center mb-4">
                     <div class="d-flex">
                         <h5>Total Lenders - 6 </h5>
                         <h5 class="ms-4 text-primary pointer">Assign Lenders </h5>
                     </div>
                     <button nz-button nzType="primary" class="ml-auto  px-5 text-white border-0" (click)="openSchemeDetailsModal(false)">+Add</button>
-                </div>
+                </div> -->
         </section>  
     </nz-card>
 </section>
