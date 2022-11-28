@@ -68,7 +68,7 @@
                         <td>{{data?.txn_name ? data?.txn_name : '-'}}</td>
                         <td>{{data?.txn_entry_type ? data?.txn_entry_type : '-'}}</td>
                         <td>{{data?.created_at ? (data?.created_at | date:'medium') : '-'}}</td>
-                        <td>₹ {{data?.amount ? data?.amount : '-'}}</td> 
+                        <td><span [ngClass]="data?.txn_type == 'Repayment' ? 'text-success' : ''"> {{data?.txn_type == 'Repayment' ? '+ ' : '' }}₹ {{data?.amount ? data?.amount : '-'}}</span> </td> 
                         <td>{{data?.txn_status ? data?.txn_status : '-'}}</td>
                     </tr>
                 </tbody>

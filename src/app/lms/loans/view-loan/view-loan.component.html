@@ -69,7 +69,7 @@
                                             <div class="col-1 lightGreen"></div>
                                             <div style="margin-left:15px;" class="col-11 p-0">
                                                 <p>Total Outstanding</p>
-                                                <b style="color: black;">₹{{loanDetails?.utilized_amount? loanDetails?.utilized_amount: '0'}}</b>
+                                                <b style="color: black;">₹{{loanDetails?.outstanding_amount? loanDetails?.outstanding_amount: '0'}}</b>
                                             </div>                                        
                                     </div>
                                     <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
@@ -187,17 +187,17 @@
                         <nz-card class="border" [nzLoading]="this.cardLoader['dashboard']">
                             <div class="d-flex">
                                 <label class="text-muted font-size-20">
-                                    Utilized/ Total Outstanding</label> <i nz-icon class="align-self-center ml-3"
+                                    Utilized/ Total Eligible Amount</label> <i nz-icon class="align-self-center ml-3"
                                     nzType="info-circle" nzTheme="outline"></i>
                             </div>
                             <label class="font-weight-semibold font-size-21 my-3"><span>₹</span>{{loanDetails?.utilized_amount ?
                                 loanDetails?.utilized_amount : '0'}}
                             </label> / <label
-                                class="font-weight-semibold text-muted font-size-16 my-3 ml-1"><span>₹</span>{{loanDetails?.outstanding_amount ?
-                                    loanDetails?.outstanding_amount : '0'}}
+                                class="font-weight-semibold text-muted font-size-16 my-3 ml-1"><span>₹</span>{{loanDetails?.total_eligible_amount ?
+                                    loanDetails?.total_eligible_amount : '0'}}
                             </label>
                             <div class="w-100">
-                                <nz-progress nzStrokeLinecap="square" class="text-danger" [nzPercent]="((loanDetails?.utilized_amount / loanDetails?.outstanding_amount) * 100).toFixed(2)">
+                                <nz-progress nzStrokeLinecap="square" class="text-danger" [nzPercent]="((loanDetails?.utilized_amount / loanDetails?.total_eligible_amount) * 100).toFixed(2)">
                                 </nz-progress>
                             </div>
                         </nz-card>

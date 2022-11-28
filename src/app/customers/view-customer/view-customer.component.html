@@ -197,43 +197,27 @@
                                                 total_eligible?.total_fees_loan : '0'}} </b>
                                         </div>
                                     </div>
-                                    <!-- <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
-                                        <div class="col-1 grey"></div>
-                                        <div style="margin-left:15px;" class="col-11 p-0">
-                                            <p>Repayments</p>
-                                            <b style="color: black;">₹{{loanDetails?.repayment_amount ?
-                                                loanDetails?.repayment_amount : '0'}}</b>
-                                        </div>
-                                    </div>
-                                    <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
-                                        <div class="col-1 green"></div>
-                                        <div style="margin-left:15px;" class="col-11 p-0">
-                                            <p>Disbursement Amount</p>
-                                            <b style="color: black;">₹{{loanDetails?.disbursed_amount ?
-                                                loanDetails?.disbursed_amount : '0'}}</b>
-                                        </div>
-                                    </div> -->
                                 </div>
                                 <div class="col-xl-4 col-lg-12">
 
-                                    <div class="text-center chart-container ml-auto"
-                                    style="width:220px;height:220px;position:relative;">
-                                    <div class="col-md-7 d-flex justify-content-center">
-                                        <div class="text-center chart-container"
-                                            style="width: 250px; height: 250px; position: absolute;">
-                                            <!-- <b class="text-center title text-dark font-size-16 p-3">{{customerChartData?.total_employees
+                                    <div class="row text-center chart-container ml-auto"
+                                        style="width:220px;height:220px;position:relative;">
+                                        <div class="col-md-12 d-flex justify-content-center">
+                                            <div class="text-center chart-container"
+                                                style="width: 250px; height: 250px; position: absolute;">
+                                                <!-- <b class="text-center title text-dark font-size-16 p-3">{{customerChartData?.total_employees
                                                 ? loanDetails?.total_employees : '₹ 5,26,000'}}
                                             </b> -->
-                                            <canvas ngChartjs [data]="isChartData ? customersChartData : dummyData"
-                                            [labels]="isChartData ? customersChartLabels : dummyDataLabels"
-                                            [chartType]="customersChartType"
-                                            [colors]="isChartData ? customersChartColors : dummyDataColors "
-                                            [options]="isChartData ? customersChartOptions : ''"
-                                            [legend]="false">
-                                        </canvas>
+                                                <canvas ngChartjs [data]="isChartData ? customersChartData : dummyData"
+                                                    [labels]="isChartData ? customersChartLabels : dummyDataLabels"
+                                                    [chartType]="customersChartType"
+                                                    [colors]="isChartData ? customersChartColors : dummyDataColors "
+                                                    [options]="isChartData ? customersChartOptions : ''"
+                                                    [legend]="false">
+                                                </canvas>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
 
                                 </div>
                             </div>
@@ -331,19 +315,30 @@
                             <thead>
                                 <tr>
                                     <th nzWidth="5rem">Sr no.</th>
-                                    <th>Name</th>
-                                    <th>UID</th>
-                                    <th>#Collaterals </th>
-                                    <th>Disbursed Amt</th>
-                                    <th>Outstanding Amt</th>
-                                    <th>Request Amount</th>
-                                    <th>Created At</th>
-                                    <th>Disbursement Date</th>
-                                    <th>Due Date</th>
-                                    <th>Tenor(Months)</th>
-                                    <th nzRight>Loan Status</th>
-                                    <!-- <th>Status</th> -->
-                                    <!-- <th>Action</th> -->
+                                    <th nzWidth="10rem">Name</th>
+                                    <th nzWidth="10rem">Jweller Partner</th>
+                                    <th nzWidth="10rem">UID</th>
+                                    <th nzWidth="10rem">Loan Date</th>
+                                    <th nzWidth="10rem">Tenor (Months)</th>
+                                    <th nzWidth="10rem">Due Date</th>
+                                    <th nzWidth="10rem">Status</th>
+                                    <th nzWidth="10rem">Scheme Name</th>
+                                    <th nzWidth="10rem">Branch Name</th>
+                                    <th nzWidth="10rem">Outstanding Amt</th>
+                                    <th nzWidth="10rem">Loan Amt</th>
+                                    <th nzWidth="10rem">Total Interest</th>
+                                    <th nzWidth="10rem">Total Penal Interest</th>
+                                    <th nzWidth="10rem">Total Repayments</th>
+                                    <th nzWidth="10rem">Disbursement eligible Amt</th>
+                                    <th nzWidth="10rem">Current eligible Amt</th>
+                                    <th nzWidth="10rem">Requested Amt</th>
+                                    <th nzWidth="10rem">Approved Amt</th>
+                                    <th nzWidth="10rem">Disbursed Amt</th>
+                                    <th nzWidth="10rem">Disbursement Collateral Value</th>
+                                    <th nzWidth="10rem">Collateral Value</th>
+                                    <th nzWidth="10rem">Disbursed Date</th>
+                                    <th nzWidth="10rem">Created At</th>
+                                    <th nzWidth="10rem">Loan Status</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -351,25 +346,57 @@
                                     <!-- {{data | json}} -->
                                     <td *ngIf="loanPage == 1">{{i+1}}</td>
                                     <td *ngIf="loanPage > 1">{{( (loanPage-1) * loanPageLimit) + (i+1)}}</td>
-                                    <td>
-                                        <a routerLink="/lms/loans/view-loan" [queryParams]="{id:data.id}">
-                                            {{data.loan_details.first_name ? data.loan_details.first_name : '-' }}
-                                        </a>
+                                    <td nzWidth="10rem">
+                                        <a routerLink="/lms/loans/view-loan" [queryParams]="{id:data.id}">{{
+                                            data.loan_details.full_name ?
+                                            data.loan_details.full_name : '-' }}</a>
                                     </td>
-                                    <td>{{ data.loan_details.loan_unique_id ? data.loan_details.loan_unique_id : '-' }}
+                                    <td nzWidth="10rem">{{data?.firm_name ? data?.firm_name : '-'}}</td>
+                                    <td nzWidth="10rem">{{ data.loan_details.loan_unique_id ?
+                                        data.loan_details.loan_unique_id : '-' }}
                                     </td>
-                                    <td>{{ data.number_of_collaterals ? data.number_of_collaterals :'-' }}</td>
-                                    <td>₹{{ data.total_disbursed_amount ? data.total_disbursed_amount :'0'}}</td>
-                                    <td>₹{{ data.outstanding_amount ? data.outstanding_amount :'0'}}</td>
-                                    <td>₹{{data.loan_request_amount ? data.loan_request_amount : '0'}}</td>
-                                    <td>{{data.created_at ? (data.created_at | date:'medium') : '-'}}</td>
-                                    <td>{{data?.loan_disbursed_date ? (data?.loan_disbursed_date | date:'medium') :
+                                    <td nzWidth="10rem">{{ data.loan_date ? (data?.loan_date | date :'short') : '-'}}
+                                    </td>
+                                    <td nzWidth="10rem">{{data?.tenure ? data?.tenure : '-'}}</td>
+                                    <td nzWidth="10rem">{{ data.loan_due_date ? (data?.loan_due_date | date :'medium') :
                                         '-'}}</td>
-                                    <td>{{data?.loan_due_date ? (data?.loan_due_date | date:'medium') :
-                                        '-'}}</td>
-                                    <td>{{data.tenure ? data.tenure :'0'}}</td>
-                                    <td>{{data.loan_status ? data.loan_status :'-'}}</td>
+                                    <td nzWidth="10rem">{{data?.loan_status ? data?.loan_status : '-'}}</td>
+                                    <td nzWidth="10rem">{{data?.loan_scheme_name ? data?.loan_scheme_name : '-'}}</td>
+                                    <td nzWidth="10rem">{{data?.branch_name ? data?.branch_name : '-'}}</td>
+                                    <td nzWidth="10rem">₹{{ data.outstanding_amount ? (data.outstanding_amount |
+                                        number:'1.2-2') : '0' }}</td>
+                                    <td nzWidth="10rem">₹{{data?.loan_amount ? (data?.loan_amount | number:'1.2-2') :
+                                        '0'}}</td>
+                                    <td nzWidth="10rem">₹{{data?.total_interest ? (data?.total_interest |
+                                        number:'1.2-2') : '0'}}</td>
+                                    <td nzWidth="10rem">₹{{data?.total_penal_interest ? (data?.total_penal_interest |
+                                        number:'1.2-2') : '0'}}</td>
+                                    <!-- To be added total_repayments -->
+                                    <td nzWidth="10rem">₹{{data?.total_repayment ? data?.total_repayment : '0'}}</td>
 
+                                    <td nzWidth="10rem">₹{{data?.maximum_loan_amount ? (data?.maximum_loan_amount |
+                                        number:'1.2-2') : '0'}}</td>
+                                    <td nzWidth="10rem">₹{{data?.current_eligible_amount ?
+                                        (data?.current_eligible_amount | number:'1.2-2') : '0'}}</td>
+                                    <td nzWidth="10rem">₹{{data?.loan_request_amount ? (data?.loan_request_amount |
+                                        number:'1.2-2') : '0'}}</td>
+                                    <!-- Add Approved amt -->
+                                    <td nzWidth="10rem">₹{{ data.approved_amount ? (data.approved_amount |
+                                        number:'1.2-2') : '0' }}</td>
+
+                                    <td nzWidth="10rem">₹{{ data.total_disbursed_amount ? (data.total_disbursed_amount |
+                                        number:'1.2-2') : '0' }}</td>
+                                    <!-- Add Collateral dis value -->
+                                    <td nzWidth="10rem">₹{{data?.current_collateral_value ?
+                                        (data?.current_collateral_value | number:'1.2-2') : '0'}}</td>
+
+                                    <td nzWidth="10rem">₹{{data?.current_collateral_value ?
+                                        (data?.current_collateral_value| number:'1.2-2') : '0'}}</td>
+                                    <td nzWidth="10rem">{{ data.loan_disbursed_date ? (data?.loan_disbursed_date | date
+                                        :'medium') : '-' }}</td>
+                                    <td nzWidth="10rem">{{ data.created_at ? (data?.created_at | date :'short')
+                                        : '-' }}</td>
+                                    <td nzWidth="10rem">{{data?.loan_status ? data?.loan_status : '-'}}</td>
                                 </tr>
                             </tbody>
                         </nz-table>
@@ -717,7 +744,7 @@
                                     <!-- <i nz-icon class="pointer mb-1 " nzType="eye" nzTheme="outline"
                                     (click)="openKycPhotos(item)"></i> -->
                                 </div>
-                                <div class="d-flex" *ngIf="item.id !== 4">
+                                <!-- <div class="d-flex" *ngIf="item.id !== 4">
                                     <h6>{{item?.document_master_name ? item?.document_master_name:'-'}}:
                                         <span *ngIf="item?.document_master_name == 'Aadhar Card'">
                                             {{maskedAadhar ? maskedAadhar:'-'}}
@@ -726,7 +753,7 @@
                                             {{maskedPan ? maskedPan:'-'}}
                                         </span>
                                     </h6>
-                                </div>
+                                </div> -->
                             </div>
                         </div>
                     </div>

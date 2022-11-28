@@ -375,7 +375,7 @@ export class ViewDistributorComponent implements OnInit {
                 this.dashboardCardData[5].value = res?.data?.total_payout_due ? res?.data?.total_payout_due : 0;
 
                 // Sub Card Data
-                this.subCardDatas[0].value = res?.data?.total_outstanding_amount_all_loan ? res?.data?.total_outstanding_amount_all_loan : 0
+                this.subCardDatas[0].value = res?.data?.total_outstanding_amount_overdue ? res?.data?.total_outstanding_amount_overdue : 0
                 this.subCardDatas[1].value = res?.data?.total_principal_amount_paid_all_loan ? res?.data?.total_principal_amount_paid_all_loan : 0
                 this.subCardDatas[2].value = res?.data?.total_amount_disbursed_all_loan ? res?.data?.total_amount_disbursed_all_loan : 0
                 this.subCardDatas[3].value = res?.data?.total_loan_requests ? res?.data?.total_loan_requests : 0
