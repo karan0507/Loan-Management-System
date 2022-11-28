@@ -150,7 +150,7 @@
                         <nz-card class="bg-light-gray" [nzLoading]="cardLoader['dashboard']">
                             <h5 class="font-weight-bold mb-3">Recent Transactions</h5>
                             <nz-table #basicTable [nzData]="recenTransactionData" [nzShowPagination]="'false'"
-                                [nzScroll]="{ x: '1500px', y: '30vh' }">
+                                [nzScroll]="{ x: '500px', y: '30vh' }">
                                 <thead>
                                     <tr>
                                         <th>Date & Time</th>
@@ -404,7 +404,8 @@
                                         data?.principal_and_interest?.total_interest_outstanding_amount ?
                                         data?.principal_and_interest?.total_interest_outstanding_amount :
                                         '0' }}</td>
-                                    <td nzWidth="8rem">{{(data?.created_at ? (data?.created_at | date:'short') : '-')}}</td>
+                                    <td nzWidth="8rem">{{(data?.created_at ? (data?.created_at | date:'short') : '-')}}
+                                    </td>
                                     <td nzWidth="8rem" nzRight>{{data?.status ? data?.status : ''}}</td>
                                 </tr>
                             </tbody>
@@ -502,12 +503,8 @@
                                     <th nzWidth="10rem">Disbursement Collateral Value</th>
                                     <th nzWidth="10rem">Collateral Value</th>
                                     <th nzWidth="10rem">Disbursed Date</th>
-                                    <th nzRight nzWidth="10rem">Created At</th>
-
-
-
-
-                                    <th nzRight>Loan Status</th>
+                                    <th nzWidth="10rem">Created At</th>
+                                    <th nzWidth="10rem">Loan Status</th>
                                     <!-- <th>Status</th> -->
                                     <!-- <th>Action</th> -->
                                 </tr>
@@ -564,8 +561,9 @@
                                         (data?.current_collateral_value| number:'1.2-2') : '0'}}</td>
                                     <td nzWidth="10rem">{{ data.loan_disbursed_date ? (data?.loan_disbursed_date | date
                                         :'medium') : '-' }}</td>
-                                    <td nzRight nzWidth="10rem">{{ data.created_at ? (data?.created_at | date :'short')
+                                    <td nzWidth="10rem">{{ data.created_at ? (data?.created_at | date :'short')
                                         : '-' }}</td>
+                                    <td nzWidth="10rem">{{data?.loan_status ? data?.loan_status : '-'}}</td>
                                 </tr>
                             </tbody>
                         </nz-table>

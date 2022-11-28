@@ -539,8 +539,8 @@ public getDistributorLenderList(data){
 
 
 
-  public getTransactionList(data, form?) {
-    return this.http.post(this.url + 'internal-admin/admin-global-transactions-list/', form, { params: data });
+  public getTransactionList(form?) {
+    return this.http.post(this.url + 'internal-admin/admin-global-transactions-list/', form);
   }
 
   public getTransactionDetails(data) {

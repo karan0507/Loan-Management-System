@@ -69,28 +69,32 @@ export class TransactionComponent implements OnInit {
   getTransactionList(tableFilter?) {
     this.api_loader['listLoader'] = true;
     var data = {}
-    var form = new FormData()
+    var form = new FormData();
+
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
-      data['page'] = this.page
-      data['limit'] = this.globalPageSize
+
+      form.append('page', this.page)
+      form.append('limit', this.globalPageSize)
     }
     else {
-      data['page'] = this.page
-      data['limit'] = this.globalPageSize
+      form.append('page', this.page)
+      form.append('limit', this.globalPageSize)
     }
     if (this.dateFilterValues?.length > 0) {
-      form.append('from_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
-      form.append('to_date', moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
-    }
-    if (this.currTransactionType) {
-      form.append('txn_type', this.currTransactionType)
+      form.append('start_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
+      form.append('end_date', moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
     }
     if (this.searchValue) {
       this.page = 1;
-      data['page'] = this.page
-      form.append('search_param', this.searchValue)
+      form.append('page', this.page)
+      form.append('keyword', this.searchValue)
+    }
+
+   
+    if (this.currTransactionType) {
+      form.append('txn_type', this.currTransactionType)
     }
     // data['txn_type' "Disbursement")
     if (this.selectedIndex) {
@@ -104,7 +108,7 @@ export class TransactionComponent implements OnInit {
     }
 
 
-    this.http.getTransactionList(data, form).subscribe((res: any) => {
+    this.http.getTransactionList(form).subscribe((res: any) => {
       if (res?.success) {
         this.tableData = res?.data
         this.total_count = res?.total_count;
