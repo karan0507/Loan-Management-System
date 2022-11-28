@@ -175,9 +175,12 @@ export class DisbursementComponent implements OnInit {
       } else {
         this.message.error(res?.message);
         this.api_loader['button'] = false;
+        if(!(res?.data?.can_bypass)){
+          return
+        }
         this.modal.confirm({
           nzTitle: 'Are you sure ',  /*+ this.party_name + '?'*/
-          nzContent: 'You want to disbuse the loan',
+          nzContent: 'You want to disburse the loan',
           nzOkText: 'Proceed',
           nzOkType: 'primary',
           nzOkDanger: true,
