@@ -12,6 +12,48 @@
     color: black;
 }
 
+.lightGreen {
+    background: #9eb5a3;
+    width: 3px;
+    border-radius: 50px;
+}
+
+.mediumGreen {
+    background: #1E6E64;
+    width: 3px;
+    border-radius: 50px;
+}
+
+.darkGreen {
+    background: #0c4f4e;
+    width: 3px;
+    border-radius: 50px;
+}
+
+.brick {
+    background: #bc802D;
+    width: 3px;
+    border-radius: 50px;
+}
+
+.lightPink {
+    background: #DF7B5D;
+    width: 3px;
+    border-radius: 50px;
+}
+
+.lightestPink {
+    background: #D7c2b0;
+    width: 3px;
+    border-radius: 50px;
+}
+
+.maroon {
+    background: #89322A;
+    width: 3px;
+    border-radius: 50px;
+}
+
 .pink {
     /* position: absolute; */
     width: 3px;

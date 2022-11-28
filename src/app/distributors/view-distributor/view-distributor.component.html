@@ -30,7 +30,9 @@
                     class="align-self-center text-warning" nzTheme="outline"></span>
 
             </h5>
-            <button *ngIf="!(parentMetricDetails?.stakeholder_status == 'Rejected' ||  parentMetricDetails?.stakeholder_status == 'Block')" nz-button nzType="default"
+            <button
+                *ngIf="!(parentMetricDetails?.stakeholder_status == 'Rejected' ||  parentMetricDetails?.stakeholder_status == 'Block')"
+                nz-button nzType="default"
                 (click)="isModalOpen= true; isUpdateStatus = true; statusChangeType = 'firm'">Update Status</button>
         </div>
 
@@ -371,36 +373,39 @@
                                     <th>Name</th>
                                     <th>UID</th>
                                     <th>#Loans </th>
-                                    <th>Total Disbursed Amt</th>
-                                    <th>Outstanding Amt</th>
+                                    <th nzWidth="10rem">Total Loan Amount Outstanding</th>
+                                    <th nzWidth="10rem">Total Principle Amount Outstanding </th>
+                                    <th nzWidth="10rem">Total Interest Outstanding</th>
                                     <th>Regd. On</th>
-                                    <th>Status</th>
+                                    <th nzRight>Status</th>
                                     <!-- <th>Action</th> -->
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr *ngFor="let data of customerDataList; index as i">
-                                    <td nzWidth="5rem" *ngIf="custPage === 1 else custSrno">{{i+1}}</td>
-                                    <ng-template #custSrno>
-                                        <td>{{(i+1)}}</td>
-                                    </ng-template>
+                                    <td nzWidth="5rem" *ngIf="custPage === 1">{{i+1}}</td>
                                     <td nzWidth="5rem" *ngIf="custPage > 1">{{((custPage-1)*custLimit)+(i+1)}}</td>
                                     <td> <a routerLink="/customer/view-customer"
                                             [queryParams]="{id:data?.customer_details?.id}">
-                                            {{ data?.customer_details?.first_name ? data?.customer_details?.first_name :
-                                            '-'
-                                            }} </a>
+                                            {{ (data?.first_name ?
+                                            data?.first_name : '') + ' ' + (data?.middle_name ? data?.middle_name : '' )
+                                            + ' ' +
+                                            (data?.last_name ? data?.last_name : '') }} </a>
                                     </td>
-                                    <td>{{ data?.customer_details?.customer_code ? data?.customer_details?.customer_code
-                                        :
-                                        '-' }}</td>
-                                    <td>{{ data.number_of_loans ? data.number_of_loans : '-' }}</td>
-                                    <td>₹{{ data.total_disbursed_amount ? data.total_disbursed_amount : '0' }}</td>
-                                    <td>₹{{ data.outstanding_amount ? data?.outstanding_amount : '0' }}</td>
-                                    <td>{{ data.customer_details?.created_at ? (data.customer_details?.created_at |
-                                        date:'medium') : '-'}}</td>
-                                    <td>{{data?.customer_details?.stakeholder_status ?
-                                        data?.customer_details?.stakeholder_status : '-'}}</td>
+                                    <td>{{ data?.customer_code ? data?.customer_code : '-' }}</td>
+                                    <td>{{ data.loans ? data.loans?.length : '-' }}</td>
+                                    <td nzWidth="10rem">₹{{ data?.outstanding_amount ? data?.outstanding_amount :
+                                        '0' }}</td>
+                                    <td nzWidth="10rem">
+                                        ₹{{data?.principal_and_interest?.total_principal_outstanding_amount ?
+                                        data?.principal_and_interest?.total_principal_outstanding_amount : '0'}}
+                                    </td>
+                                    <td nzWidth="10rem">₹{{
+                                        data?.principal_and_interest?.total_interest_outstanding_amount ?
+                                        data?.principal_and_interest?.total_interest_outstanding_amount :
+                                        '0' }}</td>
+                                    <td nzWidth="8rem">{{(data?.created_at ? (data?.created_at | date:'short') : '-')}}</td>
+                                    <td nzWidth="8rem" nzRight>{{data?.status ? data?.status : ''}}</td>
                                 </tr>
                             </tbody>
                         </nz-table>
@@ -498,10 +503,10 @@
                                     <th nzWidth="10rem">Collateral Value</th>
                                     <th nzWidth="10rem">Disbursed Date</th>
                                     <th nzRight nzWidth="10rem">Created At</th>
-                                  
-                                   
-                                    
-                                    
+
+
+
+
                                     <th nzRight>Loan Status</th>
                                     <!-- <th>Status</th> -->
                                     <!-- <th>Action</th> -->
@@ -517,34 +522,50 @@
                                             data.loan_details.full_name : '-' }}</a>
                                     </td>
                                     <td nzWidth="10rem">{{data?.firm_name ? data?.firm_name : '-'}}</td>
-                                    <td nzWidth="10rem">{{ data.loan_details.loan_unique_id ? data.loan_details.loan_unique_id : '-' }}
+                                    <td nzWidth="10rem">{{ data.loan_details.loan_unique_id ?
+                                        data.loan_details.loan_unique_id : '-' }}
                                     </td>
-                                    <td nzWidth="10rem">{{ data.loan_date ? (data?.loan_date | date :'short') : '-'}}</td>
+                                    <td nzWidth="10rem">{{ data.loan_date ? (data?.loan_date | date :'short') : '-'}}
+                                    </td>
                                     <td nzWidth="10rem">{{data?.tenure ? data?.tenure : '-'}}</td>
-                                    <td nzWidth="10rem">{{ data.loan_due_date ? (data?.loan_due_date | date :'medium') : '-'}}</td>
+                                    <td nzWidth="10rem">{{ data.loan_due_date ? (data?.loan_due_date | date :'medium') :
+                                        '-'}}</td>
                                     <td nzWidth="10rem">{{data?.loan_status ? data?.loan_status : '-'}}</td>
                                     <td nzWidth="10rem">{{data?.loan_scheme_name ? data?.loan_scheme_name : '-'}}</td>
                                     <td nzWidth="10rem">{{data?.branch_name ? data?.branch_name : '-'}}</td>
-                                    <td nzWidth="10rem">₹{{ data.outstanding_amount ? (data.outstanding_amount | number:'1.2-2') : '0' }}</td>
-                                    <td nzWidth="10rem">₹{{data?.loan_amount ? (data?.loan_amount | number:'1.2-2') : '0'}}</td>
-                                    <td nzWidth="10rem">₹{{data?.total_interest ? (data?.total_interest | number:'1.2-2') : '0'}}</td>
-                                    <td nzWidth="10rem">₹{{data?.total_penal_interest ? (data?.total_penal_interest | number:'1.2-2') : '0'}}</td>
+                                    <td nzWidth="10rem">₹{{ data.outstanding_amount ? (data.outstanding_amount |
+                                        number:'1.2-2') : '0' }}</td>
+                                    <td nzWidth="10rem">₹{{data?.loan_amount ? (data?.loan_amount | number:'1.2-2') :
+                                        '0'}}</td>
+                                    <td nzWidth="10rem">₹{{data?.total_interest ? (data?.total_interest |
+                                        number:'1.2-2') : '0'}}</td>
+                                    <td nzWidth="10rem">₹{{data?.total_penal_interest ? (data?.total_penal_interest |
+                                        number:'1.2-2') : '0'}}</td>
                                     <!-- To be added total_repayments -->
                                     <td nzWidth="10rem">₹{{data?.total_repayment ? data?.total_repayment : '0'}}</td>
 
-                                    <td nzWidth="10rem">₹{{data?.maximum_loan_amount ? (data?.maximum_loan_amount | number:'1.2-2') : '0'}}</td>
-                                    <td nzWidth="10rem">₹{{data?.current_eligible_amount ? (data?.current_eligible_amount | number:'1.2-2') : '0'}}</td>
-                                    <td nzWidth="10rem">₹{{data?.loan_request_amount ? (data?.loan_request_amount | number:'1.2-2') : '0'}}</td>
+                                    <td nzWidth="10rem">₹{{data?.maximum_loan_amount ? (data?.maximum_loan_amount |
+                                        number:'1.2-2') : '0'}}</td>
+                                    <td nzWidth="10rem">₹{{data?.current_eligible_amount ?
+                                        (data?.current_eligible_amount | number:'1.2-2') : '0'}}</td>
+                                    <td nzWidth="10rem">₹{{data?.loan_request_amount ? (data?.loan_request_amount |
+                                        number:'1.2-2') : '0'}}</td>
                                     <!-- Add Approved amt -->
-                                    <td nzWidth="10rem">₹{{ data.approved_amount ? (data.approved_amount | number:'1.2-2') : '0' }}</td>
+                                    <td nzWidth="10rem">₹{{ data.approved_amount ? (data.approved_amount |
+                                        number:'1.2-2') : '0' }}</td>
 
-                                    <td nzWidth="10rem">₹{{ data.total_disbursed_amount ? (data.total_disbursed_amount | number:'1.2-2') : '0' }}</td>
+                                    <td nzWidth="10rem">₹{{ data.total_disbursed_amount ? (data.total_disbursed_amount |
+                                        number:'1.2-2') : '0' }}</td>
                                     <!-- Add Collateral dis value -->
-                                    <td nzWidth="10rem">₹{{data?.current_collateral_value ? (data?.current_collateral_value | number:'1.2-2') : '0'}}</td>
+                                    <td nzWidth="10rem">₹{{data?.current_collateral_value ?
+                                        (data?.current_collateral_value | number:'1.2-2') : '0'}}</td>
 
-                                    <td nzWidth="10rem">₹{{data?.current_collateral_value ? (data?.current_collateral_value| number:'1.2-2') : '0'}}</td>
-                                    <td nzWidth="10rem">{{ data.loan_disbursed_date ? (data?.loan_disbursed_date | date :'medium') : '-' }}</td>
-                                    <td nzRight nzWidth="10rem">{{ data.created_at ? (data?.created_at | date :'short') : '-' }}</td>
+                                    <td nzWidth="10rem">₹{{data?.current_collateral_value ?
+                                        (data?.current_collateral_value| number:'1.2-2') : '0'}}</td>
+                                    <td nzWidth="10rem">{{ data.loan_disbursed_date ? (data?.loan_disbursed_date | date
+                                        :'medium') : '-' }}</td>
+                                    <td nzRight nzWidth="10rem">{{ data.created_at ? (data?.created_at | date :'short')
+                                        : '-' }}</td>
                                 </tr>
                             </tbody>
                         </nz-table>
@@ -582,8 +603,8 @@
                             </button>
                         </div>
                         <div class="col-md-8 mb-2  d-flex justify-content-md-end flex-wrap">
-                            <nz-range-picker style="min-width: 10rem;" class="mr-2 mb-2" [(ngModel)]="collateralDateValue"
-                                (ngModelChange)="getDistributorCollateralsList()">
+                            <nz-range-picker style="min-width: 10rem;" class="mr-2 mb-2"
+                                [(ngModel)]="collateralDateValue" (ngModelChange)="getDistributorCollateralsList()">
                             </nz-range-picker>
                             <nz-select class="mb-2" style="min-width: 10rem;" nzPlaceHolder="Filter By Status"
                                 [(ngModel)]="collateralFilterValue" (ngModelChange)="getDistributorCollateralsList()"
@@ -636,7 +657,8 @@
                                     <td>{{ data?.collateral_details?.collateral_unique_id ?
                                         data?.collateral_details?.collateral_unique_id : '-' }}</td>
                                     <td>{{ data.gold_number_of_pieces ? data.gold_number_of_pieces : '-' }}</td>
-                                    <td>{{ data.gold_estimated_net_weight_in_grams ? data.gold_estimated_net_weight_in_grams : '-' }}</td>
+                                    <td>{{ data.gold_estimated_net_weight_in_grams ?
+                                        data.gold_estimated_net_weight_in_grams : '-' }}</td>
                                     <td>{{ data.gold_weight_in_grams ? data.gold_weight_in_grams : '-' }}</td>
                                     <td>{{ data.serial_number ? data.serial_number : '-' }}</td>
                                     <td nzWidth="10rem"><a (click)="showModalPhoto(data?.loan_collateral_photo)"
@@ -832,7 +854,7 @@
                 </nz-card>
             </section>
 
-            
+
             <section *ngIf="selectedIndex == 0 || selectedIndex == 1">
                 <nz-page-header class="header_bg_dark" [nzTitle]="firmDetails">
                     <ng-template #firmDetails>
@@ -1253,10 +1275,10 @@
 
     </ng-template>
     <ng-template #footer>
-        <button nz-button [disabled]="!_curragreementData ? true : false" *ngIf="isAgreementView" nzType="primary" class=" text-white border-0"
+        <button nz-button [disabled]="!_curragreementData ? true : false" *ngIf="isAgreementView" nzType="primary"
+            class=" text-white border-0"
             (click)="global.exportMasterSectionModuleImg(_curragreementData?.agreement, 'Dist_Agreement', 'jpg')">
-            <i nz-icon nzType="download"  nzTheme="outline"
-                class="mr-2"></i> Download</button>
+            <i nz-icon nzType="download" nzTheme="outline" class="mr-2"></i> Download</button>
         <button *ngIf="isUpdateStatus" nz-button nzType="primary" class=" text-white border-0"
             [nzLoading]="cardLoader['btnLoader']" (click)="updateDistributorStatus()">Update</button>
 

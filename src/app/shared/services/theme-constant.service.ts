@@ -10,6 +10,15 @@ export class ThemeConstantService {
     headerColor: string = 'default';
     private colorConfig: any = {
         colors: {
+
+            lightGreen:'#9eb5a3',
+            mediumGreen:'#1E6E64',
+            darkGreen:'#0c4f4e',
+            brick:'#bc802D',
+            lightPink:'#DF7B5D',
+            lightestPink:'#D7c2b0',
+            maroon:'#89322A',
+
             magenta: '#eb2f96',
             magentaLight: 'rgba(235, 47, 150, 0.05)',
             red: '#de4436',
@@ -30,7 +39,7 @@ export class ThemeConstantService {
             blueLight: 'rgba(63, 135, 245, 0.15)',
             geekBlue: '#2f54eb',
             geekBlueLight: 'rgba(47, 84, 235, 0.1)',
-            purple: '#886cff',
+            purple: '#593f8e',
             purpleLight: 'rgba(136, 108, 255, 0.1)',
             gray: '#929292',
             grayLight: '#77838f',
