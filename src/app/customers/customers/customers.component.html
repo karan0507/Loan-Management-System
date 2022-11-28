@@ -105,12 +105,13 @@
                         </td>
 
                         <!-- Need to add the new 3 cols Value here for next 3 td's -->
-                        <td nzWidth="10rem">₹{{data?.total_loan_amount ? data?.total_loan_amount : '0'}}
+                        <td nzWidth="10rem">₹{{ data?.outstanding_amount ? data?.outstanding_amount :
+                            '0' }}</td>
+                        <td nzWidth="10rem">₹{{data?.principal_and_interest?.total_principal_outstanding_amount ? data?.principal_and_interest?.total_principal_outstanding_amount : '0'}}
                         </td>
-                        <td nzWidth="10rem">₹{{ data?.outstanding_amount ? data?.outstanding_amount :
+                        <td nzWidth="10rem">₹{{ data?.principal_and_interest?.total_interest_outstanding_amount ? data?.principal_and_interest?.total_interest_outstanding_amount :
                             '0' }}</td>
-                        <td nzWidth="10rem">₹{{ data?.outstanding_amount ? data?.outstanding_amount :
-                            '0' }}</td>
+                        
                         <td nzWidth="8rem">{{ data?.created_at ? (data?.created_at | date: "medium") : '--' }}</td>
                         <td nzWidth="8rem" >{{(data?.created_by ? ' ' + data?.created_by : '-')}}</td>
                         <td nzWidth="8rem" nzRight>{{data?.status ? data?.status : ''}}</td>

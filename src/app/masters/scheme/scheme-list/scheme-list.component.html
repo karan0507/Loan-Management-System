@@ -91,10 +91,10 @@
                                             [queryParams]="{id:data.id}" *ngxPermissionsOnly="'view_scheme_dashboard'">
                                             <span class="m-l-5">View</span>
                                         </li>
-                                        <li nz-menu-item [routerLink]="['/masters/scheme/add-scheme']"
+                                        <!-- <li nz-menu-item [routerLink]="['/masters/scheme/add-scheme']"
                                             [queryParams]="{id:data.id}" *ngxPermissionsOnly="'edit_scheme'">
                                             <span class="m-l-5">Edit</span>
-                                        </li>
+                                        </li> -->
                                         <li nz-menu-item (click)="openAcDcModal(data.id)" *ngIf="false">
                                             <span class="font-size-12 mr-2">Inactive</span>
                                             <nz-switch [(ngModel)]="switchValue"></nz-switch>

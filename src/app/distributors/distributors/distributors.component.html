@@ -19,14 +19,16 @@
                 <nz-range-picker style="min-width: 10rem;" [(ngModel)]="globalDateRangeFilterData"
                     [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" (ngModelChange)="getDistributorsList()"
                     [(ngModel)]="globalDateRangeFilterData" class="mb-2 me-2"></nz-range-picker>
-                    <nz-select name="value" class="mb-2" [(ngModel)]="status" style="min-width: 10rem;"  (nzFocus)="global.getStatus('for_distributor')" (ngModelChange)="getDistributorsList()" nzPlaceHolder="Choose status" nzAllowClear>
-                        <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
-                            <span nz-icon nzType="loading" class="loading-icon"></span>
-                            Loading Data...
-                          </nz-option>
-                        <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
-                        </nz-option>
-                    </nz-select>
+                <nz-select name="value" class="mb-2" [(ngModel)]="status" style="min-width: 10rem;"
+                    (nzFocus)="global.getStatus('for_distributor')" (ngModelChange)="getDistributorsList()"
+                    nzPlaceHolder="Choose status" nzAllowClear>
+                    <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
+                        <span nz-icon nzType="loading" class="loading-icon"></span>
+                        Loading Data...
+                    </nz-option>
+                    <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
+                    </nz-option>
+                </nz-select>
             </div>
         </div>
         <!-- [nzScroll]="{ x: '2200px', y: '45vh' }"  -->
@@ -40,17 +42,20 @@
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
                         <th nzWidth="10rem" class="text-left">Firm Name</th>
-                        <th>Firm Code</th>
+                        <th nzWidth="10rem">Firm Code</th>
                         <th nzWidth="10rem" class="text-left">Branch name</th>
-                        <th>City</th>
-                        <th>Pincode</th>
-                        <th>#Loans</th>
-                        <th>#Customers</th>
-                        <th># Lenders</th>
+                        <th nzWidth="10rem">City</th>
+                        <th nzWidth="8rem">Pincode</th>
+                        <th nzWidth="8rem">#Loans</th>
+                        <th nzWidth="8rem">#Customers</th>
+                        <th nzWidth="8rem"># Lenders</th>
+                        <th nzWidth="10rem">Total Loan Amount Outstanding</th>
+                        <th nzWidth="10rem">Total Principle Amount Outstanding </th>
+                        <th nzWidth="10rem">Total Interest Outstanding</th>
                         <th nzWidth="10rem">Created On</th>
-                        <th>Created By</th>
-                        <th nzRight>Status</th>
-                        <th nzRight>Action</th>
+                        <th nzWidth="10rem">Created By</th>
+                        <th nzWidth="10rem" nzRight>Status</th>
+                        <th nzWidth="10rem" nzRight>Action</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -61,18 +66,18 @@
                             <a [routerLink]="['view-distributor']" [queryParams]="{id:data.id,tabSection:0}">
                                 {{ data.firm_name ? data.firm_name : '-' }} </a>
                         </td>
-                        <td>{{data?.firm_code}}</td>
+                        <td nzWidth="10rem">{{data?.firm_code}}</td>
                         <td nzWidth="10rem" class="text-left">{{ data.branch_assigned ? data.branch_assigned : '-' }}
                         </td>
-                        <td>{{data?.city ? data?.city : '-'}}</td>
-                        <td>{{data?.pincode ? data?.pincode : '-'}}</td>
+                        <td nzWidth="10rem">{{data?.city ? data?.city : '-'}}</td>
+                        <td nzWidth="8rem">{{data?.pincode ? data?.pincode : '-'}}</td>
                         <!-- <td>
                             (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.loans_pending; title = 'Pending Loans'"
                             <div [ngClass]="data?.loans_pending?.length > 0 ? 'pointer' : ''" routerLink="/lenders/child-lenders">
                                 {{data?.loans_pending?.length > 0 ? (data?.loans_pending?.length) : '-' }}
                             </div>
                         </td> -->
-                        <td>
+                        <td nzWidth="8rem">
                             <!-- (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.loans_disbursed; title = 'Disbursed Loans'" -->
                             <div [ngClass]="data?.loans_assigned > 0 ? 'pointer' : ''"
                                 [style.pointer-events]="data?.loans_assigned > 0 ? 'auto' : 'none'"
@@ -80,7 +85,7 @@
                                 {{data?.loans_assigned > 0 ? data?.loans_assigned : '-' }}
                             </div>
                         </td>
-                        <td>
+                        <td nzWidth="8rem">
                             <!-- (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.customers_assigned; title = 'Customers'" -->
                             <div [ngClass]="data?.customers_assigned > 0 ? 'pointer' : ''"
                                 [style.pointer-events]="data?.customers_assigned > 0 ? 'auto' : 'none'"
@@ -88,7 +93,7 @@
                                 {{data?.customers_assigned > 0 ? data?.customers_assigned : '-' }}
                             </div>
                         </td>
-                        <td>
+                        <td nzWidth="8rem">
                             <!-- (click)="isModalOpen = true; isCountModal = true; _currCountData = data?.lenders_assigned; title = 'Lenders'" -->
                             <div [ngClass]="data?.lenders_assigned > 0 ? 'pointer' : ''"
                                 [style.pointer-events]="data?.lenders_assigned > 0 ? 'auto' : 'none'"
@@ -96,12 +101,15 @@
                                 {{data?.lenders_assigned > 0 ? data?. lenders_assigned : '-' }}
                             </div>
                         </td>
+                        <td nzWidth="10rem">₹{{data?.loan_details_data?.total_oustanding_amount ? data?.loan_details_data?.total_oustanding_amount : '0'}}</td>
+                        <td nzWidth="10rem">₹{{data?.loan_details_data?.total_principal_outstanding_amount ? data?.loan_details_data?.total_principal_outstanding_amount : '0'}}</td>
+                        <td nzWidth="10rem">₹{{data?.loan_details_data?.total_interest_outstanding_amount ? data?.loan_details_data?.total_interest_outstanding_amount : '0'}}</td>
                         <td nzWidth="10rem">
                             {{data?.created_at ? (data?.created_at | date: 'medium') : ''}}
                         </td>
-                        <td>{{data?.created_by?.name ? data?.created_by?.name : '-'}}</td>
-                        <td nzRight>{{ data.status ? data.status : '-' }}</td>
-                        <td nzRight>
+                        <td nzWidth="10rem">{{data?.created_by?.name ? data?.created_by?.name : '-'}}</td>
+                        <td nzRight nzWidth="10rem">{{ data.status ? data.status : '-' }}</td>
+                        <td nzRight nzWidth="10rem">
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
                                     [nzTrigger]="'click'" (click)="getSwitchValue(data)" [nzPlacement]="'bottomRight'"
@@ -110,11 +118,13 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item *ngxPermissionsOnly="'view_distributor'" [routerLink]="['view-distributor']" [queryParams]="{id:data.id,tabSection:0}">
+                                        <li nz-menu-item *ngxPermissionsOnly="'view_distributor'"
+                                            [routerLink]="['view-distributor']"
+                                            [queryParams]="{id:data.id,tabSection:0}">
                                             <span class="m-l-5">View</span>
                                         </li>
-                                        <li nz-menu-item [routerLink]="['edit-distributor']" *ngxPermissionsOnly="'edit_distributor'"
-                                            [queryParams]="{id:data.id}">
+                                        <li nz-menu-item [routerLink]="['edit-distributor']"
+                                            *ngxPermissionsOnly="'edit_distributor'" [queryParams]="{id:data.id}">
                                             <span class="m-l-5">Edit</span>
                                         </li>
                                         <!-- <li nz-menu-item
@@ -125,9 +135,9 @@
                                     <span class="m-l-5">Active</span>
                                 </li> -->
                                         <!-- <li nz-menu-item (click)="isModalOpen = true; isAuthorizeUser = true"> -->
-                                            <!-- <span class="font-size-12 mr-2">Inactive</span> -->
-                                            <!-- <nz-switch [(ngModel)]="switchValue"></nz-switch> -->
-                                            <!-- <span class="font-size-12 ml-2">Active</span> -->
+                                        <!-- <span class="font-size-12 mr-2">Inactive</span> -->
+                                        <!-- <nz-switch [(ngModel)]="switchValue"></nz-switch> -->
+                                        <!-- <span class="font-size-12 ml-2">Active</span> -->
                                         <!-- </li> -->
                                         <!-- <li nz-menu-item>
                                             <span class="m-l-5">Assign Bar Code - List</span>

@@ -469,8 +469,10 @@ export class ViewDistributorComponent implements OnInit {
         if (this.custFilterValue) {
             data['status_id'] = this.custFilterValue
         }
+        data['distributor_firm'] = this._currDistributorId;
         this.customerDataList = []
-        this.http.getDistributorCustomerList(this._currDistributorId, data).subscribe((res: any) => {
+
+        this.http.getCustomersList(data).subscribe((res: any) => {
             if (res?.success) {
                 this.customerDataList = res?.data?.results
                 this.cust_total_count = res?.data?.total_count

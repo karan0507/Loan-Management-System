@@ -100,7 +100,7 @@ const routes: Routes = [
           canActivate: [NgxPermissionsGuard],
           globalCommonData: {
             hideBranchFilter: false,
-            hidGlobalButton: false,
+            hidGlobalButton: true,
             btn_name: '+ Add Schemes',
             btn_url: '/masters/scheme/add-scheme',
             slug_name:'edit_scheme',

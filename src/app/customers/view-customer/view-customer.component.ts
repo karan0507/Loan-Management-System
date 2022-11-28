@@ -17,29 +17,29 @@ export class ViewCustomerComponent implements OnInit {
     'collateraltlistLoader': false,
     'loan_list': false,
     'dist_list': false,
-    'card1':false
+    'card1': false
   }
-  isChartData  : boolean = false;
+  isChartData: boolean = false;
   statusList: any = [];
-  distributorList : any = []
+  distributorList: any = []
   currStatus: any;
   selectedIndex = 0;
-  status:any;
-  colstatus:any;
+  status: any;
+  colstatus: any;
   cardLoader = {
     'dashboard': false,
-    'btnLoader':false
+    'btnLoader': false
   }
   _currCustomerId: any;
-  AdminDetails:any;
-  addressDetails:any =[];
-  total_eligible:any;
+  AdminDetails: any;
+  addressDetails: any = [];
+  total_eligible: any;
   currPayStatus: any = null;
-  kycdetail:any;
-  aadharNo:any;
-  maskedAadhar:any
-  maskedPan:any
-  pan:any
+  kycdetail: any;
+  aadharNo: any;
+  maskedAadhar: any
+  maskedPan: any
+  pan: any
   applicationStatusList: any = []
   documentData: any = [
     // { id: 1, name: 'Aadhar Card', status: 'pending', label: 'Aadhar No.', value: '****7067' },
@@ -51,7 +51,7 @@ export class ViewCustomerComponent implements OnInit {
 
 
   constructor(private router: Router, public colorConfig: ThemeConstantService, public global: GlobalServicesService,
-    public http: HttpService, private message: NzMessageService, private acroute: ActivatedRoute,public sanitize: DomSanitizer) {
+    public http: HttpService, private message: NzMessageService, private acroute: ActivatedRoute, public sanitize: DomSanitizer) {
 
   }
   // Chart Data Sets For Dummy 
@@ -70,18 +70,25 @@ export class ViewCustomerComponent implements OnInit {
   skyblue = this.themeColors.skyblue;
   orange = this.themeColors.orange;
 
+  lightGreen = this.themeColors.greenLight
+  mediumGreen = this.themeColors.mediumGreen
+  darkGreen = this.themeColors.darkGreen
+  brick = this.themeColors.brick
+  lightPink = this.themeColors.lightPink
+  lightestPink = this.themeColors.lightestPink
+  maroon = this.themeColors.maroon
   dummyData: number[] = [0.1];
   dummyDataLabels: string[] = ['No Data To Show'];
   dummyDataColors: Array<any> = [{
-      backgroundColor: [this.gray],
-      pointBackgroundColor: [this.gray]
+    backgroundColor: [this.gray],
+    pointBackgroundColor: [this.gray]
   }];
-  customersChartLabels: string[] = ['Loan Amount', 'Interest', 'Penalty', 'Fees'];
+  customersChartLabels: string[] = ['Loan Amount', 'Disbursed Amount', 'Outstanding Amount', 'Repayment Amount', 'Interest', 'Penalty', 'Fees'];
 
-  customersChartData: any = [0,0,0,0];
+  customersChartData: any = [0, 0, 0, 0,0,0,0];
   customersChartColors: Array<any> = [{
-    backgroundColor: [this.red, this.yellow, this.skyblue, this.purple],
-    pointBackgroundColor: [this.red, this.yellow, this.skyblue, this.purple,]
+    backgroundColor: [this.lightGreen, this.lightPink, this.darkGreen, this.brick,this.mediumGreen,this.lightestPink, this.maroon],
+    pointBackgroundColor:  [this.lightGreen, this.lightPink, this.darkGreen, this.brick,this.mediumGreen,this.lightestPink, this.maroon]
   }];
   customersChartOptions: any = {
     cutoutPercentage: 75,
@@ -114,8 +121,8 @@ export class ViewCustomerComponent implements OnInit {
   custSearchValue: any
   custDateValue: any
   custFilterValue: any
-  customerTransactionList: any = [  ]
-  customerMatrics:any
+  customerTransactionList: any = []
+  customerMatrics: any
 
   // Loan Data Vars
   loanSearchValue: any
@@ -124,9 +131,9 @@ export class ViewCustomerComponent implements OnInit {
   loanDataList: any = []
   loanPage: any = 1;
   loanPageLimit: any = '30';
-  loan_total_count:any;
+  loan_total_count: any;
 
-  
+
   //Transaction Data Vars
   transactionSearchValue: any
   transactionDateValue: any
@@ -134,7 +141,7 @@ export class ViewCustomerComponent implements OnInit {
   transactionDataList: any = []
   transactionPage: any = 1;
   transactionPageLimit: any = '30';
-  transaction_count:any;
+  transaction_count: any;
 
 
   // Collateral Data Vars
@@ -146,26 +153,26 @@ export class ViewCustomerComponent implements OnInit {
   cust_total_count: any;
   collateralDataList: any = []
 
-  dashboardCardData:any =[ 
-    { name: 'Total Active Loans', value:2, src: '../../../assets/images/icons/Group 147222.svg' },
-  { name: 'Total Collaterals Peices', value:2,src: '../../../assets/images/icons/Group 147194.svg' },
-  { name: 'Total Jeweller Partner', value:2, src: '../../../assets/images/icons/Group 147218.svg' },
-]
+  dashboardCardData: any = [
+    { name: 'Total Active Loans', value: 2, src: '../../../assets/images/icons/Group 147222.svg' },
+    { name: 'Total Collaterals Peices', value: 2, src: '../../../assets/images/icons/Group 147194.svg' },
+    { name: 'Total Jeweller Partner', value: 2, src: '../../../assets/images/icons/Group 147218.svg' },
+  ]
   viewDistTabs = [
     { id: 1, name: 'Dashboard' },
     { id: 2, name: 'Loans' },
     { id: 3, name: 'Collaterals' },
     { id: 4, name: 'Transaction' },
   ]
-  
+
 
   paymentOpt: any = 'today'
   // Modal Actions
   isModalOpen: boolean = false
   isDeleteUser: boolean = false
   isInActiveUser: boolean = false
-  isUpdateStatus : boolean = false;
-  
+  isUpdateStatus: boolean = false;
+
   ngOnInit(): void {
     this.collateralPage = 1
     this.collateralPageLimit = '30'
@@ -173,7 +180,7 @@ export class ViewCustomerComponent implements OnInit {
     this.loanPageLimit = '30'
     this.transactionPage = 1
     this.transactionPageLimit = '30'
-    
+
     this.cardLoader['dashboard'] = true
     setTimeout(() => {
       this.cardLoader['dashboard'] = false
@@ -188,9 +195,9 @@ export class ViewCustomerComponent implements OnInit {
         this.selectedIndex = 0
       }
     });
-   
+
     this.multipleAPICall();
-    this.getCustomerDetails(); 
+    this.getCustomerDetails();
   }
 
   handleCancel() {
@@ -200,12 +207,12 @@ export class ViewCustomerComponent implements OnInit {
     this.remarks = null;
     this.currStatus = null
     this.isInActiveUser = false;
-    this.isVisible=false;
-    this.blankValue="";
-    this.singleFile=null;
-    this.frontFile=null;
-    this.backFile=null;
-    this.kycTitle=null;
+    this.isVisible = false;
+    this.blankValue = "";
+    this.singleFile = null;
+    this.frontFile = null;
+    this.backFile = null;
+    this.kycTitle = null;
   }
 
   onBack() {
@@ -215,7 +222,7 @@ export class ViewCustomerComponent implements OnInit {
   updateCustomerStatus() {
     this.cardLoader['btnLoader'] = true;
     let params = new FormData()
-    params.append('status_id',this.currStatus)
+    params.append('status_id', this.currStatus)
     params.append('remark', this.remarks)
     this.http.activeInActiveCustomer(this._currCustomerId, params).subscribe((res: any) => {
       if (res?.success) {
@@ -227,7 +234,7 @@ export class ViewCustomerComponent implements OnInit {
         this.cardLoader['btnLoader'] = false;
         this.handleCancel()
       }
-    },error=>{
+    }, error => {
       this.cardLoader['btnLoader'] = false;
     })
   }
@@ -235,7 +242,7 @@ export class ViewCustomerComponent implements OnInit {
   onTabChange(tab) {
     this.selectedIndex = tab?.index
     this.router.navigate([this.router.url.split('?')[0]], { queryParams: { id: this._currCustomerId, tabSection: this.selectedIndex } });
-    this. multipleAPICall()
+    this.multipleAPICall()
   }
 
   multipleAPICall() {
@@ -246,7 +253,7 @@ export class ViewCustomerComponent implements OnInit {
       this.getLoanByCustomer();
       this.getTransactionByCustomer();
 
-    } else if (this.selectedIndex ==1 ) {
+    } else if (this.selectedIndex == 1) {
       this.getLoanByCustomer();
     } else if (this.selectedIndex == 2) {
       this.getCollateralsList();
@@ -257,7 +264,7 @@ export class ViewCustomerComponent implements OnInit {
 
 
   getCollateralsList(tableFilter?) {
-   this.api_call_loader['collateraltlistLoader'] = true
+    this.api_call_loader['collateraltlistLoader'] = true
     let data = {}
     data['customer_id'] = this._currCustomerId;
     if (this.collateralSearchValue) {
@@ -284,13 +291,13 @@ export class ViewCustomerComponent implements OnInit {
       data['status_id'] = this.colstatus;
 
     }
-    this.collateralDataList  = []
+    this.collateralDataList = []
     this.http.getCollateralsList(data).subscribe((res: any) => {
       if (res?.success) {
         this.collateralDataList = res?.data?.results
         this.cust_total_count = res?.data?.total_count
         this.api_call_loader['collateraltlistLoader'] = false
-      }else{
+      } else {
         this.api_call_loader['collateraltlistLoader'] = false;
         this.message.error(res?.message)
       }
@@ -298,10 +305,10 @@ export class ViewCustomerComponent implements OnInit {
   }
 
   //customer details
-  getCustomerDetails(){
+  getCustomerDetails() {
     this.api_call_loader['card1'] = true
-    this.http.getCustomerAdminDetails(this._currCustomerId).subscribe((res:any) => {
-      if(res?.success){
+    this.http.getCustomerAdminDetails(this._currCustomerId).subscribe((res: any) => {
+      if (res?.success) {
         this.AdminDetails = res?.data;
         this.addressDetails = res?.data?.customer_details?.address_mapping;
         this.documentData = res?.data?.customer_details?.kycdocument;
@@ -312,32 +319,32 @@ export class ViewCustomerComponent implements OnInit {
 
         let array = [];
         for (let [key, value] of Object.entries(res?.data?.application_status)) {
-          let temp = key.replace(/_/g," ")
-          array.push({name:temp,value:value})
-      }
-      this.applicationStatusList = array
-        var mask = '';
-        if(this.aadharNo ){
-          for(let i=0;i<this.aadharNo.length - 4;i++){
-            mask += '*'
-          }
-          this.maskedAadhar = mask + this.aadharNo.slice(8,12)
+          let temp = key.replace(/_/g, " ")
+          array.push({ name: temp, value: value })
         }
-        if(this.pan ){
-          for(let i=0;i<this.pan.length - 4;i++){
+        this.applicationStatusList = array
+        var mask = '';
+        if (this.aadharNo) {
+          for (let i = 0; i < this.aadharNo.length - 4; i++) {
             mask += '*'
           }
-          this.maskedPan = mask + this.pan.slice(6,10)
+          this.maskedAadhar = mask + this.aadharNo.slice(8, 12)
+        }
+        if (this.pan) {
+          for (let i = 0; i < this.pan.length - 4; i++) {
+            mask += '*'
+          }
+          this.maskedPan = mask + this.pan.slice(6, 10)
         }
         this.total_eligible = res?.data?.matrics;
         // this.distributers = res?.data?.matrics?.distributors
         this.dashboardCardData = this.dashboardCardData.map(item => {
-          if(item.name == "Total Active Loans"){
-           return{...item, value : this.total_eligible.total_active_loan ? this.total_eligible.total_active_loan: 0}
-          }else if(item.name == "Total Collaterals Peices"){
-           return {...item, value : this.total_eligible.total_collateral_loan ? this.total_eligible.total_collateral_loan : 0}
-          }else if(item.name == "Total Jeweller Partner"){
-           return {...item, value : this.total_eligible.distributors ? this.total_eligible.distributors: 0}
+          if (item.name == "Total Active Loans") {
+            return { ...item, value: this.total_eligible.total_active_loan ? this.total_eligible.total_active_loan : 0 }
+          } else if (item.name == "Total Collaterals Peices") {
+            return { ...item, value: this.total_eligible.total_collateral_loan ? this.total_eligible.total_collateral_loan : 0 }
+          } else if (item.name == "Total Jeweller Partner") {
+            return { ...item, value: this.total_eligible.distributors ? this.total_eligible.distributors : 0 }
           }
           // this.dashboardCardData = this.dashboardCardData.map(item => {
           //   if(item.name == "Total Active Loans"){
@@ -347,17 +354,18 @@ export class ViewCustomerComponent implements OnInit {
           //   }else if(item.name == "Total Jeweller Partner"){
           //    return {...item, value : this.total_eligible.distributors}
           //   }
-        })  
-        this.customersChartData = [this.total_eligible.total_loan_amount, this.total_eligible.total_interest_loan, 
-        this.total_eligible.total_delayed, this.total_eligible.total_fees_loan ];
-        if(this.customersChartData.every(item=> item == 0)){
+        })
+        this.customersChartData = [this.total_eligible.total_loan_amount,this.total_eligible?.total_loan_disburse_amount,
+          this.total_eligible?.total_outstanding_loan,this.total_eligible?.total_repayment_amount, this.total_eligible.total_interest_loan,
+        this.total_eligible.total_delayed, this.total_eligible.total_fees_loan];
+        if (this.customersChartData.every(item => item == 0)) {
           this.isChartData = false;
-        }else{
+        } else {
           this.isChartData = true;
         }
 
         console.log(this.isChartData);
-          
+
         this.api_call_loader['card1'] = false
 
       } else {
@@ -368,10 +376,10 @@ export class ViewCustomerComponent implements OnInit {
     })
   }
 
- 
-  
-  getLoanByCustomer(tableFilter?){
-  
+
+
+  getLoanByCustomer(tableFilter?) {
+
     this.api_call_loader['loanlistLoader'] = true
     let data = {};
     data['customer_id'] = this._currCustomerId;
@@ -380,7 +388,7 @@ export class ViewCustomerComponent implements OnInit {
       data['page'] = this.loanPage
       data['keyword'] = this.loanSearchValue
     }
-    
+
     if (tableFilter) {
       this.loanPage = tableFilter?.pageIndex;
       this.loanPageLimit = tableFilter?.pageSize;
@@ -404,16 +412,16 @@ export class ViewCustomerComponent implements OnInit {
       if (res?.success) {
         this.loanDataList = res?.data?.results
         this.loan_total_count = res?.data?.total_count
-         this.api_call_loader['loanlistLoader'] = false
-         
+        this.api_call_loader['loanlistLoader'] = false
+
       } else {
         this.message.error(res?.message)
-         this.api_call_loader['loanlistLoader'] = false
+        this.api_call_loader['loanlistLoader'] = false
       }
     })
   }
 
-  getTransactionByCustomer(tableFilter?){
+  getTransactionByCustomer(tableFilter?) {
     this.api_call_loader['transactionlistLoader'] = true
     let data = {};
     data['customer_id'] = this._currCustomerId;
@@ -437,19 +445,19 @@ export class ViewCustomerComponent implements OnInit {
       data['from_date'] = moment(this.transactionDateValue[0]).format("YYYY-MM-DD")
       data['to_date'] = moment(this.transactionDateValue[1]).format("YYYY-MM-DD")
     }
-    if (this.currPayStatus){
+    if (this.currPayStatus) {
       data['payment_status'] = this.currPayStatus
     }
     this.http.getCustomerTransactions(data).subscribe((res: any) => {
       this.customerTransactionList = []
       if (res?.success) {
-         this.customerTransactionList = res?.data?.results;
-         this.customerTransactionList = this.customerTransactionList.map(item => {
-          return {...item, custName:`${item.customer_details.customer_first_name} ${item.customer_details.customer_last_name}`}
-         })
+        this.customerTransactionList = res?.data?.results;
+        this.customerTransactionList = this.customerTransactionList.map(item => {
+          return { ...item, custName: `${item.customer_details.customer_first_name} ${item.customer_details.customer_last_name}` }
+        })
 
-         this.transaction_count = res?.data?.total_count
-          this.api_call_loader['transactionlistLoader'] = false
+        this.transaction_count = res?.data?.total_count
+        this.api_call_loader['transactionlistLoader'] = false
       } else {
         this.message.error(res?.message)
         this.api_call_loader['transactionlistLoader'] = false
@@ -463,48 +471,48 @@ export class ViewCustomerComponent implements OnInit {
     this.transactionDateValue = null;
     this.getTransactionByCustomer();
   }
-  
-  loanDataReset(){
+
+  loanDataReset() {
     this.loanSearchValue = null;
     this.loanDateValue = null;
     this.status = null;
     this.getLoanByCustomer();
   }
-  collateralResetFilter(){
+  collateralResetFilter() {
     this.collateralSearchValue = null;
     this.collateralDateValue = null;
     this.colstatus = null;
     this.getCollateralsList();
   }
-  isVisible:boolean=false;
-  kycdocumentsData:any;
-  blankValue:string="";
-  singleFile:any;
-  frontFile:any;
-  backFile:any;
-  kycTitle:any;
-  currentDocumentType=1;
-  kycStatus:boolean=false;
+  isVisible: boolean = false;
+  kycdocumentsData: any;
+  blankValue: string = "";
+  singleFile: any;
+  frontFile: any;
+  backFile: any;
+  kycTitle: any;
+  currentDocumentType = 1;
+  kycStatus: boolean = false;
   remarks;
-  openKycPhotos(item?){
-    this.kycdocumentsData=item;
-    this.kycTitle=item?.document_master_name;
-  if(item.document_file || (item?.document_file_front && item?.document_file_back)){
-    this.kycStatus=item?.require_front_back;
-    this.isVisible=true;
-    if(item.document_file){
-    this.singleFile=this.sanitize.bypassSecurityTrustResourceUrl(item.document_file);
-    }
-    if(item?.document_file_front && item?.document_file_back){
-    this.frontFile=this.sanitize.bypassSecurityTrustResourceUrl(item.document_file_front);
-    this.backFile=this.sanitize.bypassSecurityTrustResourceUrl(item.document_file_back);
-    }
-    this.remarks=item.remarks;
+  openKycPhotos(item?) {
+    this.kycdocumentsData = item;
+    this.kycTitle = item?.document_master_name;
+    if (item.document_file || (item?.document_file_front && item?.document_file_back)) {
+      this.kycStatus = item?.require_front_back;
+      this.isVisible = true;
+      if (item.document_file) {
+        this.singleFile = this.sanitize.bypassSecurityTrustResourceUrl(item.document_file);
+      }
+      if (item?.document_file_front && item?.document_file_back) {
+        this.frontFile = this.sanitize.bypassSecurityTrustResourceUrl(item.document_file_front);
+        this.backFile = this.sanitize.bypassSecurityTrustResourceUrl(item.document_file_back);
+      }
+      this.remarks = item.remarks;
 
-  } else{
-    this.blankValue="no Data"
-    this.isVisible=true;
-  }
+    } else {
+      this.blankValue = "no Data"
+      this.isVisible = true;
+    }
   }
 
   getDistributorList() {
@@ -538,9 +546,9 @@ export class ViewCustomerComponent implements OnInit {
     this.fetchAdminCollateralPhotos(id);// this.isVisible = true;
 
   }
-  
-  
-  closeModalData(e){
+
+
+  closeModalData(e) {
     this.insideModal = null;
     this.isVisibleImages = false;
     this.imageArray = [];
@@ -593,6 +601,6 @@ export class ViewCustomerComponent implements OnInit {
     }
     )
   }
-   
+
 
 }
