@@ -28,7 +28,7 @@
                         Loading Data...
                     </nz-option>
                     <nz-option *ngFor="let item of global.searchList" [nzValue]="item?.id"
-                        [nzLabel]="item?.first_name + item?.customer_code">
+                        [nzLabel]="item?.first_name + ' ' + item?.customer_code">
                     </nz-option>
 
                 </nz-select>
