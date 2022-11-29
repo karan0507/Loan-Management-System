@@ -44,11 +44,11 @@ export class ViewLoanComponent implements OnInit {
     pointBackgroundColor: [this.gray]
   }];
 
-  loanChartLabels: string[] = ['Total Outstanding', 'Total Loan Amt', 'Total Interest', 'Total Fees', 'Total Delayed', 'Repayments', 'Disbursed Amount'];
-  loanChartData: any = [0, 0, 0, 0, 0, 0, 0];
+  loanChartLabels: string[] = ['Total Outstanding', 'Repayments'];
+  loanChartData: any = [0, 0];
   loanChartColors: Array<any> = [{
-    backgroundColor: [this.lightGreen, this.lightPink, this.darkGreen, this.brick,this.mediumGreen,this.lightestPink, this.maroon],
-    pointBackgroundColor:  [this.lightGreen, this.lightPink, this.darkGreen, this.brick,this.mediumGreen,this.lightestPink, this.maroon]
+    backgroundColor: [ this.mediumGreen,this.brick],
+    pointBackgroundColor:  [this.mediumGreen,this.brick]
   }];
   loanChartOptions: any = {
     cutoutPercentage: 75,
@@ -140,14 +140,8 @@ export class ViewLoanComponent implements OnInit {
         this.loanAgreement = this.sanitisee.bypassSecurityTrustResourceUrl(res?.data?.metrics_data?.loan_agreement)
         this.cardLoader['dashboard'] = false
         this.loanDetails = res?.data?.metrics_data;
-        this.loanChartData[0] = this.loanDetails?.utilized_amount;
-        this.loanChartData[1] = this.loanDetails?.loan_amount;
-        this.loanChartData[2] = this.loanDetails?.interest_amount;
-        this.loanChartData[3] = this.loanDetails?.fees_amount;
-        this.loanChartData[4] = this.loanDetails?.total_delayed_charges;
-        this.loanChartData[5] = this.loanDetails?.repayment_amount;
-        this.loanChartData[6] = this.loanDetails?.disbursed_amount;
-        console.log(this.loanChartData);
+        this.loanChartData[0] = this.loanDetails?.outstanding_amount;
+        this.loanChartData[1] = this.loanDetails?.repayment_amount;
 
       } else {
         this.message.error(res?.message);

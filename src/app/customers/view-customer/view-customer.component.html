@@ -250,13 +250,13 @@
                             </div>
                             <!-- {{total_eligible.total_eligible | json}} -->
                             <label
-                                class="font-weight-semibold font-size-21 my-3"><span>₹</span>{{total_eligible?.total_utilized}}
+                                class="font-weight-semibold font-size-21 my-3"><span>₹</span>{{total_eligible?.total_outstanding_loan ? total_eligible?.total_outstanding_loan : '0'}}
                             </label> / <label
                                 class="font-weight-semibold text-muted font-size-16 my-3 ml-1"><span>₹</span>{{total_eligible?.total_eligible}}
                             </label>
                             <div class="w-100">
                                 <nz-progress nzStrokeLinecap="square" class="text-danger"
-                                    [nzPercent]="(((total_eligible?.total_utilized / total_eligible?.total_eligible)*100) | number:'1.1-2')">
+                                    [nzPercent]="(((total_eligible?.total_outstanding_loan / total_eligible?.total_eligible)*100) | number:'1.1-2')">
                                 </nz-progress>
                             </div>
                         </nz-card>
@@ -332,20 +332,21 @@
                                     <th nzWidth="10rem">Disbursement eligible Amt</th>
                                     <th nzWidth="10rem">Current eligible Amt</th>
                                     <th nzWidth="10rem">Requested Amt</th>
-                                    <th nzWidth="10rem">Approved Amt</th>
+                                    <!-- <th nzWidth="10rem">Approved Amt</th> -->
                                     <th nzWidth="10rem">Disbursed Amt</th>
                                     <th nzWidth="10rem">Disbursement Collateral Value</th>
                                     <th nzWidth="10rem">Collateral Value</th>
                                     <th nzWidth="10rem">Disbursed Date</th>
                                     <th nzWidth="10rem">Created At</th>
                                     <th nzWidth="10rem">Loan Status</th>
+                                    <!-- <th>Status</th> -->
+                                    <!-- <th>Action</th> -->
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr *ngFor="let data of loanDataList; index as i">
-                                    <!-- {{data | json}} -->
-                                    <td *ngIf="loanPage == 1">{{i+1}}</td>
-                                    <td *ngIf="loanPage > 1">{{( (loanPage-1) * loanPageLimit) + (i+1)}}</td>
+                                    <td nzWidth="5rem" *ngIf="loanPage === 1 else loanSrno">{{i+1}}</td>
+                                    <td nzWidth="5rem" *ngIf="loanPage > 1">{{((loanPage-1)*loanLimit)+(i+1)}}</td>
                                     <td nzWidth="10rem">
                                         <a routerLink="/lms/loans/view-loan" [queryParams]="{id:data.id}">{{
                                             data.loan_details.full_name ?
@@ -372,7 +373,7 @@
                                     <td nzWidth="10rem">₹{{data?.total_penal_interest ? (data?.total_penal_interest |
                                         number:'1.2-2') : '0'}}</td>
                                     <!-- To be added total_repayments -->
-                                    <td nzWidth="10rem">₹{{data?.total_repayment ? data?.total_repayment : '0'}}</td>
+                                    <td nzWidth="10rem">₹{{data?.repayment_amount ? data?.repayment_amount : '0'}}</td>
 
                                     <td nzWidth="10rem">₹{{data?.maximum_loan_amount ? (data?.maximum_loan_amount |
                                         number:'1.2-2') : '0'}}</td>
@@ -381,14 +382,14 @@
                                     <td nzWidth="10rem">₹{{data?.loan_request_amount ? (data?.loan_request_amount |
                                         number:'1.2-2') : '0'}}</td>
                                     <!-- Add Approved amt -->
-                                    <td nzWidth="10rem">₹{{ data.approved_amount ? (data.approved_amount |
-                                        number:'1.2-2') : '0' }}</td>
+                                    <!-- <td nzWidth="10rem">₹{{ data.approved_amount ? (data.approved_amount |
+                                        number:'1.2-2') : '0' }}</td> -->
 
                                     <td nzWidth="10rem">₹{{ data.total_disbursed_amount ? (data.total_disbursed_amount |
                                         number:'1.2-2') : '0' }}</td>
                                     <!-- Add Collateral dis value -->
-                                    <td nzWidth="10rem">₹{{data?.current_collateral_value ?
-                                        (data?.current_collateral_value | number:'1.2-2') : '0'}}</td>
+                                    <td nzWidth="10rem">₹{{data?.collateral_value_at_disbursement ?
+                                        (data?.collateral_value_at_disbursement | number:'1.2-2') : '0'}}</td>
 
                                     <td nzWidth="10rem">₹{{data?.current_collateral_value ?
                                         (data?.current_collateral_value| number:'1.2-2') : '0'}}</td>
@@ -625,7 +626,7 @@
                                     <td>{{ data?.txn_name ? data?.txn_name : '-' }}</td>
                                     <td>{{ data?.mode_of_payment ? data?.mode_of_payment:'-'}}</td>
                                     <td>{{ data.created_at | date:'medium' }}</td>
-                                    <td>{{data?.amount ? data?.amount:'-'}}</td>
+                                    <td><span [ngClass]="data?.txn_type == 'Repayment' ? 'text-success' : ''"> {{data?.txn_type == 'Repayment' ? '+ ' : '' }}₹ {{data?.amount ? data?.amount : '-'}}</span> </td>
                                     <td>{{ data.txn_status ? data.txn_status:'-' }}</td>
 
                                 </tr>

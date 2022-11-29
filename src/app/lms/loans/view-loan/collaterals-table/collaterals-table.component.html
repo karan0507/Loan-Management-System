@@ -52,9 +52,11 @@
                     <th nzWidth="10rem">Customer</th>
                     <th nzWidth="10rem">UID</th>
                     <th nzWidth="7rem">No. Pieces</th>
-                    <th nzWidth="7rem">Gold weight (grams)</th>
-                    <th nzWidth="7rem">Net weight (grams)</th>
+                    <th nzWidth="7rem">Gross weight (grams)</th>
+                    <!-- <th nzWidth="7rem">Net weight (grams)</th> -->
                     <th nzWidth="7rem">Purity(%)</th>
+                    <th nzWidth="7rem">Pure Gold Weight</th>
+                    <th nzWidth="7rem">Loan Gold Rate</th>
                     <th nzWidth="10rem">Serial Number</th>
                     <th nzWidth="10rem">Collateral Status</th>
                     <th nzWidth="10rem">Vault</th>
@@ -71,9 +73,15 @@
                     <td nzWidth="10rem">{{item?.collateral_details?.collateral_unique_id ?
                         item?.collateral_details?.collateral_unique_id : '-'}}</td>
                     <td nzWidth="7rem">{{item?.gold_number_of_pieces?item?.gold_number_of_pieces:'-'}}</td>
-                    <td nzWidth="7rem">{{item?.gold_weight_in_grams?item?.gold_weight_in_grams:'-'}}</td>
-                    <td nzWidth="7rem">{{item?.gold_estimated_net_weight_in_grams?item?.gold_estimated_net_weight_in_grams:'-'}}</td>
-                    <td nzWidth="7rem">{{item?.gold_purity_percentage?item?.gold_purity_percentage:'-'}}</td>
+
+                    <td nzWidth="7rem">{{item?.gold_estimated_net_weight_in_grams ? item?.gold_estimated_net_weight_in_grams : '-'}}</td>
+
+                    <!-- <td nzWidth="7rem">{{item?.estimated_fine_gold_in_grams?item?.estimated_fine_gold_in_grams:'-'}}</td> -->
+
+                    <td nzWidth="7rem">{{item?.gold_purity_percentage? item?.gold_purity_percentage : '-'}}</td>
+
+                    <td nzWidth="7rem">{{item?.estimated_fine_gold_in_grams? item?.estimated_fine_gold_in_grams : '-'}}</td>
+                    <td nzWidth="7rem">₹{{item?.loan_gold_rate?item?.loan_gold_rate:'0'}}</td>
                     <td nzWidth="10rem">{{item?.serial_number ? item?.serial_number : '-'}}</td>
                     <td nzWidth="10rem">{{item?.loan_collateral_status ? item?.loan_collateral_status : '-'}}</td>
                     <td nzWidth="10rem">{{item?.vault ? item?.vault : '-'}}</td>

@@ -24,8 +24,8 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   valued: any
   arr: any
 
-  valEndTime:any
-  newEndTime:any
+  valEndTime: any
+  newEndTime: any
   finalstartDate: any
   startTime: number[] = []
   sInEndTime: any[]
@@ -43,11 +43,11 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     'listLoader': false,
     'btnLoader': false
   }
-  
+
   // pickup data values
-  pickupPage:any = 1 
+  pickupPage: any = 1
   pickupPageLimit: any = '30';
-  total_count:any
+  total_count: any
 
   // Checked:
   checked: boolean = false;
@@ -99,7 +99,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
 
   getDeliveryDetails() {
     if (this.isEdit) {
-      this.getBranches();
+      this.global.getDataForKeyEvent('branch', null);
       this.getDeliveryPartner();
       this.getDisburseLoanList();
 
@@ -120,14 +120,14 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
         this.scheduclePickUpForm.get('pick_up_agent').patchValue(this.currPickupDetails?.delivery_agent?.id)
         this.scheduclePickUpForm.get('date').patchValue(this.currPickupDetails?.date)
         this.scheduclePickUpForm.get('starttime').patchValue(this.newFormat)
-        let temp2 =  this.currPickupDetails?.end_time.split(':');
+        let temp2 = this.currPickupDetails?.end_time.split(':');
         this.valEndTime = this.currPickupDetails?.end_time
         let endTimeArr = this.valEndTime.split(':');
         this.newEndTime = new Date().setHours(endTimeArr[0], endTimeArr[1], endTimeArr[2], 0);
         this.scheduclePickUpForm.get('endtime').patchValue(this.newEndTime)
         // this.scheduclePickUpForm.get('endtime').patchValue(time.toLocaleString('en-GB'))
-        
-        
+
+
 
       }
       // (moment(this.currPickupDetails?.end_time).format("hh:mm:ss")).toDate()
@@ -151,16 +151,16 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
       this.pickupPageLimit = tableFilter?.pageSize;
       data['page'] = this.pickupPage
       data['limit'] = this.pickupPageLimit
-    }else {
+    } else {
       data['page'] = this.pickupPage
       data['limit'] = this.pickupPageLimit
     }
-    if(this.distributorFilter){
+    if (this.distributorFilter) {
       data['page'] = 1;
       data['distributor_firm'] = this.distributorFilter
-    } 
-   
-   
+    }
+
+
     this.http.getDeliveryDisbursedLoanList(data).subscribe((res: any) => {
       if (res?.success) {
 
@@ -177,7 +177,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   }
 
 
-  getDeliveryPartner() {
+  getDeliveryPartner(search?) {
     let data = {}
     data['page'] = 1;
     data['limit'] = 30;
@@ -186,11 +186,14 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     if (this.scheduclePickUpForm.get('branch').value) {
       data['filter_by_branch'] = this.scheduclePickUpForm.get('branch').value;
     }
+    if (search) {
+      data['keyword'] = search;
+    }
     this.http.getEmployeeList(data).subscribe((res: any) => {
-      if(res?.success){
+      if (res?.success) {
         this.isLoading = false;
-      this.deliveryAgentList = res?.data?.results
-      }else {
+        this.deliveryAgentList = res?.data?.results
+      } else {
         this.isLoading = false;
         this.message.error(res?.message)
       }
@@ -248,7 +251,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
       if (res?.success) {
         this.isLoading = false;
         this.distributors = res?.data?.results;
-        for(var i=0;i<this.distributors.length;i++){
+        for (var i = 0; i < this.distributors.length; i++) {
           this.distributorFilter = this.distributors[i].id
         }
       } else {
@@ -307,44 +310,45 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
 
   }
 
-  disabledTime = ()=>{
+  disabledTime = () => {
     let hours = parseInt(moment(this.scheduclePickUpForm.get('starttime').value).format("H"));
-    let arr=[];
-    for(let i =0;i<hours;i++){
-       arr.push(i);
+    let arr = [];
+    for (let i = 0; i < hours; i++) {
+      arr.push(i);
     }
     return arr;
-   
+
   }
-  disabledMinutes=(hour:number)=>{
+  disabledMinutes = (hour: number) => {
     let hours = parseInt(moment(this.scheduclePickUpForm.get('starttime').value).format("H"));
     let minutes = parseInt(moment(this.scheduclePickUpForm.get('starttime').value).format("mm"));
-    let arr=[]; 
-    if(hour===hours){
-       for(let i=0;i<minutes;i++){
+    let arr = [];
+    if (hour === hours) {
+      for (let i = 0; i < minutes; i++) {
         arr.push(i);
-       }
-       return arr;
-     } else{
+      }
+      return arr;
+    } else {
       return [];
-     }
-    
+    }
+
   }
-  disabledSeconds=(hour:number,minute : number)=>{
+  disabledSeconds = (hour: number, minute: number) => {
     let hours = parseInt(moment(this.scheduclePickUpForm.get('starttime').value).format("H"));
     let minutes = parseInt(moment(this.scheduclePickUpForm.get('starttime').value).format("mm"));
     let seconds = parseInt(moment(this.scheduclePickUpForm.get('starttime').value).format("ss"));
-    let arr =[]
-    if(hour===hours && minute===minutes){
-       for(let i=0;i<=seconds;i++){
+    let arr = []
+    if (hour === hours && minute === minutes) {
+      for (let i = 0; i <= seconds; i++) {
         arr.push(i);
-        
-       }
-       return arr;
-    } else{
-    return [];}
-    
+
+      }
+      return arr;
+    } else {
+      return [];
+    }
+
   }
-  
- 
+
+
 }

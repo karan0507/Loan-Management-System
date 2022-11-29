@@ -70,63 +70,93 @@
                 [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize" [nzPageIndex]="page"
                 [nzShowTotal]="botTotalCount" (nzQueryParams)="loansList[0] ? getLoansList($event) : ''"
                 [nzScroll]="{ x: '1500px', y: '50vh' }" [nzLoading]="api_call_loader['listLoader']">
-
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
-                        <!-- <th>Firm Name</th> -->
-                        <th>Loan ID</th>
-                        <th nzWidth="10rem" class="text-left">Jeweller Partner Name</th>
-                        <th>Customer Name</th>
-                        <th>Loan Amount</th>
-                        <th>Outstanding Amt</th>
-                        <th>Created At</th>
-                        <th>Disbursement Date</th>
-                        <th>Due Date </th>
-                        <th>Scheme Name</th>
-                        <th>Branch Name</th>
-                        <th>Loan Status</th>
-                        <th nzRight>Action</th>
+                        <th nzWidth="10rem">Name</th>
+                        <th nzWidth="10rem">Jweller Partner</th>
+                        <th nzWidth="10rem">UID</th>
+                        <th nzWidth="10rem">Loan Date</th>
+                        <th nzWidth="10rem">Tenor (Months)</th>
+                        <th nzWidth="10rem">Due Date</th>
+                        <th nzWidth="10rem">Status</th>
+                        <th nzWidth="10rem">Scheme Name</th>
+                        <th nzWidth="10rem">Branch Name</th>
+                        <th nzWidth="10rem">Outstanding Amt</th>
+                        <th nzWidth="10rem">Loan Amt</th>
+                        <th nzWidth="10rem">Total Interest</th>
+                        <th nzWidth="10rem">Total Penal Interest</th>
+                        <th nzWidth="10rem">Total Repayments</th>
+                        <th nzWidth="10rem">Disbursement eligible Amt</th>
+                        <th nzWidth="10rem">Current eligible Amt</th>
+                        <th nzWidth="10rem">Requested Amt</th>
+                        <!-- <th nzWidth="10rem">Approved Amt</th> -->
+                        <th nzWidth="10rem">Disbursed Amt</th>
+                        <th nzWidth="10rem">Disbursement Collateral Value</th>
+                        <th nzWidth="10rem">Collateral Value</th>
+                        <th nzWidth="10rem">Disbursed Date</th>
+                        <th nzWidth="10rem">Created At</th>
+                        <th nzWidth="10rem">Loan Status</th>
+                        <!-- <th>Status</th> -->
+                        <!-- <th>Action</th> -->
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let loan of loansList; index as i">
+                    <tr *ngFor="let data of loansList; index as i">
                         <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                        <td>
-                            <a routerLink="/lms/loans/view-loan/" [queryParams]="{id: loan?.id}"> {{loan.loan_unique_id?
-                                loan.loan_unique_id:'-'}} </a>
+                        
+                        <td nzWidth="10rem">
+                            <a routerLink="/lms/loans/view-loan" [queryParams]="{id:data.id}">{{
+                                data.customer_name ?
+                                data.customer_name : '-' }}</a>
                         </td>
-                        <td nzWidth="10rem" class="text-left">{{loan.firm_name? loan.firm_name:'-'}}</td>
-                        <td>{{loan.customer_name ? loan.customer_name :'-'}}</td>
-                        <td>₹ {{loan.loan_amount? loan.loan_amount:0}}</td>
-                        <td>₹ {{loan.outstanding_amount? loan.outstanding_amount:0}}
+                        <td nzWidth="10rem">{{data?.firm_name ? data?.firm_name : '-'}}</td>
+                        <td nzWidth="10rem">{{ data.loan_unique_id ?
+                            data.loan_unique_id : '-' }}
                         </td>
-                        <td>{{loan.loan_date ? (loan.loan_date | date: "medium") : '-'}}</td>
-                        <td>{{loan.loan_disbursement_date ? (loan.loan_disbursement_date | date: "medium") : '-'}}
+                        <td nzWidth="10rem">{{ data.loan_date ? (data?.loan_date | date :'short') : '-'}}
                         </td>
-                        <td>{{loan.loan_due_date ? (loan.loan_due_date | date: "MMM d, y") : '-'}} </td>
-                        <td class="pointer" (click)="isSchemeModalOpen=true">{{loan.loan_scheme_name?
-                            loan.loan_scheme_name:'-'}}</td>
-                        <td>{{loan?.branch_name ? loan?.branch_name : '-'}}</td>
-                        <td>{{loan.loan_status? loan.loan_status:'-'}}</td>
-                        <td nzRight>
-                            <div>
-                                <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
-                                    [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
-                                    [nzDropdownMenu]="latestUploadDropDown">
-                                    <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                                </a>
-                                <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                    <ul nz-menu>
-                                        <li nz-menu-item routerLink="/lms/loans/view-loan/"
-                                            [queryParams]="{id: loan?.id}">
-                                            <span class="m-l-5">View</span>
-                                        </li>
-                                    </ul>
-                                </nz-dropdown-menu>
-                            </div>
-                        </td>
+                        <td nzWidth="10rem">{{data?.tenure ? data?.tenure : '-'}}</td>
+                        <td nzWidth="10rem">{{ data.loan_due_date ? (data?.loan_due_date | date :'medium') :
+                            '-'}}</td>
+                        <td nzWidth="10rem">{{data?.loan_status ? data?.loan_status : '-'}}</td>
+                        <td nzWidth="10rem">{{data?.loan_scheme_name ? data?.loan_scheme_name : '-'}}</td>
+                        <td nzWidth="10rem">{{data?.branch_name ? data?.branch_name : '-'}}</td>
+                        <td nzWidth="10rem">₹{{ data.outstanding_amount ? (data.outstanding_amount |
+                            number:'1.2-2') : '0' }}</td>
+                        <td nzWidth="10rem">₹{{data?.loan_amount ? (data?.loan_amount | number:'1.2-2') :
+                            '0'}}</td>
+                        <td nzWidth="10rem">₹{{data?.total_interest ? (data?.total_interest |
+                            number:'1.2-2') : '0'}}</td>
+                        <td nzWidth="10rem">₹{{data?.total_penal_interest ? (data?.total_penal_interest |
+                            number:'1.2-2') : '0'}}</td>
+                        <!-- To be added total_repayments -->
+                        <td nzWidth="10rem">₹{{data?.repayment_amount ? data?.repayment_amount : '0'}}</td>
+
+                        <td nzWidth="10rem">₹{{data?.eligible_amount_at_disbursement ? (data?.eligible_amount_at_disbursement |
+                            number:'1.2-2') : '0'}}</td>
+                        <td nzWidth="10rem">₹{{data?.current_eligible_amount ?
+                            (data?.current_eligible_amount | number:'1.2-2') : '0'}}</td>
+                        <td nzWidth="10rem">₹{{data?.loan_request_amount ? (data?.loan_request_amount |
+                            number:'1.2-2') : '0'}}</td>
+                        <!-- Add Approved amt -->
+                        <!-- <td nzWidth="10rem">₹{{ data.approved_amount ? (data.approved_amount |
+                            number:'1.2-2') : '0' }}</td> -->
+
+                        <td nzWidth="10rem">₹{{ data.disbursed_amount ? (data.disbursed_amount |
+                            number:'1.2-2') : '0' }}</td>
+                        <!-- Add Collateral dis value -->
+                        <td nzWidth="10rem">₹{{data?.collateral_value_at_disbursement ?
+                            (data?.collateral_value_at_disbursement | number:'1.2-2') : '0'}}</td>
+
+                        <td nzWidth="10rem">₹{{data?.current_collateral_value ?
+                            (data?.current_collateral_value| number:'1.2-2') : '0'}}</td>
+                        <td nzWidth="10rem">{{ data.loan_disbursement_date ? (data?.loan_disbursement_date | date
+                            :'medium') : '-' }}</td>
+                        <td nzWidth="10rem">{{ data.loan_date ? (data?.loan_date | date :'short')
+                            : '-' }}</td>
+                        <td nzWidth="10rem">{{data?.loan_status ? data?.loan_status : '-'}}</td>
                     </tr>
                 </tbody>
             </nz-table>

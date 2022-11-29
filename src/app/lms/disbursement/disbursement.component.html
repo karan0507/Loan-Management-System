@@ -76,6 +76,7 @@
                         <th>Approved Loan Value</th>
                         <th>Fees</th>
                         <th>Disbursed Amount</th>
+                        <th>Opening Disbursement Amt</th>
                         <th>Closing Disbursement Amt</th>
                         <th>Disbursed At</th>
                         <th>Added By</th>
@@ -101,7 +102,10 @@
                         <td>₹ {{item.approved_loan_value? item.approved_loan_value:0}}</td>
                         <td>₹ {{item.fees_amount? item.fees_amount:0}}</td>
                         <td>₹ {{item.disbursed_amount? (item ? item.disbursed_amount : '-'):0}}</td>
+                        <td>₹ {{item.opening_oustanding_balance? (item ? item.opening_oustanding_balance : '-'):0}}</td>
+
                         <td>₹ {{item.closing_oustanding_balance? (item ? item.closing_oustanding_balance : '-'):0}}</td>
+
                         <td>{{item.disbursed_at? (item.disbursed_at | date: 'medium'):'-'}}</td>
                         <td>{{item.action_by?.first_name? item.action_by?.first_name:'-'}}</td>
                         <td>{{item.stakeholder_status?.name ? item.stakeholder_status?.name:'-'}}</td>
@@ -112,7 +116,8 @@
                             <ng-template #noAction>
                                 <span nz-icon nzType="stop" class="text-danger mr-2" nzTheme="outline"></span>
                             </ng-template>
-                            <div *ngIf="!(item.stakeholder_status?.name == 'Rejected' || item.stakeholder_status?.name == 'Closed' || item.stakeholder_status?.name == 'Disbursed' || (item.stakeholder_status?.name == 'Approved' && item.transactions_status == 'IN PROGRESS')); else noAction">
+                            <div
+                                *ngIf="!(item.stakeholder_status?.name == 'Rejected' || item.stakeholder_status?.name == 'Closed' || item.stakeholder_status?.name == 'Disbursed' || (item.stakeholder_status?.name == 'Approved' && item.transactions_status == 'IN PROGRESS')); else noAction">
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
                                     [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
                                     [nzDropdownMenu]="latestUploadDropDown">
@@ -121,14 +126,16 @@
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
 
-                                        <li *ngxPermissionsOnly="'approve_disbursement'" > <div *ngIf="status=='0' || status=='2'" nz-menu-item
-                                            (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, false);currLoanID = item?.loan_request?.pk ">
-                                            <span class="m-l-5">Approve</span>
+                                        <li *ngxPermissionsOnly="'approve_disbursement'">
+                                            <div *ngIf="status=='0' || status=='2'" nz-menu-item
+                                                (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, false);currLoanID = item?.loan_request?.pk ">
+                                                <span class="m-l-5">Approve</span>
                                             </div>
                                         </li>
-                                        <li *ngxPermissionsOnly="'reject_disbursement'"> <div *ngIf="status=='0' || status=='1'" nz-menu-item
-                                            (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, true); currLoanID = item?.loan_request?.pk">
-                                            <span class="m-l-5">Reject</span>
+                                        <li *ngxPermissionsOnly="'reject_disbursement'">
+                                            <div *ngIf="status=='0' || status=='1'" nz-menu-item
+                                                (click)="openModal(item.eligible_loan_value,item.requested_loan_value, item.pk, true); currLoanID = item?.loan_request?.pk">
+                                                <span class="m-l-5">Reject</span>
                                             </div>
                                         </li>
                                         <li *ngIf="status=='29'" nz-menu-item

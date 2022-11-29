@@ -120,7 +120,7 @@ export class CheckinComponent implements OnInit {
     }
     if (this.searchValue) {
       data['page'] = 1
-      data['keyword'] = this.searchValue
+      data['search_param'] = this.searchValue
     }
     if (this.dateFilterValues?.length > 0) {
       data['from_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
