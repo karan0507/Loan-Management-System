@@ -66,7 +66,7 @@
                             <div class="d-flex justify-content-between flex-xl-row flex-column">
                                 <div class="row col-xl-8 col-lg-12">
                                     <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
-                                            <div class="col-1 lightGreen"></div>
+                                            <div class="col-1 mediumGreen"></div>
                                             <div style="margin-left:15px;" class="col-11 p-0">
                                                 <p>Total Outstanding</p>
                                                 <b style="color: black;">₹{{loanDetails?.outstanding_amount? loanDetails?.outstanding_amount: '0'}}</b>
@@ -89,7 +89,7 @@
                                         </div>
                                     </div>
                                     <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
-                                        <div class="col-1 brick"></div>
+                                        <div class="col-1 lightestPink"></div>
                                         <div style="margin-left:15px;" class="col-11 p-0">
                                             <p>Total Fees</p>
                                             <b style="color: black;">₹{{loanDetails?.fees_amount ?
@@ -97,7 +97,7 @@
                                         </div>
                                     </div>
                                     <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
-                                        <div class="col-1 mediumGreen"></div>
+                                        <div class="col-1 lightGreen"></div>
                                         <div style="margin-left:15px;" class="col-11 p-0">
                                             <p>Total Delayed</p>
                                             <b style="color: black;">₹{{loanDetails?.total_delayed_charges ?
@@ -105,7 +105,7 @@
                                         </div>
                                     </div>
                                     <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
-                                        <div class="col-1 lightestPink"></div>
+                                        <div class="col-1 brick"></div>
                                         <div style="margin-left:15px;" class="col-11 p-0">
                                             <p>Repayments</p>
                                             <b style="color: black;">₹{{loanDetails?.repayment_amount ?
@@ -176,7 +176,7 @@
 
                                     <div class="d-flex justify-content-between align-items-center ">
                                         <h6 class="font-size-14 mb-0">
-                                            No. Of Collaterals</h6>
+                                            Collaterals Pieces</h6>
                                     </div>
                                     <h3 class="font-weight-semibold font-size-20 mt-3">
                                         <img [src]="'assets/images/icons/Group 147194.svg'" alt=""> {{loanDetails?.collateral_count? loanDetails?.collateral_count : '0'}}
@@ -190,14 +190,14 @@
                                     Utilized/ Total Eligible Amount</label> <i nz-icon class="align-self-center ml-3"
                                     nzType="info-circle" nzTheme="outline"></i>
                             </div>
-                            <label class="font-weight-semibold font-size-21 my-3"><span>₹</span>{{loanDetails?.utilized_amount ?
-                                loanDetails?.utilized_amount : '0'}}
+                            <label class="font-weight-semibold font-size-21 my-3"><span>₹</span>{{loanDetails?.outstanding_amount ?
+                                loanDetails?.outstanding_amount : '0'}}
                             </label> / <label
                                 class="font-weight-semibold text-muted font-size-16 my-3 ml-1"><span>₹</span>{{loanDetails?.total_eligible_amount ?
                                     loanDetails?.total_eligible_amount : '0'}}
                             </label>
                             <div class="w-100">
-                                <nz-progress nzStrokeLinecap="square" class="text-danger" [nzPercent]="((loanDetails?.utilized_amount / loanDetails?.total_eligible_amount) * 100).toFixed(2)">
+                                <nz-progress nzStrokeLinecap="square" class="text-danger" [nzPercent]="((loanDetails?.outstanding_amount / loanDetails?.total_eligible_amount) * 100).toFixed(2)">
                                 </nz-progress>
                             </div>
                         </nz-card>

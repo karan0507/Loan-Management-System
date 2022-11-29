@@ -83,12 +83,12 @@ export class ViewCustomerComponent implements OnInit {
     backgroundColor: [this.gray],
     pointBackgroundColor: [this.gray]
   }];
-  customersChartLabels: string[] = ['Loan Amount', 'Disbursed Amount', 'Outstanding Amount', 'Repayment Amount', 'Interest', 'Penalty', 'Fees'];
+  customersChartLabels: string[] = ['Outstanding Amount', 'Repayment Amount'];
 
-  customersChartData: any = [0, 0, 0, 0,0,0,0];
+  customersChartData: any = [0, 0];
   customersChartColors: Array<any> = [{
-    backgroundColor: [this.lightGreen, this.lightPink, this.darkGreen, this.brick,this.mediumGreen,this.lightestPink, this.maroon],
-    pointBackgroundColor:  [this.lightGreen, this.lightPink, this.darkGreen, this.brick,this.mediumGreen,this.lightestPink, this.maroon]
+    backgroundColor: [this.darkGreen, this.brick],
+    pointBackgroundColor:  [this.darkGreen, this.brick]
   }];
   customersChartOptions: any = {
     cutoutPercentage: 75,
@@ -355,9 +355,7 @@ export class ViewCustomerComponent implements OnInit {
           //    return {...item, value : this.total_eligible.distributors}
           //   }
         })
-        this.customersChartData = [this.total_eligible.total_loan_amount,this.total_eligible?.total_loan_disburse_amount,
-          this.total_eligible?.total_outstanding_loan,this.total_eligible?.total_repayment_amount, this.total_eligible.total_interest_loan,
-        this.total_eligible.total_delayed, this.total_eligible.total_fees_loan];
+        this.customersChartData = [this.total_eligible?.total_outstanding_loan,this.total_eligible?.total_repayment_amount];
         if (this.customersChartData.every(item => item == 0)) {
           this.isChartData = false;
         } else {

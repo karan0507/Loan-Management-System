@@ -120,9 +120,11 @@
                                         <li nz-menu-item *ngxPermissionsOnly="'view_pickup_dashboard'" [routerLink]="['view-pickup']" [queryParams]="{id:data.id}">
                                             <span class="m-l-5">View</span>
                                         </li>
-                                        <li nz-menu-item *ngxPermissionsOnly="'edit_pickup'" [routerLink]="['edit-pickup']" [queryParams]="{id:data.id}">
-                                            <span class="m-l-5">Edit</span>
-                                        </li>
+                                        <section *ngIf="data?.delivery_status?.name == 'Scheduled'">
+                                            <li nz-menu-item *ngxPermissionsOnly="'edit_pickup'" [routerLink]="['edit-pickup']" [queryParams]="{id:data.id}">
+                                                <span class="m-l-5">Edit</span>
+                                            </li>
+                                        </section>
                                     </ul>
                                 </nz-dropdown-menu>
                             </td>

@@ -123,12 +123,7 @@ export class ViewDistributorComponent implements OnInit {
     ]
 
     //Documents Data:
-    documentData: any = [
-        { id: 1, name: 'Aadhar Card', status: 'pending', label: 'Aadhar No.', value: '****7067' },
-        { id: 2, name: 'PAN Card', status: 'pending', label: 'PAN No.', value: '****3067M' },
-        { id: 3, name: 'GST Certificate', status: 'pending', label: 'GST number', value: '****7067' },
-        { id: 4, name: 'Memorandum of Agreement', status: 'pending', label: 'Aadhar No.', value: '****7067' },
-    ]
+    documentData: any = [ ]
 
     // App Status:
     applicationStatusList: any = []
@@ -371,11 +366,11 @@ export class ViewDistributorComponent implements OnInit {
                 this.dashboardCardData[1].value = res?.data?.total_active_loans ? res?.data?.total_active_loans : 0;
                 this.dashboardCardData[2].value = res?.data?.loans_due_next_30_days ? res?.data?.loans_due_next_30_days : 0;
                 this.dashboardCardData[3].value = res?.data?.total_collateral_value_all_loan ? res?.data?.total_collateral_value_all_loan : 0;
-                this.dashboardCardData[4].value = res?.data?.total_loans_outstanding ? res?.data?.total_loans_outstanding : 0;
+                this.dashboardCardData[4].value = res?.data?.total_outstanding_amount_overdue ? res?.data?.total_outstanding_amount_overdue : 0;
                 this.dashboardCardData[5].value = res?.data?.total_payout_due ? res?.data?.total_payout_due : 0;
 
                 // Sub Card Data
-                this.subCardDatas[0].value = res?.data?.total_outstanding_amount_overdue ? res?.data?.total_outstanding_amount_overdue : 0
+                this.subCardDatas[0].value = res?.data?.total_outstanding_amount_all_loan ? res?.data?.total_outstanding_amount_all_loan : 0
                 this.subCardDatas[1].value = res?.data?.total_principal_amount_paid_all_loan ? res?.data?.total_principal_amount_paid_all_loan : 0
                 this.subCardDatas[2].value = res?.data?.total_amount_disbursed_all_loan ? res?.data?.total_amount_disbursed_all_loan : 0
                 this.subCardDatas[3].value = res?.data?.total_loan_requests ? res?.data?.total_loan_requests : 0
@@ -419,8 +414,6 @@ export class ViewDistributorComponent implements OnInit {
             data['keyword'] = this.authSearch
         }
         if (tableFilter) {
-            console.log(tableFilter);
-
             this.authPage = tableFilter?.pageIndex;
             this.authLimit = tableFilter?.pageSize;
             data['page'] = this.authPage
@@ -429,7 +422,7 @@ export class ViewDistributorComponent implements OnInit {
             data['page'] = this.authPage
             data['limit'] = this.authLimit
         }
-        this.authorizedUserData = []
+        // this.authorizedUserData = []
         this.http.getDistributorAuthorizedUsersList(this._currDistributorId, data).subscribe((res: any) => {
             if (res?.success) {
                 this.authorizedUserData = res?.data?.results
@@ -470,7 +463,7 @@ export class ViewDistributorComponent implements OnInit {
             data['status_id'] = this.custFilterValue
         }
         data['distributor_firm'] = this._currDistributorId;
-        this.customerDataList = []
+        // this.customerDataList = []
 
         this.http.getCustomersList(data).subscribe((res: any) => {
             if (res?.success) {
@@ -513,7 +506,7 @@ export class ViewDistributorComponent implements OnInit {
             data['status_id'] = this.loanFilterValue
         }
         data['distributor_id'] = this._currDistributorId;
-        this.loanDataList = []
+        // this.loanDataList = []
         this.http.getDistributorLoansList(data).subscribe((res: any) => {
             if (res?.success) {
                 // console.log(res);
@@ -552,7 +545,7 @@ export class ViewDistributorComponent implements OnInit {
         if (this.collateralFilterValue) {
             data['status_id'] = this.collateralFilterValue
         }
-        this.collateralDataList = []
+        // this.collateralDataList = []
         this.http.getDistributorCollateralsList(this._currDistributorId, data).subscribe((res: any) => {
             if (res?.success) {
                 this.collateralDataList = res?.data?.results
@@ -590,7 +583,7 @@ export class ViewDistributorComponent implements OnInit {
         if (this.barcodeFilterValue) {
             data['status_id'] = this.barcodeFilterValue
         }
-        this.barcodeList = []
+        // this.barcodeList = []
         this.http.getDistributorBarcodesList(this._currDistributorId, data).subscribe((res: any) => {
             if (res?.success) {
                 this.barcodeList = res?.data?.results
@@ -628,7 +621,7 @@ export class ViewDistributorComponent implements OnInit {
 
         data['distributor_id'] = this._currDistributorId
 
-        this.lenderList = []
+        // this.lenderList = []
         this.http.getDistributorLenderList(data).subscribe((res: any) => {
             if (res?.success) {
                 this.lenderList = res?.data?.results

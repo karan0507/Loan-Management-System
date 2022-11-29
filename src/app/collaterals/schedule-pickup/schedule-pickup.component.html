@@ -14,7 +14,7 @@
             <nz-form-item class="d-flex justify-content-between flex-wrap col-lg-4 text-left">
                <nz-form-label nzRequired >Branch Name</nz-form-label>
                 <nz-form-control  nzErrorTip="Please select branch">
-                    <nz-select formControlName="branch" nzAllowClear nzShowSearch
+                    <nz-select [nzDisabled]="isEdit ? true : false" formControlName="branch" nzAllowClear nzShowSearch
                     (nzFocus)="getBranches()" 
                     (nzFocus)="global.getDataForKeyEvent('branch',null)"
                     (nzOnSearch)="global.getDataForKeyEvent('branch',$event)"
@@ -37,15 +37,15 @@
                     <!-- (nzOnSearch) -->
                     
                     <nz-select formControlName="pick_up_agent" nzAllowClear nzShowSearch
-                    (nzFocus)="global.getDataForKeyEvent('delivery_partner',null,'PICKUP')" 
-                    (nzOnSearch)="global.getDataForKeyEvent('delivery_partner',$event,'PICKUP')"
+                    (nzFocus)="getDeliveryPartner()" 
+                    (nzOnSearch)="getDeliveryPartner($event)"
                     (click)="isDirty = true" 
                     nzPlaceHolder="Select Delivery Partner">
                         <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                             <span nz-icon nzType="loading" class="loading-icon"></span>
                             Loading Data...
                         </nz-option>
-                        <nz-option *ngFor="let item of global.searchList" [nzValue]="item?.id" [nzLabel]="item?.first_name"></nz-option>
+                        <nz-option *ngFor="let item of deliveryAgentList" [nzValue]="item?.id" [nzLabel]="item?.first_name"></nz-option>
                         <!-- deliveryAgentList -->
                         <!-- <nz-option nzValue="SP" nzLabel="raj"></nz-option> -->
                     </nz-select>

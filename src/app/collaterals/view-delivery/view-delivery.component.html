@@ -23,12 +23,12 @@
 
 </section>
 
-<section>
+<!-- <section>
     <div class="row mt-3 mb-5">
         <div class="col-lg-6" style="height: 350px; margin: auto;">
-            <!-- <agm-map #gm [latitude]="lat" [longitude]="lng" class="h-100" [zoom]="14" [backgroundColor]="'transparent'">
+            <agm-map #gm [latitude]="lat" [longitude]="lng" class="h-100" [zoom]="14" [backgroundColor]="'transparent'">
                 <agm-marker [latitude]="lat" [longitude]="lng" [title]="'Agent'"> </agm-marker>
-            </agm-map> -->
+            </agm-map>
         </div>
         <div class="col-lg-6">
             <nz-card class="h-100">
@@ -54,7 +54,7 @@
             </nz-card>
         </div>
     </div>
-</section>
+</section> -->
 
 <section>
     <div class="accordianLoanApp">
@@ -117,8 +117,10 @@
                                             <th>UID</th>
                                             <th>#Collaterals</th>
                                             <th>Disbursed Date</th>
-                                            <th>Disbursed Amt</th>
                                             <th>Loan Amt</th>
+                                            <th>Disbursed Amt</th>
+                                            <th>Outstanding Amt</th>
+                                            
                                             <th>Due Date</th>
                                             <th>Tenor(Months)</th>
                                         </tr>
@@ -130,8 +132,10 @@
                         <td>{{item?.loan_unique_id}}</td>
                         <td>{{item?.number_of_collaterels ? item?.number_of_collaterels : '0'}}</td>
                         <td>{{item?.disbursed_at ? (item?.disbursed_at | date:'medium'): '-'}}</td>
+                         <td>₹ {{item?.loan_detail?.loan_amount ? item?.loan_detail?.loan_amount : '0'}}</td>
                         <td>₹ {{item?.disbursed_amount ? item?.disbursed_amount : '0'}}</td>
                         <td>₹ {{item?.closing_oustanding_balance ? item?.closing_oustanding_balance : '0'}}</td>
+                       
                         <td>{{item?.loan_detail?.due_date ? item?.loan_detail?.due_date : '-'}}</td>
                         <td>{{item?.loan_detail?.tenure ? item?.loan_detail?.tenure : '-'}}</td>
                     </tr>
