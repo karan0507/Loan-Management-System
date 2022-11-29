@@ -148,14 +148,14 @@ customRanges = {
       params['end_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
     }
     if (this.distributorFilter) {
-      params['txn_status'] = this.distributorFilter
+      params['distributor_id'] = this.distributorFilter
     }
     if (this.customerFilter) {
-      params['txn_type'] = this.customerFilter
+      params['customer_id'] = this.customerFilter
     }
 
     if (this.status) {
-      params['txn_type'] = this.status
+      params['stakeholder_status'] = this.status
     }
 
     this.http.exportCommonLMSData(params).subscribe((res: any) => {

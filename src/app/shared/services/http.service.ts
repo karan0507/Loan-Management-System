@@ -414,7 +414,7 @@ public getDistributorLenderList(data){
     return this.http.get(this.url + '')
   }
   public exportLoanDetails(data) {
-    return this.http.get(this.url + ``, {params: data,responseType: 'blob'})
+    return this.http.get(this.url + `internal-admin/admin-export-loan/`, {params: data,responseType: 'blob'})
   }
   public getEscrowStatementList(data) {
     return this.http.get(this.url + 'internal-admin/admin-escrow-statement/', {params:data});
