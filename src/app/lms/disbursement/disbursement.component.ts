@@ -1,5 +1,5 @@
 import { NzModalService } from 'ng-zorro-antd/modal';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { differenceInCalendarDays } from 'date-fns';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
@@ -39,7 +39,8 @@ export class DisbursementComponent implements OnInit {
   api_loader = {
     'listLoader': false
   }
-
+  @ViewChild('showMessages') input; 
+  messages:any = []
   total_count: any;
   status: string = '0';
   page: any;
@@ -49,7 +50,7 @@ export class DisbursementComponent implements OnInit {
   distributorFilter: any;
   customerFilter: any;
   constructor(private acRoute:ActivatedRoute,private formBuilder: FormBuilder, private http: HttpService, private message: NzMessageService,
-    public modal:NzModalService, public global: GlobalServicesService,private router : Router) { }
+    public modal:NzModalService, public global: GlobalServicesService,private router : Router, private element:ElementRef) { }
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
@@ -175,20 +176,21 @@ export class DisbursementComponent implements OnInit {
         this.getDisbursment();
         this.isModalOpen = false;
       } else {
-        this.message.error(res?.message);
+        this.messages = res?.message;
         this.api_loader['button'] = false;
         if(!(res?.data?.can_bypass)){
           return
         }
         this.modal.confirm({
           nzTitle: 'Are you sure ',  /*+ this.party_name + '?'*/
-          nzContent: 'You want to disburse the loan',
+          nzContent: this.messages.map(item=>item + ' ').toString(),
+          // message.map(item => {return item.value}),
           nzOkText: 'Proceed',
           nzOkType: 'primary',
           nzOkDanger: true,
           nzOnOk: () => this.onSubmit('NO'),
           nzCancelText: 'No',
-          nzOnCancel: () => console.log('Cancel')
+          nzOnCancel: () =>this.messages = [] && console.log('Cancel')
       });
       }
     }, err => this.api_loader['button'] = false);  

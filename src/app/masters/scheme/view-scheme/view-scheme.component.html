@@ -1,28 +1,32 @@
-
-<nz-card  [nzLoading]="cardLoader">
+<nz-card [nzLoading]="cardLoader">
     <div class="text-right mb-3 d-flex flex-wrap justify-content-end">
         <label class="d-flex justify-content-end font-size-14 align-self-center text-muted mr-3 mb-3 mb-md-0 "> Status:
             <span class="text-dark mx-3">{{details?.status ? details?.status : 'Not Found'}}</span>
-            <span nz-icon *ngIf="details?.status == 'Inactive'"  nzType="close-circle" class="align-self-center text-danger" nzTheme="outline"></span>
-            <span nz-icon *ngIf="details?.status == 'Active'" nzType="check-circle" class="align-self-center text-success" nzTheme="outline"></span>
-            <span nz-icon *ngIf="details?.status == 'Pending'" nzType="exclamation-circle"  class="align-self-center text-warning" nzTheme="outline"></span>
+            <span nz-icon *ngIf="details?.status == 'Inactive'" nzType="close-circle"
+                class="align-self-center text-danger" nzTheme="outline"></span>
+            <span nz-icon *ngIf="details?.status == 'Active'" nzType="check-circle"
+                class="align-self-center text-success" nzTheme="outline"></span>
+            <span nz-icon *ngIf="details?.status == 'Pending'" nzType="exclamation-circle"
+                class="align-self-center text-warning" nzTheme="outline"></span>
         </label>
-        <button  class="text-muted" [nzTrigger]="'click'" [nzClickHide]="false" nz-button nz-dropdown
-        [nzDropdownMenu]="editMenu">
-        Select Actions
-        <span nz-icon nzType="down"></span>
-    </button>
-    
+        <button class="text-muted" [nzTrigger]="'click'" [nzClickHide]="false" nz-button nz-dropdown
+            [nzDropdownMenu]="editMenu">
+            Select Actions
+            <span nz-icon nzType="down"></span>
+        </button>
+
         <nz-dropdown-menu #editMenu="nzDropdownMenu">
             <ul nz-menu>
-                <li nz-menu-item [routerLink]="['/masters/scheme/add-scheme']"
-                [queryParams]="{id: details?.id}" *ngxPermissionsOnly="'edit_scheme'">Edit</li>
-                <li nz-menu-item (click)="isModalOpen=true" *ngxPermissionsOnly="'change_scheme_status'">Change Status</li>
+                <li nz-menu-item [routerLink]="['/masters/scheme/add-scheme']" [queryParams]="{id: details?.id}"
+                    *ngxPermissionsOnly="'edit_scheme'">Edit</li>
+                <li nz-menu-item (click)="isModalOpen=true" *ngxPermissionsOnly="'change_scheme_status'">Change Status
+                </li>
             </ul>
         </nz-dropdown-menu>
     </div>
-    <app-status-change-modal [isModalOpen]="isModalOpen" [stackHolder]="'for_scheme'" [isOkLoading]="isOkLoading" (statusChange)="onStatusChange($event)" (closeModal)="isModalOpen= $event"></app-status-change-modal>
-   
+    <app-status-change-modal [isModalOpen]="isModalOpen" [stackHolder]="'for_scheme'" [isOkLoading]="isOkLoading"
+        (statusChange)="onStatusChange($event)" (closeModal)="isModalOpen= $event"></app-status-change-modal>
+
     <section>
         <div class="row mb-3">
 
@@ -41,7 +45,7 @@
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">Scheme Name</label>
                         <h6>
-                          {{details?.scheme_name}}
+                            {{details?.scheme_name}}
                         </h6>
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
@@ -69,30 +73,51 @@
                             Scheme Details
                         </h6>
                     </div>
-                </ng-template> 
+                </ng-template>
             </nz-page-header>
             <nz-table #basicTable [nzData]="schemeList" [nzTotal]="total_count" [nzFrontPagination]="false"
-                [nzShowSizeChanger]="false" class="p-0"
-                [nzScroll]="{ x: '1500px', y: '50vh' }">
-                    <thead>
+                [nzShowSizeChanger]="false" class="p-0" [nzScroll]="{ x: '1500px', y: '50vh' }">
+                <thead>
+                    <tr>
+                        <th rowspan="2">Minimum Value</th>
+                        <th rowspan="2">Maximum Value </th>
+                        <th rowspan="2">Interest Rate Monthly</th>
+                        <th rowspan="2">Interest Rate Yearly</th>
+                        <th rowspan="2">Compounded By</th>
+                        <th [colspan]="schemeList?.length > 0 ? schemeList[0]?.fees?.length : 1">Fees Type</th>
+                        <th colspan="2">Payouts</th>
+                    </tr>
+                    <tr *ngIf="schemeList?.length > 0">
+                        <th *ngFor="let item of schemeList[0].fees; index as i">{{item?.fees_master_name}}</th>
+                      
+                        <th>Interest Rate</th>
+                        <th>Valuation Fees Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-container *ngFor="let item of schemeList; index as i">
                         <tr>
-                            <th>Minimum Value</th>
-                            <th>Maximum Value </th>
-                            <th>Interest Rate Monthly</th> 
-                            <th>Interest Rate Yearly</th> 
-                            <th>Compounded By</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr *ngFor="let item of schemeList; index as i">
                             <td>{{item?.minimum_value}}</td>
                             <td>{{item?.maximum_value}} </td>
                             <td>{{item?.interest_rate_monthly ? item?.interest_rate_monthly : '0'}}%</td>
                             <td>{{item?.interest_rate_yearly ? item?.interest_rate_yearly : '0'}}%</td>
                             <td>{{item?.compounded_by ? item?.compounded_by : '-'}}</td>
+
+                            <!-- <td>{{item?.fees[i]?.fees_master_name ? item?.fees[i]?.fees_master_name : '-'}}</td>
+                            <td>{{item?.fees[i]?.fees_amount ? item?.fees[i]?.fees_amount : '-'}}</td> -->
+                            <td *ngFor="let data of schemeList[0].fees; index as i">{{data?.fees_rate}}%</td>
+                         
+
+
+
+                            <td>{{item?.payout_interest_rate ? item?.payout_interest_rate : '-'}}</td>
+                            <td>{{item?.payout_valuation_fees_rate ? item?.payout_valuation_fees_rate : '-'}}</td>
                         </tr>
-                    </tbody>
-                </nz-table>
+                    </ng-container>
+
+
+                </tbody>
+            </nz-table>
 
             <nz-page-header class="header_bg_dark" [nzTitle]="bankDetails">
                 <ng-template #bankDetails>
@@ -106,8 +131,9 @@
             </nz-page-header>
             <nz-card class="card-bg-light">
                 <div *ngIf="details?.lenders_assigned.length>0">
-                        <nz-tag *ngFor="let lender of details?.lenders_assigned" [nzColor]="'#66A5AE33'" style="min-width: 7rem;" class="text-dark font-size-14 text-center">
-                            {{lender?.lender}}</nz-tag>
+                    <nz-tag *ngFor="let lender of details?.lenders_assigned" [nzColor]="'#66A5AE33'"
+                        style="min-width: 7rem;" class="text-dark font-size-14 text-center">
+                        {{lender?.lender}}</nz-tag>
                 </div>
                 <div *ngIf="details?.lenders_assigned.length==0">
                     No Lender Assigned!
@@ -119,3 +145,4 @@
         <button class="px-5" nzType="primary" nz-button>Edit</button>
     </ng-template> -->
 </nz-card>
+

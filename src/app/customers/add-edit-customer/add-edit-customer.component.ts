@@ -43,7 +43,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
     {
       id: 'Self Employed',
       occupation: 'Self Employed'
-    }, 
+    },
     {
       id: 'Unemployed',
       occupation: 'Unemployed'
@@ -107,7 +107,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
     return !this.isDirty
   };
   ngOnInit(): void {
-     this.customerForm = this.fb.group({
+    this.customerForm = this.fb.group({
       full_name: ['', [Validators.required, Validators.pattern('^[a-zA-Z \-\']+')]],
       firm_code: [''],
       firm_name: ['', [Validators.required]],
@@ -195,6 +195,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
         state: ['', [Validators.min(1)]],
         city: ['', [Validators.required, Validators.min(0)]],
         pincode: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
+        id:[null],
         confirm_address: [false, [Validators.required]],
       });
     }
@@ -222,7 +223,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
         this.getDistributotrsList(res?.data.distributor[0]?.distributor_firm_name)
         this.finalDocMaster = res?.data?.kycdocument;
         this.customerForm.get('full_name').patchValue(this._currCustomerData?.first_name ? this._currCustomerData?.first_name + ' ' + (this._currCustomerData?.middle_name ? this._currCustomerData?.middle_name + ' ' + (this._currCustomerData?.last_name ? this._currCustomerData?.last_name : ' ') : (this._currCustomerData?.last_name ? this._currCustomerData?.last_name : ' ')) : (this._currCustomerData?.middle_name ? this._currCustomerData?.middle_name + ' ' + (this._currCustomerData?.last_name ? this._currCustomerData?.last_name : ' ') : (this._currCustomerData?.last_name ? this._currCustomerData?.last_name : ' ')))
-       
+
         this.customerForm.get('firm_code').patchValue(this._currCustomerData?.customer_code)
         if (this._currCustomerData?.address_mapping?.length > 0) {
           this._currCustomerData?.address_mapping.forEach(element => {
@@ -234,21 +235,21 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
         // this.customerForm.get('city').patchValue(this._currCustomerData?.address_mapping?.city)
         // this.customerForm.get('state').patchValue(this._currCustomerData?.address_mapping?.state?.id)
         // this.customerForm.get('pincode').patchValue(this._currCustomerData?.address_mapping?.pincode)
-        this.customerForm.get('email').patchValue(this._currCustomerData?.email)
-        this.customerForm.get('phone_no').patchValue(this._currCustomerData?.mobile_number)
-        this.customerForm.get('alt_phone_no').patchValue(this._currCustomerData?.alternate_mobile_number)
-        this.customerForm.get('dob').patchValue(this._currCustomerData?.customer_other_detail?.dob)
-        this.customerForm.get('occupation').patchValue(this._currCustomerData?.customer_other_detail?.occupation)
-        this.customerForm.get('relation_type').patchValue(this._currCustomerData?.customer_other_detail?.relationship_type)
-        this.customerForm.get('relation_name').patchValue(this._currCustomerData?.customer_other_detail?.relationship_name)
-        this.customerForm.get('firm_name').patchValue(this._currCustomerData?.distributor[0]?.distributor_firm_id)
+        this.customerForm.get('email').patchValue(this._currCustomerData?.email ? this._currCustomerData?.email : '')
+        this.customerForm.get('phone_no').patchValue(this._currCustomerData?.mobile_number ? this._currCustomerData?.mobile_number : '')
+        this.customerForm.get('alt_phone_no').patchValue(this._currCustomerData?.alternate_mobile_number ? this._currCustomerData?.alternate_mobile_number : '')
+        this.customerForm.get('dob').patchValue(this._currCustomerData?.customer_other_detail?.dob ? this._currCustomerData?.customer_other_detail?.dob: '')
+        this.customerForm.get('occupation').patchValue(this._currCustomerData?.customer_other_detail?.occupation ? this._currCustomerData?.customer_other_detail?.occupation : '')
+        this.customerForm.get('relation_type').patchValue(this._currCustomerData?.customer_other_detail?.relationship_type ? this._currCustomerData?.customer_other_detail?.relationship_type : '')
+        this.customerForm.get('relation_name').patchValue(this._currCustomerData?.customer_other_detail?.relationship_name ? this._currCustomerData?.customer_other_detail?.relationship_name : '')
+        this.customerForm.get('firm_name').patchValue(this._currCustomerData?.distributor[0]?.distributor_firm_id ? this._currCustomerData?.distributor[0]?.distributor_firm_id : '')
         // Patch Bank Details:
         this.customerForm.get('account_holder_name').patchValue(this._currCustomerData?.bank?.account_holder_name ? this._currCustomerData?.bank?.account_holder_name : '')
         this.customerForm.get('bank_name').patchValue(this._currCustomerData?.bank?.bank_name ? this._currCustomerData?.bank?.bank_name : '')
         this.customerForm.get('ac_number').patchValue(this._currCustomerData?.bank?.account_number ? this._currCustomerData?.bank?.account_number : '')
         this.customerForm.get('ifsc_code').patchValue(this._currCustomerData?.bank?.ifsc_code ? this._currCustomerData?.bank?.ifsc_code : '')
         this.customerForm.get('branch').patchValue(this._currCustomerData?.bank?.branch ? this._currCustomerData?.bank?.branch : '')
-        this.customerForm.get('upi_id').patchValue(this._currCustomerData?.bank?.primary_upi ? this._currCustomerData?.bank?.primary_upi : null)
+        this.customerForm.get('upi_id').patchValue(this._currCustomerData?.bank?.primary_upi ? this._currCustomerData?.bank?.primary_upi : '')
         this.customerForm.get('aadhar_no').patchValue(this._currCustomerData?.kycdetail?.aadhar_no ? this._currCustomerData?.kycdetail?.aadhar_no : '')
         this.cardLoader = false
       } else {
@@ -305,7 +306,8 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
       formData.append('customer_full_name', this.customerForm.get('full_name').value);
       formData.append('firm_name', this.customerForm.get('firm_name').value);
       formData.append('email', this.customerForm.get('email').value)
-      formData.append('mobile', this.customerForm.get('phone_no').value)
+      formData.append('mobile', this.customerForm.get('phone_no').value);
+      formData.append('addr_proof', JSON.stringify(this.customerForm.get('addrPrrof').value));
       formData.append('alternate_mobile_number', this.customerForm.get('alt_phone_no').value)
       formData.append('dob', moment(this.customerForm.get('dob').value).format("YYYY-MM-DD"))
       formData.append('relationship_type', this.customerForm.get('relation_type').value)
@@ -346,9 +348,9 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
   }
 
   getDistributotrsList(search?) {
-    let data = {'page':1,'limit':30}
-    if(search){
-      data['keyword']=search
+    let data = { 'page': 1, 'limit': 30 }
+    if (search) {
+      data['keyword'] = search
     }
     this.http.getDistributorsList(data).subscribe((res: any) => {
       this.distributorList = res?.data?.results
@@ -356,7 +358,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
   }
 
   getBankBranch(data) {
-    if (data?.length < 11) {
+    if (data.target.value.length < 11 || data.target.value.length > 11) {
       return
     }
     let param = {}
@@ -366,7 +368,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
       this.http.getBranchFromIFSC(param).subscribe((res: any) => {
         this.customerForm.get('branch').patchValue(res?.data?.BRANCH)
       });
-    }, 500);
+    }, 800);
 
   }
 
