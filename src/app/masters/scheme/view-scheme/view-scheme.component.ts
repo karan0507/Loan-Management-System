@@ -9,7 +9,8 @@ import { HttpService } from 'src/app/shared/services/http.service';
   styleUrls: ['./view-scheme.component.css']
 })
 export class ViewSchemeComponent implements OnInit {
-
+  payoutList : any = []
+  feesTypeList : any = []
   constructor(private http: HttpService,  private message: NzMessageService, private route: Router,
     private acRoute: ActivatedRoute) { }
   viewDistTabs : any = [{name:'General'}]
@@ -33,6 +34,8 @@ export class ViewSchemeComponent implements OnInit {
       this.cardLoader=false;
       if (res?.success) {
         this.details = res?.data;
+        this.feesTypeList = res?.data?.fees;
+        this.payoutList = res?.data?.payout
         this.schemeList= this.details.loan_schemes;
       } else {
         this.message.error(res?.message);

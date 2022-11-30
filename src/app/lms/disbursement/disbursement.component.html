@@ -208,4 +208,7 @@
             [nzLoading]="this.api_loader['button']">{{isRejectModal ? 'Reject' : 'Approve'}}</button>
     </ng-template>
 
+    <section *ngIf="messages?.length > 0">
+        <div class="d-flex flex-column text-danger" *ngFor="let item of messages">{{item}}</div>
+    </section>
 </nz-modal>
