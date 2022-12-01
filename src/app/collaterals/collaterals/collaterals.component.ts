@@ -106,7 +106,6 @@ export class CollateralsComponent implements OnInit {
     }
    
     this.collatralsList = []
-    this.api_call_loader['listLoader'] = true;
     this.http.getCollateralsList(data).subscribe((res: any) => {
       if (res?.success) {
         this.collatralsList = res?.data.results;
@@ -230,6 +229,32 @@ export class CollateralsComponent implements OnInit {
       }
     }
     )
+  }
+
+  exporCollateralList() {
+    let params = {}
+    if (this.searchValue) {
+      params['keyword'] = this.searchValue
+    }
+    if (this.dateFilterValues?.length > 0) {
+      params['start_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
+      params['end_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
+    }
+    
+    if (this.distributorFilter) {
+      params['distributor_id'] = this.distributorFilter;
+    }
+
+    if (this.status) {
+      params['stakeholder_status'] = this.status
+    }
+
+    this.http.exportCollateralList(params).subscribe((res: any) => {
+      if (res) {
+        this.global.lmsGlobalExportLists('LoanList', res)
+      }
+    })
+
   }
 
 }

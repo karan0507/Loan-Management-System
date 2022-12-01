@@ -116,7 +116,7 @@ export class DisbursementComponent implements OnInit {
       data.append('page', this.page)
       data.append('limit', this.globalPageSize)
     }
-
+    this.disbursmentList = []
     this.http.getDisbursementList(data).subscribe((res: any) => {
       if (res?.success) {
         this.disbursmentList = res?.data;
@@ -131,9 +131,6 @@ export class DisbursementComponent implements OnInit {
       return;
     })
   }
-
-
-
 
   resetFilters() {
     this.page =1;
