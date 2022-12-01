@@ -6,7 +6,7 @@
         <div class="row mb-3">
             <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
-                    <input type="text" [(ngModel)]="searchValue" nz-input placeholder="Search by name, mobile"
+                    <input type="text" [(ngModel)]="searchValue" nz-input placeholder="Search by name"
                         (keyup.enter)="getPayoutList()" />
                 </nz-input-group>
                 <ng-template #suffixIconButton>

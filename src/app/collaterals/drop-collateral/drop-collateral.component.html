@@ -71,10 +71,10 @@
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                         <td>{{item?.loan_collateral?.collateral_unique_id ? item?.loan_collateral?.collateral_unique_id
                             : '-'}}</td>
-                        <td>{{item?.distributor_firm ? item?.distributor_firm?.firm_code + ' '
-                            +item?.distributor_firm?.firm_name : '-'}} </td>
-                        <td>{{item?.customer ? item?.customer?.first_name + ' ' + item?.customer?.middle_name + ' ' +
-                            item?.customer?.last_name : '-'}}</td>
+                        <td>{{item?.distributor_firm ? (item?.distributor_firm?.firm_code ? item?.distributor_firm?.firm_code : ' ') + ' '
+                            + (item?.distributor_firm?.firm_name ? item?.distributor_firm?.firm_name : ' ') : '-'}} </td>
+                        <td>{{item?.customer ? (item?.customer?.first_name ? item?.customer?.first_name :' ') + ' ' + (item?.customer?.middle_name ? item?.customer?.middle_name : ' ') + ' ' +
+                            (item?.customer?.last_name ? item?.customer?.last_name : ' ') : '-'}}</td>
                         <td>{{item?.loan_collateral?.gold_number_of_pieces ?
                             item?.loan_collateral?.gold_number_of_pieces :'-'}}</td>
                         <td>{{item?.date ? item?.date : '-'}}{{item?.start_time ? item?.start_time : ''}}</td>

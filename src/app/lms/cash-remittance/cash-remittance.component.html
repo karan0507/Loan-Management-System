@@ -66,7 +66,7 @@
                         <th>Transaction ID</th>
                         <th>No. of Loans</th>
                         <th>Status</th>
-                        <th nzWidth="5rem" *ngxPermissionsOnly="'view_remarks'">Remarks</th>
+                        <th *ngxPermissionsOnly="'view_remarks'">Remarks</th>
                         <th nzWidth="5rem" nzRight>Action</th>
                     </tr>
                 </thead>
@@ -83,7 +83,7 @@
                         <td><a style="color: #5e8bf6" (click)="openLoansModal(data?.cash_loans)">{{data?.cash_loans?.length ? data?.cash_loans?.length : '-'}}</a></td>
                         <td>{{data?.stakeholder_status?.name ?
                                 data?.stakeholder_status?.name : '-'}}</td>
-                        <td nzWidth="5rem" *ngxPermissionsOnly="'view_remarks'"><a style="color: #5e8bf6"
+                        <td *ngxPermissionsOnly="'view_remarks'"><a style="color: #5e8bf6"
                                 (click)="openRemarksModel(data?.remarks)">{{data?.remarks ?
                                 data?.remarks : '-'}}</a></td>
 
