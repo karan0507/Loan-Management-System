@@ -59,6 +59,23 @@ export class BarcodesComponent implements OnInit {
   getBarcodeList(tableFilter?) {
     this.api_call_loader['listLoader'] = true
     let data = {}
+    if (this.searchValue) {
+      this.page = 1;
+      data['search_param'] = this.searchValue
+    }
+    if (this.dateFilterValues) {
+      this.page = 1;
+      data['start_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
+      data['end_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
+    }
+    if (this.distributorFilter) {
+      this.page = 1;
+      data['distributor_firm'] = this.distributorFilter;
+    }
+    if (this.status) {
+      this.page = 1;
+      data['status'] = this.status;
+    }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
@@ -68,20 +85,7 @@ export class BarcodesComponent implements OnInit {
       data['page'] = this.page
       data['limit'] = this.globalPageSize
     }
-    if (this.searchValue) {
-      data['page'] = 1
-      data['search_param'] = this.searchValue
-    }
-    if (this.dateFilterValues) {
-      data['start_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
-      data['end_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
-    }
-    if (this.distributorFilter) {
-      data['distributor_firm'] = this.distributorFilter;
-    }
-    if (this.status) {
-      data['status'] = this.status;
-    }
+    this.barcodeList = []
     this.api_call_loader['listLoader'] = true;
     this.http.getBarcodeList(data).subscribe((res: any) => {
       if (res?.success) {
@@ -99,6 +103,7 @@ export class BarcodesComponent implements OnInit {
     this.dateFilterValues = null;
     this.status = null
     this.page = 1;
+    this.globalPageSize = '30';
     this.searchValue = null;
     this.distributorFilter = null;
     this.getBarcodeList();

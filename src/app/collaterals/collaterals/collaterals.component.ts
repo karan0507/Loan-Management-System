@@ -74,6 +74,27 @@ export class CollateralsComponent implements OnInit {
     if (this.globalBranchData) {
       data['branch'] = this.globalBranchData;
     }
+    if (this.searchValue) {
+      this.page = 1;
+      data['keyword'] = this.searchValue
+    }
+    if (this.dateFilterValues?.length > 0) {
+      this.page = 1;
+      data['from_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
+      data['to_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
+    }
+    if (this.distributorFilter) {
+      this.page = 1;
+      data['distributor_id'] = this.distributorFilter;
+    }
+    if (this.vaultsFilter) {
+      this.page = 1;
+      data['vault'] = this.vaultsFilter;
+    }
+    if (this.status) {
+      this.page = 1;
+      data['status_id'] = this.status;
+    }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
@@ -83,24 +104,8 @@ export class CollateralsComponent implements OnInit {
       data['page'] = this.page
       data['limit'] = this.globalPageSize
     }
-    if (this.searchValue) {
-      data['page'] = 1
-      data['keyword'] = this.searchValue
-    }
-    if (this.dateFilterValues?.length > 0) {
-      data['from_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
-      data['to_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
-    }
-    if (this.distributorFilter) {
-      data['distributor_id'] = this.distributorFilter;
-    }
-    if (this.vaultsFilter) {
-      data['vault'] = this.vaultsFilter;
-    }
-    if (this.status) {
-      data['status_id'] = this.status;
-    }
-
+   
+    this.collatralsList = []
     this.api_call_loader['listLoader'] = true;
     this.http.getCollateralsList(data).subscribe((res: any) => {
       if (res?.success) {
@@ -114,12 +119,12 @@ export class CollateralsComponent implements OnInit {
     })
   }
 
-  collateralCheckout(id){
-    this.http.collateralCheckout(id).subscribe((res:any)=>{
-      if(res.success){
+  collateralCheckout(id) {
+    this.http.collateralCheckout(id).subscribe((res: any) => {
+      if (res.success) {
         this.message.success(res?.message)
         this.getCollatralsList()
-      }else{
+      } else {
         this.message.error(res?.message)
       }
     })
@@ -132,6 +137,7 @@ export class CollateralsComponent implements OnInit {
     this.vaultsFilter = null;
     this.distributorFilter = null;
     this.page = 1;
+    this.globalPageSize = 30
     this.getCollatralsList();
   }
 
@@ -163,14 +169,12 @@ export class CollateralsComponent implements OnInit {
 
   showModalPhoto(id): void {
     this.title = "Images";
-    this.insideModal = true;
-    this.isVisibleImages = true;
     this.fetchAdminCollateralPhotos(id);// this.isVisible = true;
 
   }
-  
-  
-  closeModalData(e){
+
+
+  closeModalData(e) {
     this.insideModal = null;
     this.isVisibleImages = false;
     this.imageArray = [];
@@ -184,7 +188,11 @@ export class CollateralsComponent implements OnInit {
     this.http.viewCollateralPhotos(id).subscribe((res: any) => {
       if (res.success) {
         if (res?.data) {
+          this.insideModal = true;
+          this.isVisibleImages = true;
           this.imageArray = res?.data;
+          console.log(this.imageArray);
+
           if (this.imageArray) {
             this.blockImage = this.imageArray[0];
           }
@@ -223,5 +231,5 @@ export class CollateralsComponent implements OnInit {
     }
     )
   }
- 
+
 }

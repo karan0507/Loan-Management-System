@@ -95,6 +95,7 @@ constructor(private http: HttpService, private message: NzMessageService, public
       data.append('page', this.page)
       data.append('limit', this.globalPageSize)
     }
+    this.tableData = []
     this.http.getlmsCalculationList(data).subscribe((res :any)=>{
       if(res?.success){
         this.tableData = res?.data;

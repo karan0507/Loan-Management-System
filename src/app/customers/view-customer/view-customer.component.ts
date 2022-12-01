@@ -77,7 +77,7 @@ export class ViewCustomerComponent implements OnInit {
   lightPink = this.themeColors.lightPink
   lightestPink = this.themeColors.lightestPink
   maroon = this.themeColors.maroon
-  dummyData: number[] = [0.1];
+  dummyData: number[] = [1];
   dummyDataLabels: string[] = ['No Data To Show'];
   dummyDataColors: Array<any> = [{
     backgroundColor: [this.gray],
@@ -88,7 +88,7 @@ export class ViewCustomerComponent implements OnInit {
   customersChartData: any = [0, 0];
   customersChartColors: Array<any> = [{
     backgroundColor: [this.darkGreen, this.brick],
-    pointBackgroundColor:  [this.darkGreen, this.brick]
+    pointBackgroundColor: [this.darkGreen, this.brick]
   }];
   customersChartOptions: any = {
     cutoutPercentage: 75,
@@ -248,7 +248,7 @@ export class ViewCustomerComponent implements OnInit {
   multipleAPICall() {
     // this.getCustomerDetails()
     console.log(this.selectedIndex);
-    
+
     if (this.selectedIndex == 0) {
       // this.getCustomerDetails()
       this.getCollateralsList();
@@ -357,7 +357,7 @@ export class ViewCustomerComponent implements OnInit {
           //    return {...item, value : this.total_eligible.distributors}
           //   }
         })
-        this.customersChartData = [this.total_eligible?.total_outstanding_loan,this.total_eligible?.total_repayment_amount];
+        this.customersChartData = [this.total_eligible?.total_outstanding_loan, this.total_eligible?.total_repayment_amount];
         if (this.customersChartData.every(item => item == 0)) {
           this.isChartData = false;
         } else {
@@ -541,10 +541,7 @@ export class ViewCustomerComponent implements OnInit {
 
   showModalPhoto(id): void {
     this.title = "Images";
-    this.insideModal = true;
-    this.isVisibleImages = true;
     this.fetchAdminCollateralPhotos(id);// this.isVisible = true;
-
   }
 
 
@@ -562,7 +559,11 @@ export class ViewCustomerComponent implements OnInit {
     this.http.viewCollateralPhotos(id).subscribe((res: any) => {
       if (res.success) {
         if (res?.data) {
+          this.insideModal = true;
+          this.isVisibleImages = true;
           this.imageArray = res?.data;
+          console.log(this.imageArray);
+          
           if (this.imageArray) {
             this.blockImage = this.imageArray[0];
           }

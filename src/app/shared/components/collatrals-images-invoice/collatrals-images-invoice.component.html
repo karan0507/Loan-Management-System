@@ -1,15 +1,16 @@
-<nz-modal [(nzVisible)]="isVisibleImages" [nzTitle]="title" [nzBodyStyle]="{height:'80vh', top: '10px'}"
+<nz-modal [(nzVisible)]="isVisibleImages" [nzTitle]="title" [nzStyle]="{ top: '20px'}" [nzBodyStyle]="{height:'85vh'}"
     [nzWidth]="800" [nzFooter]="modalFooter" (nzOnCancel)="handleCancel()">
     <ng-container *nzModalContent>
 
         <div *ngIf="imageArray.length>0 && insideModal==true" class="h-100">
-            <img [src]="expandedImage.length>0 ? expandedImage : blockImage" class="w-100 h-75" alt="" srcset="">
-            <br>
-            <div class="row12">
-                <div class="column12" *ngFor="let item of imageArray">
-                    <img [src]="item" (click)="onChangeImage(item)">
-                </div>
-            </div>
+            <section class="d-flex justify-content-center carousel" >
+                <nz-carousel class="h-100">
+                    <div nz-carousel-content *ngFor="let img of imageArray">
+                        <img [src]="img" alt="" class="mx-auto h-90">
+                    </div>
+                </nz-carousel>
+               
+            </section>
 
         </div>
         <!-- <div class="popup" [ngStyle]="{'display': status==true ? 'block' : 'none' }">

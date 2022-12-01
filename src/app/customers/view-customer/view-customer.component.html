@@ -5,7 +5,10 @@
         <div class="d-flex align-items-center"
             *ngIf="!(AdminDetails?.customer_details?.status == 'Rejected' ||  AdminDetails?.customer_details?.status == 'Block')">
             <div class="d-flex justify-content-between align-items-center">
-            <button nz-button nzType="primary" class="mr-3" nzSize="small" (click)="multipleAPICall(); getCustomerDetails()"><span nz-icon nzType="reload" class="" nzTheme="outline"></span>Refresh</button>
+                <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                (click)="multipleAPICall(); getCustomerDetails()" class="mr-2">
+                <i nz-icon nzType="undo"></i>
+            </button>
             <button *ngxPermissionsOnly="'change_customer_status'" nz-button nzType="default"
                 (click)="isModalOpen= true; isUpdateStatus = true">Update Status</button>
             </div>
@@ -13,13 +16,14 @@
     </div>
     <div class="row">
         <div class="col-md-3 d-flex align-items-center">
-            <h5 class="mb-0 align-self-center">Customer Name:<label
+            <h5 class="mb-0 align-self-center">Customer Name:</h5>
+            <label
                     class="ml-3 text-muted">{{(AdminDetails?.customer_details?.first_name ?
                     AdminDetails?.customer_details?.first_name :'-') +  (AdminDetails?.customer_details?.middle_name ?
                     AdminDetails?.customer_details?.middle_name :'-') + (AdminDetails?.customer_details?.last_name ?
                     AdminDetails?.customer_details?.last_name :'-')
                 
-                }}</label></h5>
+                }}</label>
         </div>
         <div class="col-md-3 d-flex align-items-center">
             <h5 class="mb-0 align-self-center">Mobile no:</h5><label
@@ -27,13 +31,13 @@
                 AdminDetails?.customer_details?.mobile_number:'-'}} /
                 {{AdminDetails?.customer_details?.alternate_mobile_number}}</label>
         </div>
-        <div class="col-md-3 d-flex">
+        <div class="col-md-3 d-flex align-items-center">
             <h5 class="mb-0 align-self-center">Email:</h5><label
                 class="ml-3 text-muted">{{AdminDetails?.customer_details?.email ?
                 AdminDetails?.customer_details?.email:'-' }}</label>
         </div>
-        <div class="col-md-3 d-flex">
-            <h5 class="mr-3">Status:
+        <div class="col-md-3 d-flex align-items-center">
+            <h5 class="font-size-12 mr-3 mb-0 d-flex align-self-center">Status:
                 <label class="font-weight-normal text-muted mx-2"> {{AdminDetails?.customer_details?.status ?
                     AdminDetails?.customer_details?.status : '--'}}</label>
                 <span nz-icon *ngIf="AdminDetails?.customer_details?.status == 'Failed'" nzType="close-circle"
@@ -47,23 +51,23 @@
         </div>
     </div>
     <div class="row mt-3">
-        <div class="col-md-3 d-flex">
+        <div class="col-md-3 d-flex align-items-center">
             <h5 class="mb-0 align-self-center">Relation:</h5><label
                 class="ml-3 text-muted">{{AdminDetails?.customer_details?.customer_other_detail?.relationship_type ?
                 AdminDetails?.customer_details?.customer_other_detail?.relationship_type :'-'}} </label>
         </div>
 
-        <div class="col-md-3 d-flex">
+        <div class="col-md-3 d-flex align-items-center">
             <h5 class="mb-0 align-self-center">Relation Name:</h5><label
                 class="ml-3 text-muted">{{AdminDetails?.customer_details?.customer_other_detail?.relationship_name ?
                 AdminDetails?.customer_details?.customer_other_detail?.relationship_name :'-'}} </label>
         </div>
-        <div class="col-md-3 d-flex">
+        <div class="col-md-3 d-flex align-items-center">
             <h5 class="mb-0 align-self-center">Occupation:</h5><label
                 class="ml-3 text-muted">{{AdminDetails?.customer_details?.customer_other_detail?.occupation ?
                 AdminDetails?.customer_details?.customer_other_detail?.occupation :'-'}}</label>
         </div>
-        <div class="col-md-3 d-flex">
+        <div class="col-md-3 d-flex align-items-center">
             <h5 class="mb-0 align-self-center">Date of Birth:</h5><label
                 class="ml-3 text-muted">{{AdminDetails?.customer_details?.customer_other_detail?.dob ?
                 AdminDetails?.customer_details?.customer_other_detail?.dob :'-'}}</label>
@@ -141,9 +145,6 @@
 
 
 
-
-
-
                             <div class="d-flex justify-content-between flex-xl-row flex-column">
                                 <div class="row col-xl-8 col-lg-12">
 
@@ -205,20 +206,17 @@
                                     </div>
                                 </div>
                                 <div class="col-xl-4 col-lg-12">
-
                                     <div class="row text-center chart-container ml-auto"
                                         style="width:220px;height:220px;position:relative;">
                                         <div class="col-md-12 d-flex justify-content-center">
                                             <div class="text-center chart-container"
                                                 style="width: 250px; height: 250px; position: absolute;">
-                                                <!-- <b class="text-center title text-dark font-size-16 p-3">{{customerChartData?.total_employees
-                                                ? loanDetails?.total_employees : '₹ 5,26,000'}}
-                                            </b> -->
+                                           <b *ngIf="!isChartData">No Data To Show</b>
                                                 <canvas ngChartjs [data]="isChartData ? customersChartData : dummyData"
-                                                    [labels]="isChartData ? customersChartLabels : dummyDataLabels"
+                                                    [labels]="isChartData ? customersChartLabels : dummyData"
                                                     [chartType]="customersChartType"
                                                     [colors]="isChartData ? customersChartColors : dummyDataColors "
-                                                    [options]="isChartData ? customersChartOptions : ''"
+                                                    [options]="isChartData ? customersChartOptions : customersChartOptions"
                                                     [legend]="false">
                                                 </canvas>
                                             </div>
@@ -344,7 +342,6 @@
                                     <th nzWidth="10rem">Collateral Value</th>
                                     <th nzWidth="10rem">Disbursed Date</th>
                                     <th nzWidth="10rem">Created At</th>
-                                    <th nzWidth="10rem">Loan Status</th>
                                     <!-- <th>Status</th> -->
                                     <!-- <th>Action</th> -->
                                 </tr>
@@ -403,7 +400,6 @@
                                         :'medium') : '-' }}</td>
                                     <td nzWidth="10rem">{{ data.created_at ? (data?.created_at | date :'short')
                                         : '-' }}</td>
-                                    <td nzWidth="10rem">{{data?.loan_status ? data?.loan_status : '-'}}</td>
                                 </tr>
                             </tbody>
                         </nz-table>
@@ -938,8 +934,6 @@
     </nz-modal>
 
 </section>
-<section>
-    <app-collatrals-images-invoice (closeModal)="closeModalData($event)" [isVisibleImages]="isVisibleImages"
-        [insideModal]="insideModal" [title]="title" [imageArray]="imageArray" [blockImage]="blockImage">
-    </app-collatrals-images-invoice>
+<section *ngIf="isVisibleImages">
+    <app-collatrals-images-invoice (closeModal)="closeModalData($event)" [isVisibleImages]="isVisibleImages" [insideModal]="insideModal" [title]="title" [imageArray]="imageArray" [blockImage]="blockImage"></app-collatrals-images-invoice>
 </section>

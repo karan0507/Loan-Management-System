@@ -70,6 +70,34 @@ export class TransactionComponent implements OnInit {
     this.api_loader['listLoader'] = true;
     var data = {}
     var form = new FormData();
+    if (this.dateFilterValues?.length > 0) {
+       this.page = 1;
+      form.append('start_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
+      form.append('end_date', moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
+    }
+    if (this.searchValue) {
+      this.page = 1;
+      form.append('keyword', this.searchValue)
+    }
+
+   
+    if (this.currTransactionType) {
+       this.page = 1;
+      form.append('txn_type', this.currTransactionType)
+    }
+    // data['txn_type' "Disbursement")
+    if (this.selectedIndex) {
+       this.page = 1;
+      form.append('txn_entry_type', (this.selectedIndex == 1 || this.selectedIndex == 3) ? "CREDIT" : "DEBIT");
+      // data['txn_entry_type'this.selectedIndex == 1 ? "CREDIT" : "DEBIT")
+    }
+    if (this.currPayStatus) {
+       this.page = 1;
+      form.append('payment_status', this.currPayStatus)
+    } else if (this.selectedIndex >= 3) {
+       this.page = 1;
+      form.append('payment_status', "IN PROGRESS")
+    }
 
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
@@ -82,31 +110,7 @@ export class TransactionComponent implements OnInit {
       form.append('page', this.page)
       form.append('limit', this.globalPageSize)
     }
-    if (this.dateFilterValues?.length > 0) {
-      form.append('start_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
-      form.append('end_date', moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
-    }
-    if (this.searchValue) {
-      this.page = 1;
-      form.append('page', this.page)
-      form.append('keyword', this.searchValue)
-    }
-
    
-    if (this.currTransactionType) {
-      form.append('txn_type', this.currTransactionType)
-    }
-    // data['txn_type' "Disbursement")
-    if (this.selectedIndex) {
-      form.append('txn_entry_type', (this.selectedIndex == 1 || this.selectedIndex == 3) ? "CREDIT" : "DEBIT");
-      // data['txn_entry_type'this.selectedIndex == 1 ? "CREDIT" : "DEBIT")
-    }
-    if (this.currPayStatus) {
-      form.append('payment_status', this.currPayStatus)
-    } else if (this.selectedIndex >= 3) {
-      form.append('payment_status', "IN PROGRESS")
-    }
-
 
     this.http.getTransactionList(form).subscribe((res: any) => {
       if (res?.success) {

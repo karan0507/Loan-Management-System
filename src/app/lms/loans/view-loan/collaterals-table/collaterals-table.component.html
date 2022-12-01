@@ -101,7 +101,7 @@
 </nz-card>
 
 
-<nz-modal [(nzVisible)]="isVisibleImages" [nzTitle]="isInvoiceModal? 'Invoice': 'Collaterals'" [nzBodyStyle]="{height:'70vh', top: '10px'}"
+<nz-modal [(nzVisible)]="!insideModal && isVisibleImages" [nzTitle]="isInvoiceModal? 'Invoice': 'Images'" [nzBodyStyle]="{height:'70vh', top: '10px'}"
     [nzWidth]="insideModal ? 1200 : 600" [nzFooter]="modalFooter" (nzOnCancel)="closeModal()">
     <ng-container *nzModalContent>
 
@@ -128,3 +128,8 @@
         <button nz-button nzType="default" (click)="closeModal()">Cancel</button>
     </ng-template>
 </nz-modal>
+
+
+<section *ngIf="insideModal && isVisibleImages">
+    <app-collatrals-images-invoice (closeModal)="closeModal($event)" [isVisibleImages]="isVisibleImages" [insideModal]="insideModal" [title]="title" [imageArray]="imageArray" [blockImage]="blockImage"></app-collatrals-images-invoice>
+</section>

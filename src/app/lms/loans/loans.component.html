@@ -96,7 +96,6 @@
                         <th nzWidth="10rem">Collateral Value</th>
                         <th nzWidth="10rem">Disbursed Date</th>
                         <th nzWidth="10rem">Created At</th>
-                        <th nzWidth="10rem">Loan Status</th>
                         <!-- <th>Status</th> -->
                         <!-- <th>Action</th> -->
                     </tr>
@@ -156,7 +155,6 @@
                             :'medium') : '-' }}</td>
                         <td nzWidth="10rem">{{ data.loan_date ? (data?.loan_date | date :'short')
                             : '-' }}</td>
-                        <td nzWidth="10rem">{{data?.loan_status ? data?.loan_status : '-'}}</td>
                     </tr>
                 </tbody>
             </nz-table>

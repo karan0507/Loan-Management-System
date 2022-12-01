@@ -25,8 +25,9 @@ export class CollatralsImagesInvoiceComponent implements OnInit {
   blockImage
   @Output()
   closeModal=new EventEmitter<any>()
+
   ngOnInit(): void {
-   
+  
   }
 
   

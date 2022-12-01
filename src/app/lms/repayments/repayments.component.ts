@@ -53,6 +53,20 @@ api_loader={
     this.api_loader['listLoader'] = true;
     var formData = new FormData();
     let data={};
+    if (this.dateFilterValues?.length > 0) {
+      this.page = 1;
+      formData.append('start_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
+      formData.append('end_date', moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
+    }
+    if (this.searchValue) {
+      this.page = 1;
+      formData.append('keyword', this.searchValue)
+    }
+
+    if (this.currPayStatus) {
+      this.page = 1;
+     formData.append('payment_status', this.currPayStatus)
+    } 
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
@@ -64,19 +78,7 @@ api_loader={
       formData.append('page', this.page)
       formData.append('limit', this.globalPageSize)
     }
-    if (this.dateFilterValues?.length > 0) {
-      formData.append('start_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
-      formData.append('end_date', moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
-    }
-    if (this.searchValue) {
-      this.page = 1;
-      formData.append('page', this.page)
-      formData.append('keyword', this.searchValue)
-    }
-
-    if (this.currPayStatus) {
-     formData.append('payment_status', this.currPayStatus)
-    } 
+    this.tableData = []
    formData.append('txn_type',"Repayment")
     this.http.getTransactionList (formData).subscribe((res: any) => {
       if (res?.success) {
@@ -95,6 +97,8 @@ api_loader={
   }
 
   resetFilters() {
+    this.page =1;
+    this.globalPageSize = 30
     this.searchValue = null;
     this.dateFilterValues = null;
     this.status = null;

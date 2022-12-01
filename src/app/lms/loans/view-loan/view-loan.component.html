@@ -1,46 +1,74 @@
 <nz-card>
      <!-- loan details  -->
      <nz-card [nzLoading]="this.cardLoader['dashboard']">
-        <div class="d-flex justify-content-start">
+        <div class="d-flex justify-content-between">
         <h4>    <i (click)="onBack()" nz-icon nzType="arrow-left" class="pointer font-weight-bold mr-3 mb-3 align-self-center"
             nzTheme="outline"></i></h4>
+
+            <div class="d-flex py-2 justify-content-end align-items-center flex-column flex-lg-row">
+                <label class="d-flex justify-content-end font-size-14 align-self-center text-muted mr-0 mr-lg-3 mb-3 mb-md-0  flex-column flex-lg-row"> Status:
+                    <span class="text-dark mx-0 mx-lg-3">{{loanDetails?.loan_status? loanDetails?.loan_status:'Not Found'}}</span>
+                    <span nz-icon *ngIf="loanDetails?.loan_status == 'Approved'" nzType="check-circle" class="align-self-center text-success" nzTheme="outline"></span>
+                    <span nz-icon *ngIf="loanDetails?.loan_status == 'Rejected'"  nzType="close-circle" class="align-self-center text-danger" nzTheme="outline"></span>
+                    <span nz-icon *ngIf="loanDetails?.loan_status == 'Pending'" nzType="exclamation-circle"  class="align-self-center text-warning" nzTheme="outline"></span>
+                </label>
+                 <button [nzTrigger]="'click'" class="text-muted" [nzClickHide]="false" nz-button nz-dropdown
+                        [nzDropdownMenu]="editMenu">
+                        Select Actions
+                        <span nz-icon nzType="down"></span>
+                </button>
+            </div>
+            <nz-dropdown-menu #editMenu="nzDropdownMenu">
+                <ul nz-menu>
+                    <li nz-menu-item routerLink="/lms/loans/edit-loan"
+                    [queryParams]="{id: loanId}">Edit</li>
+                    <li nz-menu-item>Upload Agreement</li>
+                    <li nz-menu-item (click)="isModalVisible= true"
+                    >View Agreement</li>
+                    <li nz-menu-item *ngIf="!(loanDetails?.loan_status == 'Disbursed' || loanDetails?.loan_status == 'Closed' || loanDetails?.loan_status == 'Approved' || loanDetails?.loan_status == 'Rejected')" (click)="isModalOpen=true">Change Status</li>
+                </ul>
+            </nz-dropdown-menu>
+            <!-- <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+            (click)="multipleApiCall()" class="mr-2">
+            <i nz-icon nzType="undo"></i>
+        </button> -->
         </div>
         <div class="row">
-            <div class="col-md-3 d-flex flex-wrap">
-                <h5 class="me-1">Loan ID - </h5>
-                <p>{{loanDetails?.loan_unique_id? loanDetails?.loan_unique_id: 'Not Found'}}</p>
+            <div class="col-md-3 mb-2 d-flex flex-wrap align-items-center">
+                <h5 class="mr-2 mb-0">Loan ID: </h5>
+                <label>{{loanDetails?.loan_unique_id? loanDetails?.loan_unique_id: 'Not Found'}}</label>
             </div>
-            <div class="col-md-3 d-flex flex-wrap">
-                <h5 class="me-1">Customer - </h5>
-                <p>{{loanDetails?.customer? loanDetails?.customer:'Not Found'}}</p>
+            <div class="col-md-3 mb-2 d-flex flex-wrap align-items-center">
+                <h5 class="mr-2 mb-0">Customer: </h5>
+                <label>{{loanDetails?.customer? loanDetails?.customer:'Not Found'}}</label>
             </div>
-            <div class="col-md-3 d-flex flex-wrap">
-                <h5 class="me-1">Created At - </h5>
-                <p>{{loanDetails?.loan_date? (loanDetails?.loan_date | date: "mediumDate"): 'Not Found'}}</p>
+            <div class="col-md-3 mb-2 d-flex flex-wrap align-items-center">
+                <h5 class="mr-2 mb-0">Created At: </h5>
+                <label>{{loanDetails?.loan_date? (loanDetails?.loan_date | date: "mediumDate"): 'Not Found'}}</label>
             </div>
-            <div class="col-md-3 d-flex flex-wrap">
-                <h5 class="me-1">Jeweller Partner - </h5>
-                <p>{{loanDetails?.distributor_firm? loanDetails?.distributor_firm:'Not Found'}}</p>
+            <div class="col-md-3 mb-2 d-flex flex-wrap align-items-center">
+                <h5 class="mr-2 mb-0">Jeweller Partner: </h5>
+                <label>{{loanDetails?.distributor_firm? loanDetails?.distributor_firm:'Not Found'}}</label>
             </div>
-            <div class="col-md-3 d-flex flex-wrap">
-                <h5 class="me-1">Disbursed Date - </h5>
-                <p>{{loanDetails?.loan_disbursed_date && loanDetails?.loan_status == 'Disbursed' ? (loanDetails?.loan_disbursed_date | date: "mediumDate") :'Not Found'}}</p>
+            <div class="col-md-3 mb-2 d-flex flex-wrap align-items-center">
+                <h5 class="mr-2 mb-0">Disbursed Date: </h5>
+                <label>{{loanDetails?.loan_disbursed_date && loanDetails?.loan_status == 'Disbursed' ? (loanDetails?.loan_disbursed_date | date: "mediumDate") :'Not Found'}}</label>
             </div> 
-            <div class="col-md-3 d-flex flex-wrap">
-                <h5 class="me-1">Due Date - </h5>
-                <p>{{loanDetails?.loan_due_date  && loanDetails?.loan_status == 'Disbursed' ? (loanDetails?.loan_due_date | date: "mediumDate"): 'Not Found'}}</p>                        
+            <div class="col-md-3 mb-2 d-flex flex-wrap align-items-center">
+                <h5 class="mr-2 mb-0">Due Date: </h5>
+                <label>{{loanDetails?.loan_due_date  && loanDetails?.loan_status == 'Disbursed' ? (loanDetails?.loan_due_date | date: "mediumDate"): 'Not Found'}}</label>                        
             </div>
-            <div class="col-md-3 d-flex flex-wrap">
-                <h5 class="me-1">Collateral Status - </h5>
-                <p>{{loanDetails?.collateral_status? loanDetails?.collateral_status: 'Not Found'}}</p>
+            <div class="col-md-3 mb-2 d-flex flex-wrap align-items-center">
+                <h5 class="mr-2 mb-0">Collateral Status: </h5>
+                <label>{{loanDetails?.collateral_status? loanDetails?.collateral_status: 'Not Found'}}</label>
             </div>
-            <div class="col-md-3 d-flex flex-wrap">
-                <h5 class="me-1">Last Repayment Date - </h5>
-                <p>{{loanDetails?.loan_repayment_date  && loanDetails?.loan_status == 'Disbursed' ? (loanDetails?.loan_repayment_date | date: "mediumDate"):'Not Found'}}</p>
+            <div class="col-md-3 mb-2 d-flex flex-wrap align-items-center">
+                <h5 class="mr-2 mb-0">Last Repayment Date: </h5>
+                <label>{{loanDetails?.loan_repayment_date  && loanDetails?.loan_status == 'Disbursed' ? (loanDetails?.loan_repayment_date | date: "mediumDate"):'Not Found'}}</label>
             </div>
-            <div class="col-md-3 d-flex flex-wrap">
-                <h5 class="me-1">Purpose - </h5>
-                <p>{{loanDetails?.loan_purpose? loanDetails?.loan_purpose:'Not Found'}}</p>
+            <div class="col-md-3 mb-2 d-flex flex-wrap align-items-center">
+                <h5 class="mr-2 mb-0">Purpose: </h5>
+                <label>{{loanDetails?.loan_purpose? loanDetails?.loan_purpose:'Not Found'}}</label>
             </div>
         </div>
     </nz-card>
@@ -130,10 +158,12 @@
                                                 <!-- <b class="text-center title text-dark font-size-16 p-3">{{customerChartData?.total_employees
                                                     ? loanDetails?.total_employees : '₹ 5,26,000'}}
                                                 </b> -->
-                                                <canvas ngChartjs [data]="loanChartData"
-                                                    [labels]="loanChartLabels" [chartType]="loanChartType"
-                                                    [colors]="loanChartColors"
-                                                    [options]="loanChartOptions" [legend]="false">
+                                                <b *ngIf="!isChartData">No Data To Show</b>
+                                               
+                                                <canvas ngChartjs [data]="isChartData ? loanChartData : dummyData"
+                                                    [labels]="isChartData ? loanChartLabels : dummyData" [chartType]="loanChartType"
+                                                    [colors]="isChartData ? loanChartColors : dummyData"
+                                                    [options]="isChartData ? loanChartOptions : loanChartOptions" [legend]="false">
                                                 </canvas>
                                             </div>
                                         </div>
@@ -255,29 +285,7 @@
         </nz-tab>
     </nz-tabset>
     <ng-template #extraTemplate>
-        <div class="d-flex py-2 justify-content-end align-items-center flex-column flex-lg-row">
-            <label class="d-flex justify-content-end font-size-14 align-self-center text-muted mr-0 mr-lg-3 mb-3 mb-md-0  flex-column flex-lg-row"> Status:
-                <span class="text-dark mx-0 mx-lg-3">{{loanDetails?.loan_status? loanDetails?.loan_status:'Not Found'}}</span>
-                <span nz-icon *ngIf="loanDetails?.loan_status == 'Approved'" nzType="check-circle" class="align-self-center text-success" nzTheme="outline"></span>
-                <span nz-icon *ngIf="loanDetails?.loan_status == 'Rejected'"  nzType="close-circle" class="align-self-center text-danger" nzTheme="outline"></span>
-                <span nz-icon *ngIf="loanDetails?.loan_status == 'Pending'" nzType="exclamation-circle"  class="align-self-center text-warning" nzTheme="outline"></span>
-            </label>
-             <button [nzTrigger]="'click'" class="text-muted" [nzClickHide]="false" nz-button nz-dropdown
-                    [nzDropdownMenu]="editMenu">
-                    Select Actions
-                    <span nz-icon nzType="down"></span>
-            </button>
-        </div>
-        <nz-dropdown-menu #editMenu="nzDropdownMenu">
-            <ul nz-menu>
-                <li nz-menu-item routerLink="/lms/loans/edit-loan"
-                [queryParams]="{id: loanId}">Edit</li>
-                <li nz-menu-item>Upload Agreement</li>
-                <li nz-menu-item (click)="isModalVisible= true"
-                >View Agreement</li>
-                <li nz-menu-item *ngIf="!(loanDetails?.loan_status == 'Disbursed' || loanDetails?.loan_status == 'Closed' || loanDetails?.loan_status == 'Approved' || loanDetails?.loan_status == 'Rejected')" (click)="isModalOpen=true">Change Status</li>
-            </ul>
-        </nz-dropdown-menu>
+      
 
     </ng-template> 
 </nz-card>

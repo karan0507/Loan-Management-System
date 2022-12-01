@@ -43,12 +43,11 @@ export class ViewLoanComponent implements OnInit {
     backgroundColor: [this.gray],
     pointBackgroundColor: [this.gray]
   }];
-
   loanChartLabels: string[] = ['Total Outstanding', 'Repayments'];
   loanChartData: any = [0, 0];
   loanChartColors: Array<any> = [{
-    backgroundColor: [ this.mediumGreen,this.brick],
-    pointBackgroundColor:  [this.mediumGreen,this.brick]
+    backgroundColor: [this.mediumGreen, this.brick],
+    pointBackgroundColor: [this.mediumGreen, this.brick]
   }];
   loanChartOptions: any = {
     cutoutPercentage: 75,
@@ -133,6 +132,7 @@ export class ViewLoanComponent implements OnInit {
   }
 
   // get loan data
+  isChartData: boolean = false;
   loanDetails: any;
   getLoanMetrics() {
     this.http.getLMSLoanMetrics(this.loanId).subscribe(res => {
@@ -142,6 +142,11 @@ export class ViewLoanComponent implements OnInit {
         this.loanDetails = res?.data?.metrics_data;
         this.loanChartData[0] = this.loanDetails?.outstanding_amount;
         this.loanChartData[1] = this.loanDetails?.repayment_amount;
+        if (this.loanChartData.every(item => item == 0)) {
+          this.isChartData = false
+        } else {
+          this.isChartData = true
+        }
 
       } else {
         this.message.error(res?.message);

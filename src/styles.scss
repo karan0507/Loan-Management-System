@@ -162,32 +162,67 @@
     z-index: 9;
 }
 
-.slick-list{
-    height: 800px !important;
-}
-
-.slick-dots {
-   
-    li {
-        background-color: rgba(161, 1, 21, 0.2);
-        border-radius: 50%;
-        width: 0.5rem !important;
-        height: 0.5rem !important;
-        button {
-            background-color: #B9B9B9;
+.container-fluid{
+    .slick-list{
+        height: 800px !important;
+    }
+    
+    .slick-dots {
+       
+        li {
+            background-color: rgba(161, 1, 21, 0.2);
             border-radius: 50%;
             width: 0.5rem !important;
             height: 0.5rem !important;
+            button {
+                background-color: #B9B9B9;
+                border-radius: 50%;
+                width: 0.5rem !important;
+                height: 0.5rem !important;
+            }
         }
-    }
-    .slick-active {
-        background-color: #267874  !important;
-        border-radius: 35% !important;
-        width: 1.5rem !important;
-        button {
+        .slick-active {
             background-color: #267874  !important;
             border-radius: 35% !important;
             width: 1.5rem !important;
+            button {
+                background-color: #267874  !important;
+                border-radius: 35% !important;
+                width: 1.5rem !important;
+            }
+        }
+    }
+    
+}
+
+.carousel{
+    .slick-list{
+        height: 80vh !important;
+    }
+    
+    .slick-dots {
+       
+        li {
+            background-color: rgba(161, 1, 21, 0.2);
+            border-radius: 50%;
+            width: 0.5rem !important;
+            height: 0.5rem !important;
+            button {
+                background-color: #B9B9B9;
+                border-radius: 50%;
+                width: 0.5rem !important;
+                height: 0.5rem !important;
+            }
+        }
+        .slick-active {
+            background-color: #267874  !important;
+            border-radius: 35% !important;
+            width: 1.5rem !important;
+            button {
+                background-color: #267874  !important;
+                border-radius: 35% !important;
+                width: 1.5rem !important;
+            }
         }
     }
 }
