@@ -117,6 +117,8 @@ export class LoansComponent implements OnInit {
   dateFilterValues: any;
 
   resetFilters() {
+    this.page = 1;
+    this.globalPageSize = 30
     this.searchValue = null;
     this.dateFilterValues = null;
     this.status = null;

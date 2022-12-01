@@ -521,6 +521,10 @@ public getDistributorLenderList(data){
   public getCollateralDropRequestList(data) {
     return this.http.get(this.url + `internal-admin/admin-get-loan-collateral-return-request-list/`,{params:data})
   }
+
+  public exportCollateralList(data) {
+    return this.http.get(this.url + ``, {params: data,responseType: 'blob'})
+  }
   
   // public getRepaymentsList(data){
   //   return this.http.get(this.url+'repayments/list',data)
