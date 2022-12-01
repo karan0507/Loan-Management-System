@@ -63,6 +63,15 @@ globalPageSize: any ;
   getEsrowStatement(tableFilter?){
     this.api_loader['listLoader'] = true;
     let data={};
+    if (this.dateFilterValues?.length > 0) {
+      this.page = 1;
+      data['from_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
+      data['to_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
+    }
+    if (this.searchValue) {
+      this.page = 1;
+      data['keyword'] = this.searchValue
+    }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
@@ -73,15 +82,7 @@ globalPageSize: any ;
       data['page'] = this.page
       data['limit'] = this.globalPageSize
     }
-    if (this.dateFilterValues?.length > 0) {
-      data['from_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
-      data['to_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
-    }
-    if (this.searchValue) {
-      this.page = 1;
-      data['page'] = this.page
-      data['keyword'] = this.searchValue
-    }
+    this.tableData = []
    this.http.getEscrowStatementList(data).subscribe((res:any)=>{
     if(res?.success){
       this.tableData = res?.data
@@ -98,6 +99,8 @@ globalPageSize: any ;
   }
 
   resetFilters() {
+    this.page = 1;
+    this.globalPageSize = 30;
     this.searchValue = null;
     this.dateFilterValues = null;
     this.status = null;

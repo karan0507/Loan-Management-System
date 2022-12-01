@@ -63,6 +63,23 @@ export class LendersComponent implements OnInit {
   getLendersList(tableFilter?) {
     this.api_call_loader['listLoader'] = true;
     let data = {}
+
+    if (this.searchValue) {
+      this.page = 1
+       data['keyword'] = this.searchValue;
+     }
+ 
+     if (this.dateFilterValues && (this.dateFilterValues[0])) {
+       this.page = 1
+       data['from_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD");
+       data['to_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD");
+     }
+ 
+     if (this.status) {
+       this.page = 1
+       data['status_id'] = this.status;
+     }
+ 
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
@@ -73,23 +90,7 @@ export class LendersComponent implements OnInit {
       data['page'] = this.page
       data['limit'] = this.globalPageSize
     }
-    if (this.searchValue) {
-      data['page'] = 1
-      data['keyword'] = this.searchValue;
-    }
-
-    if (this.dateFilterValues && (this.dateFilterValues[0])) {
-      let start_date = moment(this.dateFilterValues[0]).format("YYYY-MM-DD");
-      let end_date = moment(this.dateFilterValues[1]).format("YYYY-MM-DD");
-      data['from_date'] = start_date;
-      data['to_date'] = end_date;
-    }
-
-    if (this.status) {
-      data['page'] = 1
-      data['status_id'] = this.status;
-    }
-
+    this.lendersList  = []
     this.http.getChildLendersList(data).subscribe((res: any) => {
       if (res?.success) {
         this.lendersList = res?.data?.results
@@ -104,6 +105,8 @@ export class LendersComponent implements OnInit {
 
   // reset all filters
   resetFilters() {
+    this.page =1;
+    this.globalPageSize = 30
     this.searchValue = null;
     this.dateFilterValues = null;
     this.status = null;

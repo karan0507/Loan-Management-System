@@ -81,14 +81,7 @@ export class CollateralsTableComponent implements OnInit {
     if (this.loanId) {
       data['loan_request_id'] = this.loanId;
     }
-    // if(this.distributorFilter){
-    //   data['distributor_id']=this.distributorFilter;
-    // }
-    // if(this.vaultsFilter){
-    //   data['vault']=this.vaultsFilter;
-    // }
-
-    this.api_call_loader['listLoader'] = true;
+    this.collatralsList = []
     this.http.viewLMSLoanCollaterals(data).subscribe((res: any) => {
       if (res?.success) {
         this.collatralsList = res?.data.results;
@@ -139,18 +132,33 @@ export class CollateralsTableComponent implements OnInit {
   isVisibleImages = false;
   imageArray = [];
   expandedImage: string;
-  insideModal: any;
+  insideModal: boolean = false;
   isInvoiceModal:boolean;
+  title : any;
   openImageModal(isInvoice,collateralImages): void {
-    this.isInvoiceModal= isInvoice;
-    this.insideModal = !isInvoice;
+    this.imageArray = []
+    if(isInvoice){
+      if(collateralImages?.length > 0){this.imageArray= collateralImages;}else{
+        this.message.error('Collateral Image not found')
+      }
+      this.isInvoiceModal= isInvoice;
+    }else{
+      if(collateralImages?.length > 0){
+        collateralImages.forEach(element => {
+          this.imageArray.push(element.collateral_photo_image)
+        });
+      }else{
+        this.message.error('Collateral Image not found')
+      }
+      this.insideModal = true
+      this.title = "Images"
+    }
     this.isVisibleImages = true;
-    this.imageArray= collateralImages;
     this.expandedImage = this.imageArray[0]?.collateral_photo_image;
   }
 
   closeModal() {
-    this.insideModal = null;
+    this.insideModal = false;
     this.isVisibleImages = false;
     this.imageArray = [];
     this.expandedImage = null;

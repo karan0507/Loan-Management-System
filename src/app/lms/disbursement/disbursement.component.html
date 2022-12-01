@@ -60,8 +60,8 @@
         </div>
 
         <div class="totalCount">
-            <nz-table #basicTable [nzFrontPagination]="false" [nzData]="disbursmentList" [nzShowSizeChanger]="true"
-                [nzPageIndex]="page" [nzPageSize]="globalPageSize" [nzTotal]="1" [nzScroll]="{ x: '2500px', y: '50vh' }"
+            <nz-table #basicTable [nzFrontPagination]="false" [nzData]="disbursmentList"  [nzTotal]="total_count" [nzShowSizeChanger]="true"
+                [nzPageIndex]="page" [nzPageSize]="globalPageSize" [nzScroll]="{ x: '2500px', y: '50vh' }"
                 [nzShowTotal]="botTotalCount" [nzLoading]="api_loader['listLoader']"
                 (nzQueryParams)="disbursmentList[0] ? getDisbursment($event) : ''">
                 <thead>

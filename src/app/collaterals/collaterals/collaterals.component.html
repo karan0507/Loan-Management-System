@@ -168,5 +168,6 @@
     <!-- <app-invoice (closeModal)="closeModalInvoice($event)" [isVisibleInvoice]="isVisibleInvoice" [invoiceArray]="invoiceArray"></app-invoice> -->
 
 </section>
-
-<app-collatrals-images-invoice (closeModal)="closeModalData($event)" [isVisibleImages]="isVisibleImages" [insideModal]="insideModal" [title]="title" [imageArray]="imageArray" [blockImage]="blockImage"></app-collatrals-images-invoice>
+<section *ngIf="isVisibleImages">
+    <app-collatrals-images-invoice (closeModal)="closeModalData($event)" [isVisibleImages]="isVisibleImages" [insideModal]="insideModal" [title]="title" [imageArray]="imageArray" [blockImage]="blockImage"></app-collatrals-images-invoice>
+</section>

@@ -67,7 +67,18 @@ export class TransactionTableComponent implements OnInit {
     var data = {}
     var form = new FormData()
     if(this.loanId){
+      data['page'] = 1
       data['loan_request_id'] = this.loanId;
+    }
+    if (this.searchValue) {
+      data['page'] = 1
+      data['keyword'] = this.searchValue
+    }
+    if (this.dateFilterValues && (this.dateFilterValues[0])) {
+      data['page'] = 1
+      data['start_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD");
+      data['end_date']  = moment(this.dateFilterValues[1]).format("YYYY-MM-DD");
+     
     }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
@@ -80,18 +91,6 @@ export class TransactionTableComponent implements OnInit {
       data['limit']= this.globalPageSize
     }
   
-    if (this.searchValue) {
-      data['page'] = 1
-      data['keyword'] = this.searchValue
-    }
-    if (this.dateFilterValues && (this.dateFilterValues[0])) {
-      let start_date = moment(this.dateFilterValues[0]).format("YYYY-MM-DD");
-      let end_date = moment(this.dateFilterValues[1]).format("YYYY-MM-DD");
-      data['start_date'] = start_date;
-      data['end_date'] = end_date;
-    }
-
-
     this.http.viewLMSLoanTransaction(data).subscribe((res: any) => {
       if (res?.success) {
         this.tableData = res?.data?.results
@@ -110,6 +109,8 @@ export class TransactionTableComponent implements OnInit {
 
 
   resetFilters() {
+    this.page = 1;
+    this.globalPageSize = 30
     this.searchValue = null;
     this.dateFilterValues = null;
     this.status = null;

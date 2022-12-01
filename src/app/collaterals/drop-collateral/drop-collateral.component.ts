@@ -75,6 +75,23 @@ export class DropCollateralComponent implements OnInit {
       if(this.globalBranchData){
         data['branch']=this.globalBranchData;
       }
+      if (this.searchValue) {
+        this.page =1 ;
+        data['search_param'] = this.searchValue
+      }
+      if (this.dateFilterValues) {
+         this.page =1 ;
+        data['from_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
+        data['to_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
+      }
+      if(this.distributorFilter){
+         this.page =1 ;
+        data['distributor_firm']=this.distributorFilter;
+      }
+      if(this.currCustomer){
+         this.page =1 ;
+        data['customer_id']=this.currCustomer;
+      }
       if (tableFilter) {
         this.page = tableFilter?.pageIndex;
         this.globalPageSize = tableFilter?.pageSize;
@@ -84,22 +101,8 @@ export class DropCollateralComponent implements OnInit {
         data['page'] = this.page
         data['limit'] = this.globalPageSize
       }
-      if (this.searchValue) {
-        data['page'] = 1
-        data['search_param'] = this.searchValue
-      }
-      if (this.dateFilterValues) {
-        data['from_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
-        data['to_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
-      }
-      if(this.distributorFilter){
-        data['distributor_firm']=this.distributorFilter;
-      }
-      if(this.currCustomer){
-        data['customer_id']=this.currCustomer;
-      }
+      this.collatralsList = []
       // data['delivery_type'] = "DROP"
-      this.api_call_loader['listLoader'] = true;
       this.http.getCollateralDropRequestList(data).subscribe((res: any) => {
         if (res?.success) {
           this.collatralsList = res?.data;
@@ -116,12 +119,11 @@ export class DropCollateralComponent implements OnInit {
       this.searchValue = null;
       this.dateFilterValues = null;
       this.status = null
-      this.page = 1;
+      this.page =1 ;
+      this.globalPageSize = 30
       this.searchValue = null;
       this.vaultsFilter=null;
       this.distributorFilter=null;
-      this.page = 1;
-      this.globalPageSize=30
       this.getCollatralsList();
     }
     

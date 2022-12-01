@@ -11,27 +11,27 @@ import { HttpService } from 'src/app/shared/services/http.service';
   styleUrls: ['./loans.component.css']
 })
 export class LoansComponent implements OnInit {
-  disabledDate = (current: Date): boolean => 
-  // Can not select days before today and today 
-  differenceInCalendarDays(current, new Date()) > 0;
-customRanges = {
-  Today: [new Date(), new Date()],
-  'Last 7 days': [new Date().setDate(new Date().getDate() - 7), new Date()],
-  'This Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1), new Date()],
-  'Last Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 1), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
-  'Last 3 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 3), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
-  'Last 6 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 6), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
-  'This Year': [new Date(new Date().getFullYear(), 0, 1), new Date()],
-  // 'Last Year': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 12), new Date(new Date().getFullYear(), new Date().getMonth(), 1)],
-  'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
-  // d.setMonth(d.getMonth() - 3);
-};
+  disabledDate = (current: Date): boolean =>
+    // Can not select days before today and today 
+    differenceInCalendarDays(current, new Date()) > 0;
+  customRanges = {
+    Today: [new Date(), new Date()],
+    'Last 7 days': [new Date().setDate(new Date().getDate() - 7), new Date()],
+    'This Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1), new Date()],
+    'Last Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 1), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'Last 3 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 3), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'Last 6 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 6), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'This Year': [new Date(new Date().getFullYear(), 0, 1), new Date()],
+    // 'Last Year': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 12), new Date(new Date().getFullYear(), new Date().getMonth(), 1)],
+    'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
+    // d.setMonth(d.getMonth() - 3);
+  };
 
 
   constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
   loansList: any = []
   status: any
-  isSchemeModalOpen:boolean=false;
+  isSchemeModalOpen: boolean = false;
   api_call_loader = {
     'listLoader': false,
     'button': false
@@ -41,8 +41,8 @@ customRanges = {
   globalPageSize: any = 30;
   total_count: any
   searchValue: any
-  distributorFilter:any;
-  customerFilter:any;
+  distributorFilter: any;
+  customerFilter: any;
   globalBranchData: any;
   ngOnInit(): void {
     this.page = 1;
@@ -55,7 +55,7 @@ customRanges = {
         this.globalBranchData = res;
         this.getLoansList();
       }
-      else if(res == 0 || res == ''){
+      else if (res == 0 || res == '') {
         this.globalBranchData = null
         this.getLoansList();
       }
@@ -66,8 +66,31 @@ customRanges = {
     this.api_call_loader['listLoader'] = true
     let data = {}
     if (this.globalBranchData) {
+      this.page = 1
       data['filter_by_branch'] = this.globalBranchData;
     }
+    if (this.searchValue) {
+      this.page = 1
+      data['keyword'] = this.searchValue
+    }
+    if (this.dateFilterValues && (this.dateFilterValues[0])) {
+      this.page = 1
+      data['start_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
+      data['end_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
+    }
+    if (this.status) {
+      this.page = 1
+      data['status_id'] = this.status;
+    }
+    if (this.distributorFilter) {
+      this.page = 1
+      data['distributor_firm'] = this.distributorFilter;
+    }
+    if (this.customerFilter) {
+      this.page = 1
+      data['customer'] = this.customerFilter;
+    }
+
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
@@ -76,26 +99,6 @@ customRanges = {
     } else {
       data['page'] = this.page
       data['limit'] = this.globalPageSize
-    }
-    if (this.searchValue) {
-      data['page'] = 1
-      data['keyword'] = this.searchValue
-    }
-    if (this.dateFilterValues && (this.dateFilterValues[0])) {
-      let start_date =  moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
-      let end_date = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
-      data['start_date'] = start_date;
-      data['end_date'] = end_date;
-    }
-    if (this.status) {
-      data['page'] = 1;
-      data['status_id'] = this.status;
-    }
-    if(this.distributorFilter){
-      data['distributor_firm'] = this.distributorFilter;
-    }
-    if(this.customerFilter){
-      data['customer'] = this.customerFilter;
     }
 
     this.http.getLMSLoansList(data).subscribe((res: any) => {
@@ -110,8 +113,8 @@ customRanges = {
     })
   }
 
-   //date filter
-   dateFilterValues: any; 
+  //date filter
+  dateFilterValues: any;
 
   resetFilters() {
     this.searchValue = null;
@@ -123,16 +126,16 @@ customRanges = {
   }
 
   //get distributors
-  isLoading:boolean=false;
-  distributors:any[];
-  getDistributors(){
-    this.isLoading=true;
-    this.http.getDistributorsList().subscribe((res:any)=>{
+  isLoading: boolean = false;
+  distributors: any[];
+  getDistributors() {
+    this.isLoading = true;
+    this.http.getDistributorsList().subscribe((res: any) => {
       if (res?.success) {
-        this.isLoading=false;
+        this.isLoading = false;
         this.distributors = res?.data?.results;
       } else {
-        this.isLoading=false;
+        this.isLoading = false;
         this.message.error(res?.message);
       }
     })
@@ -165,5 +168,5 @@ customRanges = {
     })
 
   }
- 
+
 }

@@ -39,8 +39,8 @@ export class DisbursementComponent implements OnInit {
   api_loader = {
     'listLoader': false
   }
-  @ViewChild('showMessages') input; 
-  messages:any = []
+  @ViewChild('showMessages') input;
+  messages: any = []
   total_count: any;
   status: string = '0';
   page: any;
@@ -49,17 +49,17 @@ export class DisbursementComponent implements OnInit {
   globalBranchData: any;
   distributorFilter: any;
   customerFilter: any;
-  constructor(private acRoute:ActivatedRoute,private formBuilder: FormBuilder, private http: HttpService, private message: NzMessageService,
-    public modal:NzModalService, public global: GlobalServicesService,private router : Router, private element:ElementRef) { }
+  constructor(private acRoute: ActivatedRoute, private formBuilder: FormBuilder, private http: HttpService, private message: NzMessageService,
+    public modal: NzModalService, public global: GlobalServicesService, private router: Router, private element: ElementRef) { }
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
-    this.acRoute.queryParams.subscribe((params:any)=>{
-       if(params['tabSection']){
-          this.status=params['tabSection'];
-       }else{
-          this.status='0';
-       }
+    this.acRoute.queryParams.subscribe((params: any) => {
+      if (params['tabSection']) {
+        this.status = params['tabSection'];
+      } else {
+        this.status = '0';
+      }
     })
     this.global.globalBranchData.subscribe((res: any) => {
       if (res) {
@@ -81,6 +81,30 @@ export class DisbursementComponent implements OnInit {
     if (this.globalBranchData) {
       data.append('branch', this.globalBranchData);
     }
+    if (this.dateFilterValues?.length > 0) {
+      this.page = 1;
+      data.append('start_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
+      data.append('end_date', moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
+    }
+    if (this.searchValue) {
+      this.page = 1;
+      data.append('keyword', this.searchValue)
+    }
+
+
+    if (this.status != '0') {
+      this.page = 1;
+      data.append('disbursement_status', this.status)
+    }
+    if (this.distributorFilter) {
+      this.page = 1;
+      data.append('distributor_firm', this.distributorFilter);
+    }
+    if (this.customerFilter) {
+      this.page = 1;
+      data.append('customer_user', this.customerFilter);
+    }
+
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
@@ -92,34 +116,13 @@ export class DisbursementComponent implements OnInit {
       data.append('page', this.page)
       data.append('limit', this.globalPageSize)
     }
-    if (this.dateFilterValues?.length > 0) {
-      data.append('start_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
-      data.append('end_date', moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
-    }
-    if (this.searchValue) {
-      this.page = 1;
-      data.append('page', this.page)
-      data.append('keyword', this.searchValue)
-    }
-
-
-    if (this.status != '0') {
-      this.page = 1;
-      data.append('page', this.page)
-      data.append('disbursement_status', this.status)
-    }
-    if (this.distributorFilter) {
-      data.append('distributor_firm', this.distributorFilter);
-    }
-    if (this.customerFilter) {
-      data.append('customer_user', this.customerFilter);
-    }
 
     this.http.getDisbursementList(data).subscribe((res: any) => {
       if (res?.success) {
-        this.api_loader['listLoader'] = false;
-        this.total_count = res?.total_count;
         this.disbursmentList = res?.data;
+        this.total_count = res?.total_count;
+        this.api_loader['listLoader'] = false;
+
       } else {
         this.api_loader['listLoader'] = false;
       }
@@ -128,11 +131,13 @@ export class DisbursementComponent implements OnInit {
       return;
     })
   }
- 
 
-  
+
+
 
   resetFilters() {
+    this.page =1;
+    this.globalPageSize = 30
     this.searchValue = null;
     this.dateFilterValues = null;
     this.customerFilter = null;
@@ -161,6 +166,7 @@ export class DisbursementComponent implements OnInit {
     this.isRejectModal ? this.loanApporvalForm.get('amount').clearValidators() : '';
   }
 
+  isModalVisible: boolean = false;
   onSubmit(forced) {
     this.api_loader['button'] = true;
     let formData = new FormData();
@@ -178,25 +184,26 @@ export class DisbursementComponent implements OnInit {
       } else {
         this.messages = res?.message;
         this.api_loader['button'] = false;
-        if(!(res?.data?.can_bypass)){
+        if (!(res?.data?.can_bypass)) {
           return
         }
         this.modal.confirm({
           nzTitle: 'Are you sure ',  /*+ this.party_name + '?'*/
-          nzContent: this.messages.map(item=>item + ' ').toString(),
+          nzContent: '<label style="color: red;">' + this.messages.map(item => item + ' ').join('') + '</label>'
+          ,
           // message.map(item => {return item.value}),
           nzOkText: 'Proceed',
           nzOkType: 'primary',
           nzOkDanger: true,
           nzOnOk: () => this.onSubmit('NO'),
           nzCancelText: 'No',
-          nzOnCancel: () =>this.messages = [] && console.log('Cancel')
-      });
+          nzOnCancel: () => this.messages = [] && console.log('Cancel')
+        });
       }
-    }, err => this.api_loader['button'] = false);  
+    }, err => this.api_loader['button'] = false);
   }
-  onTabChange(tabNo){
-    this.status=tabNo;
+  onTabChange(tabNo) {
+    this.status = tabNo;
     this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.status } });
     this.getDisbursment();
   }

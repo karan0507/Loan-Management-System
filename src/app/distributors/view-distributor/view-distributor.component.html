@@ -5,7 +5,7 @@
 
         <div class="d-flex align-items-center">
             <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
-            (click)="multipleApiCall()" class="ml-2">
+            (click)="multipleApiCall()" class="mr-2">
             <i nz-icon nzType="undo"></i>
         </button>
             <button
@@ -507,7 +507,6 @@
                                     <th nzWidth="10rem">Collateral Value</th>
                                     <th nzWidth="10rem">Disbursed Date</th>
                                     <th nzWidth="10rem">Created At</th>
-                                    <th nzWidth="10rem">Loan Status</th>
                                     <!-- <th>Status</th> -->
                                     <!-- <th>Action</th> -->
                                 </tr>
@@ -566,7 +565,6 @@
                                         :'medium') : '-' }}</td>
                                     <td nzWidth="10rem">{{ data.created_at ? (data?.created_at | date :'short')
                                         : '-' }}</td>
-                                    <td nzWidth="10rem">{{data?.loan_status ? data?.loan_status : '-'}}</td>
                                 </tr>
                             </tbody>
                         </nz-table>
@@ -1265,12 +1263,12 @@
 
 
 <section>
-    <nz-modal [(nzVisible)]="isVisibleImages" [nzTitle]="title1"  [nzStyle]="{ top: '20px'}" [nzBodyStyle]="{height:'88vh'}"
+    <nz-modal [(nzVisible)]="isVisibleImages" [nzTitle]="title1"  [nzStyle]="{ top: '20px'}" [nzBodyStyle]="{height:'85vh'}"
         [nzWidth]="insideModal ? 1200 : 600" [nzFooter]="insideModal ? null : modalFooter2" (nzOnCancel)="cancelModal()">
         <ng-container *nzModalContent>
 
             <div *ngIf="imageArray.length>0 && insideModal==true" class="h-100">
-                <section class="d-flex justify-content-center" >
+                <section class="d-flex justify-content-center carousel" >
                     <nz-carousel class="h-100">
                         <div nz-carousel-content *ngFor="let img of imageArray">
                             <img [src]="img?.collateral_photo_image" alt="" class="mx-auto h-90">
@@ -1278,7 +1276,6 @@
                     </nz-carousel>
                    
                 </section>
-                <br>
                 <!-- <nz-divider></nz-divider>
                 <div class="row12">
                     <div class="column12" *ngFor="let item of imageArray">

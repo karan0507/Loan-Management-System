@@ -115,8 +115,21 @@ export class PickupComponent implements OnInit {
     }
     if (this.searchValue) {
       this.page = 1;
-      data['page'] = this.page
       data['search_param'] = this.searchValue
+    }
+    if (this.date?.length > 0) {
+      this.page = 1;
+      data['start_date'] = moment(this.date[0]).format("YYYY-MM-DD")
+      data['end_date'] = moment(this.date[1]).format("YYYY-MM-DD")
+    }
+    data['delivery_type'] = "PICKUP"
+    if (this._currPartner) {
+      this.page = 1;
+      data['delivery_agent'] = this._currPartner
+    }
+    if (this.currDistributor) {
+      this.page = 1;
+      data['distributor_firm'] = this.currDistributor
     }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
@@ -127,17 +140,7 @@ export class PickupComponent implements OnInit {
       data['page'] = this.page
       data['limit'] = this.globalPageSize
     }
-    if (this.date?.length > 0) {
-      data['start_date'] = moment(this.date[0]).format("YYYY-MM-DD")
-      data['end_date'] = moment(this.date[1]).format("YYYY-MM-DD")
-    }
-    data['delivery_type'] = "PICKUP"
-    if (this._currPartner) {
-      data['delivery_agent'] = this._currPartner
-    }
-    if (this.currDistributor) {
-      data['distributor_firm'] = this.currDistributor
-    }
+    this.pickupDataset = []
     this._http.getDeliveryListPickDrop(data).subscribe((res: any) => {
       if (res?.success) {
         this.pickupDataset = res?.data
@@ -153,6 +156,8 @@ export class PickupComponent implements OnInit {
   }
 
   resetFilters() {
+    this.page =1;
+    this.globalPageSize = 30
     this.searchValue = null;
     this._currPartner = null;
     this.currDistributor = null

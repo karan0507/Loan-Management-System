@@ -54,6 +54,23 @@ customRanges = {
   getLendersList(tableFilter?) {
     this.api_call_loader['listLoader'] = true;
     let data = {}
+    if (this.searchValue) {
+      this.page = 1
+      data['keyword'] = this.searchValue;
+    }
+
+    if (this.dateFilterValues && (this.dateFilterValues[0])) {
+      let start_date = moment(this.dateFilterValues[0]).format("YYYY-MM-DD");
+      let end_date = moment(this.dateFilterValues[1]).format("YYYY-MM-DD");
+      this.page = 1
+      data['start_date'] = start_date;
+      data['end_date'] = end_date;
+    }
+
+    if (this.filterByValue) {
+      this.page = 1
+      data['status'] = this.filterByValue;
+    }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
@@ -64,24 +81,8 @@ customRanges = {
       data['page'] = this.page
       data['limit'] = this.globalPageSize
     }
-    if (this.searchValue) {
-      data['page'] = 1
-      data['keyword'] = this.searchValue;
-    }
-
-    if (this.dateFilterValues && (this.dateFilterValues[0])) {
-      let start_date = moment(this.dateFilterValues[0]).format("YYYY-MM-DD");
-      let end_date = moment(this.dateFilterValues[1]).format("YYYY-MM-DD");
-      data['page'] = 1
-      data['start_date'] = start_date;
-      data['end_date'] = end_date;
-    }
-
-    if (this.filterByValue) {
-      data['page'] = 1
-      data['status'] = this.filterByValue;
-    }
-
+   
+    this.lendersList = []
     this.http.getParentLendersList(data).subscribe((res: any) => {
       if (res?.success) {
         this.lendersList = res?.data?.results
@@ -96,6 +97,8 @@ customRanges = {
 
   // reset all filters
   resetFilters() {
+    this.page =1;
+    this.globalPageSize = 30
     this.searchValue = null;
     this.dateFilterValues = null;
     this.filterByValue = null;
