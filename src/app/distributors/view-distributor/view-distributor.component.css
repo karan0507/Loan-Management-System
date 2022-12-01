@@ -90,3 +90,7 @@
     cursor:pointer;
     z-index: inherit;
     }
+
+    .slick-list{
+      height: 600px !important;
+    }

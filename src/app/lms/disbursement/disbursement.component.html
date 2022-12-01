@@ -76,8 +76,8 @@
                         <th>Approved Loan Value</th>
                         <th>Fees</th>
                         <th>Disbursed Amount</th>
-                        <th>Opening Disbursement Amt</th>
-                        <th>Closing Disbursement Amt</th>
+                        <!-- <th>Opening Disbursement Amt</th>
+                        <th>Closing Disbursement Amt</th> -->
                         <th>Disbursed At</th>
                         <th>Added By</th>
                         <th>Status</th>
@@ -102,9 +102,9 @@
                         <td>₹ {{item.approved_loan_value? item.approved_loan_value:0}}</td>
                         <td>₹ {{item.fees_amount? item.fees_amount:0}}</td>
                         <td>₹ {{item.disbursed_amount? (item ? item.disbursed_amount : '-'):0}}</td>
-                        <td>₹ {{item.opening_oustanding_balance? (item ? item.opening_oustanding_balance : '-'):0}}</td>
+                        <!-- <td>₹ {{item.opening_oustanding_balance? (item ? item.opening_oustanding_balance : '-'):0}}</td>
 
-                        <td>₹ {{item.closing_oustanding_balance? (item ? item.closing_oustanding_balance : '-'):0}}</td>
+                        <td>₹ {{item.closing_oustanding_balance? (item ? item.closing_oustanding_balance : '-'):0}}</td> -->
 
                         <td>{{item.disbursed_at? (item.disbursed_at | date: 'medium'):'-'}}</td>
                         <td>{{item.action_by?.first_name? item.action_by?.first_name:'-'}}</td>

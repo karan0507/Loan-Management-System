@@ -247,6 +247,8 @@ export class ViewCustomerComponent implements OnInit {
 
   multipleAPICall() {
     // this.getCustomerDetails()
+    console.log(this.selectedIndex);
+    
     if (this.selectedIndex == 0) {
       // this.getCustomerDetails()
       this.getCollateralsList();

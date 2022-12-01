@@ -37,7 +37,7 @@ export class AddVaultComponent implements OnInit, ComponentCanDeactivate {
       addressLine2: [null, [Validators.required]],
       city: [null, [Validators.required]],
       state: [null, [Validators.required]],
-      pinCode: [null, [Validators.required, Validators.pattern("^[0-9]*$")]],
+      pinCode: [null, [Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
       branchLenderToggle: [1],
       branch_value: [null, [Validators.required]],
       lender_value: [null, [Validators.required]],

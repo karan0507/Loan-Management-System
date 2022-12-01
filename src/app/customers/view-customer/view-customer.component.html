@@ -1,19 +1,25 @@
 <nz-card [nzLoading]="api_call_loader['card1']">
     <!-- {{AdminDetails | json}} -->
-    <div class="d-flex justify-content-between">
+    <div class="d-flex justify-content-between mb-2">
         <i (click)="onBack()" nz-icon nzType="arrow-left" class="pointer mr-3 align-self-center" nzTheme="outline"></i>
         <div class="d-flex align-items-center"
             *ngIf="!(AdminDetails?.customer_details?.status == 'Rejected' ||  AdminDetails?.customer_details?.status == 'Block')">
-
+            <div class="d-flex justify-content-between align-items-center">
+            <button nz-button nzType="primary" class="mr-3" nzSize="small" (click)="multipleAPICall(); getCustomerDetails()"><span nz-icon nzType="reload" class="" nzTheme="outline"></span>Refresh</button>
             <button *ngxPermissionsOnly="'change_customer_status'" nz-button nzType="default"
                 (click)="isModalOpen= true; isUpdateStatus = true">Update Status</button>
+            </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-3 d-flex align-items-center">
             <h5 class="mb-0 align-self-center">Customer Name:<label
-                    class="ml-3 text-muted">{{AdminDetails?.customer_details?.first_name ?
-                    AdminDetails?.customer_details?.first_name :'-'}}</label></h5>
+                    class="ml-3 text-muted">{{(AdminDetails?.customer_details?.first_name ?
+                    AdminDetails?.customer_details?.first_name :'-') +  (AdminDetails?.customer_details?.middle_name ?
+                    AdminDetails?.customer_details?.middle_name :'-') + (AdminDetails?.customer_details?.last_name ?
+                    AdminDetails?.customer_details?.last_name :'-')
+                
+                }}</label></h5>
         </div>
         <div class="col-md-3 d-flex align-items-center">
             <h5 class="mb-0 align-self-center">Mobile no:</h5><label

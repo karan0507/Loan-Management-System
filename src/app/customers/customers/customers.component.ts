@@ -97,12 +97,21 @@ export class CustomersComponent implements OnInit {
       data['branch'] = this.globalBranchData
     }
     if (this.currDistributor) {
+      this.page = 1;
       data['distributor_firm'] = this.currDistributor
     }
     if (this.searchValue) {
       this.page = 1;
-      data['page'] = this.page
       data['keyword'] = this.searchValue
+    }
+    if (this.globalDateRangeFilterData?.length > 0) {
+      this.page = 1;
+      data['from_date'] = moment(this.globalDateRangeFilterData[0]).format("YYYY-MM-DD")
+      data['to_date'] = moment(this.globalDateRangeFilterData[1]).format("YYYY-MM-DD")
+    }
+    if (this.currStatus) {
+      this.page = 1;
+      data['status_id'] = this.currStatus
     }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
@@ -113,13 +122,7 @@ export class CustomersComponent implements OnInit {
       data['page'] = this.page
       data['limit'] = this.globalPageSize
     }
-    if (this.globalDateRangeFilterData?.length > 0) {
-      data['from_date'] = moment(this.globalDateRangeFilterData[0]).format("YYYY-MM-DD")
-      data['to_date'] = moment(this.globalDateRangeFilterData[1]).format("YYYY-MM-DD")
-    }
-    if (this.currStatus) {
-      data['status_id'] = this.currStatus
-    }
+    this.customersDataset = []
     this.http.getCustomersList(data).subscribe((res: any) => {
       if (res?.success) {
         this.customersDataset = res?.data?.results
@@ -133,6 +136,7 @@ export class CustomersComponent implements OnInit {
   }
 
   resetFilters() {
+    this.page = 1
     this.searchValue = null;
     this.globalDateRangeFilterData = null;
     this.currDistributor = null;

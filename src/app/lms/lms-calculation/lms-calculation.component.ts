@@ -55,6 +55,35 @@ constructor(private http: HttpService, private message: NzMessageService, public
   lmsCalculationList(tableFilter?){
     this.api_loader['listLoader'] = true;
     let data=new FormData();
+
+    if (this.dateFilterValues?.length > 0) {
+      data.append('from_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
+      data.append('to_date', moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
+      this.page = 1;
+      // data.append('page', this.page)
+    }
+    if (this.searchValue) {
+      this.page = 1;
+      // data.append('page', this.page)
+      data.append('keyword', this.searchValue)
+    }
+    
+    if(this.currCustomer){
+      this.page = 1;
+      // data.append('page', this.page)
+      data.append('customer_user',this.currCustomer)
+    }
+    if(this.currDistributor){
+      this.page = 1;
+      // data.append('page', this.page)
+      data.append('distributor_firm',this.currDistributor)
+    }
+    if(this.currLoan){
+      this.page = 1;
+      // data.append('page', this.page)
+      data.append('loan',this.currLoan)
+    }
+
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
@@ -65,25 +94,6 @@ constructor(private http: HttpService, private message: NzMessageService, public
     else {
       data.append('page', this.page)
       data.append('limit', this.globalPageSize)
-    }
-    if (this.dateFilterValues?.length > 0) {
-      data.append('from_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
-      data.append('to_date', moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
-    }
-    if (this.searchValue) {
-      this.page = 1;
-      data.append('page', this.page)
-      data.append('keyword', this.searchValue)
-    }
-    
-    if(this.currCustomer){
-      data.append('customer_user',this.currCustomer)
-    }
-    if(this.currDistributor){
-      data.append('distributor_firm',this.currDistributor)
-    }
-    if(this.currLoan){
-      data.append('loan',this.currLoan)
     }
     this.http.getlmsCalculationList(data).subscribe((res :any)=>{
       if(res?.success){
