@@ -45,11 +45,12 @@
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
-                        <th nzWidth="10rem" class="text-left">User Details</th>
+                        <th>Date & Time</th>
+                        <!-- <th nzWidth="10rem" class="text-left">User Details</th> -->
                         <th>Transaction type</th>
                         <th>Details</th>
                         <th>Payment Method</th>
-                        <th>Date & Time</th>
+                        
                         <th>Amount Paid</th>
                         <th>Status</th>
                     </tr>
@@ -59,15 +60,15 @@
                     <tr *ngFor="let data of tableData; index as i">
                         <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-
-                        <td nzWidth="10rem" class="text-left">
+                        <td>{{data?.created_at ? (data?.created_at | date:'medium') : '-'}}</td>
+                        <!-- <td nzWidth="10rem" class="text-left">
                             <a [routerLink]="'/lms/transaction/view-transaction'" [queryParams]="{id : data?.id}">{{data.customer_details?.customer_first_name +' '+ data.customer_details?.customer_last_name}}</a>
                             <p class="small">Contact no: {{data.customer_details?.customer_mobile}}</p>
-                        </td>
+                        </td> -->
                         <td>{{data?.txn_type ? data?.txn_type : '-'}}</td>
                         <td>{{data?.txn_name ? data?.txn_name : '-'}}</td>
                         <td>{{data?.txn_entry_type ? data?.txn_entry_type : '-'}}</td>
-                        <td>{{data?.created_at ? (data?.created_at | date:'medium') : '-'}}</td>
+                        
                         <td><span [ngClass]="data?.txn_type == 'Repayment' ? 'text-success' : ''"> {{data?.txn_type == 'Repayment' ? '+ ' : '' }}₹ {{data?.amount ? data?.amount : '-'}}</span> </td> 
                         <td>{{data?.txn_status ? data?.txn_status : '-'}}</td>
                     </tr>
