@@ -268,20 +268,7 @@
             </section>
 
             <!-- Packages Section -->
-            <section *ngIf="tab?.name == 'Loans' || tab?.name == 'Dashboard'">
-                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="packageDetails">
-                    <ng-template #packageDetails>
-                        <div class="d-flex justify-content-between px-3">
-                            <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
-                            <h6 class="mb-0 text-white align-self-center font-weight-semmibold">
-                                Packages
-                            </h6>
-                        </div>
-                    </ng-template>
-                </nz-page-header>
-                <app-packege-table [loanId]="loanId"></app-packege-table>
-            </section>
-
+        
         </nz-tab>
     </nz-tabset>
     <ng-template #extraTemplate>

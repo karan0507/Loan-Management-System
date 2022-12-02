@@ -186,7 +186,7 @@ export class DisbursementComponent implements OnInit {
         }
         this.modal.confirm({
           nzTitle: 'Are you sure ',  /*+ this.party_name + '?'*/
-          nzContent: '<label style="color: red;">' + this.messages.map(item => item + ' ').join('') + '</label>'
+          nzContent: '<label style="color: red;">' + this.messages.map(item => item + ' <br/>').join('') + '</label>'
           ,
           // message.map(item => {return item.value}),
           nzOkText: 'Proceed',
