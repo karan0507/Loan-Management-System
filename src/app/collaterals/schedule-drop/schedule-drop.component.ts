@@ -116,12 +116,16 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
       this.diburseList = []
       return;
     }
+    if(this.api_call_loader['listLoader']){return}
     this.api_call_loader['listLoader'] = true
     let data = {}
     data['delivery_type'] = "DROP"
     data['branch'] = this.scheduclePickUpForm.get('branch').value
     this.api_call_loader['listLoader'] = true;
-
+    if(this.distributorFilter){
+     this.dropPage = 1;
+      data['distributor_firm'] = this.distributorFilter
+    } 
     if (tableFilter) {
       this.dropPage = tableFilter?.pageIndex;
       this.dropPageLimit = tableFilter?.pageSize;
@@ -131,10 +135,7 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
       data['page'] = this.dropPage
       data['limit'] = this.dropPageLimit
     }
-    if(this.distributorFilter){
-      data['page'] = 1;
-      data['distributor_firm'] = this.distributorFilter
-    } 
+ 
 
     this.http.getDeliveryDisbursedLoanList(data).subscribe((res: any) => {
       if (res?.success) {
