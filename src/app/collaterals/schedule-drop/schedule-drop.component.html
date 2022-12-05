@@ -99,12 +99,12 @@
       </div>
     <div class="accordianLoanApp" *ngIf="diburseList?.length>0">
         <div class="totalCount">
-            <nz-table #rowSelectionTable [nzData]="diburseList" [nzFrontPagination]="false"
+            <nz-table #rowSelectionTable [nzData]="diburseList" [nzTotal]="total_count"  [nzFrontPagination]="false"
             [nzShowSizeChanger]="true" [nzPageIndex]="dropPage" [nzPageSize]="dropPageLimit"
-            (nzQueryParams)="diburseList?.length > 0 ? getDisburseLoanList($event) : null"
-            [nzShowTotal]="botTotalCount" [nzTotal]="total_count" [nzFrontPagination]="false"
-            (nzCurrentPageDataChange)="onCurrentPageDataChange($event)" [nzLoading]="api_call_loader['listLoader']">
+            [nzShowTotal]="botTotalCount" [nzLoading]="api_call_loader['listLoader']">
                 <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
+                <!-- (nzQueryParams)="diburseList[0] ? getDisburseLoanList($event) : null" -->
+
                 <thead>
                     <tr>
                         <th nzWidth="3rem" [nzChecked]=" diburseList[0] ? checked : false"
@@ -113,8 +113,9 @@
                         </th>
                         <th nzWidth="100px">#</th>
                         <th>Jeweller Partner</th>
-                        <th>Location</th>
+                        <!-- <th>Location</th> -->
                         <th>Loan ID</th>
+                        <th>Collateral ID</th>
                         <th>Customer Name</th>
                         <th>#Collaterals</th>
                         <th>No. of Pieces</th>
@@ -129,8 +130,9 @@
                             <td>1</td>
                             <!-- <td>{{data.branchName}}</td> -->
                             <td>{{data?.distributor_firm?.firm_name ? data?.distributor_firm?.firm_name : ''}}</td>
-                            <td>Wadi</td>
-                            <td>{{data?.loan_unique_id}}</td>  
+                            <!-- <td>Wadi</td> -->
+                            <td>{{data?.loan_unique_id ? data?.loan_unique_id : '-'}}</td>  
+                            <td>{{data?.loan_collateral?.collateral_unique_id ? data?.loan_collateral?.collateral_unique_id : '-'}}</td>  
                             <td>{{data?.customer ? (data?.customer?.first_name ? data?.customer?.first_name + ' ' + data?.customer?.last_name : (data?.customer?.last_name ? data?.customer?.last_name :'-')) : '-'}}</td>
                             <td>{{data?.number_of_collaterels ? data?.number_of_collaterels : '-'}}</td>
                             <td>{{data?.number_of_pieces ? data?.number_of_pieces : '-'}}</td>
