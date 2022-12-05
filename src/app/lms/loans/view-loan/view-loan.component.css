@@ -101,7 +101,24 @@
     border-radius: 50px;
 }
 
+.lightBlue{
+    width: 3px;
+    background: #8FBECA;
+    border-radius: 50px;
+    
+}
 
+.mintGreen{
+    width: 3px;
+    background: #9AE9A1;
+    border-radius: 50px;
+}
+
+.warmGray{
+    width: 3px;
+    background: #BCAEA4;
+    border-radius: 50px;
+}
 .title {
     position: absolute;
     display: flex;

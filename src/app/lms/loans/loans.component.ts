@@ -51,7 +51,6 @@ export class LoansComponent implements OnInit {
 
     this.global.globalBranchData.subscribe((res: any) => {
       if (res) {
-        console.log('res', res)
         this.globalBranchData = res;
         this.getLoansList();
       }
