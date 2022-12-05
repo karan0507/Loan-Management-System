@@ -55,6 +55,7 @@
                 <thead>
                     <tr>
                         <th nzWidth="100px">Sr. no</th>
+                        <th>Loan ID</th>
                         <th>Collateral ID</th>
                         <th>Jeweller Partner</th>
                         <th>Customer</th>
@@ -69,6 +70,8 @@
                     <tr *ngFor="let item of collatralsList; index as i">
                         <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                        <td>{{item?.loan_request_id ? item?.loan_request_id
+                            : '-'}}</td>
                         <td>{{item?.loan_collateral?.collateral_unique_id ? item?.loan_collateral?.collateral_unique_id
                             : '-'}}</td>
                         <td>{{item?.distributor_firm ? (item?.distributor_firm?.firm_code ? item?.distributor_firm?.firm_code : ' ') + ' '
