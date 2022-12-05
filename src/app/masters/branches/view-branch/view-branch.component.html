@@ -1,27 +1,31 @@
-
-<nz-card  [nzLoading]="cardLoader">
+<nz-card [nzLoading]="cardLoader">
     <div class="text-right mb-3 d-flex flex-wrap justify-content-end">
         <label class="d-flex justify-content-end font-size-14 align-self-center text-muted mb-3 mr-3 mb-md-0 "> Status:
             <span class="text-dark mx-3">{{details?.status ? details?.status : 'Not Found'}}</span>
-            <span nz-icon *ngIf="details?.status == 'Inactive'"  nzType="close-circle" class="align-self-center text-danger" nzTheme="outline"></span>
-            <span nz-icon *ngIf="details?.status == 'Active'" nzType="check-circle" class="align-self-center text-success" nzTheme="outline"></span>
-            <span nz-icon *ngIf="details?.status == 'Pending'" nzType="exclamation-circle"  class="align-self-center text-warning" nzTheme="outline"></span>
+            <span nz-icon *ngIf="details?.status == 'Inactive'" nzType="close-circle"
+                class="align-self-center text-danger" nzTheme="outline"></span>
+            <span nz-icon *ngIf="details?.status == 'Active'" nzType="check-circle"
+                class="align-self-center text-success" nzTheme="outline"></span>
+            <span nz-icon *ngIf="details?.status == 'Pending'" nzType="exclamation-circle"
+                class="align-self-center text-warning" nzTheme="outline"></span>
         </label>
-        <button  class="text-muted" [nzTrigger]="'click'" [nzClickHide]="false" nz-button nz-dropdown 
-        [nzDropdownMenu]="editMenu">
-        Select Actions
-        <span nz-icon nzType="down"></span>
-    </button>
-    
+        <button class="text-muted" [nzTrigger]="'click'" [nzClickHide]="false" nz-button nz-dropdown
+            [nzDropdownMenu]="editMenu">
+            Select Actions
+            <span nz-icon nzType="down"></span>
+        </button>
+
         <nz-dropdown-menu #editMenu="nzDropdownMenu">
             <ul nz-menu>
-                <li nz-menu-item [routerLink]="['/masters/branches/edit-branch']"
-                [queryParams]="{id: details?.id}"  *ngxPermissionsOnly="'edit_branches'">Edit</li>
-                <li nz-menu-item (click)="isModalOpen=true"  *ngxPermissionsOnly="'change_branch_status'">Change Status</li>
+                <li nz-menu-item [routerLink]="['/masters/branches/edit-branch']" [queryParams]="{id: details?.id}"
+                    *ngxPermissionsOnly="'edit_branches'">Edit</li>
+                <li nz-menu-item (click)="isModalOpen=true" *ngxPermissionsOnly="'change_branch_status'">Change Status
+                </li>
             </ul>
         </nz-dropdown-menu>
     </div>
-    <app-status-change-modal [isModalOpen]="isModalOpen" [stackHolder]="'for_branch'" [isOkLoading]="isOkLoading" (statusChange)="onStatusChange($event)" (closeModal)="isModalOpen= $event"></app-status-change-modal>
+    <app-status-change-modal [isModalOpen]="isModalOpen" [stackHolder]="'for_branch'" [isOkLoading]="isOkLoading"
+        (statusChange)="onStatusChange($event)" (closeModal)="isModalOpen= $event"></app-status-change-modal>
 
     <section>
         <div class="row mb-3">
@@ -41,7 +45,7 @@
                     <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">Branch Name</label>
                         <h6>
-                          {{details?.branch_name}}
+                            {{details?.branch_name}}
                         </h6>
                     </div>
                     <div class="col-md-4 mb-3 d-flex flex-column">
@@ -60,24 +64,7 @@
                         <label class="text-muted">Pincode</label>
                         <h6>{{details?.pincode? details?.pincode:'-'}}</h6>
                     </div>
-
-                </div>
-            </nz-card>
-
-            <!-- Contact Details -->
-            <nz-page-header class="header_bg_dark" [nzTitle]="ContactDetails">
-                <ng-template #ContactDetails>
-                    <div class="d-flex px-3">
-                        <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
-                        <h6 class="mb-0 text-white align-self-center font-weight-semmibold text-white">
-                            Contact Details
-                        </h6>
-                    </div>
-                </ng-template>
-            </nz-page-header>
-            <nz-card class="card-bg-light">
-                <div class="row">
-                    <div class="col-md-4 d-flex flex-column">
+                    <div class="col-md-4 mb-3 d-flex flex-column">
                         <label class="text-muted">Mobile No</label>
                         <h6>{{details?.branch_contact_number}}</h6>
                     </div>
@@ -97,13 +84,104 @@
             </nz-page-header>
             <nz-card class="card-bg-light">
                 <div *ngIf="details?.pincodes_assigned.length>0">
-                        <nz-tag *ngFor="let pincode of details?.pincodes_assigned" [nzColor]="'#66A5AE33'" style="min-width: 7rem;" class="text-dark font-size-14 text-center">
-                            {{pincode}}</nz-tag>
+                    <nz-tag *ngFor="let pincode of details?.pincodes_assigned" [nzColor]="'#66A5AE33'"
+                        style="min-width: 7rem;" class="text-dark font-size-14 text-center">
+                        {{pincode}}</nz-tag>
                 </div>
                 <div *ngIf="details?.pincodes_assigned.length==0">
                     No Pincode Assigned!
                 </div>
             </nz-card>
+
+
+            <!-- Employee Details -->
+            <nz-page-header class="header_bg_dark" [nzTitle]="employeeDetails">
+                <ng-template #employeeDetails>
+                    <div class="d-flex px-3">
+                        <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                        <h6 class="mb-0 text-white align-self-center font-weight-semmibold text-white">
+                            Employees Assigned
+                        </h6>
+                    </div>
+                </ng-template>
+            </nz-page-header>
+            <nz-table #basicTable [nzData]="details?.employees_assigned" [nzFrontPagination]="false"
+                [nzShowSizeChanger]="false" class="p-0" [nzScroll]="{ x: '', y: '50vh' }">
+                <thead>
+                    <tr>
+                        <th>Employee Name</th>
+                        <th>Employee Code </th>
+                        <th>Mobile</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let employee of details?.employees_assigned; index as i">
+                        <td>{{employee?.employee_name_name ? employee?.employee_name_name: '-'}}</td>
+                        <td>{{employee?.employee_name_code ? employee?.employee_name_code : '-'}} </td>
+                        <td>{{employee?.mobile ? employee?.mobile: '-'}}</td>
+                        <td>{{employee?.email ? employee?.email : '-'}}</td>
+                    </tr>
+                </tbody>
+            </nz-table>
+
+            <nz-page-header class="header_bg_dark" [nzTitle]="distributorAssigned">
+                <ng-template #distributorAssigned>
+                    <div class="d-flex px-3">
+                        <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                        <h6 class="mb-0 text-white align-self-center font-weight-semmibold text-white">
+                            Employees Assigned
+                        </h6>
+                    </div>
+                </ng-template>
+            </nz-page-header>
+            <nz-table #basicTable [nzData]="details?.distributor_assigned" [nzFrontPagination]="false"
+                [nzShowSizeChanger]="false" class="p-0" [nzScroll]="{ x: '', y: '50vh' }">
+                <thead>
+                    <tr>
+                        <th>Distributor Firm</th>
+                        <th>Distributor Firm Code </th>
+                        <th>Mobile</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let dist of details?.distributor_assigned; index as i">
+                        <td>{{dist?.distributor_firm_name ? dist?.distributor_firm_name: '-'}}</td>
+                        <td>{{dist?.distributor_firm_code ? dist?.distributor_firm_code : '-'}} </td>
+                        <td>{{dist?.mobile ? dist?.mobile: '-'}}</td>
+                        <td>{{dist?.email ? dist?.email : '-'}}</td>
+                    </tr>
+                </tbody>
+            </nz-table>
+
+            <!-- Vaults -->
+            <nz-page-header class="header_bg_dark" [nzTitle]="vaultsAssigned">
+                <ng-template #vaultsAssigned>
+                    <div class="d-flex px-3">
+                        <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                        <h6 class="mb-0 text-white align-self-center font-weight-semmibold text-white">
+                            Vaults Assigned
+                        </h6>
+                    </div>
+                </ng-template>
+            </nz-page-header>
+            <nz-table #basicTable [nzData]="details?.vault_assigned" [nzFrontPagination]="false"
+                [nzShowSizeChanger]="false" class="p-0" [nzScroll]="{ x: '', y: '50vh' }">
+                <thead>
+                    <tr>
+                        <th>Vault Name</th>
+                        <th>Vault Code </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let vault of details?.vault_assigned; index as i">
+                        <td>{{vault?.vault_name ? vault?.vault_name: '-'}}</td>
+                        <td>{{vault?.vault_code ? vault?.vault_code : '-'}} </td>
+                    </tr>
+                </tbody>
+            </nz-table>
+
         </div>
     </section>
     <!-- <ng-template #extraTemplate>

@@ -1,55 +1,22 @@
 <div class="row">
     <div class="col-md-6">
-        <nz-card>
-            <div>
-                <div class="d-flex justify-content-between">
-                    <h5 class="font-weight-bold"><i nz-icon nzType="user" nzTheme="outline"
-                            class="me-2 font-size-20"></i> Application</h5>
-                    <nz-radio-group>
-                        <label nz-radio-button nzValue="today"><span>Today</span></label>
-                        <label nz-radio-button nzValue="this_month"><span>This Month</span></label>
-                        <label nz-radio-button nzValue="over_all"><span>Overall</span></label>
-                    </nz-radio-group>
-                </div>
-                <div class="row mt-3">
-                    <div class="col-md-6 row">
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 rounded dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">Registered through App</label>
-                                <h3>10,000+</h3>
-                            </div>
-                        </div>
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">Total Registered Users</label>
-                                <h3>12,000+</h3>
-                            </div>
-                        </div>
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">Active Users</label>
-                                <h3>6,000+</h3>
-                            </div>
-                        </div>
+        <nz-card [nzLoading]="api_call_loader['loan']" [nzTitle]="loansTitle">
+            <ng-template #loansTitle>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <span nz-icon nzType="file-text" nzTheme="outline" class="mr-2"></span> Loans
                     </div>
-                    <div class="col-md-6">
-                        <div class="text-center chart-container" style="width:220px;height:220px;position:relative;">
-                            <div class="col-md-7 d-flex justify-content-center">
-                                <div class="text-center chart-container"
-                                    style="width: 250px; height: 250px; position: absolute;">
-                                    <b class="w-100 text-center no-data-title" style="color: black">No Data To Show</b>
-                                    <canvas ngChartjs [data]="dummyData" [labels]="dummyDataLabels"
-                                        [chartType]="customersChartType" [colors]="dummyDataColors" [options]="''">
-                                    </canvas>
-                                </div>
-                            </div>
-                        </div>
+                    <nz-range-picker [(ngModel)]="loanDateFilter" [nzDisabledDate]="disabledDate"
+                        class="mb-xl-0 mb-2 me-2" [nzRanges]="customRanges"></nz-range-picker>
+                </div>
+            </ng-template>
+            <div class="row mb-3">
+                <div class="col-lg-6 col-12 mb-3 d-flex flex-nowrap" *ngFor="let item of loanCardData">
+                    <div class="mintGreen"></div>
+                    <div style="margin-left:15px;">
+                        <p class="mb-2">{{item?.name}}</p>
+                        <label class="font-size-14" style="color: black;">₹{{item?.value ?
+                            item?.value : '0'}}</label>
                     </div>
                 </div>
             </div>
@@ -57,74 +24,64 @@
         </nz-card>
     </div>
     <div class="col-md-6">
-        <nz-card>
-            <div>
-                <div class="d-flex justify-content-between">
-                    <h5 class="font-weight-bold"><i nz-icon nzType="user" nzTheme="outline"
-                            class="me-2 font-size-20"></i> Loans</h5>
-                    <nz-range-picker [nzDisabledDate]="disabledDate" class="mb-xl-0 mb-2 me-2"
-                        [nzRanges]="customRanges"></nz-range-picker>
-                </div>
-                <div class="row mt-3">
-                    <div class="col-md-6 row">
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 rounded dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">Total Loans Disturbed</label>
-                                <h3>10,000+</h3>
-                            </div>
-                        </div>
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">Total Loans Outstanding</label>
-                                <h3>12,000+</h3>
-                            </div>
-                        </div>
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">Total Loans Overdue</label>
-                                <h3>6,000+</h3>
-                            </div>
-                        </div>
+        <nz-card [nzLoading]="api_call_loader['loanBook']" [nzTitle]="loanBookTitle">
+            <ng-template #loanBookTitle>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <span nz-icon nzType="book" nzTheme="outline" class="mr-2"></span> Loan Book
                     </div>
-                    <div class="col-md-6 row">
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 rounded dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">Total Collateral Value</label>
-                                <h3>10,000+</h3>
-                            </div>
-                        </div>
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">Total Collateral Value Outstanding</label>
-                                <h3>12,000+</h3>
-                            </div>
-                        </div>
-
+                    <nz-range-picker [(ngModel)]="loanBookDateFilter" [nzDisabledDate]="disabledDate"
+                        class="mb-xl-0 mb-2 me-2" [nzRanges]="customRanges"></nz-range-picker>
+                </div>
+            </ng-template>
+            <div class="row mb-3">
+                <div class="col-12 mb-3 d-flex flex-nowrap" *ngFor="let item of loanBookCardData">
+                    <div class="mintGreen"></div>
+                    <div style="margin-left:15px;">
+                        <p class="mb-2">{{item?.name}}</p>
+                        <label class="font-size-14" style="color: black;">₹{{item?.value ?
+                            item?.value : '0'}}</label>
                     </div>
                 </div>
             </div>
 
         </nz-card>
     </div>
+
+
+    <!-- Charts Area -->
     <div class="col-md-6">
-        <nz-card>
-            <div>
-                <div class="d-flex justify-content-between">
-                    <h5 class="font-weight-bold"><i nz-icon nzType="user" nzTheme="outline"
-                            class="me-2 font-size-20"></i> Total Loan Amount Disbursed</h5>
-                    <nz-range-picker [nzDisabledDate]="disabledDate" class="mb-xl-0 mb-2 me-2"
-                        [nzRanges]="customRanges"></nz-range-picker>
+        <nz-card [nzLoading]="api_call_loader['loanGraph']" [nzTitle]="loanAmount">
+            <ng-template #loanAmount>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <span nz-icon nzType="file-done" nzTheme="outline" class="mr-2"></span> Loan Amount
+                    </div>
+                    <nz-range-picker [(ngModel)]="loanAmountFilter" [nzDisabledDate]="disabledDate"
+                        class="mb-xl-0 mb-2 me-2" [nzRanges]="customRanges"></nz-range-picker>
                 </div>
+            </ng-template>
+            <div class="d-flex justify-content-around">
+                <div class="row mb-3">
+                    <div class="col-12 mb-3 d-flex flex-nowrap">
+                        <div class="mintGreen"></div>
+                        <div style="margin-left:15px;">
+                            <p class="mb-2">Loan Distributed</p>
+                            <label class="font-size-14" style="color: black;">₹ 50000 / 50</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-12 mb-3 d-flex flex-nowrap">
+                        <div class="orange"></div>
+                        <div style="margin-left:15px;">
+                            <p class="mb-2">Loan Outstanding</p>
+                            <label class="font-size-14" style="color: black;">₹ 50000 / 50</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
                 <div class="row mt-3">
                     <canvas ngChartjs [datasets]="stackedAreaChartData" [labels]="stackedAreaChartLabels"
                         [options]="stackedAreaChartOptions" [colors]="stackedAreaChartColors"
@@ -136,198 +93,140 @@
         </nz-card>
     </div>
     <div class="col-md-6">
-
-    </div>
-    <div class="col-md-6">
-        <nz-card>
-            <div>
-                <div class="d-flex justify-content-between">
-                    <h5 class="font-weight-bold"><i nz-icon nzType="user" nzTheme="outline"
-                            class="me-2 font-size-20"></i> Income</h5>
-                    <nz-range-picker [nzDisabledDate]="disabledDate" class="mb-xl-0 mb-2 me-2"
-                        [nzRanges]="customRanges"></nz-range-picker>
+        <nz-card [nzLoading]="api_call_loader['loanavg']" [nzTitle]="avgLoanBook">
+            <ng-template #avgLoanBook>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <span nz-icon nzType="file-done" nzTheme="outline" class="mr-2"></span> Average Loan Book
+                    </div>
+                    <nz-range-picker [(ngModel)]="avgLoanDateFilter" [nzDisabledDate]="disabledDate"
+                        class="mb-xl-0 mb-2 me-2" [nzRanges]="customRanges"></nz-range-picker>
                 </div>
-                <div class="row mt-3">
-                    <div class="col-md-6 row">
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 rounded dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">Total Income Earned</label>
-                                <h3>10,000+</h3>
-                            </div>
-                        </div>
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">Total Income Due</label>
-                                <h3>12,000+</h3>
-                            </div>
-                        </div>
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">Total Interest Income (Overdue)</label>
-                                <h3>6,000+</h3>
-                            </div>
+            </ng-template>
+            <div class="d-flex justify-content-around">
+                <div class="row mb-3">
+                    <div class="col-12 mb-3 d-flex flex-nowrap">
+                        <div class="mintGreen"></div>
+                        <div style="margin-left:15px;">
+                            <p class="mb-2"> Average Loan Book</p>
+                            <label class="font-size-14" style="color: black;">₹ 50000</label>
                         </div>
                     </div>
-                    <div class="col-md-6 row">
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 rounded dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">Gross Yield</label>
-                                <h3>10,000+</h3>
-                            </div>
-                        </div>
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">Net Yield</label>
-                                <h3>12,000+</h3>
-                            </div>
-                        </div>
+                </div>
+            </div>
+            <div>
+                <div class="row mt-3">
+                    <canvas ngChartjs [datasets]="lineChartData" [labels]="lineChartLabels"
+                        [options]="lineChartOptions" [colors]="lineChartColors"
+                        [legend]="lineChartLegend" [chartType]="lineChartType">
+                    </canvas>
+                </div>
+            </div>
 
+        </nz-card>
+    </div>
+
+
+    <!-- Jweller Partners -->
+    <div class="col-md-6">
+        <nz-card [nzLoading]="api_call_loader['jweller']" [nzTitle]="jwellerPartner">
+            <ng-template #jwellerPartner>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <span nz-icon nzType="file-text" nzTheme="outline" class="mr-2"></span>Jweller Partners
+                    </div>
+                    <nz-range-picker [(ngModel)]="jwellerDateFilter" [nzDisabledDate]="disabledDate"
+                        class="mb-xl-0 mb-2 me-2" [nzRanges]="customRanges"></nz-range-picker>
+                </div>
+            </ng-template>
+            <div class="row mb-3">
+                <div *ngFor="let item of jwellerPartnerCardData;let i = index" [ngClass]="i == '0' || i=='1' ? 'col-lg-6 col-12 mb-3 d-flex flex-nowrap' : 'col-12 mb-3 d-flex flex-now0rap'">
+                    <div class="mintGreen"></div>
+                    <div style="margin-left:15px;">
+                        <p class="mb-2">{{item?.name}}</p>
+                        <label class="font-size-14" style="color: black;">₹{{item?.value ?
+                            item?.value : '0'}}</label>
                     </div>
                 </div>
             </div>
 
         </nz-card>
     </div>
+    <!-- Lenders -->
     <div class="col-md-6">
-        <nz-card>
-            <div>
-                <div class="d-flex justify-content-between">
-                    <h5 class="font-weight-bold"><i nz-icon nzType="user" nzTheme="outline"
-                            class="me-2 font-size-20"></i> Users</h5>
-                    <nz-range-picker [nzDisabledDate]="disabledDate" class="mb-xl-0 mb-2 me-2"
-                        [nzRanges]="customRanges"></nz-range-picker>
-                </div>
-                <div class="row mt-3">
-                    <div class="col-md-6 row">
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 rounded dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">Total Number of Jeweller Partner</label>
-                                <h3>10,000+</h3>
-                            </div>
-                        </div>
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">
-                                    Total Number of Customers</label>
-                                <h3>12,000+</h3>
-                            </div>
-                        </div>
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">Total Number of Authorized Users</label>
-                                <h3>6,000+</h3>
-                            </div>
-                        </div>
+        <nz-card [nzLoading]="api_call_loader['lender']" [nzTitle]="lenderPartner">
+            <ng-template #lenderPartner>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <span nz-icon nzType="file-text" nzTheme="outline" class="mr-2"></span>Lenders
                     </div>
-                    <div class="col-md-6 row">
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 rounded dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">No. of Jeweller Partner(O/S Transactions)</label>
-                                <h3>10,000+</h3>
-                            </div>
-                        </div>
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">No. of Jeweller Partner(O/S Transactions)</label>
-                                <h3>12,000+</h3>
-                            </div>
-                        </div>
-
+                    <nz-range-picker [(ngModel)]="lenderDateFilter" [nzDisabledDate]="disabledDate"
+                        class="mb-xl-0 mb-2 me-2" [nzRanges]="customRanges"></nz-range-picker>
+                </div>
+            </ng-template>
+            <div class="row mb-3">
+                <div class="col-lg-6 col-12 mb-3 d-flex flex-nowrap" *ngFor="let item of lenderPartnerCardData">
+                    <div class="mintGreen"></div>
+                    <div style="margin-left:15px;">
+                        <p class="mb-2">{{item?.name}}</p>
+                        <label class="font-size-14" style="color: black;">₹{{item?.value ?
+                            item?.value : '0'}}</label>
                     </div>
                 </div>
             </div>
 
         </nz-card>
     </div>
+
+<!-- Customers -->
     <div class="col-md-6">
-        <nz-card>
-            <div>
-                <div class="d-flex justify-content-between">
-                    <h5 class="font-weight-bold"><i nz-icon nzType="user" nzTheme="outline"
-                            class="me-2 font-size-20"></i> Lenders</h5>
-                    <nz-range-picker [nzDisabledDate]="disabledDate" class="mb-xl-0 mb-2 me-2"
-                        [nzRanges]="customRanges"></nz-range-picker>
-                </div>
-                <div class="row mt-3">
-                    <div class="col-md-6 row">
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 rounded dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">Principle value Disbursed
-                                </label>
-                                <h3>10,000+</h3>
-                            </div>
-                        </div>
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">Principle value Outstanding
-
-                                </label>
-                                <h3>12,000+</h3>
-                            </div>
-                        </div>
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">Principle value + Interest payable</label>
-                                <h3>6,000+</h3>
-                            </div>
-                        </div>
+        <nz-card [nzLoading]="api_call_loader['customer']" [nzTitle]="customerTitle">
+            <ng-template #customerTitle>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <span nz-icon nzType="book" nzTheme="outline" class="mr-2"></span> Customers
                     </div>
-                    <div class="col-md-6 row">
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 rounded dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">Total Income Paid</label>
-                                <h3>10,000+</h3>
-                            </div>
-                        </div>
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">Total Income Payable</label>
-                                <h3>12,000+</h3>
-                            </div>
-                        </div>
-                        <div class="col-md-12 col-xs-3 mb-0 mb-lg-2 d-flex">
-                            <nz-badge nzStatus="default" [nzColor]="'#66A5AE'" class="h-100 dashboard-badge">
-                            </nz-badge>
-                            <div class="ml-3 d-flex flex-column">
-                                <label class="text-muted font-size-14">Gross Yield / Net Yield</label>
-                                <h3>12,000+</h3>
-                            </div>
-                        </div>
-
+                    <nz-range-picker [(ngModel)]="customerDateFilter" [nzDisabledDate]="disabledDate"
+                        class="mb-xl-0 mb-2 me-2" [nzRanges]="customRanges"></nz-range-picker>
+                </div>
+            </ng-template>
+            <div class="row mb-3">
+                <div class="col-12 mb-3 d-flex flex-nowrap" *ngFor="let item of customerPartnerCardData">
+                    <div class="mintGreen"></div>
+                    <div style="margin-left:15px;">
+                        <p class="mb-2">{{item?.name}}</p>
+                        <label class="font-size-14" style="color: black;">{{item?.value ?
+                            item?.value : '0'}}</label>
                     </div>
                 </div>
             </div>
 
         </nz-card>
     </div>
+       <!-- Income -->
+       <div class="col-md-6">
+        <nz-card [nzLoading]="api_call_loader['income']" [nzTitle]="incomeTitle">
+            <ng-template #incomeTitle>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center">
+                        <span nz-icon nzType="file-text" nzTheme="outline" class="mr-2"></span>Income
+                    </div>
+                    <nz-range-picker [(ngModel)]="incomeDateFilter" [nzDisabledDate]="disabledDate"
+                        class="mb-xl-0 mb-2 me-2" [nzRanges]="customRanges"></nz-range-picker>
+                </div>
+            </ng-template>
+            <div class="row mb-3">
+                <div class="col-lg-6 col-12 mb-3 d-flex flex-nowrap" *ngFor="let item of incomePartnerCardData">
+                    <div class="mintGreen"></div>
+                    <div style="margin-left:15px;">
+                        <p class="mb-2">{{item?.name}}</p>
+                        <label class="font-size-14" style="color: black;">₹{{item?.value ?
+                            item?.value : '0'}}</label>
+                    </div>
+                </div>
+            </div>
+
+        </nz-card>
+    </div>
+
 </div>

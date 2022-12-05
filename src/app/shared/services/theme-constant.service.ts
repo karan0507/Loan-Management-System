@@ -51,7 +51,8 @@ export class ThemeConstantService {
             transparent: 'rgba(255, 255, 255, 0)',
             yellow : '#FAD337',
             pink:'#F2637B',
-            skyblue:'#36CBCB'
+            skyblue:'#36CBCB',
+            limeShade:'#66A5AE',
         }
     };
 

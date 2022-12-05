@@ -6,10 +6,10 @@
             nzTheme="outline"></i></h4>
 
             <div class="d-flex py-2 justify-content-end align-items-center flex-column flex-lg-row">
-                <label class="d-flex justify-content-end font-size-14 align-self-center text-muted mr-0 mr-lg-3 mb-3 mb-md-0  flex-column flex-lg-row"> Status:
-                    <span class="text-dark mx-0 mx-lg-3">{{loanDetails?.loan_status? loanDetails?.loan_status:'Not Found'}}</span>
+                <label class="d-flex justify-content-end font-size-14 align-items-center text-muted mr-2 mb-3 mb-md-0  flex-column flex-lg-row"> Status:
+                    <span class="text-dark mx-2">{{loanDetails?.loan_status? loanDetails?.loan_status:'Not Found'}}</span>
                     <span nz-icon *ngIf="loanDetails?.loan_status == 'Approved'" nzType="check-circle" class="align-self-center text-success" nzTheme="outline"></span>
-                    <span nz-icon *ngIf="loanDetails?.loan_status == 'Rejected'"  nzType="close-circle" class="align-self-center text-danger" nzTheme="outline"></span>
+                    <span nz-icon *ngIf="loanDetails?.loan_status == 'Rejected' || loanDetails?.loan_status == 'Closed'"  nzType="close-circle" class="align-self-center text-danger" nzTheme="outline"></span>
                     <span nz-icon *ngIf="loanDetails?.loan_status == 'Pending'" nzType="exclamation-circle"  class="align-self-center text-warning" nzTheme="outline"></span>
                 </label>
                  <button [nzTrigger]="'click'" class="text-muted" [nzClickHide]="false" nz-button nz-dropdown
@@ -52,11 +52,11 @@
             </div>
             <div class="col-md-3 mb-2 d-flex flex-wrap align-items-center">
                 <h5 class="mr-2 mb-0">Disbursed Date: </h5>
-                <label>{{loanDetails?.loan_disbursed_date && loanDetails?.loan_status == 'Disbursed' ? (loanDetails?.loan_disbursed_date | date: "mediumDate") :'Not Found'}}</label>
+                <label>{{loanDetails?.loan_disbursed_date ? (loanDetails?.loan_disbursed_date | date: "mediumDate") :'Not Found'}}</label>
             </div> 
             <div class="col-md-3 mb-2 d-flex flex-wrap align-items-center">
                 <h5 class="mr-2 mb-0">Due Date: </h5>
-                <label>{{loanDetails?.loan_due_date  && loanDetails?.loan_status == 'Disbursed' ? (loanDetails?.loan_due_date | date: "mediumDate"): 'Not Found'}}</label>                        
+                <label>{{loanDetails?.loan_due_date  ? (loanDetails?.loan_due_date | date: "mediumDate"): 'Not Found'}}</label>                        
             </div>
             <div class="col-md-3 mb-2 d-flex flex-wrap align-items-center">
                 <h5 class="mr-2 mb-0">Collateral Status: </h5>
@@ -64,7 +64,7 @@
             </div>
             <div class="col-md-3 mb-2 d-flex flex-wrap align-items-center">
                 <h5 class="mr-2 mb-0">Last Repayment Date: </h5>
-                <label>{{loanDetails?.loan_repayment_date  && loanDetails?.loan_status == 'Disbursed' ? (loanDetails?.loan_repayment_date | date: "mediumDate"):'Not Found'}}</label>
+                <label>{{loanDetails?.loan_repayment_date  ? (loanDetails?.loan_repayment_date | date: "mediumDate"):'Not Found'}}</label>
             </div>
             <div class="col-md-3 mb-2 d-flex flex-wrap align-items-center">
                 <h5 class="mr-2 mb-0">Purpose: </h5>
@@ -148,6 +148,30 @@
                                                 loanDetails?.disbursed_amount : '0'}}</b>
                                         </div>
                                     </div>
+                                    <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
+                                        <div class="col-1 lightBlue"></div>
+                                        <div style="margin-left:15px;" class="col-11 p-0">
+                                            <p>Total Collateral Value</p>
+                                            <b style="color: black;">₹{{loanDetails?.total_collateral_value ?
+                                                loanDetails?.total_collateral_value : '0'}}</b>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
+                                        <div class="col-1 warmGray"></div>
+                                        <div style="margin-left:15px;" class="col-11 p-0">
+                                            <p>Eligible Value</p>
+                                            <b style="color: black;">₹{{loanDetails?.total_eligible_amount ?
+                                                loanDetails?.total_eligible_amount : '0'}}</b>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
+                                        <div class="col-1 mintGreen"></div>
+                                        <div style="margin-left:15px;" class="col-11 p-0">
+                                            <p>Loan Request Value</p>
+                                            <b style="color: black;">₹{{loanDetails?.loan_request_amount ?
+                                                loanDetails?.loan_request_amount : '0'}}</b>
+                                        </div>
+                                    </div>
                                 </div>
                                 <div class="col-xl-4 col-lg-12">
                                     <div class="text-center chart-container ml-auto"
@@ -214,23 +238,46 @@
                                 </nz-card>
                             </div>
                         </div>
-                        <nz-card class="border" [nzLoading]="this.cardLoader['dashboard']">
-                            <div class="d-flex">
-                                <label class="text-muted font-size-20">
-                                    Utilized/ Total Eligible Amount</label> <i nz-icon class="align-self-center ml-3"
-                                    nzType="info-circle" nzTheme="outline"></i>
+                        <div class="row">
+                            <div class="col-lg-6 col-12">
+                                <nz-card class="border" [nzLoading]="this.cardLoader['dashboard']">
+                                    <div class="d-flex">
+                                        <label class="text-muted font-size-20">
+                                            Utilized/ Total Eligible Amount</label> <i nz-icon class="align-self-center ml-3"
+                                            nzType="info-circle" nzTheme="outline"></i>
+                                    </div>
+                                    <label class="font-weight-semibold font-size-21 my-3"><span>₹</span>{{loanDetails?.outstanding_amount ?
+                                        (loanDetails?.outstanding_amount | number:"1.2-2") : '0'}}
+                                    </label> / <label
+                                        class="font-weight-semibold text-muted font-size-16 my-3 ml-1"><span>₹</span>{{loanDetails?.total_eligible_amount ?
+                                           ( loanDetails?.total_eligible_amount  | number:"1.2-2"): '0'}}
+                                    </label>
+                                    <div class="w-100">
+                                        <nz-progress nzStrokeLinecap="square" class="text-danger" [nzPercent]="((loanDetails?.outstanding_amount / loanDetails?.total_eligible_amount) * 100).toFixed(2)">
+                                        </nz-progress>
+                                    </div>
+                                </nz-card>
                             </div>
-                            <label class="font-weight-semibold font-size-21 my-3"><span>₹</span>{{loanDetails?.outstanding_amount ?
-                                loanDetails?.outstanding_amount : '0'}}
-                            </label> / <label
-                                class="font-weight-semibold text-muted font-size-16 my-3 ml-1"><span>₹</span>{{loanDetails?.total_eligible_amount ?
-                                    loanDetails?.total_eligible_amount : '0'}}
-                            </label>
-                            <div class="w-100">
-                                <nz-progress nzStrokeLinecap="square" class="text-danger" [nzPercent]="((loanDetails?.outstanding_amount / loanDetails?.total_eligible_amount) * 100).toFixed(2)">
-                                </nz-progress>
+                            <div class="col-lg-6 col-12">
+                                <nz-card class="border" [nzLoading]="this.cardLoader['dashboard']">
+                                    <div class="d-flex">
+                                        <label class="text-muted font-size-20">
+                                            Utilized/ Total Market Value</label> <i nz-icon class="align-self-center ml-3"
+                                            nzType="info-circle" nzTheme="outline"></i>
+                                    </div>
+                                    <label class="font-weight-semibold font-size-21 my-3"><span>₹</span>{{loanDetails?.outstanding_amount ?
+                                        (loanDetails?.outstanding_amount | number:"1.2-2") : '0'}}
+                                    </label> / <label
+                                        class="font-weight-semibold text-muted font-size-16 my-3 ml-1"><span>₹</span>{{loanDetails?.total_market_value ?
+                                           ( loanDetails?.total_market_value  | number:"1.2-2"): '0'}}
+                                    </label>
+                                    <div class="w-100">
+                                        <nz-progress nzStrokeLinecap="square" class="text-danger" [nzPercent]="((loanDetails?.outstanding_amount / loanDetails?.total_market_value) * 100).toFixed(2)">
+                                        </nz-progress>
+                                    </div>
+                                </nz-card>
                             </div>
-                        </nz-card>
+                        </div>
                     </div>
                 </div>
             </section> 

@@ -129,6 +129,7 @@ export class CheckinComponent implements OnInit {
     if (this._currPartner) {
       data['delivery_agent'] = this._currPartner
     }
+    this.collateralCheckinList = []
     data['delivery_type'] = "PICKUP"
     data['stakeholder_status'] = 15
     this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
@@ -146,7 +147,7 @@ export class CheckinComponent implements OnInit {
   getCollateralDetails(id) {
     // this.isModalOpen = true;
     // this.isCheckPakage = true
-    this.getVaultsList()
+    // this.getVaultsList()
     this.checkinDataSet[id] = [];
     this.api_call_loader['listLoader1'] = true;
     this.http.getCollateralCheckinList(id).subscribe((res: any) => {
@@ -169,13 +170,19 @@ export class CheckinComponent implements OnInit {
   resetFilters() {
     this.searchValue = null;
     this.page = 1;
+    this.globalPageSize = 30;
+    this.expandSet.clear()
     this.dateFilterValues = null;
     this._currPartner = null;
     this.getCheckingList();
   }
 
-  getVaultsList() {
+  getVaultsList(id?) {
     let data = {}
+    console.log(id);
+    if(id){
+      data['branch'] = id?.branch_id
+    }
     this.isLoading = true;
     this.http.getVaultList(data).subscribe((res: any) => {
       if (res?.success) {
