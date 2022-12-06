@@ -48,11 +48,11 @@ export class DashboardComponent implements OnInit {
 
  lenderDateFilter:any
  lenderPartnerCardData:any = [
-    { name: 'Principle value Disbursed', value: '50000' },
+    { name: 'Pincipal value Disbursed', value: '50000' },
     { name: 'Total Income Paid', value: '50000' },
-    { name: 'Principle value Outstanding', value: '60000' },
+    { name: 'Pincipal value Outstanding', value: '60000' },
     { name: 'Total Income Payable', value: '5000' },
-    { name: 'Principle value + Interest payable', value: '50000' },
+    { name: 'Pincipal value + Interest payable', value: '50000' },
     { name: 'Gross Yield / Net Yield', value: '50000/50' }
   ]
 
