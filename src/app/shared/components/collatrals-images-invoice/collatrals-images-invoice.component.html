@@ -1,15 +1,21 @@
 <nz-modal [(nzVisible)]="isVisibleImages" [nzTitle]="title" [nzStyle]="{ top: '20px'}" [nzBodyStyle]="{height:'85vh'}"
-    [nzWidth]="800" [nzFooter]="modalFooter" (nzOnCancel)="handleCancel()">
+    [nzWidth]="800" [nzFooter]="insideModal ? null : modalFooter" (nzOnCancel)="handleCancel()">
     <ng-container *nzModalContent>
 
         <div *ngIf="imageArray.length>0 && insideModal==true" class="h-100">
-            <section class="d-flex justify-content-center carousel" >
-                <nz-carousel class="h-100">
+            <section class="d-flex justify-content-center carousel carouselActions" >
+                <span nz-icon class="left font-weight-bold font-size-24" nzType="left" nzTheme="outline" (click)="carousel.pre()"></span>
+                <nz-carousel #carousel class="h-100"  (nzAfterChange)="carouselChange($event)">
                     <div nz-carousel-content *ngFor="let img of imageArray">
-                        <img [src]="img" alt="" class="mx-auto h-90">
+                      <!-- <div class="d-flex h-100 justify-content-between align-items-center"> -->
+                      
+                        <img [src]="img" alt="" class="mx-auto w-100 px-5 h-90" >
+                       
+                      <!-- </div> -->
                     </div>
                 </nz-carousel>
-               
+                <span nz-icon nzType="right" class="right font-weight-bold font-size-24" nzTheme="outline" (click)="carousel.next()"></span>
+
             </section>
 
         </div>

@@ -39,7 +39,7 @@
             </nz-select>
         </div>
     </div>
-
+    
     <div class="totalCount">
         <nz-table #basicTable [nzData]="collatralsList" [nzTotal]="total_count" [nzFrontPagination]="false"
             [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
@@ -74,7 +74,7 @@
                         item?.collateral_details?.collateral_unique_id : '-'}}</td>
                     <td nzWidth="7rem">{{item?.gold_number_of_pieces?item?.gold_number_of_pieces:'-'}}</td>
 
-                    <td nzWidth="7rem">{{item?.gold_estimated_net_weight_in_grams ? item?.gold_estimated_net_weight_in_grams : '-'}}</td>
+                    <td nzWidth="7rem">{{item?.gold_weight_in_grams ? item?.gold_weight_in_grams : '-'}}</td>
 
                     <!-- <td nzWidth="7rem">{{item?.estimated_fine_gold_in_grams?item?.estimated_fine_gold_in_grams:'-'}}</td> -->
 

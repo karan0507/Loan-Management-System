@@ -730,5 +730,11 @@ export class ViewDistributorComponent implements OnInit {
 
         }
     }
+    index:any = 0
+    carouselChange(index: number) {
+        console.log(index);
+        
+        this.index = index;
+      }
 
 }
