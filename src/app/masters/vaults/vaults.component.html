@@ -62,6 +62,7 @@
                         <!-- <th>Pincode</th> -->
                         <th>Authorized Person</th>
                         <th>Branch</th>
+                        <th>No. Of Collaterals</th>
                         <th>Lender</th>
                         <th>Created On</th>
                         <th>Created By</th>
@@ -86,6 +87,7 @@
                         <td *ngIf=" vaults?.branch?.length>0">
                             <div *ngFor="let branch of vaults?.branch">{{branch?.branch_name ? branch?.branch_name : '-'}}</div>
                         </td>
+                        <td>{{vaults?.number_of_collaterels ? vaults?.number_of_collaterels : '-'}}</td>
                         <td *ngIf=" vaults?.branch?.length==0">
                             -
                         </td>

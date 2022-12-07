@@ -12,10 +12,11 @@
     min-height: unset !important;
 }
 
-.ant-checkbox-input{
-   border: #267874 !important;
+.ant-checkbox-input {
+    border: #267874 !important;
 
 }
+
 // .total_count_text {
 //     width: fit-content;
 //     margin-top: -3em;
@@ -50,6 +51,7 @@
     width: 25%;
     padding: 0.5rem;
 }
+
 .header_bg_light {
     background-color: rgba(102, 165, 174, 0.15) !important;
     color: #ffff;
@@ -62,6 +64,7 @@
 .card-bg-light {
     background: rgba(102, 165, 174, 0.15) !important;
 }
+
 .card_border {
     border: 1px solid rgba(102, 165, 174, 0.15) !important;
 }
@@ -85,10 +88,10 @@
     border: none;
 }
 
-.anticon-ellipsis{
-        background: #e0edef;
-        border-radius: 50% !important;
-        padding: 0.3rem;
+.anticon-ellipsis {
+    background: #e0edef;
+    border-radius: 50% !important;
+    padding: 0.3rem;
 }
 
 .invalidInput {
@@ -162,18 +165,19 @@
     z-index: 9;
 }
 
-.container-fluid{
-    .slick-list{
+.container-fluid {
+    .slick-list {
         height: 800px !important;
     }
-    
+
     .slick-dots {
-       
+
         li {
             background-color: rgba(161, 1, 21, 0.2);
             border-radius: 50%;
             width: 0.5rem !important;
             height: 0.5rem !important;
+
             button {
                 background-color: #B9B9B9;
                 border-radius: 50%;
@@ -181,32 +185,56 @@
                 height: 0.5rem !important;
             }
         }
+
         .slick-active {
-            background-color: #267874  !important;
+            background-color: #267874 !important;
             border-radius: 35% !important;
             width: 1.5rem !important;
+
             button {
-                background-color: #267874  !important;
+                background-color: #267874 !important;
                 border-radius: 35% !important;
                 width: 1.5rem !important;
             }
         }
     }
-    
+
 }
 
-.carousel{
-    .slick-list{
+.carouselActions {
+
+    .left {
+        position: absolute;
+        color: #267874 !important;
+        bottom: 60%;
+        font-size: 20px;
+        left: 0;
+        font-weight: bold;
+    }
+
+    .right {
+        position: absolute;
+        color: #267874 !important;
+        bottom: 60%;
+        font-size: 20px;
+        font-weight: bold;
+        right: 0;
+    }
+}
+
+.carousel {
+    .slick-list {
         height: 80vh !important;
     }
-    
+
     .slick-dots {
-       
+
         li {
             background-color: rgba(161, 1, 21, 0.2);
             border-radius: 50%;
             width: 0.5rem !important;
             height: 0.5rem !important;
+
             button {
                 background-color: #B9B9B9;
                 border-radius: 50%;
@@ -214,12 +242,14 @@
                 height: 0.5rem !important;
             }
         }
+
         .slick-active {
-            background-color: #267874  !important;
+            background-color: #267874 !important;
             border-radius: 35% !important;
             width: 1.5rem !important;
+
             button {
-                background-color: #267874  !important;
+                background-color: #267874 !important;
                 border-radius: 35% !important;
                 width: 1.5rem !important;
             }
@@ -302,19 +332,22 @@ rotateimg180 {
 .nz-list-item {
     border: 0% !important;
 }
+
 @media only screen and (max-width: 998px) {
-    .header_bg_dark{
+    .header_bg_dark {
         width: 50%;
     }
-    
+
 }
+
 @media only screen and (max-width: 768px) {
-    .header_bg_dark{
+    .header_bg_dark {
         width: 75%;
     }
 
-   
+
 }
+
 @media only screen and (max-width: 500px) {
     .ant-calendar-range {
         width: 276px;
@@ -328,8 +361,9 @@ rotateimg180 {
             border-top: 1px solid #e8e8e8;
         }
     }
-    .header_bg_dark{
+
+    .header_bg_dark {
         width: 100%;
     }
-   
+
 }

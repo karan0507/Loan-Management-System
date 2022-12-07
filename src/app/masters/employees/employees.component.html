@@ -88,7 +88,7 @@
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                         <td nzWidth="10rem" class="text-left text-wrap">
                             <a routerLink="/masters/employee/view-employee"
-                                [queryParams]="{id: employee.id}">{{employee.first_name ? employee.first_name :'-'}} {{employee?.last_name ? + ' '+emplemployee?.last_name : '-'}}</a>
+                                [queryParams]="{id: employee.id}">{{employee.first_name ? employee.first_name :'-'}} {{employee?.last_name ? (' ' + employee?.last_name) : '-'}}</a>
                         </td>
                         <td>{{employee.employee_code? employee.employee_code:'-'}}</td>
                         <td class="pointer" (click)="employee.branches_assigned?.length? openCountModal(i): ''">

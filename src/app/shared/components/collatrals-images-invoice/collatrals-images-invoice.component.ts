@@ -25,7 +25,7 @@ export class CollatralsImagesInvoiceComponent implements OnInit {
   blockImage
   @Output()
   closeModal=new EventEmitter<any>()
-
+  index = 0;
   ngOnInit(): void {
   
   }
@@ -50,8 +50,12 @@ export class CollatralsImagesInvoiceComponent implements OnInit {
     // this.isVisibleInvoice=false;
     
     this.closeModal.emit();
+  }
 
-
+  carouselChange(index: number) {
+    console.log(index);
+    
+    this.index = index;
   }
   
 

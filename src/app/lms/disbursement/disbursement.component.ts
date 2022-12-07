@@ -133,7 +133,7 @@ export class DisbursementComponent implements OnInit {
   }
 
   resetFilters() {
-    this.page =1;
+    this.page = 1;
     this.globalPageSize = 30
     this.searchValue = null;
     this.dateFilterValues = null;
@@ -179,9 +179,17 @@ export class DisbursementComponent implements OnInit {
         this.getDisbursment();
         this.isModalOpen = false;
       } else {
-        this.messages = res?.message;
-        this.api_loader['button'] = false;
+        console.log();
+
+        if (typeof (res.message) == 'string') {
+          this.messages.push(res?.message)
+          this.api_loader['button'] = false;
+        } else {
+          this.messages = res?.message;
+          this.api_loader['button'] = false;
+        }
         if (!(res?.data?.can_bypass)) {
+          this.message.error(res?.message)
           return
         }
         this.modal.confirm({
@@ -196,6 +204,8 @@ export class DisbursementComponent implements OnInit {
           nzCancelText: 'No',
           nzOnCancel: () => this.messages = [] && console.log('Cancel')
         });
+
+
       }
     }, err => this.api_loader['button'] = false);
   }
