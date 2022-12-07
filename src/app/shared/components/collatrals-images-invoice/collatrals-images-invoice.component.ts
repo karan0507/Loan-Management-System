@@ -54,7 +54,6 @@ export class CollatralsImagesInvoiceComponent implements OnInit {
 
   carouselChange(index: number) {
     console.log(index);
-    
     this.index = index;
   }
   

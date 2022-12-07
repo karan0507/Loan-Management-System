@@ -119,10 +119,10 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
       phone_no: ['', [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
       email: ['', [Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")],],
       alt_phone_no: ['', [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
-      dob: ['',[Validators.required]],
-      occupation: ['',[Validators.required]],
-      relation_type: ['',[Validators.required]],
-      relation_name: ['',[Validators.required]],
+      dob: ['', [Validators.required]],
+      occupation: ['', [Validators.required]],
+      relation_type: ['', [Validators.required]],
+      relation_name: ['', [Validators.required]],
       account_holder_name: ['', [Validators.required, Validators.pattern('^[a-zA-Z \-\']+')]],
       bank_name: ['', [Validators.required, Validators.pattern('^[a-zA-Z \-\']+')]],
       ac_number: ['', [Validators.required]],
@@ -171,7 +171,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
         return this.fb.group({
           addr1: [data?.address_1, [Validators.required, Validators.min(1)]],
           addr2: [data?.address_2, [Validators.required, Validators.min(1)]],
-          state: [data?.state?.id, [Validators.required,Validators.min(1)]],
+          state: [data?.state?.id, [Validators.required, Validators.min(1)]],
           city: [data?.city, [Validators.required, Validators.min(0)]],
           confirm_address: [data?.confirm_address, [Validators.required]],
           pincode: [data?.pincode, [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
@@ -181,7 +181,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
         return this.fb.group({
           addr1: [data?.address_1, [Validators.required, Validators.min(1)]],
           addr2: [data?.address_2, [Validators.required, Validators.min(1)]],
-          state: [data?.state?.id, [Validators.required,Validators.min(1)]],
+          state: [data?.state?.id, [Validators.required, Validators.min(1)]],
           city: [data?.city, [Validators.required, Validators.min(0)]],
           confirm_address: [data?.confirm_address, [Validators.required]],
           pincode: [data?.pincode, [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
@@ -195,7 +195,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
         state: ['', [Validators.required, Validators.min(1)]],
         city: ['', [Validators.required, Validators.min(0)]],
         pincode: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
-        id:[null],
+        id: [null],
         confirm_address: [false, [Validators.required]],
       });
     }
@@ -205,7 +205,18 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
     return data.value
   }
 
-
+  checkRadio(id) {
+  
+    for (let i = 0; i < this.addrPrrof.controls.length; i++) {
+   
+      if (i !== id) {
+        this.addrPrrof.controls[i].get('confirm_address').setValue(false);
+      }else{
+        this.addrPrrof.controls[i].get('confirm_address').setValue(true);
+      }
+    
+    }
+  }
 
 
   // Get Customer Details:
@@ -238,7 +249,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
         this.customerForm.get('email').patchValue(this._currCustomerData?.email ? this._currCustomerData?.email : '')
         this.customerForm.get('phone_no').patchValue(this._currCustomerData?.mobile_number ? this._currCustomerData?.mobile_number : '')
         this.customerForm.get('alt_phone_no').patchValue(this._currCustomerData?.alternate_mobile_number ? this._currCustomerData?.alternate_mobile_number : '')
-        this.customerForm.get('dob').patchValue(this._currCustomerData?.customer_other_detail?.dob ? this._currCustomerData?.customer_other_detail?.dob: '')
+        this.customerForm.get('dob').patchValue(this._currCustomerData?.customer_other_detail?.dob ? this._currCustomerData?.customer_other_detail?.dob : '')
         this.customerForm.get('occupation').patchValue(this._currCustomerData?.customer_other_detail?.occupation ? this._currCustomerData?.customer_other_detail?.occupation : '')
         this.customerForm.get('relation_type').patchValue(this._currCustomerData?.customer_other_detail?.relationship_type ? this._currCustomerData?.customer_other_detail?.relationship_type : '')
         this.customerForm.get('relation_name').patchValue(this._currCustomerData?.customer_other_detail?.relationship_name ? this._currCustomerData?.customer_other_detail?.relationship_name : '')

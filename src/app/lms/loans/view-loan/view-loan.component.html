@@ -1,31 +1,37 @@
 <nz-card>
-     <!-- loan details  -->
-     <nz-card [nzLoading]="this.cardLoader['dashboard']">
+    <!-- loan details  -->
+    <nz-card [nzLoading]="this.cardLoader['dashboard']">
         <div class="d-flex justify-content-between">
-        <h4>    <i (click)="onBack()" nz-icon nzType="arrow-left" class="pointer font-weight-bold mr-3 mb-3 align-self-center"
-            nzTheme="outline"></i></h4>
+            <h4> <i (click)="onBack()" nz-icon nzType="arrow-left"
+                    class="pointer font-weight-bold mr-3 mb-3 align-self-center" nzTheme="outline"></i></h4>
 
             <div class="d-flex py-2 justify-content-end align-items-center flex-column flex-lg-row">
-                <label class="d-flex justify-content-end font-size-14 align-items-center text-muted mr-2 mb-3 mb-md-0  flex-column flex-lg-row"> Status:
-                    <span class="text-dark mx-2">{{loanDetails?.loan_status? loanDetails?.loan_status:'Not Found'}}</span>
-                    <span nz-icon *ngIf="loanDetails?.loan_status == 'Approved'" nzType="check-circle" class="align-self-center text-success" nzTheme="outline"></span>
-                    <span nz-icon *ngIf="loanDetails?.loan_status == 'Rejected' || loanDetails?.loan_status == 'Closed'"  nzType="close-circle" class="align-self-center text-danger" nzTheme="outline"></span>
-                    <span nz-icon *ngIf="loanDetails?.loan_status == 'Pending'" nzType="exclamation-circle"  class="align-self-center text-warning" nzTheme="outline"></span>
+                <label
+                    class="d-flex justify-content-end font-size-14 align-items-center text-muted mr-2 mb-3 mb-md-0  flex-column flex-lg-row">
+                    Status:
+                    <span class="text-dark mx-2">{{loanDetails?.loan_status? loanDetails?.loan_status:'Not
+                        Found'}}</span>
+                    <span nz-icon *ngIf="loanDetails?.loan_status == 'Approved'" nzType="check-circle"
+                        class="align-self-center text-success" nzTheme="outline"></span>
+                    <span nz-icon *ngIf="loanDetails?.loan_status == 'Rejected' || loanDetails?.loan_status == 'Closed'"
+                        nzType="close-circle" class="align-self-center text-danger" nzTheme="outline"></span>
+                    <span nz-icon *ngIf="loanDetails?.loan_status == 'Pending'" nzType="exclamation-circle"
+                        class="align-self-center text-warning" nzTheme="outline"></span>
                 </label>
-                 <button [nzTrigger]="'click'" class="text-muted" [nzClickHide]="false" nz-button nz-dropdown
-                        [nzDropdownMenu]="editMenu">
-                        Select Actions
-                        <span nz-icon nzType="down"></span>
+                <button [nzTrigger]="'click'" class="text-muted" [nzClickHide]="false" nz-button nz-dropdown
+                    [nzDropdownMenu]="editMenu">
+                    Select Actions
+                    <span nz-icon nzType="down"></span>
                 </button>
             </div>
             <nz-dropdown-menu #editMenu="nzDropdownMenu">
                 <ul nz-menu>
-                    <li nz-menu-item routerLink="/lms/loans/edit-loan"
-                    [queryParams]="{id: loanId}">Edit</li>
+                    <li nz-menu-item routerLink="/lms/loans/edit-loan" [queryParams]="{id: loanId}">Edit</li>
                     <li nz-menu-item>Upload Agreement</li>
-                    <li nz-menu-item (click)="isModalVisible= true"
-                    >View Agreement</li>
-                    <li nz-menu-item *ngIf="!(loanDetails?.loan_status == 'Disbursed' || loanDetails?.loan_status == 'Closed' || loanDetails?.loan_status == 'Approved' || loanDetails?.loan_status == 'Rejected')" (click)="isModalOpen=true">Change Status</li>
+                    <li nz-menu-item (click)="isModalVisible= true">View Agreement</li>
+                    <li nz-menu-item
+                        *ngIf="!(loanDetails?.loan_status == 'Disbursed' || loanDetails?.loan_status == 'Closed' || loanDetails?.loan_status == 'Approved' || loanDetails?.loan_status == 'Rejected')"
+                        (click)="isModalOpen=true">Change Status</li>
                 </ul>
             </nz-dropdown-menu>
             <!-- <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
@@ -52,11 +58,13 @@
             </div>
             <div class="col-md-3 mb-2 d-flex flex-wrap align-items-center">
                 <h5 class="mr-2 mb-0">Disbursed Date: </h5>
-                <label>{{loanDetails?.loan_disbursed_date ? (loanDetails?.loan_disbursed_date | date: "mediumDate") :'Not Found'}}</label>
-            </div> 
+                <label>{{loanDetails?.loan_disbursed_date ? (loanDetails?.loan_disbursed_date | date: "mediumDate")
+                    :'Not Found'}}</label>
+            </div>
             <div class="col-md-3 mb-2 d-flex flex-wrap align-items-center">
                 <h5 class="mr-2 mb-0">Due Date: </h5>
-                <label>{{loanDetails?.loan_due_date  ? (loanDetails?.loan_due_date | date: "mediumDate"): 'Not Found'}}</label>                        
+                <label>{{loanDetails?.loan_due_date ? (loanDetails?.loan_due_date | date: "mediumDate"): 'Not
+                    Found'}}</label>
             </div>
             <div class="col-md-3 mb-2 d-flex flex-wrap align-items-center">
                 <h5 class="mr-2 mb-0">Collateral Status: </h5>
@@ -64,7 +72,8 @@
             </div>
             <div class="col-md-3 mb-2 d-flex flex-wrap align-items-center">
                 <h5 class="mr-2 mb-0">Last Repayment Date: </h5>
-                <label>{{loanDetails?.loan_repayment_date  ? (loanDetails?.loan_repayment_date | date: "mediumDate"):'Not Found'}}</label>
+                <label>{{loanDetails?.loan_repayment_date ? (loanDetails?.loan_repayment_date | date: "mediumDate"):'Not
+                    Found'}}</label>
             </div>
             <div class="col-md-3 mb-2 d-flex flex-wrap align-items-center">
                 <h5 class="mr-2 mb-0">Purpose: </h5>
@@ -72,14 +81,15 @@
             </div>
         </div>
     </nz-card>
-    <nz-tabset [nzTabBarExtraContent]="extraTemplate" [nzTabPosition]="'top'" [(nzSelectedIndex)]="selectedIndex" (nzSelectChange)="onTabChange($event)">
+    <nz-tabset [nzTabBarExtraContent]="extraTemplate" [nzTabPosition]="'top'" [(nzSelectedIndex)]="selectedIndex"
+        (nzSelectChange)="onTabChange($event)">
         <nz-tab class="text-gray" *ngFor="let tab of viewDistTabs" [nzTitle]="tab?.name" [nzForceRender]="'true'">
 
             <section *ngIf="tab?.name == 'Dashboard'">
                 <!-- charts  -->
                 <div class="row mb-3">
 
-                    <div class="col-lg-6 col-12">
+                    <div class="col-xl-6 col-12">
                         <nz-card class="border" [nzLoading]="this.cardLoader['dashboard']">
                             <div class="d-flex mb-2">
                                 <div class="d-flex flex-nowrap justify-content-between">
@@ -91,103 +101,110 @@
                             </div>
 
 
-                            <div class="d-flex justify-content-between flex-xl-row flex-column">
-                                <div class="row col-xl-8 col-lg-12">
-                                    <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
+                            <div class="row">
+
+                                <div class="col-md-8 col-12">
+                                    <div class="row">
+                                        <div class="mb-3 col-md-6 col-12 d-flex flex-nowrap">
                                             <div class="col-1 mediumGreen"></div>
                                             <div style="margin-left:15px;" class="col-11 p-0">
                                                 <p>Total Outstanding</p>
-                                                <b style="color: black;">₹{{loanDetails?.outstanding_amount ? (loanDetails?.outstanding_amount | number:'1.2-2'): '0'}}</b>
-                                            </div>                                        
-                                    </div>
-                                    <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
-                                        <div class="col-1 lightPink"></div>
-                                        <div style="margin-left:15px;" class="col-11 p-0">
-                                            <p>Total Loan Amt</p>
-                                            <b style="color: black;">₹{{loanDetails?.loan_amount ?
-                                                (loanDetails?.loan_amount | number:'1.2-2') : '0'}}</b>
+                                                <b style="color: black;">₹{{loanDetails?.outstanding_amount ?
+                                                    (loanDetails?.outstanding_amount | number:'1.2-2'): '0'}}</b>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3 col-md-6 col-12 d-flex flex-nowrap">
+                                            <div class="col-1 lightPink"></div>
+                                            <div style="margin-left:15px;" class="col-11 p-0">
+                                                <p>Total Loan Amt</p>
+                                                <b style="color: black;">₹{{loanDetails?.loan_amount ?
+                                                    (loanDetails?.loan_amount | number:'1.2-2') : '0'}}</b>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3 col-md-6 col-12 d-flex flex-nowrap">
+                                            <div class="col-1  darkGreen"></div>
+                                            <div style="margin-left:15px;" class="col-11 p-0">
+                                                <p>Total Interest</p>
+                                                <b style="color: black;">₹{{loanDetails?.interest_amount ?
+                                                    (loanDetails?.interest_amount | number:'1.2-2') : '0'}}</b>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3 col-md-6 col-12 d-flex flex-nowrap">
+                                            <div class="col-1 lightestPink"></div>
+                                            <div style="margin-left:15px;" class="col-11 p-0">
+                                                <p>Total Fees</p>
+                                                <b style="color: black;">₹{{loanDetails?.fees_amount ?
+                                                    (loanDetails?.fees_amount | number:'1.2-2') : '0'}}</b>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3 col-md-6 col-12 d-flex flex-nowrap">
+                                            <div class="col-1 lightGreen"></div>
+                                            <div style="margin-left:15px;" class="col-11 p-0">
+                                                <p>Total Delayed</p>
+                                                <b style="color: black;">₹{{loanDetails?.total_delayed_charges ?
+                                                    (loanDetails?.total_delayed_charges | number:'1.2-2') : '0'}}</b>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3 col-md-6 col-12 d-flex flex-nowrap">
+                                            <div class="col-1 brick"></div>
+                                            <div style="margin-left:15px;" class="col-11 p-0">
+                                                <p>Repayments</p>
+                                                <b style="color: black;">₹{{loanDetails?.repayment_amount ?
+                                                    (loanDetails?.repayment_amount | number : '1.2-2') : '0'}}</b>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3 col-md-6 col-12 d-flex flex-nowrap">
+                                            <div class="col-1 maroon"></div>
+                                            <div style="margin-left:15px;" class="col-11 p-0">
+                                                <p>Disbursement Amount</p>
+                                                <b style="color: black;">₹{{loanDetails?.disbursed_amount ?
+                                                    ( loanDetails?.disbursed_amount | number : '1.2-2') : '0'}}</b>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3 col-md-6 col-12 d-flex flex-nowrap">
+                                            <div class="col-1 lightBlue"></div>
+                                            <div style="margin-left:15px;" class="col-11 p-0">
+                                                <p>Total Collateral Value</p>
+                                                <b style="color: black;">₹{{loanDetails?.total_collateral_value ?
+                                                    (loanDetails?.total_collateral_value | number : '1.2-2') : '0'}}</b>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3 col-md-6 col-12 d-flex flex-nowrap">
+                                            <div class="col-1 warmGray"></div>
+                                            <div style="margin-left:15px;" class="col-11 p-0">
+                                                <p>Eligible Value</p>
+                                                <b style="color: black;">₹{{loanDetails?.total_eligible_amount ?
+                                                    (loanDetails?.total_eligible_amount | number : '1.2-2') : '0'}}</b>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3 col-md-6 col-12 d-flex flex-nowrap">
+                                            <div class="col-1 mintGreen"></div>
+                                            <div style="margin-left:15px;" class="col-11 p-0">
+                                                <p>Loan Request Value</p>
+                                                <b style="color: black;">₹{{loanDetails?.loan_request_amount ?
+                                                    (loanDetails?.loan_request_amount | number : '1.2-2') : '0'}}</b>
+                                            </div>
                                         </div>
                                     </div>
-                                    <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
-                                        <div class="col-1  darkGreen"></div>
-                                        <div style="margin-left:15px;" class="col-11 p-0">
-                                            <p>Total Interest</p>
-                                            <b style="color: black;">₹{{loanDetails?.interest_amount ?
-                                                (loanDetails?.interest_amount | number:'1.2-2') : '0'}}</b>
-                                        </div>
-                                    </div>
-                                    <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
-                                        <div class="col-1 lightestPink"></div>
-                                        <div style="margin-left:15px;" class="col-11 p-0">
-                                            <p>Total Fees</p>
-                                            <b style="color: black;">₹{{loanDetails?.fees_amount ?
-                                                (loanDetails?.fees_amount | number:'1.2-2') : '0'}}</b>
-                                        </div>
-                                    </div>
-                                    <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
-                                        <div class="col-1 lightGreen"></div>
-                                        <div style="margin-left:15px;" class="col-11 p-0">
-                                            <p>Total Delayed</p>
-                                            <b style="color: black;">₹{{loanDetails?.total_delayed_charges ?
-                                                (loanDetails?.total_delayed_charges | number:'1.2-2') : '0'}}</b>
-                                        </div>
-                                    </div>
-                                    <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
-                                        <div class="col-1 brick"></div>
-                                        <div style="margin-left:15px;" class="col-11 p-0">
-                                            <p>Repayments</p>
-                                            <b style="color: black;">₹{{loanDetails?.repayment_amount ?
-                                                (loanDetails?.repayment_amount | number : '1.2-2') : '0'}}</b>
-                                        </div>
-                                    </div>
-                                    <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
-                                        <div class="col-1 maroon"></div>
-                                        <div style="margin-left:15px;" class="col-11 p-0">
-                                            <p>Disbursement Amount</p>
-                                            <b style="color: black;">₹{{loanDetails?.disbursed_amount ?
-                                               ( loanDetails?.disbursed_amount | number : '1.2-2') : '0'}}</b>
-                                        </div>
-                                    </div>
-                                    <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
-                                        <div class="col-1 lightBlue"></div>
-                                        <div style="margin-left:15px;" class="col-11 p-0">
-                                            <p>Total Collateral Value</p>
-                                            <b style="color: black;">₹{{loanDetails?.total_collateral_value ?
-                                                (loanDetails?.total_collateral_value | number : '1.2-2') : '0'}}</b>
-                                        </div>
-                                    </div>
-                                    <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
-                                        <div class="col-1 warmGray"></div>
-                                        <div style="margin-left:15px;" class="col-11 p-0">
-                                            <p>Eligible Value</p>
-                                            <b style="color: black;">₹{{loanDetails?.total_eligible_amount ?
-                                                (loanDetails?.total_eligible_amount | number : '1.2-2') : '0'}}</b>
-                                        </div>
-                                    </div>
-                                    <div class="row mb-3 col-lg-6 col-12 d-flex flex-nowrap">
-                                        <div class="col-1 mintGreen"></div>
-                                        <div style="margin-left:15px;" class="col-11 p-0">
-                                            <p>Loan Request Value</p>
-                                            <b style="color: black;">₹{{loanDetails?.loan_request_amount ?
-                                                (loanDetails?.loan_request_amount | number : '1.2-2') : '0'}}</b>
-                                        </div>
-                                    </div>
+                                  
                                 </div>
-                                <div class="col-xl-4 col-lg-12">
-                                    <div class="text-center chart-container ml-auto"
+                                <div class="col-md-4 col-12 text-center">
+                                    <div class="text-center chart-container mx-auto"
                                         style="width:220px;height:220px;position:relative;">
                                         <div class="col-md-7 d-flex justify-content-center">
                                             <div class="text-center chart-container"
                                                 style="width: 250px; height: 250px; position: absolute;">
                                                 <!-- <b class="text-center title text-dark font-size-16 p-3">{{customerChartData?.total_employees
-                                                    ? loanDetails?.total_employees : '₹ 5,26,000'}}
-                                                </b> -->
+                                                   ? loanDetails?.total_employees : '₹ 5,26,000'}}
+                                               </b> -->
                                                 <b *ngIf="!isChartData">No Data To Show</b>
-                                               
+
                                                 <canvas ngChartjs [data]="isChartData ? loanChartData : dummyData"
-                                                    [labels]="isChartData ? loanChartLabels : dummyData" [chartType]="loanChartType"
+                                                    [labels]="isChartData ? loanChartLabels : dummyData"
+                                                    [chartType]="loanChartType"
                                                     [colors]="isChartData ? loanChartColors : dummyData"
-                                                    [options]="isChartData ? loanChartOptions : loanChartOptions" [legend]="false">
+                                                    [options]="isChartData ? loanChartOptions : loanChartOptions"
+                                                    [legend]="false">
                                                 </canvas>
                                             </div>
                                         </div>
@@ -197,7 +214,7 @@
 
                         </nz-card>
                     </div>
-                    <div class="col-lg-6 col-12">
+                    <div class="col-xl-6 col-12">
                         <div class="row mb-3">
                             <div class="col-md-4 mb-3">
                                 <nz-card class="border h-100" [nzLoading]="this.cardLoader['dashboard']">
@@ -207,8 +224,9 @@
                                             Tenor (Months)</h6>
                                     </div>
                                     <h3 class="font-weight-semibold font-size-20 mt-3">
-                                        <img [src]="'assets/images/icons/Group 147222.svg'" alt=""> {{loanDetails?.tenor ?
-                                            loanDetails?.tenor : '0'}}
+                                        <img [src]="'assets/images/icons/Group 147222.svg'" alt=""> {{loanDetails?.tenor
+                                        ?
+                                        loanDetails?.tenor : '0'}}
                                     </h3>
                                 </nz-card>
                             </div>
@@ -220,8 +238,9 @@
                                             Interest Rate</h6>
                                     </div>
                                     <h3 class="font-weight-semibold font-size-20 mt-3">
-                                        <img [src]="'assets/images/icons/icon4.svg'" alt=""> {{loanDetails?.interest_rate ?
-                                            loanDetails?.interest_rate : '0'}} %
+                                        <img [src]="'assets/images/icons/icon4.svg'" alt="">
+                                        {{loanDetails?.interest_rate ?
+                                        loanDetails?.interest_rate : '0'}} %
                                     </h3>
                                 </nz-card>
                             </div>
@@ -233,7 +252,8 @@
                                             Collaterals Pieces</h6>
                                     </div>
                                     <h3 class="font-weight-semibold font-size-20 mt-3">
-                                        <img [src]="'assets/images/icons/Group 147194.svg'" alt=""> {{loanDetails?.collateral_count? loanDetails?.collateral_count : '0'}}
+                                        <img [src]="'assets/images/icons/Group 147194.svg'" alt="">
+                                        {{loanDetails?.collateral_count? loanDetails?.collateral_count : '0'}}
                                     </h3>
                                 </nz-card>
                             </div>
@@ -243,17 +263,21 @@
                                 <nz-card class="border" [nzLoading]="this.cardLoader['dashboard']">
                                     <div class="d-flex">
                                         <label class="text-muted font-size-20">
-                                            Utilized/ Total Eligible Amount</label> <i nz-icon class="align-self-center ml-3"
-                                            nzType="info-circle" nzTheme="outline"></i>
+                                            Utilized/ Total Eligible Amount</label> <i nz-icon
+                                            class="align-self-center ml-3" nzType="info-circle" nzTheme="outline"></i>
                                     </div>
-                                    <label class="font-weight-semibold font-size-21 my-3"><span>₹</span>{{loanDetails?.outstanding_amount ?
+                                    <label
+                                        class="font-weight-semibold font-size-21 my-3"><span>₹</span>{{loanDetails?.outstanding_amount
+                                        ?
                                         (loanDetails?.outstanding_amount | number:"1.2-2") : '0'}}
                                     </label> / <label
-                                        class="font-weight-semibold text-muted font-size-16 my-3 ml-1"><span>₹</span>{{loanDetails?.total_eligible_amount ?
-                                           ( loanDetails?.total_eligible_amount  | number:"1.2-2"): '0'}}
+                                        class="font-weight-semibold text-muted font-size-16 my-3 ml-1"><span>₹</span>{{loanDetails?.total_eligible_amount
+                                        ?
+                                        ( loanDetails?.total_eligible_amount | number:"1.2-2"): '0'}}
                                     </label>
                                     <div class="w-100">
-                                        <nz-progress nzStrokeLinecap="square" class="text-danger" [nzPercent]="((loanDetails?.outstanding_amount / loanDetails?.total_eligible_amount) * 100).toFixed(2)">
+                                        <nz-progress nzStrokeLinecap="square" class="text-danger"
+                                            [nzPercent]="((loanDetails?.outstanding_amount / loanDetails?.total_eligible_amount) * 100).toFixed(2)">
                                         </nz-progress>
                                     </div>
                                 </nz-card>
@@ -262,17 +286,21 @@
                                 <nz-card class="border" [nzLoading]="this.cardLoader['dashboard']">
                                     <div class="d-flex">
                                         <label class="text-muted font-size-20">
-                                            Utilized/ Total Market Value</label> <i nz-icon class="align-self-center ml-3"
-                                            nzType="info-circle" nzTheme="outline"></i>
+                                            Utilized/ Total Market Value</label> <i nz-icon
+                                            class="align-self-center ml-3" nzType="info-circle" nzTheme="outline"></i>
                                     </div>
-                                    <label class="font-weight-semibold font-size-21 my-3"><span>₹</span>{{loanDetails?.outstanding_amount ?
+                                    <label
+                                        class="font-weight-semibold font-size-21 my-3"><span>₹</span>{{loanDetails?.outstanding_amount
+                                        ?
                                         (loanDetails?.outstanding_amount | number:"1.2-2") : '0'}}
                                     </label> / <label
-                                        class="font-weight-semibold text-muted font-size-16 my-3 ml-1"><span>₹</span>{{loanDetails?.total_market_value ?
-                                           ( loanDetails?.total_market_value  | number:"1.2-2"): '0'}}
+                                        class="font-weight-semibold text-muted font-size-16 my-3 ml-1"><span>₹</span>{{loanDetails?.total_market_value
+                                        ?
+                                        ( loanDetails?.total_market_value | number:"1.2-2"): '0'}}
                                     </label>
                                     <div class="w-100">
-                                        <nz-progress nzStrokeLinecap="square" class="text-danger" [nzPercent]="((loanDetails?.outstanding_amount / loanDetails?.total_market_value) * 100).toFixed(2)">
+                                        <nz-progress nzStrokeLinecap="square" class="text-danger"
+                                            [nzPercent]="((loanDetails?.outstanding_amount / loanDetails?.total_market_value) * 100).toFixed(2)">
                                         </nz-progress>
                                     </div>
                                 </nz-card>
@@ -280,7 +308,7 @@
                         </div>
                     </div>
                 </div>
-            </section> 
+            </section>
 
 
             <!-- Transactions Section -->
@@ -295,7 +323,8 @@
                         </div>
                     </ng-template>
                 </nz-page-header>
-               <app-transaction-table [loanId]="loanId" [isTabCall]="tab?.name == 'Transactions' ? true : false"></app-transaction-table>
+                <app-transaction-table [loanId]="loanId" [isTabCall]="tab?.name == 'Transactions' ? true : false">
+                </app-transaction-table>
             </section>
 
             <!-- Collaterals Section -->
@@ -310,33 +339,34 @@
                         </div>
                     </ng-template>
                 </nz-page-header>
-              <app-collaterals-table [loanId]="loanId"></app-collaterals-table>
+                <app-collaterals-table [loanId]="loanId"></app-collaterals-table>
 
             </section>
 
             <!-- Packages Section -->
-        
+
         </nz-tab>
     </nz-tabset>
     <ng-template #extraTemplate>
-      
 
-    </ng-template> 
+
+    </ng-template>
 </nz-card>
 <nz-modal [(nzVisible)]="isModalVisible" nzClassName="titleContent" [nzBodyStyle]="{height:'100vh', top: '10px'}"
-[nzWidth]="1000" [nzTitle]="'View Agreement'" [nzClosable]="true "
-(nzOnCancel)="handleCancel()" [nzFooter]="footer">
-<ng-container *ngIf="loanAgreement">
-    <div class="h-100">
-        <iframe class="w-100 h-100" [src]="loanAgreement" type=""></iframe>
-    </div>
-</ng-container>
-<label *ngIf="!loanAgreement"
-    class="d-flex justify-content-center text-danger mr-3 align-items-center"><i nz-icon class="mr-3"
-        nzType="stop" nzTheme="outline"></i>{{'No Agreement Available'}}</label>
+    [nzWidth]="1000" [nzTitle]="'View Agreement'" [nzClosable]="true " (nzOnCancel)="handleCancel()"
+    [nzFooter]="footer">
+    <ng-container *ngIf="loanAgreement">
+        <div class="h-100">
+            <iframe class="w-100 h-100" [src]="loanAgreement" type=""></iframe>
+        </div>
+    </ng-container>
+    <label *ngIf="!loanAgreement" class="d-flex justify-content-center text-danger mr-3 align-items-center"><i nz-icon
+            class="mr-3" nzType="stop" nzTheme="outline"></i>{{'No Agreement Available'}}</label>
 </nz-modal>
 <ng-template #footer></ng-template>
 
 <section>
-   <app-status-change-modal [isModalOpen]="isModalOpen" [stackHolder]="'for_lms'" [isOkLoading]="api_call_loader['button']" (statusChange)="onStatusChange($event)" (closeModal)="isModalOpen= $event"></app-status-change-modal>
+    <app-status-change-modal [isModalOpen]="isModalOpen" [stackHolder]="'for_lms'"
+        [isOkLoading]="api_call_loader['button']" (statusChange)="onStatusChange($event)"
+        (closeModal)="isModalOpen= $event"></app-status-change-modal>
 </section>
