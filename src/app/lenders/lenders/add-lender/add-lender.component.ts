@@ -29,12 +29,12 @@ export class AddLenderComponent implements OnInit, ComponentCanDeactivate {
     this.route.url.includes('child-lenders/')? this.lenderType='Child': this.lenderType='Parent';
     
     this.addLenderForm = this.fb.group({
-      nbfcName: ['', [Validators.required]],
+      nbfcName: ['', [Validators.required, Validators.pattern('^[a-zA-Z \-\']+')]],
       addressLine1: ['', [Validators.required]],
       addressLine2: ['', [Validators.required]],
       city: ['', [Validators.required]],
       state: ['', [Validators.required]],
-      pinCode: ['', [Validators.required,Validators.pattern("^[0-9]*$")]],
+      pinCode: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
       displayName: ['', [Validators.required]],
       contactNum: ['', [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
       lenderType: ['', [Validators.required]],

@@ -8,6 +8,7 @@ import { GlobalServicesService } from 'src/app/shared/services/global-services.s
 import { Data } from '@angular/router';
 import * as moment from 'moment';
 import { DomSanitizer } from '@angular/platform-browser';
+import * as FileSaver from 'file-saver';
 @Component({
   selector: 'app-collaterals',
   templateUrl: './collaterals.component.html',
@@ -104,7 +105,7 @@ export class CollateralsComponent implements OnInit {
       data['page'] = this.page
       data['limit'] = this.globalPageSize
     }
-   
+
     this.collatralsList = []
     this.http.getCollateralsList(data).subscribe((res: any) => {
       if (res?.success) {
@@ -240,7 +241,7 @@ export class CollateralsComponent implements OnInit {
       params['start_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
       params['end_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
     }
-    
+
     if (this.distributorFilter) {
       params['distributor_id'] = this.distributorFilter;
     }
@@ -251,7 +252,7 @@ export class CollateralsComponent implements OnInit {
 
     this.http.exportCollateralList(params).subscribe((res: any) => {
       if (res) {
-        this.global.lmsGlobalExportLists('LoanList', res)
+       FileSaver.saveAs(res.data, 'Collateral.csv')
       }
     })
 

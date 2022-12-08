@@ -104,7 +104,7 @@
         <div class="totalCount">
             <nz-table #rowSelectionTable [nzData]="diburseList" [nzFrontPagination]="false" 
             [nzShowSizeChanger]="true" [nzPageIndex]="pickupPage" [nzPageSize]="pickupPageLimit"
-            (nzQueryParams)="diburseList?.length > 0 ? getDeliveryDisbursedLoanList($event) : null"
+            (nzQueryParams)="diburseList[0] ? getDisburseLoanList($event) : null"
             [nzShowTotal]="botTotalCount" [nzTotal]="total_count" [nzFrontPagination]="false"
             (nzCurrentPageDataChange)="onCurrentPageDataChange($event)" [nzLoading]="api_call_loader['listLoader']">
                 <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->

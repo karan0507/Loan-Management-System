@@ -523,7 +523,7 @@ public getDistributorLenderList(data){
   }
 
   public exportCollateralList(data) {
-    return this.http.get(this.url + ``, {params: data,responseType: 'blob'})
+    return this.http.get(this.url + `collateral/collateral_admin-list_export/`, {params: data})
   }
   
   // public getRepaymentsList(data){

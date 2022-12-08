@@ -32,7 +32,7 @@
             <div class="row gx-5 h-100">
                 <div class="col-md-6 col-sm-6" *ngFor="let item of imageArray">
                     <div class="thumbnail img-responsive h-100">
-                        <embed [src]="sanitize.bypassSecurityTrustResourceUrl(item)" style=" border: 10px solid #fff;
+                        <embed [src]="sanitize.bypassSecurityTrustResourceUrl(item)" (click)="openFile(item)" style=" border: 10px solid #fff;
                     box-shadow: 0 5px 15px rgba(0,0,0,.1); margin-bottom: 5px;">
                     </div>
                 </div>

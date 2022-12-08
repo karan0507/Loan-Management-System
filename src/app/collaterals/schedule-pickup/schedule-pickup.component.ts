@@ -62,6 +62,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   newFormat: any
   branchesList: any[];
   isLoading: boolean = false;
+  listLoanScheduled: any = []
   // Starttime:any
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
@@ -110,7 +111,12 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
       if (res?.success) {
 
+
         this.currPickupDetails = res?.data[0];
+        this.currPickupDetails.mapped_loans_disbursement.forEach(element => {
+          this.listLoanScheduled.push(element);
+        });
+
         const time = new Date();
         this.valued = this.currPickupDetails?.start_time
         let timeArr = this.valued.split(':');
@@ -120,9 +126,8 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
         this.scheduclePickUpForm.get('pick_up_agent').patchValue(this.currPickupDetails?.delivery_agent?.id)
         this.scheduclePickUpForm.get('date').patchValue(this.currPickupDetails?.date)
         this.scheduclePickUpForm.get('starttime').patchValue(this.newFormat)
-        let temp2 = this.currPickupDetails?.end_time.split(':');
         this.valEndTime = this.currPickupDetails?.end_time
-        let endTimeArr = this.valEndTime.split(':');
+        let endTimeArr =  this.valEndTime.split(':');
         this.newEndTime = new Date().setHours(endTimeArr[0], endTimeArr[1], endTimeArr[2], 0);
         this.scheduclePickUpForm.get('endtime').patchValue(this.newEndTime)
         // this.scheduclePickUpForm.get('endtime').patchValue(time.toLocaleString('en-GB'))
@@ -163,12 +168,26 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
 
     this.http.getDeliveryDisbursedLoanList(data).subscribe((res: any) => {
       if (res?.success) {
-
         this.diburseList = res?.data
+        if (this.isEdit) {
+          this.onAllChecked(false)
+          this.refreshCheckedStatus();
+        } else {
+          this.onAllChecked(true)
+          this.refreshCheckedStatus();
+        }
+        if (this.isEdit) {
+          if (this.listLoanScheduled?.length > 0) {
+            this.listLoanScheduled.forEach(element => {
+              this.diburseList.push(element)
+              this.onItemChecked(element.id, true)
+            });
+          }
+        }
+
         this.listOfCurrentPageData = this.diburseList
         this.total_count = res?.total_count
-        this.onAllChecked(true)
-        this.refreshCheckedStatus();
+
         this.api_call_loader['listLoader'] = false
       } else {
         this.api_call_loader['listLoader'] = false
@@ -282,7 +301,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     this.isDirty = false;
     //find branch name from branch list in getbranches api
     let mybranchName = this.branchList.find(item => item.id == this.scheduclePickUpForm.value.branch)
-    this.scheduleList.push({ ...this.scheduclePickUpForm.value, branchName: mybranchName.branch_name });
+    // this.scheduleList.push({ ...this.scheduclePickUpForm.value, branchName: mybranchName.branch_name });
 
     let data = new FormData();
     data.append('branch', this.scheduclePickUpForm.get('branch').value ? this.scheduclePickUpForm.get('branch').value : '')

@@ -19,17 +19,17 @@ export class ViewBranchComponent implements OnInit {
   empPage = 1;
   empPageSize = 30;
   employeeList: any = []
-  emp_total_count : any;
+  emp_total_count: any;
 
   jwelerPage = 1;
   jwelerPageSize = 30;
   jwelerList: any = []
-    jweler_total_count :any
+  jweler_total_count: any
 
   vaultPage = 1;
   vaultPageSize = 30;
   vaultList: any = []
-    vaults_total : any;
+  vaults_total: any;
   ngOnInit(): void {
     this.acRoute.queryParams.subscribe((params => {
       if (params['id']) {
@@ -103,16 +103,73 @@ export class ViewBranchComponent implements OnInit {
       if (res?.success) {
         this.employeeList = res?.data?.results
         this.emp_total_count = res?.data?.total_count
-         this.api_loader['employee'] = false
+        this.api_loader['employee'] = false
       } else {
         this.message.error(res?.message)
-         this.api_loader['employee'] = false
+        this.api_loader['employee'] = false
       }
     })
   }
 
-  getJwellerList() { }
+  getJwellerList(tableFilter?) {
+    if (this.api_loader['jweler']) {
+      return
+    }
+    this.api_loader['jweler'] = true
+    let data = {}
+    if (this._currBranchId) {
+      data['filter_by_branch'] = this._currBranchId
+    }
 
-  getVaultsList() { }
+    if (tableFilter) {
+      this.jwelerPage = tableFilter?.pageIndex;
+      this.jwelerPageSize = tableFilter?.pageSize;
+      data['page'] = this.jwelerPage
+      data['limit'] = this.jwelerPageSize
+    } else {
+      data['page'] = this.jwelerPage
+      data['limit'] = this.jwelerPageSize
+    }
+
+    this.http.getDistributorsList(data).subscribe((res: any) => {
+      if (res?.success) {
+        this.jwelerList = res?.data?.results
+        this.jweler_total_count = res?.data?.total_count
+        this.api_loader['jweler'] = false
+      } else {
+        this.message.error(res?.message)
+        this.api_loader['jweler'] = false
+      }
+    })
+  }
+
+  getVaultsList(tableFilter?) {
+    this.api_loader['vaults'] = true;
+    let data = {}
+    if (this._currBranchId) {
+      data['branch'] = this._currBranchId;
+    }
+    if (tableFilter) {
+      this.vaultPage = tableFilter?.pageIndex;
+      this.vaultPageSize = tableFilter?.pageSize;
+      data['page'] = this.vaultPage
+      data['limit'] = this.vaultPageSize
+    }
+    else {
+      data['page'] = this.vaultPage
+      data['limit'] = this.vaultPageSize
+    }
+    
+    this.http.getVaultList(data).subscribe((res: any) => {
+      if (res?.success) {
+        this.vaultList = res?.data?.results
+        this.vaults_total = res?.data?.total_count
+        this.api_loader['vaults'] = false
+      } else {
+        this.message.error(res?.message)
+        this.api_loader['vaults'] = false
+      }
+    })
+  }
 
 }

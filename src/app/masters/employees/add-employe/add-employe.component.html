@@ -1,10 +1,25 @@
 <nz-card [nzLoading]="isEditMode ? cardLoader : null">
+  <div class="d-flex justify-content-center">
+
+    <div class="profile-pic mb-5">
+      <!-- <span nz-icon nzType="camera" nzTheme="fill" class="upload-button" ></span>
+      <i *ngIf="profileImage.length==0" nz-icon nzType="user" style=" border-radius: 50%; font-size: 75px;"
+        id="output"></i>
+      <img *ngIf="profileImage.length>0" [src]="profileImage" id="output" /> -->
+      <div class="round">
+        <nz-avatar [nzSize]="94" [nzSrc]="url" nzIcon="user"></nz-avatar>
+        <i nz-icon style="font-size: 20px; position:absolute;left:51.4%" nzType="camera" nzTheme="fill" (click)=" this.fileList = [];isModalOpen = true" class="text-primary upload-button"></i>
+      </div>
+    </div>
+
+  </div>
   <form nz-form [formGroup]="addEmployeeForm" class="row">
     <!-- firstName -->
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Employee First Name</nz-form-label>
       <nz-form-control [nzSpan]="14" [nzErrorTip]="firstNameErrorTpl">
-        <input nz-input noSpecialCharacter avoidNumbers placeholder="Enter First Name" formControlName="firstName" (change)="isDirty = true" />
+        <input nz-input noSpecialCharacter avoidNumbers placeholder="Enter First Name" formControlName="firstName"
+          (change)="isDirty = true" />
         <ng-template #firstNameErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your first name!</ng-container>
         </ng-template>
@@ -14,8 +29,9 @@
     <!-- lastName -->
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Employee Last Name</nz-form-label>
-      <nz-form-control [nzSpan]="14"  [nzErrorTip]="lastNameErrorTpl">
-        <input nz-input noSpecialCharacter avoidNumbers placeholder="Enter Last Name" formControlName="lastName" (change)="isDirty = true"/>
+      <nz-form-control [nzSpan]="14" [nzErrorTip]="lastNameErrorTpl">
+        <input nz-input noSpecialCharacter avoidNumbers placeholder="Enter Last Name" formControlName="lastName"
+          (change)="isDirty = true" />
         <ng-template #lastNameErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your last name!</ng-container>
         </ng-template>
@@ -25,8 +41,8 @@
     <!-- emp code -->
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Employee Code</nz-form-label>
-      <nz-form-control [nzSpan]="14"  [nzErrorTip]="codeErrorTpl">
-        <input nz-input   placeholder="Enter Employee Code" formControlName="employeeCode" (change)="isDirty = true"/>
+      <nz-form-control [nzSpan]="14" [nzErrorTip]="codeErrorTpl">
+        <input nz-input placeholder="Enter Employee Code" formControlName="employeeCode" (change)="isDirty = true" />
         <ng-template #codeErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please input your Employee code!</ng-container>
         </ng-template>
@@ -36,14 +52,15 @@
     <!-- associatedTeam -->
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Associated Team</nz-form-label>
-      <nz-form-control [nzSpan]="14"  [nzErrorTip]="associatedTeamErrorTpl">
-        <nz-select formControlName="associatedTeam" nzShowSearch nzAllowClear (nzFocus)="getTeamDepartments()" nzPlaceHolder="Please Select Associated Team" (click)="isDirty = true">
+      <nz-form-control [nzSpan]="14" [nzErrorTip]="associatedTeamErrorTpl">
+        <nz-select formControlName="associatedTeam" nzShowSearch nzAllowClear (nzFocus)="getTeamDepartments()"
+          nzPlaceHolder="Please Select Associated Team" (click)="isDirty = true">
           <nz-option *ngFor="let teamDepartment of teamDepartmentList" [nzValue]="teamDepartment.id"
             [nzLabel]="teamDepartment.name"></nz-option>
-            <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
-              <span nz-icon nzType="loading" class="loading-icon"></span>
-              Loading Data...
-            </nz-option>
+          <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+            <span nz-icon nzType="loading" class="loading-icon"></span>
+            Loading Data...
+          </nz-option>
         </nz-select>
         <ng-template #associatedTeamErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please select your Associated Team!</ng-container>
@@ -54,14 +71,15 @@
     <!-- designation -->
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Designation</nz-form-label>
-      <nz-form-control [nzSpan]="14"  [nzErrorTip]="designationErrorTpl">
-        <nz-select formControlName="designation" nzShowSearch nzAllowClear (nzFocus)="getDesignations()" nzPlaceHolder="Please Select Designation" (click)="isDirty = true">
+      <nz-form-control [nzSpan]="14" [nzErrorTip]="designationErrorTpl">
+        <nz-select formControlName="designation" nzShowSearch nzAllowClear (nzFocus)="getDesignations()"
+          nzPlaceHolder="Please Select Designation" (click)="isDirty = true">
           <nz-option *ngFor="let designation of  designationsList" [nzValue]="designation.id"
             [nzLabel]="designation.name"></nz-option>
-            <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
-              <span nz-icon nzType="loading" class="loading-icon"></span>
-              Loading Data...
-            </nz-option>
+          <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+            <span nz-icon nzType="loading" class="loading-icon"></span>
+            Loading Data...
+          </nz-option>
         </nz-select>
         <ng-template #designationErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please select your Designation!</ng-container>
@@ -72,9 +90,11 @@
     <!-- role -->
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Work Role</nz-form-label>
-      <nz-form-control [nzSpan]="14"  [nzErrorTip]="roleErrorTpl">
-        <nz-select formControlName="role" nzShowSearch nzAllowClear (nzFocus)="getRoles()" nzPlaceHolder="Please Select Work Role" (click)="isDirty = true">
-          <nz-option *ngFor="let role of roleList" (click)="isDirty = true" [nzValue]="role.id" [nzLabel]="role.name"></nz-option>
+      <nz-form-control [nzSpan]="14" [nzErrorTip]="roleErrorTpl">
+        <nz-select formControlName="role" nzShowSearch nzAllowClear (nzFocus)="getRoles()"
+          nzPlaceHolder="Please Select Work Role" (click)="isDirty = true">
+          <nz-option *ngFor="let role of roleList" (click)="isDirty = true" [nzValue]="role.id" [nzLabel]="role.name">
+          </nz-option>
           <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
             <span nz-icon nzType="loading" class="loading-icon"></span>
             Loading Data...
@@ -89,15 +109,16 @@
     <!-- reportingManager -->
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Reporting Manager</nz-form-label>
-      <nz-form-control [nzSpan]="14"  [nzErrorTip]="reportingManagerErrorTpl">
-        <nz-select formControlName="reportingManager" nzShowSearch nzAllowClear nzPlaceHolder="Please Select Reporting Manager" (nzFocus)="getReportingManagers()" (click)="isDirty = true">
+      <nz-form-control [nzSpan]="14" [nzErrorTip]="reportingManagerErrorTpl">
+        <nz-select formControlName="reportingManager" nzShowSearch nzAllowClear
+          nzPlaceHolder="Please Select Reporting Manager" (nzFocus)="getReportingManagers()" (click)="isDirty = true">
           <nz-option class=" text-capitalize" *ngFor="let manager of reportingManagersList" [nzValue]="manager.id"
             [nzLabel]="manager?.first_name +' '+ manager?.last_name"></nz-option>
-            <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
-              <span nz-icon nzType="loading" class="loading-icon"></span>
-              Loading Data...
-            </nz-option>
-          </nz-select>
+          <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+            <span nz-icon nzType="loading" class="loading-icon"></span>
+            Loading Data...
+          </nz-option>
+        </nz-select>
         <ng-template #reportingManagerErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')">Please select your Reporting Manager!</ng-container>
         </ng-template>
@@ -107,9 +128,10 @@
     <!-- branch -->
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Assign Branch</nz-form-label>
-      <nz-form-control [nzSpan]="14"  nzErrorTip="Please select Branch">
+      <nz-form-control [nzSpan]="14" nzErrorTip="Please select Branch">
 
-        <nz-select  formControlName="branch"  nzMode="multiple"  [nzMaxTagCount]="1" (nzFocus)=" getBranches()" nzPlaceHolder="Please select branch" (click)="isDirty = true" nzShowSearch nzAllowClear>
+        <nz-select formControlName="branch" nzMode="multiple" [nzMaxTagCount]="1" (nzFocus)=" getBranches()"
+          nzPlaceHolder="Please select branch" (click)="isDirty = true" nzShowSearch nzAllowClear>
           <nz-option *ngFor="let option of branchList" [nzLabel]="option.branch_name" [nzValue]="option.id"></nz-option>
           <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
             <span nz-icon nzType="loading" class="loading-icon"></span>
@@ -122,10 +144,12 @@
     <!-- mobileNum -->
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Mobile No</nz-form-label>
-      <nz-form-control [nzSpan]="14"  [nzErrorTip]="mobileNumErrorTpl">
-        <input nz-input OnlyNumber placeholder="Enter Mobile No" formControlName="mobileNum" max="10" placeHolder="Please enter mobile no." (change)="isDirty = true"/>
+      <nz-form-control [nzSpan]="14" [nzErrorTip]="mobileNumErrorTpl">
+        <input nz-input OnlyNumber placeholder="Enter Mobile No" formControlName="mobileNum" max="10"
+          placeHolder="Please enter mobile no." (change)="isDirty = true" />
         <ng-template #mobileNumErrorTpl let-control>
-          <ng-container *ngIf="control.hasError('required') || control.hasError('pattern')">Please input your Mobile number!</ng-container>
+          <ng-container *ngIf="control.hasError('required') || control.hasError('pattern')">Please input your Mobile
+            number!</ng-container>
         </ng-template>
       </nz-form-control>
     </nz-form-item>
@@ -133,10 +157,12 @@
     <!-- email -->
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Email ID</nz-form-label>
-      <nz-form-control [nzSpan]="14"  [nzErrorTip]="emailErrorTpl">
-        <input autocomplete="off" nz-input formControlName="email" placeholder="xyz@gmail.com" type="email" (change)="isDirty = true" />
+      <nz-form-control [nzSpan]="14" [nzErrorTip]="emailErrorTpl">
+        <input autocomplete="off" nz-input formControlName="email" placeholder="xyz@gmail.com" type="email"
+          (change)="isDirty = true" />
         <ng-template #emailErrorTpl let-control>
-          <ng-container *ngIf="control.hasError('email') || control.hasError('pattern')">The input is not valid E-mail!</ng-container>
+          <ng-container *ngIf="control.hasError('email') || control.hasError('pattern')">The input is not valid E-mail!
+          </ng-container>
           <ng-container *ngIf="control.hasError('required')">Please input your E-mail!</ng-container>
         </ng-template>
       </nz-form-control>
@@ -146,26 +172,31 @@
       <!-- password -->
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Password</nz-form-label>
-        <nz-form-control [nzSpan]="14"  nzErrorTip="Please input your password!">
+        <nz-form-control [nzSpan]="14" nzErrorTip="Please input your password!">
           <nz-input-group [nzSuffix]="suffixTemplate">
-            <input autocomplete="off" [type]="passwordVisible ? 'text' : 'password'" nz-input formControlName="password" (ngModelChange)="validateConfirmPassword()" (change)="isDirty = false" placeholder="Enter your password"/>
-          </nz-input-group> 
+            <input autocomplete="off" [type]="passwordVisible ? 'text' : 'password'" nz-input formControlName="password"
+              (ngModelChange)="validateConfirmPassword()" (change)="isDirty = false"
+              placeholder="Enter your password" />
+          </nz-input-group>
           <ng-template #suffixTemplate>
-            <i nz-icon [nzType]="passwordVisible ? 'eye-invisible' : 'eye'" (click)="passwordVisible = !passwordVisible"></i>
+            <i nz-icon [nzType]="passwordVisible ? 'eye-invisible' : 'eye'"
+              (click)="passwordVisible = !passwordVisible"></i>
           </ng-template>
         </nz-form-control>
       </nz-form-item>
-      
+
 
       <!-- confirm password-->
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Confirm Password</nz-form-label>
-        <nz-form-control [nzSpan]="14"  [nzErrorTip]="passwordErrorTpl">
+        <nz-form-control [nzSpan]="14" [nzErrorTip]="passwordErrorTpl">
           <nz-input-group [nzSuffix]="suffixTemplate2">
-            <input [type]="confirmPasswordVisible ? 'text' : 'password'" nz-input formControlName="confirm" placeholder="confirm your password" (change)="isDirty = true"/>
+            <input [type]="confirmPasswordVisible ? 'text' : 'password'" nz-input formControlName="confirm"
+              placeholder="confirm your password" (change)="isDirty = true" />
           </nz-input-group>
           <ng-template #suffixTemplate2>
-            <i nz-icon [nzType]="confirmPasswordVisible ? 'eye-invisible' : 'eye'" (click)="confirmPasswordVisible = !confirmPasswordVisible"></i>
+            <i nz-icon [nzType]="confirmPasswordVisible ? 'eye-invisible' : 'eye'"
+              (click)="confirmPasswordVisible = !confirmPasswordVisible"></i>
           </ng-template>
           <ng-template #passwordErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please confirm your password!</ng-container>
@@ -175,20 +206,6 @@
       </nz-form-item>
 
     </ng-container>
-
-    <!-- status -->
-    <!-- <nz-form-item class="col-lg-6">
-      <nz-form-label [nzSpan]="9" nzRequired class="text-left">Status</nz-form-label>
-      <nz-form-control [nzSpan]="14"  [nzErrorTip]="statusErrorTpl">
-        <nz-select formControlName="status" nzPlaceHolder="Select Status">
-          <nz-option [nzValue]="'Active'" nzLabel="Active"></nz-option>
-          <nz-option [nzValue]="'Inactive'" nzLabel="Inactive"></nz-option>
-        </nz-select>
-        <ng-template #statusErrorTpl let-control>
-          <ng-container *ngIf="control.hasError('required')">Please select Status!</ng-container>
-        </ng-template>
-      </nz-form-control>
-    </nz-form-item> -->
   </form>
 </nz-card>
 
@@ -199,3 +216,19 @@
       [nzLoading]="isOkLoading" [disabled]="addEmployeeForm.invalid ? true : false">Save</button>
   </div>
 </div>
+
+<section>
+
+
+  <nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="'Update Employee Profile'" [nzWidth]="'600px'"
+    (nzOnCancel)="handleCancelModal()" [nzFooter]="null">
+    <nz-upload nzListType="picture" nzType="drag" [nzAccept]="'.img, .jpeg, .png, .jpg'"
+      [nzBeforeUpload]="beforeUploadName" [nzMultiple]="false" [(nzFileList)]="fileList">
+      <p class="ant-upload-text">Drag and Drop Profile Image</p>
+      <p class="ant-upload-text">or</p>
+      <button class="mt-md-4" nz-button nzType="primary">Upload</button>
+    </nz-upload>
+
+  </nz-modal>
+
+</section>

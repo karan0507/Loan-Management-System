@@ -28,7 +28,7 @@
                 <ul nz-menu>
                     <li >
                         <ng-container>
-                            <div *ngxPermissionsOnly="'edit_auth_policy'" nz-menu-item (click)="openModal(i,data?.pk,data?.value)"> <span class="m-l-5">Edit</span> </div>
+                            <div *ngxPermissionsOnly="'edit_auth_policy'" nz-menu-item (click)="openModal(i,data?.pk,data?.value,data.rule_text)"> <span class="m-l-5">Edit</span> </div>
                         </ng-container>
                     
                         
@@ -64,66 +64,30 @@
 <nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="modalTitle" [nzContent]="modalContent" [nzFooter]="modalFooter"
     [nzClosable]="true" [nzWidth]="600" (nzOnCancel)="handlecancel()">
 
-    <!-- <ng-template #modalTitle1>Edit Maximum Loan Amount</ng-template>
-    <ng-template #modalTitle2>
-        <div>Edit Maximum No. of Loans</div>
-        <p class=" font-size-12">Maximum No. of Loans Per Cusomer</p>
-    </ng-template>
-    <ng-template #modalTitle1>Edit Maximum Loan Am</ng-template> -->
     <ng-template #modalContent>
-        <!-- loan amount form  -->
-        <form nz-form [formGroup]="loanAmountForm" *ngIf="formValue==0 || formValue==2">
+        <form nz-form [formGroup]="authorizationForm">
             <nz-form-item>
                 <nz-form-label [nzSpan]="24" class=" text-left">{{formlabel1}}</nz-form-label>
                 <nz-form-control [nzSpan]="24" >
                     <input type="text" nz-input formControlName="currentLoanAmount" readonly placeholder="Type New Value" />
-                    <!-- <span class="text-primary" *ngIf="rupeesValue.length>0">{{'₹'+(rupeesValue)}}</span> -->
-                    <!-- <ng-template #amountErrorTpl let-control>
-                        <ng-container *ngIf="control.hasError('required')">Please input amount!</ng-container>
-                    </ng-template> -->
+
                 </nz-form-control>
             </nz-form-item>
             <nz-form-item>
                 <nz-form-label [nzSpan]="24" class=" text-left">{{formlabel2}}</nz-form-label>
                 <nz-form-control [nzSpan]="24" [nzErrorTip]="amountErrorTpl">
                     <input type="text" nz-input formControlName="newLoanAmount" placeholder="Type New Value" allowDecimal/>
-                    <!-- <span class="text-primary" *ngIf="rupeesValue.length>0">{{'₹'+(rupeesValue)}}</span> -->
-                    <ng-template #amountErrorTpl let-control>
+                   <ng-template #amountErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please input amount!</ng-container>
                     </ng-template>
                 </nz-form-control>
             </nz-form-item>
         </form>
 
-        <!-- No. of loans form  -->
-        <form nz-form [formGroup]="NumOfloanForm" *ngIf="formValue==1">
-            <nz-form-item>
-                <nz-form-label [nzSpan]="24" class=" text-left">Current Maximum No. of Loans</nz-form-label>
-                <nz-form-control [nzSpan]="24" [nzErrorTip]="amountErrorTpl">
-                    <input type="text" nz-input formControlName="currentNumOFLoan" readonly placeholder="Type New Value" />
-                    <!-- <span class="text-primary" *ngIf="rupeesValue.length>0">{{'₹'+(rupeesValue)}}</span> -->
-                    <ng-template #amountErrorTpl let-control>
-                        <ng-container *ngIf="control.hasError('required')">Please input No. of loan!</ng-container>
-                    </ng-template>
-                </nz-form-control>
-            </nz-form-item>
-            <nz-form-item>
-                <nz-form-label [nzSpan]="24" class=" text-left">New Maximum No. of Loans</nz-form-label>
-                <nz-form-control [nzSpan]="24" [nzErrorTip]="amountErrorTpl">
-                    <input type="text" nz-input formControlName="newNumOFLoan" placeholder="Type New Value" OnlyNumber noSpecialCharacter />
-                    <!-- <span class="text-primary" *ngIf="rupeesValue.length>0">{{'₹'+(rupeesValue)}}</span> -->
-                    <ng-template #amountErrorTpl let-control>
-                        <ng-container *ngIf="control.hasError('required')">Please input No. of loan!</ng-container>
-                    </ng-template>
-                </nz-form-control>
-            </nz-form-item>
-        </form>
     </ng-template>
     <ng-template #modalFooter>
         <button nz-button nzType="default" (click)="handlecancel()">Cancel</button>
-        <button nz-button  nzType="primary" *ngIf="formValue==0" [disabled]="!loanAmountForm.valid" (click)="onSave($event)" [nzLoading]="isOkLoading">Save</button>
-        <button nz-button  nzType="primary" *ngIf="formValue==1" [disabled]="!NumOfloanForm.valid" (click)="onSave($event)" [nzLoading]="isOkLoading">Save</button>
-        <button nz-button  nzType="primary" *ngIf="formValue==2" [disabled]="!loanAmountForm.valid" (click)="onSave($event)" [nzLoading]="isOkLoading">Save</button>
+        <button nz-button  nzType="primary" [disabled]="!authorizationForm.valid" (click)="onSave()" [nzLoading]="isOkLoading">Save</button>
     </ng-template>
 
 </nz-modal>
