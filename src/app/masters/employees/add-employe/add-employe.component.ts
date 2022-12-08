@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
+import { NzUploadFile } from 'ng-zorro-antd/upload';
 import { Observable } from 'rxjs';
 import { ComponentCanDeactivate } from 'src/app/shared/interfaces/component-can-deactivate';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
@@ -20,6 +21,7 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
   branchData: string[] = [];
   passwordVisible: boolean = false;
   confirmPasswordVisible: boolean = false;
+  isModalOpen: boolean = false
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private route: Router,
     private acRoute: ActivatedRoute, public global: GlobalServicesService) {
   }
@@ -73,6 +75,7 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
     formData.append('designation', this.addEmployeeForm.get('designation').value);
     formData.append('reporting_manager', this.addEmployeeForm.get('reportingManager').value);
     formData.append('role', this.addEmployeeForm.get('role').value);
+    formData.append('profile_image', this._currentFileName)
     let branch: any[] = [this.addEmployeeForm.get('branch').value];
     formData.append('branches_assigned', JSON.stringify(this.addEmployeeForm.get('branch').value));
     // formData.append('is_active', this.addEmployeeForm.get('status').value == "Active" ? 'active' : 'inactive');
@@ -94,6 +97,32 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
     }, err => this.isOkLoading = false);
   }
 
+
+  fileList: any = [];
+  _currentFileName: any
+  url : any
+  beforeUploadName = (file: NzUploadFile): boolean => {
+    let reader = new FileReader();
+    if (!((file?.type == 'img') || (file?.type == 'jpeg') || (file?.type == 'png') || (file?.type == 'image/jpeg') || (file?.type == 'image/png'))) {
+      this.fileList = [];
+      this._currentFileName = null;
+      this.message.error('Please check the file type')
+      return false
+    }
+    this.fileList = [];
+    this.fileList = this.fileList.concat(file);
+    this._currentFileName = file;
+    console.log(this._currentFileName);
+    reader.readAsDataURL(this._currentFileName);
+    reader.onload = () => {
+      this.url = reader.result; 
+    };
+    this.isModalOpen = false
+    return false;
+  };
+  handleCancelModal() {
+    this.isModalOpen = false;
+   }
 
   handleCancel(e: MouseEvent): void {
     console.log(this.addEmployeeForm.value);
@@ -149,17 +178,17 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
     return {};
   };
   // Filter Loader
-  isLoading:boolean=false;
+  isLoading: boolean = false;
   //get team departments
   teamDepartmentList: any[];
   getTeamDepartments() {
-    this.isLoading=true;
+    this.isLoading = true;
     this.http.getTeamDepartments().subscribe(res => {
       if (res?.success) {
-        this.isLoading=false;
+        this.isLoading = false;
         this.teamDepartmentList = res?.data;
       } else {
-        this.isLoading=false;
+        this.isLoading = false;
         this.message.error(res?.message);
       }
     })
@@ -168,13 +197,13 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
   //get designations
   designationsList: any[];
   getDesignations() {
-    this.isLoading=true;
+    this.isLoading = true;
     this.http.getDesignations().subscribe(res => {
       if (res?.success) {
-        this.isLoading=false;
+        this.isLoading = false;
         this.designationsList = res?.data;
       } else {
-        this.isLoading=false;
+        this.isLoading = false;
         this.message.error(res?.message);
       }
     })
@@ -183,13 +212,13 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
   //get roles
   roleList: any[];
   getRoles() {
-    this.isLoading=true;
+    this.isLoading = true;
     this.http.getRoles().subscribe(res => {
       if (res?.success) {
-        this.isLoading=false;
+        this.isLoading = false;
         this.roleList = res?.data;
       } else {
-        this.isLoading=false;
+        this.isLoading = false;
         this.message.error(res?.message);
       }
     })
@@ -198,13 +227,13 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
   //get reporting manager
   reportingManagersList: any[];
   getReportingManagers() {
-    this.isLoading=true;
+    this.isLoading = true;
     this.http.getReportingManagers().subscribe(res => {
       if (res?.success) {
-        this.isLoading=false;
+        this.isLoading = false;
         this.reportingManagersList = res?.data?.results;
       } else {
-        this.isLoading=false;
+        this.isLoading = false;
         this.message.error(res?.message);
       }
     })
@@ -213,15 +242,15 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
   //get branches
 
   getBranches() {
-    this.isLoading=true;
+    this.isLoading = true;
     this.http.getBranchList().subscribe((res: any) => {
       if (res?.success) {
-        this.isLoading=false;
+        this.isLoading = false;
         this.branchList = res?.data?.results
         // console.log(typeof (this.branchList));
 
       } else {
-        this.isLoading=false;
+        this.isLoading = false;
         this.message.error(res?.message);
       }
     })

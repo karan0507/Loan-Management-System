@@ -108,7 +108,7 @@
             <nz-card class="card-bg-light" [nzLoading]="api_loader['employee']">
                 <ng-template #botTotalCount>
                     <div class="font-weight-semibold">
-                        <b>{{total_count}} Results Found </b>
+                        <b>{{emp_total_count}} Results Found </b>
                     </div>
                 </ng-template>
                 <div class="totalCount">
@@ -121,7 +121,7 @@
                         <thead>
                             <tr>
                                 <th>Sr no.</th>
-                                <th>Employee Name</th>
+                                <th class="text-left text-wrap">Employee Name</th>
                                 <th>Employee Code </th>
                                 <th>Mobile</th>
                                 <th>Email</th>
@@ -129,13 +129,14 @@
                         </thead>
                         <tbody>
                             <tr *ngFor="let employee of employeeList; index as i">
-                                <td nzWidth="5rem" *ngIf="empPage === 1">{{i+1}}</td>
-                                <td nzWidth="5rem" *ngIf="empPage > 1">{{((empPage-1)*empPageSize)+(i+1)}}</td>
-                                <td nzWidth="10rem" class="text-left text-wrap">
+                                <td *ngIf="empPage === 1">{{i+1}}</td>
+                                <td *ngIf="empPage > 1">{{((empPage-1)*empPageSize)+(i+1)}}</td>
+                                <td class="text-left text-wrap">
                                     <a routerLink="/masters/employee/view-employee"
-                                        [queryParams]="{id: employee.id}">{{employee.first_name ? employee.first_name :'-'}} {{employee?.last_name ? (' ' + employee?.last_name) : '-'}}</a>
+                                        [queryParams]="{id: employee.id}">{{employee.first_name ? employee.first_name
+                                        :'-'}} {{employee?.last_name ? (' ' + employee?.last_name) : '-'}}</a>
                                 </td>
-                                <td>{{employee?.employee_name_code ? employee?.employee_name_code : '-'}} </td>
+                                <td>{{employee?.employee_code ? employee?.employee_code : '-'}} </td>
                                 <td>{{employee?.mobile ? employee?.mobile: '-'}}</td>
                                 <td>{{employee?.email ? employee?.email : '-'}}</td>
                             </tr>
@@ -154,26 +155,48 @@
                     </div>
                 </ng-template>
             </nz-page-header>
+
+
+
             <nz-card class="card-bg-light" [nzLoading]="api_loader['jweler']">
-                <nz-table #basicTable [nzData]="details?.distributor_assigned" [nzFrontPagination]="false"
-                    [nzShowSizeChanger]="false" class="p-0" [nzScroll]="{ x: '', y: '50vh' }">
-                    <thead>
-                        <tr>
-                            <th>Jweller Firm</th>
-                            <th>Jweller Firm Code </th>
-                            <th>Mobile</th>
-                            <th>Email</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr *ngFor="let dist of details?.distributor_assigned; index as i">
-                            <td>{{dist?.distributor_firm_name ? dist?.distributor_firm_name: '-'}}</td>
-                            <td>{{dist?.distributor_firm_code ? dist?.distributor_firm_code : '-'}} </td>
-                            <td>{{dist?.mobile ? dist?.mobile: '-'}}</td>
-                            <td>{{dist?.email ? dist?.email : '-'}}</td>
-                        </tr>
-                    </tbody>
-                </nz-table>
+                <div class="totalCount">
+                    <ng-template #jwelerCount>
+                        <div class="font-weight-semibold">
+                            <b>{{jweler_total_count}} Results Found </b>
+                        </div>
+                    </ng-template>
+
+                    <nz-table #basicTable [nzData]="jwelerList" [nzTotal]="jweler_total_count"
+                        [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="jwelerPage"
+                        [nzPageSize]="jwelerPageSize" [nzShowTotal]="jwelerCount"
+                        (nzQueryParams)="jwelerList[0] ? getJwellerList($event) : null" class="p-0"
+                        [nzScroll]="{ x: '', y: '50vh' }">
+                        <thead>
+                            <tr>
+                                <th>Sr no.</th>
+                                <th class="text-left">Jweller Firm</th>
+                                <th>Jweller Firm Code </th>
+                                <th>Mobile</th>
+                                <th>Email</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let dist of jwelerList; index as i">
+                                <td *ngIf="jwelerPage === 1">{{i+1}}</td>
+                                <td *ngIf="jwelerPage > 1">{{((jwelerPage-1)*jwelerPageSize)+(i+1)}}</td>
+                                <td class="text-left">
+                                    <a [routerLink]="['/distributors/view-distributor']" [queryParams]="{id:dist.id,tabSection:0}">
+                                        {{dist?.firm_name  ? dist?.firm_name : '-'}} </a>
+                                </td>
+                                <td>{{dist?.firm_code ? dist?.firm_code : '-'}} </td>
+                                <td>{{dist?.mobile ? dist?.mobile: '-'}}</td>
+                                <td>{{dist?.email ? dist?.email : '-'}}</td>
+                            </tr>
+                        </tbody>
+                    </nz-table>
+                </div>
+
+
             </nz-card>
 
             <!-- Vaults -->
@@ -188,21 +211,37 @@
                 </ng-template>
             </nz-page-header>
             <nz-card class="card-bg-light" [nzLoading]="api_loader['vaults']">
-                <nz-table #basicTable [nzData]="details?.vault_assigned" [nzFrontPagination]="false"
-                    [nzShowSizeChanger]="false" class="p-0" [nzScroll]="{ x: '', y: '50vh' }">
-                    <thead>
-                        <tr>
-                            <th>Vault Name</th>
-                            <th>Vault Code </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr *ngFor="let vault of details?.vault_assigned; index as i">
-                            <td>{{vault?.vault_name ? vault?.vault_name: '-'}}</td>
-                            <td>{{vault?.vault_code ? vault?.vault_code : '-'}} </td>
-                        </tr>
-                    </tbody>
-                </nz-table>
+                <div class="totalCount">
+                    <ng-template #vaultCount>
+                        <div class="font-weight-semibold">
+                            <b>{{vaults_total}} Results Found </b>
+                        </div>
+                    </ng-template>
+
+                    <nz-table #basicTable [nzData]="vaultList" [nzTotal]="vaults_total"
+                        [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="vaultPage"
+                        [nzPageSize]="vaultPageSize" [nzShowTotal]="vaultCount"
+                        (nzQueryParams)="vaultList[0] ? getVaultsList($event) : null" class="p-0"
+                        [nzScroll]="{ x: '', y: '50vh' }">
+                        <thead>
+                            <tr>
+                                <th>Sr no.</th>
+                                <th>Vault Name</th>
+                                <th>Vault Code </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let vault of vaultList; index as i">
+                                <td *ngIf="vaultPage === 1">{{i+1}}</td>
+                                <td *ngIf="vaultPage > 1">{{((vaultPage-1)*vaultPageSize)+(i+1)}}</td>
+                                <td>{{vault?.vault_name ? vault?.vault_name: '-'}}</td>
+                                <td>{{vault?.vault_code ? vault?.vault_code : '-'}} </td>
+                            </tr>
+                        </tbody>
+                    </nz-table>
+                </div>
+
+
             </nz-card>
 
         </div>

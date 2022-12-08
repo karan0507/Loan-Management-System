@@ -206,14 +206,17 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
   }
 
   checkRadio(id) {
-  
+    console.log(this.addrPrrof.controls.length, this.addrPrrof.controls);
+    
     for (let i = 0; i < this.addrPrrof.controls.length; i++) {
-   
+      console.log(i, this.addrPrrof.controls[i].get('confirm_address').value);
+      
       if (i !== id) {
-        this.addrPrrof.controls[i].get('confirm_address').setValue(false);
-      }else{
-        this.addrPrrof.controls[i].get('confirm_address').setValue(true);
+        this.addrPrrof.controls[i].get('confirm_address').setValue(false,{ emitEvent: false });
       }
+      // else{
+      //   this.addrPrrof.controls[i].get('confirm_address').setValue(true);
+      // }
     
     }
   }
@@ -223,10 +226,8 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
   getCustomerDetails() {
     this.cardLoader = true;
     if (this.isEdit) {
-      // this.customerForm.markAllAsTouched()
       this.getDistributotrsList()
       this.getStates();
-      // this.getCustomerDocumentsMaster();
     }
     this.http.getCustomersDetails(this._currCustomerId).subscribe((res: any) => {
       if (res?.success) {

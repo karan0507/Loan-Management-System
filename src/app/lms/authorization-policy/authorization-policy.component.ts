@@ -27,7 +27,7 @@ export class AuthorizationPolicyComponent implements OnInit {
     "value" : ""
   };
   authTableData:any;
-  loanAmountForm: FormGroup;
+  authorizationForm: FormGroup;
   NumOfloanForm: any;
   percentageLoanform:any;
   api_loader={listLoader : false};
@@ -62,94 +62,49 @@ export class AuthorizationPolicyComponent implements OnInit {
   formlabel1;
   formlabel2;
   modalTitle:any;
-  openModal(formValue,id,amount) {
+  openModal(formValue,id,amount,text) {
     this.isModalOpen=true;
-    this.currentamount=amount
-    this.formValue=formValue
+    this.modalTitle = 'Edit ' + text;
+    this.currentamount = amount
+    this.formValue = formValue
     this.pk=id;
-    if(formValue==0){
-      this.modalTitle="Edit Maximum Loan Amount"
-      this.formlabel1="Current Maximum Loan Amount";
-      this.formlabel2="New Maximum Loan Amount";
-      this.loanAmountForm = this.formBuilder.group({
+   
+      this.formlabel1="Current " + text;
+      this.formlabel2="New " + text;
+      this.authorizationForm = this.formBuilder.group({
         currentLoanAmount: [this.currentamount],
         newLoanAmount: [null, [Validators.required, Validators.pattern("^[0-9.]*$")]],
       });
-    } else if(formValue==2){
-      this.modalTitle="Edit Maximum Percentage Of Loan Value"
-      this.formlabel1="Current Percentage Of  Loan Value"
-      this.formlabel2="New Percentage of Loan Value"
-      this.loanAmountForm = this.formBuilder.group({
-        currentLoanAmount: [this.currentamount],
-        newLoanAmount: [null, [Validators.required, Validators.pattern("^[0-9.]*$")]],
-      });
-    }
-    else{
-      this.modalTitle="Edit Maximum No. Of Loans"
-      this.NumOfloanForm = this.formBuilder.group({
-        currentNumOFLoan: [this.currentamount],
-        newNumOFLoan: ['', [Validators.required, Validators.pattern("^[0-9.]*$")]],
-      });
-    }
+    
   }
 
   handlecancel() {
     this.isModalOpen = false;
-    this.loanAmountForm.reset();
+    this.authorizationForm.reset();
     this.pk=null;
     this.isOkLoading=false;
 
   }
 
-  onSave(event) {
+  onSave() {
     this.isOkLoading = true;
-    event = this.formValue
-    // this.formValue = event;
-    // console.log(event);
-    
-    if(event == 0 || event==2){
-      let formData = new FormData();
-      formData.append('authorization_pk',this.pk);
-      formData.append('value', this.loanAmountForm.get('newLoanAmount').value);
-      this.http.updateAuthorizationPolicyForLoan(formData).subscribe((res:any)=>{
-         if(res?.success){
-            this.message.success(res?.message);
-            this.isOkLoading=false;
-            this.isModalOpen=false;
-            this.getAuthorizationPolicy();
-            this.loanAmountForm.reset();
-            this.loanAmountForm.get('newLoanAmount').clearValidators();
-         } else{
-             this.message.error(res?.message);
-             this.isOkLoading=false;
-             this.loanAmountForm.reset();
-             this.isModalOpen=false;
-          
-         }
-
-      })
-    } else if(event == 1){
-
-      let custFormData = new FormData();
-
-      custFormData.append('authorization_pk',this.pk);
-      custFormData.append('value', this.NumOfloanForm.get('newNumOFLoan').value);
-      this.http.updateAuthorizationPolicyForLoan(custFormData).subscribe((res:any)=>{
-        if(res?.success){
+    let formData = new FormData();
+    formData.append('authorization_pk',this.pk);
+    formData.append('value', this.authorizationForm.get('newLoanAmount').value);
+    this.http.updateAuthorizationPolicyForLoan(formData).subscribe((res:any)=>{
+       if(res?.success){
           this.message.success(res?.message);
           this.isOkLoading=false;
-          this.isModalOpen = false;
+          this.isModalOpen=false;
           this.getAuthorizationPolicy();
-          this.NumOfloanForm.reset();
-          this.NumOfloanForm(custFormData).get('newNumOFLoan').clearValidators();  
-        } else {
-          this.message.error(res?.message);
-          this.NumOfloanForm.reset();
-          this.isModalOpen = false;
-
-        }
-      })
-
-    }
+          this.authorizationForm.reset();
+          this.authorizationForm.get('newLoanAmount').clearValidators();
+       } else{
+           this.message.error(res?.message);
+           this.isOkLoading=false;
+           this.authorizationForm.reset();
+           this.isModalOpen=false;
+       }
+    })
   }
 }
