@@ -130,9 +130,6 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
         let endTimeArr =  this.valEndTime.split(':');
         this.newEndTime = new Date().setHours(endTimeArr[0], endTimeArr[1], endTimeArr[2], 0);
         this.scheduclePickUpForm.get('endtime').patchValue(this.newEndTime)
-        // this.scheduclePickUpForm.get('endtime').patchValue(time.toLocaleString('en-GB'))
-
-
 
       }
       // (moment(this.currPickupDetails?.end_time).format("hh:mm:ss")).toDate()
@@ -299,10 +296,8 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
   saveDetails() {
 
     this.isDirty = false;
-    //find branch name from branch list in getbranches api
     let mybranchName = this.branchList.find(item => item.id == this.scheduclePickUpForm.value.branch)
-    // this.scheduleList.push({ ...this.scheduclePickUpForm.value, branchName: mybranchName.branch_name });
-
+  
     let data = new FormData();
     data.append('branch', this.scheduclePickUpForm.get('branch').value ? this.scheduclePickUpForm.get('branch').value : '')
     data.append('delivery_agent', this.scheduclePickUpForm.get('pick_up_agent').value ? this.scheduclePickUpForm.get('pick_up_agent').value : 4)

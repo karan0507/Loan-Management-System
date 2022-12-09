@@ -176,6 +176,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
           confirm_address: [data?.confirm_address, [Validators.required]],
           pincode: [data?.pincode, [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
           id: [data.id],
+          address_type : [data?.address_type,[Validators.required]]
         });
       } else {
         return this.fb.group({
@@ -186,6 +187,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
           confirm_address: [data?.confirm_address, [Validators.required]],
           pincode: [data?.pincode, [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
           id: [data.id],
+          address_type : [data?.address_type,[Validators.required]]
         });
       }
     } else {
@@ -197,6 +199,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
         pincode: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
         id: [null],
         confirm_address: [false, [Validators.required]],
+        address_type : ['Manual',[Validators.required]]
       });
     }
   }
