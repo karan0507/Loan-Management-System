@@ -575,6 +575,10 @@ public getDistributorLenderList(data){
     return this.http.post(this.url + 'delivery/add-pickup-drop-delivery/', data);
   }
 
+  public editPickupDrop(id, data) {
+    return this.http.put(this.url + 'edit-pickup-drop-delivery/'+id,data);
+  }
+
   public getDeliveryDisbursedLoanList(data) {
     return this.http.get(this.url + 'delivery/get-disburse-loan-list/', { params: data });
   }

@@ -127,7 +127,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
         this.scheduclePickUpForm.get('date').patchValue(this.currPickupDetails?.date)
         this.scheduclePickUpForm.get('starttime').patchValue(this.newFormat)
         this.valEndTime = this.currPickupDetails?.end_time
-        let endTimeArr =  this.valEndTime.split(':');
+        let endTimeArr = this.valEndTime.split(':');
         this.newEndTime = new Date().setHours(endTimeArr[0], endTimeArr[1], endTimeArr[2], 0);
         this.scheduclePickUpForm.get('endtime').patchValue(this.newEndTime)
 
@@ -297,19 +297,20 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
 
     this.isDirty = false;
     let mybranchName = this.branchList.find(item => item.id == this.scheduclePickUpForm.value.branch)
-  
+
     let data = new FormData();
     data.append('branch', this.scheduclePickUpForm.get('branch').value ? this.scheduclePickUpForm.get('branch').value : '')
     data.append('delivery_agent', this.scheduclePickUpForm.get('pick_up_agent').value ? this.scheduclePickUpForm.get('pick_up_agent').value : 4)
     data.append('delivery_type', "PICKUP")
-
-    data.append('start_time', this.scheduclePickUpForm.get('starttime').value ? moment(this.scheduclePickUpForm.get('starttime').value).format("YYYY-MM-DD h:mm:ss") : '')
-    data.append('end_date', this.scheduclePickUpForm.get('endtime').value ? moment(this.scheduclePickUpForm.get('endtime').value).format("YYYY-MM-DD h:mm:ss") : '');
+    
+    data.append('start_time', this.scheduclePickUpForm.get('starttime').value ? moment(this.scheduclePickUpForm.get('starttime').value).format("YYYY-MM-DD HH:mm:ss") : '')
+    data.append('end_date', this.scheduclePickUpForm.get('endtime').value ? moment(this.scheduclePickUpForm.get('endtime').value).format("YYYY-MM-DD HH:mm:ss") : '');
     data.append('date', this.scheduclePickUpForm.get('date').value ? moment(this.scheduclePickUpForm.get('date').value).format("YYYY-MM-DD") : '');
 
     data.append('disburse_loans', JSON.stringify(Array.from(this.setOfCheckedId)))
     this.api_call_loader['btnLoader'] = true;
-    this.http.schedulePickupDrop(data).subscribe((res: any) => {
+    let url = this.isEdit ? this.http.editPickupDrop(this.currDeliveryId, data) : this.http.schedulePickupDrop(data)
+    url.subscribe((res: any) => {
       if (res?.success) {
         this.api_call_loader['btnLoader'] = false;
         this.message.success(res?.message);

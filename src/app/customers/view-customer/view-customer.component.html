@@ -19,8 +19,8 @@
             <h5 class="mb-0 align-self-center">Customer Name:</h5>
             <label class="ml-3 text-muted">{{(AdminDetails?.customer_details?.first_name ?
                 AdminDetails?.customer_details?.first_name :'-') + (AdminDetails?.customer_details?.middle_name ?
-                AdminDetails?.customer_details?.middle_name :'-') + (AdminDetails?.customer_details?.last_name ?
-                AdminDetails?.customer_details?.last_name :'-')
+                ' ' + AdminDetails?.customer_details?.middle_name :'-') + (AdminDetails?.customer_details?.last_name ?
+                ' ' +  AdminDetails?.customer_details?.last_name :'-')
 
                 }}</label>
         </div>
@@ -701,6 +701,11 @@
                 </nz-page-header>
                 <nz-card class="card-bg-light">
                     <div class="row">
+                        <div class="col-md-3 d-flex flex-column">
+                            <label class="text-muted">Acc Holder Name</label>
+                            <h6>{{AdminDetails?.customer_details?.bank?.account_holder_name ?
+                                AdminDetails?.customer_details?.bank?.account_holder_name:'-'}}</h6>
+                        </div>
                         <div class="col-md-3 d-flex flex-column">
                             <label class="text-muted">Bank Name</label>
                             <h6>{{AdminDetails?.customer_details?.bank?.bank_name ?
