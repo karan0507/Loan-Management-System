@@ -1,11 +1,13 @@
 <nz-card [nzLoading]="cardLoader">
     <div class="text-right mb-3 d-flex flex-wrap justify-content-end">
+        <nz-avatar [nzSize]="94" [nzSrc]="url" class="mr-3" nzIcon="user"></nz-avatar>
         <label class="d-flex justify-content-end font-size-14 align-self-center text-muted mr-3 mb-3 mb-md-0 "> Status:
             <span class="text-dark mx-3">{{details?.status ? details?.status : 'Not Found'}}</span>
             <span nz-icon *ngIf="details?.status == 'Inactive'"  nzType="close-circle" class="align-self-center text-danger" nzTheme="outline"></span>
             <span nz-icon *ngIf="details?.status == 'Active'" nzType="check-circle" class="align-self-center text-success" nzTheme="outline"></span>
             <span nz-icon *ngIf="details?.status == 'Pending'" nzType="exclamation-circle"  class="align-self-center text-warning" nzTheme="outline"></span>
         </label>
+       
 
         <button  class="text-muted" [nzTrigger]="'click'" [nzClickHide]="false" nz-button nz-dropdown
             [nzDropdownMenu]="editMenu">
@@ -24,6 +26,16 @@
     <app-status-change-modal [isModalOpen]="isModalOpen" [stackHolder]="'for_employee'" [isOkLoading]="isOkLoading" (statusChange)="onStatusChange($event)" (closeModal)="isModalOpen= $event"></app-status-change-modal>
 
     <section>
+        <!-- <div class="d-flex justify-content-center">
+
+            <div class="profile-pic mb-5">
+              <div class="round">
+                <nz-avatar [nzSize]="94" [nzSrc]="url" nzIcon="user"></nz-avatar>
+                <i nz-icon style="font-size: 20px; position:absolute;left:51.4%" nzType="camera" nzTheme="fill" (click)="fileList = [];isModalOpen = true" class="text-primary upload-button"></i>
+              </div>
+            </div>
+        
+          </div> -->
         <div class="row mb-3">
 
             <nz-page-header class="header_bg_dark" [nzTitle]="firmDetails">

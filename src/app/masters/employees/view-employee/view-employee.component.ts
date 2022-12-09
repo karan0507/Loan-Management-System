@@ -17,7 +17,8 @@ export class ViewEmployeeComponent implements OnInit {
   ngOnInit(): void {
    this.getVaultDetails();
   }
-   
+  fileList : any = []
+  url : any
   details:any;
   cardLoader:boolean;
   employeeId:any;
@@ -34,9 +35,10 @@ export class ViewEmployeeComponent implements OnInit {
       this.cardLoader=false;
       if (res?.success) {
         this.details = res?.data;
-      } else {
+        this.url = res?.data?.profile_image
+     } else {
         this.message.error(res?.message);
-      }
+       }
     })
   }
 

@@ -104,12 +104,12 @@
                             <nz-input-group [nzAddOnBefore]="relationPre">
                                 <ng-template #relationPre>
                                     <nz-select class="mr-2" nzPlaceHolder="Select relation type" (click)="isDirty= true"
-                                    formControlName="relation_type" nzShowSearch nzAllowClear>
-                                    <nz-option *ngFor="let item of relationShipData" [nzValue]="item?.id"
-                                        [nzLabel]="item?.relation"></nz-option>
-                                </nz-select>
+                                        formControlName="relation_type" nzShowSearch nzAllowClear>
+                                        <nz-option *ngFor="let item of relationShipData" [nzValue]="item?.id"
+                                            [nzLabel]="item?.relation"></nz-option>
+                                    </nz-select>
                                 </ng-template>
-                                <input type="text" max="10"  nz-input  formControlName="relation_name"
+                                <input type="text" max="10" nz-input formControlName="relation_name"
                                     placeholder="Enter your name" />
                             </nz-input-group>
                         </nz-form-control>
@@ -236,6 +236,20 @@
                         <div class="col-md-6">
                             <label nz-radio formControlName="confirm_address" (click)="checkRadio(i)">Is Primary</label>
                         </div>
+
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Address Type
+                                </nz-form-label>
+                                <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please select your address type!">
+                                    <nz-radio-group formControlName="address_type">
+                                        <label nz-radio [nzValue]="'Manual'">Manual</label>
+                                        <label nz-radio [nzValue]="'KYC'">KYC</label>
+                                    </nz-radio-group>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                       
                     </div>
                 </div>
             </div>
@@ -390,7 +404,8 @@
     </nz-card>
     <div class="total-section text-center">
         <div class="d-flex justify-content-end m-3">
-            <button nz-button nzType="link" routerLink="/customer/view-customer" [queryParams]="{id:_currCustomerId}">View Dashboard</button>
+            <button nz-button nzType="link" routerLink="/customer/view-customer"
+                [queryParams]="{id:_currCustomerId}">View Dashboard</button>
             <button nz-button class="text-black border-dark px-5 ml-3" nzType="default" (click)="customerForm.reset()"
                 nzGhost>Reset</button>
             <button nz-button nzType="primary" [nzLoading]="saveBtnLoader"

@@ -75,7 +75,10 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
     formData.append('designation', this.addEmployeeForm.get('designation').value);
     formData.append('reporting_manager', this.addEmployeeForm.get('reportingManager').value);
     formData.append('role', this.addEmployeeForm.get('role').value);
-    formData.append('profile_image', this._currentFileName)
+    if(this._currentFileName){
+      formData.append('profile_image', this._currentFileName)
+    }
+    
     let branch: any[] = [this.addEmployeeForm.get('branch').value];
     formData.append('branches_assigned', JSON.stringify(this.addEmployeeForm.get('branch').value));
     // formData.append('is_active', this.addEmployeeForm.get('status').value == "Active" ? 'active' : 'inactive');
@@ -143,6 +146,8 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
     this.http.getSpecificEmployee(this.editId).subscribe(res => {
       if (res?.success) {
         const data = res?.data;
+        this.url = res?.data?.profile_image;
+        // this._currentFileName = this.url
         this.addEmployeeForm.get('firstName').setValue(data.first_name);
         this.addEmployeeForm.get('lastName').setValue(data.last_name);
         this.addEmployeeForm.get('email').setValue(data.email);

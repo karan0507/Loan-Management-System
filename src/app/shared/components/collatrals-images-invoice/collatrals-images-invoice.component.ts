@@ -59,6 +59,8 @@ export class CollatralsImagesInvoiceComponent implements OnInit {
   
 
  openFile(item?){
+  console.log(item, "Test");
+  
   window.open(item)
  }
 
