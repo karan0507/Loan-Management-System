@@ -62,6 +62,7 @@ export class AddBranchComponent implements OnInit, ComponentCanDeactivate {
     formData.append('state', this.addBranchForm.get('state').value);
     formData.append('pincode', this.addBranchForm.get('pinCode').value);
     formData.append('branch_contact_number', this.addBranchForm.get('contactNum').value);
+    formData.append('email', this.addBranchForm.get('email').value);
     // formData.append('is_active', this.addBranchForm.get('status').value == "Active" ? 'active' : 'inActive');
 
     this.isEditMode ? formData.append('branch_id', this.editId) : '';
@@ -105,6 +106,7 @@ export class AddBranchComponent implements OnInit, ComponentCanDeactivate {
         this.addBranchForm.get('state').setValue(data.state.id);
         this.addBranchForm.get('pinCode').setValue(data.pincode);
         this.addBranchForm.get('contactNum').setValue(data.branch_contact_number);
+        this.addBranchForm.get('email').setValue(data.email);
         // this.addBranchForm.get('status').setValue(data.status);
         this.addBranchForm.get('branchCode').setValue(data.branch_code);
         this.pincodeList = data.pincodes_assigned;
