@@ -19,7 +19,7 @@ export class HttpService {
     // https://api.kvix.in  prod
     // https://devapi.kvix.in/  dummy
     if (location.origin == 'https://admin.kvix.in') {
-      dynamic_url = 'https://api.kvix.in'
+      dynamic_url = 'https://api.kvix.in/'
     } else if (location.origin == '') {
       dynamic_url = 'https://devapi.kvix.in/'
     } else {
