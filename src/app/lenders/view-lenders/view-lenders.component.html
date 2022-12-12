@@ -285,19 +285,19 @@
                         <div class="row">
                             <div class="col-md-3 d-flex flex-column">
                                 <label class="text-muted">Amount Received</label>
-                                <h6>{{lender?.amt_received? lender?.amt_received: 'Not Found'}}</h6>
+                                <h6>{{lender?.amt_received? lender?.amt_received: '0'}}</h6>
                             </div>
                             <div class="col-md-3 d-flex flex-column">
                                 <label class="text-muted">Amount Disbursed as Loans</label>
-                                <h6>{{lender?.amt_disbursed_as_loan? lender?.amt_disbursed_as_loan: 'Not Found'}}</h6>
+                                <h6>{{lender?.amt_disbursed_as_loan? lender?.amt_disbursed_as_loan: '0'}}</h6>
                             </div>
                             <div class="col-md-3 d-flex flex-column">
                                 <label class="text-muted">Amount Outstanding</label>
-                                <h6>{{lender?.amt_outstanding? lender?.amt_outstanding: 'Not Found'}}</h6>
+                                <h6>{{lender?.amt_outstanding? lender?.amt_outstanding: '0'}}</h6>
                             </div>
                             <div class="col-md-3 d-flex flex-column">
                                 <label class="text-muted">NBFC Line Given</label>
-                                <h6>{{lender?.nbfc_line_given? lender?.nbfc_line_given: 'Not Found'}}</h6>
+                                <h6>{{lender?.nbfc_line_given? lender?.nbfc_line_given: '0'}}</h6>
                             </div>
                         </div>
                     </nz-card>
