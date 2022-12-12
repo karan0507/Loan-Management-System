@@ -158,7 +158,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" nzRequired class="text-left">Email ID</nz-form-label>
       <nz-form-control [nzSpan]="14" [nzErrorTip]="emailErrorTpl">
-        <input autocomplete="off" nz-input formControlName="email" placeholder="xyz@gmail.com" type="email"
+        <input nz-input formControlName="email" placeholder="xyz@gmail.com" type="text"
           (change)="isDirty = true" />
         <ng-template #emailErrorTpl let-control>
           <ng-container *ngIf="control.hasError('email') || control.hasError('pattern')">The input is not valid E-mail!
@@ -174,7 +174,7 @@
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">Password</nz-form-label>
         <nz-form-control [nzSpan]="14" nzErrorTip="Please input your password!">
           <nz-input-group [nzSuffix]="suffixTemplate">
-            <input autocomplete="off" [type]="passwordVisible ? 'text' : 'password'" nz-input formControlName="password"
+            <input [type]="passwordVisible ? 'text' : 'password'" nz-input formControlName="password"
               (ngModelChange)="validateConfirmPassword()" (change)="isDirty = false"
               placeholder="Enter your password" />
           </nz-input-group>

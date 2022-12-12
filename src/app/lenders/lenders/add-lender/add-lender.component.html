@@ -22,7 +22,7 @@
     </nz-form-item>
 
     <nz-form-item class="col-lg-6">
-      <nz-form-label [nzSpan]="9" nzRequired class="text-left">Address Line 2</nz-form-label>
+      <nz-form-label [nzSpan]="9" class="text-left">Address Line 2</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="'Please check Address Line 2'">
         <input nz-input formControlName="addressLine2" placeholder="Enter Address Line 2" (change)="isDirty = true" />
         <ng-template #addressLine2ErrorTpl let-control>
@@ -185,7 +185,7 @@
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">IFSC Code</nz-form-label>
         <nz-form-control [nzSpan]="14"  [nzErrorTip]="'Please check IFSC Code'">
-          <input nz-input formControlName="ifscCode" placeholder="Enter IFSC Code" noSpecialCharacter />
+          <input nz-input formControlName="ifscCode"  (keyup)="getBankBranch($event)" placeholder="Enter IFSC Code" noSpecialCharacter />
           <ng-template #ifscCodeErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your IFSC code!</ng-container>
           </ng-template>
@@ -216,21 +216,43 @@
     <h5 class="my-3">KYC Details</h5>
     <div formGroupName="kyc" class="row">
       <nz-form-item class="col-lg-6">
-        <nz-form-label [nzSpan]="9" nzRequired class="text-left">Aadhar Card no</nz-form-label>
-        <nz-form-control [nzSpan]="14"  [nzErrorTip]="'Please check Aadhar Card No'">
-          <input nz-input formControlName="aadharNum" placeholder="Enter Aadhar Card no" OnlyNumber noSpecialCharacter/>
+        <nz-form-label [nzSpan]="9" nzRequired class="text-left">CIN Code</nz-form-label>
+        <nz-form-control [nzSpan]="14"  [nzErrorTip]="'Please check CIN Code'">
+          <input nz-input formControlName="cinNumber" placeholder="Enter CIN Code" OnlyNumber noSpecialCharacter/>
           <ng-template #aadharNumErrorTpl let-control>
-            <ng-container *ngIf="control.hasError('required')">Please input your aadhar card no!</ng-container>
+            <ng-container *ngIf="control.hasError('required')">Please enter your CIN Code!</ng-container>
           </ng-template>
         </nz-form-control>
       </nz-form-item>
 
       <nz-form-item class="col-lg-6">
-        <nz-form-label [nzSpan]="9" nzRequired class="text-left">PAN no</nz-form-label>
-        <nz-form-control [nzSpan]="14"  [nzErrorTip]="'Please check PAN no'">
-          <input nz-input formControlName="panNum"  placeholder="Enter PAN Card no" noSpecialCharacter/>
+        <nz-form-label [nzSpan]="9" nzRequired class="text-left">PAN No</nz-form-label>
+        <nz-form-control [nzSpan]="14"  [nzErrorTip]="'Please check PAN No'">
+          <input nz-input formControlName="panNum"  placeholder="Enter PAN Card No" noSpecialCharacter/>
           <ng-template #panNumErrorTpl let-control>
-            <ng-container *ngIf="control.hasError('required')">Please input your PAN no!</ng-container>
+            <ng-container *ngIf="control.hasError('required')">Please input your PAN No!</ng-container>
+          </ng-template>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item class="col-lg-6">
+        <nz-form-label [nzSpan]="9" nzRequired class="text-left">GST No</nz-form-label>
+        <nz-form-control [nzSpan]="14"  [nzErrorTip]="'Please check GST No'">
+          <input nz-input formControlName="gstNum"  placeholder="Enter GST No" noSpecialCharacter/>
+          <ng-template #panNumErrorTpl let-control>
+            <ng-container *ngIf="control.hasError('required')">Please input your GST No!</ng-container>
+          </ng-template>
+        </nz-form-control>
+      </nz-form-item>
+
+      <nz-form-item class="col-lg-6">
+        <nz-form-label [nzSpan]="9" nzRequired class="text-left">Date of Incorporation</nz-form-label>
+        <nz-form-control [nzSpan]="14"  [nzErrorTip]="'Please select date of incorporation'">
+          <nz-date-picker nzInputReadOnly="true" formControlName="dateOfIncorporation" [nzDisabledDate]="disabledDate"
+          nzAllowClear class="w-100" (click)="isDirty = true"></nz-date-picker>
+          <!-- <input nz-input formControlName="dateOfIncorporation"  placeholder="Select Date of Incorporation" noSpecialCharacter/> -->
+          <ng-template #panNumErrorTpl let-control>
+            <ng-container *ngIf="control.hasError('required')">Please select your Date of Incorporation!</ng-container>
           </ng-template>
         </nz-form-control>
       </nz-form-item>
