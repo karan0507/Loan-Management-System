@@ -34,7 +34,7 @@ export class AddBranchComponent implements OnInit, ComponentCanDeactivate {
       city: ['', [Validators.required]],
       state: ['', [Validators.required]],
       pinCode: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
-      contactNum: ['', [Validators.required,Validators.pattern(/^-?(0|[1-9]\d*)?$/)]],
+      contactNum: ['', [Validators.required,Validators.pattern(/^-?(0|[0-9]\d*)?$/)]],
       email:['', [Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")]],
       branchCode: [{ value: '', disabled: true }],
       assignPincodes: [{ value: '' }],
