@@ -163,4 +163,7 @@ export class CollateralsTableComponent implements OnInit {
     this.imageArray = [];
     this.expandedImage = null;
   }
+  openWindow(item){
+    window.open(item?.collateral_invoice_image)
+  }
 }
