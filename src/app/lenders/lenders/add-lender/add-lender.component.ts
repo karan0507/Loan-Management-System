@@ -101,7 +101,7 @@ export class AddLenderComponent implements OnInit, ComponentCanDeactivate {
     formData.append('ifsc_code', this.addLenderForm.get('bank').get('ifscCode').value);
     formData.append('branch', this.addLenderForm.get('bank').get('branch').value);
     formData.append('primary_upi', this.addLenderForm.get('bank').get('upiID').value);
-    formData.append('adhar_number', this.addLenderForm.get('kyc').get('cinNumber').value);
+    formData.append('cin_number', this.addLenderForm.get('kyc').get('cinNumber').value);
     formData.append('pan_number', this.addLenderForm.get('kyc').get('panNum').value);
     formData.append('gst_number', this.addLenderForm.get('kyc').get('gstNumber').value);
     formData.append('date_of_incorporation', moment(this.addLenderForm.get('kyc').get('dateOfIncorporation').value).format("YYYY-MM-DD"));
@@ -169,7 +169,7 @@ export class AddLenderComponent implements OnInit, ComponentCanDeactivate {
         this.addLenderForm.get('bank').get('ifscCode').setValue(data?.bank.ifsc_code);
         this.addLenderForm.get('bank').get('branch').setValue(data?.bank.branch);
         this.addLenderForm.get('bank').get('upiID').setValue(data?.bank.primary_upi);
-        this.addLenderForm.get('kyc').get('cinNumber').setValue(data?.kyc_detail.cin_no);
+        this.addLenderForm.get('kyc').get('cinNumber').setValue(data?.kyc_detail.cin_number);
         this.addLenderForm.get('kyc').get('panNum').setValue(data?.kyc_detail?.pan_no);
         this.addLenderForm.get('kyc').get('gstNumber').setValue(data?.kyc_detail.gst_number);
         this.addLenderForm.get('kyc').get('dateOfIncorporation').setValue(data?.kyc_detail?.date_of_incorporation)
