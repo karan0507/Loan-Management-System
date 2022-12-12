@@ -31,7 +31,7 @@
       </nz-form-control>
     </nz-form-item> -->
     <nz-form-item class="col-lg-6">
-      <nz-form-label [nzSpan]="9" nzRequired class="text-left">Address Line 2</nz-form-label>
+      <nz-form-label [nzSpan]="9" class="text-left">Address Line 2</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="addressLine2ErrorTpl">
         <input nz-input formControlName="addressLine2" placeholder="Enter Address Line 2" (change)="isDirty = true" />
         <ng-template #addressLine2ErrorTpl let-control>
@@ -84,6 +84,18 @@
         <input nz-input OnlyNumber formControlName="contactNum" placeholder="Enter Contact no" (change)="isDirty = true" />
         <ng-template #mobileNumErrorTpl let-control>
           <ng-container *ngIf="control.hasError('required')|| control.hasError('pattern')">Please input your Contact no!</ng-container>
+        </ng-template>
+      </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item class="col-lg-6">
+      <nz-form-label [nzSpan]="9" class="text-left">Email</nz-form-label>
+      <nz-form-control [nzSpan]="14"  [nzErrorTip]="'Please check your email'">
+        <input nz-input formControlName="addressLine2" placeholder="Enter branch email" (change)="isDirty = true" />
+        <ng-template #addressLine2ErrorTpl let-control>
+          <!-- <ng-container *ngIf="control.hasError('required')">Please input Address Line 2!</ng-container> -->
+          <ng-container *ngIf="control.hasError('required')">Please enter your email</ng-container>
+
         </ng-template>
       </nz-form-control>
     </nz-form-item>
