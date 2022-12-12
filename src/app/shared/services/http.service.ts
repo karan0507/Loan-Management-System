@@ -25,6 +25,8 @@ export class HttpService {
     } else {
       dynamic_url = 'https://devapi.kvix.in/'
     }
+    console.log(location.origin, dynamic_url);
+    
     return dynamic_url
   }
   globalUserPermissionsData = new ReplaySubject<any>();
