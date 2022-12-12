@@ -17,12 +17,12 @@ export class HttpService {
     // devadminkvix.dixitsir.com
     // devapikvix.dixitsir.com
 
-    if (location.origin == 'https://devadmin.kvix.in/') {
-      dynamic_url = 'https://devapi.kvix.in/'
+    if (location.origin == 'https://admin.kvix.in') {
+      dynamic_url = 'https://api.kvix.in'
     } else if (location.origin == '') {
-      dynamic_url = 'devapikvix.dixitsir.com'
+      dynamic_url = 'https://api.kvix.in'
     } else {
-      dynamic_url = 'https://devapi.kvix.in/'
+      dynamic_url = 'https://api.kvix.in'
     }
     return dynamic_url
   }
@@ -639,6 +639,11 @@ public getDistributorLenderList(data){
     return this.http.get(this.url + 'payout/get-loan-payout-list/', { params: data });
   }
 
+   //Payout
+   public getLMSPayoutList(data) {
+    return this.http.get(this.url + 'payout/get-loan-payout-lms-list/', { params: data });
+  }
+  
 
 }
 

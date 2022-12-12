@@ -1,3 +1,4 @@
+import { ActivatedRoute, Router } from '@angular/router';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
@@ -13,7 +14,8 @@ import * as moment from 'moment';
 })
 export class PayoutListComponent implements OnInit {
 
-  constructor(private formBuilder: FormBuilder, private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
+  constructor(private formBuilder: FormBuilder, private http: HttpService, private message: NzMessageService, public global: GlobalServicesService,
+    private acRoute: ActivatedRoute, private router: Router) { }
 
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
@@ -32,10 +34,11 @@ export class PayoutListComponent implements OnInit {
   };
 
 
-  loanList:any = []
+  loanList: any = []
   api_call_loader = {
     'listLoader': false,
-    'button': false
+    'button': false,
+    'lmsList': false
   }
   //  Table attributes
   dateFilterValues: any;
@@ -47,11 +50,35 @@ export class PayoutListComponent implements OnInit {
   distributorFilter: any;
   status: boolean;
 
+  lmsListData: any = []
+  lms_total_count: any = []
+  lmsPage = 1;
+  lmsLimit = '30';
+
+  selectedIndex: any
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
     this.getPayoutList()
+    this.acRoute.queryParams.subscribe((res: any) => {
+      if (res['tabSection']) {
+        this.selectedIndex = Number(res['tabSection']);
+      } else {
+        this.selectedIndex = 1
+      }
+      this.selectedIndex == 1 ? this.getPayoutList() : this.getLMSPayoutList()
+    })
+
   }
+
+
+  onTabChange(event) {
+    this.selectedIndex = event
+    this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.selectedIndex } });
+    // this.selectedIndex == 1 ? this.getPayoutList() : this.getLMSPayoutList()
+
+  }
+
 
   getPayoutList(tableFilter?) {
     this.api_call_loader['listLoader'] = true
@@ -96,6 +123,31 @@ export class PayoutListComponent implements OnInit {
     })
   }
 
+
+
+  getLMSPayoutList(tableFilter?) {
+    this.api_call_loader['lmsList'] = true
+    let data = {}
+    if (tableFilter) {
+      this.lmsPage = tableFilter?.pageIndex;
+      this.lmsLimit = tableFilter?.pageSize;
+      data['page'] = this.lmsPage
+      data['limit'] = this.lmsLimit
+    } else {
+      data['page'] = this.lmsPage
+      data['limit'] = this.lmsLimit
+    }
+    this.lmsListData  = []
+    this.http.getLMSPayoutList(data).subscribe((res: any) => {
+      if (res?.success) {
+        this.lmsListData = res?.data;
+        this.lms_total_count = res?.total_count
+        this.api_call_loader['lmsList'] = false
+      } else {
+        this.api_call_loader['lmsList'] = false
+      }
+    })
+  }
   resetFilters() {
     this.dateFilterValues = null;
     this.status = null
@@ -151,7 +203,7 @@ export class PayoutListComponent implements OnInit {
     if (this.isStatusModal) {
       formData.append('is_paid', this.statusChangeForm.get('status').value);
 
-      this.http.generatePayoutCopy(this.payoutId,formData).subscribe(res => {
+      this.http.generatePayoutCopy(this.payoutId, formData).subscribe(res => {
         if (res?.success) {
           this.api_call_loader['button'] = false;
           this.message.success(res?.message);
@@ -182,10 +234,10 @@ export class PayoutListComponent implements OnInit {
     }
   }
 
-  getLoansList(){
+  getLoansList() {
     let data = {}
-    this.http.getLMSLoansList(data).subscribe((res:any)=>{
-      if(res?.success){
+    this.http.getLMSLoansList(data).subscribe((res: any) => {
+      if (res?.success) {
         this.loanList = res?.data?.results
       }
     })

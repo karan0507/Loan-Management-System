@@ -1,6 +1,6 @@
 <nz-card>
-    <form nz-form [formGroup]="scheduclePickUpForm" [nzLayout]="'horizontal'" >
-        <h5 >Drop</h5>
+    <form nz-form [formGroup]="scheduclePickUpForm" [nzLayout]="'horizontal'">
+        <h5>Drop</h5>
         <div class="row">
             <!-- <nz-form-item class="col-lg-4 text-left">
                 <nz-form-label class="col-md-4" nzRequired >Branch Code</nz-form-label>
@@ -12,13 +12,11 @@
                  </nz-form-control>
              </nz-form-item> -->
             <nz-form-item class="col-lg-4 text-left">
-               <nz-form-label class="col-md-4" nzRequired >Branch Name</nz-form-label>
+                <nz-form-label class="col-md-4" nzRequired>Branch Name</nz-form-label>
                 <nz-form-control class="col-md-8" nzErrorTip="Please select branch">
                     <nz-select formControlName="branch" nzAllowClear nzShowSearch
-                    (nzFocus)="global.getDataForKeyEvent('branch',null)" 
-                    (nzOnSearch)="global.getDataForKeyEvent('branch',$event)"
-                    (click)="isDirty = true" 
-                    (ngModelChange)="getDisburseLoanList()" class="w-100"
+                        (nzFocus)="global.getDataForKeyEvent('branch',null)"
+                        (nzOnSearch)="global.getDataForKeyEvent('branch',$event)" (click)="isDirty = true" class="w-100"
                         nzPlaceHolder="Select Branch">
                         <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                             <span nz-icon nzType="loading" class="loading-icon"></span>
@@ -30,135 +28,140 @@
                     </nz-select>
                 </nz-form-control>
             </nz-form-item>
-            <nz-form-item class="col-lg-4">
-                <nz-form-label class="col-md-4"  nzRequired >Delivery Partner</nz-form-label>
-                <nz-form-control  class="col-md-8" nzErrorTip="Please select delivery dgent">
+            <nz-form-item class="d-flex justify-content-start text-left flex-wrap col-lg-4">
+                <nz-form-label nzRequired class="text-left">Delivery Partner</nz-form-label>
+                <nz-form-control nzErrorTip="Please select delivery dgent">
                     <!-- (nzOnSearch) -->
-                    <nz-select formControlName="pick_up_agent" nzAllowClear nzShowSearch 
-                    (nzFocus)="global.getDataForKeyEvent('delivery_partner',null, 'DROP')" 
-                    (nzOnSearch)="global.getDataForKeyEvent('delivery_partner',$event, 'DROP')"
-                    nzPlaceHolder="Select Delivery Partner">
+
+                    <nz-select formControlName="pick_up_agent" nzAllowClear nzShowSearch
+                        (nzFocus)="getDeliveryPartner()" (nzOnSearch)="getDeliveryPartner($event)"
+                        (click)="isDirty = true" nzPlaceHolder="Select Delivery Partner">
                         <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                             <span nz-icon nzType="loading" class="loading-icon"></span>
                             Loading Data...
                         </nz-option>
-                        <nz-option *ngFor="let item of global.searchList" [nzValue]="item?.id" [nzLabel]="item?.first_name"></nz-option>
+                        <nz-option *ngFor="let item of deliveryAgentList" [nzValue]="item?.id"
+                            [nzLabel]="item?.first_name"></nz-option>
+                        <!-- deliveryAgentList -->
                         <!-- <nz-option nzValue="SP" nzLabel="raj"></nz-option> -->
                     </nz-select>
                 </nz-form-control>
             </nz-form-item>
 
             <nz-form-item class="col-lg-4">
-                <nz-form-label  class="col-md-4" nzRequired >Date</nz-form-label>
-                <nz-form-control  class="col-md-8" nzErrorTip="Please select date">
-                    <nz-date-picker nzInputReadOnly="true" formControlName="date" [nzDisabledDate]="disabledDate" nzAllowClear class="w-100" (click)="isDirty = true"></nz-date-picker>
+                <nz-form-label class="col-md-4" nzRequired>Date</nz-form-label>
+                <nz-form-control class="col-md-8" nzErrorTip="Please select date">
+                    <nz-date-picker nzInputReadOnly="true" formControlName="date" [nzDisabledDate]="disabledDate"
+                        nzAllowClear class="w-100" (click)="isDirty = true"></nz-date-picker>
                 </nz-form-control>
             </nz-form-item>
 
             <nz-form-item class="col-lg-4">
-                <nz-form-label class="col-md-4" nzRequired >Start Time</nz-form-label>
-                <nz-form-control  class="col-md-8" nzErrorTip="Please select start time">
-                    <nz-time-picker nzInputReadOnly="true" formControlName="starttime" nzAllowClear class="w-100" (click)="isDirty = true"></nz-time-picker>
+                <nz-form-label class="col-md-4" nzRequired>Start Time</nz-form-label>
+                <nz-form-control class="col-md-8" nzErrorTip="Please select start time">
+                    <nz-time-picker nzInputReadOnly="true" formControlName="starttime" nzAllowClear class="w-100"
+                        (click)="isDirty = true"></nz-time-picker>
                 </nz-form-control>
             </nz-form-item>
 
             <nz-form-item class="d-flex justify-content-start text-left flex-wrap col-lg-4">
-                <nz-form-label class="col-md-5 text-left" nzRequired >End Time (Approx)</nz-form-label>
-                <nz-form-control  class="col-md-7"   nzErrorTip="Please select end time">
-                    <nz-time-picker nzInputReadOnly="true"  formControlName="endtime"
-                    [nzDisabledHours]="disabledTime"
-                    [nzDisabledMinutes]="disabledMinutes"
-                    [nzDisabledSeconds]="disabledSeconds"
-                     nzAllowClear class="w-100">
+                <nz-form-label class="col-md-5 text-left" nzRequired>End Time (Approx)</nz-form-label>
+                <nz-form-control class="col-md-7" nzErrorTip="Please select end time">
+                    <nz-time-picker nzInputReadOnly="true" formControlName="endtime" [nzDisabledHours]="disabledTime"
+                        [nzDisabledMinutes]="disabledMinutes" [nzDisabledSeconds]="disabledSeconds" nzAllowClear
+                        class="w-100">
                     </nz-time-picker>
                 </nz-form-control>
             </nz-form-item>
         </div>
     </form>
-   
-    
+
+
 </nz-card>
 
-<nz-card >
+<nz-card>
     <div nz-row nzAlign="middle" class="d-flex justify-content-between align-items-center mb-2">
-        <div><h5 >Loans Disbursed :</h5></div>
         <div>
-            <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear nzPlaceHolder="Filter By Jeweller Partner"
-            [(ngModel)]="distributorFilter" nzShowSearch
-            (nzFocus)="global.getDataForKeyEvent('distributor',null)" 
-            (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)"
-
-            (ngModelChange)="getDisburseLoanList()">
-            <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
-                <span nz-icon nzType="loading" class="loading-icon"></span>
-                Loading Data...
-            </nz-option>
-            <nz-option *ngFor="let distributor of global.searchList; index as i" [nzValue]="distributor?.id" [nzLabel]="distributor?.firm_name"></nz-option>
-        </nz-select>
+            <h5>Loans Disbursed :</h5>
         </div>
-      </div>
-    <div class="accordianLoanApp" *ngIf="diburseList?.length>0">
-        <div class="totalCount">
-            <nz-table #rowSelectionTable [nzData]="diburseList" [nzTotal]="total_count"  [nzFrontPagination]="false"
-            [nzShowSizeChanger]="true" [nzPageIndex]="dropPage" [nzPageSize]="dropPageLimit"
-            [nzShowTotal]="botTotalCount" [nzLoading]="api_call_loader['listLoader']">
-                <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
-                <!-- (nzQueryParams)="diburseList[0] ? getDisburseLoanList($event) : null" -->
-
-                <thead>
-                    <tr>
-                        <th nzWidth="3rem" [nzChecked]=" diburseList[0] ? checked : false"
-                            [nzIndeterminate]=" diburseList[0] ? indeterminate : false"
-                            (nzCheckedChange)="diburseList[0] ? onAllChecked($event) : false">
-                        </th>
-                        <th nzWidth="100px">#</th>
-                        <th>Jeweller Partner</th>
-                        <!-- <th>Location</th> -->
-                        <th>Loan ID</th>
-                        <th>Collateral ID</th>
-                        <th>Customer Name</th>
-                        <th>#Collaterals</th>
-                        <th>No. of Pieces</th>
-                        <th>Serial number</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <ng-container *ngFor="let data of diburseList; index as i">
-                        <tr>
-                            <td nzWidth="3rem" [nzChecked]="setOfCheckedId.has(data.id)" [nzDisabled]="data.disabled"
-                            (nzCheckedChange)="onItemChecked(data.id, $event)"></td>
-                            <td>1</td>
-                            <!-- <td>{{data.branchName}}</td> -->
-                            <td>{{data?.distributor_firm?.firm_name ? data?.distributor_firm?.firm_name : ''}}</td>
-                            <!-- <td>Wadi</td> -->
-                            <td>{{data?.loan_unique_id ? data?.loan_unique_id : '-'}}</td>  
-                            <td>{{data?.loan_collateral?.collateral_unique_id ? data?.loan_collateral?.collateral_unique_id : '-'}}</td>  
-                            <td>{{data?.customer ? (data?.customer?.first_name ? data?.customer?.first_name + ' ' + data?.customer?.last_name : (data?.customer?.last_name ? data?.customer?.last_name :'-')) : '-'}}</td>
-                            <td>{{data?.number_of_collaterels ? data?.number_of_collaterels : '-'}}</td>
-                            <td>{{data?.number_of_pieces ? data?.number_of_pieces : '-'}}</td>
-                            <td>{{data?.serial_number ? data?.serial_number : '-'}}</td>
-                        </tr>
-                    </ng-container>
-
-                </tbody>
-            </nz-table>
-            <ng-template #botTotalCount>
-                <div class="font-weight-semibold">
-                    <b>{{total_count ? total_count : '0'}} Results Found </b>
-                </div>
-            </ng-template>
+        <div>
+            <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" nzAllowClear
+                nzPlaceHolder="Filter By Jeweller Partner" [(ngModel)]="distributorFilter" nzShowSearch
+                (nzFocus)="global.getDataForKeyEvent('distributor',null)"
+                (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)" (ngModelChange)="getDisburseLoanList()">
+                <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
+                    <span nz-icon nzType="loading" class="loading-icon"></span>
+                    Loading Data...
+                </nz-option>
+                <nz-option *ngFor="let distributor of global.searchList; index as i" [nzValue]="distributor?.id"
+                    [nzLabel]="distributor?.firm_name"></nz-option>
+            </nz-select>
         </div>
     </div>
+    <div class="accordianLoanApp" *ngIf="diburseList?.length>0">
+        <div class="totalCount">
+                <nz-table #rowSelectionTable [nzData]="diburseList" [nzTotal]="total_count" [nzFrontPagination]="false"
+                    [nzShowSizeChanger]="true" [nzPageIndex]="dropPage" [nzPageSize]="dropPageLimit"
+                    [nzShowTotal]="botTotalCount" (nzQueryParams)="diburseList[0] ? getDisburseLoanList($event) : null"
+                    [nzLoading]="api_call_loader['listLoader']">
+                    <thead>
+                        <tr>
+                            <th nzWidth="3rem" [nzChecked]=" diburseList[0] ? checked : false"
+                                [nzIndeterminate]=" diburseList[0] ? indeterminate : false"
+                                (nzCheckedChange)="diburseList[0] ? onAllChecked($event) : false">
+                            </th>
+                            <th nzWidth="100px">#</th>
+                            <th>Jeweller Partner</th>
+                            <!-- <th>Location</th> -->
+                            <th>Loan ID</th>
+                            <th>Collateral ID</th>
+                            <th>Customer Name</th>
+                            <th>#Collaterals</th>
+                            <th>No. of Pieces</th>
+                            <th>Serial number</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container *ngFor="let data of diburseList; index as i">
+                            <tr>
+                                <td nzWidth="3rem" [nzChecked]="setOfCheckedId.has(data.id)"
+                                    [nzDisabled]="data.disabled" (nzCheckedChange)="onItemChecked(data.id, $event)">
+                                </td>
+                                <td>1</td>
+                                <!-- <td>{{data.branchName}}</td> -->
+                                <td>{{data?.distributor_firm?.firm_name ? data?.distributor_firm?.firm_name : ''}}</td>
+                                <!-- <td>Wadi</td> -->
+                                <td>{{data?.loan_unique_id ? data?.loan_unique_id : '-'}}</td>
+                                <td>{{data?.loan_collateral?.collateral_unique_id ?
+                                    data?.loan_collateral?.collateral_unique_id : '-'}}</td>
+                                <td>{{data?.customer ? (data?.customer?.first_name ? data?.customer?.first_name + ' ' +
+                                    data?.customer?.last_name : (data?.customer?.last_name ? data?.customer?.last_name
+                                    :'-')) : '-'}}</td>
+                                <td>{{data?.number_of_collaterels ? data?.number_of_collaterels : '-'}}</td>
+                                <td>{{data?.number_of_pieces ? data?.number_of_pieces : '-'}}</td>
+                                <td>{{data?.serial_number ? data?.serial_number : '-'}}</td>
+                            </tr>
+                        </ng-container>
+
+                    </tbody>
+                </nz-table>
+                <ng-template #botTotalCount>
+                    <div class="font-weight-semibold">
+                        <b>{{total_count ? total_count : '0'}} Results Found </b>
+                    </div>
+                </ng-template>
+            </div>
+        </div>
 
 </nz-card>
 
 
 <div class="total-section text-center">
     <div class="d-flex justify-content-end m-3">
-        <button nz-button class="text-black border-dark px-5" (click)="scheduclePickUpForm.reset()" nzType="default" nzGhost>Reset</button>
-        <button nz-button nzType="primary" [disabled]="scheduclePickUpForm.invalid || (diburseList?.length <= 0 || setOfCheckedId.size <= 0) ? true :false" class="ml-3  px-5 text-white border-0" (click)="saveDetails()">Save</button>
+        <button nz-button class="text-black border-dark px-5" (click)="scheduclePickUpForm.reset()" nzType="default"
+            nzGhost>Reset</button>
+        <button nz-button nzType="primary"
+            [disabled]="scheduclePickUpForm.invalid || (diburseList?.length <= 0 || setOfCheckedId.size <= 0) ? true :false"
+            class="ml-3  px-5 text-white border-0" (click)="saveDetails()">Save</button>
     </div>
 </div>
-
-
-

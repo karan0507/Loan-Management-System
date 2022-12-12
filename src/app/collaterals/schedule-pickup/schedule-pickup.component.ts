@@ -93,8 +93,6 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
         this.getDeliveryDetails();
       }
     })
-
-    // this.disabledtime()
   }
 
 
@@ -110,8 +108,6 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     data['id'] = this.currDeliveryId;
     this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
       if (res?.success) {
-
-
         this.currPickupDetails = res?.data[0];
         this.currPickupDetails.mapped_loans_disbursement.forEach(element => {
           this.listLoanScheduled.push(element);
@@ -146,8 +142,10 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     let data = {}
     data['delivery_type'] = "PICKUP"
     data['branch'] = this.scheduclePickUpForm.get('branch').value
-    this.api_call_loader['listLoader'] = true;
-
+    if (this.distributorFilter) {
+      data['page'] = 1;
+      data['distributor_firm'] = this.distributorFilter
+    }
     if (tableFilter) {
       this.pickupPage = tableFilter?.pageIndex;
       this.pickupPageLimit = tableFilter?.pageSize;
@@ -156,10 +154,6 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     } else {
       data['page'] = this.pickupPage
       data['limit'] = this.pickupPageLimit
-    }
-    if (this.distributorFilter) {
-      data['page'] = 1;
-      data['distributor_firm'] = this.distributorFilter
     }
 
 
@@ -300,7 +294,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
 
     let data = new FormData();
     data.append('branch', this.scheduclePickUpForm.get('branch').value ? this.scheduclePickUpForm.get('branch').value : '')
-    data.append('delivery_agent', this.scheduclePickUpForm.get('pick_up_agent').value ? this.scheduclePickUpForm.get('pick_up_agent').value : 4)
+    data.append('delivery_agent', this.scheduclePickUpForm.get('pick_up_agent').value ? this.scheduclePickUpForm.get('pick_up_agent').value : '')
     data.append('delivery_type', "PICKUP")
     
     data.append('start_time', this.scheduclePickUpForm.get('starttime').value ? moment(this.scheduclePickUpForm.get('starttime').value).format("YYYY-MM-DD HH:mm:ss") : '')
