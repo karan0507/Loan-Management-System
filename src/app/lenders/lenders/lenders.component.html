@@ -72,7 +72,7 @@
                         <td>₹ {{lender.amt_received ? lender.amt_received : '0'}}</td>
                         <td>₹ {{lender.amt_disbursed_as_loan ? lender.amt_disbursed_as_loan : '0'}}</td>
                         <td>₹ {{lender.amt_outstanding ? lender.amt_outstanding : '0'}}</td>
-                        <td>{{lender.verified_kyc}}</td>
+                        <td>{{lender.verified_kyc ? lender?.verified_kyc : '-'}}</td>
                         <td>{{lender.is_active}}</td>
                         <td nzRight>
                             <div>
