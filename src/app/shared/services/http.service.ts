@@ -23,7 +23,7 @@ export class HttpService {
     } else if (location.origin == '') {
       dynamic_url = 'devapikvix.dixitsir.com'
     } else {
-      dynamic_url = 'https://devapi.kvix.in/'
+      dynamic_url = 'https://api.kvix.in'
     }
     return dynamic_url
   }
@@ -577,7 +577,7 @@ public getDistributorLenderList(data){
   }
 
   public editPickupDrop(id, data) {
-    return this.http.put(this.url + 'edit-pickup-drop-delivery/'+id,data);
+    return this.http.put(this.url + 'delivery/edit-pickup-drop-delivery/'+id + '/',data);
   }
 
   public getDeliveryDisbursedLoanList(data) {

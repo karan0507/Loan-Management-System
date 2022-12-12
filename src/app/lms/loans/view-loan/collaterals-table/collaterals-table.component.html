@@ -118,7 +118,7 @@
         <div *ngIf="imageArray.length==0"><h2 class="text-center text-muted">No data found</h2></div>
         <div class="wrapper" *ngIf="isInvoiceModal && insideModal==false">
             <div class="img-area">
-                <div class="single-img" *ngFor="let item of imageArray"><img [src]="item?.collateral_invoice_image"></div>
+                <div class="single-img" *ngFor="let item of imageArray"><img (click)="openWindow(item)" [src]="item?.collateral_invoice_image"></div>
             </div>
         </div>
 
