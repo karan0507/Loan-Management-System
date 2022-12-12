@@ -49,7 +49,7 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
       associatedTeam: ['', [Validators.required]],
       designation: ['', [Validators.required]],
       role: ['', [Validators.required]],
-      reportingManager: ['', [Validators.required]],
+      reportingManager: [''],
       branch: [null, [Validators.required]],
       mobileNum: ['', [Validators.required, Validators.pattern('^[6-9][0-9]{9}$')]],
       email: ['', [Validators.required, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")]],
