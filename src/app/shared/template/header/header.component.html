@@ -24,7 +24,7 @@
                 </a>
             </li>
         </ul>
-       
+
         <ul class="nav-right" nz-menu>
             <!-- <li>
                 <a class="align-items-center">
@@ -34,11 +34,11 @@
                 </a>
              </li> -->
             <div class="align-self-center d-none d-md-block mr-md-3 px-md-0">
-               
+
                 <li nz-menu-item class="align-self-center">
                     <div class="m-l-10 my-2 d-flex align-self-center">
                         <p class="m-b-0 text-dark font-weight-semibold text-capitalize">{{firstName['data']}} {{' '}}
-                           {{lastName['data']}}</p>
+                            {{lastName['data']}}</p>
                         <!-- <p class="m-b-0 opacity-07 font-size-12">{{userDetails?.userId}} </p> -->
                     </div>
                 </li>
@@ -78,18 +78,20 @@
                     </ul>
                 </nz-dropdown-menu>
             </li> -->
-            <li >
+            <li>
                 <a (click)="quickViewToggle()">
                     <nz-avatar *ngIf="checkImage==false" [nzIcon]="'user'"></nz-avatar>
-                   <div  *ngIf="checkImage==true" style="width:100%;height:100%;">
-                    <img [src]="profileImage.data"  style="border-radius: 50%; height: 2.2rem; width: 2.2rem;"/>
-                   </div>
-                    
-             
-            </a>
+                    <div *ngIf="checkImage==true" style="width:100%;height:100%;">
+                        <img [src]="profileImage.data" style="border-radius: 50%; height: 2.2rem; width: 2.2rem;" />
+                    </div>
+
+
+                </a>
                 <nz-drawer [nzWidth]="350" [nzTitle]="null" [nzClosable]="false" [nzVisible]="quickViewVisible"
-                    nzPlacement="right" (nzOnClose)="quickViewToggle()" [nzCloseOnNavigation]="true" [nzCloseIcon]="true">
-                    <app-quick-view (foldedDrawer)=onDrawerCancel($event) [profileImage]="profileImage.data" (updatedImage)="updateImageAdded($event)"></app-quick-view>
+                    nzPlacement="right" (nzOnClose)="quickViewToggle()" [nzCloseOnNavigation]="true"
+                    [nzCloseIcon]="true">
+                    <app-quick-view (foldedDrawer)=onDrawerCancel($event) [profileImage]="profileImage.data"
+                        (updatedImage)="updateImageAdded($event)"></app-quick-view>
                 </nz-drawer>
             </li>
         </ul>
