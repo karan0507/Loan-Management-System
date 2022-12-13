@@ -24,7 +24,7 @@
 
       <!-- Address 2 -->
       <nz-form-item class="col-lg-6">
-        <nz-form-label [nzSpan]="9" nzRequired class="text-left">Address Line 2</nz-form-label>
+        <nz-form-label [nzSpan]="9" class="text-left">Address Line 2</nz-form-label>
         <nz-form-control [nzSpan]="14"  [nzErrorTip]="addressLine2ErrorTpl">
           <input nz-input formControlName="addressLine2" placeholder="Enter Address Line 2" (change)="isDirty = true" />
           <ng-template #addressLine2ErrorTpl let-control>

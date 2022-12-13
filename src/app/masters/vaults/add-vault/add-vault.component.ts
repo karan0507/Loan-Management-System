@@ -34,7 +34,7 @@ export class AddVaultComponent implements OnInit, ComponentCanDeactivate {
     this.addVaultForm = this.fb.group({
       vaultName: [null, [Validators.required]],
       addressLine1: [null, [Validators.required]],
-      addressLine2: [null, [Validators.required]],
+      addressLine2: [null],
       city: [null, [Validators.required]],
       state: [null, [Validators.required]],
       pinCode: [null, [Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],

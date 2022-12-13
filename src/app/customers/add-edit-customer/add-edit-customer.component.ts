@@ -170,30 +170,30 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
       if (this.isEdit) {
         return this.fb.group({
           addr1: [data?.address_1, [Validators.required, Validators.min(1)]],
-          addr2: [data?.address_2, [Validators.required, Validators.min(1)]],
+          addr2: [data?.address_2, [Validators.min(1)]],
           state: [data?.state?.id, [Validators.required, Validators.min(1)]],
           city: [data?.city, [Validators.required, Validators.min(0)]],
           confirm_address: [data?.confirm_address, [Validators.required]],
           pincode: [data?.pincode, [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
           id: [data.id],
-          address_type : [data?.address_type,[Validators.required]]
+          address_type : [data?.address_type == 'Aadhar'? 'KYC' : data?.address_type,[Validators.required]]
         });
       } else {
         return this.fb.group({
           addr1: [data?.address_1, [Validators.required, Validators.min(1)]],
-          addr2: [data?.address_2, [Validators.required, Validators.min(1)]],
+          addr2: [data?.address_2, [Validators.min(1)]],
           state: [data?.state?.id, [Validators.required, Validators.min(1)]],
           city: [data?.city, [Validators.required, Validators.min(0)]],
           confirm_address: [data?.confirm_address, [Validators.required]],
           pincode: [data?.pincode, [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
           id: [data.id],
-          address_type : [data?.address_type,[Validators.required]]
+          address_type : [data?.address_type == 'Aadhar'? 'KYC' : data?.address_type,[Validators.required]]
         });
       }
     } else {
       return this.fb.group({
         addr1: ['', [Validators.required, Validators.min(1)]],
-        addr2: ['', [Validators.required, Validators.min(1)]],
+        addr2: ['', [Validators.min(1)]],
         state: ['', [Validators.required, Validators.min(1)]],
         city: ['', [Validators.required, Validators.min(0)]],
         pincode: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
