@@ -306,6 +306,17 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
 
   }
 
+  disabledStartTime = () => {
+    let arr = [];
+     if (moment(this.scheduclePickUpForm.get('date').value).format("YYYY-MM-DD") == moment(new Date).format("YYYY-MM-DD")) {
+      let hours = parseInt(moment(new Date()).format("H"));
+      for (let i = 0; i <= hours; i++) {
+        arr.push(i);
+      }
+    }
+    return arr;
+  }
+
   disabledTime = () => {
     let hours = parseInt(moment(this.scheduclePickUpForm.get('starttime').value).format("H"));
     let arr = [];

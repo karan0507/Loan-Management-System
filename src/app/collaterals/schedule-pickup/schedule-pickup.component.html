@@ -53,7 +53,9 @@
             <nz-form-item class="d-flex justify-content-start text-left flex-wrap col-lg-4">
                 <nz-form-label class="col-md-5 text-left" nzRequired >Start Time</nz-form-label>
                 <nz-form-control  class="col-md-7" nzErrorTip="Please select start time">
-                    <nz-time-picker nzInputReadOnly="true" formControlName="starttime"  nzAllowClear class="w-100"  (click)="isDirty = true"></nz-time-picker>
+                    <nz-time-picker 
+                    [nzDisabledHours]="disabledStartTime"
+                    nzInputReadOnly="true" formControlName="starttime"  nzAllowClear class="w-100"  (click)="isDirty = true"></nz-time-picker>
                 </nz-form-control>
             </nz-form-item>
             

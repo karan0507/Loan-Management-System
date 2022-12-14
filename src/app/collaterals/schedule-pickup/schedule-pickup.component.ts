@@ -296,7 +296,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     data.append('branch', this.scheduclePickUpForm.get('branch').value ? this.scheduclePickUpForm.get('branch').value : '')
     data.append('delivery_agent', this.scheduclePickUpForm.get('pick_up_agent').value ? this.scheduclePickUpForm.get('pick_up_agent').value : '')
     data.append('delivery_type', "PICKUP")
-    
+
     data.append('start_time', this.scheduclePickUpForm.get('starttime').value ? moment(this.scheduclePickUpForm.get('starttime').value).format("YYYY-MM-DD HH:mm:ss") : '')
     data.append('end_date', this.scheduclePickUpForm.get('endtime').value ? moment(this.scheduclePickUpForm.get('endtime').value).format("YYYY-MM-DD HH:mm:ss") : '');
     data.append('date', this.scheduclePickUpForm.get('date').value ? moment(this.scheduclePickUpForm.get('date').value).format("YYYY-MM-DD") : '');
@@ -317,6 +317,17 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
       this.api_call_loader['btnLoader'] = false;
     })
 
+  }
+
+  disabledStartTime = () => {
+    let arr = [];
+     if (moment(this.scheduclePickUpForm.get('date').value).format("YYYY-MM-DD") == moment(new Date).format("YYYY-MM-DD")) {
+      let hours = parseInt(moment(new Date()).format("H"));
+      for (let i = 0; i <= hours; i++) {
+        arr.push(i);
+      }
+    }
+    return arr;
   }
 
   disabledTime = () => {

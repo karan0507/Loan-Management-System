@@ -19,8 +19,9 @@
                 (ngModelChange)="getCustomersData()" class="mb-2 mr-2" [nzRanges]="customRanges"></nz-range-picker>
             <!-- (nzFocus)="onFocusMethod('status')" (ngModelChange)="getCustomersData()" nzAllowClear -->
             <!-- [nzMaxTagCount]="1" [nzSize]="'small'" -->
-            <nz-select class="mb-2 mr-2" style="min-width: 10rem;" [(ngModel)]="currDistributor" nzAllowClear
-                (ngModelChange)="getCustomersData()" (nzFocus)="getDistributorList()" (keyup.enter)="global"
+            
+            <nz-select class="mb-2 mr-2" style="min-width: 10rem;" [(ngModel)]="currDistributor" nzShowSearch nzAllowClear
+                (ngModelChange)="getCustomersData()" (nzFocus)="getDistributorList()"  (nzOnSearch)="getDistributorList($event)"
                 nzPlaceHolder="Filter By Jeweller Partner">
                 <nz-option *ngFor="let item of distributorList" [nzValue]="item?.id" [nzLabel]="item?.firm_name">
                 </nz-option>
