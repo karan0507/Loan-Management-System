@@ -404,7 +404,7 @@
     </nz-card>
     <div class="total-section text-center">
         <div class="d-flex justify-content-end m-3">
-            <button nz-button nzType="link" routerLink="/customer/view-customer"
+            <button nz-button nzType="link" *ngIf="isEdit" routerLink="/customer/view-customer"
                 [queryParams]="{id:_currCustomerId}">View Dashboard</button>
             <button nz-button class="text-black border-dark px-5 ml-3" nzType="default" (click)="customerForm.reset()"
                 nzGhost>Reset</button>
