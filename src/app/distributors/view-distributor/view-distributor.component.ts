@@ -107,8 +107,8 @@ export class ViewDistributorComponent implements OnInit {
     // Table Data
 
     authSearch: any;
-    authPage: any;
-    authLimit: any;
+    authPage: any = 1;
+    authLimit: any = '30';
     auth_total_count: any
     authorizedUserData: any = []
 
@@ -239,8 +239,6 @@ export class ViewDistributorComponent implements OnInit {
         private sanitize: DomSanitizer, public global: GlobalServicesService, private router: Router, public message: NzMessageService) { }
 
     ngOnInit(): void {
-        this.authPage = 1
-        this.authLimit = '30'
         this.ac_route.queryParams.subscribe((params: any) => {
             if (params['id']) {
                 this._currDistributorId = params['id'];
@@ -251,7 +249,7 @@ export class ViewDistributorComponent implements OnInit {
                 this.selectedIndex = 0
             } 
         });
-        if(this._currDistributorId && this.selectedIndex){
+        if(this._currDistributorId){
             this.multipleApiCall()
         }
     }
@@ -298,7 +296,7 @@ export class ViewDistributorComponent implements OnInit {
         this.http.getDistributorAgreement(this._currDistributorId).subscribe((res: any) => {
             if (res?.success) {
                 if (res?.data) {
-                    this._curragreementData = res?.data?.agreement
+                    // this._curragreementData = res?.data?.agreement
                     this._curragreementData['agreement'] = this.sanitize.bypassSecurityTrustResourceUrl(res?.data?.agreement)
                 }
             } else {
@@ -383,7 +381,7 @@ export class ViewDistributorComponent implements OnInit {
             if (res?.success) {
 
                 this.parentMetricDetails = res?.data
-                this.currDistributorDetails = res?.data?.distributor_firm_details
+                this.currDistributorDetails = res?.data?.distributor_firm_details ? res?.data?.distributor_firm_details : ''
                 this.recenTransactionData = res?.data?.customer_recent_transactions
                 this.dashboardCardData[0].value = res?.data?.total_active_customers ? res?.data?.total_active_customers : 0;
                 this.dashboardCardData[1].value = res?.data?.total_active_loans ? res?.data?.total_active_loans : 0;
@@ -411,7 +409,7 @@ export class ViewDistributorComponent implements OnInit {
             } else {
                 this.cardLoader['dashboard'] = false
             }
-
+            this.cardLoader['dashboard'] = false
         }, error => {
             this.cardLoader['dashboard'] = false
         })
@@ -422,7 +420,6 @@ export class ViewDistributorComponent implements OnInit {
         this.http.getDistributorDashboardDetails(this._currDistributorId).subscribe((res: any) => {
             if (res?.success) {
                 this.distributorFirmDetails = res?.data;
-
             }
         })
     }
@@ -434,8 +431,10 @@ export class ViewDistributorComponent implements OnInit {
         this.cardLoader['authList'] = true
         if (this.authSearch) {
             this.authPage = 1;
-            data['page'] = this.authPage
             data['keyword'] = this.authSearch
+        }
+        if(this._currDistributorId){
+            data['distributor_firm'] = this._currDistributorId;
         }
         if (tableFilter) {
             this.authPage = tableFilter?.pageIndex;
@@ -446,7 +445,7 @@ export class ViewDistributorComponent implements OnInit {
             data['page'] = this.authPage
             data['limit'] = this.authLimit
         }
-        this.authorizedUserData = []
+        // this.authorizedUserData = []
         this.http.getDistributorAuthorizedUsersList(this._currDistributorId, data).subscribe((res: any) => {
             if (res?.success) {
                 this.authorizedUserData = res?.data?.results
@@ -468,7 +467,6 @@ export class ViewDistributorComponent implements OnInit {
         let data = {}
         if (this.custSearchValue) {
             this.custPage = 1;
-            // data['page'] = this.custPage
             data['keyword'] = this.custSearchValue
         }
         if (this.custDateValue?.length > 0) {
