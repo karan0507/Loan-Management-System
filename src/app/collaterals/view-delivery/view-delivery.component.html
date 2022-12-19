@@ -15,7 +15,7 @@
                         + (currDeliveryData?.start_time ? currDeliveryData?.start_time : '') : ''}}</b> </label>
             </div>
             <div class="col-md-3">
-                <label *ngxPermissionsOnly="'view_collateral_images'" class="font-size-14">Delivery-up Status - <b>{{currDeliveryData?.delivery_status?.name ?
+                <label *ngxPermissionsOnly="'view_collateral_images'" class="font-size-14">Delivery Status - <b>{{currDeliveryData?.delivery_status?.name ?
                         currDeliveryData?.delivery_status?.name : '-'}} </b> </label>
             </div>
         </div>
