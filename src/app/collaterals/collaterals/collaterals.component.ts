@@ -191,8 +191,6 @@ export class CollateralsComponent implements OnInit {
           this.insideModal = true;
           this.isVisibleImages = true;
           this.imageArray = res?.data;
-          console.log(this.imageArray);
-
           if (this.imageArray) {
             this.blockImage = this.imageArray[0];
           }

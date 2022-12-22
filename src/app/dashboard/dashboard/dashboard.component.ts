@@ -1,25 +1,33 @@
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { HttpService } from 'src/app/shared/services/http.service';
 import { Component, OnInit } from '@angular/core';
 import { ThemeConstantService } from 'src/app/shared/services/theme-constant.service';
 import { differenceInCalendarDays } from 'date-fns/esm';
+import * as moment from 'moment';
 @Component({
   selector: 'app-dashboard',
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.css']
 })
 export class DashboardComponent implements OnInit {
-  api_call_loader:any = {
-    'loan':false,
-    'loanBook':false,
-    'loanGraph':false,
-    'loanavg':false,
-    'lender':false,
-    'jweller':false,
-    'income':false,
-    'customer':false,
+  distributorFilter: any;
+  currentBranchFilter: any = 0;
+  statusList: any = []
+
+  api_call_loader: any = {
+    'loan': false,
+    'loanBook': false,
+    'loanGraph': false,
+    'loanavg': false,
+    'lender': false,
+    'jweller': false,
+    'income': false,
+    'customer': false,
   }
   loanDateFilter: any;
   loanCardData: any = [
-    { name: 'Total Loans Disturbed', value: '50000/50' },
+    { name: 'Total Loans Disbursed', value: '50000/50' },
     { name: 'Total Collateral Value', value: '50000' },
     { name: 'Total Loans Outstanding(Principal Value)', value: '60000' },
     { name: 'Total Collateral Value Outstanding', value: '50' },
@@ -35,19 +43,18 @@ export class DashboardComponent implements OnInit {
   ]
 
   loanAmountFilter: any;
-  avgLoanDateFilter : any
+  avgLoanDateFilter: any
 
-  jwellerDateFilter:any
-  jwellerPartnerCardData:any = [
+  jwellerDateFilter: any
+  jwellerPartnerCardData: any = [
     { name: 'No. of Jeweller Partners', value: '100' },
-    { name: 'No. of Distributors(O/S Transactions)', value: '50000' },
+    // { name: 'No. of Distributors(O/S Transactions)', value: '50000' },
     { name: 'No. of Jeweller Partners Added', value: '200' },
     { name: 'No. of Active Jeweller Partners (O/S Loans)', value: '350' },
   ]
 
-
- lenderDateFilter:any
- lenderPartnerCardData:any = [
+  lenderDateFilter: any
+  lenderPartnerCardData: any = [
     { name: 'Pincipal value Disbursed', value: '50000' },
     { name: 'Total Income Paid', value: '50000' },
     { name: 'Pincipal value Outstanding', value: '60000' },
@@ -56,27 +63,21 @@ export class DashboardComponent implements OnInit {
     { name: 'Gross Yield / Net Yield', value: '50000/50' }
   ]
 
-
- customerDateFilter:any
- customerPartnerCardData:any = [
-     { name: 'Total No. Of Customers', value: '40' },
-     { name: 'Total No. Of Customers Added', value: '50000' },
-     { name: 'No. of Active Customers (O/S Loans)', value: '60000' },
-   ]
-
-
-   incomeDateFilter:any
-   incomePartnerCardData:any = [
-      { name: 'Total Income Earned', value: '50000' },
-      { name: 'Avg Gross Interest Yield', value: '70000' },
-      { name: 'Total Interest Income (Overdue)', value: '60000' },
-      { name: 'Avg Net Interest Yield', value: '50900' },
-      { name: 'Total Valuation Fees', value: '40000' },
-      { name: 'Total Processing Fees', value: '50000/50' }
-    ]
-
-
-
+  customerDateFilter: any
+  customerPartnerCardData: any = [
+    { name: 'Total No. Of Customers', value: '40' },
+    { name: 'Total No. Of Customers Added', value: '50000' },
+    { name: 'No. of Active Customers (O/S Loans)', value: '60000' },
+  ]
+  incomeDateFilter: any
+  incomePartnerCardData: any = [
+    { name: 'Total Income Earned', value: '50000' },
+    { name: 'Avg Gross Interest Yield', value: '70000' },
+    { name: 'Total Interest Income (Overdue)', value: '60000' },
+    { name: 'Avg Net Interest Yield', value: '50900' },
+    { name: 'Total Valuation Fees', value: '40000' },
+    { name: 'Total Processing Fees', value: '50000/50' }
+  ]
 
   themeColors = this.colorConfig.get().colors;
   gray = this.themeColors.limeLight;
@@ -103,9 +104,12 @@ export class DashboardComponent implements OnInit {
     // d.setMonth(d.getMonth() - 3);
   };
 
+  lineChartDataVariables = [
+    {'loan_disburded_amount':0,'loan_disburded_count':0},
+    { 'loan_outstanding_amount':0,'loan_outstanding_count':0}]
   stackedAreaChartData: Array<any> = [
-    { data: [2821, 487, 470, 557, 808, 589, 470, 557, 808, 589, 557, 808,], label: 'Loan Disbursed' },
-    { data: [487, 2821, 557, 808, 470, 995, 589, 470, 557, 808, 589, 943], label: 'Loan Outstanding' }
+    { data: [], label: 'Loan Disbursed' },
+    { data: [], label: 'Loan Outstanding' }
   ];
 
   currentstackedAreaChartLabelsIdx = 2;
@@ -205,8 +209,9 @@ export class DashboardComponent implements OnInit {
           text: '₹'
         }
       }
-    
-    }}
+
+    }
+  }
 
   lineChartColors: Array<any> = [
     {
@@ -228,26 +233,241 @@ export class DashboardComponent implements OnInit {
   ];
   lineChartLegend = false;
   lineChartType = 'bar';
-  constructor(public colorConfig: ThemeConstantService) { }
+  constructor(public colorConfig: ThemeConstantService, private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
   ngOnInit(): void {
-    this.api_call_loader = {'loan':true,
-    'loanBook':true,
-    'loanGraph':true,
-    'loanavg':true,
-    'lender':true,
-    'jweller':true,
-    'income':true,
-    'customer':true,}
-    setTimeout(() => {
-      this.api_call_loader = {'loan':false,
-      'loanBook':false,
-      'loanGraph':false,
-      'loanavg':false,
-      'lender':false,
-      'jweller':false,
-      'income':false,
-      'customer':false,}
-    }, 600);
+    // this.api_call_loader = {
+    //   'loan': true,
+    //   'loanBook': true,
+    //   'loanGraph': true,
+    //   'loanavg': true,
+    //   'lender': true,
+    //   'jweller': true,
+    //   'income': true,
+    //   'customer': true,
+    // }
+    // setTimeout(() => {
+    //   this.api_call_loader = {
+    //     'loan': false,
+    //     'loanBook': false,
+    //     'loanGraph': false,
+    //     'loanavg': false,
+    //     'lender': false,
+    //     'jweller': false,
+    //     'income': false,
+    //     'customer': false,
+    //   }
+    // }, 600);
+    this.onMultipleApiCall()
   }
+
+  onMultipleApiCall() {
+    if (this.currentBranchFilter == 0) {
+      this.global.setBranchDetails(this.currentBranchFilter);
+    } else if (this.currentBranchFilter == null || this.currentBranchFilter == undefined) {
+      this.currentBranchFilter = 0
+      this.global.setBranchDetails(this.currentBranchFilter)
+    } else {
+      this.global.setBranchDetails(this.currentBranchFilter)
+    }
+    this.getLoanCardData()
+    this.getLoanBookData()
+    this.getLoanAmountLineChartData()
+    this.getAvgLoanBookBarChartData()
+    this.getDashboardJwellerList()
+    this.getLenderPartnerData()
+    this.getCustomerData()
+    this.getIncomeData()
+  }
+
+  getLoanCardData() {
+    this.api_call_loader['loan'] = true
+    let data = {}
+
+    if (this.loanDateFilter) {
+      data['start_date'] = moment(this.loanDateFilter[0]).format("YYYY-MM-DD")
+      data['end_date'] = moment(this.loanDateFilter[1]).format("YYYY-MM-DD")
+    }
+    if (this.currentBranchFilter) {
+      data['branch_id'] = this.currentBranchFilter
+    }
+    if (this.distributorFilter) {
+      data['distributor_firm'] = this.distributorFilter
+    }
+
+    this.http.getDashboardLoanData(data).subscribe((res: any) => {
+      if (res.success) {
+        this.loanCardData[0].value = res?.data?.loan_disbursed_amount ? res?.data?.loan_disbursed_amount : 0;
+        this.loanCardData[0].value2 = res?.data?.loan_disbursed_count ? res?.data?.loan_disbursed_count : 0;
+        this.loanCardData[1].value = res?.data?.collateral_value ? res?.data?.collateral_value : 0;
+        this.loanCardData[2].value = res?.data?.loan_outstanding_amount ? res?.data?.loan_outstanding_amount : 0;
+        this.loanCardData[3].value = res?.data?.collateral_outstanding_value ? res?.data?.collateral_outstanding_value : 0;
+        this.loanCardData[4].value2 = res?.data?.loan_close_count ? res?.data?.loan_close_count : 0;
+        this.loanCardData[4].value = res?.data?.loan_close_amount ? res?.data?.loan_close_amount : 0;
+        this.loanCardData[5].value = res?.data?.loan_overdue ? res?.data?.loan_overdue : 0;
+        this.api_call_loader['loan'] = false
+      } else {
+        this.api_call_loader['loan'] = false
+      }
+    })
+  }
+
+  getLoanBookData() {
+
+    let data = {}
+
+    if (this.loanBookDateFilter) {
+      data['start_date'] = moment(this.loanBookDateFilter[0]).format("YYYY-MM-DD")
+      data['end_date'] = moment(this.loanBookDateFilter[1]).format("YYYY-MM-DD")
+    }
+    if (this.currentBranchFilter) {
+      data['branch_id'] = this.currentBranchFilter
+    }
+    if (this.distributorFilter) {
+      data['distributor_firm'] = this.distributorFilter
+    }
+
+    // this.http.getDashboardLoanBook(data).subscribe((res: any) => {
+    //   if (res.success) {
+
+    //   }
+    // })
+  }
+
+  getLoanAmountLineChartData() {
+    this.api_call_loader['loanGraph'] = true
+    let data = {}
+    if (this.loanAmountFilter) {
+      data['start_date'] = moment(this.loanAmountFilter[0]).format("YYYY-MM-DD")
+      data['end_date'] = moment(this.loanAmountFilter[1]).format("YYYY-MM-DD")
+    }
+    if (this.currentBranchFilter) {
+      data['branch_id'] = this.currentBranchFilter
+    }
+    if (this.distributorFilter) {
+      data['distributor_firm'] = this.distributorFilter
+    }
+    this.http.getDashboardLineChartData(data).subscribe((res: any) => {
+      if (res.success) {
+        this.lineChartDataVariables[0]['loan_disburded_amount'] = res?.data?.loan_disburded_amount 
+        this.lineChartDataVariables[0]['loan_disburded_count'] = res?.data?.loan_disburded_count 
+        this.lineChartDataVariables[1]['loan_outstanding_amount'] = res?.data?.loan_outstanding_amount 
+        this.lineChartDataVariables[1]['loan_outstanding_count'] = res?.data?.loan_outstanding_count 
+        if(res?.data?.line_chart_data){
+          res?.data?.line_chart_data?.forEach(element => {
+            this.stackedAreaChartData[0]['data'].push(element.disbursement_amount)
+            this.stackedAreaChartData[1]['data'].push(element.outstanding_amount)
+          });
+          console.log(this.stackedAreaChartData);
+          
+        }
+        this.api_call_loader['loanGraph'] = false
+      } else {
+        this.api_call_loader['loanGraph'] = false
+      }
+    },error=>{
+    this.api_call_loader['loanGraph'] = false
+    })
+  }
+
+  getAvgLoanBookBarChartData() {
+    this.api_call_loader[''] = true
+    let data = {}
+    if (this.avgLoanDateFilter) {
+      data['start_date'] = moment(this.avgLoanDateFilter[0]).format("YYYY-MM-DD")
+      data['end_date'] = moment(this.avgLoanDateFilter[1]).format("YYYY-MM-DD")
+    }
+    if (this.currentBranchFilter) {
+      data['branch_id'] = this.currentBranchFilter
+    }
+    if (this.distributorFilter) {
+      data['distributor_firm'] = this.distributorFilter
+    }
+    // this.http.getDashboardBarChartData(data).subscribe((res: any) => {
+    //   if (res.success) {
+
+    //   }
+    // })
+  }
+
+  getDashboardJwellerList() {
+    this.api_call_loader[''] = true
+    let data = {}
+    if (this.jwellerDateFilter) {
+      data['start_date'] = moment(this.jwellerDateFilter[0]).format("YYYY-MM-DD")
+      data['end_date'] = moment(this.jwellerDateFilter[1]).format("YYYY-MM-DD")
+    }
+    if (this.currentBranchFilter) {
+      data['branch_id'] = this.currentBranchFilter
+    }
+    if (this.distributorFilter) {
+      data['distributor_firm'] = this.distributorFilter
+    }
+    // this.http.getDashboardJwellerList(data).subscribe((res: any) => {
+    //   if (res.success) {
+
+    //   }
+    // })
+  }
+
+  getLenderPartnerData() {
+    this.api_call_loader[''] = true
+    let data = {}
+    if (this.lenderDateFilter) {
+      data['start_date'] = moment(this.lenderDateFilter[0]).format("YYYY-MM-DD")
+      data['end_date'] = moment(this.lenderDateFilter[1]).format("YYYY-MM-DD")
+    }
+    if (this.currentBranchFilter) {
+      data['branch_id'] = this.currentBranchFilter
+    }
+    if (this.distributorFilter) {
+      data['distributor_firm'] = this.distributorFilter
+    }
+    // this.http.getDashboardLenderData(data).subscribe((res: any) => {
+    //   if (res.success) {
+
+    //   }
+    // })
+  }
+
+  getCustomerData() {
+    this.api_call_loader[''] = true
+    let data = {}
+    if (this.customerDateFilter) {
+      data['start_date'] = moment(this.customerDateFilter[0]).format("YYYY-MM-DD")
+      data['end_date'] = moment(this.customerDateFilter[1]).format("YYYY-MM-DD")
+    }
+    if (this.currentBranchFilter) {
+      data['branch_id'] = this.currentBranchFilter
+    }
+    if (this.distributorFilter) {
+      data['distributor_firm'] = this.distributorFilter
+    }
+    // this.http.getDashboardCustomerData(data).subscribe((res: any) => {
+    //   if (res.success) {
+
+    //   }
+    // })
+  }
+
+  getIncomeData() {
+    this.api_call_loader['income'] = true
+    let data = {}
+    if (this.incomeDateFilter) {
+      data['start_date'] = moment(this.incomeDateFilter[0]).format("YYYY-MM-DD")
+      data['end_date'] = moment(this.incomeDateFilter[1]).format("YYYY-MM-DD")
+    }
+    if (this.currentBranchFilter) {
+      data['branch_id'] = this.currentBranchFilter
+    }
+    if (this.distributorFilter) {
+      data['distributor_firm'] = this.distributorFilter
+    }
+    // this.http.getDashboardIncomeData(data).subscribe((res: any) => {
+    //   if (res.success) {
+
+    //   }
+    // })
+  }
+
 
 }

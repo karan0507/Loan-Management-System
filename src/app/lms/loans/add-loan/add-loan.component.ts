@@ -23,7 +23,6 @@ export class AddLoanComponent implements OnInit {
         this.currentLoanId = params['id']
       }
     })
-    console.log(this.ac_route);
     this.addLoanForm = this.fb.group({
       collateral: this.fb.group({
         grossWeight: ['', [Validators.required]],

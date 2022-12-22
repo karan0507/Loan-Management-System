@@ -154,20 +154,30 @@ export class AddVaultComponent implements OnInit, ComponentCanDeactivate {
     });
   }
 
+  
 
   //get branches
   branchList: any[];
-  getBranches() {
-    this.isLoading=true;
-    this.http.getBranchList().subscribe(res => {
-      if (res?.success) {
-        this.isLoading=false;
-        this.branchList = res?.data?.results;
-      } else {
-        this.isLoading=false;
-        this.message.error(res?.message);
+  debounce: any;
+  getBranches(key?) {
+
+    this.isLoading = true;
+    clearTimeout(this.debounce);
+    this.debounce = setTimeout(() => {
+      let data = {}
+      if (key) {
+        data['keyword'] = key;
       }
-    })
+      this.http.getBranchList(data).subscribe((res: any) => {
+        if (res?.success) {
+          this.isLoading = false;
+          this.branchList = res?.data?.results
+        } else {
+          this.isLoading = false;
+          this.message.error(res?.message);
+        }
+      })
+    }, 600)
   }
 
   onReset(e: MouseEvent) {
@@ -182,17 +192,27 @@ export class AddVaultComponent implements OnInit, ComponentCanDeactivate {
   }
   isLoading:boolean=false;
   lenderList: any[] = [];
-  getLenderList() {
+  getLenderList(key?) {
     this.isLoading=true;
-    this.http.getChildLendersList(null).subscribe(res => {
-      if (res?.success) {
-        this.isLoading=false;
-        this.lenderList = res?.data?.results;
-      } else {
-        this.isLoading=false;
-        this.message.error(res?.message);
+
+    clearTimeout(this.debounce);
+    this.debounce = setTimeout(() => {
+      let data = {}
+      if (key) {
+        data['keyword'] = key;
       }
-    })
+      this.http.getChildLendersList(data).subscribe(res => {
+        if (res?.success) {
+          this.isLoading=false;
+          this.lenderList = res?.data?.results;
+        } else {
+          this.isLoading=false;
+          this.message.error(res?.message);
+        }
+      })
+    }, 600)
+
+   
   }
   
   getStates() {

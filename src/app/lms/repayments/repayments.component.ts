@@ -11,25 +11,25 @@ import * as moment from 'moment';
   styleUrls: ['./repayments.component.css']
 })
 export class RepaymentsComponent implements OnInit {
-  disabledDate = (current: Date): boolean => 
-  // Can not select days before today and today 
-  differenceInCalendarDays(current, new Date()) > 0;
-customRanges = {
-  Today: [new Date(), new Date()],
-  'Last 7 days': [new Date().setDate(new Date().getDate() - 7), new Date()],
-  'This Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1), new Date()],
-  'Last Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 1), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
-  'Last 3 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 3), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
-  'Last 6 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 6), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
-  'This Year': [new Date(new Date().getFullYear(), 0, 1), new Date()],
-  // 'Last Year': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 12), new Date(new Date().getFullYear(), new Date().getMonth(), 1)],
-  'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
-  // d.setMonth(d.getMonth() - 3);
-};
+  disabledDate = (current: Date): boolean =>
+    // Can not select days before today and today 
+    differenceInCalendarDays(current, new Date()) > 0;
+  customRanges = {
+    Today: [new Date(), new Date()],
+    'Last 7 days': [new Date().setDate(new Date().getDate() - 7), new Date()],
+    'This Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1), new Date()],
+    'Last Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 1), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'Last 3 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 3), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'Last 6 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 6), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'This Year': [new Date(new Date().getFullYear(), 0, 1), new Date()],
+    // 'Last Year': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 12), new Date(new Date().getFullYear(), new Date().getMonth(), 1)],
+    'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
+    // d.setMonth(d.getMonth() - 3);
+  };
 
-api_loader={
-  'listLoader':false
-}
+  api_loader = {
+    'listLoader': false
+  }
   isModalOpen: boolean = false;
   isDeleteRepayment: boolean = false;
   isAddRepayment: boolean = false;
@@ -37,11 +37,11 @@ api_loader={
   globalPageSize: any = 30;
   total_count: any = 3
   searchValue: any
-  dateFilterValues:any;
-  status:any;
-  tableData:any = [];
-  currPayStatus : any;
-  constructor(public global: GlobalServicesService, private http: HttpService,private message: NzMessageService) { }
+  dateFilterValues: any;
+  status: any;
+  tableData: any = [];
+  currPayStatus: any;
+  constructor(public global: GlobalServicesService, private http: HttpService, private message: NzMessageService) { }
 
   ngOnInit(): void {
     this.page = 1;
@@ -52,7 +52,7 @@ api_loader={
   getRepaymentsList(tableFilter?) {
     this.api_loader['listLoader'] = true;
     var formData = new FormData();
-    let data={};
+    let data = {};
     if (this.dateFilterValues?.length > 0) {
       this.page = 1;
       formData.append('start_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
@@ -65,8 +65,8 @@ api_loader={
 
     if (this.currPayStatus) {
       this.page = 1;
-     formData.append('payment_status', this.currPayStatus)
-    } 
+      formData.append('payment_status', this.currPayStatus)
+    }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
@@ -79,13 +79,12 @@ api_loader={
       formData.append('limit', this.globalPageSize)
     }
     this.tableData = []
-   formData.append('txn_type',"Repayment")
-    this.http.getTransactionList (formData).subscribe((res: any) => {
+    formData.append('txn_type', "Repayment")
+    this.http.getTransactionList(formData).subscribe((res: any) => {
       if (res?.success) {
         this.tableData = res?.data;
         this.total_count = res?.total_count;
         this.api_loader['listLoader'] = false;
-        // console.log(this.tableData);
 
       } else {
         this.api_loader['listLoader'] = false;
@@ -97,7 +96,7 @@ api_loader={
   }
 
   resetFilters() {
-    this.page =1;
+    this.page = 1;
     this.globalPageSize = 30
     this.searchValue = null;
     this.dateFilterValues = null;

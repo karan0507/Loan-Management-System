@@ -52,7 +52,6 @@ export class SchemeListComponent implements OnInit {
     // this.getSchemeList();
     this.global.globalBranchData.subscribe((res: any) => {
       if (res) {
-        console.log('res', res)
         this.globalBranchData = res;
         this.getSchemeList();
       }

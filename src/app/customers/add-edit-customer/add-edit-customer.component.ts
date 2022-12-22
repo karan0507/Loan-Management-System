@@ -209,11 +209,9 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
   }
 
   checkRadio(id) {
-    console.log(this.addrPrrof.controls.length, this.addrPrrof.controls);
     
     for (let i = 0; i < this.addrPrrof.controls.length; i++) {
-      console.log(i, this.addrPrrof.controls[i].get('confirm_address').value);
-      
+    
       if (i !== id) {
         this.addrPrrof.controls[i].get('confirm_address').setValue(false,{ emitEvent: false });
       }

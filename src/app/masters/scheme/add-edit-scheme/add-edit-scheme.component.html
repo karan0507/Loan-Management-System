@@ -66,7 +66,7 @@
                 [nzScroll]="{ x: '1500px', y: '50vh' }">
                     <thead>
                         <tr>
-                            <th>#</th>
+                            <th>Sr. No</th>
                             <th>Min. Amount</th>
                             <th>Max. Amount </th>
                             <th>Tenor (Days)</th> 
@@ -74,7 +74,7 @@
                             <th>Rate of Interest</th>
                             <th>Processing Fee</th> 
                             <th>Valuation Fee</th> 
-                            <th>Penal Interest</th> 
+                            <!-- <th>Penal Interest</th>  -->
                             <th>Valuation Fees</th> 
                             <th>Interest</th> 
                             <th nzRight>Action</th> 
@@ -82,17 +82,17 @@
                     </thead>
                     <tbody>
                         <!-- *ngFor="let branch of schemeDetailsList; index as i" -->
-                        <tr *ngFor="let branch of schemeDetailsList; index as i">
+                        <tr *ngFor="let data of schemeDetailsList; index as i">
                             <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                             <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                            <td>{{'₹ 1,00,000'}}</td>
-                            <td>{{'₹ 2,00,000'}} </td>
+                            <td>{{data?.minimum_value}}</td>
+                            <td>{{data?.maximum_value}} </td>
                             <td>{{'90'}} </td>
                             <td>{{'Monthly'}} </td>
                             <td>{{'18 %'}} </td>
                             <td>{{'N/A'}} </td>
                             <td>{{'1.00 %'}} </td>
-                            <td>{{'1.00 %'}} </td>
+                            <!-- <td>{{'1.00 %'}} </td> -->
                             <td>{{'0.3 %'}} </td>
                             <td>{{'0.500 %'}} </td>
                             <td nzRight>

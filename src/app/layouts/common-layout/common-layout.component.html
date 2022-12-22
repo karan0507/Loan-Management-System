@@ -27,17 +27,19 @@
                         <!-- <label class="font-size-14 align-self-center text-muted mr-5 mb-3 mb-md-0"  *ngIf="globalCommonData?.showStatus">
                             Status - <span class="text-dark mr-3">{{'Active'}}</span> <img src="../../../assets/images/icons/Vectoractive.svg">
                         </label>  -->
+
                         <nz-select *ngIf="!globalCommonData?.hideBranchFilter" nzDropdownMatchSelectWidth="true"
                             style="min-width: 14rem;" nzShowSearch class="mr-3 mb-3 mb-md-0"
-                            nzPlaceHolder="Filter By Branch" [(ngModel)]="selectedBranch"
-                            (nzFocus)="getBranchList()" (nzOnSearch)="debounceMethod($event)" (ngModelChange)="onBranchValueChange()" >
+                            nzPlaceHolder="Filter By Branch" [(ngModel)]="selectedBranch" (nzFocus)="getBranchList()"
+                            (nzOnSearch)="debounceMethod($event)" (ngModelChange)="onBranchValueChange()">
                             <nz-option [nzValue]="0" [nzLabel]="'All'"></nz-option>
                             <nz-option *ngFor="let a_branch of branchData;" [nzLabel]="a_branch.branch_name"
                                 [nzValue]="a_branch?.id"></nz-option>
                         </nz-select>
                         <ng-container *ngIf="!globalCommonData?.hidGlobalButton">
-                            <button nz-button nzType="primary" [routerLink]="'/' + globalCommonData?.btn_url" 
-                            *ngxPermissionsOnly="globalCommonData?.slug_name" class=" text-white border-0">{{globalCommonData?.btn_name}}</button>
+                            <button nz-button nzType="primary" [routerLink]="'/' + globalCommonData?.btn_url"
+                                *ngxPermissionsOnly="globalCommonData?.slug_name"
+                                class=" text-white border-0">{{globalCommonData?.btn_name}}</button>
                         </ng-container>
                     </ng-container>
                 </div>

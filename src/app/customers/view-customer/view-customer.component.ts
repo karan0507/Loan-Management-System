@@ -20,7 +20,7 @@ export class ViewCustomerComponent implements OnInit {
     'card1': false
   }
 
-  currDistributor : any
+  currDistributor: any
   isChartData: boolean = false;
   statusList: any = [];
   distributorList: any = []
@@ -248,8 +248,6 @@ export class ViewCustomerComponent implements OnInit {
   }
 
   multipleAPICall() {
-    // this.getCustomerDetails()
-    console.log(this.selectedIndex);
 
     if (this.selectedIndex == 0) {
       // this.getCustomerDetails()
@@ -271,8 +269,7 @@ export class ViewCustomerComponent implements OnInit {
     this.api_call_loader['collateraltlistLoader'] = true
     let data = {}
     data['customer_id'] = this._currCustomerId;
-    if(this.currDistributor)
-    {
+    if (this.currDistributor) {
       data['distributor_firm'] = this.currDistributor
     }
     if (this.collateralSearchValue) {
@@ -368,9 +365,6 @@ export class ViewCustomerComponent implements OnInit {
         } else {
           this.isChartData = true;
         }
-
-        console.log(this.isChartData);
-
         this.api_call_loader['card1'] = false
 
       } else {
@@ -392,8 +386,7 @@ export class ViewCustomerComponent implements OnInit {
       this.loanPage = 1;
       data['keyword'] = this.loanSearchValue
     }
-    if(this.currDistributor)
-    {
+    if (this.currDistributor) {
       this.loanPage = 1;
       data['distributor_firm'] = this.currDistributor
     }
@@ -433,8 +426,7 @@ export class ViewCustomerComponent implements OnInit {
     this.api_call_loader['transactionlistLoader'] = true
     let data = {};
     data['customer_id'] = this._currCustomerId;
-    if(this.currDistributor)
-    {
+    if (this.currDistributor) {
       this.transactionPage = 1;
       data['distributor_firm'] = this.currDistributor
     }
@@ -528,7 +520,7 @@ export class ViewCustomerComponent implements OnInit {
   }
 
   debounce: any
-  isLoading : boolean = false
+  isLoading: boolean = false
   getDistributorList(search?) {
     let data = { 'page': 1, 'limit': 30 }
     if (search) {
@@ -586,8 +578,6 @@ export class ViewCustomerComponent implements OnInit {
           this.insideModal = true;
           this.isVisibleImages = true;
           this.imageArray = res?.data;
-          console.log(this.imageArray);
-          
           if (this.imageArray) {
             this.blockImage = this.imageArray[0];
           }

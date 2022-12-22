@@ -31,7 +31,6 @@ export class CommonActionsComponent implements OnInit {
   constructor(public http: HttpService, public message: NzMessageService, public sanitize: DomSanitizer) { }
 
   ngOnInit(): void {
-    console.log(this.isModalOpen, this.action, this._currDocumentData);
     if (this._currDocumentData?.isBankDoc) {
       this.isBankDoc = true;
     } else {
@@ -98,8 +97,6 @@ export class CommonActionsComponent implements OnInit {
     if (type == 'upload') {
       this.btnLoader = true;
       let formData = new FormData();
-      // console.log(this._currDocumentData?.cus_currCustomerId, this._currDocumentData?.cus_currCustomerId);
-
       // formData.append('distributor_user', this._currDocumentData?.distributor_user)
       if (this.isBankDoc) {
         formData.append('upload_cheque', this._currentFileName);
@@ -151,8 +148,9 @@ export class CommonActionsComponent implements OnInit {
         formData.append('distributor_firm_id', this._currDocumentData.distributor_firm_id)
         formData.append('bank_id', this._currDocumentData.id)
         formData.append('remark', this.remarks)
-        this.http.updateDistFirmBankStatus(formData).subscribe((res:any)=>{
-          if(res?.success){   this.message.success(res?.message);
+        this.http.updateDistFirmBankStatus(formData).subscribe((res: any) => {
+          if (res?.success) {
+            this.message.success(res?.message);
             this.btnLoader = false;
             this.handleCancel();
           } else {
@@ -167,7 +165,6 @@ export class CommonActionsComponent implements OnInit {
         formData.append('distributor_firm', this._currDocumentData?.distributor_firm)
         formData.append('kyc_document_id', this._currDocumentData?.kyc_document_id)
         formData.append('document_status', (this.verifyStatus == 1 ? 'Approved' : 'Rejected'))
-        console.log(this.verifyStatus, this._currDocumentData?.distributor_firm, this._currDocumentData?.document_master);
         this.http.veryifyDistributorDocument(formData).subscribe((res: any) => {
           if (res?.success) {
             this.message.success(res?.message);

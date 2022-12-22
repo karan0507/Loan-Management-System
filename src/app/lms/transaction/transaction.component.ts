@@ -71,7 +71,7 @@ export class TransactionComponent implements OnInit {
     var data = {}
     var form = new FormData();
     if (this.dateFilterValues?.length > 0) {
-       this.page = 1;
+      this.page = 1;
       form.append('start_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
       form.append('end_date', moment(this.dateFilterValues[1]).format("YYYY-MM-DD"))
     }
@@ -80,22 +80,22 @@ export class TransactionComponent implements OnInit {
       form.append('keyword', this.searchValue)
     }
 
-   
+
     if (this.currTransactionType) {
-       this.page = 1;
+      this.page = 1;
       form.append('txn_type', this.currTransactionType)
     }
     // data['txn_type' "Disbursement")
     if (this.selectedIndex) {
-       this.page = 1;
+      this.page = 1;
       form.append('txn_entry_type', (this.selectedIndex == 1 || this.selectedIndex == 3) ? "CREDIT" : "DEBIT");
       // data['txn_entry_type'this.selectedIndex == 1 ? "CREDIT" : "DEBIT")
     }
     if (this.currPayStatus) {
-       this.page = 1;
+      this.page = 1;
       form.append('payment_status', this.currPayStatus)
     } else if (this.selectedIndex >= 3) {
-       this.page = 1;
+      this.page = 1;
       form.append('payment_status', "IN PROGRESS")
     }
 
@@ -110,15 +110,13 @@ export class TransactionComponent implements OnInit {
       form.append('page', this.page)
       form.append('limit', this.globalPageSize)
     }
-   
+
 
     this.http.getTransactionList(form).subscribe((res: any) => {
       if (res?.success) {
         this.tableData = res?.data
         this.total_count = res?.total_count;
         this.api_loader['listLoader'] = false;
-        // console.log(this.tableData);
-
       } else {
         this.api_loader['listLoader'] = false;
       }

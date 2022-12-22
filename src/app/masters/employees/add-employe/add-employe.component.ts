@@ -75,10 +75,10 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
     formData.append('designation', this.addEmployeeForm.get('designation').value);
     formData.append('reporting_manager', this.addEmployeeForm.get('reportingManager').value);
     formData.append('role', this.addEmployeeForm.get('role').value);
-    if(this._currentFileName){
+    if (this._currentFileName) {
       formData.append('profile_image', this._currentFileName)
     }
-    
+
     let branch: any[] = [this.addEmployeeForm.get('branch').value];
     formData.append('branches_assigned', JSON.stringify(this.addEmployeeForm.get('branch').value));
     // formData.append('is_active', this.addEmployeeForm.get('status').value == "Active" ? 'active' : 'inactive');
@@ -103,7 +103,7 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
 
   fileList: any = [];
   _currentFileName: any
-  url : any
+  url: any
   beforeUploadName = (file: NzUploadFile): boolean => {
     let reader = new FileReader();
     if (!((file?.type == 'img') || (file?.type == 'jpeg') || (file?.type == 'png') || (file?.type == 'image/jpeg') || (file?.type == 'image/png'))) {
@@ -115,20 +115,18 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
     this.fileList = [];
     this.fileList = this.fileList.concat(file);
     this._currentFileName = file;
-    console.log(this._currentFileName);
     reader.readAsDataURL(this._currentFileName);
     reader.onload = () => {
-      this.url = reader.result; 
+      this.url = reader.result;
     };
     this.isModalOpen = false
     return false;
   };
   handleCancelModal() {
     this.isModalOpen = false;
-   }
+  }
 
   handleCancel(e: MouseEvent): void {
-    console.log(this.addEmployeeForm.value);
     this.onReset(e);
     this.route.navigate(['/masters/employee']);
   }
@@ -245,20 +243,27 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
   }
 
   //get branches
+  debounce: any;
+  getBranches(key?) {
 
-  getBranches() {
     this.isLoading = true;
-    this.http.getBranchList().subscribe((res: any) => {
-      if (res?.success) {
-        this.isLoading = false;
-        this.branchList = res?.data?.results
-        // console.log(typeof (this.branchList));
-
-      } else {
-        this.isLoading = false;
-        this.message.error(res?.message);
+    clearTimeout(this.debounce);
+    this.debounce = setTimeout(() => {
+      let data = {}
+      if (key) {
+        data['keyword'] = key;
       }
-    })
+      this.http.getBranchList(data).subscribe((res: any) => {
+        if (res?.success) {
+          this.isLoading = false;
+          this.branchList = res?.data?.results
+        } else {
+          this.isLoading = false;
+          this.message.error(res?.message);
+        }
+      })
+    }, 600)
+
   }
 
   onReset(e: MouseEvent) {
