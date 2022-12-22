@@ -26,7 +26,7 @@ export class CommonLayoutComponent {
     UserPermissionDataSubscription: any
     isSlash: boolean = false
     mappingData = [];
-    debounce : any
+    debounce: any
     // Global Route Data:
     globalCommonData: any = [];
 
@@ -145,8 +145,6 @@ export class CommonLayoutComponent {
                     for (let i = 0; i < check_token_exists.length; i++) {
                         this.mappingData.push(check_token_exists[i]?.slug_name);
                     }
-                    // console.log(this.mappingData);
-
                     // JSON.parse(localStorage.getItem('kvix_user_data')).role_permission?.role_controler_mapping.forEach(element => {
                     //     check_token_exists = element?.controller_function;
                     //     check_token_exists.push('')
@@ -160,7 +158,7 @@ export class CommonLayoutComponent {
                 // this.message.success('Welcome to Kvix');
                 // this.router.navigate(['/dashboard/home']);
                 this.globaldata.sendUserData(localStorage.getItem('kvix_user_data'));
-             
+
             }
             else {
                 this.router.navigate(['/authentication/login']);
@@ -188,15 +186,15 @@ export class CommonLayoutComponent {
     debounceMethod(search?) {
         clearTimeout(this.debounce);
         this.debounce = setTimeout(() => {
-              this.getBranchList(search);
+            this.getBranchList(search);
         }, 500);
-  }
+    }
 
     getBranchList(search?) {
         let data = {}
         data['page'] = 1;
         data['limit'] = '30';
-        if(search){
+        if (search) {
             data['keyword'] = search;
         }
         this.http.getBranchList(data).subscribe((res: any) => {
@@ -205,9 +203,4 @@ export class CommonLayoutComponent {
             }
         })
     }
-
-    // getBranchData(data){
-    //     this.branchData = this.globaldata.getDataForKeyEvent('branch',data)
-    //     console.log(this.branchData);
-    // }
 }

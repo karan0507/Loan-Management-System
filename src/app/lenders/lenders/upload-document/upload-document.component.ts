@@ -28,24 +28,23 @@ export class UploadDocumentComponent implements OnInit {
   _currentFileName: any
   _currentFileName2: any;
   fileListSecond: any = []
-  src1:any
-  src2:any
+  src1: any
+  src2: any
 
   btnLoader: boolean = false;
   constructor(public http: HttpService, public message: NzMessageService, public sanitize: DomSanitizer) { }
 
   ngOnInit(): void {
-    console.log(this.isModalOpen, this.action, this.currDocumentData, this.lenderId);
     if (this.currDocumentData?.require_front_back) {
       this.isDoubleSide = true;
     } else {
       this.isDoubleSide = false;
     }
-    if(this.action == 'view' || this.action == 'download'){
-      if(this.currDocumentData?.require_front_back){
+    if (this.action == 'view' || this.action == 'download') {
+      if (this.currDocumentData?.require_front_back) {
         this.src1 = this.sanatizeUrlToSafe(this.currDocumentData?.document_file_front)
         this.src2 = this.sanatizeUrlToSafe(this.currDocumentData?.document_file_back)
-      }else{
+      } else {
         this.src1 = this.sanatizeUrlToSafe(this.currDocumentData?.document_file)
       }
     }
@@ -112,22 +111,22 @@ export class UploadDocumentComponent implements OnInit {
           this.btnLoader = false;
           this.message.error(res?.message)
         }
-      }, err=> this.btnLoader=false)
+      }, err => this.btnLoader = false)
     }
-    else if(type == 'verify'){
+    else if (type == 'verify') {
       this.btnLoader = true;
       let formData = new FormData();
       formData.append('lender_id', this.lenderId);
       formData.append('document_master', this.currDocumentData?.document_master);
       formData.append('document_status', (this.verifyStatus == 1 ? 'Approved' : 'Rejected'));
       formData.append('remarks', this.remarks);
-      this.http.veryifyLenderDocument(formData).subscribe((res:any)=>{
-        if(res?.success){
+      this.http.veryifyLenderDocument(formData).subscribe((res: any) => {
+        if (res?.success) {
           this.message.success(res?.message);
           this.btnLoader = false;
           this.handleCancel();
         }
-      }, err=> this.btnLoader=false)
+      }, err => this.btnLoader = false)
     }
   }
 }

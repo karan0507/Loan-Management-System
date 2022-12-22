@@ -113,7 +113,8 @@ export class AddEditSchemeComponent implements OnInit, ComponentCanDeactivate {
     this.http.getSpecificScheme(this.editId).subscribe(res => {
       if (res?.success) {
         const data = res?.data;
-        this.schemeDetailsList = res?.data?.loan_schemes;
+        this.schemeDetailsList = res?.data?.loan_schemes;               
+        this.schemeForm.get('scheme_code').setValue(data?.loan_scheme_code);
         this.schemeForm.get('scheme_name').setValue(data?.scheme_name);
         this.schemeForm.get('activate_date').setValue(data?.activate_date);
         this.schemeForm.get('deactivate_date').setValue(data?.deactivate_date);

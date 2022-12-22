@@ -1,4 +1,8 @@
-<section>
+<nz-radio-group class="mb-2" [(ngModel)]="selectedIndex" (ngModelChange)="distributorFilter = null;onTabChange($event)">
+    <label nz-radio-button [nzValue]="0"><span>Generate Barcode</span></label>
+    <label nz-radio-button [nzValue]="1"><span>Print Barcode</span></label>
+</nz-radio-group>
+<section *ngIf="selectedIndex == 0">
     <div class="d-flex justify-content-end mb-3" *ngxPermissionsOnly="'generate_barcode'">
         <button nz-button nzType="primary" (click)="openModal(false)">+ Generate Barcode</button>
     </div>
@@ -21,16 +25,16 @@
             <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
                 <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 20rem;" nzAllowClear nzShowSearch
                     nzPlaceHolder="Filter By Jeweller Partner" [(ngModel)]="distributorFilter"
-                    (nzFocus)=" global.getDataForKeyEvent('distributor', null)" (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)" 
-                    (ngModelChange)="getBarcodeList()" nzAllowClear nzShowSearch>
+                    (nzFocus)=" global.getDataForKeyEvent('distributor', null)"
+                    (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)" (ngModelChange)="getBarcodeList()"
+                    nzAllowClear nzShowSearch>
 
-                     <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
-                         <span nz-icon nzType="loading" class="loading-icon"></span>
-                         Loading Data...
-                       </nz-option>
+                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
+                        <span nz-icon nzType="loading" class="loading-icon"></span>
+                        Loading Data...
+                    </nz-option>
 
                     <nz-option *ngFor="let distributor of global.searchList; index as i" [nzValue]="distributor?.id"
-
                         [nzLabel]="distributor?.firm_name"></nz-option>
                 </nz-select>
                 <nz-select class="mb-xl-0 mb-2" style="min-width: 20rem;" nzAllowClear nzShowSearch
@@ -86,10 +90,12 @@
                                         <li nz-menu-item>
                                             <!-- <a href="data" class="btn clss"
                   target="_self" download>Download</a> -->
-                                            <a (click)="downloadMethod(item?.bar_code_image)" class="m-l-5" *ngxPermissionsOnly="'download_barcode'">Download
+                                            <a (click)="downloadMethod(item?.bar_code_image)" class="m-l-5"
+                                                *ngxPermissionsOnly="'download_barcode'">Download
                                                 Barcode</a>
                                         </li>
-                                        <li nz-menu-item (click)="openModal(true, item?.id)" *ngxPermissionsOnly="'barcode_status_change'">
+                                        <li nz-menu-item (click)="openModal(true, item?.id)"
+                                            *ngxPermissionsOnly="'barcode_status_change'">
                                             <span class="m-l-5">Status change</span>
                                         </li>
                                         <li nz-menu-item *ngxPermissionsOnly="'print_barcode'">
@@ -112,75 +118,218 @@
     </nz-card>
 
 </section>
+<section *ngIf="selectedIndex == 1">
+    <div class="d-flex justify-content-end mb-3" *ngxPermissionsOnly="'generate_barcode'">
+        <button nz-button nzType="primary" (click)="openModal(false)">+ Print Barcode</button>
+    </div>
+    <nz-card>
+        <div class="row mb-3">
+            <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
+                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 20rem;" nzAllowClear nzShowSearch
+                    nzPlaceHolder="Filter By Jeweller Partner" [(ngModel)]="distributorFilter"
+                    (nzFocus)=" global.getDataForKeyEvent('distributor', null)"
+                    (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)" (ngModelChange)="getPrintedList()"
+                    nzAllowClear nzShowSearch>
 
-<nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="isStatusModal? 'Barcode Status Change':'Generate and Assign Barcode'"
-    [nzContent]="modalContent" [nzFooter]="modalFooter" [nzClosable]="true" [nzWidth]="600"
-    (nzOnCancel)=" this.isModalOpen = false">
+                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
+                        <span nz-icon nzType="loading" class="loading-icon"></span>
+                        Loading Data...
+                    </nz-option>
+                    <nz-option *ngFor="let distributor of global.searchList; index as i" [nzValue]="distributor?.id"
+                        [nzLabel]="distributor?.firm_name"></nz-option>
+                </nz-select>
+                <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                    class="ml-2" (click)="distributorFilter = null; getPrintedList()">
+                    <i nz-icon nzType="undo"></i>
+                </button>
+                <!-- <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                    <input type="text" [(ngModel)]="searchValue" nz-input placeholder="Search by name"
+                        (keyup.enter)="getBarcodeList()" />
+                </nz-input-group>
+                <ng-template #suffixIconButton>
+                    <button nz-button nzType="secondary" (click)="getBarcodeList()" nzSearch><i nz-icon
+                            nzType="search"></i></button>
+                </ng-template>
+                <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                    class="ml-2" (click)="resetFilters()">
+                    <i nz-icon nzType="undo"></i>
+                </button> -->
+            </div>
+            <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
+                <!-- <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 20rem;" nzAllowClear nzShowSearch
+                    nzPlaceHolder="Filter By Jeweller Partner" [(ngModel)]="distributorFilter"
+                    (nzFocus)=" global.getDataForKeyEvent('distributor', null)" (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)" 
+                    (ngModelChange)="getPrintedList()" nzAllowClear nzShowSearch>
 
-    <ng-template #modalContent>
-        <!-- loan amount form  -->
-        <form nz-form [formGroup]="barcodeRegisForm" *ngIf="!isStatusModal">
-            <nz-form-item>
-                <nz-form-label [nzSpan]="9" class=" text-left">Select Firm</nz-form-label>
-                <nz-form-control [nzSpan]="14" [nzErrorTip]="firmErrorTpl">
-                    <nz-select formControlName="firm" nzPlaceHolder="Please Select Jeweller Partner"
-                    (nzFocus)=" global.getDataForKeyEvent('distributor', null)" (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)">
-                        <nz-option *ngFor="let distributor of global.searchList" [nzValue]="distributor.id"
-                            [nzLabel]="distributor.firm_name"></nz-option>
-                        <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
-                            <span nz-icon nzType="loading" class="loading-icon"></span>
-                            Loading Data...
-                        </nz-option>
-                    </nz-select>
-                    <ng-template #firmErrorTpl let-control>
-                        <ng-container *ngIf="control.hasError('required')">Please select your firm/Jeweller Partner!
-                        </ng-container>
-                    </ng-template>
-                </nz-form-control>
-            </nz-form-item>
-            <nz-form-item>
-                <nz-form-label [nzSpan]="9" class=" text-left">Number of Barcodes</nz-form-label>
-                <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
-                    <input type="text" nz-input formControlName="noOfBarcodes" placeholder="Type New Value" />
-                    <ng-template #amountErrorTpl let-control>
-                        <ng-container *ngIf="control.hasError('required')">Please input number of Barcodes!
-                        </ng-container>
-                    </ng-template>
-                </nz-form-control>
-            </nz-form-item>
-        </form>
+                     <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
+                         <span nz-icon nzType="loading" class="loading-icon"></span>
+                         Loading Data...
+                       </nz-option>
 
-        <!-- status change form  -->
-        <form nz-form [formGroup]="statusChangeForm" *ngIf="isStatusModal">
-            <nz-form-item>
-                <nz-form-label [nzSpan]="9" class=" text-left">Select Status</nz-form-label>
-                <nz-form-control [nzSpan]="14" [nzErrorTip]="statusErrorTpl">
-                    <nz-select formControlName="status" nzPlaceHolder="Please Select Status"
-                        (nzFocus)="global.getStatus('for_barcode')">
-                        <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
-                        </nz-option>
-                    </nz-select>
-                    <ng-template #statusErrorTpl let-control>
-                        <ng-container *ngIf="control.hasError('required')">Please select status!</ng-container>
-                    </ng-template>
-                </nz-form-control>
-            </nz-form-item>
-            <nz-form-item>
-                <nz-form-label [nzSpan]="9" class=" text-left">Remark</nz-form-label>
-                <nz-form-control [nzSpan]="14" [nzErrorTip]="remarkErrorTpl">
-                    <textarea type="text" nz-input formControlName="remark" placeholder="Remarks" cols="10"
-                        rows="5"></textarea>
-                    <ng-template #remarkErrorTpl let-control>
-                        <ng-container *ngIf="control.hasError('required')">Please input remark!</ng-container>
-                    </ng-template>
-                </nz-form-control>
-            </nz-form-item>
-        </form>
-    </ng-template>
-    <ng-template #modalFooter>
-        <button nz-button nzType="default" (click)="this.isModalOpen = false">Cancel</button>
-        <button nz-button [disabled]="isStatusModal? !statusChangeForm.valid: !barcodeRegisForm.valid" nzType="primary"
-            (click)="onSubmit()" [nzLoading]="this.api_call_loader['button']">Generate</button>
-    </ng-template>
+                    <nz-option *ngFor="let distributor of global.searchList; index as i" [nzValue]="distributor?.id"
 
-</nz-modal>
+                        [nzLabel]="distributor?.firm_name"></nz-option>
+                </nz-select> -->
+                <!-- <nz-select class="mb-xl-0 mb-2" style="min-width: 20rem;" nzAllowClear nzShowSearch
+                    nzPlaceHolder="Filter By Status" [(ngModel)]="status" (ngModelChange)="getPrintedList()"
+                    (nzFocus)="global.getStatus('for_barcode')">
+                    <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
+                        <span nz-icon nzType="loading" class="loading-icon"></span>
+                        Loading Data...
+                    </nz-option>
+                    <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name" [nzValue]="item?.id">
+                    </nz-option>
+                </nz-select> -->
+            </div>
+        </div>
+
+        <div class="totalCount">
+            <nz-table #basicTable [nzData]="printedBarCodeList" [nzTotal]="printed_total_count"
+                [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="printPage"
+                [nzShowSizeChanger]="true" [nzPageSize]="printPageLimit" [nzLoading]="api_call_loader['printedList']"
+                [nzShowTotal]="botPrintedCount" (nzQueryParams)="printedBarCodeList[0] ? getPrintedList($event) : ''"
+                [nzScroll]="{ x: '1500px', y: '50vh' }">
+                <thead>
+                    <tr>
+                        <th nzWidth="5rem">Sr no.</th>
+                        <th> Jeweler Partner</th>
+                        <th>PDF Link</th>
+                        <th># Barcodes</th>
+                        <th> Created At</th>
+                        <th>Created By</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr *ngFor="let item of printedBarCodeList; index as i">
+                        <td nzWidth="5rem" *ngIf="printPage === 1">{{i+1}}</td>
+                        <td nzWidth="5rem" *ngIf="printPage > 1">{{((printPage-1)*printPageLimit)+(i+1)}}</td>
+
+                        <td>{{item?.distributor_firm_barcode ? item?.distributor_firm_barcode[0]?.distributor_firm :
+                            '-'}}</td>
+                        <td> <span *ngIf="item?.barcode_pdf;else noFIle" nz-icon nzType="file-pdf"
+                                class="font-size-22 pointer text-danger"
+                                (click)="show(item?.barcode_pdf,item?.distributor_firm_barcode[0]?.distributor_firm)"
+                                nzTheme="outline"></span>
+                            <!-- {{item?.barcode_pdf ? (item?.barcode_pdf | slice:0:20) + '...' : '-'}}</td> -->
+                            <ng-template #noFIle>-</ng-template>
+                        <td>{{item?.distributor_firm_barcode ? item?.distributor_firm_barcode.length : '0'}} </td>
+                        <td>{{item?.created_at ? (item?.created_at | date: 'medium' ): '-'}}</td>
+                        <td>{{item?.created_by? item?.created_by :'-'}}</td>
+                    </tr>
+                </tbody>
+            </nz-table>
+        </div>
+        <ng-template #botPrintedCount>
+            <div class="font-weight-semibold">
+                <b>{{printed_total_count}} Results Found </b>
+            </div>
+        </ng-template>
+    </nz-card>
+
+</section>
+<!-- Modal Section -->
+<section>
+
+    <nz-modal [(nzVisible)]="isModalOpen"
+        [nzTitle]="isStatusModal? 'Barcode Status Change':(selectedIndex == 1 ? 'Print Barcodes' : 'Generate and Assign Barcode')" [nzContent]="modalContent"
+        [nzFooter]="modalFooter" [nzClosable]="true" [nzWidth]="600"
+        (nzOnCancel)=" this.isModalOpen = false;handleCancel()">
+
+        <ng-template #modalContent>
+            <!-- loan amount form  -->
+            <form nz-form [formGroup]="barcodeRegisForm" *ngIf="!isStatusModal">
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="9" class=" text-left">Select Firm</nz-form-label>
+                    <nz-form-control [nzSpan]="12" [nzErrorTip]="firmErrorTpl">
+                        <nz-select formControlName="firm" nzPlaceHolder="Please Select Jeweller Partner"
+                            (nzFocus)=" global.getDataForKeyEvent('distributor', null)"
+                            (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)"
+                            (ngModelChange)="selectedIndex == 1 ? getBarCodeCount() : null">
+                            <nz-option *ngFor="let distributor of global.searchList" [nzValue]="distributor.id"
+                                [nzLabel]="distributor.firm_name"></nz-option>
+                            <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
+                                <span nz-icon nzType="loading" class="loading-icon"></span>
+                                Loading Data...
+                            </nz-option>
+                        </nz-select>
+                        <ng-template #firmErrorTpl let-control>
+                            <ng-container *ngIf="control.hasError('required')">Please select your firm/Jeweller Partner!
+                            </ng-container>
+                        </ng-template>
+                    </nz-form-control>
+                </nz-form-item>
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="9" class=" text-left">{{selectedIndex == 0 ? 'Number of Barcodes' : 'No Of
+                        PDF'}}</nz-form-label>
+                    <nz-form-control [nzSpan]="14" [nzErrorTip]="amountErrorTpl">
+                        <div class="d-flex">
+                            <!-- <input type="text" nz-input formControlName="noOfBarcodes" placeholder="Type New Value" />  -->
+                            <nz-select *ngIf="selectedIndex == 0" formControlName="noOfBarcodes"
+                                nzPlaceHolder="Please Select No Of Barcodes" nzAllowClear>
+                                <ng-container *ngFor="let item of numSequence(21); let i = index">
+                                    <nz-option *ngIf="i <=4" [nzLabel]="(i+1)*21" [nzValue]="(i+1)*21">
+                                    </nz-option>
+                                </ng-container>
+
+                            </nz-select>
+                            <nz-select *ngIf="selectedIndex == 1" formControlName="noOfBarcodes"
+                                nzPlaceHolder="Please Select No Of PDF" nzAllowClear>
+                                <ng-container *ngFor="let item of numSequence(21); let i = index">
+                                    <nz-option *ngIf="i <=4" [nzLabel]="(i+1)" [nzValue]="(i+1)">
+                                    </nz-option>
+                                </ng-container>
+                            </nz-select>
+                            <span *ngIf="selectedIndex == 1 && barCodeDetails['showTotal']"
+                                class="d-flex ml-3 text-muted font-size-12">multiples of
+                                {{barCodeDetails['default_no_of_barcodes']}}</span>
+                        </div>
+                        <ng-template #amountErrorTpl let-control>
+                            <ng-container *ngIf="control.hasError('required')">Please input number of Barcodes!
+                            </ng-container>
+                        </ng-template>
+                    </nz-form-control>
+
+                </nz-form-item>
+                <div class="d-flex" *ngIf="selectedIndex == 1 && barCodeDetails['showTotal']">
+                    <h6>Total Barcodes {{barCodeDetails['unprinted_barcode']}}</h6>
+                </div>
+            </form>
+
+            <!-- status change form  -->
+            <form nz-form [formGroup]="statusChangeForm" *ngIf="isStatusModal">
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="9" class=" text-left">Select Status</nz-form-label>
+                    <nz-form-control [nzSpan]="14" [nzErrorTip]="statusErrorTpl">
+                        <nz-select formControlName="status" nzPlaceHolder="Please Select Status"
+                            (nzFocus)="global.getStatus('for_barcode')">
+                            <nz-option *ngFor="let item of global.statusList" [nzLabel]="item?.name"
+                                [nzValue]="item?.id">
+                            </nz-option>
+                        </nz-select>
+                        <ng-template #statusErrorTpl let-control>
+                            <ng-container *ngIf="control.hasError('required')">Please select status!</ng-container>
+                        </ng-template>
+                    </nz-form-control>
+                </nz-form-item>
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="9" class=" text-left">Remark</nz-form-label>
+                    <nz-form-control [nzSpan]="14" [nzErrorTip]="remarkErrorTpl">
+                        <textarea type="text" nz-input formControlName="remark" placeholder="Remarks" cols="10"
+                            rows="5"></textarea>
+                        <ng-template #remarkErrorTpl let-control>
+                            <ng-container *ngIf="control.hasError('required')">Please input remark!</ng-container>
+                        </ng-template>
+                    </nz-form-control>
+                </nz-form-item>
+            </form>
+        </ng-template>
+        <ng-template #modalFooter>
+            <button nz-button nzType="default" (click)="this.isModalOpen = false; handleCancel()">Cancel</button>
+            <button nz-button [disabled]="isStatusModal? !statusChangeForm.valid: !barcodeRegisForm.valid"
+                nzType="primary" (click)="onSubmit()" [nzLoading]="this.api_call_loader['button']">{{ selectedIndex == 1
+                ? 'Print' : 'Generate'}}</button>
+        </ng-template>
+
+    </nz-modal>
+</section>

@@ -1,3 +1,4 @@
+import { Router, ActivatedRoute } from '@angular/router';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
@@ -14,9 +15,13 @@ import * as FileSaver from 'file-saver';
   styleUrls: ['./barcodes.component.css']
 })
 export class BarcodesComponent implements OnInit {
-
+  selectedIndex: any;
+  printedBarCodeList: any = [];
+  printPage = 1;
+  printPageLimit = '30';
+  printed_total_count: any;
   constructor(private formBuilder: FormBuilder, private http: HttpService, private message: NzMessageService, public global: GlobalServicesService,
-    private sanitize: DomSanitizer) { }
+    private sanitize: DomSanitizer, private router: Router, private acRoute: ActivatedRoute) { }
 
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
@@ -38,7 +43,8 @@ export class BarcodesComponent implements OnInit {
 
   api_call_loader = {
     'listLoader': false,
-    'button': false
+    'button': false,
+    'printedList': false
   }
   //  Table attributes
   dateFilterValues: any;
@@ -49,12 +55,30 @@ export class BarcodesComponent implements OnInit {
   barcodeList: any = [];
   distributorFilter: any;
   status: any;
-
+  barCodeDetails = {
+    'unprinted_barcode': 0,
+    'default_no_of_barcodes': 0,
+    'showTotal': false
+  }
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
-    this.getBarcodeList()
+    this.acRoute.queryParams.subscribe((param) => {
+      if (param['tabSection']) {
+        this.selectedIndex = Number(param['tabSection'])
+      } else {
+        this.selectedIndex = 0
+      }
+      if (this.selectedIndex == 0) {
+        this.getBarcodeList()
+      } else {
+        this.getPrintedList()
+      }
+    })
+
+
   }
+
 
   getBarcodeList(tableFilter?) {
     this.api_call_loader['listLoader'] = true
@@ -99,6 +123,51 @@ export class BarcodesComponent implements OnInit {
     })
   }
 
+  // Printed List
+  getPrintedList(tableFilter?) {
+    this.api_call_loader['printedList'] = true
+    let data = {}
+    // if (this.searchValue) {
+    //   this.page = 1;
+    //   data['search_param'] = this.searchValue
+    // }
+    if (this.dateFilterValues) {
+      this.printPage = 1;
+      data['start_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
+      data['end_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
+    }
+    if (this.distributorFilter) {
+      this.printPage = 1;
+      data['distributor_firm'] = this.distributorFilter;
+    }
+    // if (this.status) {
+    //   this.printPage = 1;
+    //   data['status'] = this.status;
+    // }
+    if (tableFilter) {
+      this.printPage = tableFilter?.pageIndex;
+      this.printPageLimit = tableFilter?.pageSize;
+      data['page'] = this.printPage
+      data['limit'] = this.printPageLimit
+    } else {
+      data['page'] = this.printPage
+      data['limit'] = this.printPageLimit
+    }
+    this.printedBarCodeList = []
+    this.api_call_loader['printedList'] = true;
+    this.http.getPrintedBarcodeList(data).subscribe((res: any) => {
+      if (res?.success) {
+        this.printed_total_count = res?.total_count;
+        this.printedBarCodeList = res?.data;
+        this.api_call_loader['printedList'] = false
+      } else {
+        this.message.error(res?.message)
+        this.api_call_loader['printedList'] = false
+      }
+    }, erro => {
+      this.api_call_loader['printedList'] = false
+    })
+  }
   resetFilters() {
     this.dateFilterValues = null;
     this.status = null
@@ -109,17 +178,17 @@ export class BarcodesComponent implements OnInit {
     this.getBarcodeList();
   }
 
-  isLoading:boolean=false;
+  isLoading: boolean = false;
   // get distributors
   distributors: any[];
   getDistributors() {
-    this.isLoading=true;
+    this.isLoading = true;
     this.http.getDistributorsList().subscribe((res: any) => {
       if (res?.success) {
-        this.isLoading=false;
+        this.isLoading = false;
         this.distributors = res?.data?.results;
       } else {
-        this.isLoading=false;
+        this.isLoading = false;
         this.message.error(res?.message);
       }
     })
@@ -144,9 +213,28 @@ export class BarcodesComponent implements OnInit {
         firm: [null, [Validators.required]],
         noOfBarcodes: [null, [Validators.required, Validators.pattern("^[0-9]*$")]],
       })
-    }
 
+    }
   }
+
+  handleCancel() {
+    this.barCodeDetails['unprinted_barcode'] = 0
+    this.barCodeDetails['default_no_of_barcodes'] = 0
+    this.barCodeDetails['showTotal'] = false;
+  }
+
+  getBarCodeCount() {
+    console.log('Check on ID', this.barcodeRegisForm.get('firm').value)
+    let param = { 'distributor_firm': this.barcodeRegisForm.get('firm').value }
+    this.http.getUnprintedBarcodeCount(param).subscribe((res: any) => {
+      if (res?.success) {
+        this.barCodeDetails['unprinted_barcode'] = res?.data?.unprinted_barcode
+        this.barCodeDetails['default_no_of_barcodes'] = res?.data?.default_no_of_barcodes;
+        this.barCodeDetails['showTotal'] = true
+      }
+    })
+  }
+
 
   onSubmit() {
     this.api_call_loader['button'] = true;
@@ -171,12 +259,13 @@ export class BarcodesComponent implements OnInit {
     } else {
       formData.append('distributor_firm', this.barcodeRegisForm.get('firm').value);
       formData.append('number_of_barcodes', this.barcodeRegisForm.get('noOfBarcodes').value);
-
-      this.http.registerBarcode(formData).subscribe(res => {
+      console.log(this.selectedIndex, this.selectedIndex == 1);
+      let urlToHit = this.selectedIndex == 1 ? this.http.prinBarCodesForDistributor(formData) : this.http.registerBarcode(formData)
+      urlToHit.subscribe(res => {
         if (res?.success) {
           this.api_call_loader['button'] = false;
           this.message.success(res?.message);
-          this.getBarcodeList();
+          this.selectedIndex == 1 ? this.getPrintedList() : this.getBarcodeList();
           this.isModalOpen = false;
         } else {
           this.message.error(res?.message);
@@ -186,17 +275,34 @@ export class BarcodesComponent implements OnInit {
     }
   }
 
+  numSequence(n: number): Array<number> {
+    return Array(n);
+  }
+
   downloadMethod(data) {
     var pom = document.createElement('a');
-    pom.setAttribute('target','_blank')
+    pom.setAttribute('target', '_blank')
     pom.setAttribute('download', 'true');
-    pom.setAttribute('href',data);
+    pom.setAttribute('href', data);
     pom.style.display = 'none';
     document.body.appendChild(pom);
     pom.click();
-    document.body.removeChild(pom); 
+    document.body.removeChild(pom);
   }
 
+  onTabChange(tabIndex) {
+    this.selectedIndex = tabIndex;
+    this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.selectedIndex } });
+  }
 
-
+  public show(blob, file_name) {
+    window.open(blob)
+    // var fileURL: any = URL.createObjectURL(blob);
+    // var a = document.createElement("a");
+    // a.href = fileURL;
+    // a.target = '_blank';
+    // Don't set download attribute
+    // a.download = "Example.pdf";
+    // a.click();
+  }
 }

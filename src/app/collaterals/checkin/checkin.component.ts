@@ -162,7 +162,6 @@ export class CheckinComponent implements OnInit {
           element.collateral_placement = {id:null,is_active: false, vault :  {id: null}, curr_vault:null}
          }
        });
-        console.log(this.checkinDataSet[id])
       }
     })
   }
@@ -179,7 +178,6 @@ export class CheckinComponent implements OnInit {
 
   getVaultsList(id?) {
     let data = {}
-    console.log(id);
     if(id){
       data['branch'] = id?.branch_id
     }
@@ -334,7 +332,6 @@ export class CheckinComponent implements OnInit {
   isChecked: boolean = false;
 
   verifyLoanCollatralVault(id1, placement, check, type,collateralId, parentId) {
-    console.log(id1, placement, check, type,collateralId, parentId);
     
     let formData = new FormData();
     formData.append("loan_collateral", collateralId);

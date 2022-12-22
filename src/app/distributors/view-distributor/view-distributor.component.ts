@@ -124,7 +124,7 @@ export class ViewDistributorComponent implements OnInit {
     ]
 
     //Documents Data:
-    documentData: any = [ ]
+    documentData: any = []
 
     // App Status:
     applicationStatusList: any = []
@@ -194,8 +194,6 @@ export class ViewDistributorComponent implements OnInit {
         { name: 'Total Loans Outstanding (Overdue)', value: 0, src: '../../../assets/images/icons/Group 147221.svg' },
         { name: 'Payout Due', value: 0 }
     ]
-    // console.log(res);
-
 
     recenTransactionData: any = []
 
@@ -220,20 +218,20 @@ export class ViewDistributorComponent implements OnInit {
     currDistributorDetails: any;
     _currAuthUserId: any;
     disabledDate = (current: Date): boolean =>
-    // Can not select days before today and today
-    differenceInCalendarDays(current, new Date()) > 0;
-  customRanges = {
-    Today: [new Date(), new Date()],
-    'Last 7 days': [new Date().setDate(new Date().getDate() - 7), new Date()],
-    'This Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1), new Date()],
-    'Last Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 1), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
-    'Last 3 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 3), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
-    'Last 6 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 6), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
-    'This Year': [new Date(new Date().getFullYear(), 0, 1), new Date()],
-    // 'Last Year': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 12), new Date(new Date().getFullYear(), new Date().getMonth(), 1)],
-    'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
-    // d.setMonth(d.getMonth() - 3);
-  };
+        // Can not select days before today and today
+        differenceInCalendarDays(current, new Date()) > 0;
+    customRanges = {
+        Today: [new Date(), new Date()],
+        'Last 7 days': [new Date().setDate(new Date().getDate() - 7), new Date()],
+        'This Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1), new Date()],
+        'Last Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 1), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+        'Last 3 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 3), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+        'Last 6 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 6), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+        'This Year': [new Date(new Date().getFullYear(), 0, 1), new Date()],
+        // 'Last Year': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 12), new Date(new Date().getFullYear(), new Date().getMonth(), 1)],
+        'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
+        // d.setMonth(d.getMonth() - 3);
+    };
 
     constructor(private colorConfig: ThemeConstantService, public http: HttpService, private ac_route: ActivatedRoute,
         private sanitize: DomSanitizer, public global: GlobalServicesService, private router: Router, public message: NzMessageService) { }
@@ -247,9 +245,9 @@ export class ViewDistributorComponent implements OnInit {
                 this.selectedIndex = params['tabSection']
             } else {
                 this.selectedIndex = 0
-            } 
+            }
         });
-        if(this._currDistributorId){
+        if (this._currDistributorId) {
             this.multipleApiCall()
         }
     }
@@ -339,8 +337,6 @@ export class ViewDistributorComponent implements OnInit {
     }
 
     multipleApiCall() {
-        console.log('Called from multiple');
-        
         this.getDistributorDashboardMetrics()
         if (this.selectedIndex == 0) {
             // this.getDistributorDashboardMetrics();
@@ -373,7 +369,7 @@ export class ViewDistributorComponent implements OnInit {
 
 
     getDistributorDashboardMetrics() {
-        if(this.cardLoader['dashboard']){
+        if (this.cardLoader['dashboard']) {
             return
         }
         this.cardLoader['dashboard'] = true
@@ -426,14 +422,14 @@ export class ViewDistributorComponent implements OnInit {
 
 
     getDistributorAuthorizedUsersList(tableFilter?) {
-        if(this.cardLoader['authList']){return}
+        if (this.cardLoader['authList']) { return }
         let data = {};
         this.cardLoader['authList'] = true
         if (this.authSearch) {
             this.authPage = 1;
             data['keyword'] = this.authSearch
         }
-        if(this._currDistributorId){
+        if (this._currDistributorId) {
             data['distributor_firm'] = this._currDistributorId;
         }
         if (tableFilter) {
@@ -462,7 +458,7 @@ export class ViewDistributorComponent implements OnInit {
     }
 
     getDistributorCustomerList(tableFilter?) {
-        if(this.cardLoader['customer']){return}
+        if (this.cardLoader['customer']) { return }
         this.cardLoader['customer'] = true
         let data = {}
         if (this.custSearchValue) {
@@ -487,7 +483,7 @@ export class ViewDistributorComponent implements OnInit {
             data['page'] = this.custPage
             data['limit'] = this.custLimit
         }
-       
+
         data['distributor_firm'] = this._currDistributorId;
         this.customerDataList = []
 
@@ -507,8 +503,8 @@ export class ViewDistributorComponent implements OnInit {
 
 
     getDistributorLoansList(tableFilter?) {
-        
-        if(this.cardLoader['loans']){
+
+        if (this.cardLoader['loans']) {
             return
         }
         this.cardLoader['loans'] = true;
@@ -537,12 +533,11 @@ export class ViewDistributorComponent implements OnInit {
             data['page'] = this.loanPage
             data['limit'] = this.loanLimit
         }
-       
+
         data['distributor_id'] = this._currDistributorId;
         this.loanDataList = []
         this.http.getDistributorLoansList(data).subscribe((res: any) => {
             if (res?.success) {
-                // console.log(res);
                 this.loanDataList = res?.data?.results
                 this.loan_total_count = res?.data?.total_count
                 this.cardLoader['loans'] = false
@@ -555,14 +550,14 @@ export class ViewDistributorComponent implements OnInit {
     }
 
     getDistributorCollateralsList(tableFilter?) {
-        if(this.cardLoader['colList']){
+        if (this.cardLoader['colList']) {
             return
         }
         this.cardLoader['colList'] = true
         let data = {};
         if (this.collateralSearchValue) {
             this.colPage = 1;
-           data['keyword'] = this.collateralSearchValue
+            data['keyword'] = this.collateralSearchValue
         }
         if (this.collateralDateValue?.length > 0) {
             this.colPage = 1;
@@ -582,7 +577,7 @@ export class ViewDistributorComponent implements OnInit {
             data['page'] = this.colPage
             data['limit'] = this.colLimit
         }
-       
+
         this.collateralDataList = []
         this.http.getDistributorCollateralsList(this._currDistributorId, data).subscribe((res: any) => {
             if (res?.success) {
@@ -598,7 +593,7 @@ export class ViewDistributorComponent implements OnInit {
     }
 
     getDistributorBarcodesList(tableFilter?) {
-        if(this.cardLoader['barcode']){return}
+        if (this.cardLoader['barcode']) { return }
         this.cardLoader['barcode'] = true
         let data = {};
         if (this.barcodeSearchValue) {
@@ -623,7 +618,7 @@ export class ViewDistributorComponent implements OnInit {
             data['page'] = this.barPage
             data['limit'] = this.barLimit
         }
-      
+
         this.barcodeList = []
         this.http.getDistributorBarcodesList(this._currDistributorId, data).subscribe((res: any) => {
             if (res?.success) {
@@ -639,8 +634,8 @@ export class ViewDistributorComponent implements OnInit {
     }
 
     getDistributorLendersList(tableFilter?) {
-       
-        if(this.cardLoader['lenders']){return}
+
+        if (this.cardLoader['lenders']) { return }
         this.cardLoader['lenders'] = true
         let data = {};
         if (this.lenderSearchValue) {
@@ -715,8 +710,6 @@ export class ViewDistributorComponent implements OnInit {
     fetchAdminCollateralPhotos(photos) {
         if (photos) {
             this.imageArray = photos;
-            console.log(this.imageArray);
-            
             // if (this.imageArray) {
             //     this.blockImage = this.imageArray[0].collateral_photo_image;
             // }
@@ -728,11 +721,9 @@ export class ViewDistributorComponent implements OnInit {
 
         }
     }
-    index:any = 0
+    index: any = 0
     carouselChange(index: number) {
-        console.log(index);
-        
         this.index = index;
-      }
+    }
 
 }

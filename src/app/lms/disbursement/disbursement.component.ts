@@ -63,7 +63,6 @@ export class DisbursementComponent implements OnInit {
     })
     this.global.globalBranchData.subscribe((res: any) => {
       if (res) {
-        console.log('res', res)
         this.globalBranchData = res;
         this.getDisbursment();
       }
@@ -179,8 +178,6 @@ export class DisbursementComponent implements OnInit {
         this.getDisbursment();
         this.isModalOpen = false;
       } else {
-        console.log();
-
         if (typeof (res.message) == 'string') {
           this.messages.push(res?.message)
           this.api_loader['button'] = false;

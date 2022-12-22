@@ -333,8 +333,6 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     }else{
       return false
     }
-    console.log(this.distributorForm.controls.bankacc_array.value[data]?.id);
-    
     // clearTimeout(this.debounce);
     // this.debounce = setTimeout(() => {
     //       this.http.getBranchFromIFSC(data).subscribe((res:any)=>{

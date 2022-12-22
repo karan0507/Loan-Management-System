@@ -19,7 +19,7 @@ export class ViewLendersComponent implements OnInit {
   //modal
   isDocumentModalOpen: boolean = false;
   isModalOpen: boolean = false;
-  isOkLoading:boolean=false;
+  isOkLoading: boolean = false;
   ngOnInit(): void {
     this.getLenderDetails();
     // this.onDownloadAgreement();
@@ -55,12 +55,10 @@ export class ViewLendersComponent implements OnInit {
     this.documentTitle = documentDetails?.document_name;
     if (documentDetails?.require_front_back) {
       this.isDoubleSide = true;
-      console.log(this.isDoubleSide)
       this.src1 = this.sanatizeUrlToSafe(documentDetails?.document_file_front)
       this.src2 = this.sanatizeUrlToSafe(documentDetails?.document_file_back)
     } else {
       this.isDoubleSide = false;
-      console.log(this.isDoubleSide)
       this.src1 = this.sanatizeUrlToSafe(documentDetails?.document_file)
     }
     this.isDocumentModalOpen = true;
@@ -122,19 +120,19 @@ export class ViewLendersComponent implements OnInit {
     }, err => { })
   }
 
-  onStatusChange(data){
-    this.isOkLoading=true;
-    let params = {status_id:data.status}
-    this.http.changeLenderStatus(this.viewId, params).subscribe((res : any)=>{
+  onStatusChange(data) {
+    this.isOkLoading = true;
+    let params = { status_id: data.status }
+    this.http.changeLenderStatus(this.viewId, params).subscribe((res: any) => {
       if (res?.success) {
         this.getLenderDetails();
         this.message.success(res?.message);
-        this.isOkLoading=false;
-        this.isModalOpen=false;
+        this.isOkLoading = false;
+        this.isModalOpen = false;
       } else {
         this.message.error(res?.message);
       }
-    }, err=>  this.isOkLoading=false)
+    }, err => this.isOkLoading = false)
   }
-  
+
 }

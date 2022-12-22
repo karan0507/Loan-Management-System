@@ -74,8 +74,7 @@ export class SchedulePickupComponent implements OnInit {
   }
 
   saveDetails(){
-    console.log(this.scheduclePickUpForm.value);
-    
+ 
   }
 
 }

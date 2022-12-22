@@ -10,9 +10,9 @@ import { DomSanitizer } from '@angular/platform-browser';
 })
 export class CollatralsImagesInvoiceComponent implements OnInit {
 
-  constructor(private http: HttpService,private message : NzMessageService,private sanitize : DomSanitizer) { }
+  constructor(private http: HttpService, private message: NzMessageService, private sanitize: DomSanitizer) { }
   @Input()
-  isVisibleImages 
+  isVisibleImages
   @Input()
   collateralsId
   @Input()
@@ -24,18 +24,18 @@ export class CollatralsImagesInvoiceComponent implements OnInit {
   @Input()
   blockImage
   @Output()
-  closeModal=new EventEmitter<any>()
+  closeModal = new EventEmitter<any>()
   index = 0;
   ngOnInit(): void {
-  
+
   }
 
-  
-  
+
+
   expandedImage: string = "";
-  
- 
-  
+
+
+
 
   onChangeImage(s) {
     this.expandedImage = s;
@@ -48,19 +48,18 @@ export class CollatralsImagesInvoiceComponent implements OnInit {
     this.blockImage = "";
     this.expandedImage = "";
     // this.isVisibleInvoice=false;
-    
+
     this.closeModal.emit();
   }
 
   carouselChange(index: number) {
-    console.log(index);
     this.index = index;
   }
-  
 
- openFile(item?){
-  window.open(item)
- }
+
+  openFile(item?) {
+    window.open(item)
+  }
 
 
 }

@@ -12,40 +12,40 @@ import { ThemeConstantService } from '../../services/theme-constant.service';
     templateUrl: './header.component.html'
 })
 
-export class HeaderComponent{
-     profileImage = {label : 'Profile_Image',data : ''};
-     firstName ={data:''};
-     lastName={data:''};
-    searchVisible : boolean = false;
-    quickViewVisible : boolean = false;
-    isFolded : boolean;
-    isExpand : boolean;
-    userDetails : any
-    _apiCallLoader : boolean = false
-     checkImage : boolean=false;
-    constructor( private themeService: ThemeConstantService, private globalFunction : GlobalServicesService, private http:HttpService, private message: NzMessageService,
-        private router : Router, private modal: NzModalService) {}
+export class HeaderComponent {
+    profileImage = { label: 'Profile_Image', data: '' };
+    firstName = { data: '' };
+    lastName = { data: '' };
+    searchVisible: boolean = false;
+    quickViewVisible: boolean = false;
+    isFolded: boolean;
+    isExpand: boolean;
+    userDetails: any
+    _apiCallLoader: boolean = false
+    checkImage: boolean = false;
+    constructor(private themeService: ThemeConstantService, private globalFunction: GlobalServicesService, private http: HttpService, private message: NzMessageService,
+        private router: Router, private modal: NzModalService) { }
 
     ngOnInit(): void {
         this.globalFunction.globalUserData.subscribe(res => {
             // this.userDetails = res?.user_details;
             // this.profileImage.data = res?.user_details?.profile_image;
-            if(res){
-             this.checkImage=true;   
-            let  localstorageData=  JSON.parse(res)?.user_details;
-            // this.profileDetails[0].data = localstorageData?.first_name;
-            this.userDetails=localstorageData;
-            this.firstName['data']=localstorageData?.first_name;
-            this.lastName['data']=localstorageData?.last_name;
-            this.profileImage.data= localstorageData?.profile_image;
-            if(this.profileImage?.data?.length==0){
-                this.checkImage=false;
-            }
+            if (res) {
+                this.checkImage = true;
+                let localstorageData = JSON.parse(res)?.user_details;
+                // this.profileDetails[0].data = localstorageData?.first_name;
+                this.userDetails = localstorageData;
+                this.firstName['data'] = localstorageData?.first_name;
+                this.lastName['data'] = localstorageData?.last_name;
+                this.profileImage.data = localstorageData?.profile_image;
+                if (this.profileImage?.data?.length == 0) {
+                    this.checkImage = false;
+                }
 
             }
         },)
         // this.getLocalData();
-        
+
         this.themeService.isMenuFoldedChanges.subscribe(isFolded => this.isFolded = isFolded);
         this.themeService.isExpandChanges.subscribe(isExpand => this.isExpand = isExpand);
     }
@@ -57,7 +57,7 @@ export class HeaderComponent{
     //         this.profileImage.data= localstorageData?.profile_image;
     //       }
     // }
-    
+
     //  setImage(){
 
     //  }
@@ -108,7 +108,7 @@ export class HeaderComponent{
         }
     ];
 
-     // logout modal
+    // logout modal
     showLogoutModalConfirm(): void {
         this.modal.confirm({
             nzTitle: 'Are you sure ',  /*+ this.party_name + '?'*/
@@ -127,23 +127,22 @@ export class HeaderComponent{
         this.modal.closeAll()
         this.http.logoutUserAPI().subscribe((res) => {
             // this.globalFunction.sendUserData(null);
-                this.router.navigate(['/authentication/login']);
+            this.router.navigate(['/authentication/login']);
             this._apiCallLoader = false
             this.message.success(res?.message)
         }, (err) => {
             if (JSON.parse(localStorage.getItem('kvix_user_data'))) {
                 this.router.navigate(['/authentication/login']);
-            } 
+            }
             this._apiCallLoader = false
         })
     }
-   // close the Drawer
-    onDrawerCancel(eventData : {value : boolean}){
-       this.quickViewVisible = eventData.value;    
-    //    console.log(eventData.value);  
+    // close the Drawer
+    onDrawerCancel(eventData: { value: boolean }) {
+        this.quickViewVisible = eventData.value;
     }
-   updateImageAdded(eventData :{value : string}){
-    this.profileImage.data=eventData.value;
-   }
-    
+    updateImageAdded(eventData: { value: string }) {
+        this.profileImage.data = eventData.value;
+    }
+
 }

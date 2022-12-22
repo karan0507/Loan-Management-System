@@ -39,26 +39,26 @@ export class TransactionTableComponent implements OnInit {
   page: any;
   globalPageSize: any;
   currPayStatus: any = null;
-  @Input() loanId:any;
-  @Input() customerId:any;
-  @Input() isTabCall:boolean;
+  @Input() loanId: any;
+  @Input() customerId: any;
+  @Input() isTabCall: boolean;
   constructor(public global: GlobalServicesService, private http: HttpService, private ac_route: ActivatedRoute, private router: Router) { }
   //modal
   isModalOpen: boolean = false;
   dateFilterValues: any;
   selectedIndex: number;
-  currTransactionType : any = null;
+  currTransactionType: any = null;
   tableRadio: string = 'all';
 
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = 30;
-    if(this.isTabCall){
+    if (this.isTabCall) {
       this.getTransactionList();
-    }else{
+    } else {
       this.getTransactionList();
     }
-    
+
   }
 
 
@@ -66,7 +66,7 @@ export class TransactionTableComponent implements OnInit {
     this.api_loader['listLoader'] = true;
     var data = {}
     var form = new FormData()
-    if(this.loanId){
+    if (this.loanId) {
       data['page'] = 1
       data['loan_request_id'] = this.loanId;
     }
@@ -77,27 +77,25 @@ export class TransactionTableComponent implements OnInit {
     if (this.dateFilterValues && (this.dateFilterValues[0])) {
       data['page'] = 1
       data['start_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD");
-      data['end_date']  = moment(this.dateFilterValues[1]).format("YYYY-MM-DD");
-     
+      data['end_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD");
+
     }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
       data['page'] = this.page
-      data['limit']= this.globalPageSize
+      data['limit'] = this.globalPageSize
     }
     else {
       data['page'] = this.page
-      data['limit']= this.globalPageSize
+      data['limit'] = this.globalPageSize
     }
-  
+
     this.http.viewLMSLoanTransaction(data).subscribe((res: any) => {
       if (res?.success) {
         this.tableData = res?.data?.results
         this.total_count = res?.data?.total_count;
         this.api_loader['listLoader'] = false;
-        // console.log(this.tableData);
-
       } else {
         this.api_loader['listLoader'] = false;
       }

@@ -25,8 +25,7 @@ export class HttpService {
     } else {
       dynamic_url = 'https://devapi.kvix.in/'
     }
-    console.log(location.origin, dynamic_url);
-    
+
     return dynamic_url
   }
   globalUserPermissionsData = new ReplaySubject<any>();
@@ -108,8 +107,8 @@ export class HttpService {
   public addEditDistributor(data?) {
     return this.http.post(this.url + 'internal-admin/add-edit-internal-admin-distributor/', data)
   }
-  public uploadDistBankDoc(id,data?) {
-    return this.http.post(this.url + 'distributor/distributor-bank-upload-check/'+id+'/', data)
+  public uploadDistBankDoc(id, data?) {
+    return this.http.post(this.url + 'distributor/distributor-bank-upload-check/' + id + '/', data)
   }
 
   public updateDistFirmBankStatus(data) {
@@ -145,14 +144,14 @@ export class HttpService {
   }
 
   public getAuthUserDetails(data) {
-    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-authorized-user-details/'+data);
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-authorized-user-details/' + data);
   }
 
   public addEditAuthUserData(data) {
     return this.http.post(this.url + 'internal-admin/add-edit-internal-admin-distributor-authorized-user/', data)
   }
 
-  public approveRejectAuthUser(id,data) {
+  public approveRejectAuthUser(id, data) {
     return this.http.put(this.url + `internal-admin/internal-admin-distributor-authorized-user-activate-deactivate/${id}`, data)
   }
 
@@ -160,8 +159,8 @@ export class HttpService {
     return this.http.post(this.url + 'internal-admin/verify-internal-admin-distributor-kyc-doc/', data)
   }
 
-  public getBranchFromIFSC(data){
-    return this.http.get(this.url + 'external-api/verify-IFSC-code/',{params: data});
+  public getBranchFromIFSC(data) {
+    return this.http.get(this.url + 'external-api/verify-IFSC-code/', { params: data });
   }
   // Distributor Metrics
   public getDistributorDashboardMetrics(id) {
@@ -174,39 +173,39 @@ export class HttpService {
   }
 
   // Distributor authorized list
-  public getDistributorAuthorizedUsersList(id,data?) {
-    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-authorized-users-list/' + id,{params:data});
+  public getDistributorAuthorizedUsersList(id, data?) {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-authorized-users-list/' + id, { params: data });
   }
 
   // Distributor User designation type
-  
+
   public getDistUserDesignation(data) {
-    return this.http.get(this.url + 'platform_central/get-dropdown_list/' ,{params:data});
+    return this.http.get(this.url + 'platform_central/get-dropdown_list/', { params: data });
   }
 
   // Distributor customer list
-  public getDistributorCustomerList(id,data?) {
-    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-customers-list/' + id,{params:data});
+  public getDistributorCustomerList(id, data?) {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-customers-list/' + id, { params: data });
   }
 
   // Distributor loans list
   public getDistributorLoansList(data) {
-    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-loans-list/',{params:data});
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-loans-list/', { params: data });
   }
 
   // Distributor collateral list
-  public getDistributorCollateralsList(id,data) {
-    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-collaterals-list/' + id,{params:data});
+  public getDistributorCollateralsList(id, data) {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-collaterals-list/' + id, { params: data });
   }
 
   // Distributor barcodes lost
-  public getDistributorBarcodesList(id,data?) {
-    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-barcodes-list/' + id,{params:data});
+  public getDistributorBarcodesList(id, data?) {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-barcodes-list/' + id, { params: data });
   }
 
-public getDistributorLenderList(data){
-  return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-lender-list/',{params:data});
-}
+  public getDistributorLenderList(data) {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-dashboard-lender-list/', { params: data });
+  }
   // Customers API's
 
   public getCustomersList(data?) {
@@ -246,21 +245,21 @@ public getDistributorLenderList(data){
   }
 
 
-  public getCustomerLoans(data){
-      return this.http.get(this.url + `internal-admin/get-internal-admin-distributor-dashboard-loans-list/`, {params:data})
+  public getCustomerLoans(data) {
+    return this.http.get(this.url + `internal-admin/get-internal-admin-distributor-dashboard-loans-list/`, { params: data })
   }
 
-  public getCustomerTransactions(data){
-    return this.http.get(this.url + `loan/fetch-loan-dashboard-transactions-list/`, {params: data})
+  public getCustomerTransactions(data) {
+    return this.http.get(this.url + `loan/fetch-loan-dashboard-transactions-list/`, { params: data })
   }
 
-  public exportCommonLMSData(data){
-    return this.http.get(this.url + `internal-admin/admin-export-transaction/`, {params: data,responseType: 'blob'})
+  public exportCommonLMSData(data) {
+    return this.http.get(this.url + `internal-admin/admin-export-transaction/`, { params: data, responseType: 'blob' })
   }
-  
 
-  public getCustomerAdminDetails(id){
-    return this.http.get(this.url + `customer/customer_admin-detail_dashboard/`+id)
+
+  public getCustomerAdminDetails(id) {
+    return this.http.get(this.url + `customer/customer_admin-detail_dashboard/` + id)
   }
 
   //master -> employees
@@ -321,7 +320,7 @@ public getDistributorLenderList(data){
   }
   public exportPincodes(id): Observable<any> {
     return this.http.get(this.url + 'internal-admin/export-pincode-file/' + id, { responseType: 'blob' })
-  } 
+  }
 
   public validatePincodesFile(formData): Observable<any> {
     return this.http.post(this.url + 'internal-admin/validate-pincode-file/', formData)
@@ -396,7 +395,7 @@ public getDistributorLenderList(data){
     return this.http.get(this.url + '')
   }
   public getLMSLoanMetrics(id): Observable<any> {
-    return this.http.get(this.url + 'loan/fetch-loan-dashboard-metrics/?loan_request_id=' + id )
+    return this.http.get(this.url + 'loan/fetch-loan-dashboard-metrics/?loan_request_id=' + id)
   }
   public viewLMSLoanTransaction(data): Observable<any> {
     return this.http.get(this.url + 'loan/fetch-loan-dashboard-transactions-list/', { params: data })
@@ -417,12 +416,12 @@ public getDistributorLenderList(data){
     return this.http.get(this.url + '')
   }
   public exportLoanDetails(data) {
-    return this.http.get(this.url + `internal-admin/admin-export-loan/`, {params: data,responseType: 'blob'})
+    return this.http.get(this.url + `internal-admin/admin-export-loan/`, { params: data, responseType: 'blob' })
   }
   public getEscrowStatementList(data) {
-    return this.http.get(this.url + 'internal-admin/admin-escrow-statement/', {params:data});
+    return this.http.get(this.url + 'internal-admin/admin-escrow-statement/', { params: data });
   }
-  
+
 
   // Lenders
   public getParentLendersList(data?): Observable<any> {
@@ -470,8 +469,8 @@ public getDistributorLenderList(data){
   public veryifyLenderDocument(data) {
     return this.http.put(this.url + 'lender/lender_admin-verify_kyc_document/', data)
   }
-  public changeLenderStatus(id,data) {
-    return this.http.put(this.url + 'lender/lender_admin-toggle_status/'+ id, data)
+  public changeLenderStatus(id, data) {
+    return this.http.put(this.url + 'lender/lender_admin-toggle_status/' + id, data)
   }
 
   // Access Control
@@ -489,9 +488,8 @@ public getDistributorLenderList(data){
   }
 
 
-//collatrals
+  //collatrals
   public getCollateralsList(data) {
-    // console.log(data);
     return this.http.get(this.url + 'collateral/collateral_admin-list/', { params: data })
 
   }
@@ -509,26 +507,26 @@ public getDistributorLenderList(data){
   public getCollateralCheckinList(id) {
     return this.http.get(this.url + `delivery/get-delivery-collateral-list/${id}/`)
   }
-   public addCollatralCheckIn(formData?){
-    return this.http.post(this.url+'collateral/admin-add-collateral-check-in/',formData);
-   }
+  public addCollatralCheckIn(formData?) {
+    return this.http.post(this.url + 'collateral/admin-add-collateral-check-in/', formData);
+  }
 
-   public editCollatralCheckIn(formData?,id?){
-     return this.http.put(this.url+'collateral/admin-edit-collateral-check-in/'+id+'/',formData);
-   }
+  public editCollatralCheckIn(formData?, id?) {
+    return this.http.put(this.url + 'collateral/admin-edit-collateral-check-in/' + id + '/', formData);
+  }
 
-   public collateralCheckout(id){
-    return this.http.put(this.url+'collateral/admin-collateral-check-out/'+id+'/',{});
+  public collateralCheckout(id) {
+    return this.http.put(this.url + 'collateral/admin-collateral-check-out/' + id + '/', {});
   }
 
   public getCollateralDropRequestList(data) {
-    return this.http.get(this.url + `internal-admin/admin-get-loan-collateral-return-request-list/`,{params:data})
+    return this.http.get(this.url + `internal-admin/admin-get-loan-collateral-return-request-list/`, { params: data })
   }
 
   public exportCollateralList(data) {
-    return this.http.get(this.url + `collateral/collateral_admin-list_export/`, {params: data})
+    return this.http.get(this.url + `collateral/collateral_admin-list_export/`, { params: data })
   }
-  
+
   // public getRepaymentsList(data){
   //   return this.http.get(this.url+'repayments/list',data)
   // }
@@ -537,8 +535,8 @@ public getDistributorLenderList(data){
   public getDisbursementList(formData?, data?): Observable<any> {
     return this.http.post(this.url + 'internal-admin/admin-disbursement-list/', formData, { params: data });
   }
-  public approveLoanRequest(id,data): Observable<any> {
-    return this.http.post(this.url + 'loan/loan_admin-loan_manual_approval/'+id, data);
+  public approveLoanRequest(id, data): Observable<any> {
+    return this.http.post(this.url + 'loan/loan_admin-loan_manual_approval/' + id, data);
   }
   public rejectLoanRequest(data): Observable<any> {
     return this.http.post(this.url + 'internal-admin/admin-disbursement-reject/', data);
@@ -579,7 +577,7 @@ public getDistributorLenderList(data){
   }
 
   public editPickupDrop(id, data) {
-    return this.http.put(this.url + 'delivery/edit-pickup-drop-delivery/'+id + '/',data);
+    return this.http.put(this.url + 'delivery/edit-pickup-drop-delivery/' + id + '/', data);
   }
 
   public getDeliveryDisbursedLoanList(data) {
@@ -616,7 +614,17 @@ public getDistributorLenderList(data){
   public getBarcodeList(data) {
     return this.http.get(this.url + 'barcode/get-barcode-list/', { params: data });
   }
+  public getPrintedBarcodeList(data) {
+    return this.http.get(this.url + 'barcode/barcode_pdf_list/', { params: data });
+  }
 
+  public getUnprintedBarcodeCount(data) {
+    return this.http.get(this.url + 'barcode/unprinted_barcode_list/', { params: data });
+  }
+
+  public prinBarCodesForDistributor(data): Observable<any> {
+  return this.http.post(this.url + 'barcode/generate-barcode-firm/', data);
+  }
   public registerBarcode(formData): Observable<any> {
     return this.http.post(this.url + 'barcode/generate-barcode-firm/', formData)
   }
@@ -629,24 +637,55 @@ public getDistributorLenderList(data){
     return this.http.post(this.url + '', data);
   }
 
-  public generatePayoutCopy(id,formData): Observable<any> {
+  public generatePayoutCopy(id, formData): Observable<any> {
     return this.http.put(this.url + `payout/generate-loan-payout/${id}/`, formData)
   }
 
   public generatePayout(formData): Observable<any> {
     return this.http.post(this.url + 'payout/generate-loan-payout/', formData)
   }
-
-  //Payout
-  public getPayoutList(data) {
-    return this.http.get(this.url + 'payout/get-loan-payout-list/', { params: data });
-  }
-
-   //Payout
-   public getLMSPayoutList(data) {
-    return this.http.get(this.url + 'payout/get-loan-payout-lms-list/', { params: data });
-  }
   
+ //Payout
+ public getLMSPayoutList(data) {
+  return this.http.get(this.url + 'payout/get-loan-payout-lms-list/', { params: data });
+}
+ //Payout
+ public getPayoutList(data) {
+  return this.http.get(this.url + 'payout/get-loan-payout-list/', { params: data });
+}
+
+  // Dashboard API List
+  public getDashboardLoanData(data) {
+    return this.http.get(this.url + 'loan/main_dashboard-loan/', { params: data });
+  }
+
+  public getDashboardLoanBook(data) {
+    return this.http.get(this.url + '', { params: data });
+  }
+
+
+  public getDashboardLineChartData(data) {
+    return this.http.get(this.url + 'loan/main_dashboard-loan_amount/', { params: data });
+  }
+
+  public getDashboardBarChartData(data) {
+    return this.http.get(this.url + '', { params: data });
+  }
+  public getDashboardJwellerList(data) {
+    return this.http.get(this.url + '', { params: data });
+  }
+
+  public getDashboardLenderData(data) {
+    return this.http.get(this.url + '', { params: data });
+  }
+  public getDashboardCustomerData(data) {
+    return this.http.get(this.url + '', { params: data });
+  }
+
+  public getDashboardIncomeData(data) {
+    return this.http.get(this.url + '', { params: data });
+  }
+ 
 
 }
 

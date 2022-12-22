@@ -39,7 +39,7 @@ export class SchemeDetailsComponent implements OnInit, ComponentCanDeactivate {
       roi : ['', [Validators.required, Validators.pattern("^[0-9.]*$")]],
       processingFees : ['', [Validators.required, Validators.pattern("^[0-9.]*$")]],
       valuationFees : ['', [Validators.required, Validators.pattern("^[0-9.]*$")]],
-      panelInterest : ['', [Validators.required, Validators.pattern("^[0-9.]*$")]],
+      // panelInterest : ['', [Validators.required, Validators.pattern("^[0-9.]*$")]],
       jewellerValuationFees : ['', [Validators.required, Validators.pattern("^[0-9.]*$")]],
       interest : ['', [Validators.required, Validators.pattern("^[0-9.]*$")]],
     })
