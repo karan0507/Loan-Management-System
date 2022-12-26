@@ -168,7 +168,7 @@
 </div>
 </nz-card>
 <section *ngIf="isVisibleImages && insideModal">
-    <app-collatrals-images-invoice (closeModal)="closeModalData($event)" [isVisibleImages]="isVisibleImages" [insideModal]="insideModal" [title]="title" [imageArray]="imageArray" [blockImage]="blockImage"></app-collatrals-images-invoice>
+    <app-collatrals-images-invoice (closeModal)="closeModal()" [isVisibleImages]="isVisibleImages" [insideModal]="insideModal" [title]="title" [imageArray]="imageArray" [blockImage]="blockImage"></app-collatrals-images-invoice>
 </section>
 
 <nz-modal [(nzVisible)]="isVisibleImages && !insideModal" [nzTitle]="title" [nzStyle]="{ top: '20px'}" [nzBodyStyle]="{height:'85vh'}"
