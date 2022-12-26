@@ -107,7 +107,7 @@
                         </th>
                         <th nzWidth="100px">#</th>
                         <th>Jeweller Partner</th>
-                        <th>Location</th>
+                        <!-- <th>Location</th> -->
                         <th>Loan ID</th>
                         <th>Customer Name</th>
                         <th>#Collaterals</th>
@@ -124,7 +124,7 @@
                             <td nzWidth="4rem" *ngIf="pickupPage > 1">{{( (pickupPage-1) * pickupPageLimit) + (i+1)}}</td>
                             <!-- <td>{{data.branchName}}</td> -->
                             <td>{{data?.distributor_firm?.firm_name ? data?.distributor_firm?.firm_name : ''}}</td>
-                            <td>Wadi</td>
+                            <!-- <td>Wadi</td> -->
                             <td>{{data?.loan_unique_id}}</td>
                             <td>{{data?.customer ? (data?.customer?.first_name ? data?.customer?.first_name + ' ' +
                                 (data?.customer?.last_name ? data?.customer?.last_name : '' ) :
