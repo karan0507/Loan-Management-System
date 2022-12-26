@@ -241,7 +241,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
         this.distributorForm.get('pincode').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.pincode : '')
         this.distributorForm.get('mobile').patchValue(this.currentDistributorDetials?.firm_contact_details?.mobile ? this.currentDistributorDetials?.firm_contact_details?.mobile : '')
         this.distributorForm.get('email').patchValue(this.currentDistributorDetials?.firm_contact_details?.email ? this.currentDistributorDetials?.firm_contact_details?.email : '')
-        this.distributorForm.get('tan_number').patchValue(this.currentDistributorDetials?.tan_number ? this.currentDistributorDetials?.pan_number : '')
+        this.distributorForm.get('tan_number').patchValue(this.currentDistributorDetials?.pan_number ? this.currentDistributorDetials?.pan_number : '')
 
         if (this.currentDistributorDetials?.bank_details) {
           this.currentDistributorDetials?.bank_details.forEach(element => {

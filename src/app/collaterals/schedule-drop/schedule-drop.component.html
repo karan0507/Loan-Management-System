@@ -127,7 +127,8 @@
                                 <td nzWidth="3rem" [nzChecked]="setOfCheckedId.has(data.id)"
                                     [nzDisabled]="data.disabled" (nzCheckedChange)="onItemChecked(data.id, $event)">
                                 </td>
-                                <td>1</td>
+                                <td nzWidth="4rem" *ngIf="dropPage == 1">{{i+1}}</td>
+                                <td nzWidth="4rem" *ngIf="dropPage > 1">{{( (dropPage-1) * dropPageLimit) + (i+1)}}</td>
                                 <!-- <td>{{data.branchName}}</td> -->
                                 <td>{{data?.distributor_firm?.firm_name ? data?.distributor_firm?.firm_name : ''}}</td>
                                 <!-- <td>Wadi</td> -->

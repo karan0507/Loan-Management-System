@@ -26,6 +26,8 @@ import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import { privacyPolicyComponent } from './privacy-policy/privacy-policy.component';
 import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
+import { ServiceWorkerModule } from '@angular/service-worker';
+import { environment } from '../environments/environment';
 
 registerLocaleData(en);
 
@@ -52,7 +54,13 @@ registerLocaleData(en);
             apiKey: 'AIzaSyCHCoRrdAnmVi5P4qgbCxhgdQOEovSmrxo',
             libraries: ['places']
         }),
-        CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory })
+        CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory }),
+        ServiceWorkerModule.register('ngsw-worker.js', {
+          enabled: environment.production,
+          // Register the ServiceWorker as soon as the app is stable
+          // or after 30 seconds (whichever comes first).
+          registrationStrategy: 'registerWhenStable:30000'
+        })
     ],
     providers: [
         { 
