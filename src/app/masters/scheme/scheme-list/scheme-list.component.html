@@ -17,9 +17,9 @@
             </div>
             <div class="col-xl-8 mb-3  d-flex justify-content-xl-end flex-wrap">
                 <nz-range-picker style="min-width: 10rem;" [nzDisabledDate]="disabledDate" [nzRanges]="customRanges"
-                    [(ngModel)]="dateFilterValues" (ngModelChange)="getSchemeList()" class="mb-xl-0 mb-2 me-2">
+                    [(ngModel)]="dateFilterValues" (ngModelChange)="getSchemeList()" class="mb-2 me-2">
                 </nz-range-picker>
-                <nz-select name="value" class="mb-xl-0 mb-2" [(ngModel)]="status" style="min-width: 10rem;"
+                <nz-select name="value" class="mb-2" [(ngModel)]="status" style="min-width: 10rem;"
                     (nzFocus)="global.getStatus('for_scheme')" (ngModelChange)="getSchemeList()"
                     nzPlaceHolder="Choose status" nzAllowClear>
                     <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
@@ -47,7 +47,7 @@
                         <th>#Lenders</th>
                         <th>Created On</th>
                         <th>Created By</th>
-                        <th nzRight>Status</th>
+                        <th >Status</th>
                         <th nzRight>Action</th>
                     </tr>
                 </thead> 
@@ -76,7 +76,7 @@
                         </td>
                         <td>{{data.created_at | date: "medium"}}</td>
                         <td>{{data.created_by? data.created_by : '-'}}</td>
-                        <td nzRight>{{ data.status ? data.status : '-' }}</td>
+                        <td>{{ data.status ? data.status : '-' }}</td>
                         <td nzRight>
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"

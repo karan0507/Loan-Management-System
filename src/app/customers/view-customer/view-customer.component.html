@@ -73,8 +73,8 @@
         </div>
         <div class="col-md-12 mt-3 d-flex align-items-center">
             <h5 class="mb-0 align-self-center">Reasons:</h5><label
-                class="ml-3 text-muted">{{AdminDetails?.customer_details?.customer_other_detail?.reasons ?
-                AdminDetails?.customer_details?.customer_other_detail?.reasons :'-'}}</label>
+                class="ml-3 text-muted">{{AdminDetails?.customer_details?.unapproved_reason ?
+                AdminDetails?.customer_details?.unapproved_reason :'-'}}</label>
         </div>
     </div>
     <!-- <div class="row">
@@ -121,7 +121,7 @@
         <ng-template #extraTemplate>
             <div class="d-flex justify-content-between">
 
-                <nz-select class="mb-2 mr-2" style="min-width: 10rem;" [(ngModel)]="currDistributor" nzShowSearch
+                <!-- <nz-select class="mb-2 mr-2" style="min-width: 10rem;" [(ngModel)]="currDistributor" nzShowSearch
                     nzAllowClear (ngModelChange)="multipleAPICall()" (nzFocus)="getDistributorList()"
                     (nzOnSearch)="getDistributorList($event)" nzPlaceHolder="Filter By Jeweller Partner">
                     <nz-option *ngFor="let item of distributorList" [nzValue]="item?.id" [nzLabel]="item?.firm_name">
@@ -130,7 +130,7 @@
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                     </nz-option>
-                </nz-select>
+                </nz-select> -->
                 <button *ngxPermissionsOnly="'edit_customer'" nz-button nzType="link" class="ml-3 border"
                     [routerLink]="['/customer/edit-customer']" [queryParams]="{id:_currCustomerId}">Edit</button>
             </div>

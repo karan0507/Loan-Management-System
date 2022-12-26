@@ -65,9 +65,9 @@ export class DashboardComponent implements OnInit {
 
   customerDateFilter: any
   customerPartnerCardData: any = [
-    { name: 'Total No. Of Customers', value: '40' },
-    { name: 'Total No. Of Customers Added', value: '50000' },
-    { name: 'No. of Active Customers (O/S Loans)', value: '60000' },
+    { name: 'Total No. Of Customers', value: '0' },
+    { name: 'Total No. Of Customers Added', value: '0' },
+    { name: 'No. of Active Customers (O/S Loans)', value: '0' },
   ]
   incomeDateFilter: any
   incomePartnerCardData: any = [
@@ -105,8 +105,8 @@ export class DashboardComponent implements OnInit {
   };
 
   lineChartDataVariables = [
-    {'loan_disburded_amount':0,'loan_disburded_count':0},
-    { 'loan_outstanding_amount':0,'loan_outstanding_count':0}]
+    { 'loan_disburded_amount': 0, 'loan_disburded_count': 0 },
+    { 'loan_outstanding_amount': 0, 'loan_outstanding_count': 0 }]
   stackedAreaChartData: Array<any> = [
     { data: [], label: 'Loan Disbursed' },
     { data: [], label: 'Loan Outstanding' }
@@ -116,6 +116,13 @@ export class DashboardComponent implements OnInit {
   stackedAreaChartLabels: Array<any> = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   stackedAreaChartOptions: any = {
     responsive: true,
+    options: {
+      scales: {
+        xAxes: [{
+          type: 'time'
+        }]
+      }
+    },
     scales: {
       y: {
         title: {
@@ -348,24 +355,24 @@ export class DashboardComponent implements OnInit {
     }
     this.http.getDashboardLineChartData(data).subscribe((res: any) => {
       if (res.success) {
-        this.lineChartDataVariables[0]['loan_disburded_amount'] = res?.data?.loan_disburded_amount 
-        this.lineChartDataVariables[0]['loan_disburded_count'] = res?.data?.loan_disburded_count 
-        this.lineChartDataVariables[1]['loan_outstanding_amount'] = res?.data?.loan_outstanding_amount 
-        this.lineChartDataVariables[1]['loan_outstanding_count'] = res?.data?.loan_outstanding_count 
-        if(res?.data?.line_chart_data){
+        this.lineChartDataVariables[0]['loan_disburded_amount'] = res?.data?.loan_disburded_amount
+        this.lineChartDataVariables[0]['loan_disburded_count'] = res?.data?.loan_disburded_count
+        this.lineChartDataVariables[1]['loan_outstanding_amount'] = res?.data?.loan_outstanding_amount
+        this.lineChartDataVariables[1]['loan_outstanding_count'] = res?.data?.loan_outstanding_count
+        if (res?.data?.line_chart_data) {
           res?.data?.line_chart_data?.forEach(element => {
-            this.stackedAreaChartData[0]['data'].push(element.disbursement_amount)
-            this.stackedAreaChartData[1]['data'].push(element.outstanding_amount)
+            this.stackedAreaChartData[0]['data'].push({ t: this.stackedAreaChartLabels[(new Date(element?.created_at).getMonth())], y: element.disbursement_amount })
+            this.stackedAreaChartData[1]['data'].push({ t: this.stackedAreaChartLabels[(new Date(element?.created_at).getMonth())], y: element.outstanding_amount })
           });
           console.log(this.stackedAreaChartData);
-          
+
         }
         this.api_call_loader['loanGraph'] = false
       } else {
         this.api_call_loader['loanGraph'] = false
       }
-    },error=>{
-    this.api_call_loader['loanGraph'] = false
+    }, error => {
+      this.api_call_loader['loanGraph'] = false
     })
   }
 
@@ -390,7 +397,7 @@ export class DashboardComponent implements OnInit {
   }
 
   getDashboardJwellerList() {
-    this.api_call_loader[''] = true
+    this.api_call_loader['jweller'] = true
     let data = {}
     if (this.jwellerDateFilter) {
       data['start_date'] = moment(this.jwellerDateFilter[0]).format("YYYY-MM-DD")
@@ -402,11 +409,16 @@ export class DashboardComponent implements OnInit {
     if (this.distributorFilter) {
       data['distributor_firm'] = this.distributorFilter
     }
-    // this.http.getDashboardJwellerList(data).subscribe((res: any) => {
-    //   if (res.success) {
-
-    //   }
-    // })
+    this.http.getDashboardJwellerList(data).subscribe((res: any) => {
+      if (res.success) {
+        this.jwellerPartnerCardData[0]['value'] = res?.data?.no_of_jeweler_partner
+        this.jwellerPartnerCardData[1]['value'] = res?.data?.no_of_jeweler_partner_added
+        this.jwellerPartnerCardData[2]['value'] = res?.data?.no_of_active_jewelers
+        this.api_call_loader['jweller'] = false
+      } else { this.api_call_loader['jweller'] = false }
+    }, error => {
+      this.api_call_loader['jweller'] = false
+    })
   }
 
   getLenderPartnerData() {
@@ -430,7 +442,7 @@ export class DashboardComponent implements OnInit {
   }
 
   getCustomerData() {
-    this.api_call_loader[''] = true
+    this.api_call_loader['customer'] = true
     let data = {}
     if (this.customerDateFilter) {
       data['start_date'] = moment(this.customerDateFilter[0]).format("YYYY-MM-DD")
@@ -442,11 +454,18 @@ export class DashboardComponent implements OnInit {
     if (this.distributorFilter) {
       data['distributor_firm'] = this.distributorFilter
     }
-    // this.http.getDashboardCustomerData(data).subscribe((res: any) => {
-    //   if (res.success) {
-
-    //   }
-    // })
+    this.http.getDashboardCustomerData(data).subscribe((res: any) => {
+      if (res.success) {
+        this.customerPartnerCardData[0]['value'] = res?.data?.no_of_customers
+        this.customerPartnerCardData[1]['value'] = res?.data?.no_of_customers_added
+        this.customerPartnerCardData[2]['value'] = res?.data?.no_of_customers_outstanding
+        this.api_call_loader['customer'] = false
+      } else {
+        this.api_call_loader['customer'] = false
+      }
+    }, error => {
+      this.api_call_loader['customer'] = false
+    })
   }
 
   getIncomeData() {
@@ -464,7 +483,7 @@ export class DashboardComponent implements OnInit {
     }
     // this.http.getDashboardIncomeData(data).subscribe((res: any) => {
     //   if (res.success) {
-
+      this.api_call_loader['income'] = false
     //   }
     // })
   }

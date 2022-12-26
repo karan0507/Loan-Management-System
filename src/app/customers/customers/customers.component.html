@@ -61,7 +61,7 @@
                     <th nzWidth="8rem">Mobile No.</th>
                     <th nzWidth="8rem">Branch Name</th>
                     <th nzWidth="8rem">#Loans</th>
-                    <th nzWidth="8rem"># Jeweller Partner</th>
+                    <th nzWidth="8rem">Jeweller Partner</th>
                     <th nzWidth="10rem">Total Loan Amount Outstanding</th>
                     <th nzWidth="10rem">Total Principal Amount Outstanding </th>
                     <th nzWidth="10rem">Total Interest Outstanding</th>
@@ -100,8 +100,8 @@
                         <td nzWidth="8rem">
                             <div [ngClass]="data?.distributor?.length > 0 ? 'pointer' : ''"
                                 [style.pointer-events]="data?.distributor?.length > 0 ? 'auto' : 'none'"
-                                [routerLink]="['view-customer']" [queryParams]="{id:data.id, tabSection:3}">
-                                {{data?.distributor?.length > 0 ? (data?.distributor?.length) : '-' }}
+                                [routerLink]="['/distributors/view-distributor']" [queryParams]="{id:data?.distributor[0]?.distributor_firm_id, tabSection:3}">
+                                {{data?.distributor?.length > 0 ? (data?.distributor[0]?.distributor_firm_name) : '-' }}
                             </div>
                         </td>
 

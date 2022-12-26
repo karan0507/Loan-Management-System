@@ -21,10 +21,10 @@
                 </button>
             </div>
             <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
-                <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="dateFilterValues"
+                <nz-range-picker class="mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="dateFilterValues"
                     [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" (ngModelChange)="getEmployeeList()">
                 </nz-range-picker>
-                <nz-select class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;"
+                <nz-select class="mb-2 me-2" style="min-width: 10rem;"
                 (nzFocus)=" global.getDataForKeyEvent('role', null)"
                     [(ngModel)]="filterByRoles" (ngModelChange)="getEmployeeList()" nzAllowClear nzShowSearch
                     nzPlaceHolder="Filter By Role">
@@ -35,7 +35,7 @@
                     <nz-option *ngFor="let role of global.searchList" [nzValue]="role.id" [nzLabel]="role.name"></nz-option>
                 </nz-select>
  
-                <nz-select class="mb-xl-2 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="_currDesignation"
+                <nz-select class="mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="_currDesignation"
                 (nzFocus)=" global.getDataForKeyEvent('designation', null)" (ngModelChange)="getEmployeeList()"
                     nzPlaceHolder="Filter By Designation" nzAllowClear nzShowSearch>
                     <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
@@ -45,7 +45,7 @@
                     <nz-option *ngFor="let item of  global.searchList" [nzValue]="item.id" [nzLabel]="item.name">
                     </nz-option>
                 </nz-select>
-                <nz-select name="value" class="mb-xl-0 mb-2" [(ngModel)]="status" style="min-width: 10rem;"
+                <nz-select name="value" class="mb-2" [(ngModel)]="status" style="min-width: 10rem;"
                     (nzFocus)="global.getStatus('for_employee')" (ngModelChange)="getEmployeeList()"
                     nzPlaceHolder="Choose status" nzAllowClear>
                     <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>

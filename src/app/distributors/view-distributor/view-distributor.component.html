@@ -43,10 +43,10 @@
                 class="align-self-center text-warning" nzTheme="outline"></span>
 
         </h5>
-        <div class="col-md-12 pl-0 mt-3 d-flex align-items-center">
+        <!-- <div class="col-md-12 pl-0 mt-3 d-flex align-items-center">
             <h5 class="mb-0 align-self-center">Reasons:</h5><label
                 class="text-muted">{{currDistributorDetails?.reasons ? currDistributorDetails?.reasons : '-'}}</label>
-        </div>
+        </div> -->
 
 
         <!-- <div class="d-flex align-items-center">
@@ -1303,7 +1303,7 @@
                 <div class="row gx-5 h-100">
                     <div class="col-md-6 col-sm-6" *ngFor="let item of invoiceArray">
                         <div class="thumbnail img-responsive h-100">
-                            <embed [src]="sanitize.bypassSecurityTrustResourceUrl(item?.collateral_invoice_image)"
+                            <embed (click)="openDocuments(item?.collateral_invoice_image)" [src]="sanitize.bypassSecurityTrustResourceUrl(item?.collateral_invoice_image)"
                                 style=" border: 10px solid #fff;
                         box-shadow: 0 5px 15px rgba(0,0,0,.1); margin-bottom: 5px;">
                         </div>

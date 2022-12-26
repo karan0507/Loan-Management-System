@@ -672,14 +672,14 @@ export class HttpService {
     return this.http.get(this.url + '', { params: data });
   }
   public getDashboardJwellerList(data) {
-    return this.http.get(this.url + '', { params: data });
+    return this.http.get(this.url + 'loan/main_dashboard-jeweller_parters/', { params: data });
   }
 
   public getDashboardLenderData(data) {
     return this.http.get(this.url + '', { params: data });
   }
   public getDashboardCustomerData(data) {
-    return this.http.get(this.url + '', { params: data });
+    return this.http.get(this.url + 'loan/main_dashboard-customers/', { params: data });
   }
 
   public getDashboardIncomeData(data) {
