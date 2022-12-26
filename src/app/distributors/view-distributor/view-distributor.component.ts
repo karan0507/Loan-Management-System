@@ -726,4 +726,8 @@ export class ViewDistributorComponent implements OnInit {
         this.index = index;
     }
 
+    openDocuments(file){
+        window.open(file)
+    }
+
 }

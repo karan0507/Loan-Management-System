@@ -19,10 +19,10 @@
                 </button>
             </div> 
             <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
-                <nz-range-picker class="mb-xl-0 mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="dateFilterValues"
+                <nz-range-picker class="mb-2 me-2" style="min-width: 10rem;" [(ngModel)]="dateFilterValues"
                     [nzDisabledDate]="disabledDate" [nzRanges]="customRanges" (ngModelChange)="getBranchList()">
                 </nz-range-picker>
-                <nz-select name="value" class="mb-xl-0 mb-2" [(ngModel)]="status" style="min-width: 10rem;"  (nzFocus)="global.getStatus('for_branch')" (ngModelChange)="getBranchList()" nzPlaceHolder="Choose status" nzAllowClear>
+                <nz-select name="value" class="mb-2" [(ngModel)]="status" style="min-width: 10rem;"  (nzFocus)="global.getStatus('for_branch')" (ngModelChange)="getBranchList()" nzPlaceHolder="Choose status" nzAllowClear>
                     <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...

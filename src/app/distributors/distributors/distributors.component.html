@@ -54,7 +54,7 @@
                         <th nzWidth="10rem">Total Interest Outstanding</th>
                         <th nzWidth="10rem">Created On</th>
                         <th nzWidth="10rem">Created By</th>
-                        <th nzWidth="10rem" nzRight>Status</th>
+                        <th nzWidth="10rem">Status</th>
                         <th nzWidth="10rem" nzRight>Action</th>
                     </tr>
                 </thead>
@@ -108,7 +108,7 @@
                             {{data?.created_at ? (data?.created_at | date: 'medium') : ''}}
                         </td>
                         <td nzWidth="10rem">{{data?.created_by?.name ? data?.created_by?.name : '-'}}</td>
-                        <td nzRight nzWidth="10rem">{{ data.status ? data.status : '-' }}</td>
+                        <td nzWidth="10rem">{{ data.status ? data.status : '-' }}</td>
                         <td nzRight nzWidth="10rem">
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"

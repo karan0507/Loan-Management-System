@@ -270,7 +270,7 @@ export class ViewCustomerComponent implements OnInit {
     let data = {}
     data['customer_id'] = this._currCustomerId;
     if (this.currDistributor) {
-      data['distributor_firm'] = this.currDistributor
+      data['distributor_id'] = this.currDistributor
     }
     if (this.collateralSearchValue) {
       this.collateralPage = 1;
@@ -388,7 +388,7 @@ export class ViewCustomerComponent implements OnInit {
     }
     if (this.currDistributor) {
       this.loanPage = 1;
-      data['distributor_firm'] = this.currDistributor
+      data['distributor_id'] = this.currDistributor
     }
     if (tableFilter) {
       this.loanPage = tableFilter?.pageIndex;
@@ -428,7 +428,7 @@ export class ViewCustomerComponent implements OnInit {
     data['customer_id'] = this._currCustomerId;
     if (this.currDistributor) {
       this.transactionPage = 1;
-      data['distributor_firm'] = this.currDistributor
+      data['distributor_id'] = this.currDistributor
     }
     if (this.transactionSearchValue) {
       this.transactionPage = 1;
