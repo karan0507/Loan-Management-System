@@ -10,6 +10,7 @@ const routes: Routes = [
     data: {
       title: 'Payout',
       parent: 'Payout',
+      custom_url:'payouts',
       canActivate: [NgxPermissionsGuard],
       globalCommonData:{
         hideBranchFilter : true,

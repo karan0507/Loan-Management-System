@@ -123,6 +123,12 @@
                                         <li nz-menu-item *ngxPermissionsOnly="'edit_drop'" [routerLink]="['edit-drop']" [queryParams]="{id:data.id}">
                                             <span class="m-l-5">Edit</span>
                                         </li>
+                                        <li nz-menu-item  *ngxPermissionsOnly="'drop_update_status'" (click)="changeDeliveryStatus('cancel',data)" [queryParams]="{id:data.id}">
+                                            <span class="m-l-5">Close</span>
+                                        </li>
+                                        <li nz-menu-item  *ngxPermissionsOnly="'drop_update_status'" (click)="changeDeliveryStatus('reschedule',data)" [queryParams]="{id:data.id}">
+                                            <span class="m-l-5">Reschedule</span>
+                                        </li>
                                     </ul>
                                 </nz-dropdown-menu>
                             </td>

@@ -219,7 +219,7 @@
                                         style="width:220px;height:220px;position:relative;">
                                         <div class="col-md-12 d-flex justify-content-center">
                                             <div class="text-center chart-container"
-                                                style="width: 250px; height: 250px; position: absolute;">
+                                                style="width:auto; height:auto; position: absolute;">
                                                 <b *ngIf="!isChartData">No Data To Show</b>
                                                 <canvas ngChartjs [data]="isChartData ? customersChartData : dummyData"
                                                     [labels]="isChartData ? customersChartLabels : dummyData"

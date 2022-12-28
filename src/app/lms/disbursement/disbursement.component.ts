@@ -155,8 +155,8 @@ export class DisbursementComponent implements OnInit {
     this.isModalOpen = true;
     this.isRejectModal = isReject;
     this.loanApporvalForm = this.formBuilder.group({
-      amount: [null, [Validators.required, Validators.pattern("^[0-9.]*$"), Validators.max(this.eligibleLoanAmount)]],
-      remark: [null, [Validators.required]],
+      amount: [0, [Validators.required, Validators.pattern("^[0-9.]*$"), Validators.max(this.eligibleLoanAmount)]],
+      remark: ['', [Validators.required]],
     })
 
     this.isRejectModal ? this.loanApporvalForm.get('amount').clearValidators() : '';

@@ -238,7 +238,7 @@
       <nz-form-item class="col-lg-6">
         <nz-form-label [nzSpan]="9" nzRequired class="text-left">GST No</nz-form-label>
         <nz-form-control [nzSpan]="14"  [nzErrorTip]="'Please check GST No'">
-          <input nz-input formControlName="gstNum"  placeholder="Enter GST No" noSpecialCharacter/>
+          <input nz-input formControlName="gstNumber"  placeholder="Enter GST No" noSpecialCharacter/>
           <ng-template #panNumErrorTpl let-control>
             <ng-container *ngIf="control.hasError('required')">Please input your GST No!</ng-container>
           </ng-template>
