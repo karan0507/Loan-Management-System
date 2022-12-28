@@ -597,8 +597,8 @@ export class HttpService {
     return this.http.get(this.url + 'delivery/get-pickup-drop-delivery-detail/' + data + '/');
   }
 
-  public updateDeliveryStatus(data) {
-    return this.http.post(this.url + '', data)
+  public updateDeliveryStatus(id,data) {
+    return this.http.put(this.url + 'delivery/change-delivery-status/'+id+'/', data)
   }
 
   public getAuthorizationPolicy() {

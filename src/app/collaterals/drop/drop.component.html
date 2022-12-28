@@ -23,18 +23,17 @@
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
-            
+
             <div class="col-xl-8 mb-2 d-flex justify-content-xl-end flex-wrap">
                 <nz-range-picker class="mb-2 me-2 mr-md-0" [(ngModel)]="date" style="min-width: 10rem"
                     [nzDisabledDate]="disabledDate" (ngModelChange)="getDropData()" [nzRanges]="customRanges">
                 </nz-range-picker>
-              
+
                 <nz-select class="mb-2 ml-md-2 mr-md-2" style="min-width: 10rem" nzAllowClear nzShowSearch
-                    nzPlaceHolder="Filter By Jeweller Partner"   [(ngModel)]="currDistributor" 
+                    nzPlaceHolder="Filter By Jeweller Partner" [(ngModel)]="currDistributor"
                     (nzFocus)="global.getDataForKeyEvent('distributor', null)"
-                    (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)" 
-                     (ngModelChange)="getDropData()">
-                     <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
+                    (nzOnSearch)="global.getDataForKeyEvent('distributor',$event)" (ngModelChange)="getDropData()">
+                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                     </nz-option>
@@ -42,11 +41,9 @@
                         [nzLabel]="distributor?.firm_name"></nz-option>
                 </nz-select>
                 <nz-select nzAllowClear nzShowSearch style="min-width: 10rem" class="mb-2 mr-2"
-                [(ngModel)]="_currPartner" 
-                (nzFocus)="global.getDataForKeyEvent('delivery_partner',null,'DROP')" 
-                (nzOnSearch)="global.getDataForKeyEvent('delivery_partner',$event,'DROP')"
-                (ngModelChange)="getDropData()"
-                    nzPlaceHolder="Select Delivery Partner">
+                    [(ngModel)]="_currPartner" (nzFocus)="global.getDataForKeyEvent('delivery_partner',null,'DROP')"
+                    (nzOnSearch)="global.getDataForKeyEvent('delivery_partner',$event,'DROP')"
+                    (ngModelChange)="getDropData()" nzPlaceHolder="Select Delivery Partner">
                     <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
@@ -56,8 +53,8 @@
                     <!-- <nz-option nzValue="SP" nzLabel="raj"></nz-option> -->
                 </nz-select>
                 <div class="align-self-center">
-                    <nz-switch [ngModel]="isCalendarView" [nzCheckedChildren]="tableIcon" *ngxPermissionsOnly="'view_drop_calendar'"
-                        [nzUnCheckedChildren]="calIcon"
+                    <nz-switch [ngModel]="isCalendarView" [nzCheckedChildren]="tableIcon"
+                        *ngxPermissionsOnly="'view_drop_calendar'" [nzUnCheckedChildren]="calIcon"
                         (ngModelChange)="isCalendarView ? isCalendarView = false : isCalendarView = true"></nz-switch>
                     <ng-template #calIcon>
                         <span nz-tooltip nzTooltipTitle="Calendar View" nz-icon nzType="calendar"
@@ -73,7 +70,7 @@
                 [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
                 [nzShowTotal]="botTotalCount" (nzQueryParams)="dropDataSet[0] ? getDropData($event) : null"
                 [nzLoading]="api_call_loader['listLoader']" [nzScroll]="{ x: '1500px', y: '60vh' }">
-                
+
                 <thead>
                     <tr>
                         <!-- <th nzWidth="2rem"></th>
@@ -117,18 +114,28 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item *ngxPermissionsOnly="'view_drop_dashboard'" [routerLink]="['view-drop']" [queryParams]="{id:data.id}">
+                                        <li nz-menu-item *ngxPermissionsOnly="'view_drop_dashboard'"
+                                            [routerLink]="['view-drop']" [queryParams]="{id:data.id}">
                                             <span class="m-l-5">View</span>
                                         </li>
-                                        <li nz-menu-item *ngxPermissionsOnly="'edit_drop'" [routerLink]="['edit-drop']" [queryParams]="{id:data.id}">
-                                            <span class="m-l-5">Edit</span>
-                                        </li>
-                                        <li nz-menu-item  *ngxPermissionsOnly="'drop_update_status'" (click)="changeDeliveryStatus('cancel',data)" [queryParams]="{id:data.id}">
-                                            <span class="m-l-5">Close</span>
-                                        </li>
-                                        <li nz-menu-item  *ngxPermissionsOnly="'drop_update_status'" (click)="changeDeliveryStatus('reschedule',data)" [queryParams]="{id:data.id}">
+                                        <section
+                                            *ngIf="!(data?.delivery_status?.name == 'Completed' || data?.delivery_status?.name == 'Trip End' || data?.delivery_status?.name == 'Cancelled')">
+                                            <li nz-menu-item *ngxPermissionsOnly="'edit_drop'"
+                                                [routerLink]="['edit-drop']" [queryParams]="{id:data.id}">
+                                                <span class="m-l-5">Edit</span>
+                                            </li>
+                                            <li nz-menu-item *ngxPermissionsOnly="'drop_update_status'"
+                                                (click)="changeDeliveryStatus('cancel',data)"
+                                                [queryParams]="{id:data.id}">
+                                                <span class="m-l-5">
+                                                    <button nz-button nzType="link"
+                                                        [nzLoading]="api_call_loader['btnLoader']">Cancel</button>
+                                                </span>
+                                            </li>
+                                            <!-- <li nz-menu-item  *ngxPermissionsOnly="'drop_update_status'" (click)="changeDeliveryStatus('reschedule',data)" [queryParams]="{id:data.id}">
                                             <span class="m-l-5">Reschedule</span>
-                                        </li>
+                                        </li> -->
+                                        </section>
                                     </ul>
                                 </nz-dropdown-menu>
                             </td>

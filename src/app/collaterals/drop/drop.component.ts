@@ -15,7 +15,8 @@ export class DropComponent implements OnInit {
   // Card Variables:
   api_call_loader = {
     'listLoader': false,
-    'accordian': false
+    'accordian': false,
+    'btnLoader':false
   }
   tabSets: any = []
   selectedIndex: any;
@@ -246,17 +247,21 @@ export class DropComponent implements OnInit {
   }
 
   changeDeliveryStatus(type, data){
-    let params = {}
-    if(type == 'cancel'){
+    this.api_call_loader['btnLoader'] = true
+    let params = new FormData();
+    params.append('stakeholder_status', (type == 'cancel' ? '16' : ''))
+ 
+    this.http.updateDeliveryStatus(data?.id,params).subscribe((res:any)=>{
+      if(res?.success){
+        this.message.success(res?.message)
+        this.api_call_loader['btnLoader'] = false
+        this.getDropData();
         
-    }else{
-
-    }
-    // this.http.updateDeliveryStatus(params).subscribe((res:any)=>{
-    //   if(res?.success){
-    //     this.getDropData()
-    //   }
-    // })
+      }else{
+        this.message.success(res?.message)
+        this.api_call_loader['btnLoader'] = false
+      }
+    })
 
   }
 

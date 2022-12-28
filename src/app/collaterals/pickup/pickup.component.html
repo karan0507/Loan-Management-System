@@ -120,7 +120,8 @@
                                             [routerLink]="['view-pickup']" [queryParams]="{id:data.id}">
                                             <span class="m-l-5">View</span>
                                         </li>
-                                        <section *ngIf="data?.delivery_status?.name == 'Scheduled'">
+                                        <section
+                                            *ngIf="!(data?.delivery_status?.name == 'Completed' || data?.delivery_status?.name == 'Trip End' || data?.delivery_status?.name == 'Cancelled')">
                                             <li nz-menu-item *ngxPermissionsOnly="'edit_pickup'"
                                                 [routerLink]="['edit-pickup']" [queryParams]="{id:data.id}">
                                                 <span class="m-l-5">Edit</span>
@@ -128,13 +129,16 @@
                                             <li nz-menu-item *ngxPermissionsOnly="'drop_update_status'"
                                                 (click)="changeDeliveryStatus('cancel',data)"
                                                 [queryParams]="{id:data.id}">
-                                                <span class="m-l-5">Close</span>
+                                                <span class="m-l-5">
+                                                    <button nz-button nzType="link"
+                                                        [nzLoading]="api_call_loader['btnLoader']">Cancel</button>
+                                                </span>
                                             </li>
-                                            <li nz-menu-item *ngxPermissionsOnly="'drop_update_status'"
+                                            <!-- <li nz-menu-item *ngxPermissionsOnly="'drop_update_status'"
                                                 (click)="changeDeliveryStatus('reschedule',data)"
                                                 [queryParams]="{id:data.id}">
                                                 <span class="m-l-5">Reschedule</span>
-                                            </li>
+                                            </li> -->
                                         </section>
                                     </ul>
                                 </nz-dropdown-menu>
