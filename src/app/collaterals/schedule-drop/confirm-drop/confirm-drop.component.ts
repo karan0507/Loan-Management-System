@@ -7,9 +7,11 @@ import { Data } from '@angular/router';
   styleUrls: ['./confirm-drop.component.css']
 })
 export class ConfirmDropComponent implements OnInit {
+  currentPickupId :any;
   diburseList: any = []
   api_call_loader = {
     'listLoader': false,
+    'btnLoader':false
   }
   total_count: 0
   dropPage = 1
@@ -76,5 +78,8 @@ export class ConfirmDropComponent implements OnInit {
     this.checked = listOfEnabledData.every(({ id }) => this.setOfCheckedId.has(id));
     this.indeterminate = listOfEnabledData.some(({ id }) => this.setOfCheckedId.has(id)) && !this.checked;
   }
+
+
+  handleOk(){}
 
 }

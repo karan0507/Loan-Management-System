@@ -126,7 +126,9 @@ export class ViewDeliveryComponent implements OnInit {
     if(!this.currStatus){
       return 
     }
-    this.http.updateDeliveryStatus(this.currDeliveryId).subscribe((res:any)=>{
+    let params = new FormData();
+    params.append('stakeholder_status', this.currStatus)
+    this.http.updateDeliveryStatus( this.currDeliveryId,params).subscribe((res:any)=>{
       if(res?.success){
         this.message.success(res?.message);
         this.getDeliveryDetails()

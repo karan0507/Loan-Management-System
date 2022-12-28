@@ -65,3 +65,12 @@
         </div>
     </ng-template>
 </div>
+
+
+<div class="total-section text-center">
+    <div class="d-flex justify-content-end m-3">
+        <button nz-button nzType="default" class="text-black border-dark"  [routerLink]="['/collaterals/pickup/edit-drop']" [queryParams]="{id:currentPickupId}">Edit Pickup</button>
+        <button nz-button nzType="primary" class="ml-3  px-5 text-white border-0" (click)="handleOk()"
+            [nzLoading]="api_call_loader['btnLoader']">Confirm Pickup</button>
+    </div>
+</div>

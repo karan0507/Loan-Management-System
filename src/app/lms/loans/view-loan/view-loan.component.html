@@ -190,20 +190,22 @@
                                             </div>
                                         </div>
                                     </div>
-                                  
+
                                 </div>
                                 <div class="col-md-4 col-12 text-center">
                                     <div class="text-center chart-container mx-auto"
                                         style="width:220px;height:220px;position:relative;">
                                         <div class="col-md-7 d-flex justify-content-center">
                                             <div class="text-center chart-container"
-                                                style="width: 250px; height: 250px; position: absolute;">
+                                                style="width:auto; height:auto; position: absolute; min-height: 150px; min-width: 300px;">
                                                 <!-- <b class="text-center title text-dark font-size-16 p-3">{{customerChartData?.total_employees
                                                    ? loanDetails?.total_employees : '₹ 5,26,000'}}
                                                </b> -->
                                                 <b *ngIf="!isChartData">No Data To Show</b>
 
-                                                <canvas ngChartjs [data]="isChartData ? loanChartData : dummyData"
+                                                <canvas
+                                                    style="width:auto; height:auto; position: absolute; min-height: 150px; min-width: 300px; max-height: 150px; max-width: 300px;"
+                                                    ngChartjs [data]="isChartData ? loanChartData : dummyData"
                                                     [labels]="isChartData ? loanChartLabels : dummyData"
                                                     [chartType]="loanChartType"
                                                     [colors]="isChartData ? loanChartColors : dummyData"
