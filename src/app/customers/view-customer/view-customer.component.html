@@ -221,7 +221,9 @@
                                             <div class="text-center chart-container"
                                                 style="width:auto; height:auto; position: absolute; min-height: 150px; min-width: 300px;">
                                                 <b *ngIf="!isChartData">No Data To Show</b>
-                                                <canvas ngChartjs [data]="isChartData ? customersChartData : dummyData"
+                                                <canvas
+                                                    style="width:auto; height:auto; position: absolute; min-height: 150px; min-width: 300px; max-height: 150px; max-width: 300px;"
+                                                    ngChartjs [data]="isChartData ? customersChartData : dummyData"
                                                     [labels]="isChartData ? customersChartLabels : dummyData"
                                                     [chartType]="customersChartType"
                                                     [colors]="isChartData ? customersChartColors : dummyDataColors "
