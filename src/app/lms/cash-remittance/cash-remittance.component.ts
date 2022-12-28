@@ -17,7 +17,7 @@ export class CashRemittanceComponent implements OnInit {
   page: any;
   globalPageSize: any;
   status: any;
-
+  noOfUniqueLoans : any;
   api_loader = {
     "listLoader": false,
     "buttonLoader": false
@@ -153,6 +153,9 @@ export class CashRemittanceComponent implements OnInit {
   openLoansModal(data) {
     this.loansModal = true;
     this.loanData = data;
+    this.noOfUniqueLoans = this.loanData.map(item => item.loan_detail?.loan_request?.loan_unique_id)
+    .filter((value, index, self) => self.indexOf(value) === index)
+    // this.noOfUniqueLoans
   }
 
   isLoading: boolean = false;

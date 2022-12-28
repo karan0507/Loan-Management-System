@@ -245,5 +245,20 @@ export class DropComponent implements OnInit {
     })
   }
 
+  changeDeliveryStatus(type, data){
+    let params = {}
+    if(type == 'cancel'){
+        
+    }else{
+
+    }
+    // this.http.updateDeliveryStatus(params).subscribe((res:any)=>{
+    //   if(res?.success){
+    //     this.getDropData()
+    //   }
+    // })
+
+  }
+
 }
 

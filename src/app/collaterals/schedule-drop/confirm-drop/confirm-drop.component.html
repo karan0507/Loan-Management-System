@@ -1,0 +1,67 @@
+<nz-card class="mb-3">
+    <div class="d-flex">
+        <h6>Drop Details</h6>
+    </div>
+    <div class="row mb-2" *ngFor="let item of dropDetails">
+        <div class="col-md-3">
+            <label class="text-muted font-size-16"> {{item?.name}}:</label>
+        </div>
+        <div class="col-md-9">
+            <label class="font-size-16">{{item?.value}}</label>
+        </div>
+    </div>
+</nz-card>
+
+<div class="totalCount">
+    <!-- (nzQueryParams)="diburseList[0] ? getDisburseLoanList($event) : null" -->
+    <nz-table #rowSelectionTable [nzData]="diburseList" [nzTotal]="total_count" [nzFrontPagination]="false"
+        [nzShowSizeChanger]="true" [nzPageIndex]="dropPage" [nzPageSize]="dropPageLimit" [nzShowTotal]="botTotalCount"
+        [nzLoading]="api_call_loader['listLoader']">
+        <thead>
+            <tr>
+                <th nzWidth="3rem" [nzChecked]=" diburseList[0] ? checked : false"
+                    [nzIndeterminate]=" diburseList[0] ? indeterminate : false"
+                    (nzCheckedChange)="diburseList[0] ? onAllChecked($event) : false">
+                </th>
+                <th nzWidth="100px">#</th>
+                <th>Jeweller Partner</th>
+                <!-- <th>Location</th> -->
+                <th>Loan ID</th>
+                <th>Collateral ID</th>
+                <th>Customer Name</th>
+                <th>#Collaterals</th>
+                <th>No. of Pieces</th>
+                <th>Serial number</th>
+            </tr>
+        </thead>
+        <tbody>
+            <ng-container *ngFor="let data of diburseList; index as i">
+                <tr>
+                    <td nzWidth="3rem" [nzChecked]="setOfCheckedId.has(data.id)" [nzDisabled]="data.disabled"
+                        (nzCheckedChange)="onItemChecked(data.id, $event)">
+                    </td>
+                    <td nzWidth="4rem" *ngIf="dropPage == 1">{{i+1}}</td>
+                    <td nzWidth="4rem" *ngIf="dropPage > 1">{{( (dropPage-1) * dropPageLimit) + (i+1)}}</td>
+                    <!-- <td>{{data.branchName}}</td> -->
+                    <td>{{data?.distributor_firm?.firm_name ? data?.distributor_firm?.firm_name : ''}}</td>
+                    <!-- <td>Wadi</td> -->
+                    <td>{{data?.loan_unique_id ? data?.loan_unique_id : '-'}}</td>
+                    <td>{{data?.loan_collateral?.collateral_unique_id ?
+                        data?.loan_collateral?.collateral_unique_id : '-'}}</td>
+                    <td>{{data?.customer ? (data?.customer?.first_name ? data?.customer?.first_name + ' ' +
+                        data?.customer?.last_name : (data?.customer?.last_name ? data?.customer?.last_name
+                        :'-')) : '-'}}</td>
+                    <td>{{data?.number_of_collaterels ? data?.number_of_collaterels : '-'}}</td>
+                    <td>{{data?.number_of_pieces ? data?.number_of_pieces : '-'}}</td>
+                    <td>{{data?.serial_number ? data?.serial_number : '-'}}</td>
+                </tr>
+            </ng-container>
+
+        </tbody>
+    </nz-table>
+    <ng-template #botTotalCount>
+        <div class="font-weight-semibold">
+            <b>{{total_count ? total_count : '0'}} Results Found </b>
+        </div>
+    </ng-template>
+</div>

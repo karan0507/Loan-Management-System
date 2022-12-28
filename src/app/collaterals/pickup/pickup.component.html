@@ -25,38 +25,38 @@
                 </button>
             </div>
             <div class="col-xl-8 mb-2 d-flex justify-content-xl-end flex-wrap">
-                <nz-range-picker style="min-width: 10rem" [(ngModel)]="date"  class="mb-2 me-2 mr-md-0"
+                <nz-range-picker style="min-width: 10rem" [(ngModel)]="date" class="mb-2 me-2 mr-md-0"
                     [nzDisabledDate]="disabledDate" (ngModelChange)="getPickupData()" [nzRanges]="customRanges">
                 </nz-range-picker>
-                
+
                 <nz-select class="mb-2 ml-md-2 mr-md-2" style="min-width: 10rem" nzAllowClear nzShowSearch
-                    nzPlaceHolder="Filter By Jeweller Partner"   [(ngModel)]="currDistributor" 
+                    nzPlaceHolder="Filter By Jeweller Partner" [(ngModel)]="currDistributor"
                     (nzFocus)="globalService?.getDataForKeyEvent('distributor',null)"
-                    (nzOnSearch)="globalService?.getDataForKeyEvent('distributor',$event)" 
-                     (ngModelChange)="getPickupData()">
-                     <nz-option *ngIf="globalService.isLoading" nzDisabled nzCustomContent>
-                        <span nz-icon nzType="loading" class="loading-icon"></span>
-                        Loading Data...
-                    </nz-option>
-                    <nz-option *ngFor="let distributor of globalService.searchList; index as i" [nzValue]="distributor?.id"
-                        [nzLabel]="distributor?.firm_name"></nz-option>
-                </nz-select>
-                <nz-select [(ngModel)]="_currPartner" nzAllowClear nzShowSearch style="min-width: 10rem" class="mb-2 mr-2"
-                    (nzFocus)="globalService?.getDataForKeyEvent('delivery_partner',null,'PICKUP')"
-                    (nzOnSearch)="globalService?.getDataForKeyEvent('delivery_partner',$event,'PICKUP')"
-                    (ngModelChange)="getPickupData()"
-                    nzPlaceHolder="Select Delivery Partner">
+                    (nzOnSearch)="globalService?.getDataForKeyEvent('distributor',$event)"
+                    (ngModelChange)="getPickupData()">
                     <nz-option *ngIf="globalService.isLoading" nzDisabled nzCustomContent>
                         <span nz-icon nzType="loading" class="loading-icon"></span>
                         Loading Data...
                     </nz-option>
-                    <nz-option *ngFor="let item of globalService.searchList" [nzValue]="item?.id" [nzLabel]="item?.first_name">
+                    <nz-option *ngFor="let distributor of globalService.searchList; index as i"
+                        [nzValue]="distributor?.id" [nzLabel]="distributor?.firm_name"></nz-option>
+                </nz-select>
+                <nz-select [(ngModel)]="_currPartner" nzAllowClear nzShowSearch style="min-width: 10rem"
+                    class="mb-2 mr-2" (nzFocus)="globalService?.getDataForKeyEvent('delivery_partner',null,'PICKUP')"
+                    (nzOnSearch)="globalService?.getDataForKeyEvent('delivery_partner',$event,'PICKUP')"
+                    (ngModelChange)="getPickupData()" nzPlaceHolder="Select Delivery Partner">
+                    <nz-option *ngIf="globalService.isLoading" nzDisabled nzCustomContent>
+                        <span nz-icon nzType="loading" class="loading-icon"></span>
+                        Loading Data...
+                    </nz-option>
+                    <nz-option *ngFor="let item of globalService.searchList" [nzValue]="item?.id"
+                        [nzLabel]="item?.first_name">
                     </nz-option>
                     <!-- <nz-option nzValue="SP" nzLabel="raj"></nz-option> -->
                 </nz-select>
-                <div class="align-self-center" >
-                    <nz-switch [ngModel]="isCalendarView" [nzCheckedChildren]="tableIcon" *ngxPermissionsOnly="'view_pickup_calendar'"
-                        [nzUnCheckedChildren]="calIcon"
+                <div class="align-self-center">
+                    <nz-switch [ngModel]="isCalendarView" [nzCheckedChildren]="tableIcon"
+                        *ngxPermissionsOnly="'view_pickup_calendar'" [nzUnCheckedChildren]="calIcon"
                         (ngModelChange)="isCalendarView ? isCalendarView = false : isCalendarView = true"></nz-switch>
                     <ng-template #calIcon>
                         <span nz-tooltip nzTooltipTitle="Calendar View" nz-icon nzType="calendar"
@@ -71,8 +71,7 @@
             <nz-table [nzData]="pickupDataset" [nzTotal]="total_count" [nzFrontPagination]="false"
                 [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
                 [nzShowTotal]="botTotalCount" (nzQueryParams)="pickupDataset[0] ? getPickupData($event) : null"
-                [nzLoading]="api_call_loader['listLoader']"
-                [nzScroll]="{ x: '1500px', y: '60vh' }">
+                [nzLoading]="api_call_loader['listLoader']" [nzScroll]="{ x: '1500px', y: '60vh' }">
                 <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
                 <thead>
                     <tr>
@@ -117,12 +116,24 @@
                                 </a>
                                 <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                     <ul nz-menu>
-                                        <li nz-menu-item *ngxPermissionsOnly="'view_pickup_dashboard'" [routerLink]="['view-pickup']" [queryParams]="{id:data.id}">
+                                        <li nz-menu-item *ngxPermissionsOnly="'view_pickup_dashboard'"
+                                            [routerLink]="['view-pickup']" [queryParams]="{id:data.id}">
                                             <span class="m-l-5">View</span>
                                         </li>
                                         <section *ngIf="data?.delivery_status?.name == 'Scheduled'">
-                                            <li nz-menu-item *ngxPermissionsOnly="'edit_pickup'" [routerLink]="['edit-pickup']" [queryParams]="{id:data.id}">
+                                            <li nz-menu-item *ngxPermissionsOnly="'edit_pickup'"
+                                                [routerLink]="['edit-pickup']" [queryParams]="{id:data.id}">
                                                 <span class="m-l-5">Edit</span>
+                                            </li>
+                                            <li nz-menu-item *ngxPermissionsOnly="'drop_update_status'"
+                                                (click)="changeDeliveryStatus('cancel',data)"
+                                                [queryParams]="{id:data.id}">
+                                                <span class="m-l-5">Close</span>
+                                            </li>
+                                            <li nz-menu-item *ngxPermissionsOnly="'drop_update_status'"
+                                                (click)="changeDeliveryStatus('reschedule',data)"
+                                                [queryParams]="{id:data.id}">
+                                                <span class="m-l-5">Reschedule</span>
                                             </li>
                                         </section>
                                     </ul>

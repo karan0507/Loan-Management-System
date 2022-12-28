@@ -19,8 +19,7 @@ const routes: Routes = [
     path: '',
     data: {
       parent: 'LMS',
-      custom_url:'/lms/loans',
-      
+      custom_url:'/lms',
     },
     children: [
       {
@@ -29,6 +28,7 @@ const routes: Routes = [
         data: {
           parent: 'LMS',
           title: 'Loans',
+          custom_url:'loans',
           globalCommonData:{
             hideBranchFilter : false,
             hidGlobalButton : true,
@@ -43,6 +43,7 @@ const routes: Routes = [
         data: {
           title: 'Repayments',
           parent: 'LMS',
+          custom_url:'repayments',
           globalCommonData:{
             hideBranchFilter : false,
             hidGlobalButton : true,
@@ -55,6 +56,7 @@ const routes: Routes = [
         data: {
           title: 'Authorization Policy',
           parent: 'LMS',
+          custom_url:'authorization-policy',
           globalCommonData:{
             hideBranchFilter : true,
             hidGlobalButton : true,
@@ -67,6 +69,7 @@ const routes: Routes = [
         data: {
           title: 'Disbursement',
           parent: 'LMS',
+          custom_url:'disbursement',
           globalCommonData:{
             hideBranchFilter : false,
             hidGlobalButton : true,
@@ -79,6 +82,7 @@ const routes: Routes = [
         data: {
           title: 'Cash Collection',
           parent: 'LMS',
+          custom_url:'cash-collection',
           globalCommonData:{
             hideBranchFilter : false,
             hidGlobalButton : true,
@@ -91,6 +95,7 @@ const routes: Routes = [
         data: {
           title: 'Escrow Statement',
           parent: 'LMS',
+          custom_url:'escrow-statement',
           globalCommonData:{
             hideBranchFilter : true,
             hidGlobalButton : true,
@@ -103,6 +108,7 @@ const routes: Routes = [
         data: {
           title: 'Transaction',
           parent: 'LMS',
+          custom_url:'transaction',
           globalCommonData:{
             hideBranchFilter : false,
             hidGlobalButton : true,
@@ -138,19 +144,19 @@ const routes: Routes = [
           custom_url: 'lms/loans'
         },
         children: [
-          {
-            path: 'add-loan',
-            component: AddLoanComponent,
-            data: {
-              title: 'Add Loan',
-              parent: 'LMS',
-              custom_url: 'add-loan',
-              globalCommonData:{
-                hideBranchFilter : true,
-                hidGlobalButton : true,
-                },
-            }
-          },
+          // {
+          //   path: 'add-loan',
+          //   component: AddLoanComponent,
+          //   data: {
+          //     title: 'Add Loan',
+          //     parent: 'LMS',
+          //     custom_url: 'add-loan',
+          //     globalCommonData:{
+          //       hideBranchFilter : true,
+          //       hidGlobalButton : true,
+          //       },
+          //   }
+          // },
           {
             path: 'edit-loan',
             component: AddLoanComponent,

@@ -9,6 +9,7 @@ const routes: Routes = [
     data: {
       title: 'Reports',
       parent: 'Reports',
+      custom_url:'report',
       globalCommonData:{
         btn_name: '+ Add Report'
       }

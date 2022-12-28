@@ -11,6 +11,7 @@ import { SchedulePickupComponent } from './schedule-pickup/schedule-pickup.compo
 import { VaultTransferComponent } from './vault-transfer/vault-transfer.component';
 import { ViewDeliveryComponent } from './view-delivery/view-delivery.component';
 import { NgxPermissionsGuard } from 'ngx-permissions';
+import { ConfirmDropComponent } from './schedule-drop/confirm-drop/confirm-drop.component';
 
 const routes: Routes = [
 
@@ -94,7 +95,7 @@ const routes: Routes = [
         data: {
           title: 'Drop',
           parent: 'Collaterals',
-          custom_url: 'collaterals',
+          custom_url: 'collaterals/drop',
           globalCommonData: {
             hideBranchFilter: false,
             hidGlobalButton: false,
@@ -234,6 +235,52 @@ const routes: Routes = [
               },
             }
           }
+        ]
+      },
+    ]
+  },
+
+
+
+  {
+    path: '',
+    data: {
+      parent: 'Collaterals',
+      custom_url: 'collaterals'
+    },
+    children: [
+      {
+        path: 'drop',
+        data: {
+          title:'Drop',
+          parent: 'Collaterals',
+          custom_url: 'drop',
+        },
+        children: [
+          {
+            path: 'schedule-drop',
+            data: {
+              title: 'Schedule Drop',
+              parent: 'Collaterals',
+              custom_url: '/schedule-drop',
+            },
+            children:[
+              {
+                path: 'confirm-drop',
+                component: ConfirmDropComponent,
+                data: {
+                  title: 'Confirm Drop',
+                  parent: 'Collaterals',
+                  custom_url: '/confirm-drop',
+                  globalCommonData: {
+                    hideBranchFilter: false,
+                    hidGlobalButton: true,
+                  },
+                }
+              },
+            ]
+          },
+         
         ]
       },
     ]

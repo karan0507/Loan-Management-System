@@ -10,6 +10,7 @@ const routes: Routes = [
     data: {
       title: 'Barcode',
       parent: 'Barcode',
+      custom_url:'barcodes',
       canActivate: [NgxPermissionsGuard],
       globalCommonData:{
         hideBranchFilter : true,

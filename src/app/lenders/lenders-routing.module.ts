@@ -20,6 +20,7 @@ const routes: Routes = [
         data: {
           title: 'Lender',
           parent: 'Lenders',
+          custom_url: 'lenders/child-lenders',
           canActivate: [NgxPermissionsGuard],
           globalCommonData: {
             hideBranchFilter: true,
@@ -40,6 +41,7 @@ const routes: Routes = [
         data: {
           title: 'Parent Lenders',
           parent: 'Lenders',
+          custom_url: 'lenders/parent-lenders',
           canActivate: [NgxPermissionsGuard],
           globalCommonData: {
             hideBranchFilter: true,

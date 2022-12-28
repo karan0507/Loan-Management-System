@@ -90,7 +90,7 @@
                                     <h5 class="font-weight-semibold font-size-24 my-3">
                                         <img *ngIf="i !== 5" [src]="item?.src" alt="">
                                         <span *ngIf="i == 3 || i == 4 || i== 5">₹</span>
-                                        {{item?.value}}
+                                        {{item?.value ? (item?.value | number:'1.2-2') : 0}}
                                     </h5>
                                     <div class="w-100" *ngIf="i == 5">
                                         <div class="d-block">

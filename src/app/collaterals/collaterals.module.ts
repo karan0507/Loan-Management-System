@@ -17,12 +17,14 @@ import { AgmCoreModule } from '@agm/core';
 import { SharedModule } from '../shared/shared.module';
 import { DropCollateralComponent } from './drop-collateral/drop-collateral.component';
 import { NgxPermissionsModule } from 'ngx-permissions';
+import { ConfirmDropComponent } from './schedule-drop/confirm-drop/confirm-drop.component';
+import { ConfirmPrickupComponent } from './schedule-pickup/confirm-prickup/confirm-prickup.component';
 // import { InvoiceComponent } from './collaterals/invoice-component/invoice.component';
 // import { ImagesComponent } from './collaterals/images-component/images.component';
 
 
 @NgModule({
-  declarations: [CollateralsComponent, PickupComponent, DropComponent, ViewDeliveryComponent, SchedulePickupComponent, ScheduleDropComponent, VaultTransferComponent, CheckinComponent, DropCollateralComponent,],
+  declarations: [CollateralsComponent, PickupComponent, DropComponent, ViewDeliveryComponent, SchedulePickupComponent, ScheduleDropComponent, VaultTransferComponent, CheckinComponent, DropCollateralComponent, ConfirmDropComponent, ConfirmPrickupComponent],
   imports: [
     CommonModule,
     CollateralsRoutingModule,

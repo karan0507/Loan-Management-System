@@ -98,10 +98,7 @@
                                             *ngxPermissionsOnly="'barcode_status_change'">
                                             <span class="m-l-5">Status change</span>
                                         </li>
-                                        <li nz-menu-item *ngxPermissionsOnly="'print_barcode'">
-                                            <span class="m-l-5">Print</span>
-                                        </li>
-                                    </ul>
+                                     </ul>
                                 </nz-dropdown-menu>
                             </div>
                         </td>
@@ -119,7 +116,7 @@
 
 </section>
 <section *ngIf="selectedIndex == 1">
-    <div class="d-flex justify-content-end mb-3" *ngxPermissionsOnly="'generate_barcode'">
+    <div class="d-flex justify-content-end mb-3" *ngxPermissionsOnly="'print_barcode'">
         <button nz-button nzType="primary" (click)="openModal(false)">+ Print Barcode</button>
     </div>
     <nz-card>
