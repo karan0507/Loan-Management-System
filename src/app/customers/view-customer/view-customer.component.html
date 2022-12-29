@@ -2,10 +2,11 @@
     <!-- {{AdminDetails | json}} -->
     <div class="d-flex justify-content-between mb-2">
         <i (click)="onBack()" nz-icon nzType="arrow-left" class="pointer mr-3 align-self-center" nzTheme="outline"></i>
-        <div class="d-flex align-items-center"
+        <div class="d-flex align-items-center mb-3"
             *ngIf="!(AdminDetails?.customer_details?.status == 'Rejected' ||  AdminDetails?.customer_details?.status == 'Block')">
             <div class="d-flex justify-content-between align-items-center">
-                <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                <nz-avatar [nzSize]="94" [nzSrc]="AdminDetails?.customer_details?.customer_profile_picture" class="mr-3" nzIcon="user"></nz-avatar>
+                <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Refresh"
                     (click)="multipleAPICall(); getCustomerDetails()" class="mr-2">
                     <i nz-icon nzType="undo"></i>
                 </button>

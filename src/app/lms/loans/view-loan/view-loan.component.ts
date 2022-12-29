@@ -63,7 +63,7 @@ export class ViewLoanComponent implements OnInit {
 
   dashboardCardData: any = [
     { name: 'Tenor (Days)', value: 5, src: '../../../assets/images/icons/Group 147222.svg' },
-    { name: 'Interest Rate', value: '8 %', src: '../../../assets/images/icons/Group 147194.svg' },
+    { name: 'Interest Rate (P.A)', value: '8 %', src: '../../../assets/images/icons/Group 147194.svg' },
     { name: 'Due Date', value: '5th Nov 2022', src: '../../../assets/images/icons/Group 147218.svg' },
   ]
   loanAgreement: any;

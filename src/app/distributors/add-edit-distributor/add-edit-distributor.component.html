@@ -591,6 +591,8 @@
     </nz-card>
     <div class="total-section text-center">
         <div class="d-flex justify-content-end m-3">
+            <button nz-button nzType="link" *ngIf="isEdit" class="mr-3" routerLink="/distributors/view-distributor"
+            [queryParams]="{id:currentDistributorID, tabSection:0}">View Dashboard</button>
             <button nz-button class="text-black border-dark px-5" nzType="default" nzGhost>Reset</button>
             <button nz-button nzType="primary" class="ml-3  px-5 text-white border-0" [nzLoading]="loadBtn"
                 [disabled]="distributorForm.invalid ? true : false"
