@@ -571,6 +571,11 @@ export class HttpService {
     return this.http.post(this.url + "internal-admin/admin-remittance-approve/", data);
   }
 
+  
+  public getDeliveryTrackingDetails(id) {
+    return this.http.get(this.url + `delivery/get-delivery-tracking-details/` + id +`/`);
+  }
+  
 
   public schedulePickupDrop(data) {
     return this.http.post(this.url + 'delivery/add-pickup-drop-delivery/', data);
@@ -623,7 +628,7 @@ export class HttpService {
   }
 
   public prinBarCodesForDistributor(data): Observable<any> {
-  return this.http.post(this.url + 'barcode/generate-barcode-firm/', data);
+  return this.http.post(this.url + 'barcode/generate_barcode_pdf/', data);
   }
   public registerBarcode(formData): Observable<any> {
     return this.http.post(this.url + 'barcode/generate-barcode-firm/', formData)

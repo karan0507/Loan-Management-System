@@ -256,6 +256,30 @@
                         </ng-template>
                     </nz-form-control>
                 </nz-form-item>
+                <section *ngIf="selectedIndex == 0">
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>Start Range
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your phone no!">
+                            <nz-input-group>
+                                <input type="text" nz-input formControlName="start_value" placeholder="Enter Start Range"
+                                    noSpecialCharacter OnlyNumber />
+                            </nz-input-group>
+                        </nz-form-control>
+                    </nz-form-item>
+
+                    <nz-form-item>
+                        <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>End Range
+                        </nz-form-label>
+                        <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your phone no!">
+                            <nz-input-group>
+                                <input type="text" nz-input formControlName="end_value" placeholder="Enter End Range"
+                                    noSpecialCharacter OnlyNumber />
+                            </nz-input-group>
+                        </nz-form-control>
+                    </nz-form-item>
+                   </section>
+               <section *ngIf="selectedIndex == 1">
                 <nz-form-item>
                     <nz-form-label [nzSpan]="9" class=" text-left">{{selectedIndex == 0 ? 'Number of Barcodes' : 'No Of
                         PDF'}}</nz-form-label>
@@ -264,15 +288,15 @@
                             <!-- <input type="text" nz-input formControlName="noOfBarcodes" placeholder="Type New Value" />  -->
                             <nz-select *ngIf="selectedIndex == 0" formControlName="noOfBarcodes"
                                 nzPlaceHolder="Please Select No Of Barcodes" nzAllowClear>
-                                <ng-container *ngFor="let item of numSequence(21); let i = index">
-                                    <nz-option *ngIf="i <=4" [nzLabel]="(i+1)*21" [nzValue]="(i+1)*21">
+                                <ng-container *ngFor="let item of numSequence(no_of_barcodes); let i = index">
+                                    <nz-option *ngIf="i <=4" [nzLabel]="(i+1)*no_of_barcodes" [nzValue]="(i+1)*no_of_barcodes">
                                     </nz-option>
                                 </ng-container>
 
                             </nz-select>
                             <nz-select *ngIf="selectedIndex == 1" formControlName="noOfBarcodes"
                                 nzPlaceHolder="Please Select No Of PDF" nzAllowClear>
-                                <ng-container *ngFor="let item of numSequence(21); let i = index">
+                                <ng-container *ngFor="let item of numSequence(no_of_barcodes); let i = index">
                                     <nz-option *ngIf="i <=4" [nzLabel]="(i+1)" [nzValue]="(i+1)">
                                     </nz-option>
                                 </ng-container>
@@ -288,6 +312,8 @@
                     </nz-form-control>
 
                 </nz-form-item>
+
+               </section>
                 <div class="d-flex" *ngIf="selectedIndex == 1 && barCodeDetails['showTotal']">
                     <h6>Total Barcodes {{barCodeDetails['unprinted_barcode']}}</h6>
                 </div>
