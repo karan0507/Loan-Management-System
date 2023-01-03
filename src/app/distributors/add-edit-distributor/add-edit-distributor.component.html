@@ -109,9 +109,8 @@
                         <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Lenders
                         </nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please select your state">
-                            <nz-select (nzFocus)="getLenderList()" nzmul
-                                (change)="isDirty = true" formControlName="lenders_assigned"
-                                nzPlaceHolder="Select Lender">
+                            <nz-select (nzFocus)="getLenderList()" nzmul (change)="isDirty = true"
+                                formControlName="lenders_assigned" nzPlaceHolder="Select Lender">
                                 <nz-option *ngFor="let item of lenderList" [nzValue]="item.id"
                                     [nzLabel]="item.display_name">
                                 </nz-option>
@@ -202,29 +201,59 @@
                         </nz-form-control>
                     </nz-form-item>
                 </div> -->
+
                 <div class="col-md-6">
-                    <nz-form-item>
-                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Latitude
-                        </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter latitude">
-                            <nz-input-group>
-                                <input type="text" (change)="isDirty = true" nz-input formControlName="lat"
-                                    placeholder="Enter latitude no." />
-                            </nz-input-group>
-                        </nz-form-control>
-                    </nz-form-item>
+                    <input type="text" class="form-control" (keydown.enter)="$event.preventDefault()"
+                        placeholder="Search Nearest Location" autocorrect="off" autocapitalize="off" spellcheck="off"
+                        type="text" #search>
+                    <div class="row my-3">
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Latitude
+                                </nz-form-label>
+                                <nz-form-control [nzSpan]="14" nzErrorTip="Please enter latitude">
+                                    <nz-input-group>
+                                        <input type="text" (change)="isDirty = true" nz-input formControlName="lat"
+                                            placeholder="Enter latitude no." />
+                                    </nz-input-group>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Longitude
+                                </nz-form-label>
+                                <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your longitude">
+                                    <nz-input-group>
+                                        <input type="text" #mapSearchField (change)="isDirty = true" nz-input
+                                            formControlName="long" placeholder="Enter longitude." />
+                                    </nz-input-group>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Radius
+                                </nz-form-label>
+                                <nz-form-control [nzSpan]="14" nzErrorTip="Please enter radius">
+                                    <nz-input-group nzAddOnAfter="meter">
+                                        <input type="text" #mapSearchField (change)="isDirty = true" nz-input
+                                            formControlName="radius" placeholder="Enter Radius" />
+                                    </nz-input-group>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                    </div>
                 </div>
-                <div class="col-md-6">
-                    <nz-form-item>
-                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Longitude
-                        </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your longitude">
-                            <nz-input-group>
-                                <input type="text" #mapSearchField (change)="isDirty = true" nz-input
-                                    formControlName="long" placeholder="Enter longitude." />
-                            </nz-input-group>
-                        </nz-form-control>
-                    </nz-form-item>
+                <!-- <div class="col-md-6"></div> -->
+                <div class="col-lg-6" style="height: 350px; margin: auto;">
+                    <agm-map [latitude]="latitude" [longitude]="longitude" [zoom]="zoom" class="h-100">
+                        <agm-marker [latitude]="latitude" [longitude]="longitude" [markerDraggable]="true"></agm-marker>
+                    </agm-map>
+
+                    <!-- <agm-map #gm [latitude]="lat" [longitude]="lng" class="h-100" [zoom]="14" [backgroundColor]="'transparent'">
+                        <agm-marker [latitude]="lat" [longitude]="lng" [title]="'Agent'"> </agm-marker>
+                    </agm-map> -->
                 </div>
                 <!-- <div class="col-md-12" style="height: 340px;">
                     <agm-map #gm [latitude]="lat" [longitude]="lng" class="h-100" [zoom]="14"
@@ -268,7 +297,8 @@
                     <div class="d-flex justify-content-between mb-3">
                         <h5 class="font-weight-bold mb-3">{{i == 0 ? 'Primary Bank Details' : 'Secondary Bank Details'}}
                         </h5>
-                        <button *ngIf="getBankList(distributorForm).length >= 2" nz-tooltip="Remove Bank Details" nz-button nzType="link" nzSize="small" class="text-danger border"
+                        <button *ngIf="getBankList(distributorForm).length >= 2" nz-tooltip="Remove Bank Details"
+                            nz-button nzType="link" nzSize="small" class="text-danger border"
                             (click)="removeAddressAt(i)">Remove</button>
                     </div>
                     <div class="row" [formGroupName]="i">
@@ -304,8 +334,7 @@
                                     <nz-input-group>
                                         <!-- (keyup)="getBankBranch($event)" -->
                                         <input type="text" nz-input formControlName="ifsc_code"
-                                            placeholder="Enter IFSC Code"
-                                            noSpecialCharacter />
+                                            placeholder="Enter IFSC Code" noSpecialCharacter />
                                     </nz-input-group>
                                 </nz-form-control>
                             </nz-form-item>
@@ -348,39 +377,48 @@
                                     </nz-upload> -->
 
                                     <div class="d-flex justify-content-between align-items-center mr-3">
-                                       <div class="d-flex">
-                                        <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document"
-                                        *ngIf="distributorForm.controls.bankacc_array.value[i]?.upload_cheque"
-                                        (click)="_currDocumentData = distributorForm.controls.bankacc_array.value[i];_currDocumentData['isBankDoc'] = true; isModalVisible = true; modalAction = 'view';">
-                                        <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a>
-                                    <a class="text-primary mr-3"
-                                        *ngIf="distributorForm.controls.bankacc_array.value[i]?.upload_cheque"
-                                        (click)="_currDocumentData = distributorForm.controls.bankacc_array.value[i];_currDocumentData['isBankDoc'] = true; _currDocumentData['distributor_firm_id']=currentDistributorID; isModalVisible = true; modalAction = 'verify';"
-                                        nz-tooltip nzTooltipTitle="Verify Document">
-                                        <i nz-icon nzType="check-circle" nzTheme="outline"></i></a>
-                                    <a class="text-primary mr-3"
-                                        *ngIf="distributorForm.controls.bankacc_array.value[i]?.upload_cheque"
-                                        (click)="_currDocumentData = distributorForm.controls.bankacc_array.value[i];_currDocumentData['isBankDoc'] = true; isModalVisible = true; modalAction = 'download';"
-                                        nz-tooltip nzTooltipTitle="Download Document">
-                                        <i nz-icon nzType="download" nzTheme="outline"></i></a>
-                                    <a class="text-primary mr-3"
-                                        (click)="_currDocumentData = distributorForm.controls.bankacc_array.value[i];_currDocumentData['isBankDoc'] = true;_currDocumentData['distributor_firm']=currentDistributorID; isModalVisible = true; modalAction = 'upload';"
-                                        nz-tooltip nzTooltipTitle="Upload Document">
-                                        <i nz-icon nzType="upload" nzTheme="outline"></i></a>
+                                        <div class="d-flex">
+                                            <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document"
+                                                *ngIf="distributorForm.controls.bankacc_array.value[i]?.upload_cheque"
+                                                (click)="_currDocumentData = distributorForm.controls.bankacc_array.value[i];_currDocumentData['isBankDoc'] = true; isModalVisible = true; modalAction = 'view';">
+                                                <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a>
+                                            <a class="text-primary mr-3"
+                                                *ngIf="distributorForm.controls.bankacc_array.value[i]?.upload_cheque"
+                                                (click)="_currDocumentData = distributorForm.controls.bankacc_array.value[i];_currDocumentData['isBankDoc'] = true; _currDocumentData['distributor_firm_id']=currentDistributorID; isModalVisible = true; modalAction = 'verify';"
+                                                nz-tooltip nzTooltipTitle="Verify Document">
+                                                <i nz-icon nzType="check-circle" nzTheme="outline"></i></a>
+                                            <a class="text-primary mr-3"
+                                                *ngIf="distributorForm.controls.bankacc_array.value[i]?.upload_cheque"
+                                                (click)="_currDocumentData = distributorForm.controls.bankacc_array.value[i];_currDocumentData['isBankDoc'] = true; isModalVisible = true; modalAction = 'download';"
+                                                nz-tooltip nzTooltipTitle="Download Document">
+                                                <i nz-icon nzType="download" nzTheme="outline"></i></a>
+                                            <a class="text-primary mr-3"
+                                                (click)="_currDocumentData = distributorForm.controls.bankacc_array.value[i];_currDocumentData['isBankDoc'] = true;_currDocumentData['distributor_firm']=currentDistributorID; isModalVisible = true; modalAction = 'upload';"
+                                                nz-tooltip nzTooltipTitle="Upload Document">
+                                                <i nz-icon nzType="upload" nzTheme="outline"></i></a>
 
-                                       </div>
-                                            <div class="d-flex align-items-center">
-                                                <h5 class="font-size-12 mr-3 align-self-center">Status:
-                                                    <span class="font-weight-normal text-muted mr-2"> {{distributorForm.controls.bankacc_array.value[i]?.bank_document_status ?
-                                                        distributorForm.controls.bankacc_array.value[i]?.bank_document_status : 'Pending'}}</span>
-                                                    <span nz-icon *ngIf="distributorForm.controls.bankacc_array.value[i]?.bank_document_status == 'Failed'" nzType="close-circle"
-                                                        class="align-self-center text-danger" nzTheme="outline"></span>
-                                                    <span nz-icon *ngIf="distributorForm.controls.bankacc_array.value[i]?.bank_document_status == 'Approved'" nzType="check-circle"
-                                                        class="align-self-center text-success" nzTheme="outline"></span>
-                                                    <span nz-icon *ngIf="!(distributorForm.controls.bankacc_array.value[i]?.bank_document_status)" nzType="exclamation-circle"
-                                                        class="align-self-center text-warning" nzTheme="outline"></span>
-                                                </h5>
-                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center">
+                                            <h5 class="font-size-12 mr-3 align-self-center">Status:
+                                                <span class="font-weight-normal text-muted mr-2">
+                                                    {{distributorForm.controls.bankacc_array.value[i]?.bank_document_status
+                                                    ?
+                                                    distributorForm.controls.bankacc_array.value[i]?.bank_document_status
+                                                    : 'Pending'}}</span>
+                                                <span nz-icon
+                                                    *ngIf="distributorForm.controls.bankacc_array.value[i]?.bank_document_status == 'Failed'"
+                                                    nzType="close-circle" class="align-self-center text-danger"
+                                                    nzTheme="outline"></span>
+                                                <span nz-icon
+                                                    *ngIf="distributorForm.controls.bankacc_array.value[i]?.bank_document_status == 'Approved'"
+                                                    nzType="check-circle" class="align-self-center text-success"
+                                                    nzTheme="outline"></span>
+                                                <span nz-icon
+                                                    *ngIf="!(distributorForm.controls.bankacc_array.value[i]?.bank_document_status)"
+                                                    nzType="exclamation-circle" class="align-self-center text-warning"
+                                                    nzTheme="outline"></span>
+                                            </h5>
+                                        </div>
                                     </div>
                                 </nz-form-control>
                             </nz-form-item>
@@ -540,7 +578,7 @@
                         </nz-form-control>
                     </nz-form-item>
                 </div> -->
-                
+
             </div>
 
         </form>
@@ -592,7 +630,7 @@
     <div class="total-section text-center">
         <div class="d-flex justify-content-end m-3">
             <button nz-button nzType="link" *ngIf="isEdit" class="mr-3" routerLink="/distributors/view-distributor"
-            [queryParams]="{id:currentDistributorID, tabSection:0}">View Dashboard</button>
+                [queryParams]="{id:currentDistributorID, tabSection:0}">View Dashboard</button>
             <button nz-button class="text-black border-dark px-5" nzType="default" nzGhost>Reset</button>
             <button nz-button nzType="primary" class="ml-3  px-5 text-white border-0" [nzLoading]="loadBtn"
                 [disabled]="distributorForm.invalid ? true : false"

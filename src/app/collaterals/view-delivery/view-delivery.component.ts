@@ -1,8 +1,9 @@
 import { GlobalServicesService } from './../../shared/services/global-services.service';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { HttpService } from 'src/app/shared/services/http.service';
-import { Component, OnInit } from '@angular/core';
+import { Component, ElementRef, NgZone, OnInit, ViewChild } from '@angular/core';
 import { Data, ActivatedRoute } from '@angular/router';
+import { MapsAPILoader } from '@agm/core';
 
 @Component({
   selector: 'app-view-delivery',
@@ -23,6 +24,8 @@ export class ViewDeliveryComponent implements OnInit {
     { id: 3, first_name: 'Kalyan', address: 'Shop No.3/3A, 36, Turner Rd, Bandra West, Mumbai, Maharashtra 400050', collaterals: '4', loanId: 'L - 0006', sr_no: '4234234', pickupTime: '10:00 - 11:00 AM', status: 'Pending' }
 
   ]
+
+  trakingList : any = []
   total_count: any = 1
   globalPageSize: any = '30'
   page: any = 1;
@@ -41,20 +44,79 @@ export class ViewDeliveryComponent implements OnInit {
     }
   }
 
+  latitude: number;
+  longitude: number;
+  zoom: number;
+  address: string;
+  private geoCoder;
+
+  @ViewChild('search')
+  public searchElementRef: ElementRef;
+
+
+
   currDeliveryId: any;
   currDeliveryData: any;
   statusList : any = [];
   currStatus : any
-  constructor(private http: HttpService, private message: NzMessageService, private acroute: ActivatedRoute, public global:GlobalServicesService) { }
+  constructor(private http: HttpService, private message: NzMessageService, private acroute: ActivatedRoute, public global:GlobalServicesService,
+    private mapsAPILoader: MapsAPILoader,private ngZone: NgZone) { }
 
   ngOnInit(): void {
     this.acroute.queryParams.subscribe((params: any) => {
       if (params['id']) {
         this.currDeliveryId = params['id'];
         this.getDeliveryDetails()
+        this.getTrackingDetails()
       }
     })
+
+    // this.mapsAPILoader.load().then(() => {
+    //   this.setCurrentLocation();
+    //   this.geoCoder = new google.maps.Geocoder;
+    //   let autocomplete = new google.maps.places.Autocomplete(this.searchElementRef.nativeElement);
+    //   autocomplete.addListener("place_changed", () => {
+    //     this.ngZone.run(() => {
+    //       //get the place result
+    //       let place: google.maps.places.PlaceResult = autocomplete.getPlace();
+
+    //       //verify result
+    //       if (place.geometry === undefined || place.geometry === null) {
+    //         return;
+    //       }
+
+    //       //set latitude, longitude and zoom
+    //       this.latitude = place.geometry.location.lat();
+    //       this.longitude = place.geometry.location.lng();
+    //       this.zoom = 12;
+    //     });
+    //   });
+    // });
+
   }
+
+  getTrackingDetails(){
+    this.http.getDeliveryTrackingDetails(this.currDeliveryId).subscribe((res:any)=>{
+      if(res?.success){
+        this.trakingList = res?.data
+        console.log(this.trakingList);
+      }
+    })
+
+  }
+
+ 
+  private setCurrentLocation() {
+    if ('geolocation' in navigator) {
+      navigator.geolocation.getCurrentPosition((position) => {
+        this.latitude = position.coords.latitude;
+        this.longitude = position.coords.longitude;
+        this.zoom = 8;
+        this.getAddress(this.latitude, this.longitude);
+      });
+    }
+  }
+
 
   getDeliveryDetails() {
     this.api_call_loader['cardLoader'] = true
@@ -136,6 +198,24 @@ export class ViewDeliveryComponent implements OnInit {
         this.message.error(res?.message)
       }
     })
+  }
+
+  getAddress(latitude, longitude) {
+    this.geoCoder.geocode({ 'location': { lat: latitude, lng: longitude } }, (results, status) => {
+      console.log(results);
+      console.log(status);
+      if (status === 'OK') {
+        if (results[0]) {
+          this.zoom = 12;
+          this.address = results[0].formatted_address;
+        } else {
+          window.alert('No results found');
+        }
+      } else {
+        window.alert('Geocoder failed due to: ' + status);
+      }
+
+    });
   }
 
 }

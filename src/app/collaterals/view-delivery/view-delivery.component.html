@@ -23,18 +23,26 @@
 
 </section>
 
-<!-- <section>
+<section>
     <div class="row mt-3 mb-5">
+        <div class="col-md-6">
+            <!-- <input type="text" class="form-control" (keydown.enter)="$event.preventDefault()" placeholder="Search Nearest Location" autocorrect="off" autocapitalize="off" spellcheck="off" type="text" #search> -->
+        </div>
+        <div class="col-md-6"></div>
         <div class="col-lg-6" style="height: 350px; margin: auto;">
-            <agm-map #gm [latitude]="lat" [longitude]="lng" class="h-100" [zoom]="14" [backgroundColor]="'transparent'">
+            <agm-map [latitude]="lat" [longitude]="lng" class="h-100">
+                <agm-marker *ngFor="let data of trakingList" [latitude]="data?.latitude" [longitude]="data?.longitude" [markerDraggable]="true"></agm-marker>
+              </agm-map>
+
+            <!-- <agm-map #gm [latitude]="lat" [longitude]="lng" class="h-100" [zoom]="14" [backgroundColor]="'transparent'">
                 <agm-marker [latitude]="lat" [longitude]="lng" [title]="'Agent'"> </agm-marker>
-            </agm-map>
+            </agm-map> -->
         </div>
         <div class="col-lg-6">
             <nz-card class="h-100">
                 <div class="d-flex justify-content-between align-items-center">
                     <h4 class="mb-5 font-weight-semibold">Delivery Tracking</h4>
-                    <nz-select [(ngModel)]="currStatus" *ngxPermissionsOnly="'drop_update_status'" nzAllowClear nzShowSearch style="min-width: 10rem;" class="mb-5"
+                    <nz-select [(ngModel)]="currStatus" *ngxPermissionsOnly="'drop_update_status'" nzAllowClear nzShowSearch style="min-width: 20rem;" class="mb-5"
                         (nzFocus)="getStatusList()" (ngModelChange)="updateStatusDelivery()"
                         nzPlaceHolder="Update status">
                         <nz-option *ngFor="let item of statusList" [nzValue]="item?.id" [nzLabel]="item?.name">
@@ -54,7 +62,7 @@
             </nz-card>
         </div>
     </div>
-</section> -->
+</section>
 
 <section>
     <div class="accordianLoanApp">

@@ -1,4 +1,5 @@
-import { Component, OnInit, HostListener } from '@angular/core';
+import { MapsAPILoader } from '@agm/core';
+import { Component, OnInit, HostListener, ElementRef, NgZone, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, FormArray } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
@@ -40,8 +41,19 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
   isAddNewBankAcc: boolean = false;
   lat: any
   lng: any
+
+  latitude: number;
+  longitude: number;
+  zoom: number;
+  address: string;
+  private geoCoder;
+
+  @ViewChild('search')
+  public searchElementRef: ElementRef;
+
+
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
-    private ac_route: ActivatedRoute) { }
+    private ac_route: ActivatedRoute, private mapsAPILoader: MapsAPILoader, private ngZone: NgZone) { }
 
   canDeactivate(): boolean {
     return !this.isDirty
@@ -75,17 +87,74 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
       lat: [''],
       long: [''],
       license: [''],
+      radius: ['', [Validators.pattern("^[0-9]*$")]],
       // license_copy: [''],
       branchId: [''],
       lenders_assigned: [''],
       bankacc_array: this.fb.array([]),
-      daily_credit_limit: ['',[Validators.required, Validators.min(1)]],
-      max_appr_limit: ['',[Validators.required,Validators.min(1)]],
-      no_disbursement: ['',[Validators.required,Validators.min(0)]],
-      overall_credit: ['',[Validators.required,Validators.min(1)]],
+      daily_credit_limit: ['', [Validators.required, Validators.min(1)]],
+      max_appr_limit: ['', [Validators.required, Validators.min(1)]],
+      no_disbursement: ['', [Validators.required, Validators.min(0)]],
+      overall_credit: ['', [Validators.required, Validators.min(1)]],
       // distributorpercent:['']
       // switch: [false]
     })
+
+    this.mapsAPILoader.load().then(() => {
+      this.setCurrentLocation();
+      this.geoCoder = new google.maps.Geocoder;
+
+      let autocomplete = new google.maps.places.Autocomplete(this.searchElementRef.nativeElement);
+      autocomplete.addListener("place_changed", () => {
+        this.ngZone.run(() => {
+          //get the place result
+          let place: google.maps.places.PlaceResult = autocomplete.getPlace();
+
+          //verify result
+          if (place.geometry === undefined || place.geometry === null) {
+            return;
+          }
+          console.log(place);
+
+          //set latitude, longitude and zoom
+          this.latitude = place.geometry.location.lat();
+          this.longitude = place.geometry.location.lng();
+          this.zoom = 12;
+        });
+      });
+    });
+  }
+
+
+  private setCurrentLocation() {
+    console.log('12');
+
+    if ('geolocation' in navigator) {
+      navigator.geolocation.getCurrentPosition((position) => {
+        this.latitude = position.coords.latitude;
+        this.longitude = position.coords.longitude;
+        this.zoom = 8;
+        this.getAddress(this.latitude, this.longitude);
+      });
+    }
+  }
+
+  getAddress(latitude, longitude) {
+    this.geoCoder.geocode({ 'location': { lat: latitude, lng: longitude } }, (results, status) => {
+      console.log(results);
+      console.log(status);
+      if (status === 'OK') {
+        if (results[0]) {
+          this.zoom = 12;
+          this.address = results[0].formatted_address;
+        } else {
+          window.alert('No results found');
+        }
+      } else {
+        window.alert('Geocoder failed due to: ' + status);
+      }
+
+    });
   }
 
 
@@ -114,9 +183,9 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
           ifsc_code: [data?.ifsc_code],
           branch: [data?.branch],
           id: [data.id],
-          bank_document_status:[data?.bank_document_status],
-          remarks : [data?.remarks],
-          upload_cheque:[data?.upload_cheque]
+          bank_document_status: [data?.bank_document_status],
+          remarks: [data?.remarks],
+          upload_cheque: [data?.upload_cheque]
         });
       } else {
         return this.fb.group({
@@ -126,9 +195,9 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
           ifsc_code: [data?.ifsc_code],
           branch: [data?.branch],
           id: [data.id],
-          bank_document_status:[data?.bank_document_status],
-          remarks : [data?.remarks],
-          upload_cheque:[data?.upload_cheque]
+          bank_document_status: [data?.bank_document_status],
+          remarks: [data?.remarks],
+          upload_cheque: [data?.upload_cheque]
 
         });
       }
@@ -160,11 +229,12 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     data.append('city', this.distributorForm.get('city').value);
     data.append('state', this.distributorForm.get('state').value);
     data.append('pincode', this.distributorForm.get('pincode').value);
-    data.append('mobile', this.distributorForm.get('mobile').value ? this.distributorForm.get('mobile').value: '');
-    data.append('email', this.distributorForm.get('email').value ?  this.distributorForm.get('email').value : '');
-    data.append('pan_number', this.distributorForm.get('tan_number').value ? this.distributorForm.get('tan_number').value: '');
+    data.append('mobile', this.distributorForm.get('mobile').value ? this.distributorForm.get('mobile').value : '');
+    data.append('email', this.distributorForm.get('email').value ? this.distributorForm.get('email').value : '');
+    data.append('pan_number', this.distributorForm.get('tan_number').value ? this.distributorForm.get('tan_number').value : '');
     data.append('latitude', this.distributorForm.get('lat').value);
     data.append('longitude', this.distributorForm.get('long').value);
+    data.append('radius', this.distributorForm.get('radius').value);
     data.append('firm_license_number', this.distributorForm.get('license').value);
     // data.append('license_copy', this._currentFileName);
     data.append('distributor_firm_branch', JSON.stringify([this.distributorForm.get('branchId').value]));
@@ -175,7 +245,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     data.append('daily_credit_limit', this.distributorForm.get('daily_credit_limit').value ? this.distributorForm.get('daily_credit_limit').value : '');
     data.append('overall_credit_limit', this.distributorForm.get('overall_credit').value ? this.distributorForm.get('overall_credit').value : '');
     data.append('number_of_disbursements_per_day', this.distributorForm.get('no_disbursement').value ? this.distributorForm.get('no_disbursement').value : '');
-    data.append('maximum_loan_amount_per_customer', this.distributorForm.get('max_appr_limit').value ?  this.distributorForm.get('max_appr_limit').value : '');
+    data.append('maximum_loan_amount_per_customer', this.distributorForm.get('max_appr_limit').value ? this.distributorForm.get('max_appr_limit').value : '');
     // data.append('is_active', this.distributorForm.get('switch').value ? 'Active' : 'Inactive')
 
     this.http.addEditDistributor(data).subscribe((res: any) => {
@@ -232,12 +302,13 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
         this.distributorForm.get('license').patchValue(this.currentDistributorDetials?.firm_license_number ? this.currentDistributorDetials?.firm_license_number : '')
         this.distributorForm.get('lat').patchValue(this.currentDistributorDetials?.latitude ? this.currentDistributorDetials?.latitude : '')
         this.distributorForm.get('long').patchValue(this.currentDistributorDetials?.longitude ? this.currentDistributorDetials?.longitude : '')
+        this.distributorForm.get('radius').patchValue(this.currentDistributorDetials?.radius ? this.currentDistributorDetials?.radius : '')
         // this.distributorForm.get('license_copy').patchValue(this.currentDistributorDetials?.firm_license_copy ? this.currentDistributorDetials?.firm_license_copy : '')
         this.distributorForm.get('branchId').patchValue(this.currentDistributorDetials?.branch_assigned?.branch_name ? this.currentDistributorDetials?.branch_assigned?.branch_name : '')
         this.distributorForm.get('lenders_assigned').patchValue(this.currentDistributorDetials?.lender_details ? this.currentDistributorDetials?.lender_details[0]?.lender_assigned?.lenders_assigned_id : '')
-        
-        
-        
+
+
+
         this.distributorForm.get('pincode').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.pincode : '')
         this.distributorForm.get('mobile').patchValue(this.currentDistributorDetials?.firm_contact_details?.mobile ? this.currentDistributorDetials?.firm_contact_details?.mobile : '')
         this.distributorForm.get('email').patchValue(this.currentDistributorDetials?.firm_contact_details?.email ? this.currentDistributorDetials?.firm_contact_details?.email : '')
@@ -328,9 +399,9 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
   }
 
   getBankBranch(data) {
-    if(this.distributorForm.controls.bankacc_array.value[data]?.id){
+    if (this.distributorForm.controls.bankacc_array.value[data]?.id) {
       return true
-    }else{
+    } else {
       return false
     }
     // clearTimeout(this.debounce);
