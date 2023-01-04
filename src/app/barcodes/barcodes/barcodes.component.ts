@@ -20,7 +20,7 @@ export class BarcodesComponent implements OnInit {
   printPage = 1;
   printPageLimit = '30';
   printed_total_count: any;
-  no_of_barcodes:any;
+  no_of_barcodes: any;
   constructor(private formBuilder: FormBuilder, private http: HttpService, private message: NzMessageService, public global: GlobalServicesService,
     private sanitize: DomSanitizer, private router: Router, private acRoute: ActivatedRoute) { }
 
@@ -76,8 +76,6 @@ export class BarcodesComponent implements OnInit {
         this.getPrintedList()
       }
     })
-
-
   }
 
 
@@ -201,8 +199,8 @@ export class BarcodesComponent implements OnInit {
   barcodeId: any;
   isStatusModal: boolean = false;
   openModal(isStatusModal, id?) {
-    this.no_of_barcodes  = JSON.parse(localStorage.getItem('kvix_user_data'))?.DEFAULT_NO_OF_BARCODES
-    
+    this.no_of_barcodes = JSON.parse(localStorage.getItem('kvix_user_data'))?.DEFAULT_NO_OF_BARCODES
+
     this.isModalOpen = true;
     this.isStatusModal = isStatusModal;
     this.barcodeId = id;
@@ -212,24 +210,26 @@ export class BarcodesComponent implements OnInit {
         remark: [null, [Validators.required]],
       })
     } else {
-      if(this.selectedIndex == 0){
+      if (this.selectedIndex == 0) {
         this.barcodeRegisForm = this.formBuilder.group({
           firm: [null, [Validators.required]],
-          start_value:['',[Validators.required,Validators.pattern("^[0-9]*$")]],
-          end_value:['',[Validators.required,Validators.pattern("^[0-9]*$")]]
+          start_value: ['', [Validators.required, Validators.pattern("^[0-9]*$")]],
+          end_value: ['', [Validators.required, Validators.pattern("^[0-9]*$")]]
         })
-      }else{
+        
+      } else {
         this.barcodeRegisForm = this.formBuilder.group({
-          firm: [null, [Validators.required,Validators.required]],
-          noOfBarcodes: ['', [Validators.required,Validators.pattern("^[0-9]*$")]],
+          firm: [null, [Validators.required, Validators.required]],
+          noOfBarcodes: ['', [Validators.required, Validators.pattern("^[0-9]*$")]],
         })
       }
-     
-
     }
   }
 
-  
+  endValidatorCheck(form: FormGroup) {
+    return (this.barcodeRegisForm.get('start_value').value + 0) > (this.barcodeRegisForm.get('end_value').value+0)
+  }
+
   handleCancel() {
     this.barCodeDetails['unprinted_barcode'] = 0
     this.barCodeDetails['default_no_of_barcodes'] = 0
@@ -271,11 +271,11 @@ export class BarcodesComponent implements OnInit {
       }, err => this.api_call_loader['button'] = false);
     } else {
       formData.append('distributor_firm', this.barcodeRegisForm.get('firm').value);
-      if(this.selectedIndex == 1){
-      formData.append('number_of_pages', this.barcodeRegisForm.get('noOfBarcodes').value);
-      }else{
-      formData.append('start_value', this.barcodeRegisForm.get('start_value').value);
-      formData.append('end_value', this.barcodeRegisForm.get('end_value').value);
+      if (this.selectedIndex == 1) {
+        formData.append('number_of_pages', this.barcodeRegisForm.get('noOfBarcodes').value);
+      } else {
+        formData.append('start_value', this.barcodeRegisForm.get('start_value').value);
+        formData.append('end_value', this.barcodeRegisForm.get('end_value').value);
       }
       let urlToHit = this.selectedIndex == 1 ? this.http.prinBarCodesForDistributor(formData) : this.http.registerBarcode(formData)
       urlToHit.subscribe(res => {
@@ -323,3 +323,11 @@ export class BarcodesComponent implements OnInit {
     // a.click();
   }
 }
+function LessThanEnd(arg0: number): import("@angular/forms").ValidatorFn | import("@angular/forms").ValidatorFn[] {
+  throw new Error('Function not implemented.');
+}
+
+function MoreThanStart(arg0: number): import("@angular/forms").ValidatorFn | import("@angular/forms").ValidatorFn[] {
+  throw new Error('Function not implemented.');
+}
+

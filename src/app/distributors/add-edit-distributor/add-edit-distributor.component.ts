@@ -42,8 +42,8 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
   lat: any
   lng: any
 
-  latitude: number;
-  longitude: number;
+  latitude: number = 17.6929657;
+  longitude: number = 74.0055781;
   zoom: number;
   address: string;
   private geoCoder;
@@ -114,11 +114,14 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
           if (place.geometry === undefined || place.geometry === null) {
             return;
           }
-          console.log(place);
-
           //set latitude, longitude and zoom
-          this.latitude = place.geometry.location.lat();
-          this.longitude = place.geometry.location.lng();
+          if(place.geometry.location.lat() && place.geometry.location.lng()){
+            this.distributorForm.get('lat').patchValue(place.geometry.location.lat())
+            this.distributorForm.get('long').patchValue(place.geometry.location.lng())
+            this.latitude = place.geometry.location.lat();
+            this.longitude = place.geometry.location.lng();
+          }
+       
           this.zoom = 12;
         });
       });
@@ -127,8 +130,6 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
 
 
   private setCurrentLocation() {
-    console.log('12');
-
     if ('geolocation' in navigator) {
       navigator.geolocation.getCurrentPosition((position) => {
         this.latitude = position.coords.latitude;

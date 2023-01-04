@@ -249,6 +249,8 @@
                 <div class="col-lg-6" style="height: 350px; margin: auto;">
                     <agm-map [latitude]="latitude" [longitude]="longitude" [zoom]="zoom" class="h-100">
                         <agm-marker [latitude]="latitude" [longitude]="longitude" [markerDraggable]="true"></agm-marker>
+                        <agm-circle [latitude]="latitude" [longitude]="longitude" [radius]="(distributorForm.get('radius').value - 0)" [fillColor]="'red'">
+                        </agm-circle>
                     </agm-map>
 
                     <!-- <agm-map #gm [latitude]="lat" [longitude]="lng" class="h-100" [zoom]="14" [backgroundColor]="'transparent'">
