@@ -343,6 +343,8 @@ export class DashboardComponent implements OnInit {
   getLoanAmountLineChartData() {
     this.api_call_loader['loanGraph'] = true
     let data = {}
+    this.stackedAreaChartData[0]['data'] = []
+    this.stackedAreaChartData[1]['data'] = []
     if (this.loanAmountFilter) {
       data['start_date'] = moment(this.loanAmountFilter[0]).format("YYYY-MM-DD")
       data['end_date'] = moment(this.loanAmountFilter[1]).format("YYYY-MM-DD")
