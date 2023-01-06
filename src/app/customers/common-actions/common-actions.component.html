@@ -32,8 +32,9 @@
             </div>
             <div>
                 <div *ngIf="_currDocumentData?.document_master_name == 'Aadhar Card'">
+                    <pre [innerHTML]="_currDocumentData.api_response | prettyjson"></pre>
                     <ngx-json-viewer *ngIf="_currDocumentData?.document_master_name == 'Aadhar Card'"
-                        [json]="_currDocumentData.api_response" [expanded]="true"></ngx-json-viewer>
+                        [json]="_currDocumentData.api_response | json"></ngx-json-viewer>
                 </div>
             </div>
         </section>
