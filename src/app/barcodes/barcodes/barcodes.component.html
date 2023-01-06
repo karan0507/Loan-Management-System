@@ -63,6 +63,7 @@
                         <th>Jeweller Partner Name</th>
                         <th>Date/Time</th>
                         <th>Status</th>
+                        <th>Print Status</th>
                         <th nzWidth="5rem" nzRight>Action</th>
                     </tr>
                 </thead>
@@ -78,6 +79,7 @@
                             (item?.distributor_user?.last_name? item?.distributor_user?.last_name: '') : '-'}} </td>
                         <td>{{item?.created_at ? (item?.created_at | date: 'medium' ): '-'}}</td>
                         <td>{{item?.stakeholder_status? item?.stakeholder_status?.name:'-'}}</td>
+                        <td>{{item?.barcode_print_status? item?.barcode_print_status:'-'}}</td>
                         <td nzWidth="5rem" nzRight>
                             <div>
                                 <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
