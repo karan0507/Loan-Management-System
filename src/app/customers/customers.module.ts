@@ -12,6 +12,8 @@ import { AddEditCustomerComponent } from './add-edit-customer/add-edit-customer.
 import { ViewCustomerComponent } from './view-customer/view-customer.component';
 import { NgChartjsModule } from 'ng-chartjs';
 import { SharedModule } from '../shared/shared.module';
+import { NgxJsonViewerModule } from 'ngx-json-viewer';
+// import { NgxJsonViewerModule } from 'ngx-json-viewer';
 
 @NgModule({
   declarations: [CustomersComponent, CommonActionsComponent, AddEditCustomerComponent, ViewCustomerComponent],
@@ -23,7 +25,8 @@ import { SharedModule } from '../shared/shared.module';
     DemoNgZorroAntdModule,
     NgChartjsModule,
     SharedModule,
-    NgxPermissionsModule
+    NgxPermissionsModule,
+    NgxJsonViewerModule
   ],
   providers: [
     ThemeConstantService,

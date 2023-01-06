@@ -383,7 +383,7 @@
                                         <i nz-icon nzType="check-circle" nzTheme="outline"></i></a>
                                     <a class="text-primary mr-3"
                                         *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file"
-                                        (click)="_currDocumentData = item; isModalVisible = true; modalAction = 'download';"
+                                        (click)="item?.require_front_back ? downloadDocument(item?.document_file_front, item?.document_file_back) : downloadDocument(item?.document_file)"
                                         nz-tooltip nzTooltipTitle="Download Document">
                                         <i nz-icon nzType="download" nzTheme="outline"></i></a>
                                     <a class="text-primary mr-3" (nzfocus)="isDirty=true"

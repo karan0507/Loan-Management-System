@@ -257,44 +257,10 @@
                         <agm-marker [latitude]="lat" [longitude]="lng" [title]="'Agent'"> </agm-marker>
                     </agm-map> -->
                 </div>
-                <!-- <div class="col-md-12" style="height: 340px;">
-                    <agm-map #gm [latitude]="lat" [longitude]="lng" class="h-100" [zoom]="14"
-                        [backgroundColor]="'transparent'">
-                        <agm-marker [latitude]="lat" [longitude]="lng" [title]="'Agent'"> </agm-marker>
-                    </agm-map>
-                    
-                </div> -->
-                <!-- <div class="col-md-6">
-                    <span class=" mr-3">Inactive</span>
-                    <nz-switch formControlName="switch"></nz-switch>
-                    <span class=" ml-3">Active</span>
-                </div> -->
+              
             </div>
             <nz-divider></nz-divider>
-            <!-- <h5 class="font-weight-bold">Contact Details</h5> -->
             <div class="row">
-                <!-- <div class="col-md-6">
-                    <nz-form-item>
-                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Phone no
-                        </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your phone no!">
-                            <nz-input-group>
-                                <input type="text" nz-input formControlName="phone_no" placeholder="Enter Phone no" />
-                            </nz-input-group>
-                        </nz-form-control>
-                    </nz-form-item>
-                </div>
-                <div class="col-md-6">
-                    <nz-form-item>
-                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Email
-                        </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check your pincode!">
-                            <nz-input-group>
-                                <input type="text" nz-input formControlName="email" placeholder="Enter Email" />
-                            </nz-input-group>
-                        </nz-form-control>
-                    </nz-form-item>
-                </div> -->
                 <div formArrayName="bankacc_array" *ngFor="let arrayItem of getBankList(distributorForm); let i=index">
                     <div class="d-flex justify-content-between mb-3">
                         <h5 class="font-weight-bold mb-3">{{i == 0 ? 'Primary Bank Details' : 'Secondary Bank Details'}}
@@ -371,13 +337,6 @@
                                 <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Bank Cheque
                                 </nz-form-label>
                                 <nz-form-control [nzSpan]="14">
-                                    <!-- <nz-upload [nzAccept]="'.pdf, .img, .jpeg, .png, .jpg'"
-                                        [nzBeforeUpload]="beforeUpload" [nzMultiple]="false"
-                                        [(nzFileList)]="fileListSecond">
-                                        <button (change)="isDirty = true" nz-button nzType="link" nzShape="round"><span
-                                                nz-icon nzType="upload" class="mr-2"></span>Upload File</button>
-                                    </nz-upload> -->
-
                                     <div class="d-flex justify-content-between align-items-center mr-3">
                                         <div class="d-flex">
                                             <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document"
@@ -391,8 +350,8 @@
                                                 <i nz-icon nzType="check-circle" nzTheme="outline"></i></a>
                                             <a class="text-primary mr-3"
                                                 *ngIf="distributorForm.controls.bankacc_array.value[i]?.upload_cheque"
-                                                (click)="_currDocumentData = distributorForm.controls.bankacc_array.value[i];_currDocumentData['isBankDoc'] = true; isModalVisible = true; modalAction = 'download';"
-                                                nz-tooltip nzTooltipTitle="Download Document">
+                                                (click)="downloadDocument(distributorForm.controls.bankacc_array.value[i]?.upload_cheque)"
+                                                 nz-tooltip nzTooltipTitle="Download Document">
                                                 <i nz-icon nzType="download" nzTheme="outline"></i></a>
                                             <a class="text-primary mr-3"
                                                 (click)="_currDocumentData = distributorForm.controls.bankacc_array.value[i];_currDocumentData['isBankDoc'] = true;_currDocumentData['distributor_firm']=currentDistributorID; isModalVisible = true; modalAction = 'upload';"
@@ -435,86 +394,6 @@
                         </div>
                     </div>
                 </div>
-
-
-
-                <!-- <section class="mt-3" *ngIf="isAddNewBankAcc">
-                    <h5 class="font-weight-bold mb-3">Secondary Bank Details</h5>
-                    <div class="row">
-                        <div class="col-md-6">
-                            <nz-form-item>
-                                <nz-form-label [nzSpan]="8" class="text-left" nzRequired>Acc Holder Name
-                                </nz-form-label>
-                                <nz-form-control [nzSpan]="14" nzErrorTip="Please check Acc holders name">
-                                    <nz-input-group>
-                                        <input type="text" nz-input formControlName="acc_name2"
-                                            placeholder="Enter Acc holder name" avoidNumbers noSpecialCharacter/>
-                                    </nz-input-group>
-                                </nz-form-control>
-                            </nz-form-item>
-                        </div>
-                        <div class="col-md-6">
-                            <nz-form-item>
-                                <nz-form-label [nzSpan]="8" class="text-left" nzRequired>Bank Name
-                                </nz-form-label>
-                                <nz-form-control [nzSpan]="14" nzErrorTip="Please check your bank name">
-                                    <nz-input-group>
-                                        <input type="text" nz-input formControlName="bank_name2" placeholder="Enter Bank Name" (change)="isDirty = true" />
-                                    </nz-input-group>
-                                </nz-form-control>
-                            </nz-form-item>
-                        </div>
-                        <div class="col-md-6">
-                            <nz-form-item>
-                                <nz-form-label [nzSpan]="8" class="text-left" nzRequired>IFSC Code
-                                </nz-form-label>
-                                <nz-form-control [nzSpan]="14" nzErrorTip="Please enter your IFSC Code">
-                                    <nz-input-group>
-                                        <input type="text" nz-input formControlName="ifsc_code2" placeholder="Enter IFSC Code" noSpecialCharacter />
-                                    </nz-input-group>
-                                </nz-form-control>
-                            </nz-form-item>
-                        </div>
-                        <div class="col-md-6">
-                            <nz-form-item>
-                                <nz-form-label [nzSpan]="8" class="text-left" nzRequired>A/C Number
-                                </nz-form-label>
-                                <nz-form-control [nzSpan]="14" nzErrorTip="Please check your A/C number">
-                                    <nz-input-group>
-                                        <input type="text" nz-input formControlName="ac_number2"
-                                            placeholder="Enter A/C number" (change)="isDirty = true" />
-                                    </nz-input-group>
-                                </nz-form-control>
-                            </nz-form-item>
-                        </div>
-        
-                        <div class="col-md-6">
-                            <nz-form-item>
-                                <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Branch
-                                </nz-form-label>
-                                <nz-form-control [nzSpan]="14" nzErrorTip="Please check your branch">
-                                    <nz-input-group>
-                                        <input type="text" nz-input formControlName="branch2" placeholder="Enter branch name" (change)="isDirty = true" />
-                                    </nz-input-group>
-                                </nz-form-control>
-                            </nz-form-item>
-                        </div>
-                        <div class="col-md-6">
-                            <nz-form-item>
-                                <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Upload Cheque
-                                </nz-form-label>
-                                <nz-form-control [nzSpan]="14">
-                                    <nz-upload [nzAccept]="'.pdf, .img, .jpeg, .png, .jpg'" [nzBeforeUpload]="  beforeUpload2"
-                                        [nzMultiple]="false" [(nzFileList)]="fileListthird">
-                                        <button nz-button nzType="link" nzShape="round" (click)="isDirty = true"><span nz-icon nzType="upload"
-                                                class="mr-2"></span>Upload File</button>
-                                    </nz-upload>
-        
-                                </nz-form-control>
-                            </nz-form-item>
-                        </div>
-                    </div>
-                </section> -->
             </div>
 
             <nz-divider></nz-divider>
@@ -609,9 +488,10 @@
                                     (click)="_currDocumentData = item; _currDocumentData['distributor_firm']=currentDistributorID; isModalVisible = true; modalAction = 'verify';"
                                     nz-tooltip nzTooltipTitle="Verify Document">
                                     <i nz-icon nzType="check-circle" nzTheme="outline"></i></a>
-                                <a class="text-primary mr-3"
+                                    <!-- _currDocumentData = item; isModalVisible = true; modalAction = 'download'; -->
+                                    <a class="text-primary mr-3"
                                     *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file"
-                                    (click)="_currDocumentData = item; isModalVisible = true; modalAction = 'download';"
+                                    (click)="item?.require_front_back ? downloadDocument(item?.document_file_front, item?.document_file_back) : downloadDocument(item?.document_file)"
                                     nz-tooltip nzTooltipTitle="Download Document">
                                     <i nz-icon nzType="download" nzTheme="outline"></i></a>
                                 <a class="text-primary mr-3"

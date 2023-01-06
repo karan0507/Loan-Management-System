@@ -107,6 +107,7 @@ const routes: Routes = [
             data: {
               title: 'Add Autherized User',
               parent: 'Jeweller Partner',
+              headerDisplay: "none",
               globalCommonData: {
                 hideBranchFilter: true,
                 hidGlobalButton: true,
@@ -119,6 +120,7 @@ const routes: Routes = [
             data: {
               title: 'Edit Autherized User',
               parent: 'Jeweller Partner',
+              headerDisplay: "none",
               globalCommonData: {
                 hideBranchFilter: true,
                 hidGlobalButton: true,

@@ -118,6 +118,11 @@ export class DashboardComponent implements OnInit {
     responsive: true,
     options: {
       scales: {
+        scales: {
+          x: {
+            type: 'linear'
+          }
+        },
         xAxes: [{
           type: 'time'
         }]
@@ -182,11 +187,11 @@ export class DashboardComponent implements OnInit {
   stackedAreaChartColors: Array<any> = [
     {
       backgroundColor: this.themeColors.blueLight,
-      borderColor: this.themeColors.blue,
+      borderColor: this.themeColors.limeShade,
       pointBackgroundColor: this.themeColors.blue,
       pointBorderColor: this.themeColors.white,
-      pointHoverBackgroundColor: this.themeColors.blueLight,
-      pointHoverBorderColor: this.themeColors.blueLight
+      pointHoverBackgroundColor: this.themeColors.limeShade,
+      pointHoverBorderColor: this.themeColors.limeShade
     },
     {
       backgroundColor: this.themeColors.grayLightest,
@@ -241,29 +246,8 @@ export class DashboardComponent implements OnInit {
   lineChartLegend = false;
   lineChartType = 'bar';
   constructor(public colorConfig: ThemeConstantService, private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
+  
   ngOnInit(): void {
-    // this.api_call_loader = {
-    //   'loan': true,
-    //   'loanBook': true,
-    //   'loanGraph': true,
-    //   'loanavg': true,
-    //   'lender': true,
-    //   'jweller': true,
-    //   'income': true,
-    //   'customer': true,
-    // }
-    // setTimeout(() => {
-    //   this.api_call_loader = {
-    //     'loan': false,
-    //     'loanBook': false,
-    //     'loanGraph': false,
-    //     'loanavg': false,
-    //     'lender': false,
-    //     'jweller': false,
-    //     'income': false,
-    //     'customer': false,
-    //   }
-    // }, 600);
     this.onMultipleApiCall()
   }
 
@@ -361,10 +345,11 @@ export class DashboardComponent implements OnInit {
         this.lineChartDataVariables[0]['loan_disburded_count'] = res?.data?.loan_disburded_count
         this.lineChartDataVariables[1]['loan_outstanding_amount'] = res?.data?.loan_outstanding_amount
         this.lineChartDataVariables[1]['loan_outstanding_count'] = res?.data?.loan_outstanding_count
+        console.log(this.stackedAreaChartData);
         if (res?.data?.line_chart_data) {
           res?.data?.line_chart_data?.forEach(element => {
-            this.stackedAreaChartData[0]['data'].push({ t: this.stackedAreaChartLabels[(new Date(element?.created_at).getMonth())], y: element.disbursement_amount })
-            this.stackedAreaChartData[1]['data'].push({ t: this.stackedAreaChartLabels[(new Date(element?.created_at).getMonth())], y: element.outstanding_amount })
+            this.stackedAreaChartData[0]['data'].push({ x: this.stackedAreaChartLabels[(new Date(element?.created_at).getMonth())], y: element.disbursement_amount })
+            this.stackedAreaChartData[1]['data'].push({ x: this.stackedAreaChartLabels[(new Date(element?.created_at).getMonth())], y: element.outstanding_amount })
           });
           console.log(this.stackedAreaChartData);
 

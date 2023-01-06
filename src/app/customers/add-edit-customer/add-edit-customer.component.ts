@@ -385,4 +385,20 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
 
   }
 
+  downloadDocument(item, item2?){
+    if(item2){
+      let arr = [item,item2]
+      for (let i = 0; i < arr.length; i++) {
+        let link     = document.createElement('a');
+        link.href    = arr[i];
+        link.target  = '_blank';
+        link.click();
+        // window.open(arr[i])
+      }
+    }else{
+    window.open(item)
+    }
+    window.close()
+  }
+
 }

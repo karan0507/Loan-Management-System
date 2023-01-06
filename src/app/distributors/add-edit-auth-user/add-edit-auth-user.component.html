@@ -1,6 +1,11 @@
 <main>
     <nz-card class="m-b-8">
-        <h5 class="font-weight-bold">Personal Details</h5>
+        <div class="d-flex justify-content-start align-items-center mb-3">
+            <i [routerLink]="['/distributors/view-distributor']" [queryParams]="{id:currDistributorFirmId,tabSection:0}" nz-icon nzType="arrow-left" class="font-size-20 font-weight-bold pointer mr-3 align-self-center"
+            nzTheme="outline"></i>
+            <h5 class="font-weight-bold mb-0">Personal Details</h5>
+        </div>
+       
         <form nz-form [formGroup]="authUserForm">
             <div class="row mt-3">
                 <div class="col-md-6">
