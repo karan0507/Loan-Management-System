@@ -39,8 +39,8 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
   switchValue: boolean = false;
   branchList: any = [];
   isAddNewBankAcc: boolean = false;
-  lat: any
-  lng: any
+  lat : any;
+  lng : any;
 
   latitude: number = 17.6929657;
   longitude: number = 74.0055781;
@@ -51,9 +51,9 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
   @ViewChild('search')
   public searchElementRef: ElementRef;
 
-
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
-    private ac_route: ActivatedRoute, private mapsAPILoader: MapsAPILoader, private ngZone: NgZone) { }
+    private ac_route: ActivatedRoute, private mapsAPILoader: MapsAPILoader, private ngZone: NgZone) {
+     }
 
   canDeactivate(): boolean {
     return !this.isDirty
@@ -99,6 +99,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
       // distributorpercent:['']
       // switch: [false]
     })
+   
 
     this.mapsAPILoader.load().then(() => {
       this.setCurrentLocation();
@@ -125,7 +126,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
           this.zoom = 12;
         });
       });
-    });
+    })
   }
 
 
@@ -142,8 +143,6 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
 
   getAddress(latitude, longitude) {
     this.geoCoder.geocode({ 'location': { lat: latitude, lng: longitude } }, (results, status) => {
-      console.log(results);
-      console.log(status);
       if (status === 'OK') {
         if (results[0]) {
           this.zoom = 12;
@@ -213,7 +212,22 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     }
   }
 
-
+  downloadDocument(item, item2?){
+    if(item2){
+     
+      let arr = [item,item2]
+      for (let i = 0; i < arr.length; i++) {
+        let link     = document.createElement('a');
+        link.href    = arr[i];
+        link.target  = '_blank';
+        link.click();
+        // window.open(arr[i])
+      }
+    }else{
+    window.open(item)
+    }
+    window.close()
+  }
 
   submitDistributorDetails(value) {
     this.loadBtn = true;
@@ -253,7 +267,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
       if (res?.success) {
         this.message.success(res?.message)
         this.loadBtn = false;
-        this.router.navigateByUrl('/distributors')
+        // this.router.navigateByUrl('/distributors')
       } else {
         this.message.error(res?.message)
         this.loadBtn = false;

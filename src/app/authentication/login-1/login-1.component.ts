@@ -1,7 +1,8 @@
-import { Component } from '@angular/core'
+import { Component, ElementRef, ViewChild } from '@angular/core'
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
+import { ReCaptcha2Component } from 'ngx-captcha';
 import { HttpService } from 'src/app/shared/services/http.service';
 
 
@@ -10,6 +11,7 @@ import { HttpService } from 'src/app/shared/services/http.service';
 })
 
 export class Login1Component {
+      token: string | undefined;
       loginForm: FormGroup;
       forgetForm: FormGroup;
       api_calling_loader: boolean;
@@ -41,8 +43,20 @@ export class Login1Component {
             private acRoute: ActivatedRoute,
             //   private permissionsService: NgxPermissionsService
       ) {
+            this.token = undefined;
       }
-
+      @ViewChild('captchaElem') captchaElem: ReCaptcha2Component;
+      @ViewChild('langInput') langInput: ElementRef;
+    
+      public captchaIsLoaded = false;
+      public captchaSuccess = false;
+      public captchaIsExpired = false;
+      public captchaResponse?: string;
+    
+      public theme: 'light' | 'dark' = 'light';
+      public size: 'compact' | 'normal' = 'normal';
+      public lang = 'en';
+      public type: 'image' | 'audio';
       ngOnInit(): void {
             // this.acRoute.queryParams.subscribe((params: any) => {
             //       if (params['isForgot'] == 'true') {
@@ -51,7 +65,8 @@ export class Login1Component {
             // });
             this.loginForm = this.fb.group({
                   email: [null, [Validators.required]],
-                  password: [null, [Validators.required]]
+                  password: [null, [Validators.required]],
+                  recaptcha:[null,[Validators.required]]
             });
             this.forgetForm = this.fb.group({
                   email: ['', [Validators.required, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")],],

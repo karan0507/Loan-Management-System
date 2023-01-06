@@ -21,6 +21,7 @@ import { Error1Component } from './error-1/error-1.component';
 import { Error2Component } from './error-2/error-2.component';
 import { DemoNgZorroAntdModule } from '../ng-zorro-antd.module';
 import { NgOtpInputModule } from 'ng-otp-input';
+import { NgxCaptchaModule } from 'ngx-captcha';
 const antdModule= [
     NzFormModule,
     NzInputModule,
@@ -37,6 +38,7 @@ const antdModule= [
         FormsModule,
         DemoNgZorroAntdModule,
         NgOtpInputModule,
+        NgxCaptchaModule,
         AuthenticationRoutingModule,
         ...antdModule
     ],
