@@ -66,7 +66,7 @@ export class Login1Component {
             this.loginForm = this.fb.group({
                   email: [null, [Validators.required]],
                   password: [null, [Validators.required]],
-                  recaptcha:[null,[Validators.required]]
+                  // recaptcha:[null,[Validators.required]]
             });
             this.forgetForm = this.fb.group({
                   email: ['', [Validators.required, Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")],],

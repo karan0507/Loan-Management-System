@@ -13,8 +13,7 @@ import { ViewCustomerComponent } from './view-customer/view-customer.component';
 import { NgChartjsModule } from 'ng-chartjs';
 import { SharedModule } from '../shared/shared.module';
 import { NgxJsonViewerModule } from 'ngx-json-viewer';
-// import { NgxJsonViewerModule } from 'ngx-json-viewer';
-
+// import {PrettyJsonModule} from 'angular2-prettyjson';
 @NgModule({
   declarations: [CustomersComponent, CommonActionsComponent, AddEditCustomerComponent, ViewCustomerComponent],
   imports: [
@@ -26,7 +25,8 @@ import { NgxJsonViewerModule } from 'ngx-json-viewer';
     NgChartjsModule,
     SharedModule,
     NgxPermissionsModule,
-    NgxJsonViewerModule
+    NgxJsonViewerModule,
+    // PrettyJsonModule
   ],
   providers: [
     ThemeConstantService,
