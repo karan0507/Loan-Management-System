@@ -65,7 +65,7 @@
                             <div *ngFor="let schemeDetail of data.loan_schemes">
                                 <div>{{schemeDetail.minimum_value +' - '+
                                     schemeDetail.maximum_value}}</div>
-                                <div>{{schemeDetail.interest_rate_monthly + '% P.M'}}</div>
+                                <!-- <div>{{schemeDetail.interest_rate_monthly + '%'}}</div> -->
                                 <div>{{'(' + schemeDetail.interest_rate_yearly+'% P.A)'}}</div>
                             </div>
                         </td>

@@ -9,6 +9,8 @@ import { HttpService } from 'src/app/shared/services/http.service';
   styleUrls: ['./view-scheme.component.css']
 })
 export class ViewSchemeComponent implements OnInit {
+  daywise_interest : any = [];
+  total_count2 : any
   payoutList : any = []
   feesTypeList : any = []
   constructor(private http: HttpService,  private message: NzMessageService, private route: Router,
@@ -36,6 +38,8 @@ export class ViewSchemeComponent implements OnInit {
         this.details = res?.data;
         this.feesTypeList = res?.data?.fees;
         this.payoutList = res?.data?.payout
+        this.daywise_interest = res?.data?.day_wise_interest;
+        this.total_count2 = res?.data?.day_wise_interest?.length;
         this.schemeList= this.details.loan_schemes;
       } else {
         this.message.error(res?.message);

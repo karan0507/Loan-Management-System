@@ -33,7 +33,7 @@
             <nz-page-header class="header_bg_dark" [nzTitle]="firmDetails">
                 <ng-template #firmDetails>
                     <div class="d-flex px-3">
-                        <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                       
                         <h6 class="mb-0 align-self-center font-weight-semmibold text-white">
                             Scheme
                         </h6>
@@ -65,10 +65,10 @@
             </nz-card>
 
             <!-- Bank Details -->
-            <nz-page-header class="header_bg_dark" [nzTitle]="authPerson">
-                <ng-template #authPerson>
+            <nz-page-header class="header_bg_dark" [nzTitle]="schemeDetails">
+                <ng-template #schemeDetails>
                     <div class="d-flex px-3">
-                        <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                       
                         <h6 class="mb-0 text-white align-self-center font-weight-semmibold text-white">
                             Scheme Details
                         </h6>
@@ -81,15 +81,15 @@
                     <tr>
                         <th rowspan="2">Minimum Value</th>
                         <th rowspan="2">Maximum Value </th>
-                        <th rowspan="2">Interest Rate Monthly</th>
-                        <th rowspan="2">Interest Rate Yearly</th>
+                        <!-- <th rowspan="2">Interest Rate Monthly</th>
+                        <th rowspan="2">Interest Rate Yearly</th> -->
                         <th rowspan="2">Compounded By</th>
                         <th [colspan]="schemeList?.length > 0 ? schemeList[0]?.fees?.length : 1">Fees Type</th>
                         <th colspan="2">Payouts</th>
                     </tr>
                     <tr *ngIf="schemeList?.length > 0">
                         <th *ngFor="let item of schemeList[0].fees; index as i">{{item?.fees_master_name}}</th>
-                      
+
                         <th>Interest Rate</th>
                         <th>Valuation Fees Rate</th>
                     </tr>
@@ -99,19 +99,19 @@
                         <tr>
                             <td>{{item?.minimum_value}}</td>
                             <td>{{item?.maximum_value}} </td>
-                            <td>{{item?.interest_rate_monthly ? item?.interest_rate_monthly : '0'}}%</td>
-                            <td>{{item?.interest_rate_yearly ? item?.interest_rate_yearly : '0'}}%</td>
+                            <!-- <td>{{item?.interest_rate_monthly ? item?.interest_rate_monthly : '0'}}%</td>
+                            <td>{{item?.interest_rate_yearly ? item?.interest_rate_yearly : '0'}}%</td> -->
                             <td>{{item?.compounded_by ? item?.compounded_by : '-'}}</td>
 
                             <!-- <td>{{item?.fees[i]?.fees_master_name ? item?.fees[i]?.fees_master_name : '-'}}</td>
                             <td>{{item?.fees[i]?.fees_amount ? item?.fees[i]?.fees_amount : '-'}}</td> -->
                             <td *ngFor="let data of schemeList[0].fees; index as i">{{data?.fees_rate}}%</td>
-                         
 
 
 
-                            <td>{{item?.payout_interest_rate ? item?.payout_interest_rate : '-'}}</td>
-                            <td>{{item?.payout_valuation_fees_rate ? item?.payout_valuation_fees_rate : '-'}}</td>
+
+                            <td>{{item?.payout_interest_rate ? item?.payout_interest_rate : '-'}}%</td>
+                            <td>{{item?.payout_valuation_fees_rate ? item?.payout_valuation_fees_rate : '-'}}%</td>
                         </tr>
                     </ng-container>
 
@@ -119,10 +119,44 @@
                 </tbody>
             </nz-table>
 
+
+
+            <nz-page-header class="header_bg_dark" [nzTitle]="dailyInterest">
+                <ng-template #dailyInterest>
+                    <div class="d-flex px-3">
+                       
+                        <h6 class="mb-0 text-white align-self-center font-weight-semmibold text-white">
+                            Daily Interest Details
+                        </h6>
+                    </div>
+                </ng-template>
+            </nz-page-header>
+            <nz-table #basicTable [nzData]="daywise_interest" [nzFrontPagination]="false"
+                 class="p-0" [nzScroll]="{ x: '1500px', y: '50vh' }">
+                <thead>
+                    <tr>
+                        <th>Number Of Days</th>
+                        <th>Interest Rate</th>
+                        <th>Created By</th>
+                        <th>Updated By</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-container *ngFor="let item of daywise_interest; index as i">
+                        <tr>
+                            <td>{{item?.number_of_days}}</td>
+                            <td>{{item?.interest_rate}} %</td>
+                            <td>{{item?.created_at | date:'medium'}}</td>
+                            <td>{{item?.updated_at | date:'medium'}} </td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </nz-table>
+
             <nz-page-header class="header_bg_dark" [nzTitle]="bankDetails">
                 <ng-template #bankDetails>
                     <div class="d-flex px-3">
-                        <i nz-icon nzType="user" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                       
                         <h6 class="mb-0 text-white align-self-center font-weight-semmibold text-white">
                             Lenders
                         </h6>
@@ -145,4 +179,3 @@
         <button class="px-5" nzType="primary" nz-button>Edit</button>
     </ng-template> -->
 </nz-card>
-

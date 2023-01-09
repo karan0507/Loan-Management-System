@@ -66,15 +66,15 @@ export class AddEmployeComponent implements OnInit, ComponentCanDeactivate {
     this.isOkLoading = true;
     this.isDirty = false;
     let formData = new FormData();
-    formData.append('first_name', this.addEmployeeForm.get('firstName').value);
-    formData.append('last_name', this.addEmployeeForm.get('lastName').value);
-    formData.append('employee_code', this.addEmployeeForm.get('employeeCode').value);
-    formData.append('email', this.addEmployeeForm.get('email').value);
-    formData.append('mobile', this.addEmployeeForm.get('mobileNum').value);
-    formData.append('associated_team', this.addEmployeeForm.get('associatedTeam').value);
-    formData.append('designation', this.addEmployeeForm.get('designation').value);
-    formData.append('reporting_manager', this.addEmployeeForm.get('reportingManager').value);
-    formData.append('role', this.addEmployeeForm.get('role').value);
+    formData.append('first_name', this.addEmployeeForm.get('firstName').value ? this.addEmployeeForm.get('firstName').value : '');
+    formData.append('last_name', this.addEmployeeForm.get('lastName').value ? this.addEmployeeForm.get('lastName').value : '');
+    formData.append('employee_code', this.addEmployeeForm.get('employeeCode').value ? this.addEmployeeForm.get('employeeCode').value : '');
+    formData.append('email', this.addEmployeeForm.get('email').value ? this.addEmployeeForm.get('email').value : '');
+    formData.append('mobile', this.addEmployeeForm.get('mobileNum').value ? this.addEmployeeForm.get('mobileNum').value : '');
+    formData.append('associated_team', this.addEmployeeForm.get('associatedTeam').value ? this.addEmployeeForm.get('associatedTeam').value : '');
+    formData.append('designation', this.addEmployeeForm.get('designation').value ? this.addEmployeeForm.get('designation').value : '');
+    formData.append('reporting_manager', this.addEmployeeForm.get('reportingManager').value ? this.addEmployeeForm.get('reportingManager').value : '');
+    formData.append('role', this.addEmployeeForm.get('role').value ? this.addEmployeeForm.get('role').value : '');
     if (this._currentFileName) {
       formData.append('profile_image', this._currentFileName)
     }

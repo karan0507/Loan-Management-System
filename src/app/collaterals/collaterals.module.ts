@@ -19,12 +19,13 @@ import { DropCollateralComponent } from './drop-collateral/drop-collateral.compo
 import { NgxPermissionsModule } from 'ngx-permissions';
 import { ConfirmDropComponent } from './schedule-drop/confirm-drop/confirm-drop.component';
 import { ConfirmPrickupComponent } from './schedule-pickup/confirm-prickup/confirm-prickup.component';
+import { CalendarViewComponent } from './calendar-view/calendar-view.component';
 // import { InvoiceComponent } from './collaterals/invoice-component/invoice.component';
 // import { ImagesComponent } from './collaterals/images-component/images.component';
 
 
 @NgModule({
-  declarations: [CollateralsComponent, PickupComponent, DropComponent, ViewDeliveryComponent, SchedulePickupComponent, ScheduleDropComponent, VaultTransferComponent, CheckinComponent, DropCollateralComponent, ConfirmDropComponent, ConfirmPrickupComponent],
+  declarations: [CollateralsComponent, PickupComponent, DropComponent, ViewDeliveryComponent, SchedulePickupComponent, ScheduleDropComponent, VaultTransferComponent, CheckinComponent, DropCollateralComponent, ConfirmDropComponent, ConfirmPrickupComponent, CalendarViewComponent],
   imports: [
     CommonModule,
     CollateralsRoutingModule,

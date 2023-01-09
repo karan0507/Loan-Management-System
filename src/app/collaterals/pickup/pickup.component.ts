@@ -101,7 +101,7 @@ export class PickupComponent implements OnInit {
   }
 
   getTabSets() {
-    let data = { status: 'for_delivery' }
+    let data = { status: 'for_pickup' }
     this._http.getStatusForActions(data).subscribe((res: any) => {
       this.tabSets = res?.data;
     })
