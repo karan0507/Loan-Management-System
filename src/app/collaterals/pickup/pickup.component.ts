@@ -79,7 +79,7 @@ export class PickupComponent implements OnInit {
 
   ngOnInit(): void {
     this.getTabSets();
-
+    // this.getPickupData()
     this.acroute.queryParams.subscribe((res: any) => {
       if (res['tabSection']) {
         this.selectedIndex = Number(res['tabSection'])

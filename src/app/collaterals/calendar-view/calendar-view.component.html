@@ -1,96 +1,84 @@
-<div class="row text-center">
-    <div class="col-md-4">
-      <div class="btn-group">
-        <div
-          class="btn btn-primary"
-          mwlCalendarPreviousView
-          [view]="view"
-          [(viewDate)]="viewDate"
-          (viewDateChange)="closeOpenMonthViewDay()"
-        >
-          Previous
-        </div>
-        <div
-          class="btn btn-outline-secondary"
-          mwlCalendarToday
-          [(viewDate)]="viewDate"
-        >
-          Today
-        </div>
-        <div
-          class="btn btn-primary"
-          mwlCalendarNextView
-          [view]="view"
-          [(viewDate)]="viewDate"
-          (viewDateChange)="closeOpenMonthViewDay()"
-        >
-          Next
-        </div>
-      </div>
-    </div>
-    <div class="col-md-4">
-      <h3>{{ viewDate | calendarDate:(view + 'ViewTitle'):'en' }}</h3>
-    </div>
+<!-- <div class="row text-center">
+  <div class="col-md-4">
+    <div class="btn-group">
+      <button nz-button class="" nzType="primary" mwlCalendarPreviousView [view]="view" [(viewDate)]="viewDate"
+        (viewDateChange)="closeOpenMonthViewDay()">Previous</button>
 
+        <button nz-button class="" nzType="link" mwlCalendarToday [(viewDate)]="viewDate"
+        (viewDateChange)="closeOpenMonthViewDay()">Today</button>
+
+        <button nz-button class="" nzType="primary" mwlCalendarNextView [view]="view" [(viewDate)]="viewDate"
+        (viewDateChange)="closeOpenMonthViewDay()">Next</button>
+    </div>
   </div>
-  <br />
-  <div [ngSwitch]="view">
-    <mwl-calendar-month-view
-      *ngSwitchCase="CalendarView.Month"
-      [viewDate]="viewDate"
-      [events]="events"
-      [refresh]="refresh"
-      [activeDayIsOpen]="activeDayIsOpen"
-      (dayClicked)="dayClicked($event.day)"
-      (eventClicked)="handleEvent('Clicked', $event.event)"
-      (eventTimesChanged)="eventTimesChanged($event)"
-    >
-    </mwl-calendar-month-view>
-    <mwl-calendar-week-view
-      *ngSwitchCase="CalendarView.Week"
-      [viewDate]="viewDate"
-      [events]="events"
-      [refresh]="refresh"
-      (eventClicked)="handleEvent('Clicked', $event.event)"
-      (eventTimesChanged)="eventTimesChanged($event)"
-    >
-    </mwl-calendar-week-view>
-    <mwl-calendar-day-view
-      *ngSwitchCase="CalendarView.Day"
-      [viewDate]="viewDate"
-      [events]="events"
-      [refresh]="refresh"
-      (eventClicked)="handleEvent('Clicked', $event.event)"
-      (eventTimesChanged)="eventTimesChanged($event)"
-    >
-    </mwl-calendar-day-view>
+  <div class="col-md-4">
+    <h3>{{ viewDate | calendarDate:(view + 'ViewTitle'):'en' }}</h3>
   </div>
-  
-  <!-- Everything you see below is just for the demo, you don't need to include it in your app -->
-  
-  <br /><br /><br />
-  
-  <ng-template #modalContent let-close="close">
-    <div class="modal-header">
-      <h5 class="modal-title">Event action occurred</h5>
-      <button type="button" class="close" (click)="close()">
-        <span aria-hidden="true">&times;</span>
-      </button>
+
+</div>
+<br />
+<div [ngSwitch]="view">
+  <mwl-calendar-month-view *ngSwitchCase="CalendarView.Month" [viewDate]="viewDate" [events]="events"
+    [refresh]="refresh" (dayClicked)="dayClicked($event.sourceEvent)" (eventClicked)="
+      dayClicked({
+        event: $event.event,
+        sourceEvent: $event.sourceEvent
+      })
+    " (eventTimesChanged)="eventTimesChanged($event)" (mwlClick)="dayClicked.emit({ day: day, sourceEvent: $event })">
+  </mwl-calendar-month-view>
+</div>
+<br /><br /><br />
+<nz-modal [nzVisible]="isModalOpen" nzTitle="Detail View">
+
+</nz-modal> -->
+<!-- <nz-calendar
+  [nzDateCell]="dateCellTpl">
+  <div *nzDateCell>Foo</div>
+</nz-calendar>
+<ng-template #dateCellTpl let-date><span>
+  <li *ngFor="let item of events">
+    <nz-badge [nzStatus]="success" [nzText]="item.title"></nz-badge>
+  </li> -->
+<!-- </span></ng-template> -->
+<!-- <nz-calendar [nzDateFullCell]="eventsData"></nz-calendar> -->
+<nz-calendar>
+  <ul *nzDateCell="let date" class="events">
+    <ng-container *ngFor="let item of eventsData" [ngSwitch]="date.getDate()">
+      <ng-template #deliveryContent>
+        <div class="d-flex flex-column">
+          <label><span class="text-dark mr-2">Name:</span>{{ (item?.delivery_agent?.first_name ?
+            item?.delivery_agent?.first_name : '') + ' ' + (item?.delivery_agent?.last_name ?
+            item?.delivery_agent?.last_name : '')}} </label>
+          <label><span class="text-dark mr-2">Email:</span>{{ item?.delivery_agent?.email }} </label>
+          <label><span class="text-dark mr-2"># Loans:</span>{{ item?.number_of_loans }} </label>
+          <label><span class="text-dark mr-2">Start Time:</span>{{ item?.start_time }} </label>
+          <label><span class="text-dark mr-2">End Time:</span>{{ item?.end_time }} </label>
+          <label><span class="text-dark mr-2">Type:</span>{{ item?.delivery_type }} </label>
+        </div>
+      </ng-template>
+      <ng-container *ngSwitchCase="item?.scheduled">
+        <section *ngIf="date.getMonth() == item?.month">
+          <li class="bg-secondary mb-2" style="border-radius: 50px;" nz-popover [nzPopoverTitle]="popTitle"
+            [nzPopoverContent]="deliveryContent">
+            <ng-template #popTitle>
+              <label> {{item?.delivery_unique_id}} <span
+                  [ngClass]="item?.delivery_status?.name == 'Cancelled' ? 'text-danger' : (item?.delivery_status?.name == 'Checked In - At Vault' ||
+          item?.delivery_status?.name == 'Trip End' || item?.delivery_status?.name == 'Completed') ? 'text-success' : 'text-warning'"
+                  class="font-size-12 ml-3">({{item?.delivery_status?.name }})</span></label>
+            </ng-template>
+
+            <nz-badge [nzStatus]="item?.status" class="px-2" [nzText]="item.delivery_unique_id"></nz-badge>
+          </li>
+        </section>
+
+      </ng-container>
+    </ng-container>
+
+  </ul>
+  <ng-container *nzMonthCell="let month">
+    <div *ngIf="getMonthData(month) as monthData" class="notes-month">
+      <section>{{ monthData }}</section>
+      <span>Backlog number</span>
     </div>
-    <div class="modal-body">
-      <div>
-        Action:
-        <pre>{{ modalData?.action }}</pre>
-      </div>
-      <div>
-        Event:
-        <pre>{{ modalData?.event | json }}</pre>
-      </div>
-    </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-outline-secondary" (click)="close()">
-        OK
-      </button>
-    </div>
-  </ng-template>
-  
+  </ng-container>
+</nz-calendar>
