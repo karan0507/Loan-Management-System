@@ -177,4 +177,8 @@ export class TransactionComponent implements OnInit {
     })
 
   }
+
+  public show(blob, file_name) {
+    window.open(blob)
+  }
 }

@@ -73,6 +73,7 @@
                         <th>Amount Paid</th>
                         <th>Reason</th>
                         <th>Status</th>
+                        <th>GST Invoice</th>
                         <th nzRight>Action</th>
                     </tr>
                 </thead>
@@ -104,17 +105,12 @@
                         <td>₹ {{data?.amount ? data?.amount : '-'}}</td>
                         <td>{{data?.remarks ? data?.remarks : '-'}}</td>
                         <td>{{data?.txn_status ? data?.txn_status : '-'}}</td>
-
-
-                        <!-- <td>{{data.transaction_id}</td>
-                        <td>Shambhu</td>
-                        <td>Expense Speed</td>
-                        <td><span nz-icon nzType="close-circle" nzTheme="outline"></span></td>
-                        <td>-</td>
-                        <td>May 18, 2022, 12:45:51 PM	</td>
-                        <td>₹ {{(25000)}}</td>
-                        <td>N/A</td>
-                        <td>Success</td> -->
+                        <td> <span *ngIf="data?.barcode_pdf;else noFIle" nz-icon nzType="file-pdf"
+                            class="font-size-22 pointer text-danger"
+                            (click)="show(data?.barcode_pdf,data?.distributor_firm_barcode[0]?.distributor_firm)"
+                            nzTheme="outline"></span>
+                        <!-- {{data?.barcode_pdf ? (data?.barcode_pdf | slice:0:20) + '...' : '-'}}</td> -->
+                        <ng-template #noFIle>-</ng-template>
 
                         <td nzRight>
                             <div>
