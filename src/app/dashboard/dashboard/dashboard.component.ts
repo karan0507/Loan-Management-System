@@ -246,12 +246,24 @@ export class DashboardComponent implements OnInit {
   lineChartLegend = false;
   lineChartType = 'bar';
   constructor(public colorConfig: ThemeConstantService, private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
-  
+
   ngOnInit(): void {
     this.onMultipleApiCall()
   }
 
-  onMultipleApiCall() {
+  onMultipleApiCall(type?) {
+    if (type == 'reset') {
+      this.distributorFilter = null;
+      this.currentBranchFilter = null;
+      this.loanDateFilter = null;
+      this.loanBookDateFilter = null;
+      this.loanAmountFilter = null;
+      this.avgLoanDateFilter = null;
+      this.jwellerDateFilter = null;
+      this.lenderDateFilter = null;
+      this.customerDateFilter = null;
+      this.incomeDateFilter = null;
+    }
     if (this.currentBranchFilter == 0) {
       this.global.setBranchDetails(this.currentBranchFilter);
     } else if (this.currentBranchFilter == null || this.currentBranchFilter == undefined) {
@@ -470,7 +482,7 @@ export class DashboardComponent implements OnInit {
     }
     // this.http.getDashboardIncomeData(data).subscribe((res: any) => {
     //   if (res.success) {
-      this.api_call_loader['income'] = false
+    this.api_call_loader['income'] = false
     //   }
     // })
   }
