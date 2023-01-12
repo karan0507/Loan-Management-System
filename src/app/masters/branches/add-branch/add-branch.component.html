@@ -91,7 +91,7 @@
     <nz-form-item class="col-lg-6">
       <nz-form-label [nzSpan]="9" class="text-left">Email</nz-form-label>
       <nz-form-control [nzSpan]="14"  [nzErrorTip]="'Please check your email'">
-        <input nz-input formControlName="addressLine2" placeholder="Enter branch email" (change)="isDirty = true" />
+        <input nz-input formControlName="email" placeholder="Enter branch email" (change)="isDirty = true" />
         <ng-template #addressLine2ErrorTpl let-control>
           <!-- <ng-container *ngIf="control.hasError('required')">Please input Address Line 2!</ng-container> -->
           <ng-container *ngIf="control.hasError('required')">Please enter your email</ng-container>

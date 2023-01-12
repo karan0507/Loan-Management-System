@@ -161,6 +161,7 @@
                                 [nzScroll]="{ x: '500px', y: '30vh' }">
                                 <thead>
                                     <tr>
+                                        <th>Transaction name</th>
                                         <th>Date & Time</th>
                                         <th>Customer Name</th>
                                         <th>Payment Type</th>
@@ -171,6 +172,7 @@
                                 <tbody>
                                     <tr *ngFor="let data of recenTransactionData; index as i">
                                         <!-- | date: "mediumDate" -->
+                                        <td>{{data.txn_name ? data?.txn_name : '-'}}</td>
                                         <td>{{ data.created_at ? (data?.created_at | date:'medium') : '-'}}</td>
                                         <td>{{ data.customer_name ? data?.customer_name : '-' }}</td>
                                         <td>{{ data.payment_type ? data.payment_type : '-' }}</td>

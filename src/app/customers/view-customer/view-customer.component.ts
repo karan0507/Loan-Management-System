@@ -496,6 +496,7 @@ export class ViewCustomerComponent implements OnInit {
   backFile: any;
   kycTitle: any;
   currentDocumentType = 1;
+  jsonData:any
   kycStatus: boolean = false;
   remarks;
   openKycPhotos(item?) {
@@ -510,6 +511,7 @@ export class ViewCustomerComponent implements OnInit {
       if (item?.document_file_front && item?.document_file_back) {
         this.frontFile = this.sanitize.bypassSecurityTrustResourceUrl(item.document_file_front);
         this.backFile = this.sanitize.bypassSecurityTrustResourceUrl(item.document_file_back);
+        this.jsonData = item?.api_response
       }
       this.remarks = item.remarks;
 
@@ -517,6 +519,8 @@ export class ViewCustomerComponent implements OnInit {
       this.blankValue = "no Data"
       this.isVisible = true;
     }
+    console.log(this.jsonData, this.kycdocumentsData);
+    
   }
 
   debounce: any

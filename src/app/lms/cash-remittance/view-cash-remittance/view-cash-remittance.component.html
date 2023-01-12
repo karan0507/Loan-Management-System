@@ -156,7 +156,7 @@
                                 <th>Due Date</th>
                                 <th>Amount Paid</th>
                                 <!-- <th>Branch Name</th> -->
-                                <th nzRight>Repayment Type</th>
+                                <th nzRight>Remarks</th>
 
 
                             </tr>
@@ -174,7 +174,7 @@
                                 <td>₹{{data?.loan_detail?.loan_amount ? data?.loan_detail?.loan_amount : '0'}}</td>
                                 <td>₹{{data?.loan_detail?.outstanding_amount ? data?.loan_detail?.outstanding_amount :
                                     '0'}}</td>
-                                <td>{{data?.receipt_date ? data?.receipt_date : '-'}}</td>
+                                <td>{{data?.loan_detail?.due_date ? data?.loan_detail?.due_date : '-'}}</td>
                                 <td>₹{{data?.amount ? data?.amount : '0'}}</td>
                                 <!-- <td>-</td> -->
                                 <td nzRight>{{data?.remarks ? data?.remarks : '-'}}</td>
