@@ -119,7 +119,6 @@ export class AddEditAuthUserComponent implements OnInit {
       form.append('password', this.authUserForm.get('password').value)
       form.append('confirm_password', this.authUserForm.get('confirm_password').value)
     }
-
     this.http.addEditAuthUserData(form).subscribe((res: any) => {
       if (res.success) {
         this.message.success(res.message)
