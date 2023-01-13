@@ -1165,7 +1165,8 @@
 </nz-card>
 
 <section>
-    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzWidth]="isAgreementView ? 800 : 550"
+    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzWidth]="isAgreementView ? 1000 : 550"
+        [nzStyle]="isAgreementView ? { top: '20px'} : ''" [nzBodyStyle]="isAgreementView ? {height:'85vh'} : ''"
         [nzTitle]="isAgreementView || isAgreementUpload || isUpdateStatus ? title : null" [nzClosable]="true "
         (nzOnCancel)="handleCancel()"
         [nzFooter]="isAgreementView || isUpdateStatus || isAgreementUpload ? footer :null">
@@ -1185,14 +1186,17 @@
             </div>
         </section> -->
         <section *ngIf="isAgreementView">
-            <ng-container *ngIf="_curragreementData.agreement">
-                <div style="height:600px">
-                    <embed class="w-100 h-100" [src]="_curragreementData.agreement" type="">
+           
+                <div style="height: 80vh;" *ngIf="_curragreementData else noAgreement">
+                    <!-- {{_curragreementData}} -->
+                    <iframe class="w-100 h-100" [src]="_curragreementData" type=""></iframe>
                 </div>
-            </ng-container>
-            <label *ngIf="!_curragreementData"
-                class="d-flex justify-content-center text-danger mr-3 align-items-center"><i nz-icon class="mr-3"
-                    nzType="stop" nzTheme="outline"></i>{{noDataMessage ? noDataMessage : '-' }}</label>
+            <ng-template #noAgreement>
+                <label class="d-flex justify-content-center text-danger mr-3 align-items-center"><i nz-icon class="mr-3"
+                        nzType="stop" nzTheme="outline"></i>{{noDataMessage ? noDataMessage : '-' }}</label>
+            </ng-template>
+
+
         </section>
         <section *ngIf="isAgreementUpload">
 
@@ -1246,7 +1250,7 @@
     <ng-template #footer>
         <button nz-button [disabled]="!_curragreementData ? true : false" *ngIf="isAgreementView" nzType="primary"
             class=" text-white border-0"
-            (click)="global.exportMasterSectionModuleImg(_curragreementData?.agreement, 'Dist_Agreement', 'jpg')">
+            (click)="global.exportMasterSectionModuleImg(_curragreementData, 'Dist_Agreement', 'pdf')">
             <i nz-icon nzType="download" nzTheme="outline" class="mr-2"></i> Download</button>
         <button *ngIf="isUpdateStatus" nz-button nzType="primary" [disabled]="!(remarks && currStatus) ? true : false"
             class=" text-white border-0" [nzLoading]="cardLoader['btnLoader']"

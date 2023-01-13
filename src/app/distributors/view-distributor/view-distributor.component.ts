@@ -301,7 +301,7 @@ export class ViewDistributorComponent implements OnInit {
             if (res?.success) {
                 if (res?.data) {
                     // this._curragreementData = res?.data?.agreement
-                    this._curragreementData['agreement'] = res?.data?.agreement
+                    this._curragreementData = this.sanitize.bypassSecurityTrustResourceUrl(res?.data?.agreement) 
                 }
             } else {
                 this.noDataMessage = res?.message
