@@ -271,7 +271,13 @@ export class ViewDistributorComponent implements OnInit {
         data.append('distributor_firm_id', this._currDistributorId);
         data.append('agreement', this._currentFileName)
         this.http.uploadDistributorAgreement(data).subscribe((res: any) => {
-            if (res?.succeess) {
+            if (res?.success) {
+                this.message.success(res?.message)
+                this.isModalOpen = false;
+                this.isAgreementUpload = false;
+                this._currentFileName = null;
+            }else{
+                this.message.error(res?.message)
                 this.isModalOpen = false;
                 this.isAgreementUpload = false;
                 this._currentFileName = null;
@@ -295,7 +301,7 @@ export class ViewDistributorComponent implements OnInit {
             if (res?.success) {
                 if (res?.data) {
                     // this._curragreementData = res?.data?.agreement
-                    this._curragreementData['agreement'] = this.sanitize.bypassSecurityTrustResourceUrl(res?.data?.agreement)
+                    this._curragreementData['agreement'] = res?.data?.agreement
                 }
             } else {
                 this.noDataMessage = res?.message
