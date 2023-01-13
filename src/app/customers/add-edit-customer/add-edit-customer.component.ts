@@ -305,7 +305,8 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
       this.http.addEditCustomerDetails(formData).subscribe((res: any) => {
         if (res?.success) {
           this.saveBtnLoader = false
-          this.message.success(res?.message)
+          this.message.success(res?.message);
+          this.getCustomerDetails()
         } else {
           this.message.error(res?.message)
           this.saveBtnLoader = false
@@ -336,8 +337,9 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
       this.saveBtnLoader = true
       this.http.addEditCustomerDetails(formData).subscribe((res: any) => {
         if (res?.success) {
-          this.saveBtnLoader = false;
           this.message.success(res?.message);
+          this.saveBtnLoader = false;
+          // this.getCustomerDetails()
         } else {
           this.message.error(res?.message);
           this.saveBtnLoader = false

@@ -463,7 +463,7 @@
             </div>
 
         </form>
-
+        <nz-divider></nz-divider>
 
         <section *ngIf="isEdit">
             <h5 class="font-weight-bold">KYC Documents</h5>
@@ -531,6 +531,6 @@
     </app-common-actions>
     <app-common-actions *ngIf="modalAction == 'upload'" [isModalOpen]="isModalVisible" [action]="modalAction"
         [_currDocumentData]="_currDocumentData"
-        (close)="modalAction = null;_currDocumentData = null; isModalVisible = false; ">
+        (close)="modalAction = null;_currDocumentData = null; isModalVisible = false; getDistributorsDetaisl();">
     </app-common-actions>
 </section>
