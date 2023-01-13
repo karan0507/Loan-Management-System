@@ -268,8 +268,8 @@ export class ViewDistributorComponent implements OnInit {
 
     uploadAgreement() {
         let data = new FormData()
-        data.append('distributor_firm', this._currDistributorId);
-        data.append('document_file', this._currentFileName)
+        data.append('distributor_firm_id', this._currDistributorId);
+        data.append('agreement', this._currentFileName)
         this.http.uploadDistributorAgreement(data).subscribe((res: any) => {
             if (res?.succeess) {
                 this.isModalOpen = false;
