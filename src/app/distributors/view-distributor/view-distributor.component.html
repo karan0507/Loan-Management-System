@@ -1,13 +1,13 @@
 <nz-card [nzLoading]="cardLoader['dashboard']">
     <div class="d-flex justify-content-between flex-wrap align-items-center mb-3">
         <i routerLink="/distributors" nz-icon nzType="arrow-left" class="pointer mr-3 align-self-center"
-        nzTheme="outline"></i>
+            nzTheme="outline"></i>
 
         <div class="d-flex align-items-center">
             <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
-            (click)="multipleApiCall()" class="mr-2">
-            <i nz-icon nzType="undo"></i>
-        </button>
+                (click)="multipleApiCall()" class="mr-2">
+                <i nz-icon nzType="undo"></i>
+            </button>
             <button
                 *ngIf="!(parentMetricDetails?.stakeholder_status == 'Rejected' ||  parentMetricDetails?.stakeholder_status == 'Block')"
                 nz-button nzType="default"
@@ -16,10 +16,10 @@
     </div>
     <div class="d-flex justify-content-between flex-wrap align-items-center">
         <div class="d-flex align-items-center">
-           
-                <h5 class="mb-0 align-self-center">Name:</h5><label
+
+            <h5 class="mb-0 align-self-center">Name:</h5><label
                 class="ml-3 text-muted">{{currDistributorDetails?.firm_name?.firm_name ?
-                    currDistributorDetails?.firm_name?.firm_name : '--'}}</label>
+                currDistributorDetails?.firm_name?.firm_name : '--'}}</label>
         </div>
         <div class="d-flex align-items-center">
             <h5 class="mb-0 align-self-center">Mobile no:</h5><label
@@ -115,7 +115,8 @@
                                 <nz-progress nzStrokeLinecap="square"
                                     [nzPercent]="((((subCardDatas[1].value)/parentMetricDetails?.loan_amount)*100) | number:'1.1-2') ">
                                 </nz-progress>
-                                <h6>{{ subCardDatas[1].value ? ((((subCardDatas[1].value)/parentMetricDetails?.loan_amount)*100) | number:'1.1-2')
+                                <h6>{{ subCardDatas[1].value ?
+                                    ((((subCardDatas[1].value)/parentMetricDetails?.loan_amount)*100) | number:'1.1-2')
                                     : 0}} %
                                 </h6>
                                 <label class="font-size-14 text-center">Total Principal Amount Paid</label>
@@ -177,7 +178,9 @@
                                         <td>{{ data.customer_name ? data?.customer_name : '-' }}</td>
                                         <td>{{ data.payment_type ? data.payment_type : '-' }}</td>
                                         <td>{{data?.transaction_status ? data?.transaction_status : '-'}}</td>
-                                        <td><span [ngClass]="data?.payment_type == 'Repayment' ? 'text-success' : ''"> {{data?.payment_type == 'Repayment' ? '+ ' : '' }}₹ {{data?.amount ? data?.amount : '-'}}</span> </td>
+                                        <td><span [ngClass]="data?.payment_type == 'Repayment' ? 'text-success' : ''">
+                                                {{data?.payment_type == 'Repayment' ? '+ ' : '' }}₹ {{data?.amount ?
+                                                data?.amount : '-'}}</span> </td>
                                     </tr>
                                 </tbody>
                             </nz-table>
@@ -229,8 +232,8 @@
                     <div class="totalCount">
                         <nz-table #basicTable [nzData]="authorizedUserData" [nzTotal]="auth_total_count"
                             [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="authPage"
-                            [nzPageSize]="authLimit" [nzShowTotal]="authTotal"
-                            [nzLoading]="cardLoader['authList']" [nzScroll]="{ x: '1500px', y: '50vh' }"
+                            [nzPageSize]="authLimit" [nzShowTotal]="authTotal" [nzLoading]="cardLoader['authList']"
+                            [nzScroll]="{ x: '1500px', y: '50vh' }"
                             (nzQueryParams)="authorizedUserData[0] && !cardLoader['authList'] ? getDistributorAuthorizedUsersList($event) : null">
                             <!-- <nz-table #basicTable [nzData]="authorizedUserData" [nzFrontPagination]="false"> -->
                             <thead>
@@ -347,8 +350,8 @@
                             </button>
                         </div>
                         <div class="col-md-8 mb-2  d-flex justify-content-md-end flex-wrap">
-                            <nz-range-picker  [nzRanges]="customRanges" style="min-width: 10rem;" class="mr-2 mb-2" [(ngModel)]="custDateValue"
-                            (ngModelChange)="getDistributorCustomerList()">
+                            <nz-range-picker [nzRanges]="customRanges" style="min-width: 10rem;" class="mr-2 mb-2"
+                                [(ngModel)]="custDateValue" (ngModelChange)="getDistributorCustomerList()">
                             </nz-range-picker>
                             <nz-select name="value" class="mb-2" [(ngModel)]="custFilterValue" style="min-width: 10rem;"
                                 (nzFocus)="statusList = global.getStatus('for_customer')"
@@ -447,16 +450,15 @@
                                 <button nz-button nzType="secondary" (click)="getDistributorLoansList()" nzSearch><i
                                         nz-icon nzType="search"></i></button>
                             </ng-template>
-                            <button nz-button nzType="primary"
-                                (click)="loanSearchValue = null;loanDateValue = null;loanFilterValue = null;loanPage =1;
-                                loanLimit='30'; getDistributorLoansList()"
-                                nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter" class="ml-2">
+                            <button nz-button nzType="primary" (click)="loanSearchValue = null;loanDateValue = null;loanFilterValue = null;loanPage =1;
+                                loanLimit='30'; getDistributorLoansList()" nzShape="circle" nz-tooltip
+                                nzTooltipTitle="Reset Filter" class="ml-2">
                                 <i nz-icon nzType="undo"></i>
                             </button>
                         </div>
                         <div class="col-md-8 mb-2  d-flex justify-content-md-end flex-wrap">
-                            <nz-range-picker  [nzRanges]="customRanges" style="min-width: 10rem;" class="mr-2 mb-2" [(ngModel)]="loanDateValue"
-                                (ngModelChange)="getDistributorLoansList()">
+                            <nz-range-picker [nzRanges]="customRanges" style="min-width: 10rem;" class="mr-2 mb-2"
+                                [(ngModel)]="loanDateValue" (ngModelChange)="getDistributorLoansList()">
                             </nz-range-picker>
                             <nz-select name="value" class="mb-2" [(ngModel)]="loanFilterValue" style="min-width: 10rem;"
                                 (nzFocus)="global.getStatus('for_lms')" (ngModelChange)="getDistributorLoansList()"
@@ -596,15 +598,14 @@
                                 <button nz-button nzType="secondary" (click)="getDistributorCollateralsList()"
                                     nzSearch><i nz-icon nzType="search"></i></button>
                             </ng-template>
-                            <button nz-button
-                                (click)="collateralSearchValue = null;collateralDateValue =null; colPage = 1;
-                                colLimit='30';getDistributorCollateralsList()"
-                                nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter" class="ml-2">
+                            <button nz-button (click)="collateralSearchValue = null;collateralDateValue =null; colPage = 1;
+                                colLimit='30';getDistributorCollateralsList()" nzType="primary" nzShape="circle"
+                                nz-tooltip nzTooltipTitle="Reset Filter" class="ml-2">
                                 <i nz-icon nzType="undo"></i>
                             </button>
                         </div>
                         <div class="col-md-8 mb-2  d-flex justify-content-md-end flex-wrap">
-                            <nz-range-picker  [nzRanges]="customRanges" style="min-width: 10rem;" class="mr-2 mb-2"
+                            <nz-range-picker [nzRanges]="customRanges" style="min-width: 10rem;" class="mr-2 mb-2"
                                 [(ngModel)]="collateralDateValue" (ngModelChange)="getDistributorCollateralsList()">
                             </nz-range-picker>
                             <nz-select class="mb-2" style="min-width: 10rem;" nzPlaceHolder="Filter By Status"
@@ -629,7 +630,7 @@
                         </ng-template>
                         <nz-table #basicTable [nzData]="collateralDataList" [nzTotal]="col_total_count"
                             [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="colPage"
-                            [nzPageSize]="colLimit" [nzShowTotal]="colTotal" 
+                            [nzPageSize]="colLimit" [nzShowTotal]="colTotal"
                             (nzQueryParams)="collateralDataList[0] ? getDistributorCollateralsList($event) : null"
                             [nzLoading]="cardLoader['colList']" [nzScroll]="{ x: '1500px', y: '50vh' }">
                             <thead>
@@ -699,16 +700,15 @@
                                 <button nz-button nzType="secondary" (click)="getDistributorBarcodesList()" nzSearch><i
                                         nz-icon nzType="search"></i></button>
                             </ng-template>
-                            <button nz-button nzType="primary" nzShape="circle"
-                                (click)="barcodeSearchValue = null;barcodeDateValue = null;barcodeFilterValue = null;barPage=1;
-                                barLimit='30';getDistributorBarcodesList()"
-                                nz-tooltip nzTooltipTitle="Reset Filter" class="ml-2">
+                            <button nz-button nzType="primary" nzShape="circle" (click)="barcodeSearchValue = null;barcodeDateValue = null;barcodeFilterValue = null;barPage=1;
+                                barLimit='30';getDistributorBarcodesList()" nz-tooltip nzTooltipTitle="Reset Filter"
+                                class="ml-2">
                                 <i nz-icon nzType="undo"></i>
                             </button>
                         </div>
                         <div class="col-md-8 mb-2  d-flex justify-content-md-end flex-wrap">
-                            <nz-range-picker  [nzRanges]="customRanges" style="min-width: 10rem;" class="mr-2 mb-2" [(ngModel)]="barcodeDateValue"
-                                (ngModelChange)="getDistributorBarcodesList()">
+                            <nz-range-picker [nzRanges]="customRanges" style="min-width: 10rem;" class="mr-2 mb-2"
+                                [(ngModel)]="barcodeDateValue" (ngModelChange)="getDistributorBarcodesList()">
                             </nz-range-picker>
                             <nz-select class="mb-2" style="min-width: 20rem;" nzAllowClear nzShowSearch
                                 nzPlaceHolder="Filter By Status" [(ngModel)]="barcodeFilterValue"
@@ -732,7 +732,7 @@
                         </ng-template>
                         <nz-table #basicTable [nzData]="barcodeList" [nzTotal]="bar_total_count"
                             [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="barPage"
-                            [nzPageSize]="barLimit" [nzShowTotal]="barTotal"  [nzLoading]="cardLoader['barcode']"
+                            [nzPageSize]="barLimit" [nzShowTotal]="barTotal" [nzLoading]="cardLoader['barcode']"
                             (nzQueryParams)="barcodeList[0] ? getDistributorBarcodesList($event) : ''"
                             [nzScroll]="{ x: '1500px', y: '50vh' }">
                             <thead>
@@ -786,7 +786,7 @@
 
                         <nz-table #basicTable [nzData]="lenderList" [nzTotal]="lender_total_count"
                             [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="lenderPage"
-                            [nzPageSize]="lenderLimit" [nzShowTotal]="barTotal" 
+                            [nzPageSize]="lenderLimit" [nzShowTotal]="barTotal"
                             (nzQueryParams)="lenderList[0] ? getDistributorLendersList($event) : null"
                             [nzLoading]="cardLoader['lenders']" [nzScroll]="{ x: '1500px', y: '50vh' }">
                             <thead>
@@ -1185,9 +1185,9 @@
             </div>
         </section> -->
         <section *ngIf="isAgreementView">
-            <ng-container *ngIf="_curragreementData">
+            <ng-container *ngIf="_curragreementData.agreement">
                 <div style="height:600px">
-                    <iframe class="w-100 h-100" [src]="_curragreementData?.agreement" type=""></iframe>
+                    <embed class="w-100 h-100" [src]="_curragreementData.agreement" type="">
                 </div>
             </ng-container>
             <label *ngIf="!_curragreementData"
@@ -1248,8 +1248,9 @@
             class=" text-white border-0"
             (click)="global.exportMasterSectionModuleImg(_curragreementData?.agreement, 'Dist_Agreement', 'jpg')">
             <i nz-icon nzType="download" nzTheme="outline" class="mr-2"></i> Download</button>
-        <button *ngIf="isUpdateStatus" nz-button nzType="primary" [disabled]="!(remarks && currStatus) ? true : false" class=" text-white border-0"
-            [nzLoading]="cardLoader['btnLoader']" (click)="updateDistributorStatus()">Update</button>
+        <button *ngIf="isUpdateStatus" nz-button nzType="primary" [disabled]="!(remarks && currStatus) ? true : false"
+            class=" text-white border-0" [nzLoading]="cardLoader['btnLoader']"
+            (click)="updateDistributorStatus()">Update</button>
 
         <button nz-button *ngIf="isAgreementUpload" [disabled]="!_currentFileName" nzType="primary"
             class=" text-white border-0" (click)="uploadAgreement()">Save</button>
@@ -1264,26 +1265,30 @@
 
 
 <section>
-    <nz-modal [(nzVisible)]="isVisibleImages" [nzTitle]="title1"  [nzStyle]="{ top: '20px'}" [nzBodyStyle]="{height:'85vh'}"
-        [nzWidth]="insideModal ? 1200 : 600" [nzFooter]="insideModal ? null : modalFooter2" (nzOnCancel)="cancelModal()">
+    <nz-modal [(nzVisible)]="isVisibleImages" [nzTitle]="title1" [nzStyle]="{ top: '20px'}"
+        [nzBodyStyle]="{height:'85vh'}" [nzWidth]="insideModal ? 1200 : 600"
+        [nzFooter]="insideModal ? null : modalFooter2" (nzOnCancel)="cancelModal()">
         <ng-container *nzModalContent>
 
             <div *ngIf="imageArray.length>0 && insideModal==true" class="h-100">
 
-                <section class="d-flex justify-content-center carousel carouselActions" >
-                   
-                    <nz-carousel #carousel class="h-100"  (nzAfterChange)="carouselChange($event)" [nzEnableSwipe]="'true'">
+                <section class="d-flex justify-content-center carousel carouselActions">
+
+                    <nz-carousel #carousel class="h-100" (nzAfterChange)="carouselChange($event)"
+                        [nzEnableSwipe]="'true'">
                         <div nz-carousel-content *ngFor="let img of imageArray">
-                          <!-- <div class="d-flex h-100 justify-content-between align-items-center"> -->
-                          
+                            <!-- <div class="d-flex h-100 justify-content-between align-items-center"> -->
+
                             <img [src]="img?.collateral_photo_image" alt="" class="mx-auto px-5 h-90">
-                           
-                          <!-- </div> -->
+
+                            <!-- </div> -->
                         </div>
                     </nz-carousel>
-                    <span nz-icon class="left font-weight-bold font-size-24" nzType="left" nzTheme="outline" (click)="carousel.pre()"></span>
-                    <span nz-icon nzType="right" class="right font-weight-bold font-size-24" nzTheme="outline" (click)="carousel.next()"></span>
-    
+                    <span nz-icon class="left font-weight-bold font-size-24" nzType="left" nzTheme="outline"
+                        (click)="carousel.pre()"></span>
+                    <span nz-icon nzType="right" class="right font-weight-bold font-size-24" nzTheme="outline"
+                        (click)="carousel.next()"></span>
+
                 </section>
                 <!-- <nz-divider></nz-divider>
                 <div class="row12">
@@ -1305,8 +1310,8 @@
                 <div class="row gx-5 h-100">
                     <div class="col-md-6 col-sm-6" *ngFor="let item of invoiceArray">
                         <div class="thumbnail img-responsive h-100">
-                            <embed (click)="openDocuments(item?.collateral_invoice_image)" [src]="sanitize.bypassSecurityTrustResourceUrl(item?.collateral_invoice_image)"
-                                style=" border: 10px solid #fff;
+                            <embed (click)="openDocuments(item?.collateral_invoice_image)"
+                                [src]="sanitize.bypassSecurityTrustResourceUrl(item?.collateral_invoice_image)" style=" border: 10px solid #fff;
                         box-shadow: 0 5px 15px rgba(0,0,0,.1); margin-bottom: 5px;">
                         </div>
                     </div>

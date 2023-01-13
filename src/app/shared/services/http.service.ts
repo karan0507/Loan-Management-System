@@ -302,8 +302,8 @@ export class HttpService {
   public getShowBranch(id): Observable<any> {
     return this.http.get(this.url + 'internal-admin/show-internal-admin-master-branch-details/' + id)
   }
-  public addNewBranch(formData): Observable<any> {
-    return this.http.post(this.url + 'internal-admin/post-internal-admin-master-branch/', formData)
+  public addNewBranch(formData,id?): Observable<any> {
+    return this.http.post(this.url + 'internal-admin/add_edit_admin_master_branch/' + id, formData)
   }
   public editBranch(formData, id): Observable<any> {
     return this.http.put(this.url + 'internal-admin/post-internal-admin-master-branch/' + id, formData)
