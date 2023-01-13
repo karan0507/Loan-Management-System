@@ -205,10 +205,10 @@
         (close)="modalAction = null;_currDocumentData = null; isModalVisible = false;"></app-common-actions>
     <app-common-actions *ngIf="modalAction == 'verify'" [isModalOpen]="isModalVisible" [action]="modalAction"
         [_currDocumentData]="_currDocumentData"
-        (close)="modalAction = null;_currDocumentData = null; isModalVisible = false;getAuthorizedUserDetails()">
+        (close)="modalAction = null;_currDocumentData = null; isModalVisible = false;submitFormDetails()">
     </app-common-actions>
     <app-common-actions *ngIf="modalAction == 'upload'" [isModalOpen]="isModalVisible" [action]="modalAction"
         [_currDocumentData]="_currDocumentData"
-        (close)="modalAction = null;_currDocumentData = null; isModalVisible = false; getAuthorizedUserDetails()">
+        (close)="modalAction = null;_currDocumentData = null; isModalVisible = false;submitFormDetails()">
     </app-common-actions>
 </section>
