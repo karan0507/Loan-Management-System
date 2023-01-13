@@ -267,6 +267,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
       if (res?.success) {
         this.message.success(res?.message)
         this.loadBtn = false;
+        this.getDistributorsDetaisl();
         // this.router.navigateByUrl('/distributors')
       } else {
         this.message.error(res?.message)
@@ -296,7 +297,8 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
   }
 
   getDistributorsDetaisl() {
-    this.cardLoader = true
+    this.cardLoader = true;
+    // this.distributorForm.reset()
     this.getFirmType();
     this.getStates();
     this.getBranches()

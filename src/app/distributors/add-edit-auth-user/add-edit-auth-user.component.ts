@@ -122,9 +122,11 @@ export class AddEditAuthUserComponent implements OnInit {
 
     this.http.addEditAuthUserData(form).subscribe((res: any) => {
       if (res.success) {
-        this.api_loader['button'] = false
         this.message.success(res.message)
+        this.api_loader['button'] = false
+        this.getAuthorizedUserDetails()
       } else {
+        this.message.error(res.message)
         this.api_loader['button'] = false
       }
     }, error => {
