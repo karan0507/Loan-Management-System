@@ -845,7 +845,7 @@
                 </nz-page-header>
                 <nz-card class="card-bg-light">
                     <div class="totalCount">
-                        <ng-template #barTotal>
+                        <ng-template #payoutTotal>
                             <div *ngIf="payout_total_count" class="font-weight-semibold">
                                 <b>{{payout_total_count ? payout_total_count : 0}} Results Found </b>
                             </div>
@@ -853,7 +853,7 @@
 
                         <nz-table #basicTable [nzData]="payoutList" [nzTotal]="payout_total_count"
                             [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="payoutPage"
-                            [nzPageSize]="payoutLimit" [nzShowTotal]="barTotal"
+                            [nzPageSize]="payoutLimit" [nzShowTotal]="payoutTotal"
                             (nzQueryParams)="payoutList[0] ? getDistributorPayout($event) : null"
                             [nzLoading]="cardLoader['payouts']" [nzScroll]="{ x: '1500px', y: '50vh' }">
                             <thead>
