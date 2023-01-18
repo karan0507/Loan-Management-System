@@ -13,6 +13,7 @@ export class CommonActionsComponent implements OnInit {
   @Input() isModalOpen: boolean = false;
   @Input() action: any;
   @Input() _currDocumentData: any;
+  @Input() isAuthUser: boolean;
   @Output() close = new EventEmitter<any>();
 
   verifyStatus = 1
@@ -31,6 +32,11 @@ export class CommonActionsComponent implements OnInit {
   constructor(public http: HttpService, public message: NzMessageService, public sanitize: DomSanitizer) { }
 
   ngOnInit(): void {
+    if (this.isAuthUser) {
+      console.log('Working', this._currDocumentData);
+    } else {
+      console.log('Chill', this._currDocumentData);
+    }
     if (this._currDocumentData?.isBankDoc) {
       this.isBankDoc = true;
     } else {
@@ -126,7 +132,11 @@ export class CommonActionsComponent implements OnInit {
         } else {
           formData.append('document_file', this._currentFileName)
         }
-        this.http.uploadDistributorKycDocuments(formData).subscribe((res: any) => {
+        if (this.isAuthUser) {
+          formData.append('distributor_user', this._currDocumentData?.distributor_user)
+        }
+        let url = this.isAuthUser ? this.http.uploadDistributorKycDocuments : this.http.uploadAuthUserKycDocs
+        url(formData).subscribe((res: any) => {
           if (res?.success) {
             this.message.success(res?.message)
             this.btnLoader = false;

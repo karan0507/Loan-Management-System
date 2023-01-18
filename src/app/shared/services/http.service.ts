@@ -135,11 +135,27 @@ export class HttpService {
     return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-agreement/' + id)
   }
 
+  public getDistributorPayoutList(data) {
+    return this.http.get(this.url + 'distributor/get-distributor-firm-payout/', { params: data })
+  }
+  public addDistributorPayoutData(data?) {
+    return this.http.post(this.url + 'distributor/add-distributor-firm-payout/', data)
+  }
+
+  public editDistributorPayoutData(id, data?) {
+    return this.http.put(this.url + 'distributor/edit-distributor-firm-payout/' + id + '/', data)
+  }
+
+
   public uploadDistributorAgreement(data?) {
     return this.http.post(this.url + 'internal-admin/upload-internal-admin-distributor-agreement/', data)
   }
 
   public uploadDistributorKycDocuments(data?) {
+    return this.http.post(this.url + 'internal-admin/upload-internal-admin-distributor-kyc-doc/', data)
+  }
+
+  public uploadJwellerAuthUserKycDocuments(data?) {
     return this.http.post(this.url + 'internal-admin/upload-internal-admin-distributor-kyc-doc/', data)
   }
 
@@ -150,6 +166,13 @@ export class HttpService {
   public addEditAuthUserData(data) {
     return this.http.post(this.url + 'internal-admin/add-edit-internal-admin-distributor-authorized-user/', data)
   }
+
+
+
+  public uploadAuthUserKycDocs(data) {
+    return this.http.post(this.url + 'internal-admin/upload-internal-admin-distributor-authorized-user-kyc-doc/', data)
+  }
+
 
   public approveRejectAuthUser(id, data) {
     return this.http.put(this.url + `internal-admin/internal-admin-distributor-authorized-user-activate-deactivate/${id}`, data)
@@ -302,7 +325,7 @@ export class HttpService {
   public getShowBranch(id): Observable<any> {
     return this.http.get(this.url + 'internal-admin/show-internal-admin-master-branch-details/' + id)
   }
-  public addNewBranch(formData,id?): Observable<any> {
+  public addNewBranch(formData, id?): Observable<any> {
     return this.http.post(this.url + 'internal-admin/add_edit_admin_master_branch/' + id, formData)
   }
   public editBranch(formData, id): Observable<any> {
@@ -571,11 +594,11 @@ export class HttpService {
     return this.http.post(this.url + "internal-admin/admin-remittance-approve/", data);
   }
 
-  
+
   public getDeliveryTrackingDetails(id) {
-    return this.http.get(this.url + `delivery/get-delivery-tracking-details/` + id +`/`);
+    return this.http.get(this.url + `delivery/get-delivery-tracking-details/` + id + `/`);
   }
-  
+
 
   public schedulePickupDrop(data) {
     return this.http.post(this.url + 'delivery/add-pickup-drop-delivery/', data);
@@ -602,8 +625,8 @@ export class HttpService {
     return this.http.get(this.url + 'delivery/get-pickup-drop-delivery-detail/' + data + '/');
   }
 
-  public updateDeliveryStatus(id,data) {
-    return this.http.put(this.url + 'delivery/change-delivery-status/'+id+'/', data)
+  public updateDeliveryStatus(id, data) {
+    return this.http.put(this.url + 'delivery/change-delivery-status/' + id + '/', data)
   }
 
   public getAuthorizationPolicy() {
@@ -628,7 +651,7 @@ export class HttpService {
   }
 
   public prinBarCodesForDistributor(data): Observable<any> {
-  return this.http.post(this.url + 'barcode/generate_barcode_pdf/', data);
+    return this.http.post(this.url + 'barcode/generate_barcode_pdf/', data);
   }
   public registerBarcode(formData): Observable<any> {
     return this.http.post(this.url + 'barcode/generate-barcode-firm/', formData)
@@ -649,15 +672,15 @@ export class HttpService {
   public generatePayout(formData): Observable<any> {
     return this.http.post(this.url + 'payout/generate-loan-payout/', formData)
   }
-  
- //Payout
- public getLMSPayoutList(data) {
-  return this.http.get(this.url + 'payout/get-loan-payout-lms-list/', { params: data });
-}
- //Payout
- public getPayoutList(data) {
-  return this.http.get(this.url + 'payout/get-loan-payout-list/', { params: data });
-}
+
+  //Payout
+  public getLMSPayoutList(data) {
+    return this.http.get(this.url + 'payout/get-loan-payout-lms-list/', { params: data });
+  }
+  //Payout
+  public getPayoutList(data) {
+    return this.http.get(this.url + 'payout/get-loan-payout-list/', { params: data });
+  }
 
   // Dashboard API List
   public getDashboardLoanData(data) {
@@ -690,7 +713,7 @@ export class HttpService {
   public getDashboardIncomeData(data) {
     return this.http.get(this.url + '', { params: data });
   }
- 
+
 
 }
 
