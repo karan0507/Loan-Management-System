@@ -25,7 +25,7 @@ export class ViewDeliveryComponent implements OnInit {
 
   ]
 
-  trakingList : any = []
+  trakingList : any = [{trackingDetails:[], coordinate_details:[]}]
   total_count: any = 1
   globalPageSize: any = '30'
   page: any = 1;
@@ -98,7 +98,7 @@ export class ViewDeliveryComponent implements OnInit {
   getTrackingDetails(){
     this.http.getDeliveryTrackingDetails(this.currDeliveryId).subscribe((res:any)=>{
       if(res?.success){
-        this.trakingList = res?.data
+        this.trakingList[0]['trackingDetails'] = res?.data
         console.log(this.trakingList);
       }
     })

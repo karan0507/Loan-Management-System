@@ -186,8 +186,8 @@ export class ViewDistributorComponent implements OnInit {
 
     payoutForm: FormGroup
     _currPayoutData: any
-    isPayoutSectionOpen :Boolean = false;
-    isPayoutAddEdit : boolean = false;
+    isPayoutSectionOpen: Boolean = false;
+    isPayoutAddEdit: boolean = false;
     viewDistTabs = [
         { id: 1, name: 'Dashboard' },
         { id: 2, name: 'Firm Details' },
@@ -314,7 +314,7 @@ export class ViewDistributorComponent implements OnInit {
         this.isModalOpen = false;
         this._currPayoutData = null;
         this.isPayoutAddEdit = false;
-        this.isPayoutSectionOpen  = false;
+        this.isPayoutSectionOpen = false;
         this.payoutForm.reset()
         this.isInActiveUser = false
         this.isAgreementUpload = false;
@@ -336,6 +336,31 @@ export class ViewDistributorComponent implements OnInit {
                 this.noDataMessage = res?.message
             }
         })
+    }
+
+    schemeList: any = []
+    debounce: any
+    isLoading: boolean = false
+    getSchemeList(keyword?) {
+        let data = {}
+        data['page'] = 1;
+        data['limit'] = 30;
+        if (keyword) {
+            data['keyword'] = keyword
+        }
+        this.isLoading = true
+        clearTimeout(this.debounce);
+        this.debounce = setTimeout(() => {
+            this.http.getSchemesList(data).subscribe((res: any) => {
+                if (res.success) {
+                    this.schemeList = res?.data?.results
+                    this.isLoading = false
+                } else {
+                    this.isLoading = false
+                }
+            })
+        }, 800);
+
     }
 
     onTabChange(tab) {
@@ -806,14 +831,40 @@ export class ViewDistributorComponent implements OnInit {
     }
 
     openPayoutModal(data) {
+        this.payoutForm.reset()
         if (data) {
+            this._currPayoutData = data
+            this.getSchemeList()
             this.isPayoutAddEdit = true
-            this.payoutForm.get('loan_scheme').patchValue(data?.loan_scheme)
+            this.payoutForm.get('loan_scheme').patchValue(data?.loan_scheme?.pk)
             this.payoutForm.get('payout_valuation_fees_rate').patchValue(data?.payout_valuation_fees_rate)
             this.payoutForm.get('payout_interest_rate').patchValue(data?.payout_interest_rate)
         }
-        this.isModalOpen  = true;
+        
+        this.isModalOpen = true;
         this.isPayoutSectionOpen = true
+    }
+    payoutBtnLoader: boolean = false
+    savePayoutData() {
+        this.payoutBtnLoader = true
+        let formData = new FormData();
+
+        formData.append('distributor_firm', this._currDistributorId)
+        formData.append('loan_scheme', this.payoutForm.get('loan_scheme').value)
+        formData.append('payout_valuation_fees_rate', this.payoutForm.get('payout_valuation_fees_rate').value)
+        formData.append('payout_interest_rate', this.payoutForm.get('payout_interest_rate').value)
+        let url = this.isPayoutAddEdit ? this.http.editDistributorPayoutData(this._currPayoutData.pk, formData) : this.http.addDistributorPayoutData(formData)
+        url.subscribe((res: any) => {
+            if (res.success) {
+                this.message.success(res.message);
+                this.payoutBtnLoader = false;
+                this.handleCancel();
+                this.getDistributorPayout()
+            } else {
+                this.message.error(res?.message);
+                this.payoutBtnLoader = false
+            }
+        })
     }
 
 }
