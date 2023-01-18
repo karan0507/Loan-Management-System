@@ -82,12 +82,12 @@
                         </nz-option>
                     </nz-select>
                 </div>
-                <nz-steps [nzCurrent]="deliveryStatus.length - 1" nzDirection="vertical" nzSize="small" class="my-3">
-                    <nz-step *ngFor="let item of deliveryStatus" [nzTitle]="statusDefined">
+                <nz-steps [nzCurrent]="trakingList[0]['trackingDetails'].length - 1" nzDirection="vertical" nzSize="small" class="my-3">
+                    <nz-step *ngFor="let item of trakingList[0]['trackingDetails']" [nzTitle]="statusDefined">
                         <ng-template #statusDefined>
                             <div class="d-flex justify-content-between">
-                                <label class="font-size-16 mr-3">{{item?.status}}</label>
-                                <label class="text-muted font-size-14 mx-auto">{{item?.time}}</label>
+                                <label class="font-size-16 mr-3">{{item ? item?.msg : '-'}}</label>
+                                <label class="text-muted font-size-14 mx-auto">{{(item?.created_at | date:'medium')}}</label>
                             </div>
                         </ng-template>
                     </nz-step>
