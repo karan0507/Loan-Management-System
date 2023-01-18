@@ -74,9 +74,10 @@
                 AdminDetails?.customer_details?.customer_other_detail?.dob :'-'}}</label>
         </div>
         <div class="col-md-12 mt-3 d-flex align-items-center">
-            <h5 class="mb-0 align-self-center">Reasons:</h5><label
-                class="ml-3 text-muted">{{AdminDetails?.customer_details?.unapproved_reason ?
-                AdminDetails?.customer_details?.unapproved_reason :'-'}}</label>
+            <h5 class="mb-0 align-self-center">Reasons:</h5>
+            <ul><li class="d-flex flex-wrap" *ngFor="let item of AdminDetails?.customer_details?.unapproved_reason">
+                <label class="ml-3 text-muted">{{item?.unapproved_reason ? item?.unapproved_reason :'-'}} <span class="ml-2 text-dark font-size-12">({{item?.created_at ? (item?.created_at | date:'medium') : '-'}})</span></label>
+            </li></ul>
         </div>
     </div>
     <!-- <div class="row">

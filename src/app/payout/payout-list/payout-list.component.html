@@ -231,8 +231,12 @@
                     <nz-select class="w-100" nzPlaceHolder="Select Loan" formControlName="loan_detail" nzShowSearch
                         nzAllowClear (nzFocus)=" global.getDataForKeyEvent('loan', null)"
                         (nzOnSearch)="global.getDataForKeyEvent('loan',$event)" (click)="isDirty = true">
+                        <nz-option *ngIf="global.globalLoader" nzDisabled nzCustomContent>
+                            <span nz-icon nzType="loading" class="loading-icon"></span>
+                            Loading Data...
+                        </nz-option>
                         <nz-option *ngFor="let item of global.searchList" [nzValue]="item?.loan_detail_id"
-                            [nzLabel]="item?.loan_unique_id">
+                            [nzLabel]="item?.loan_unique_id + ' ' + item?.firm_name">
                         </nz-option>
                     </nz-select>
 

@@ -79,10 +79,16 @@
                 <h5 class="mr-2 mb-0">Purpose: </h5>
                 <label>{{loanDetails?.loan_purpose? loanDetails?.loan_purpose:'Not Found'}}</label>
             </div>
-            <div class="col mb-2 d-flex flex-wrap align-items-center">
+            <div class="col-md-12 mt-3 d-flex align-items-center">
+                <h5 class="mb-0 align-self-center">Reasons:</h5>
+                <ul><li class="d-flex flex-wrap" *ngFor="let item of loanDetails?.unapproved_reason">
+                    <label class="ml-3 text-muted">{{item?.unapproved_reason ? item?.unapproved_reason :'-'}} <span class="ml-2 text-dark font-size-12">({{item?.created_at ? (item?.created_at | date:'medium') : '-'}})</span></label>
+                </li></ul>
+            </div>
+            <!-- <div class="col mb-2 d-flex flex-wrap align-items-center">
                 <h5 class="mr-2 mb-0">Status Reason: </h5>
                 <label>{{loanDetails?.unapproved_reason? loanDetails?.unapproved_reason:'Not Found'}}</label>
-            </div>
+            </div> -->
         </div>
     </nz-card>
     <nz-tabset [nzTabBarExtraContent]="extraTemplate" [nzTabPosition]="'top'" [(nzSelectedIndex)]="selectedIndex"
