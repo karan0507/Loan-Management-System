@@ -135,8 +135,8 @@ export class CommonActionsComponent implements OnInit {
         if (this.isAuthUser) {
           formData.append('distributor_user', this._currDocumentData?.distributor_user)
         }
-        let url = this.isAuthUser ? this.http.uploadDistributorKycDocuments : this.http.uploadAuthUserKycDocs
-        url(formData).subscribe((res: any) => {
+        let url = this.isAuthUser ? this.http.uploadDistributorKycDocuments(formData) : this.http.uploadAuthUserKycDocs(formData)
+        url.subscribe((res: any) => {
           if (res?.success) {
             this.message.success(res?.message)
             this.btnLoader = false;

@@ -98,7 +98,8 @@ export class ViewDeliveryComponent implements OnInit {
   getTrackingDetails(){
     this.http.getDeliveryTrackingDetails(this.currDeliveryId).subscribe((res:any)=>{
       if(res?.success){
-        this.trakingList[0]['trackingDetails'] = res?.data
+        this.trakingList[0]['trackingDetails'] = res?.tracking_data
+        this.trakingList[0]['coordinate_details'] = res?.coordenate_data
         console.log(this.trakingList);
       }
     })
