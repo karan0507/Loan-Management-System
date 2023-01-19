@@ -8,9 +8,7 @@
                 (click)="multipleApiCall()" class="mr-2">
                 <i nz-icon nzType="undo"></i>
             </button>
-            <button
-                *ngIf="!(parentMetricDetails?.stakeholder_status == 'Rejected' ||  parentMetricDetails?.stakeholder_status == 'Block')"
-                nz-button nzType="default"
+            <button nz-button nzType="default"
                 (click)="isModalOpen= true; isUpdateStatus = true; statusChangeType = 'firm'">Update Status</button>
         </div>
     </div>
