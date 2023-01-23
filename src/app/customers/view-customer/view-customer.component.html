@@ -820,13 +820,31 @@
                                             nzTheme="fill"></i></ng-template>
 
                                 </td>
-                                <!-- <td><i nz-icon nzType="check-circle" class="text-success" nzTheme="fill"></i></td>
-                                <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td>
-                                <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td>
-                                <td><i nz-icon nzType="close-circle" class="text-danger" nzTheme="fill"></i></td> -->
                             </tr>
                         </tbody>
                     </nz-table>
+                </nz-card>
+
+
+                   <!-- AWS Rekognition -->
+                   <nz-page-header class="w-100 header_bg_dark" [nzTitle]="rekognition">
+                    <ng-template #rekognition>
+                        <div class="d-flex px-3">
+                            <span class="mr-3 text-white align-self-center"  nz-icon nzType="file-done" nzTheme="outline"></span>
+                            <h6 class="mb-0 align-self-center font-weight-semmibold text-white">
+                                AWS Rekognition
+                            </h6>
+                        </div>
+                    </ng-template>
+                </nz-page-header>
+                <nz-card class="card-bg-light">
+
+                    <div class="row">
+                        <div class="col-md-6 d-flex flex-column">
+                            <label class="text-muted">Customer Profile</label>
+                            <h6>{{AdminDetails?.customer_details?.customer_profile_rekognition ? AdminDetails?.customer_details?.customer_profile_rekognition :'-' }}</h6>
+                        </div>
+                    </div>
                 </nz-card>
             </section>
 
