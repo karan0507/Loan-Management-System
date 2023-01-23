@@ -679,7 +679,7 @@ export class HttpService {
   }
   //Payout
   public getPayoutList(data) {
-    return this.http.get(this.url + 'payout/get-loan-payout-list/', { params: data });
+    return this.http.get(this.url + 'payout/get-generated-payout-list/', { params: data });
   }
 
   // Dashboard API List

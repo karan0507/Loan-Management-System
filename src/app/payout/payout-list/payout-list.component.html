@@ -44,18 +44,19 @@
                     <thead>
                         <tr>
                             <th nzWidth="5rem">Sr no.</th>
+                            <th>Payout Id</th>
+                            <th>Transaction Id</th>
+                            <th>Razorpay Txn Id</th>
                             <th>Customer Code</th>
                             <th>Customer Name</th>
                             <th>Mobile Number</th>
                             <th>Jeweller Partner Code</th>
                             <th>Jeweller Partner Name</th>
                             <th>Loan ID</th>
-                            <th>Start Date</th>
-                            <th>End Date</th>
-                            <th>Valuation Fees</th>
-                            <th>Interest Rate</th>
+                            <th>Amount</th>
+                            <th>GST</th>
                             <th>Total Amount</th>
-                            <th>Created At</th>
+                            <th>Payout Date</th>
                             <th>Status</th>
                             <th nzWidth="5rem" nzRight>Action</th>
                         </tr>
@@ -65,26 +66,26 @@
                         <tr *ngFor="let item of payoutList; index as i">
                             <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                             <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-
+                            <td>{{item?.payment_id ? item?.payment_id : '-'}}</td>
+                            <td>{{item?.txn_unique_id ? item?.txn_unique_id : '-'}}</td>
+                            <td>{{item?.razorpay_txn_id ? item?.razorpay_txn_id : '-'}}</td>
                             <td>{{item?.loan_detail?.loan_request?.customer?.customer_code ?
                                 item?.loan_detail?.loan_request?.customer?.customer_code : '-'}}</td>
                             <td>{{item?.loan_detail?.loan_request?.customer?.first_name ?
                                 item?.loan_detail?.loan_request?.customer?.first_name : '-'}}</td>
                             <td>{{item?.loan_detail?.loan_request?.customer?.mobile_number ?
                                 item?.loan_detail?.loan_request?.customer?.mobile_number : '-'}}</td>
-                            <td>{{item?.loan_detail?.loan_request?.distributor_firm?.firm_code ?
-                                item?.loan_detail?.loan_request?.distributor_firm?.firm_code : '-'}}</td>
-                            <td>{{item?.loan_detail?.loan_request?.distributor_firm?.firm_name ?
-                                item?.loan_detail?.loan_request?.distributor_firm?.firm_name : '-'}}</td>
-                            <td>{{item?.loan_detail?.loan_request?.loan_unique_id ?
-                                item?.loan_detail?.loan_request?.loan_unique_id : '-'}}</td>
-                            <td>{{item?.start_date ? item?.start_date : '-'}}</td>
-                            <td>{{item?.end_date ? item?.end_date : '-'}}</td>
-                            <td>{{item?.payout_valuation_fees_amount ? item?.payout_valuation_fees_amount : '0'}}</td>
-                            <td>{{item?.payout_interest_rate_amount ? item?.payout_interest_rate_amount : '0'}}</td>
-                            <td>{{item?.payout_total_amount ? item?.payout_total_amount : '0'}}</td>
-                            <td>{{item?.created_at ? (item?.created_at | date: 'medium' ): '-'}}</td>
-                            <td>{{item?.is_paid? 'Paid':'Unpaid'}}</td>
+                            <td>{{item?.loan_disbursement?.distributor_firm?.firm_code ?
+                                item?.loan_disbursement?.distributor_firm?.firm_code : '-'}}</td>
+                            <td>{{item?.loan_disbursement?.distributor_firm?.firm_name ?
+                                item?.loan_disbursement?.distributor_firm?.firm_name : '-'}}</td>
+                            <td>{{item?.loan_disbursement?.loan_unique_id ?
+                                item?.loan_disbursement?.loan_unique_id : '-'}}</td>
+                            <td>₹{{item?.amount ? item?.amount : '0'}}</td>
+                            <td>₹{{item?.gst_amount ? item?.gst_amount : '0'}}</td>
+                            <td>₹{{item?.total_amount ? item?.total_amount : '0'}}</td>
+                            <td>{{item?.payout_date ? (item?.payout_date): '-'}}</td>
+                            <td>{{item?.payout_statis ? item?.payout_statis : '-'}}</td>
                             <td nzWidth="5rem" nzRight>
                                 <div>
                                     <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"

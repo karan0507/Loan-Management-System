@@ -59,7 +59,6 @@ export class PayoutListComponent implements OnInit {
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
-    this.getPayoutList()
     this.acRoute.queryParams.subscribe((res: any) => {
       if (res['tabSection']) {
         this.selectedIndex = Number(res['tabSection']);
