@@ -679,6 +679,11 @@ export class HttpService {
   }
   //Payout
   public getPayoutList(data) {
+    return this.http.get(this.url + 'payout/get-calculated-payout-list/', { params: data });
+  }
+
+  //Payout
+  public getTransactionDetailPayout(data) {
     return this.http.get(this.url + 'payout/get-generated-payout-list/', { params: data });
   }
 

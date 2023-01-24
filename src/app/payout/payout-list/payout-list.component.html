@@ -1,5 +1,5 @@
 <section>
-    <div class="d-flex justify-content-between mb-3">
+    <!-- <div class="d-flex justify-content-between mb-3">
         <nz-radio-group class="mb-2" [(ngModel)]="selectedIndex" (ngModelChange)="onTabChange($event)">
             <label nz-radio-button [nzValue]="1"><span>Payout List</span></label>
             <label nz-radio-button [nzValue]="2"><span>LMS Payout List</span></label>
@@ -7,9 +7,10 @@
 
         <button nz-button *ngxPermissionsOnly="'generate_payout'" nzType="primary" (click)="openModal(false)">+ Generate
             Payout</button>
-    </div>
+    </div> -->
     <nz-card>
-        <div class="row mb-3" *ngIf="selectedIndex == 1">
+        <!-- *ngIf="selectedIndex == 1" -->
+        <div class="row mb-3">
             <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                     <input type="text" [(ngModel)]="searchValue" nz-input placeholder="Search by name"
@@ -35,83 +36,168 @@
         </div>
 
         <div class="totalCount">
-            <section *ngIf="selectedIndex == 1">
+            <!-- *ngIf="selectedIndex == 1" -->
+            <ng-template #botTotalCount>
+                <div *ngIf="total_count" class="font-weight-semibold">
+                    <b>{{total_count ? total_count : 0}} Results Found </b>
+                </div>
+            </ng-template>
+            <section>
                 <nz-table #basicTable [nzData]="payoutList" [nzTotal]="total_count" [nzFrontPagination]="false"
                     [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzShowSizeChanger]="true"
                     [nzPageSize]="globalPageSize" [nzLoading]="api_call_loader['listLoader']"
                     [nzShowTotal]="botTotalCount" (nzQueryParams)="payoutList[0] ? getPayoutList($event) : ''"
-                    [nzScroll]="{ x: '1500px', y: '50vh' }">
+                    [nzScroll]="{ x: '1600px', y: '50vh' }">
                     <thead>
                         <tr>
+                            <th nzWidth="3rem"></th>
                             <th nzWidth="5rem">Sr no.</th>
-                            <th>Payout Id</th>
-                            <th>Transaction Id</th>
-                            <th>Razorpay Txn Id</th>
-                            <th>Customer Code</th>
-                            <th>Customer Name</th>
-                            <th>Mobile Number</th>
-                            <th>Jeweller Partner Code</th>
-                            <th>Jeweller Partner Name</th>
-                            <th>Loan ID</th>
-                            <th>Amount</th>
-                            <th>GST</th>
-                            <th>Total Amount</th>
-                            <th>Payout Date</th>
-                            <th>Status</th>
+                            <th nzWidth="10rem">Jeweller Partner</th>
+                            <th nzWidth="10rem">Loan ID</th>
+                            <th nzWidth="10rem">Customer</th>
+                            <th nzWidth="10rem">Scheme</th>
+                            <th nzWidth="10rem">Loan Amount</th>
+                            <th nzWidth="10rem">Total Outstanding</th>
+                            <th nzWidth="10rem">Total Interest</th>
+                            <th nzWidth="10rem">Total Repayment</th>
+                            <th nzWidth="10rem">Disbursement Date</th>
+                            <th nzWidth="10rem">Due Date</th>
+                            <th nzWidth="10rem">Total Payout Amount </th>
+                            <th nzWidth="10rem">Paid Payout Amount </th>
+                            <th nzWidth="10rem">Valuation Payout Amount</th>
+                            <th nzWidth="10rem">Interest Payout Amount</th>
+                            <th nzWidth="10rem">Kvix Valuation Payout Amount</th>
+                            <th nzWidth="10rem">Kvix Interest Payout Amount</th>
                             <th nzWidth="5rem" nzRight>Action</th>
                         </tr>
                     </thead>
                     <tbody>
-
-                        <tr *ngFor="let item of payoutList; index as i">
-                            <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
-                            <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                            <td>{{item?.payment_id ? item?.payment_id : '-'}}</td>
-                            <td>{{item?.txn_unique_id ? item?.txn_unique_id : '-'}}</td>
-                            <td>{{item?.razorpay_txn_id ? item?.razorpay_txn_id : '-'}}</td>
-                            <td>{{item?.loan_detail?.loan_request?.customer?.customer_code ?
-                                item?.loan_detail?.loan_request?.customer?.customer_code : '-'}}</td>
-                            <td>{{item?.loan_detail?.loan_request?.customer?.first_name ?
-                                item?.loan_detail?.loan_request?.customer?.first_name : '-'}}</td>
-                            <td>{{item?.loan_detail?.loan_request?.customer?.mobile_number ?
-                                item?.loan_detail?.loan_request?.customer?.mobile_number : '-'}}</td>
-                            <td>{{item?.loan_disbursement?.distributor_firm?.firm_code ?
-                                item?.loan_disbursement?.distributor_firm?.firm_code : '-'}}</td>
-                            <td>{{item?.loan_disbursement?.distributor_firm?.firm_name ?
-                                item?.loan_disbursement?.distributor_firm?.firm_name : '-'}}</td>
-                            <td>{{item?.loan_disbursement?.loan_unique_id ?
-                                item?.loan_disbursement?.loan_unique_id : '-'}}</td>
-                            <td>₹{{item?.amount ? item?.amount : '0'}}</td>
-                            <td>₹{{item?.gst_amount ? item?.gst_amount : '0'}}</td>
-                            <td>₹{{item?.total_amount ? item?.total_amount : '0'}}</td>
-                            <td>{{item?.payout_date ? (item?.payout_date): '-'}}</td>
-                            <td>{{item?.payout_statis ? item?.payout_statis : '-'}}</td>
-                            <td nzWidth="5rem" nzRight>
-                                <div>
-                                    <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
-                                        [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
-                                        [nzDropdownMenu]="latestUploadDropDown">
-                                        <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                                    </a>
-                                    <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                        <ul nz-menu>
-                                            <li nz-menu-item (click)="openModal(true, item?.id)"
-                                                *ngxPermissionsOnly="'payout_status_change'">
-                                                <span class="m-l-5">Status change</span>
-                                            </li>
-                                        </ul>
-                                    </nz-dropdown-menu>
-                                </div>
-                            </td>
-
-                        </tr>
+                        <ng-container *ngFor="let item of payoutList; index as i">
+                            <tr>
+                                <td nzWidth="3rem" [nzExpand]="expandSet.has(i)" (nzExpandChange)="onExpandChange(i, $event,item)"></td>
+                                <td nzWidth="5rem" *ngIf="page === 1" >{{i+1}}</td>
+                                <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+    
+                                <td nzWidth="10rem">{{item?.loan_disbursement?.distributor_firm?.firm_name ?
+                                    item?.loan_disbursement?.distributor_firm?.firm_name : '-'}}
+                                <span *ngIf="item?.loan_disbursement?.distributor_firm?.firm_code"> <br>
+                                    {{item?.loan_disbursement?.distributor_firm?.firm_code ?
+                                        item?.loan_disbursement?.distributor_firm?.firm_code : '-'}}
+                                </span>
+                                </td>
+                                <td nzWidth="10rem">{{item?.loan_disbursement?.loan_unique_id ?
+                                    item?.loan_disbursement?.loan_unique_id : '-'}}</td>
+                                <td nzWidth="10rem">{{item?.loan_disbursement?.customer?.first_name ?
+                                    item?.loan_disbursement?.customer?.first_name : '-'}}
+                                <span *ngIf="item?.loan_disbursement?.customer?.customer_code"> <br>
+                                    {{item?.loan_disbursement?.customer?.customer_code ?
+                                        item?.loan_disbursement?.customer?.customer_code : '-'}}
+                                </span>
+                                </td>
+    
+                                <td nzWidth="10rem">{{item?.scheme_name ? item?.scheme_name : '-'}}</td>
+                                <td nzWidth="10rem">₹{{item?.loan_amount ? item?.loan_amount : '0'}}</td>
+                                <td nzWidth="10rem">₹{{item?.calculated_details?.outstanding_amount ? item?.calculated_details?.outstanding_amount : '0'}}</td>
+                                <td nzWidth="10rem">₹{{item?.calculated_details?.interest_cumulative_amount ? item?.calculated_details?.interest_cumulative_amount : '0'}}</td>
+                                <td nzWidth="10rem">₹{{item?.total_repayment_amount ? item?.total_repayment_amount : '0'}}</td>
+                                <td nzWidth="10rem">{{item?.loan_disbursement?.disbursed_at ? (item?.loan_disbursement?.disbursed_at | date:'medium') : '-'}}</td>
+                                <td nzWidth="10rem">{{item?.due_date ? (item?.due_date) : '-'}}</td>
+                                <td nzWidth="10rem">₹{{item?.calculated_details?.payout_cumulative_amount ? item?.calculated_details?.payout_cumulative_amount : '0'}}</td>
+                                <td nzWidth="10rem">₹{{item?.paid_payout_amount ? item?.paid_payout_amount : '0'}}</td>
+    
+                                <td nzWidth="10rem">{{item?.calculated_details?.payout_details?.payout_valuation_fees_amount ? item?.calculated_details?.payout_details?.payout_valuation_fees_amount : '0'}} %</td>
+                                <td nzWidth="10rem">{{item?.calculated_details?.payout_details?.payout_interest_rate_amount ? item?.calculated_details?.payout_details?.payout_interest_rate_amount : '0'}} %</td>
+                                <td nzWidth="10rem">{{item?.calculated_details?.payout_details?.kvix_valuation_fees_amount ? item?.calculated_details?.payout_details?.kvix_valuation_fees_amount : '0'}} %</td>
+                                <td nzWidth="10rem">{{item?.calculated_details?.payout_details?.kvix_interest_rate_amount ? item?.calculated_details?.payout_details?.kvix_interest_rate_amount : '0'}} %</td>
+    
+    
+                                
+                                <td nzWidth="5rem" nzRight>
+                                    <div>
+                                        <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
+                                            [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
+                                            [nzDropdownMenu]="latestUploadDropDown">
+                                            <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                                        </a>
+                                        <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                            <ul nz-menu>
+                                                <li nz-menu-item (click)="openModal(true, item?.id)"
+                                                    *ngxPermissionsOnly="'payout_status_change'">
+                                                    <span class="m-l-5">Status change</span>
+                                                </li>
+                                            </ul>
+                                        </nz-dropdown-menu>
+                                    </div>
+                                </td>
+    
+                            </tr>
+                            <tr [nzExpand]="expandSet.has(i)">
+                                <nz-table #basicTable [nzData]="item?.transactionListDetails" [nzFrontPagination]="false"
+                                [nzShowSizeChanger]="false" [nzPageIndex]="page" [nzShowSizeChanger]="true"
+                                [nzPageSize]="globalPageSize" [nzScroll]="{ x: '1500px', y: '50vh' }">
+                                <thead>
+                                    <tr>
+                                        <th nzWidth="5rem">Sr no.</th>
+                                        <th nzWidth="10rem">Payout Date</th>
+                                        <th nzWidth="10rem">Transaction ID</th>
+                                        <th nzWidth="10rem">RazorpayX ID</th>
+                                        <th nzWidth="10rem">Amount</th>
+                                        <th nzWidth="10rem">GST</th>
+                                        <th nzWidth="10rem">Total Amount</th>
+                                        <th nzWidth="10rem">Status</th>
+                                        <th nzWidth="10rem">Paid At</th>
+                                        <th nzWidth="5rem" nzRight>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <ng-container *ngFor="let data of item?.transactionListDetails; index as j">
+                                        <tr>
+                                            <td nzWidth="5rem">{{j+1}}</td>
+                
+                                            <td nzWidth="10rem">{{data?.payout_date ? data?.payout_date : '-'}}</td>
+                                            <td nzWidth="10rem">{{data?.txn_unique_id ? data?.txn_unique_id : '-'}}</td>
+                                            <td nzWidth="10rem">{{data?.razorpay_txn_id ? data?.razorpay_txn_id : '-'}} </td>
+                
+                                            <td nzWidth="10rem">₹{{data?.amount ? data?.amount : '0'}}</td>
+                                            <td nzWidth="10rem">₹{{data?.gst_amount ? data?.gst_amount : '0'}}</td>
+                                            <td nzWidth="10rem">₹{{data?.total_amount ? data?.total_amount : '0'}}</td>
+                                            <td nzWidth="10rem">{{data?.payout_statis ? data?.payout_statis : '-'}}</td>
+                                            <td nzWidth="10rem">{{data?.payout_date ? data?.payout_date : '-'}}</td>
+                                            
+                                            <td nzWidth="5rem" nzRight>
+                                                <div>
+                                                    <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
+                                                        [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
+                                                        [nzDropdownMenu]="latestUploadDropDown">
+                                                        <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                                                    </a>
+                                                    <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                                        <ul nz-menu>
+                                                            <li nz-menu-item (click)="openModal(true, data?.pk)"
+                                                                *ngxPermissionsOnly="'payout_status_change'">
+                                                                <span class="m-l-5">Status change</span>
+                                                            </li>
+                                                        </ul>
+                                                    </nz-dropdown-menu>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </ng-container>
+                                    
+                                 
+                                </tbody>
+                            </nz-table>
+                              </tr>
+                        </ng-container>
+                        
+                     
                     </tbody>
                 </nz-table>
             </section>
 
 
             <!-- LMS Payouts -->
-            <section *ngIf="selectedIndex == 2">
+            <!-- <section *ngIf="selectedIndex == 2">
                 <nz-table #basicTable [nzData]="lmsListData" [nzTotal]="lms_total_count" [nzFrontPagination]="false"
                     [nzShowSizeChanger]="true" [nzPageIndex]="lmsPage" [nzShowSizeChanger]="true"
                     [nzPageSize]="lmsLimit" [nzLoading]="api_call_loader['lmsList']" [nzShowTotal]="lmsBotCount"
@@ -163,34 +249,16 @@
                             <td>{{item?.fees_amount ? item?.fees_amount : '0'}}</td>
                             <td>{{item?.corresponding_date ? (item?.corresponding_date | date: 'medium' ): '0'}}</td>
                             <td>{{item?.remarks ? item?.remarks : ''}}</td>
-                            <!-- <td> -->
-                            <!-- <div>
-                                    <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
-                                        [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
-                                        [nzDropdownMenu]="latestUploadDropDown">
-                                        <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                                    </a>
-                                    <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                        <ul nz-menu>
-                                            <li nz-menu-item (click)="openModal(true, item?.id)"
-                                                *ngxPermissionsOnly="'payout_status_change'">
-                                                <span class="m-l-5">Status change</span>
-                                            </li>
-                                        </ul>
-                                    </nz-dropdown-menu>
-                                </div> -->
-                            <!-- </td> -->
-
                         </tr>
                     </tbody>
                 </nz-table>
-            </section>
+            </section> -->
         </div>
-        <ng-template #lmsBotCount>
+        <!-- <ng-template #lmsBotCount>
             <div class="font-weight-semibold">
                 <b>{{lms_total_count}} Results Found </b>
             </div>
-        </ng-template>
+        </ng-template> -->
     </nz-card>
 
 </section>

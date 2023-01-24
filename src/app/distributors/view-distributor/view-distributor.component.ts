@@ -272,8 +272,9 @@ export class ViewDistributorComponent implements OnInit {
         this.payoutForm = this.fb.group({
             loan_scheme: ['', [Validators.required]],
             payout_valuation_fees_rate: ['', [Validators.required, Validators.max(100), Validators.min(0)]],
-            payout_interest_rate: ['', [Validators.required, Validators.max(100), Validators.min(0)]],
-
+            payout_interest_rate: ['', [Validators.required, Validators.max(100), Validators.min(0)]], 
+            kvix_valuation_fees_rate: ['', [Validators.required, Validators.max(100), Validators.min(0)]],
+            kvix_interest_rate: ['', [Validators.required, Validators.max(100), Validators.min(0)]],          
         })
     }
 
@@ -839,6 +840,8 @@ export class ViewDistributorComponent implements OnInit {
             this.payoutForm.get('loan_scheme').patchValue(data?.loan_scheme?.pk)
             this.payoutForm.get('payout_valuation_fees_rate').patchValue(data?.payout_valuation_fees_rate)
             this.payoutForm.get('payout_interest_rate').patchValue(data?.payout_interest_rate)
+            this.payoutForm.get('kvix_valuation_fees_rate').patchValue(data?.kvix_valuation_fees_rate)
+            this.payoutForm.get('kvix_interest_rate').patchValue(data?.kvix_interest_rate)
         }
         
         this.isModalOpen = true;
@@ -853,6 +856,9 @@ export class ViewDistributorComponent implements OnInit {
         formData.append('loan_scheme', this.payoutForm.get('loan_scheme').value)
         formData.append('payout_valuation_fees_rate', this.payoutForm.get('payout_valuation_fees_rate').value)
         formData.append('payout_interest_rate', this.payoutForm.get('payout_interest_rate').value)
+        formData.append('kvix_valuation_fees_rate', this.payoutForm.get('kvix_valuation_fees_rate').value)
+        formData.append('kvix_interest_rate', this.payoutForm.get('kvix_interest_rate').value)
+        
         let url = this.isPayoutAddEdit ? this.http.editDistributorPayoutData(this._currPayoutData.pk, formData) : this.http.addDistributorPayoutData(formData)
         url.subscribe((res: any) => {
             if (res.success) {

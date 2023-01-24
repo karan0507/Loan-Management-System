@@ -60,23 +60,22 @@ export class PayoutListComponent implements OnInit {
     this.page = 1;
     this.globalPageSize = '30';
     this.acRoute.queryParams.subscribe((res: any) => {
-      if (res['tabSection']) {
-        this.selectedIndex = Number(res['tabSection']);
-      } else {
-        this.selectedIndex = 1
-      }
-      this.selectedIndex == 1 ? this.getPayoutList() : this.getLMSPayoutList()
+      this.getPayoutList()
+      // if (res['tabSection']) {
+      //   this.selectedIndex = Number(res['tabSection']);
+      // } else {
+      //   this.selectedIndex = 1
+      // }
+      // this.selectedIndex == 1 ? this.getPayoutList() : this.getLMSPayoutList()
     })
 
   }
 
 
-  onTabChange(event) {
-    this.selectedIndex = event
-    this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.selectedIndex } });
-    // this.selectedIndex == 1 ? this.getPayoutList() : this.getLMSPayoutList()
-
-  }
+  // onTabChange(event) {
+  //   this.selectedIndex = event
+  //   this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.selectedIndex } });
+  // }
 
 
   getPayoutList(tableFilter?) {
@@ -122,31 +121,55 @@ export class PayoutListComponent implements OnInit {
     })
   }
 
-
-
-  getLMSPayoutList(tableFilter?) {
-    this.api_call_loader['lmsList'] = true
-    let data = {}
-    if (tableFilter) {
-      this.lmsPage = tableFilter?.pageIndex;
-      this.lmsLimit = tableFilter?.pageSize;
-      data['page'] = this.lmsPage
-      data['limit'] = this.lmsLimit
+  expandSet = new Set<number>();
+  onExpandChange(id: number, checked: boolean, item): void {
+    if (checked) {
+      this.expandSet.add(id);
+      this.getTransactionDetails(item?.loan_disbursement?.loan_request_id, id)
+      
     } else {
-      data['page'] = this.lmsPage
-      data['limit'] = this.lmsLimit
+      this.expandSet.delete(id);
     }
-    this.lmsListData  = []
-    this.http.getLMSPayoutList(data).subscribe((res: any) => {
-      if (res?.success) {
-        this.lmsListData = res?.data;
-        this.lms_total_count = res?.total_count
-        this.api_call_loader['lmsList'] = false
-      } else {
-        this.api_call_loader['lmsList'] = false
+  }
+
+  innerTableLoader:boolean = false;
+  getTransactionDetails(loan_id,id){
+    if(!loan_id){return}
+    let data = {}
+    data['loan_request_id'] = loan_id
+    this.http.getTransactionDetailPayout(data).subscribe((res:any)=>{
+      if(res.success){
+        this.payoutList[id]['transactionListDetails'] = res?.data;
+        console.log(this.payoutList[id]);
+        
       }
     })
+
   }
+
+  // getLMSPayoutList(tableFilter?) {
+  //   this.api_call_loader['lmsList'] = true
+  //   let data = {}
+  //   if (tableFilter) {
+  //     this.lmsPage = tableFilter?.pageIndex;
+  //     this.lmsLimit = tableFilter?.pageSize;
+  //     data['page'] = this.lmsPage
+  //     data['limit'] = this.lmsLimit
+  //   } else {
+  //     data['page'] = this.lmsPage
+  //     data['limit'] = this.lmsLimit
+  //   }
+  //   this.lmsListData  = []
+  //   this.http.getLMSPayoutList(data).subscribe((res: any) => {
+  //     if (res?.success) {
+  //       this.lmsListData = res?.data;
+  //       this.lms_total_count = res?.total_count
+  //       this.api_call_loader['lmsList'] = false
+  //     } else {
+  //       this.api_call_loader['lmsList'] = false
+  //     }
+  //   })
+  // }
   resetFilters() {
     this.dateFilterValues = null;
     this.status = null
@@ -154,6 +177,7 @@ export class PayoutListComponent implements OnInit {
     this.globalPageSize = '30';
     this.searchValue = null;
     this.distributorFilter = null;
+    this.expandSet.clear()
     this.getPayoutList();
   }
 
