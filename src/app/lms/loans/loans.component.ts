@@ -30,6 +30,8 @@ export class LoansComponent implements OnInit {
 
   constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
   loansList: any = []
+  tabSets: any = []
+  selectedIndex : any = 0;
   status: any
   isSchemeModalOpen: boolean = false;
   api_call_loader = {
@@ -47,6 +49,7 @@ export class LoansComponent implements OnInit {
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
+    this.getTabSets()
     // this.getLoansList();
 
     this.global.globalBranchData.subscribe((res: any) => {
@@ -58,6 +61,13 @@ export class LoansComponent implements OnInit {
         this.globalBranchData = null
         this.getLoansList();
       }
+    })
+  }
+
+  getTabSets() {
+    let data = { status: 'for_lms' }
+    this.http.getStatusForActions(data).subscribe((res: any) => {
+      this.tabSets = res?.data;
     })
   }
 
@@ -77,9 +87,9 @@ export class LoansComponent implements OnInit {
       data['start_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
       data['end_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
     }
-    if (this.status) {
+    if (this.selectedIndex > 0) {
       this.page = 1
-      data['status_id'] = this.status;
+      data['status_id'] = this.selectedIndex;
     }
     if (this.distributorFilter) {
       this.page = 1

@@ -862,6 +862,8 @@
                                     <th>Scheme Code</th>
                                     <th>Valuation Fees Rate (%)</th>
                                     <th>Interest Rate (%)</th>
+                                    <th>Kvix Valuation Fees Rate (%)</th>
+                                    <th>Kvix Interest Rate (%)</th>
                                     <th>Action</th>
                                     <!-- <th>Action</th> -->
                                 </tr>
@@ -880,6 +882,8 @@
                                     <td>{{data?.payout_valuation_fees_rate ? data?.payout_valuation_fees_rate : '0'}}
                                     </td>
                                     <td>{{data?.payout_interest_rate ? (data?.payout_interest_rate) : '0'}}</td>
+                                    <td>{{data?.kvix_valuation_fees_rate ? (data?.kvix_valuation_fees_rate) : '0'}}</td>
+                                    <td>{{data?.kvix_interest_rate ? (data?.kvix_interest_rate) : '0'}}</td>
                                     <td>
                                         <button nz-button nzType="link" class="ml-3 border"
                                             (click)="openPayoutModal(data)">Edit</button>
@@ -1353,6 +1357,31 @@
                             <nz-form-control [nzSpan]="14" nzErrorTip="Please enter interest rate!">
                                 <nz-input-group nzSearch [nzAddOnAfter]="'%'">
                                     <input type="text" nz-input formControlName="payout_interest_rate"
+                                        placeholder="Enter interest rate" [disabled]="'true'" />
+                                </nz-input-group>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+
+                    <div class="col-md-12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="8" class="text-left">Kvix Valuation Fees Rate</nz-form-label>
+                            <nz-form-control [nzSpan]="14" nzErrorTip="Please enter valuation fees rate!">
+
+                                <nz-input-group nzSearch [nzAddOnAfter]="'%'">
+                                    <input type="text" nz-input formControlName="kvix_valuation_fees_rate"
+                                        placeholder="Enter valuation fees rate" [disabled]="'true'" />
+                                </nz-input-group>
+
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                    <div class="col-md-12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="8" class="text-left">Kvix Interest Rate</nz-form-label>
+                            <nz-form-control [nzSpan]="14" nzErrorTip="Please enter interest rate!">
+                                <nz-input-group nzSearch [nzAddOnAfter]="'%'">
+                                    <input type="text" nz-input formControlName="kvix_interest_rate"
                                         placeholder="Enter interest rate" [disabled]="'true'" />
                                 </nz-input-group>
                             </nz-form-control>
