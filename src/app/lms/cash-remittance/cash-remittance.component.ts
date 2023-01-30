@@ -17,7 +17,7 @@ export class CashRemittanceComponent implements OnInit {
   page: any;
   globalPageSize: any;
   status: any;
-  noOfUniqueLoans : any;
+  noOfUniqueLoans: any;
   api_loader = {
     "listLoader": false,
     "buttonLoader": false
@@ -62,9 +62,11 @@ export class CashRemittanceComponent implements OnInit {
       }
     })
   }
-  getCashRemittanceList(tableFilter?) {
+
+  isExportLoading: boolean = false;
+  getCashRemittanceList(tableFilter?, type?) {
     // this.total_count=this.tableData.length;
-    this.api_loader["listLoader"] = true;
+
     let data = new FormData();
     let paramData = {};
     if (this.globalBranchData) {
@@ -99,12 +101,23 @@ export class CashRemittanceComponent implements OnInit {
       data.append('page', this.page)
       data.append('limit', this.globalPageSize)
     }
-    this.tableData = []
+    if (type == 'exportCollection') {
+      data.append('export_excel', 'True')
+      this.isExportLoading = true;
+    } else {
+      this.api_loader["listLoader"] = true;
+    }
     this.http.getCashRemittanceList(data, paramData).subscribe((res: any) => {
       if (res?.success) {
-        this.tableData = res?.data;
-        this.total_count = res?.total_count
-        this.api_loader["listLoader"] = false;
+        if (type == 'exportCollection') {
+          this.global.lmsGlobalExportLists('Repayment Data', res?.data)
+          this.message.success(res.message);
+          this.isExportLoading = false
+        } else {
+          this.tableData = res?.data;
+          this.total_count = res?.total_count
+          this.api_loader["listLoader"] = false;
+        }
       } else {
         this.api_loader["listLoader"] = false;
       }
@@ -154,7 +167,7 @@ export class CashRemittanceComponent implements OnInit {
     this.loansModal = true;
     this.loanData = data;
     this.noOfUniqueLoans = this.loanData.map(item => item.loan_detail?.loan_request?.loan_unique_id)
-    .filter((value, index, self) => self.indexOf(value) === index)
+      .filter((value, index, self) => self.indexOf(value) === index)
     // this.noOfUniqueLoans
   }
 

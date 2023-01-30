@@ -11,50 +11,51 @@ import * as moment from 'moment';
   styleUrls: ['./lms-calculation.component.css']
 })
 export class LmsCalculationComponent implements OnInit {
-  dateFilterValues : any;
+  dateFilterValues: any;
 
-  disabledDate = (current: Date): boolean => 
-  // Can not select days before today and today 
-  differenceInCalendarDays(current, new Date()) > 0;
-customRanges = {
-  Today: [new Date(), new Date()],
-  'Last 7 days': [new Date().setDate(new Date().getDate() - 7), new Date()],
-  'This Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1), new Date()],
-  'Last Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 1), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
-  'Last 3 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 3), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
-  'Last 6 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 6), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
-  'This Year': [new Date(new Date().getFullYear(), 0, 1), new Date()],
-  // 'Last Year': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 12), new Date(new Date().getFullYear(), new Date().getMonth(), 1)],
-  'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
-  // d.setMonth(d.getMonth() - 3);
-};
+  disabledDate = (current: Date): boolean =>
+    // Can not select days before today and today 
+    differenceInCalendarDays(current, new Date()) > 0;
+  customRanges = {
+    Today: [new Date(), new Date()],
+    'Last 7 days': [new Date().setDate(new Date().getDate() - 7), new Date()],
+    'This Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1), new Date()],
+    'Last Month': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 1), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'Last 3 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 3), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'Last 6 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 6), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
+    'This Year': [new Date(new Date().getFullYear(), 0, 1), new Date()],
+    // 'Last Year': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 12), new Date(new Date().getFullYear(), new Date().getMonth(), 1)],
+    'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
+    // d.setMonth(d.getMonth() - 3);
+  };
 
-tableData:any = []
-total_count :any
-distributorList : any = []
-customerList : any = [];
-loanList : any = [];
-currDistributor : any;
-currCustomer : any;
-currLoan:any
-api_loader={
-  'listLoader':false
-}
-searchValue;any;
-page:any;
-globalPageSize: any ;
+  tableData: any = []
+  total_count: any
+  distributorList: any = []
+  customerList: any = [];
+  loanList: any = [];
+  currDistributor: any;
+  currCustomer: any;
+  currLoan: any
+  api_loader = {
+    'listLoader': false
+  }
+  searchValue; any;
+  page: any;
+  globalPageSize: any;
 
-constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
-  status:string='pending';
+  constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
+  status: string = 'pending';
   ngOnInit(): void {
-    this.page=1;
-    this.globalPageSize=30;
+    this.page = 1;
+    this.globalPageSize = 30;
     this.lmsCalculationList();
   }
 
-  lmsCalculationList(tableFilter?){
-    this.api_loader['listLoader'] = true;
-    let data=new FormData();
+  isExportLoading: boolean = false;
+  lmsCalculationList(tableFilter?, type?) {
+
+    let data = new FormData();
 
     if (this.dateFilterValues?.length > 0) {
       data.append('from_date', moment(this.dateFilterValues[0]).format("YYYY-MM-DD"))
@@ -67,21 +68,21 @@ constructor(private http: HttpService, private message: NzMessageService, public
       // data.append('page', this.page)
       data.append('keyword', this.searchValue)
     }
-    
-    if(this.currCustomer){
+
+    if (this.currCustomer) {
       this.page = 1;
       // data.append('page', this.page)
-      data.append('customer_user',this.currCustomer)
+      data.append('customer_user', this.currCustomer)
     }
-    if(this.currDistributor){
+    if (this.currDistributor) {
       this.page = 1;
       // data.append('page', this.page)
-      data.append('distributor_firm',this.currDistributor)
+      data.append('distributor_firm', this.currDistributor)
     }
-    if(this.currLoan){
+    if (this.currLoan) {
       this.page = 1;
       // data.append('page', this.page)
-      data.append('loan',this.currLoan)
+      data.append('loan', this.currLoan)
     }
 
     if (tableFilter) {
@@ -95,20 +96,30 @@ constructor(private http: HttpService, private message: NzMessageService, public
       data.append('page', this.page)
       data.append('limit', this.globalPageSize)
     }
-    this.tableData = []
-    this.http.getlmsCalculationList(data).subscribe((res :any)=>{
-      if(res?.success){
-        this.tableData = res?.data;
-        this.total_count = res?.total_count;
-        this.api_loader['listLoader'] = false
-        
-      } else{
-        this.api_loader['listLoader']=false;
+    if (type == 'exportCalculations') {
+      data.append('export_excel', 'True')
+      this.isExportLoading = true
+    } else {
+      this.api_loader['listLoader'] = true;
+    }
+    this.http.getlmsCalculationList(data).subscribe((res: any) => {
+      if (res?.success) {
+        if (type == 'exportCalculations') {
+          this.global.lmsGlobalExportLists('Calculations Data', res?.data)
+          this.message.success(res.message);
+          this.isExportLoading = false
+        } else {
+          this.tableData = res?.data;
+          this.total_count = res?.total_count;
+          this.api_loader['listLoader'] = false
+        }
+      } else {
+        this.api_loader['listLoader'] = false;
       }
-    },(err:any)=>{
-  
-       this.api_loader['listLoader']=false;
-       return;
+    }, (err: any) => {
+
+      this.api_loader['listLoader'] = false;
+      return;
     })
   }
 
@@ -120,9 +131,9 @@ constructor(private http: HttpService, private message: NzMessageService, public
     this.currLoan = null;
     this.lmsCalculationList();
   }
- 
 
-  
-  
+
+
+
 
 }

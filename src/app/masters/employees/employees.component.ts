@@ -36,7 +36,7 @@ export class EmployeesComponent implements OnInit {
   isShowPasswordModalOpen: boolean = false;
   isOkLoading: boolean = false;
   isCountModalOpen: boolean = false;
-  isRoleModalOpen:boolean=false;
+  isRoleModalOpen: boolean = false;
   // loader
   api_call_loader = {
     'listLoader': false,
@@ -53,8 +53,8 @@ export class EmployeesComponent implements OnInit {
   _currEmployeeDetails: any
   globalBranchData: any;
   // Designation
-  _currDesignation:any;
-  deisgnationList:any = []
+  _currDesignation: any;
+  deisgnationList: any = []
 
   ngOnInit(): void {
     this.page = 1;
@@ -66,16 +66,16 @@ export class EmployeesComponent implements OnInit {
         this.globalBranchData = res;
         this.getEmployeeList();
       }
-      else if(res == 0 || res == ''){
+      else if (res == 0 || res == '') {
         this.globalBranchData = null
         this.getEmployeeList();
       }
     })
   }
 
-  isExportLoading : boolean = false
-  getEmployeeList(tableFilter?,type?) {
-    
+  isExportLoading: boolean = false
+  getEmployeeList(tableFilter?, type?) {
+
     let data = {}
     if (this.globalBranchData) {
       data['filter_by_branch'] = this.globalBranchData;
@@ -97,7 +97,7 @@ export class EmployeesComponent implements OnInit {
     if (this.status) {
       data['status_id'] = this.status
     }
- 
+
     if (this.dateFilterValues && (this.dateFilterValues[0])) {
       let start_date = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
       let end_date = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
@@ -113,24 +113,24 @@ export class EmployeesComponent implements OnInit {
       data['page'] = 1
       data['designation'] = this._currDesignation;
     }
-    if(type == 'exportEmployee'){
+    if (type == 'exportEmployee') {
       this.isExportLoading = true
       data['export_excel'] = 'True'
-    }else{
+    } else {
       this.api_call_loader['listLoader'] = true;
     }
     // this.message.genr  
     this.http.getEmployeeList(data).subscribe((res: any) => {
       if (res?.success) {
-       if(type == 'exportEmployee'){
-        FileSaver.saveAs(res.data, 'Employee.csv');
-        this.message.success('Employee Data exported Successfully');
+        if (type == 'exportEmployee') {
+          FileSaver.saveAs(res.data, 'Employee.csv');
+          this.message.success('Employee Data exported Successfully');
+        } else {
+          this.employeesList = res?.data?.results
+          this.total_count = res?.data?.total_count
+          this.api_call_loader['listLoader'] = false
+        }
         this.isExportLoading = false
-       }else{
-        this.employeesList = res?.data?.results
-        this.total_count = res?.data?.total_count
-        this.api_call_loader['listLoader'] = false
-       }
       } else {
         this.message.error(res?.message)
         this.isExportLoading = false
@@ -207,49 +207,49 @@ export class EmployeesComponent implements OnInit {
 
   //filter by
   filterByRoles: any;
-  isLoading:boolean=false;
+  isLoading: boolean = false;
 
-  handleCancel(){
+  handleCancel() {
     this.isShowPasswordModalOpen = false;
     this.employee_code = ''
     this.employeePassword = ''
   }
 
-  getDesignations(){
-    this.isLoading=true;
-    this.http.getDesignations().subscribe((res:any)=>{
-    if(res){
-      this.deisgnationList = res?.data
-      this.isLoading=false;
-    }
+  getDesignations() {
+    this.isLoading = true;
+    this.http.getDesignations().subscribe((res: any) => {
+      if (res) {
+        this.deisgnationList = res?.data
+        this.isLoading = false;
+      }
     })
   }
 
-  countDataList:any[];
-  openCountModal(index){
-    this.isCountModalOpen=true;
-      this.countDataList=this.employeesList[index].branches_assigned;
+  countDataList: any[];
+  openCountModal(index) {
+    this.isCountModalOpen = true;
+    this.countDataList = this.employeesList[index].branches_assigned;
   }
 
-  roleMappings:any[];
-  roleName:string;
-  cardLoader:boolean;
-  openRoleModal(role){
-    this.isRoleModalOpen=true;
-    this.cardLoader=true;
-    this.roleName=role?.role;
-    this.http.getRoleMapping(role?.id).subscribe((res)=>{
+  roleMappings: any[];
+  roleName: string;
+  cardLoader: boolean;
+  openRoleModal(role) {
+    this.isRoleModalOpen = true;
+    this.cardLoader = true;
+    this.roleName = role?.role;
+    this.http.getRoleMapping(role?.id).subscribe((res) => {
       if (res?.success) {
-        this.cardLoader=false;
+        this.cardLoader = false;
         let dataset = []
         for (let i = 0; i < res?.data?.role_controler_mapping.length; i++) {
           let element = res?.data?.role_controler_mapping[i];
           for (let j = 0; j < element?.controller_function?.length; j++) {
             let temp = element?.controller_function[j];
-            if(temp.flag){
+            if (temp.flag) {
               dataset.push(temp)
             }
-            
+
           }
         }
         this.roleMappings = dataset

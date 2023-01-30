@@ -2,11 +2,14 @@
     <button nz-button nzType="primary" [routerLink]="['schedule-pickup']" class="ml-auto  text-white">+ Schedule
         Pickup</button>
 </div> -->
-<nz-radio-group class="mb-2" [(ngModel)]="selectedIndex" (ngModelChange)="onTabChange($event)">
-    <label nz-radio-button [nzValue]="0"><span>All</span></label>
-    <label nz-radio-button *ngFor="let item of tabSets" [nzValue]="item?.id"><span>{{item?.name}}</span></label>
-</nz-radio-group>
-
+<div class="d-flex justify-content-between mb-3">
+    <nz-radio-group class="mb-2" [(ngModel)]="selectedIndex" (ngModelChange)="onTabChange($event)">
+        <label nz-radio-button [nzValue]="0"><span>All</span></label>
+        <label nz-radio-button *ngFor="let item of tabSets" [nzValue]="item?.id"><span>{{item?.name}}</span></label>
+    </nz-radio-group>
+    
+    <button  nz-button nzType="primary" (click)="getPickupData(null,'exportPickup')" [nzLoading]="isExportLoading">Export</button>
+</div>
 <section>
     <nz-card>
         <div class="row">
@@ -57,7 +60,7 @@
                 <div class="align-self-center">
                     <nz-switch [ngModel]="isCalendarView" [nzCheckedChildren]="tableIcon"
                         *ngxPermissionsOnly="'view_pickup_calendar'" [nzUnCheckedChildren]="calIcon"
-                        (ngModelChange)="isCalendarView ? isCalendarView = false : isCalendarView = true"></nz-switch>
+                        (ngModelChange)="isCalendarView ? isCalendarView = false : isCalendarView = true;"></nz-switch>
                     <ng-template #calIcon>
                         <span nz-tooltip nzTooltipTitle="Calendar View" nz-icon nzType="calendar"
                             nzTheme="outline"></span>
@@ -212,7 +215,9 @@
 
     <div class="row" *ngIf="isCalendarView">
         <div class="col-md-12">
-         <app-calendar-view [eventsData]="pickupDataset"></app-calendar-view>
+            <nz-card [nzLoading]="api_call_loader['listLoader']">
+                <app-calendar-view [eventsData]="pickupDataset"></app-calendar-view>
+            </nz-card>
             <!-- <mwl-calendar-month-view [viewDate]="viewDate" [events]="events">
             </mwl-calendar-month-view> -->
         </div>

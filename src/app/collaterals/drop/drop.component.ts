@@ -5,6 +5,7 @@ import { Component, OnInit } from '@angular/core';
 import { Data, Router, ActivatedRoute } from '@angular/router';
 import { differenceInCalendarDays } from 'date-fns';
 import * as moment from 'moment';
+import * as FileSaver from 'file-saver';
 
 @Component({
   selector: 'app-drop',
@@ -16,7 +17,7 @@ export class DropComponent implements OnInit {
   api_call_loader = {
     'listLoader': false,
     'accordian': false,
-    'btnLoader':false
+    'btnLoader': false
   }
   tabSets: any = []
   selectedIndex: any;
@@ -114,9 +115,9 @@ export class DropComponent implements OnInit {
     })
   }
 
+  isExportLoading: boolean = false;
+  getDropData(tableFilter?, type?) {
 
-  getDropData(tableFilter?) {
-    this.api_call_loader['listLoader'] = true
     let data = {}
     if (this.globalBranchData) {
       data['filter_by_branch'] = this.globalBranchData
@@ -152,15 +153,27 @@ export class DropComponent implements OnInit {
       data['page'] = this.page
       data['limit'] = this.globalPageSize
     }
-    this.dropDataSet = []
+    if (type == 'exportDrop') {
+      this.isExportLoading = true
+      data['export_excel'] = 'True'
+    } else {
+      this.api_call_loader['listLoader'] = true
+    }
     this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
       if (res?.success) {
-        this.dropDataSet = res?.data
-        this.total_count = res?.total_count
-        this.api_call_loader['listLoader'] = false
+        if (type == 'exportDrop') {
+          FileSaver.saveAs(res.data, 'Drop.csv');
+          this.message.success('Drop Data exported Successfully');
+        } else {
+          this.dropDataSet = res?.data
+          this.total_count = res?.total_count
+          this.api_call_loader['listLoader'] = false
+        }
+        this.isExportLoading = false;
       } else {
         this.message.error(res?.message)
-        this.api_call_loader['listLoader'] = false
+        this.api_call_loader['listLoader'] = false;
+        this.isExportLoading = false;
       }
     })
   }
@@ -246,18 +259,18 @@ export class DropComponent implements OnInit {
     })
   }
 
-  changeDeliveryStatus(type, data){
+  changeDeliveryStatus(type, data) {
     this.api_call_loader['btnLoader'] = true
     let params = new FormData();
     params.append('stakeholder_status', (type == 'cancel' ? '16' : ''))
- 
-    this.http.updateDeliveryStatus(data?.id,params).subscribe((res:any)=>{
-      if(res?.success){
+
+    this.http.updateDeliveryStatus(data?.id, params).subscribe((res: any) => {
+      if (res?.success) {
         this.message.success(res?.message)
         this.api_call_loader['btnLoader'] = false
         this.getDropData();
-        
-      }else{
+
+      } else {
         this.message.success(res?.message)
         this.api_call_loader['btnLoader'] = false
       }

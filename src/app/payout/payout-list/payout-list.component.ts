@@ -7,6 +7,7 @@ import { HttpService } from 'src/app/shared/services/http.service';
 import { differenceInCalendarDays } from 'date-fns/esm';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import * as moment from 'moment';
+import * as FileSaver from 'file-saver';
 @Component({
   selector: 'app-payout-list',
   templateUrl: './payout-list.component.html',
@@ -77,9 +78,9 @@ export class PayoutListComponent implements OnInit {
   //   this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.selectedIndex } });
   // }
 
+  isExportLoading: boolean = false;
+  getPayoutList(tableFilter?, type?) {
 
-  getPayoutList(tableFilter?) {
-    this.api_call_loader['listLoader'] = true
     let data = {}
     if (this.searchValue) {
       this.page = 1;
@@ -107,16 +108,27 @@ export class PayoutListComponent implements OnInit {
       data['page'] = this.page
       data['limit'] = this.globalPageSize
     }
-    this.payoutList = []
-    this.api_call_loader['listLoader'] = true;
+    if (type == 'exportPayouts') {
+      this.isExportLoading = true
+      data['export_excel'] = 'True'
+    } else {
+      this.api_call_loader['listLoader'] = true
+    }
     this.http.getPayoutList(data).subscribe((res: any) => {
       if (res?.success) {
-        this.total_count = res?.total_count;
-        this.payoutList = res?.data;
-        this.api_call_loader['listLoader'] = false
+        if (type == 'exportPayouts') {
+          FileSaver.saveAs(res.data, 'Payouts.csv');
+          this.message.success('Payouts Data exported Successfully');
+          this.isExportLoading = false
+        } else {
+          this.total_count = res?.total_count;
+          this.payoutList = res?.data;
+          this.api_call_loader['listLoader'] = false
+        }
       } else {
         this.message.error(res?.message)
         this.api_call_loader['listLoader'] = false
+        this.isExportLoading = false
       }
     })
   }
@@ -126,22 +138,22 @@ export class PayoutListComponent implements OnInit {
     if (checked) {
       this.expandSet.add(id);
       this.getTransactionDetails(item?.loan_disbursement?.loan_request_id, id)
-      
+
     } else {
       this.expandSet.delete(id);
     }
   }
 
-  innerTableLoader:boolean = false;
-  getTransactionDetails(loan_id,id){
-    if(!loan_id){return}
+  innerTableLoader: boolean = false;
+  getTransactionDetails(loan_id, id) {
+    if (!loan_id) { return }
     let data = {}
     data['loan_request_id'] = loan_id
-    this.http.getTransactionDetailPayout(data).subscribe((res:any)=>{
-      if(res.success){
+    this.http.getTransactionDetailPayout(data).subscribe((res: any) => {
+      if (res.success) {
         this.payoutList[id]['transactionListDetails'] = res?.data;
         console.log(this.payoutList[id]);
-        
+
       }
     })
 

@@ -7,6 +7,7 @@ import { differenceInCalendarDays } from 'date-fns';
 import * as moment from 'moment';
 import { FormGroup, Validators, FormBuilder } from '@angular/forms';
 import { stringify } from 'querystring';
+import * as FileSaver from 'file-saver';
 
 @Component({
   selector: 'app-checkin',
@@ -76,7 +77,7 @@ export class CheckinComponent implements OnInit {
   setOfCheckedId = new Set<number>();
   dateFilterValues: any;
   globalBranchData: any;
-  currVault : any
+  currVault: any
   constructor(private formBuilder: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router, public global: GlobalServicesService) { }
 
   handleCancel() {
@@ -106,8 +107,9 @@ export class CheckinComponent implements OnInit {
     })
   }
 
-  getCheckingList(tableFilter?) {
-    this.api_call_loader['listLoader'] = true
+  isExportLoading: boolean = false;
+  getCheckingList(tableFilter?, type?) {
+
     let data = {}
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
@@ -129,14 +131,26 @@ export class CheckinComponent implements OnInit {
     if (this._currPartner) {
       data['delivery_agent'] = this._currPartner
     }
-    this.collateralCheckinList = []
+
+    if (type == 'exportCheckin') {
+      this.isExportLoading = true
+      data['export_excel'] = 'True'
+    } else {
+      this.api_call_loader['listLoader'] = true
+    }
     data['delivery_type'] = "PICKUP"
     data['stakeholder_status'] = 15
     this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
       if (res?.success) {
-        this.collateralCheckinList = res?.data;
-        this.total_count = res?.total_count;
-        this.api_call_loader['listLoader'] = false
+        if (type == 'exportCheckin') {
+          FileSaver.saveAs(res.data, 'Checkin.csv');
+          this.message.success('Checkin Data exported Successfully');
+        } else {
+          this.collateralCheckinList = res?.data;
+          this.total_count = res?.total_count;
+          this.api_call_loader['listLoader'] = false
+        }
+        this.isExportLoading = false;
       } else {
         this.api_call_loader['listLoader'] = false
       }
@@ -154,14 +168,14 @@ export class CheckinComponent implements OnInit {
       this.api_call_loader['listLoader1'] = false;
       if (res?.success) {
         this.checkinDataSet[id] = res?.data;
-       this.checkinDataSet[id].forEach(element => {
-         if(element.collateral_placement){
-          element.collateral_placement['old_name'] = element.collateral_placement?.vault.vault_name + ' ' + element.collateral_placement?.vault.vault_code;
-          element.collateral_placement['curr_vault'] =  null
-         }else{
-          element.collateral_placement = {id:null,is_active: false, vault :  {id: null}, curr_vault:null}
-         }
-       });
+        this.checkinDataSet[id].forEach(element => {
+          if (element.collateral_placement) {
+            element.collateral_placement['old_name'] = element.collateral_placement?.vault.vault_name + ' ' + element.collateral_placement?.vault.vault_code;
+            element.collateral_placement['curr_vault'] = null
+          } else {
+            element.collateral_placement = { id: null, is_active: false, vault: { id: null }, curr_vault: null }
+          }
+        });
       }
     })
   }
@@ -178,7 +192,7 @@ export class CheckinComponent implements OnInit {
 
   getVaultsList(id?) {
     let data = {}
-    if(id){
+    if (id) {
       data['branch'] = id?.branch_id
     }
     this.isLoading = true;
@@ -186,7 +200,7 @@ export class CheckinComponent implements OnInit {
       if (res?.success) {
         this.isLoading = false;
         this.vaultsList = res?.data?.results;
-      }else {
+      } else {
         this.isLoading = false;
         this.message.error(res?.message)
       }
@@ -331,8 +345,8 @@ export class CheckinComponent implements OnInit {
   vaultValue: any;
   isChecked: boolean = false;
 
-  verifyLoanCollatralVault(id1, placement, check, type,collateralId, parentId) {
-    
+  verifyLoanCollatralVault(id1, placement, check, type, collateralId, parentId) {
+
     let formData = new FormData();
     formData.append("loan_collateral", collateralId);
     formData.append("vault", placement);
@@ -360,7 +374,7 @@ export class CheckinComponent implements OnInit {
 
   }
 
-  getVaultValues(type?){
+  getVaultValues(type?) {
     return false
   }
 

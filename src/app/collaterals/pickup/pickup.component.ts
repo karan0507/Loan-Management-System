@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
 import * as moment from 'moment';
+import * as FileSaver from 'file-saver';
 
 @Component({
   selector: 'app-pickup',
@@ -17,7 +18,7 @@ export class PickupComponent implements OnInit {
   api_call_loader = {
     'listLoader': false,
     'accordian': false,
-    'btnLoader':false
+    'btnLoader': false
   }
   // TabIndex 
   selectedIndex = 0;
@@ -64,7 +65,7 @@ export class PickupComponent implements OnInit {
   indeterminate: boolean = false;
   listOfCurrentPageData: readonly Data[] = [];
   setOfCheckedId = new Set<number>();
- 
+
   globalBranchData: any;
   isLoading: boolean = false;
 
@@ -95,7 +96,7 @@ export class PickupComponent implements OnInit {
       if (res == 0 || res == '') {
         this.globalBranchData = null
         this.getPickupData()
-  
+
       }
     })
   }
@@ -107,8 +108,9 @@ export class PickupComponent implements OnInit {
     })
   }
 
-  getPickupData(tableFilter?) {
-    this.api_call_loader['listLoader'] = true
+  isExportLoading: boolean = false;
+  getPickupData(tableFilter?, type?) {
+
     let data = {}
     if (this.globalBranchData) {
       data['filter_by_branch'] = this.globalBranchData
@@ -143,13 +145,25 @@ export class PickupComponent implements OnInit {
       data['page'] = this.page
       data['limit'] = this.globalPageSize
     }
-    this.pickupDataset = []
+    if (type == 'exportPickup') {
+      this.isExportLoading = true
+      data['export_excel'] = 'True'
+    } else {
+      this.api_call_loader['listLoader'] = true
+    }
     this._http.getDeliveryListPickDrop(data).subscribe((res: any) => {
       if (res?.success) {
-        this.pickupDataset = res?.data
-        this.total_count = res?.total_count
-        this.api_call_loader['listLoader'] = false
+        if (type == 'exportPickup') {
+          FileSaver.saveAs(res.data, 'Pickup.csv');
+          this.message.success('Pickup Data exported Successfully');
+        } else {
+          this.pickupDataset = res?.data
+          this.total_count = res?.total_count
+          this.api_call_loader['listLoader'] = false
+        }
+        this.isExportLoading = false
       } else {
+        this.isExportLoading = false
         this.message.error(res?.message)
         this.api_call_loader['listLoader'] = false
       }
@@ -159,7 +173,7 @@ export class PickupComponent implements OnInit {
   }
 
   resetFilters() {
-    this.page =1;
+    this.page = 1;
     this.globalPageSize = 30
     this.searchValue = null;
     this._currPartner = null;
@@ -230,18 +244,18 @@ export class PickupComponent implements OnInit {
     this.getPickupData()
   }
 
-  changeDeliveryStatus(type, data){
+  changeDeliveryStatus(type, data) {
     this.api_call_loader['btnLoader'] = true
     let params = new FormData();
     params.append('stakeholder_status', (type == 'cancel' ? '16' : ''))
- 
-    this._http.updateDeliveryStatus(data?.id,params).subscribe((res:any)=>{
-      if(res?.success){
+
+    this._http.updateDeliveryStatus(data?.id, params).subscribe((res: any) => {
+      if (res?.success) {
         this.message.success(res?.message)
         this.api_call_loader['btnLoader'] = false
         this.getPickupData();
-        
-      }else{
+
+      } else {
         this.message.success(res?.message)
         this.api_call_loader['btnLoader'] = false
       }
