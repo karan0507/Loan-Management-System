@@ -1,13 +1,17 @@
 <section>
-    <nz-radio-group class="mb-2" [(ngModel)]="status" (ngModelChange)="onTabChange($event)">
-        <label nz-radio-button nzValue="0"><span>All</span></label>
-        <label nz-radio-button nzValue="4"><span>Pending</span></label>
-        <label nz-radio-button nzValue="1"><span>Approved</span></label>
-        <label nz-radio-button nzValue="2"><span>Reject</span></label>
-        <label nz-radio-button nzValue="29"><span>Failed</span></label>
-        <label nz-radio-button nzValue="25"><span>Disbursed</span></label>
-        <!-- <label nz-radio-button nzValue="6"><span>Closed</span></label> -->
-    </nz-radio-group>
+    <div class="d-flex justify-content-between mb-3">
+        <nz-radio-group class="mb-2" [(ngModel)]="status" (ngModelChange)="onTabChange($event)">
+            <label nz-radio-button nzValue="0"><span>All</span></label>
+            <label nz-radio-button nzValue="4"><span>Pending</span></label>
+            <label nz-radio-button nzValue="1"><span>Approved</span></label>
+            <label nz-radio-button nzValue="2"><span>Reject</span></label>
+            <label nz-radio-button nzValue="29"><span>Failed</span></label>
+            <label nz-radio-button nzValue="25"><span>Disbursed</span></label>
+            <!-- <label nz-radio-button nzValue="6"><span>Closed</span></label> -->
+        </nz-radio-group>
+        <button  nz-button nzType="primary" (click)="getDisbursment(null,'exportDisbursement')" [nzLoading]="isExportLoading">Export</button>
+    </div>
+  
 
 
 

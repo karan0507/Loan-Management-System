@@ -1,3 +1,5 @@
+import { PrettyJsonModule } from 'angular2-prettyjson';
+import { NgxJsonViewerModule } from 'ngx-json-viewer';
 import { NgModule } from '@angular/core';
 import { CommonModule } from "@angular/common";
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -52,6 +54,8 @@ import { CollatralsImagesInvoiceComponent } from './components/collatrals-images
         FormsModule,
         ReactiveFormsModule,
         NzBadgeModule,
+        NgxJsonViewerModule,
+        PrettyJsonModule
         // DemoNgZorroAntdModule
     ],
     declarations: [
@@ -62,7 +66,7 @@ import { CollatralsImagesInvoiceComponent } from './components/collatrals-images
         SpecialCharacterDirective,
         StatusChangeModalComponent,
         AllowDecimalDirective,
-        CollatralsImagesInvoiceComponent
+        CollatralsImagesInvoiceComponent,
         // ConfirmDialogComponent
     ],
     providers: [

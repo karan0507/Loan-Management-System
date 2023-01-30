@@ -81,7 +81,7 @@ export class DistributorsComponent implements OnInit {
     this.isModalOpen = false
   } 
 
-  getDistributorsList(tableFilter?) {
+  getDistributorsList(tableFilter?, type?) {
     if(this.api_call_loader['listLoader']){
       return
     }
@@ -103,6 +103,9 @@ export class DistributorsComponent implements OnInit {
     if (this.status) {
       this.page = 1;
       data['status_id'] = this.status
+    }
+    if(type== 'exportDistributor'){
+      data['export_excel'] = true
     }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;

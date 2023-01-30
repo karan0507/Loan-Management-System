@@ -49,8 +49,9 @@ export class RepaymentsComponent implements OnInit {
     this.getRepaymentsList();
   }
 
-  getRepaymentsList(tableFilter?) {
-    this.api_loader['listLoader'] = true;
+  isExportLoading: boolean = false;
+  getRepaymentsList(tableFilter?, type?) {
+
     var formData = new FormData();
     let data = {};
     if (this.dateFilterValues?.length > 0) {
@@ -78,16 +79,27 @@ export class RepaymentsComponent implements OnInit {
       formData.append('page', this.page)
       formData.append('limit', this.globalPageSize)
     }
-    this.tableData = []
+    if (type == 'exportRepayment') {
+      this.isExportLoading = true
+      formData.append('export_excel','True')
+    } else {
+      this.api_loader['listLoader'] = true;
+    }
     formData.append('txn_type', "Repayment")
     this.http.getTransactionList(formData).subscribe((res: any) => {
       if (res?.success) {
-        this.tableData = res?.data;
-        this.total_count = res?.total_count;
-        this.api_loader['listLoader'] = false;
-
+        if (type == 'exportRepayment') {
+          this.global.lmsGlobalExportLists('Repayment Data', res?.data)
+          this.message.success('Repayment Data exported Successfully');
+          this.isExportLoading = false
+        } else {
+          this.tableData = res?.data;
+          this.total_count = res?.total_count;
+          this.api_loader['listLoader'] = false;
+        }
       } else {
         this.api_loader['listLoader'] = false;
+        this.isExportLoading = false
       }
     }, (err) => {
       this.api_loader['listLoader'] = false;

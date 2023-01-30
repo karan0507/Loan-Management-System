@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { differenceInCalendarDays } from 'date-fns';
+import * as FileSaver from 'file-saver';
 import * as moment from 'moment';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
@@ -12,7 +13,7 @@ import { HttpService } from 'src/app/shared/services/http.service';
 })
 export class SchemeListComponent implements OnInit {
 
-  disabledDate = (current: Date): boolean => 
+  disabledDate = (current: Date): boolean =>
     // Can not select days before today and today 
     differenceInCalendarDays(current, new Date()) > 0;
   customRanges = {
@@ -29,9 +30,9 @@ export class SchemeListComponent implements OnInit {
   };
   constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService,) { }
   //modal
-  isModalOpen: boolean = false; 
+  isModalOpen: boolean = false;
   isCountModalOpen: boolean = false;
- 
+
   // loader
   api_call_loader = {
     'listLoader': false,
@@ -55,15 +56,16 @@ export class SchemeListComponent implements OnInit {
         this.globalBranchData = res;
         this.getSchemeList();
       }
-      else if(res == 0 || res == ''){
+      else if (res == 0 || res == '') {
         this.globalBranchData = null
         this.getSchemeList();
       }
     })
   }
 
-  getSchemeList(tableFilter?) {
-    this.api_call_loader['listLoader'] = true;
+  isExportLoading : boolean = false
+  getSchemeList(tableFilter?, type?) {
+   
     let data = {}
     if (this.globalBranchData) {
       data['branch'] = this.globalBranchData;
@@ -94,21 +96,34 @@ export class SchemeListComponent implements OnInit {
       data['page'] = 1;
       data['status_id'] = this.status;
     }
-
+    if (type == 'exportScheme') {
+      data['export_excel'] = 'True'
+      this.isExportLoading = true
+    }else{
+      this.api_call_loader['listLoader'] = true;
+    }
     this.http.getSchemesList(data).subscribe((res: any) => {
       if (res?.success) {
-        this.schemeList = res?.data?.results
-        this.total_count = res?.data?.total_count
-        this.api_call_loader['listLoader'] = false
+        if(type == 'exportScheme'){
+          FileSaver.saveAs(res.data, 'Scheme.csv');
+          this.message.success('Scheme Data exported Successfully');
+          this.isExportLoading = false
+         }else{
+          this.schemeList = res?.data?.results
+          this.total_count = res?.data?.total_count
+          this.api_call_loader['listLoader'] = false
+         }
+        
       } else {
         this.message.error(res?.message)
+        this.isExportLoading = false
         this.api_call_loader['listLoader'] = false
       }
     })
   }
 
   // reset all filters
-  schemeId:number;
+  schemeId: number;
   resetFilters() {
     this.searchValue = null;
     this.dateFilterValues = null;
@@ -123,10 +138,10 @@ export class SchemeListComponent implements OnInit {
   //filter by
   status: any;
 
-  countDataList:any[];
-  openCountModal(index){
-    this.isCountModalOpen=true;
-      this.countDataList=this.schemeList[index].lenders_assigned;
+  countDataList: any[];
+  openCountModal(index) {
+    this.isCountModalOpen = true;
+    this.countDataList = this.schemeList[index].lenders_assigned;
   }
 
   searchText

@@ -73,8 +73,9 @@ export class DisbursementComponent implements OnInit {
     })
   }
 
-  getDisbursment(tableFilter?) {
-    this.api_loader['listLoader'] = true;
+  isExportLoading: boolean = false
+  getDisbursment(tableFilter?, type?) {
+
     let data = new FormData();
     let param = {}
     if (this.globalBranchData) {
@@ -115,15 +116,26 @@ export class DisbursementComponent implements OnInit {
       data.append('page', this.page)
       data.append('limit', this.globalPageSize)
     }
-    this.disbursmentList = []
+    if (type == 'exportDisbursement') {
+      this.isExportLoading = true
+      data['export_excel'] = 'True'
+    } else {
+      this.api_loader['listLoader'] = true;
+    }
     this.http.getDisbursementList(data).subscribe((res: any) => {
       if (res?.success) {
-        this.disbursmentList = res?.data;
-        this.total_count = res?.total_count;
-        this.api_loader['listLoader'] = false;
-
+        if (type == 'exportDisbursement') {
+          this.global.lmsGlobalExportLists('Disbursement Data', res?.data)
+          this.message.success('Disbursement Data exported Successfully');
+          this.isExportLoading = false
+        } else {
+          this.disbursmentList = res?.data;
+          this.total_count = res?.total_count;
+          this.api_loader['listLoader'] = false;
+        }
       } else {
         this.api_loader['listLoader'] = false;
+        this.isExportLoading = false
       }
     }, (err) => {
       this.api_loader['listLoader'] = false;

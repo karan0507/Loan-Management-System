@@ -39,12 +39,12 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
   switchValue: boolean = false;
   branchList: any = [];
   isAddNewBankAcc: boolean = false;
-  lat : any;
-  lng : any;
+  lat: any;
+  lng: any;
 
   latitude: number = 17.6929657;
   longitude: number = 74.0055781;
-  zoom: number;
+  zoom: number = 60;
   address: string;
   private geoCoder;
 
@@ -53,7 +53,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
 
   constructor(private fb: FormBuilder, private http: HttpService, private message: NzMessageService, private router: Router,
     private ac_route: ActivatedRoute, private mapsAPILoader: MapsAPILoader, private ngZone: NgZone) {
-     }
+  }
 
   canDeactivate(): boolean {
     return !this.isDirty
@@ -99,7 +99,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
       // distributorpercent:['']
       // switch: [false]
     })
-   
+
 
     this.mapsAPILoader.load().then(() => {
       this.setCurrentLocation();
@@ -116,13 +116,13 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
             return;
           }
           //set latitude, longitude and zoom
-          if(place.geometry.location.lat() && place.geometry.location.lng()){
+          if (place.geometry.location.lat() && place.geometry.location.lng()) {
             this.distributorForm.get('lat').patchValue(place.geometry.location.lat())
             this.distributorForm.get('long').patchValue(place.geometry.location.lng())
             this.latitude = place.geometry.location.lat();
             this.longitude = place.geometry.location.lng();
           }
-       
+
           this.zoom = 12;
         });
       });
@@ -212,19 +212,19 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     }
   }
 
-  downloadDocument(item, item2?){
-    if(item2){
-     
-      let arr = [item,item2]
+  downloadDocument(item, item2?) {
+    if (item2) {
+
+      let arr = [item, item2]
       for (let i = 0; i < arr.length; i++) {
-        let link     = document.createElement('a');
-        link.href    = arr[i];
-        link.target  = '_blank';
+        let link = document.createElement('a');
+        link.href = arr[i];
+        link.target = '_blank';
         link.click();
         // window.open(arr[i])
       }
-    }else{
-    window.open(item)
+    } else {
+      window.open(item)
     }
     window.close()
   }
@@ -314,7 +314,16 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
         this.distributorForm.get('address_line_1').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.address_line_1 : '')
         this.distributorForm.get('address_line_2').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.address_line_2 : '')
         this.distributorForm.get('city').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.city : '')
-        this.distributorForm.get('state').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.state : '')
+        this.distributorForm.get('state').patchValue(this.currentDistributorDetials?.full_address?.state_id ? this.currentDistributorDetials?.full_address?.state_id : '')
+        // if (typeof (this.currentDistributorDetials?.full_address?.state) == 'string') {
+        //   this.states.forEach((element: any) => {
+        //     if (element.name == this.currentDistributorDetials?.full_address?.state) {
+        //       this.distributorForm.get('state').patchValue(element.id)
+        //     }
+        //   });
+        // }else{
+        //   this.distributorForm.get('state').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.state : '')
+        // }
 
         this.distributorForm.get('license').patchValue(this.currentDistributorDetials?.firm_license_number ? this.currentDistributorDetials?.firm_license_number : '')
         this.distributorForm.get('lat').patchValue(this.currentDistributorDetials?.latitude ? this.currentDistributorDetials?.latitude : '')
