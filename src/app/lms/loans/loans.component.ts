@@ -1,3 +1,4 @@
+import { Router } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 import { differenceInCalendarDays } from 'date-fns';
 import * as moment from 'moment';
@@ -28,10 +29,10 @@ export class LoansComponent implements OnInit {
   };
 
 
-  constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
+  constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService, private router:Router) { }
   loansList: any = []
   tabSets: any = []
-  selectedIndex : any = 0;
+  selectedIndex : any;
   status: any
   isSchemeModalOpen: boolean = false;
   api_call_loader = {
@@ -55,11 +56,11 @@ export class LoansComponent implements OnInit {
     this.global.globalBranchData.subscribe((res: any) => {
       if (res) {
         this.globalBranchData = res;
-        this.getLoansList();
+        // this.getLoansList();
       }
       else if (res == 0 || res == '') {
         this.globalBranchData = null
-        this.getLoansList();
+        // this.getLoansList();
       }
     })
   }
@@ -67,7 +68,18 @@ export class LoansComponent implements OnInit {
   getTabSets() {
     let data = { status: 'for_lms' }
     this.http.getStatusForActions(data).subscribe((res: any) => {
-      this.tabSets = res?.data;
+      this.tabSets[0] = {id:0,name:'All'}
+      this.tabSets = res?.data.filter(item => item.name !== "Disbursed");
+      console.log(res?.data, this.tabSets);
+      // res.data.unshift("role");
+      res?.data.forEach(element => {
+        if(element.name == "Disbursed"){
+          this.tabSets.unshift({name:'All', id:0})
+          this.tabSets.unshift(element)
+          this.selectedIndex = element.id;
+          this.getLoansList();
+        }
+      });
     })
   }
 
@@ -87,6 +99,8 @@ export class LoansComponent implements OnInit {
       data['start_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
       data['end_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
     }
+    console.log(this.selectedIndex, 'Curr Ind');
+    
     if (this.selectedIndex > 0) {
       this.page = 1
       data['status_id'] = this.selectedIndex;
@@ -178,6 +192,12 @@ export class LoansComponent implements OnInit {
       }
     })
 
+  }
+
+  onTabChange(tab) {
+    this.selectedIndex = tab
+    this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.selectedIndex } });
+    this.getLoansList()
   }
 
 }

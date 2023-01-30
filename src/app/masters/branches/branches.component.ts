@@ -6,6 +6,7 @@ import { differenceInCalendarDays } from 'date-fns';
 import { Router } from '@angular/router';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import * as moment from 'moment';
+import * as FileSaver from 'file-saver';
 
 @Component({
   selector: 'app-branches',
@@ -57,8 +58,9 @@ export class BranchesComponent implements OnInit {
     this.getBranchList();
   }
 
-  getBranchList(tableFilter?) {
-    this.api_call_loader['listLoader'] = true;
+  isExportLoading: boolean = false;
+  getBranchList(tableFilter?, type?) {
+
     let data = {}
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
@@ -87,14 +89,28 @@ export class BranchesComponent implements OnInit {
       data['status_id'] = this.status;
     }
 
+    if (type == 'exportBranch') {
+      data['export_excel'] = 'True'
+      this.isExportLoading = true
+    } else {
+      this.api_call_loader['listLoader'] = true;
+    }
     this.http.getBranchList(data).subscribe((res: any) => {
       if (res?.success) {
-        this.branchList = res?.data?.results;
-        this.total_count = res?.data?.total_count;
-        this.api_call_loader['listLoader'] = false;
+        if (type == 'exportBranch') {
+          FileSaver.saveAs(res.data, 'Branch-list.csv');
+          this.message.success('Branch Data exported Successfully');
+          this.isExportLoading = false
+        } else {
+          this.branchList = res?.data?.results;
+          this.total_count = res?.data?.total_count;
+          this.api_call_loader['listLoader'] = false;
+        }
+
       } else {
         this.message.error(res?.message)
         this.api_call_loader['listLoader'] = false;
+        this.isExportLoading = false
       }
     })
   }
@@ -119,7 +135,7 @@ export class BranchesComponent implements OnInit {
     this.branchId = null;
     this.isDeleteModalOpen = false;
   }
- 
+
   // delete 
   onDelete() {
     this.isOkLoading = true;
@@ -137,26 +153,26 @@ export class BranchesComponent implements OnInit {
     })
   }
 
-  
+
 
   //date filter
   dateFilterValues: any;
-  
-  //filter by
-  status:any;
 
-  countModalTitle:string;
-  isPincodeModal:boolean;
-  countDataList:any[];
-  branchPincodeIndex:number;
-  openCountModal(index){
-    this.branchPincodeIndex=index;
-    this.isCountModalOpen=true;
-      this.countModalTitle="Pincode Assigned"
-      this.countDataList=this.branchList[this.branchPincodeIndex].pincodes_assigned;
+  //filter by
+  status: any;
+
+  countModalTitle: string;
+  isPincodeModal: boolean;
+  countDataList: any[];
+  branchPincodeIndex: number;
+  openCountModal(index) {
+    this.branchPincodeIndex = index;
+    this.isCountModalOpen = true;
+    this.countModalTitle = "Pincode Assigned"
+    this.countDataList = this.branchList[this.branchPincodeIndex].pincodes_assigned;
   }
 
-  onRedirection(i, redirectionName){
+  onRedirection(i, redirectionName) {
     switch (redirectionName) {
       case 'employee':
         this.global.setBranchDetails(i?.id)
@@ -178,7 +194,7 @@ export class BranchesComponent implements OnInit {
         this.global.setBranchDetails(i?.id)
         this.router.navigate(['/masters/vaults'])
         break;
-    
+
       default:
         break;
     }

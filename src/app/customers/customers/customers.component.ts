@@ -5,6 +5,7 @@ import { HttpService } from 'src/app/shared/services/http.service';
 import * as moment from 'moment';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
+import * as FileSaver from 'file-saver';
 
 @Component({
   selector: 'app-customers',
@@ -89,9 +90,9 @@ export class CustomersComponent implements OnInit {
     })
   }
 
+  isExportLoading: boolean = false
+  getCustomersData(tableFilter?, type?) {
 
-  getCustomersData(tableFilter?) {
-    this.api_call_loader['listLoader'] = true
     let data = {}
     if (this.globalBranchData) {
       data['branch'] = this.globalBranchData
@@ -122,15 +123,28 @@ export class CustomersComponent implements OnInit {
       data['page'] = this.page
       data['limit'] = this.globalPageSize
     }
-    this.customersDataset = []
+    if (type == 'exportCustomer') {
+      data['export_excel'] = 'True'
+      this.isExportLoading = true
+    } else {
+      this.api_call_loader['listLoader'] = true
+    }
     this.http.getCustomersList(data).subscribe((res: any) => {
       if (res?.success) {
-        this.customersDataset = res?.data?.results
-        this.total_count = res?.data?.total_count
-        this.api_call_loader['listLoader'] = false
+        if (type == 'exportCustomer') {
+         this.global.lmsGlobalExportLists('Customer', res.data)
+          this.message.success('Customer Data exported Successfully');
+          this.isExportLoading = false
+        } else {
+          this.customersDataset = res?.data?.results
+          this.total_count = res?.data?.total_count
+          this.api_call_loader['listLoader'] = false
+        }
+
       } else {
         this.message.error(res?.message)
         this.api_call_loader['listLoader'] = false
+        this.isExportLoading = false
       }
     })
   }

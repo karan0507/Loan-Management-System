@@ -1,7 +1,7 @@
 <section>
     <div class="d-flex justify-content-between mb-3">
         <nz-radio-group class="mb-2" [(ngModel)]="selectedIndex" (ngModelChange)="getLoansList()">
-            <label nz-radio-button [nzValue]="0"><span>All</span></label>
+            <!-- <label nz-radio-button [nzValue]="0"><span>All</span></label> -->
             <label nz-radio-button *ngFor="let item of tabSets" [nzValue]="item?.id"><span>{{item?.name}}</span></label>
         </nz-radio-group>
         <button  nz-button nzType="primary" (click)="exportLoanList()">Export</button>

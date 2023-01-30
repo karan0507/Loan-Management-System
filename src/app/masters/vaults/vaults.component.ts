@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { Data } from '@angular/router';
 import { differenceInCalendarDays } from 'date-fns';
+import * as FileSaver from 'file-saver';
 import * as moment from 'moment';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
@@ -72,8 +73,9 @@ export class VaultsComponent implements OnInit {
     })
   }
 
-  getVaultsList(tableFilter?) {
-    this.api_call_loader['listLoader'] = true;
+  isExportLoading : boolean = false;
+  getVaultsList(tableFilter?, type?) {
+    
     let data = {}
     if (this.globalBranchData) {
       data['branch'] = this.globalBranchData;
@@ -109,14 +111,27 @@ export class VaultsComponent implements OnInit {
       data['lender'] = this.lenderId;
     }
 
-
+    if (type == 'exportValuts') {
+      data['export_excel'] = 'True';
+      this.isExportLoading = true
+    }else{
+      this.api_call_loader['listLoader'] = true;
+    }
     this.http.getVaultList(data).subscribe((res: any) => {
       if (res?.success) {
-        this.vaultsList = res?.data?.results
+        if(type == 'exportValuts'){
+          FileSaver.saveAs(res.data, 'Vaults.csv');
+          this.message.success('Vaults Data exported Successfully');
+          this.isExportLoading = false
+         }else{
+          this.vaultsList = res?.data?.results
         this.total_count = res?.data?.total_count
         this.api_call_loader['listLoader'] = false
+         }
+        
       } else {
-        this.message.error(res?.message)
+        this.message.error(res?.message);
+        this.isExportLoading = false
         this.api_call_loader['listLoader'] = false
       }
     })

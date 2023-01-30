@@ -2,6 +2,9 @@
     <button nz-button nzType="primary" class="ml-auto" routerLink="/masters/branches/add-branch">+ Add Branch</button>
 </div> -->
 <section>
+    <div class="d-flex justify-content-end mb-3">
+        <button  nz-button nzType="primary" (click)="getBranchList(null,'exportBranch')" [nzLoading]="isExportLoading">Export</button>
+    </div>
     <nz-card>
         <div class="row mb-3">
             <div class="col-xl-4 mb-xl-0 mb-2 d-flex">

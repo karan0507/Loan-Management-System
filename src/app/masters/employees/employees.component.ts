@@ -5,6 +5,7 @@ import { FormControl } from '@angular/forms';
 import { differenceInCalendarDays } from 'date-fns';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import * as moment from 'moment';
+import * as FileSaver from 'file-saver';
 
 @Component({
   selector: 'app-employees',
@@ -36,7 +37,6 @@ export class EmployeesComponent implements OnInit {
   isOkLoading: boolean = false;
   isCountModalOpen: boolean = false;
   isRoleModalOpen:boolean=false;
-
   // loader
   api_call_loader = {
     'listLoader': false,
@@ -73,8 +73,9 @@ export class EmployeesComponent implements OnInit {
     })
   }
 
-  getEmployeeList(tableFilter?) {
-    this.api_call_loader['listLoader'] = true;
+  isExportLoading : boolean = false
+  getEmployeeList(tableFilter?,type?) {
+    
     let data = {}
     if (this.globalBranchData) {
       data['filter_by_branch'] = this.globalBranchData;
@@ -112,14 +113,27 @@ export class EmployeesComponent implements OnInit {
       data['page'] = 1
       data['designation'] = this._currDesignation;
     }
-
+    if(type == 'exportEmployee'){
+      this.isExportLoading = true
+      data['export_excel'] = 'True'
+    }else{
+      this.api_call_loader['listLoader'] = true;
+    }
+    // this.message.genr  
     this.http.getEmployeeList(data).subscribe((res: any) => {
       if (res?.success) {
+       if(type == 'exportEmployee'){
+        FileSaver.saveAs(res.data, 'Employee.csv');
+        this.message.success('Employee Data exported Successfully');
+        this.isExportLoading = false
+       }else{
         this.employeesList = res?.data?.results
         this.total_count = res?.data?.total_count
         this.api_call_loader['listLoader'] = false
+       }
       } else {
         this.message.error(res?.message)
+        this.isExportLoading = false
         this.api_call_loader['listLoader'] = false
       }
     })
