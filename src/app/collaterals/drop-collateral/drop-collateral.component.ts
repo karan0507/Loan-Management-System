@@ -109,9 +109,9 @@ export class DropCollateralComponent implements OnInit {
     } else { this.api_call_loader['listLoader'] = true }
     this.http.getCollateralDropRequestList(data).subscribe((res: any) => {
       if (res?.success) {
-        if (type == 'exportDrop') {
-          FileSaver.saveAs(res.data, 'Drop.csv');
-          this.message.success('Drop Data exported Successfully');
+        if (type == 'exportDropRequest') {
+          FileSaver.saveAs(res.data, 'DropRequest.csv');
+          this.message.success('DropRequest Data exported Successfully');
         } else {
           this.collatralsList = res?.data;
           this.total_count = res?.total_count;
