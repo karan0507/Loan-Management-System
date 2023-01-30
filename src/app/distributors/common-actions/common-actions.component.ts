@@ -118,7 +118,7 @@ export class CommonActionsComponent implements OnInit {
           }
         })
       } else {
-        formData.append('distributor_firm', this._currDocumentData?.distributor_firm)
+        
         if (this._currDocumentData?.kyc_document_id) {
           formData.append('id', this._currDocumentData?.kyc_document_id)
         }
@@ -134,6 +134,8 @@ export class CommonActionsComponent implements OnInit {
         }
         if (this.isAuthUser) {
           formData.append('distributor_user', this._currDocumentData?.distributor_user)
+        }else{
+          formData.append('distributor_firm', this._currDocumentData?.distributor_firm)
         }
         let url = this.isAuthUser ? this.http.uploadAuthUserKycDocs(formData) : this.http.uploadDistributorKycDocuments(formData)
         url.subscribe((res: any) => {

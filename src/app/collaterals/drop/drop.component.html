@@ -2,10 +2,15 @@
     <button nz-button nzType="primary" [routerLink]="['schedule-pickup']" class="ml-auto  text-white">+ Schedule
         Pickup</button>
 </div> -->
-<nz-radio-group class="mb-2" [(ngModel)]="selectedIndex" (ngModelChange)="onTabChange($event)">
-    <label nz-radio-button [nzValue]="0"><span>All</span></label>
-    <label nz-radio-button *ngFor="let item of tabSets" [nzValue]="item?.id"><span>{{item?.name}}</span></label>
-</nz-radio-group>
+<div class="d-flex justify-content-between mb-3">
+    <nz-radio-group class="mb-2" [(ngModel)]="selectedIndex" (ngModelChange)="onTabChange($event)">
+        <label nz-radio-button [nzValue]="0"><span>All</span></label>
+        <label nz-radio-button *ngFor="let item of tabSets" [nzValue]="item?.id"><span>{{item?.name}}</span></label>
+    </nz-radio-group>
+    <button nz-button nzType="primary" (click)="getDropData(null,'exportDrop')"
+        [nzLoading]="isExportLoading">Export</button>
+
+</div>
 <section>
     <nz-card>
         <div class="row">
@@ -65,7 +70,7 @@
                 </div>
             </div>
         </div>
-        <div class="totalCount">
+        <div class="totalCount" *ngIf="!isCalendarView">
             <nz-table #rowSelectionTable [nzData]="dropDataSet" [nzTotal]="total_count" [nzFrontPagination]="false"
                 [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
                 [nzShowTotal]="botTotalCount" (nzQueryParams)="dropDataSet[0] ? getDropData($event) : null"
@@ -202,6 +207,15 @@
                     <b>{{total_count}} Results Found </b>
                 </div>
             </ng-template>
+        </div>
+        <div *ngIf="isCalendarView" class="row">
+            <div class="col-md-12">
+                <nz-card [nzLoading]="api_call_loader['listLoader']">
+                    <app-calendar-view [eventsData]="dropDataSet"></app-calendar-view>
+                </nz-card>
+                <!-- <mwl-calendar-month-view [viewDate]="viewDate" [events]="events">
+                </mwl-calendar-month-view> -->
+            </div>
         </div>
     </nz-card>
 </section>

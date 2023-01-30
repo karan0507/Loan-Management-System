@@ -1,6 +1,7 @@
 import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators, FormBuilder } from '@angular/forms';
 import { differenceInCalendarDays } from 'date-fns';
+import * as FileSaver from 'file-saver';
 import * as moment from 'moment';
 import { valueFunctionProp } from 'ng-zorro-antd/core/util';
 import { NzMessageService } from 'ng-zorro-antd/message';
@@ -59,27 +60,27 @@ export class LendersComponent implements OnInit {
   }
 
 
+  isExportLoading: boolean = false;
+  getLendersList(tableFilter?, type?) {
 
-  getLendersList(tableFilter?) {
-    this.api_call_loader['listLoader'] = true;
     let data = {}
 
     if (this.searchValue) {
       this.page = 1
-       data['keyword'] = this.searchValue;
-     }
- 
-     if (this.dateFilterValues && (this.dateFilterValues[0])) {
-       this.page = 1
-       data['from_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD");
-       data['to_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD");
-     }
- 
-     if (this.status) {
-       this.page = 1
-       data['status_id'] = this.status;
-     }
- 
+      data['keyword'] = this.searchValue;
+    }
+
+    if (this.dateFilterValues && (this.dateFilterValues[0])) {
+      this.page = 1
+      data['from_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD");
+      data['to_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD");
+    }
+
+    if (this.status) {
+      this.page = 1
+      data['status_id'] = this.status;
+    }
+
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;
       this.globalPageSize = tableFilter?.pageSize;
@@ -90,22 +91,34 @@ export class LendersComponent implements OnInit {
       data['page'] = this.page
       data['limit'] = this.globalPageSize
     }
-    this.lendersList  = []
+    if (type == 'exportLenders') {
+      this.isExportLoading = true
+      data['export_excel'] = 'True'
+    } else {
+      this.api_call_loader['listLoader'] = true;
+    }
     this.http.getChildLendersList(data).subscribe((res: any) => {
       if (res?.success) {
-        this.lendersList = res?.data?.results
-        this.total_count = res?.data?.total_count
-        this.api_call_loader['listLoader'] = false
+        if (type == 'exportLenders') {
+          FileSaver.saveAs(res.data, 'Lenders.csv');
+          this.message.success('Lenders Data exported Successfully');
+          this.isExportLoading = false
+        } else {
+          this.lendersList = res?.data?.results
+          this.total_count = res?.data?.total_count
+          this.api_call_loader['listLoader'] = false
+        }
       } else {
         this.message.error(res?.message)
         this.api_call_loader['listLoader'] = false
+        this.isExportLoading = false
       }
     })
   }
 
   // reset all filters
   resetFilters() {
-    this.page =1;
+    this.page = 1;
     this.globalPageSize = 30
     this.searchValue = null;
     this.dateFilterValues = null;
