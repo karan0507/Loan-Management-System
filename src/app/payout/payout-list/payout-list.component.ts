@@ -20,7 +20,7 @@ export class PayoutListComponent implements OnInit {
 
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
-    differenceInCalendarDays(current, new Date()) < 0;
+    differenceInCalendarDays(current, new Date()) > 0;
   customRanges = {
     Today: [new Date(), new Date()],
     'Last 7 days': [new Date().setDate(new Date().getDate() - 7), new Date()],
@@ -39,7 +39,8 @@ export class PayoutListComponent implements OnInit {
   api_call_loader = {
     'listLoader': false,
     'button': false,
-    'lmsList': false
+    'lmsList': false,
+    'transactionList':false
   }
   //  Table attributes
   dateFilterValues: any;
@@ -60,27 +61,18 @@ export class PayoutListComponent implements OnInit {
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
+    this.statusChangeForm = this.formBuilder.group({
+      transaction_id: [null, [Validators.required]],
+      paid_at: [null, [Validators.required]],
+    })
     this.acRoute.queryParams.subscribe((res: any) => {
       this.getPayoutList()
-      // if (res['tabSection']) {
-      //   this.selectedIndex = Number(res['tabSection']);
-      // } else {
-      //   this.selectedIndex = 1
-      // }
-      // this.selectedIndex == 1 ? this.getPayoutList() : this.getLMSPayoutList()
     })
-
   }
 
 
-  // onTabChange(event) {
-  //   this.selectedIndex = event
-  //   this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.selectedIndex } });
-  // }
-
   isExportLoading: boolean = false;
   getPayoutList(tableFilter?, type?) {
-
     let data = {}
     if (this.searchValue) {
       this.page = 1;
@@ -135,6 +127,7 @@ export class PayoutListComponent implements OnInit {
 
   expandSet = new Set<number>();
   onExpandChange(id: number, checked: boolean, item): void {
+    this._currArrayId = id;
     if (checked) {
       this.expandSet.add(id);
       this.getTransactionDetails(item?.loan_disbursement?.loan_request_id, id)
@@ -146,42 +139,22 @@ export class PayoutListComponent implements OnInit {
 
   innerTableLoader: boolean = false;
   getTransactionDetails(loan_id, id) {
+
     if (!loan_id) { return }
     let data = {}
     data['loan_request_id'] = loan_id
+    this.api_call_loader['transactionList'] = true
     this.http.getTransactionDetailPayout(data).subscribe((res: any) => {
       if (res.success) {
         this.payoutList[id]['transactionListDetails'] = res?.data;
-        console.log(this.payoutList[id]);
-
+        this.api_call_loader['transactionList'] = false
+      }else{
+       this.api_call_loader['transactionList'] = false
       }
     })
 
   }
 
-  // getLMSPayoutList(tableFilter?) {
-  //   this.api_call_loader['lmsList'] = true
-  //   let data = {}
-  //   if (tableFilter) {
-  //     this.lmsPage = tableFilter?.pageIndex;
-  //     this.lmsLimit = tableFilter?.pageSize;
-  //     data['page'] = this.lmsPage
-  //     data['limit'] = this.lmsLimit
-  //   } else {
-  //     data['page'] = this.lmsPage
-  //     data['limit'] = this.lmsLimit
-  //   }
-  //   this.lmsListData  = []
-  //   this.http.getLMSPayoutList(data).subscribe((res: any) => {
-  //     if (res?.success) {
-  //       this.lmsListData = res?.data;
-  //       this.lms_total_count = res?.total_count
-  //       this.api_call_loader['lmsList'] = false
-  //     } else {
-  //       this.api_call_loader['lmsList'] = false
-  //     }
-  //   })
-  // }
   resetFilters() {
     this.dateFilterValues = null;
     this.status = null
@@ -211,23 +184,23 @@ export class PayoutListComponent implements OnInit {
   statusChangeForm: FormGroup;
   payoutId: any;
   isStatusModal: boolean = false;
-  openModal(isStatusModal, id?) {
+  _currArrayId: any;
+
+  openModal(isStatusModal, id?, item?) {
+    this._currTransactionData = item;
     this.isModalOpen = true;
     this.isStatusModal = isStatusModal;
     this.payoutId = id;
-    if (isStatusModal) {
-      this.statusChangeForm = this.formBuilder.group({
-        status: [null, [Validators.required]],
-        remark: [null],
-      })
-    } else {
-      this.payoutRegisForm = this.formBuilder.group({
-        start_date: [null, [Validators.required]],
-        end_date: [null, [Validators.required]],
-        loan_detail: [null, [Validators.required]],
-        remarks: [null],
-      })
-    }
+    // if (isStatusModal) {
+     
+    // } else {
+    //   this.payoutRegisForm = this.formBuilder.group({
+    //     start_date: [null, [Validators.required]],
+    //     end_date: [null, [Validators.required]],
+    //     loan_detail: [null, [Validators.required]],
+    //     remarks: [null],
+    //   })
+    // }
 
   }
 
@@ -235,47 +208,73 @@ export class PayoutListComponent implements OnInit {
     this.api_call_loader['button'] = true;
     let formData = new FormData();
 
-    if (this.isStatusModal) {
-      formData.append('is_paid', this.statusChangeForm.get('status').value);
+    // if (this.isStatusModal) {
+    //   formData.append('is_paid', this.statusChangeForm.get('status').value);
 
-      this.http.generatePayoutCopy(this.payoutId, formData).subscribe(res => {
-        if (res?.success) {
-          this.api_call_loader['button'] = false;
-          this.message.success(res?.message);
-          this.getPayoutList();
-          this.isModalOpen = false;
-        } else {
-          this.message.error(res?.message);
-          this.api_call_loader['button'] = false;
-        }
-      }, err => this.api_call_loader['button'] = false);
-    } else {
-      formData.append('start_date', moment(this.payoutRegisForm.get('start_date').value).format("YYYY-MM-DD"));
-      formData.append('end_date', moment(this.payoutRegisForm.get('end_date').value).format("YYYY-MM-DD"));
-      formData.append('loan_detail', this.payoutRegisForm.get('loan_detail').value);
-      formData.append('remarks', this.payoutRegisForm.get('remarks').value);
+    //   this.http.generatePayoutCopy(this.payoutId, formData).subscribe(res => {
+    //     if (res?.success) {
+    //       this.api_call_loader['button'] = false;
+    //       this.message.success(res?.message);
+    //       this.getPayoutList();
+    //       this.isModalOpen = false;
+    //     } else {
+    //       this.message.error(res?.message);
+    //       this.api_call_loader['button'] = false;
+    //     }
+    //   }, err => this.api_call_loader['button'] = false);
+    // } else {
+    //   formData.append('start_date', moment(this.payoutRegisForm.get('start_date').value).format("YYYY-MM-DD"));
+    //   formData.append('end_date', moment(this.payoutRegisForm.get('end_date').value).format("YYYY-MM-DD"));
+    //   formData.append('loan_detail', this.payoutRegisForm.get('loan_detail').value);
+    //   formData.append('remarks', this.payoutRegisForm.get('remarks').value);
 
-      this.http.generatePayout(formData).subscribe(res => {
-        if (res?.success) {
-          this.api_call_loader['button'] = false;
-          this.message.success(res?.message);
-          this.getPayoutList();
-          this.isModalOpen = false;
-        } else {
-          this.message.error(res?.message);
-          this.api_call_loader['button'] = false;
-        }
-      }, err => this.api_call_loader['button'] = false);
-    }
+    //   this.http.generatePayout(formData).subscribe(res => {
+    //     if (res?.success) {
+    //       this.api_call_loader['button'] = false;
+    //       this.message.success(res?.message);
+    //       this.getPayoutList();
+    //       this.isModalOpen = false;
+    //     } else {
+    //       this.message.error(res?.message);
+    //       this.api_call_loader['button'] = false;
+    //     }
+    //   }, err => this.api_call_loader['button'] = false);
+    // }
   }
 
-  getLoansList() {
-    let data = {}
-    this.http.getLMSLoansList(data).subscribe((res: any) => {
-      if (res?.success) {
-        this.loanList = res?.data?.results
+  _currTransactionData: any;
+  handleSumbit() {
+    this.api_call_loader['button'] = true;
+    let formData = new FormData();
+    formData.append('payout', this.payoutId);
+    formData.append('transaction_id', this.statusChangeForm.get('transaction_id').value);
+    formData.append('paid_at', moment(this.statusChangeForm.get('paid_at').value).format("YYYY-MM-DD HH:mm:ss"));
+    this.http.changePayoutStatus(formData).subscribe((res: any) => {
+      if (res.success) {
+        this.message.success(res.message);
+        this.api_call_loader['button'] = false;
+        this.getTransactionDetails(this._currTransactionData?.loan_disbursement?.loan_request_id, this._currArrayId)
+        this._currArrayId = null;
+        this._currTransactionData = null;
+        this.isModalOpen = false;
+        this.isStatusModal = false
+      } else {
+        this.message.error(res.message);
+        this.api_call_loader['button'] = false;
       }
     })
   }
 
+  // getLoansList() {
+  //   let data = {}
+  //   this.http.getLMSLoansList(data).subscribe((res: any) => {
+  //     if (res?.success) {
+  //       this.loanList = res?.data?.results
+  //     }
+  //   })
+  // }
+
+  saveInvoice(data){
+    FileSaver.saveAs(data,'Files')
+  }
 }

@@ -687,6 +687,10 @@ export class HttpService {
     return this.http.get(this.url + 'payout/get-generated-payout-list/', { params: data });
   }
 
+  public changePayoutStatus(formData): Observable<any> {
+    return this.http.post(this.url + 'payout/updated-payout-transaction-status/', formData)
+  }
+
   // Dashboard API List
   public getDashboardLoanData(data) {
     return this.http.get(this.url + 'loan/main_dashboard-loan/', { params: data });

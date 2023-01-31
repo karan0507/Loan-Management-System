@@ -10,6 +10,7 @@ import { ThemeConstantService } from 'src/app/shared/services/theme-constant.ser
 import { th } from 'date-fns/locale';
 import * as moment from 'moment';
 import { differenceInCalendarDays } from 'date-fns';
+import * as FileSaver from 'file-saver';
 
 @Component({
     selector: 'app-view-distributor',
@@ -314,6 +315,9 @@ export class ViewDistributorComponent implements OnInit {
 
     handleCancel() {
         this.isModalOpen = false;
+        this._currArrayId = null;
+        this._currTransactionData = null;
+        this.isStatusModal = false;
         this._currPayoutData = null;
         this.isPayoutAddEdit = false;
         this.isPayoutSectionOpen = false;
@@ -873,32 +877,6 @@ export class ViewDistributorComponent implements OnInit {
         })
     }
 
-
-    expandSet = new Set<number>();
-    onExpandChange(id: number, checked: boolean, item): void {
-      if (checked) {
-        this.expandSet.add(id);
-        this.getTransactionDetails(item?.loan_disbursement?.loan_request_id, id)
-  
-      } else {
-        this.expandSet.delete(id);
-      }
-    }
-  
-    innerTableLoader: boolean = false;
-    getTransactionDetails(loan_id, id) {
-      if (!loan_id) { return }
-      let data = {}
-      data['loan_request_id'] = loan_id
-      this.http.getTransactionDetailPayout(data).subscribe((res: any) => {
-        if (res.success) {
-          this.payoutListData[id]['transactionListDetails'] = res?.data;
-  
-        }
-      })
-  
-    }
-
     openPayoutModal(data) {
         this.payoutForm.reset()
         if (data) {
@@ -938,6 +916,77 @@ export class ViewDistributorComponent implements OnInit {
                 this.message.error(res?.message);
                 this.payoutBtnLoader = false
             }
+        })
+    }
+
+
+    expandSet = new Set<number>();
+    onExpandChange(id: number, checked: boolean, item): void {
+        if (checked) {
+            this.expandSet.add(id);
+            this._currArrayId = id;
+            this.getTransactionDetails(item?.loan_disbursement?.loan_request_id, id)
+        } else {
+            this.expandSet.delete(id);
+        }
+    }
+
+    getTransactionDetails(loan_id, id) {
+        if (!loan_id) { return }
+        let data = {}
+        data['loan_request_id'] = loan_id
+        this.api_call_loader['transactionList'] = true
+        this.http.getTransactionDetailPayout(data).subscribe((res: any) => {
+            if (res.success) {
+                this.payoutListData[id]['transactionListDetails'] = res?.data;
+                this.api_call_loader['transactionList'] = false
+                // this.message.error(res.message);
+            } else {
+                this.api_call_loader['transactionList'] = false
+                this.message.error(res.message);
+            }
+        })
+    }
+
+    saveInvoice(data) {
+        FileSaver.saveAs(data, 'Files')
+    }
+
+    isStatusModal: boolean = false;
+
+    api_call_loader = { 'button': false, 'transactionList': false }
+    _currTransactionData: any;
+    _currArrayId: any
+    payoutId: any
+    handleSumbit() {
+        this.api_call_loader['button'] = true;
+        let formData = new FormData();
+        formData.append('payout', this.payoutId);
+        formData.append('transaction_id', this.statusChangeForm.get('transaction_id').value);
+        formData.append('paid_at', moment(this.statusChangeForm.get('paid_at').value).format("YYYY-MM-DD HH:mm:ss"));
+        this.http.changePayoutStatus(formData).subscribe((res: any) => {
+            if (res.success) {
+                this.message.success(res.message);
+                this.api_call_loader['button'] = false;
+                this.getTransactionDetails(this._currTransactionData?.loan_disbursement?.loan_request_id, this._currArrayId)
+                this._currArrayId = null;
+                this._currTransactionData = null;
+                this.isModalOpen = false;
+                this.isStatusModal = false
+            } else {
+                this.message.error(res.message);
+                this.api_call_loader['button'] = false;
+            }
+        })
+    }
+    statusChangeForm: FormGroup
+    openModal(id, item) {
+        this._currTransactionData = item;
+        this.isModalOpen = true;
+        this.payoutId = id;
+        this.statusChangeForm = this.fb.group({
+            transaction_id: [null, [Validators.required]],
+            paid_at: [null, [Validators.required]],
         })
     }
 
