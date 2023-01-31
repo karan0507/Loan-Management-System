@@ -923,7 +923,7 @@
                                     <tr>
                                         <th nzWidth="3rem"></th>
                                         <th nzWidth="5rem">Sr no.</th>
-                                        <th nzWidth="10rem">Jeweller Partner</th>
+                                        <!-- <th nzWidth="10rem">Jeweller Partner</th> -->
                                         <th nzWidth="10rem">Loan ID</th>
                                         <th nzWidth="10rem">Customer</th>
                                         <th nzWidth="10rem">Scheme</th>
@@ -939,7 +939,6 @@
                                         <th nzWidth="10rem">Interest Payout Amount</th>
                                         <th nzWidth="10rem">Kvix Valuation Payout Amount</th>
                                         <th nzWidth="10rem">Kvix Interest Payout Amount</th>
-                                        <th nzWidth="5rem" nzRight>Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -948,15 +947,16 @@
                                             <td nzWidth="3rem" [nzExpand]="expandSet.has(i)"
                                                 (nzExpandChange)="onExpandChange(i, $event,item)"></td>
                                             <td nzWidth="5rem" *ngIf="payoutListPage === 1">{{i+1}}</td>
-                                            <td nzWidth="5rem" *ngIf="payoutListPage > 1">{{((payoutListPage-1)*payoutListLimit)+(i+1)}}</td>
+                                            <td nzWidth="5rem" *ngIf="payoutListPage > 1">
+                                                {{((payoutListPage-1)*payoutListLimit)+(i+1)}}</td>
 
-                                            <td nzWidth="10rem">{{item?.loan_disbursement?.distributor_firm?.firm_name ?
+                                            <!-- <td nzWidth="10rem">{{item?.loan_disbursement?.distributor_firm?.firm_name ?
                                                 item?.loan_disbursement?.distributor_firm?.firm_name : '-'}}
                                                 <span *ngIf="item?.loan_disbursement?.distributor_firm?.firm_code"> <br>
                                                     {{item?.loan_disbursement?.distributor_firm?.firm_code ?
                                                     item?.loan_disbursement?.distributor_firm?.firm_code : '-'}}
                                                 </span>
-                                            </td>
+                                            </td> -->
                                             <td nzWidth="10rem">{{item?.loan_disbursement?.loan_unique_id ?
                                                 item?.loan_disbursement?.loan_unique_id : '-'}}</td>
                                             <td nzWidth="10rem">{{item?.loan_disbursement?.customer?.first_name ?
@@ -1000,35 +1000,16 @@
                                                 item?.calculated_details?.payout_details?.kvix_interest_rate_amount :
                                                 '0'}}</td>
 
-
-
-                                            <td nzWidth="5rem" nzRight>
-                                                <div>
-                                                    <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
-                                                        [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
-                                                        [nzDropdownMenu]="latestUploadDropDown">
-                                                        <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                                                    </a>
-                                                    <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                                        <ul nz-menu>
-                                                            <li nz-menu-item (click)="openModal(true, item?.id)"
-                                                                *ngxPermissionsOnly="'payout_status_change'">
-                                                                <span class="m-l-5">Status change</span>
-                                                            </li>
-                                                        </ul>
-                                                    </nz-dropdown-menu>
-                                                </div>
-                                            </td>
-
                                         </tr>
                                         <tr [nzExpand]="expandSet.has(i)">
                                             <nz-table #basicTable [nzData]="item?.transactionListDetails"
                                                 [nzFrontPagination]="false" [nzShowSizeChanger]="false"
-                                                [nzPageIndex]="page" [nzShowSizeChanger]="true"
+                                                [nzPageIndex]="page" [nzShowSizeChanger]="true"  [nzLoading]="_currArrayId == i ? api_call_loader['transactionList'] : false"
                                                 [nzPageSize]="globalPageSize" [nzScroll]="{ x: '1500px', y: '50vh' }">
                                                 <thead>
                                                     <tr>
                                                         <th nzWidth="5rem">Sr no.</th>
+                                                        <th nzWidth="10rem">Payout Name</th>
                                                         <th nzWidth="10rem">Payout Date</th>
                                                         <th nzWidth="10rem">Transaction ID</th>
                                                         <th nzWidth="10rem">RazorpayX ID</th>
@@ -1037,6 +1018,8 @@
                                                         <th nzWidth="10rem">Total Amount</th>
                                                         <th nzWidth="10rem">Status</th>
                                                         <th nzWidth="10rem">Paid At</th>
+                                                        <th nzWidth="10rem">Jeweller Invoice</th>
+                                                        <th nzWidth="10rem">METAVERSE Invoice</th>
                                                         <th nzWidth="5rem" nzRight>Action</th>
                                                     </tr>
                                                 </thead>
@@ -1045,19 +1028,27 @@
                                         <tr>
                                             <td nzWidth="5rem">{{j+1}}</td>
 
+                                            <td nzWidth="10rem">{{data?.payout_name ? data?.payout_name : '-'}}</td>
                                             <td nzWidth="10rem">{{data?.payout_date ? data?.payout_date : '-'}}</td>
+                                            
                                             <td nzWidth="10rem">{{data?.txn_unique_id ? data?.txn_unique_id : '-'}}</td>
-                                            <td nzWidth="10rem">{{data?.razorpay_txn_id ? data?.razorpay_txn_id : '-'}}
-                                            </td>
-
+                                            <td nzWidth="10rem">{{data?.razorpay_txn_id ? data?.razorpay_txn_id : '-'}} </td>
+            
                                             <td nzWidth="10rem">₹{{data?.amount ? data?.amount : '0'}}</td>
                                             <td nzWidth="10rem">₹{{data?.gst_amount ? data?.gst_amount : '0'}}</td>
                                             <td nzWidth="10rem">₹{{data?.total_amount ? data?.total_amount : '0'}}</td>
                                             <td nzWidth="10rem">{{data?.payout_statis ? data?.payout_statis : '-'}}</td>
-                                            <td nzWidth="10rem">{{data?.payout_date ? data?.payout_date : '-'}}</td>
-
+                                            <td nzWidth="10rem">{{data?.paid_at ? (data?.paid_at | date:'medium') : '-'}}</td>
+                                            <td nzWidth="10rem"><span nz-icon nzType="file-pdf" (click)="saveInvoice(data?.jeweller_to_meta_invoice)" class="text-danger" nzTheme="outline"></span></td>
+                                            <td nzWidth="10rem"><span nz-icon nzType="file-pdf" (click)="saveInvoice(data?.meta_to_vicky_invoice)"  class="text-danger" nzTheme="outline"></span></td>
+            
                                             <td nzWidth="5rem" nzRight>
-                                                <div>
+                                                <ng-template #alreadyPaid>
+                                                    <span nz-icon nzType="check-circle" class="text-success"
+                                                        nzTheme="twotone"></span>
+                                                </ng-template>
+            
+                                                <div *ngIf=" data?.payout_statis == 'Not Paid'; else alreadyPaid">
                                                     <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
                                                         [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
                                                         [nzDropdownMenu]="latestUploadDropDown">
@@ -1065,9 +1056,10 @@
                                                     </a>
                                                     <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
                                                         <ul nz-menu>
-                                                            <li nz-menu-item (click)="openModal(true, data?.pk)"
+                                                            <li nz-menu-item
+                                                                (click)="_currArrayId = i; isStatusModal = true; openModal(data?.pk, item)"
                                                                 *ngxPermissionsOnly="'payout_status_change'">
-                                                                <span class="m-l-5">Status change</span>
+                                                                <span class="m-l-5">Update Status</span>
                                                             </li>
                                                         </ul>
                                                     </nz-dropdown-menu>
@@ -1404,8 +1396,6 @@
                 </nz-card>
             </section>
 
-
-
         </nz-tab>
     </nz-tabset>
     <ng-template #extraTemplate>
@@ -1432,24 +1422,10 @@
     <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent"
         [nzWidth]="isAgreementView ? 1000 : (isPayoutSectionOpen ? 800 :550)"
         [nzStyle]="isAgreementView ? { top: '20px'} : ''" [nzBodyStyle]="isAgreementView ? {height:'85vh'} : ''"
-        [nzTitle]="isAgreementView || isAgreementUpload || isUpdateStatus || isPayoutSectionOpen ? title : null"
+        [nzTitle]="title"
         [nzClosable]="true " (nzOnCancel)="handleCancel()"
-        [nzFooter]="isAgreementView || isUpdateStatus || isAgreementUpload || isPayoutSectionOpen ? footer :null">
+        [nzFooter]="footer">
 
-        <!-- <section *ngIf="isInActiveUser">
-            <div class="d-flex flex-column justify-content-center">
-                <img src="../../../assets/images/icons/fluent_person-delete-20-regular.svg" class="align-self-center">
-                <h3 class="text-center my-3">This action will deactivate this account</h3>
-                <p class="text-center">If required, you can activate this account after 15 days</p>
-                <h6 class="text-center my-3">Are you sure?</h6>
-                <div class="d-flex justify-content-center">
-                    <button nz-button class="text-black border-dark" (click)="handleCancel()" nzType="default"
-                        nzGhost>Cancel</button>
-                    <button nz-button nzType="primary" class="ml-3  text-white border-0">Ok</button>
-
-                </div>
-            </div>
-        </section> -->
         <section *ngIf="isAgreementView">
 
             <div style="height: 80vh;" *ngIf="_curragreementData else noAgreement">
@@ -1583,12 +1559,46 @@
             </form>
         </section>
 
+        <section *ngIf="isStatusModal">
+            <form nz-form [formGroup]="statusChangeForm">
+                <div class="row">
+                    <div class="col-md-12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="9" class=" text-left">Transaction Number:</nz-form-label>
+                            <nz-form-control [nzSpan]="14" [nzErrorTip]="statusErrorTpl">
+                                <input type="text" nz-input formControlName="transaction_id"
+                                    placeholder="Enter Transaction No." />
+                                <ng-template #statusErrorTpl let-control>
+                                    <ng-container *ngIf="control.hasError('required')">Please enter Transaction
+                                        No.</ng-container>
+                                </ng-template>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                    <div class="col-md-12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="9" class=" text-left">Paid At:</nz-form-label>
+                            <nz-form-control [nzSpan]="14" [nzErrorTip]="statusErrorTpl">
+                                <nz-date-picker nzShowTime nzFormat="yyyy-MM-dd HH:mm:ss"
+                                [nzDisabledDate]="disabledDate" formControlName="paid_at"></nz-date-picker>
+                                <ng-template #statusErrorTpl let-control>
+                                    <ng-container *ngIf="control.hasError('required')">Please Select Paid
+                                        Date</ng-container>
+                                </ng-template>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                </div>
+            </form>
+        </section>
+
     </nz-modal>
     <ng-template #title>
         <h6 *ngIf="isAgreementView">View Agreement</h6>
         <h6 *ngIf="isAgreementUpload">Uplaod Agreement</h6>
         <h6 *ngIf="isUpdateStatus">Update Status</h6>
         <h6 *ngIf="isPayoutSectionOpen">{{isPayoutAddEdit ? 'Edit Payout' : 'Add Payout'}}</h6>
+        <h6 *ngIf="isStatusModal">Update Payout Status</h6>
 
     </ng-template>
     <ng-template #footer>
@@ -1605,6 +1615,9 @@
 
         <button nz-button *ngIf="isPayoutSectionOpen" [disabled]="payoutForm.invalid" nzType="primary"
             class=" text-white border-0" [nzLoading]="payoutBtnLoader" (click)="savePayoutData()">Save</button>
+       
+            <button nz-button *ngIf="isStatusModal" [disabled]="statusChangeForm.invalid" nzType="primary"
+            class=" text-white border-0" [nzLoading]="api_call_loader['button']" (click)="handleSumbit()">Save</button>
 
     </ng-template>
 </section>

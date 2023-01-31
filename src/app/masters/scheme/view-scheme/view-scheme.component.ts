@@ -27,6 +27,7 @@ export class ViewSchemeComponent implements OnInit {
   schemeList:any[];
   cardLoader:boolean;
   schemeId:any;
+  jewllerPartnerList:any = []
   getSchemeDetails(){
     this.cardLoader=true;    
     this.acRoute.queryParams.subscribe((res: any) => {

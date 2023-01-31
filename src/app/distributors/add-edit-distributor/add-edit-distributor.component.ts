@@ -250,7 +250,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     data.append('latitude', this.distributorForm.get('lat').value);
     data.append('longitude', this.distributorForm.get('long').value);
     data.append('radius', this.distributorForm.get('radius').value);
-    data.append('firm_license_number', this.distributorForm.get('license').value);
+    data.append('firm_gst_number', this.distributorForm.get('license').value);
     // data.append('license_copy', this._currentFileName);
     data.append('distributor_firm_branch', JSON.stringify([this.distributorForm.get('branchId').value]));
     data.append('lenders_assigned', JSON.stringify([this.distributorForm.get('lenders_assigned').value]));
@@ -325,7 +325,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
         //   this.distributorForm.get('state').patchValue(this.currentDistributorDetials?.full_address ? this.currentDistributorDetials?.full_address?.state : '')
         // }
 
-        this.distributorForm.get('license').patchValue(this.currentDistributorDetials?.firm_license_number ? this.currentDistributorDetials?.firm_license_number : '')
+        this.distributorForm.get('license').patchValue(this.currentDistributorDetials?.firm_gst_number ? this.currentDistributorDetials?.firm_gst_number : '')
         this.distributorForm.get('lat').patchValue(this.currentDistributorDetials?.latitude ? this.currentDistributorDetials?.latitude : '')
         this.distributorForm.get('long').patchValue(this.currentDistributorDetials?.longitude ? this.currentDistributorDetials?.longitude : '')
         this.distributorForm.get('radius').patchValue(this.currentDistributorDetials?.radius ? this.currentDistributorDetials?.radius : '')

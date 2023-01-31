@@ -105,9 +105,9 @@
                         <td>₹ {{data?.amount ? data?.amount : '-'}}</td>
                         <td>{{data?.remarks ? data?.remarks : '-'}}</td>
                         <td>{{data?.txn_status ? data?.txn_status : '-'}}</td>
-                        <td> <span *ngIf="data?.barcode_pdf;else noFIle" nz-icon nzType="file-pdf"
+                        <td> <span *ngIf="data?.gst_invoice;else noFIle" nz-icon nzType="file-pdf"
                             class="font-size-22 pointer text-danger"
-                            (click)="show(data?.barcode_pdf,data?.distributor_firm_barcode[0]?.distributor_firm)"
+                            (click)="show(data?.gst_invoice)"
                             nzTheme="outline"></span>
                         <!-- {{data?.barcode_pdf ? (data?.barcode_pdf | slice:0:20) + '...' : '-'}}</td> -->
                         <ng-template #noFIle>-</ng-template>
