@@ -22,10 +22,11 @@ import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import { SharedModule } from '../shared/shared.module';
 import { SchemeDetailsComponent } from './scheme/add-edit-scheme/scheme-details/scheme-details.component';
 import { NgxPermissionsModule } from 'ngx-permissions';
+import { PayoutSchemeComponent } from './payout-scheme/payout-scheme.component';
 
 
 @NgModule({
-  declarations: [EmployeesComponent, DeliveryPersonComponent, BranchesComponent, VaultsComponent, AddEmployeComponent, PasswordComponent, AddBranchComponent, AddVaultComponent, SchemeListComponent, AddEditSchemeComponent, ViewEmployeeComponent, ViewBranchComponent, ViewVaultComponent, ViewSchemeComponent, SchemeDetailsComponent],
+  declarations: [EmployeesComponent, DeliveryPersonComponent, BranchesComponent, VaultsComponent, AddEmployeComponent, PasswordComponent, AddBranchComponent, AddVaultComponent, SchemeListComponent, AddEditSchemeComponent, ViewEmployeeComponent, ViewBranchComponent, ViewVaultComponent, ViewSchemeComponent, SchemeDetailsComponent, PayoutSchemeComponent],
   imports: [
     CommonModule,
     MastersRoutingModule,

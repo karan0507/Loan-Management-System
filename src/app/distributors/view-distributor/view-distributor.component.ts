@@ -33,7 +33,8 @@ export class ViewDistributorComponent implements OnInit {
         'customer': false,
         'barcode': false,
         'lenders': false,
-        'payouts': false
+        'payouts': false,
+        'payoutsList': false
     }
     //Stacked Area Chart
     themeColors = this.colorConfig.get().colors;
@@ -272,9 +273,9 @@ export class ViewDistributorComponent implements OnInit {
         this.payoutForm = this.fb.group({
             loan_scheme: ['', [Validators.required]],
             payout_valuation_fees_rate: ['', [Validators.required, Validators.max(100), Validators.min(0)]],
-            payout_interest_rate: ['', [Validators.required, Validators.max(100), Validators.min(0)]], 
+            payout_interest_rate: ['', [Validators.required, Validators.max(100), Validators.min(0)]],
             kvix_valuation_fees_rate: ['', [Validators.required, Validators.max(100), Validators.min(0)]],
-            kvix_interest_rate: ['', [Validators.required, Validators.max(100), Validators.min(0)]],          
+            kvix_interest_rate: ['', [Validators.required, Validators.max(100), Validators.min(0)]],
         })
     }
 
@@ -409,6 +410,7 @@ export class ViewDistributorComponent implements OnInit {
             this.getDistributorBarcodesList()
             this.getDistributorLendersList()
             this.getDistributorPayout();
+            this.getPayoutList()
         } else if (this.selectedIndex == 1) {
             this.getDistributorDashboardDetails();
         } else if (this.selectedIndex == 2) {
@@ -426,6 +428,7 @@ export class ViewDistributorComponent implements OnInit {
         }
         else if (this.selectedIndex == 8) {
             this.getDistributorPayout();
+            this.getPayoutList()
         }
         // else if(this.selectedIndex == 6){
         //     this.getDistributorDashboardDetails();
@@ -817,7 +820,7 @@ export class ViewDistributorComponent implements OnInit {
         }
 
         data['distributor_firm'] = this._currDistributorId
-        this.payoutList = []
+        // this.payoutList = []
         this.http.getDistributorPayoutList(data).subscribe((res: any) => {
             if (res?.success) {
                 this.payoutList = res?.data
@@ -829,6 +832,71 @@ export class ViewDistributorComponent implements OnInit {
         }, error => {
             this.cardLoader['payouts'] = false
         })
+    }
+
+    payoutListPage = 1;
+    payoutListLimit = 30;
+    payoutTotalCount: any
+    payoutListData: any = []
+    getPayoutList(tableFilter?) {
+        let data = {}
+        // if (this.searchValue) {
+        //   this.page = 1;
+        //   data['search_param'] = this.searchValue
+        // }
+        // if (this.dateFilterValues) {
+        //   this.page = 1;
+        //   data['start_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
+        //   data['end_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
+        // }
+        data['distributor_firm'] = this._currDistributorId
+        if (tableFilter) {
+            this.payoutListPage = tableFilter?.pageIndex;
+            this.payoutListLimit = tableFilter?.pageSize;
+            data['page'] = this.payoutListPage
+            data['limit'] = this.payoutListLimit
+        } else {
+            data['page'] = this.payoutListPage
+            data['limit'] = this.payoutListLimit
+        }
+        this.cardLoader['payoutsList'] = false
+        this.http.getPayoutList(data).subscribe((res: any) => {
+            if (res?.success) {
+                this.payoutTotalCount = res?.total_count;
+                this.payoutListData = res?.data;
+                this.cardLoader['listLoader'] = false
+
+            } else {
+                this.message.error(res?.message)
+                this.cardLoader['listLoader'] = false
+            }
+        })
+    }
+
+
+    expandSet = new Set<number>();
+    onExpandChange(id: number, checked: boolean, item): void {
+      if (checked) {
+        this.expandSet.add(id);
+        this.getTransactionDetails(item?.loan_disbursement?.loan_request_id, id)
+  
+      } else {
+        this.expandSet.delete(id);
+      }
+    }
+  
+    innerTableLoader: boolean = false;
+    getTransactionDetails(loan_id, id) {
+      if (!loan_id) { return }
+      let data = {}
+      data['loan_request_id'] = loan_id
+      this.http.getTransactionDetailPayout(data).subscribe((res: any) => {
+        if (res.success) {
+          this.payoutListData[id]['transactionListDetails'] = res?.data;
+  
+        }
+      })
+  
     }
 
     openPayoutModal(data) {
@@ -843,7 +911,7 @@ export class ViewDistributorComponent implements OnInit {
             this.payoutForm.get('kvix_valuation_fees_rate').patchValue(data?.kvix_valuation_fees_rate)
             this.payoutForm.get('kvix_interest_rate').patchValue(data?.kvix_interest_rate)
         }
-        
+
         this.isModalOpen = true;
         this.isPayoutSectionOpen = true
     }
@@ -858,7 +926,7 @@ export class ViewDistributorComponent implements OnInit {
         formData.append('payout_interest_rate', this.payoutForm.get('payout_interest_rate').value)
         formData.append('kvix_valuation_fees_rate', this.payoutForm.get('kvix_valuation_fees_rate').value)
         formData.append('kvix_interest_rate', this.payoutForm.get('kvix_interest_rate').value)
-        
+
         let url = this.isPayoutAddEdit ? this.http.editDistributorPayoutData(this._currPayoutData.pk, formData) : this.http.addDistributorPayoutData(formData)
         url.subscribe((res: any) => {
             if (res.success) {

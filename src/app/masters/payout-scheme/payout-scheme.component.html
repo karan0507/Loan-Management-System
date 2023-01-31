@@ -1,0 +1,157 @@
+<div class="d-flex justify-content-end mb-3">
+    <button nz-button nzSize="small" nzType="primary" (click)="openPayoutModal()">+ Add Payout</button>
+</div>
+<nz-card>
+    <div class="totalCount">
+        <ng-template #payoutTotal>
+            <div *ngIf="payout_total_count" class="font-weight-semibold">
+                <b>{{payout_total_count ? payout_total_count : 0}} Results Found </b>
+            </div>
+        </ng-template>
+
+        <nz-table #basicTable [nzData]="payoutList" [nzTotal]="payout_total_count" [nzFrontPagination]="false"
+            [nzShowSizeChanger]="true" [nzPageIndex]="payoutPage" [nzPageSize]="payoutLimit" [nzShowTotal]="payoutTotal"
+            (nzQueryParams)="payoutList[0] ? getSchemePayoutList($event) : null" [nzLoading]="cardLoader['payouts']"
+            [nzScroll]="{ x: '1500px', y: '50vh' }">
+            <thead>
+                <tr>
+                    <th nzWidth="5rem">Sr no.</th>
+                    <th>Firm Name</th>
+                    <th>Scheme Name</th>
+                    <th>Scheme Code</th>
+                    <th>Valuation Fees Rate (%)</th>
+                    <th>Interest Rate (%)</th>
+                    <th>Kvix Valuation Fees Rate (%)</th>
+                    <th>Kvix Interest Rate (%)</th>
+                    <th>Action</th>
+                    <!-- <th>Action</th> -->
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let data of payoutList; index as i">
+                    <td nzWidth="5rem" *ngIf="payoutPage === 1">{{i+1}}</td>
+                    <td nzWidth="5rem" *ngIf="payoutPage > 1">{{((payoutPage-1)*payoutLimit)+(i+1)}}
+                    </td>
+                    <td>{{ data.distributor_firm ? data?.distributor_firm?.firm_name : '--' }}
+                        {{data.distributor_firm?.firm_code ? ' ' + data.distributor_firm?.firm_code :
+                        ''}}</td>
+                    <td>{{data?.loan_scheme ? data?.loan_scheme?.scheme_name : '--'}} </td>
+                    <td>{{data?.loan_scheme?.loan_scheme_code ? ' ' +
+                        data?.loan_scheme?.loan_scheme_code : '--'}}</td>
+                    <td>{{data?.payout_valuation_fees_rate ? data?.payout_valuation_fees_rate : '0'}}
+                    </td>
+                    <td>{{data?.payout_interest_rate ? (data?.payout_interest_rate) : '0'}}</td>
+                    <td>{{data?.kvix_valuation_fees_rate ? (data?.kvix_valuation_fees_rate) : '0'}}</td>
+                    <td>{{data?.kvix_interest_rate ? (data?.kvix_interest_rate) : '0'}}</td>
+                    <td>
+                        <button nz-button nzType="link" class="ml-3 border"
+                            (click)="openPayoutModal(data)">Edit</button>
+                    </td>
+                </tr>
+            </tbody>
+        </nz-table>
+    </div>
+</nz-card>
+
+
+<nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzWidth]="800"
+    [nzTitle]="isEdit ? 'Edit Payout' : 'Add Payout'" [nzClosable]="true " (nzOnCancel)="handleCancel()"
+    [nzFooter]="footer">
+    <ng-template #footer>
+        <button nz-button [disabled]="payoutForm.invalid" nzType="primary"
+            class=" text-white border-0" [nzLoading]="payoutBtnLoader" (click)="savePayoutData()">Save</button>
+    </ng-template>
+
+    <section>
+        <form nz-form [formGroup]="payoutForm" class="row">
+            <div class="row">
+                <div class="col-md-12">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="8" nzRequired class="text-left">Jweller Partner</nz-form-label>
+                        <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please select jweller partner'">
+                            <nz-select class="mr-2 mb-2" style="min-width: 20rem;" formControlName="jweller_partner"
+                                (nzFocus)="getJwellerPartnerList()" (nzOnSearch)="getJwellerPartnerList($event)"
+                                nzPlaceHolder="Select By Jweller Partner" nzShowSearch>
+                                <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                                    <span nz-icon nzType="loading" class="loading-icon"></span>
+                                    Loading Data...
+                                </nz-option>
+                                <nz-option *ngFor="let item of distributorList" [nzValue]="item?.id"
+                                    [nzLabel]="item?.firm_name + ' ' +item?.firm_code">
+                                </nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div class="col-md-12">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="8" nzRequired class="text-left">Scheme Name</nz-form-label>
+                        <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please select scheme name'">
+                            <nz-select class="mr-2 mb-2" style="min-width: 20rem;" formControlName="loan_scheme"
+                                (nzFocus)="getSchemeList()" (nzOnSearch)="getSchemeList($event)"
+                                nzPlaceHolder="Select By Scheme" nzShowSearch>
+                                <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                                    <span nz-icon nzType="loading" class="loading-icon"></span>
+                                    Loading Data...
+                                </nz-option>
+                                <nz-option *ngFor="let item of schemeList" [nzValue]="item?.id"
+                                    [nzLabel]="item?.scheme_name">
+                                </nz-option>
+                            </nz-select>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div class="col-md-12">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="8" class="text-left">Valuation Fees Rate</nz-form-label>
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter valuation fees rate!">
+
+                            <nz-input-group nzSearch [nzAddOnAfter]="'%'">
+                                <input type="text" nz-input formControlName="payout_valuation_fees_rate"
+                                    placeholder="Enter valuation fees rate" [disabled]="'true'" />
+                            </nz-input-group>
+
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div class="col-md-12">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="8" class="text-left">Interest Rate</nz-form-label>
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter interest rate!">
+                            <nz-input-group nzSearch [nzAddOnAfter]="'%'">
+                                <input type="text" nz-input formControlName="payout_interest_rate"
+                                    placeholder="Enter interest rate" [disabled]="'true'" />
+                            </nz-input-group>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+
+                <div class="col-md-12">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="8" class="text-left">Kvix Valuation Fees Rate</nz-form-label>
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter valuation fees rate!">
+
+                            <nz-input-group nzSearch [nzAddOnAfter]="'%'">
+                                <input type="text" nz-input formControlName="kvix_valuation_fees_rate"
+                                    placeholder="Enter valuation fees rate" [disabled]="'true'" />
+                            </nz-input-group>
+
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+                <div class="col-md-12">
+                    <nz-form-item>
+                        <nz-form-label [nzSpan]="8" class="text-left">Kvix Interest Rate</nz-form-label>
+                        <nz-form-control [nzSpan]="14" nzErrorTip="Please enter interest rate!">
+                            <nz-input-group nzSearch [nzAddOnAfter]="'%'">
+                                <input type="text" nz-input formControlName="kvix_interest_rate"
+                                    placeholder="Enter interest rate" [disabled]="'true'" />
+                            </nz-input-group>
+                        </nz-form-control>
+                    </nz-form-item>
+                </div>
+            </div>
+
+        </form>
+    </section>
+</nz-modal>

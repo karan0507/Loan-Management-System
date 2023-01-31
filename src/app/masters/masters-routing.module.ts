@@ -1,3 +1,4 @@
+import { PayoutSchemeComponent } from './payout-scheme/payout-scheme.component';
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { NgxPermissionsGuard } from 'ngx-permissions';
@@ -104,6 +105,23 @@ const routes: Routes = [
             btn_name: '+ Add Schemes',
             btn_url: '/masters/scheme/add-scheme',
             slug_name:'edit_scheme',
+            permissions: {
+              only: 'view_scheme',
+              redirectTo: 'authentication/error-1'
+          }
+          },
+        }
+      },
+      {
+        path: 'payouts',
+        component: PayoutSchemeComponent,
+        data: {
+          title: 'Payout Schemes',
+          parent: 'Masters',
+          canActivate: [NgxPermissionsGuard],
+          globalCommonData: {
+            hideBranchFilter: false,
+            hidGlobalButton: true,
             permissions: {
               only: 'view_scheme',
               redirectTo: 'authentication/error-1'
