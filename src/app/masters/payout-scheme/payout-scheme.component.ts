@@ -136,6 +136,7 @@ export class PayoutSchemeComponent implements OnInit {
   }
 
   handleCancel() {
+    this.payoutBtnLoader = false
     this.isModalOpen = false;
     this.isEdit = false;
   }
@@ -145,7 +146,7 @@ export class PayoutSchemeComponent implements OnInit {
         this.payoutBtnLoader = true
         let formData = new FormData();
 
-        // formData.append('distributor_firm', this._currDistributorId)
+        formData.append('distributor_firm', this.payoutForm.get('jweller_partner').value)
         formData.append('loan_scheme', this.payoutForm.get('loan_scheme').value)
         formData.append('payout_valuation_fees_rate', this.payoutForm.get('payout_valuation_fees_rate').value)
         formData.append('payout_interest_rate', this.payoutForm.get('payout_interest_rate').value)
@@ -163,6 +164,6 @@ export class PayoutSchemeComponent implements OnInit {
                 this.message.error(res?.message);
                 this.payoutBtnLoader = false
             }
-        })
+        },error=>{ this.payoutBtnLoader = false})
     }
 }
