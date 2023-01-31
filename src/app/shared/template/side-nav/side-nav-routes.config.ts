@@ -62,6 +62,15 @@ export const ROUTES: SideNavInterface[] = [
                 iconTheme: '',
                 submenu: []
             },
+            {
+                path: 'masters/payouts',
+                permission: 'view_scheme',
+                title: 'Payout Schemes',
+                iconType: '',
+                icon: '',
+                iconTheme: '',
+                submenu: []
+            },
         ]
     },
     {

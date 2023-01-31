@@ -27,6 +27,8 @@ export class CollatralsImagesInvoiceComponent implements OnInit {
   closeModal = new EventEmitter<any>()
   index = 0;
   ngOnInit(): void {
+    console.log(this.imageArray.collateral_rekognition);
+    
     // for (let index = 0; index < this.imageArray.length; index++) {
     //   this.imageArray[index]['collateral_rekognition'] = JSON.stringify(this.imageArray[index].collateral_rekognition)
     // }
