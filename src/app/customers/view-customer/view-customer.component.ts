@@ -511,7 +511,9 @@ export class ViewCustomerComponent implements OnInit {
       if (item?.document_file_front && item?.document_file_back) {
         this.frontFile = this.sanitize.bypassSecurityTrustResourceUrl(item.document_file_front);
         this.backFile = this.sanitize.bypassSecurityTrustResourceUrl(item.document_file_back);
-        this.jsonData = item?.api_response
+        this.jsonData = JSON.parse(item?.api_response)
+        console.log(this.jsonData);
+        
       }
       this.remarks = item.remarks;
 

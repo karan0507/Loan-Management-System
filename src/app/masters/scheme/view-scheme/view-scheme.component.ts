@@ -1,3 +1,6 @@
+import { stringify } from 'querystring';
+import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
+import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
@@ -13,13 +16,25 @@ export class ViewSchemeComponent implements OnInit {
   total_count2 : any
   payoutList : any = []
   feesTypeList : any = []
-  constructor(private http: HttpService,  private message: NzMessageService, private route: Router,
-    private acRoute: ActivatedRoute) { }
+  constructor(private http: HttpService,  private message: NzMessageService, private route: Router, private fb:FormBuilder,
+    private acRoute: ActivatedRoute, public global:GlobalServicesService) { }
   viewDistTabs : any = [{name:'General'}]
   total_count : any
-  isModalOpen:boolean;
+  isModalOpen:boolean = false;
   isOkLoading:boolean
+  _currSchemeId:any;
+  statusForm : FormGroup
   ngOnInit(): void {
+    this.statusForm = this.fb.group(
+      {
+        lenders:[[], [Validators.required]],
+      }
+    )
+    this.acRoute.queryParams.subscribe((params)=>{
+     if(params['id']){
+      this._currSchemeId = params['id']
+     } 
+    })
    this.getSchemeDetails();
   }
    
@@ -60,5 +75,27 @@ export class ViewSchemeComponent implements OnInit {
         this.message.error(res?.message);
       }
     }, err=>  this.isOkLoading=false)
+  }
+
+  openModal(){
+    this.isModalOpen = true;
+
+  }
+
+  handleCancel(){
+    this.isModalOpen = false;
+    this.statusForm.reset();
+  }
+
+  handleSubmit(){
+    let formData = new FormData();
+    formData.append('lenders',JSON.stringify(this.statusForm.get('lenders').value))
+    this.http.addEditLendersSchemeWise(this._currSchemeId,formData).subscribe((res:any)=>{
+      if(res.success){
+        this.message.success(res.message);
+        this.handleCancel();
+        this.getSchemeDetails();
+      }
+    })
   }
 }

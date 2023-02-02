@@ -332,6 +332,9 @@
                                 </nz-form-control>
                             </nz-form-item>
                         </div>
+                        <div class="col-md-6">
+                            <label nz-radio formControlName="primary_bank_account" (click)="checkRadio(i)">Is Primary</label>
+                        </div>
                         <div class="col-md-6" *ngIf="distributorForm.controls.bankacc_array.value[i]?.id">
                             <nz-form-item>
                                 <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Bank Cheque
