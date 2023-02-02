@@ -36,8 +36,9 @@ export class CommonActionsComponent implements OnInit {
     } else {
       this.isDoubleSide = false;
     }
-    console.log(this._currDocumentData);
     
+    this._currDocumentData.api_response = JSON.parse(this._currDocumentData.api_response);
+    console.log(this._currDocumentData);
     if(this.action == 'view'){
       if(this._currDocumentData?.require_front_back){
         this.src1 = this.sanatizeUrlToSafe(this._currDocumentData?.document_file_front)

@@ -54,7 +54,7 @@ export class DistributorsComponent implements OnInit {
   globalDateRangeFilterData: any = '';
   switchValue: boolean = false;
   currentDistributorsDetail: any
-  unsubscribeList = {'branchId':null}
+  unsubscribeList = { 'branchId': null }
 
   constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
 
@@ -66,7 +66,7 @@ export class DistributorsComponent implements OnInit {
         this.globalBranchData = res;
         this.getDistributorsList();
       }
-      if(res == 0 || res == ''){
+      if (res == 0 || res == '') {
         this.globalBranchData = null
         this.getDistributorsList();
       }
@@ -79,13 +79,11 @@ export class DistributorsComponent implements OnInit {
     this.isCountModal = false;
     this._currCountData = null;
     this.isModalOpen = false
-  } 
+  }
 
+  isExportLoading: boolean = false;
   getDistributorsList(tableFilter?, type?) {
-    if(this.api_call_loader['listLoader']){
-      return
-    }
-    this.api_call_loader['listLoader'] = true
+
     let data = {}
     if (this.globalBranchData) {
       data['filter_by_branch'] = this.globalBranchData
@@ -104,7 +102,7 @@ export class DistributorsComponent implements OnInit {
       this.page = 1;
       data['status_id'] = this.status
     }
-    if(type== 'exportDistributor'){
+    if (type == 'exportDistributor') {
       data['export_excel'] = true
     }
     if (tableFilter) {
@@ -116,15 +114,28 @@ export class DistributorsComponent implements OnInit {
       data['page'] = this.page
       data['limit'] = this.globalPageSize
     }
-   
+    if (type == 'exportJeweler') {
+      data['export_excel'] = 'True'
+      this.isExportLoading = true
+    } else {
+      this.api_call_loader['listLoader'] = true
+    }
     this.http.getDistributorsList(data).subscribe((res: any) => {
       if (res?.success) {
-        this.distributorsList = res?.data?.results
-        this.total_count = res?.data?.total_count
-        this.api_call_loader['listLoader'] = false
+        if (type == 'exportJeweler') {
+          this.global.lmsGlobalExportLists('Jeweler', res.data)
+          this.message.success('Jeweler Data exported Successfully');
+
+        } else {
+          this.distributorsList = res?.data?.results
+          this.total_count = res?.data?.total_count
+          this.api_call_loader['listLoader'] = false
+        }
+        this.isExportLoading = false
       } else {
         this.message.error(res?.message)
         this.api_call_loader['listLoader'] = false
+        this.isExportLoading = false
       }
     })
   }

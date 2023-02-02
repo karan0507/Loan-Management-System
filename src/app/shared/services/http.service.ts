@@ -404,7 +404,10 @@ export class HttpService {
   }
   public makeSchemeAcitiveInactive(id, statusId): Observable<any> {
     return this.http.put(this.url + `loan_scheme/loan_admin-scheme_status_toggle/${id}?status_id=${statusId}`, {})
+  }
 
+  public addEditLendersSchemeWise(id,data): Observable<any> {
+    return this.http.put(this.url + `loan_scheme/loan_admin-scheme_edit/${id}`, data)
   }
 
   // LMS -> Loans 
@@ -689,6 +692,10 @@ export class HttpService {
 
   public changePayoutStatus(formData): Observable<any> {
     return this.http.post(this.url + 'payout/updated-payout-transaction-status/', formData)
+  }
+
+  public getInterestRatesTenorWise() {
+    return this.http.get(this.url + 'loan_scheme/loan_admin-day_wise_interest_list/');
   }
 
   // Dashboard API List

@@ -159,6 +159,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
 
 
   addNewBankDetails(data?) {
+
     this.bankacc_array.push(this.addBankControls(data))
   }
   removeAddressAt(i) {
@@ -170,6 +171,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
   }
 
   getBankList(form) {
+    let temp = FormGroup
     return form.controls.bankacc_array.controls;
   }
 
@@ -185,7 +187,8 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
           id: [data.id],
           bank_document_status: [data?.bank_document_status],
           remarks: [data?.remarks],
-          upload_cheque: [data?.upload_cheque]
+          upload_cheque: [data?.upload_cheque],
+          primary_bank_account:[data?.primary_bank_account]
         });
       } else {
         return this.fb.group({
@@ -197,8 +200,8 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
           id: [data.id],
           bank_document_status: [data?.bank_document_status],
           remarks: [data?.remarks],
-          upload_cheque: [data?.upload_cheque]
-
+          upload_cheque: [data?.upload_cheque],
+          primary_bank_account:[data?.primary_bank_account]
         });
       }
     } else {
@@ -208,6 +211,8 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
         account_number: [''],
         ifsc_code: [''],
         branch: [''],
+        primary_bank_account:[false]
+
       });
     }
   }
@@ -254,7 +259,6 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     // data.append('license_copy', this._currentFileName);
     data.append('distributor_firm_branch', JSON.stringify([this.distributorForm.get('branchId').value]));
     data.append('lenders_assigned', JSON.stringify([this.distributorForm.get('lenders_assigned').value]));
-
     data.append('add_bank_account', JSON.stringify(this.distributorForm.get('bankacc_array').value))
 
     data.append('daily_credit_limit', this.distributorForm.get('daily_credit_limit').value ? this.distributorForm.get('daily_credit_limit').value : '');
@@ -340,6 +344,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
         this.distributorForm.get('email').patchValue(this.currentDistributorDetials?.firm_contact_details?.email ? this.currentDistributorDetials?.firm_contact_details?.email : '')
         this.distributorForm.get('tan_number').patchValue(this.currentDistributorDetials?.pan_number ? this.currentDistributorDetials?.pan_number : '')
 
+        this.bankacc_array.clear();
         if (this.currentDistributorDetials?.bank_details) {
           this.currentDistributorDetials?.bank_details.forEach(element => {
             this.addNewBankDetails(element)
@@ -430,11 +435,16 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     } else {
       return false
     }
-    // clearTimeout(this.debounce);
-    // this.debounce = setTimeout(() => {
-    //       this.http.getBranchFromIFSC(data).subscribe((res:any)=>{
-    //       });
-    // }, 500);
 
+  }
+
+  checkRadio(id) {
+    
+    for (let i = 0; i < this.bankacc_array.controls.length; i++) {
+    
+      if (i !== id) {
+        this.bankacc_array.controls[i].get('primary_bank_account').setValue(false,{ emitEvent: false });
+      }
+    }
   }
 }

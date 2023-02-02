@@ -101,37 +101,45 @@
                                 </td>
 
                                 <td nzWidth="10rem">{{item?.scheme_name ? item?.scheme_name : '-'}}</td>
-                                <td nzWidth="10rem">₹{{item?.loan_amount ? item?.loan_amount : '0'}}</td>
+                                <td nzWidth="10rem">₹{{item?.loan_amount ? (item?.loan_amount | number:'1.2-2') : '0'}}
+                                </td>
                                 <td nzWidth="10rem">₹{{item?.calculated_details?.outstanding_amount ?
-                                    item?.calculated_details?.outstanding_amount : '0'}}</td>
+                                    (item?.calculated_details?.outstanding_amount | number:'1.2-2') : '0'}}</td>
                                 <td nzWidth="10rem">₹{{item?.calculated_details?.interest_cumulative_amount ?
-                                    item?.calculated_details?.interest_cumulative_amount : '0'}}</td>
-                                <td nzWidth="10rem">₹{{item?.total_repayment_amount ? item?.total_repayment_amount :
+                                    (item?.calculated_details?.interest_cumulative_amount | number:'1.2-2') : '0'}}</td>
+                                <td nzWidth="10rem">₹{{item?.total_repayment_amount ? (item?.total_repayment_amount |
+                                    number:'1.2-2') :
                                     '0'}}</td>
                                 <td nzWidth="10rem">{{item?.loan_disbursement?.disbursed_at ?
                                     (item?.loan_disbursement?.disbursed_at | date:'medium') : '-'}}</td>
                                 <td nzWidth="10rem">{{item?.due_date ? (item?.due_date) : '-'}}</td>
                                 <td nzWidth="10rem">₹{{item?.calculated_details?.payout_cumulative_amount ?
-                                    item?.calculated_details?.payout_cumulative_amount : '0'}}</td>
-                                <td nzWidth="10rem">₹{{item?.paid_payout_amount ? item?.paid_payout_amount : '0'}}</td>
+                                    (item?.calculated_details?.payout_cumulative_amount | number:'1.2-2') : '0'}}</td>
+                                <td nzWidth="10rem">₹{{item?.paid_payout_amount ? (item?.paid_payout_amount |
+                                    number:'1.2-2') : '0'}}</td>
 
                                 <td nzWidth="10rem">
                                     {{item?.calculated_details?.payout_details?.payout_valuation_fees_amount ?
-                                    item?.calculated_details?.payout_details?.payout_valuation_fees_amount : '0'}}</td>
+                                    (item?.calculated_details?.payout_details?.payout_valuation_fees_amount |
+                                    number:'1.2-2') : '0'}}</td>
                                 <td nzWidth="10rem">
                                     {{item?.calculated_details?.payout_details?.payout_interest_rate_amount ?
-                                    item?.calculated_details?.payout_details?.payout_interest_rate_amount : '0'}}</td>
+                                    (item?.calculated_details?.payout_details?.payout_interest_rate_amount |
+                                    number:'1.2-2') : '0'}}</td>
                                 <td nzWidth="10rem">
                                     {{item?.calculated_details?.payout_details?.kvix_valuation_fees_amount ?
-                                    item?.calculated_details?.payout_details?.kvix_valuation_fees_amount : '0'}}</td>
+                                    (item?.calculated_details?.payout_details?.kvix_valuation_fees_amount |
+                                    number:'1.2-2') : '0'}}</td>
                                 <td nzWidth="10rem">
                                     {{item?.calculated_details?.payout_details?.kvix_interest_rate_amount ?
-                                    item?.calculated_details?.payout_details?.kvix_interest_rate_amount : '0'}}</td>
+                                    (item?.calculated_details?.payout_details?.kvix_interest_rate_amount |
+                                    number:'1.2-2') : '0'}}</td>
                             </tr>
                             <tr [nzExpand]="expandSet.has(i)">
                                 <nz-table #basicTable [nzData]="item?.transactionListDetails"
                                     [nzFrontPagination]="false" [nzShowSizeChanger]="false" [nzPageIndex]="page"
-                                    [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize" [nzLoading]="_currArrayId == i ? api_call_loader['transactionList'] : false"
+                                    [nzShowSizeChanger]="true" [nzPageSize]="globalPageSize"
+                                    [nzLoading]="_currArrayId == i ? api_call_loader['transactionList'] : false"
                                     [nzScroll]="{ x: '1500px', y: '50vh' }">
                                     <thead>
                                         <tr>
@@ -139,10 +147,14 @@
                                             <th nzWidth="10rem">Payout Name</th>
                                             <th nzWidth="10rem">Payout Date</th>
                                             <th nzWidth="10rem">Transaction ID</th>
-                                            <th nzWidth="10rem">RazorpayX ID</th>
+
                                             <th nzWidth="10rem">Amount</th>
+
                                             <th nzWidth="10rem">GST</th>
                                             <th nzWidth="10rem">Total Amount</th>
+                                            <th nzWidth="10rem">KVIX Amount</th>
+                                            <th nzWidth="10rem">KVIX GST Amount</th>
+                                            <th nzWidth="10rem">KVIX Total Amount</th>
                                             <th nzWidth="10rem">Status</th>
                                             <th nzWidth="10rem">Paid At</th>
                                             <th nzWidth="10rem">Jeweller Invoice</th>
@@ -157,17 +169,30 @@
 
                                 <td nzWidth="10rem">{{data?.payout_name ? data?.payout_name : '-'}}</td>
                                 <td nzWidth="10rem">{{data?.payout_date ? data?.payout_date : '-'}}</td>
-                                
-                                <td nzWidth="10rem">{{data?.txn_unique_id ? data?.txn_unique_id : '-'}}</td>
-                                <td nzWidth="10rem">{{data?.razorpay_txn_id ? data?.razorpay_txn_id : '-'}} </td>
 
-                                <td nzWidth="10rem">₹{{data?.amount ? data?.amount : '0'}}</td>
-                                <td nzWidth="10rem">₹{{data?.gst_amount ? data?.gst_amount : '0'}}</td>
-                                <td nzWidth="10rem">₹{{data?.total_amount ? data?.total_amount : '0'}}</td>
+                                <td nzWidth="10rem">{{data?.txn_unique_id ? data?.txn_unique_id : '-'}}</td>
+                                <td nzWidth="10rem">₹{{data?.amount ? (data?.amount | number:'1.2-2') : '0'}}</td>
+
+
+                                <td nzWidth="10rem">₹{{data?.gst_amount ? (data?.gst_amount | number:'1.2-2') : '0'}}
+                                </td>
+                                <td nzWidth="10rem">₹{{data?.total_amount ? (data?.total_amount | number:'1.2-2') :
+                                    '0'}}</td>
+                                <td nzWidth="10rem">₹{{data?.kvix_amount ? (data?.kvix_amount | number:'1.2-2') : '-'}}
+                                </td>
+                                <td nzWidth="10rem">₹{{data?.kvix_gst_amount ? (data?.kvix_gst_amount | number:'1.2-2')
+                                    : '-'}} </td>
+                                <td nzWidth="10rem">₹{{data?.kvix_total_amount ? (data?.kvix_total_amount |
+                                    number:'1.2-2') : '-'}} </td>
+
                                 <td nzWidth="10rem">{{data?.payout_statis ? data?.payout_statis : '-'}}</td>
                                 <td nzWidth="10rem">{{data?.paid_at ? (data?.paid_at | date:'medium') : '-'}}</td>
-                                <td nzWidth="10rem"><span nz-icon nzType="file-pdf" (click)="saveInvoice(data?.jeweller_to_meta_invoice)" class="text-danger" nzTheme="outline"></span></td>
-                                <td nzWidth="10rem"><span nz-icon nzType="file-pdf" (click)="saveInvoice(data?.meta_to_vicky_invoice)"  class="text-danger" nzTheme="outline"></span></td>
+                                <td nzWidth="10rem"><span nz-icon nzType="file-pdf"
+                                        (click)="saveInvoice(data?.jeweller_to_meta_invoice)" class="text-danger"
+                                        nzTheme="outline"></span></td>
+                                <td nzWidth="10rem"><span nz-icon nzType="file-pdf"
+                                        (click)="saveInvoice(data?.meta_to_vicky_invoice)" class="text-danger"
+                                        nzTheme="outline"></span></td>
 
                                 <td nzWidth="5rem" nzRight>
                                     <ng-template #alreadyPaid>
@@ -230,8 +255,8 @@
                     <nz-form-item>
                         <nz-form-label [nzSpan]="9" class=" text-left">Paid At:</nz-form-label>
                         <nz-form-control [nzSpan]="14" [nzErrorTip]="statusErrorTpl">
-                            <nz-date-picker nzShowTime nzFormat="yyyy-MM-dd HH:mm:ss"
-                            [nzDisabledDate]="disabledDate" formControlName="paid_at"></nz-date-picker>
+                            <nz-date-picker nzShowTime nzFormat="yyyy-MM-dd HH:mm:ss" [nzDisabledDate]="disabledDate"
+                                formControlName="paid_at"></nz-date-picker>
                             <ng-template #statusErrorTpl let-control>
                                 <ng-container *ngIf="control.hasError('required')">Please Select Paid
                                     Date</ng-container>
@@ -244,8 +269,8 @@
     </ng-template>
     <ng-template #modalFooter>
         <button nz-button nzType="default" (click)="this.isModalOpen = false">Cancel</button>
-        <button nz-button [disabled]="statusChangeForm.invalid" nzType="primary"
-            (click)="handleSumbit()" [nzLoading]="this.api_call_loader['button']">Update</button>
+        <button nz-button [disabled]="statusChangeForm.invalid" nzType="primary" (click)="handleSumbit()"
+            [nzLoading]="this.api_call_loader['button']">Update</button>
     </ng-template>
 
 </nz-modal>

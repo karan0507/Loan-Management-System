@@ -15,6 +15,7 @@
             [nzScroll]="{ x: '1500px', y: '50vh' }">
             <thead>
                 <tr>
+                    <th nzWidth="3rem"></th>
                     <th nzWidth="5rem">Sr no.</th>
                     <th>Firm Name</th>
                     <th>Scheme Name</th>
@@ -28,38 +29,67 @@
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let data of payoutList; index as i">
-                    <td nzWidth="5rem" *ngIf="payoutPage === 1">{{i+1}}</td>
-                    <td nzWidth="5rem" *ngIf="payoutPage > 1">{{((payoutPage-1)*payoutLimit)+(i+1)}}
-                    </td>
-                    <td>{{ data.distributor_firm ? data?.distributor_firm?.firm_name : '--' }}
-                        {{data.distributor_firm?.firm_code ? ' ' + data.distributor_firm?.firm_code :
-                        ''}}</td>
-                    <td>{{data?.loan_scheme ? data?.loan_scheme?.scheme_name : '--'}} </td>
-                    <td>{{data?.loan_scheme?.loan_scheme_code ? ' ' +
-                        data?.loan_scheme?.loan_scheme_code : '--'}}</td>
-                    <td>{{data?.payout_valuation_fees_rate ? data?.payout_valuation_fees_rate : '0'}}
-                    </td>
-                    <td>{{data?.payout_interest_rate ? (data?.payout_interest_rate) : '0'}}</td>
-                    <td>{{data?.kvix_valuation_fees_rate ? (data?.kvix_valuation_fees_rate) : '0'}}</td>
-                    <td>{{data?.kvix_interest_rate ? (data?.kvix_interest_rate) : '0'}}</td>
-                    <td>
-                        <button nz-button nzType="link" class="ml-3 border"
-                            (click)="openPayoutModal(data)">Edit</button>
-                    </td>
-                </tr>
+                <ng-container *ngFor="let data of payoutList; index as i">
+                    <tr>
+                        <td nzWidth="3rem" [nzExpand]="expandSet.has(i)"
+                            (nzExpandChange)="onExpandChange(i, $event,item)"></td>
+                        <td nzWidth="5rem" *ngIf="payoutPage === 1">{{i+1}}</td>
+                        <td nzWidth="5rem" *ngIf="payoutPage > 1">{{((payoutPage-1)*payoutLimit)+(i+1)}}
+                        </td>
+                        <td>{{ data.distributor_firm ? data?.distributor_firm?.firm_name : '--' }}
+                            {{data.distributor_firm?.firm_code ? ' ' + data.distributor_firm?.firm_code :
+                            ''}}</td>
+                        <td>{{data?.loan_scheme ? data?.loan_scheme?.scheme_name : '--'}} </td>
+                        <td>{{data?.loan_scheme?.loan_scheme_code ? ' ' +
+                            data?.loan_scheme?.loan_scheme_code : '--'}}</td>
+                        <td>{{data?.payout_valuation_fees_rate ? data?.payout_valuation_fees_rate : '0'}}
+                        </td>
+                        <td>{{data?.payout_interest_rate ? (data?.payout_interest_rate) : '0'}}</td>
+                        <td>{{data?.kvix_valuation_fees_rate ? (data?.kvix_valuation_fees_rate) : '0'}}</td>
+                        <td>{{data?.kvix_interest_rate ? (data?.kvix_interest_rate) : '0'}}</td>
+                        <td>
+                            <button nz-button nzType="link" class="ml-3 border"
+                                (click)="openPayoutModal(data)">Edit</button>
+                        </td>
+                    </tr>
+                    <tr [nzExpand]="expandSet.has(i)">
+                        <nz-table #basicTable [nzData]="data?.interests" nzFrontPagination="false">
+                            <thead>
+                                <tr>
+                                    <th>Day Wise Interest</th>
+                                    <th>Payout Interest Rate</th>
+                                    <th>Kvix Interest Rate</th>
+                                </tr>
+                            </thead>
+            <tbody>
+                <ng-container *ngFor="let value of data?.interests; index as j">
+                    <tr>
+                        <td>{{value?.day_wise_interest?.number_of_days ? value?.day_wise_interest?.number_of_days :
+                            '0'}}</td>
+                        <td>{{value?.payout_interest_rate ? value?.payout_interest_rate :
+                            '0'}}%</td>
+                        <td>{{value?.kvix_interest_rate ? value?.kvix_interest_rate :
+                            '0'}}%</td>
+                    </tr>
+                </ng-container>
+
             </tbody>
+        </nz-table>
+        </tr>
+        </ng-container>
+
+        </tbody>
         </nz-table>
     </div>
 </nz-card>
 
 
-<nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzWidth]="800"
+<nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzWidth]="1000"
     [nzTitle]="isEdit ? 'Edit Payout' : 'Add Payout'" [nzClosable]="true " (nzOnCancel)="handleCancel()"
     [nzFooter]="footer">
     <ng-template #footer>
-        <button nz-button [disabled]="payoutForm.invalid" nzType="primary"
-            class=" text-white border-0" [nzLoading]="payoutBtnLoader" (click)="savePayoutData()">Save</button>
+        <button nz-button [disabled]="payoutForm.invalid" nzType="primary" class=" text-white border-0"
+            [nzLoading]="payoutBtnLoader" (click)="savePayoutData()">Save</button>
     </ng-template>
 
     <section>
@@ -106,7 +136,7 @@
                         <nz-form-label [nzSpan]="8" class="text-left">Valuation Fees Rate</nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter valuation fees rate!">
 
-                            <nz-input-group nzSearch [nzAddOnAfter]="'%'">
+                            <nz-input-group [nzAddOnAfter]="' %'">
                                 <input type="text" nz-input formControlName="payout_valuation_fees_rate"
                                     placeholder="Enter valuation fees rate" [disabled]="'true'" />
                             </nz-input-group>
@@ -114,24 +144,24 @@
                         </nz-form-control>
                     </nz-form-item>
                 </div>
-                <div class="col-md-12">
+                <!-- <div class="col-md-12">
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class="text-left">Interest Rate</nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter interest rate!">
-                            <nz-input-group nzSearch [nzAddOnAfter]="'%'">
+                            <nz-input-group [nzAddOnAfter]="'%'">
                                 <input type="text" nz-input formControlName="payout_interest_rate"
                                     placeholder="Enter interest rate" [disabled]="'true'" />
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
-                </div>
+                </div> -->
 
                 <div class="col-md-12">
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class="text-left">Kvix Valuation Fees Rate</nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter valuation fees rate!">
 
-                            <nz-input-group nzSearch [nzAddOnAfter]="'%'">
+                            <nz-input-group [nzAddOnAfter]="' %'">
                                 <input type="text" nz-input formControlName="kvix_valuation_fees_rate"
                                     placeholder="Enter valuation fees rate" [disabled]="'true'" />
                             </nz-input-group>
@@ -139,7 +169,75 @@
                         </nz-form-control>
                     </nz-form-item>
                 </div>
-                <div class="col-md-12">
+
+                <div class="row">
+                    <div formArrayName="day_wise_interest"
+                        *ngFor="let arrayItem of getInterestList(payoutForm); let i=index">
+                        <div class="d-flex justify-content-between mb-3">
+                            <!-- <h5 class="font-weight-bold mb-3">{{ 'Tenure'  }}
+                            </h5> -->
+                        </div>
+                        <div class="row" [formGroupName]="i">
+                            <div class="d-flex justify-content-between">
+                                <label class="font-weight-bold mb-3">{{ 'Tenure' }}
+                                </label>
+                                <nz-form-item>
+                                    <nz-form-label class="text-left" nzRequired>Payout Interest Rate
+                                    </nz-form-label>
+                                    <nz-form-control nzErrorTip="Please check Payout Interest Rate">
+                                        <nz-input-group [nzAddOnAfter]="' %'">
+                                            <input type="text" [nzSpan]="8" nz-input
+                                                formControlName="payout_interest_rate"
+                                                placeholder="Enter Payout Interest Rate" noSpecialCharacter
+                                                avoidNumbers />
+                                        </nz-input-group>
+                                    </nz-form-control>
+                                </nz-form-item>
+
+                                <div>
+                                    <nz-form-item>
+                                        <nz-form-label class="text-left" nzRequired>KVIX Interest Rate
+                                        </nz-form-label>
+                                        <nz-form-control nzErrorTip="Please check KVIX Interest Rate">
+                                            <nz-input-group [nzAddOnAfter]="' %'">
+                                                <input type="text" [nzSpan]="8" nz-input
+                                                    formControlName="kvix_interest_rate"
+                                                    placeholder="Enter KVIX Interest Rate" noSpecialCharacter
+                                                    avoidNumbers />
+                                            </nz-input-group>
+                                        </nz-form-control>
+                                    </nz-form-item>
+                                </div>
+                            </div>
+                            <!-- <div class="col-md-12">
+                                <nz-form-item>
+                                    <nz-form-label [nzSpan]="8" class="text-left" nzRequired>Payout Interest Rate
+                                    </nz-form-label>
+                                    <nz-form-control [nzSpan]="14" nzErrorTip="Please check Payout Interest Rate">
+                                        <nz-input-group [nzAddOnAfter]="' %'">
+                                            <input type="text" nz-input formControlName="payout_interest_rate"
+                                                placeholder="Enter Payout Interest Rate" noSpecialCharacter avoidNumbers />
+                                        </nz-input-group>
+                                    </nz-form-control>
+                                </nz-form-item>
+                            </div>
+                            <div class="col-md-12">
+                                <nz-form-item>
+                                    <nz-form-label [nzSpan]="8" class="text-left" nzRequired>KVIX Interest Rate
+                                    </nz-form-label>
+                                    <nz-form-control [nzSpan]="14" nzErrorTip="Please check KVIX Interest Rate">
+                                        <nz-input-group [nzAddOnAfter]="' %'">
+                                            <input type="text" nz-input formControlName="kvix_interest_rate"
+                                                placeholder="Enter KVIX Interest Rate" noSpecialCharacter avoidNumbers />
+                                        </nz-input-group>
+                                    </nz-form-control>
+                                </nz-form-item>
+                            </div> -->
+                        </div>
+                        <nz-divider class="my-1"></nz-divider>
+                    </div>
+                </div>
+                <!-- <div class="col-md-12">
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class="text-left">Kvix Interest Rate</nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter interest rate!">
@@ -149,7 +247,7 @@
                             </nz-input-group>
                         </nz-form-control>
                     </nz-form-item>
-                </div>
+                </div> -->
             </div>
 
         </form>

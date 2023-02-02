@@ -1012,10 +1012,12 @@
                                                         <th nzWidth="10rem">Payout Name</th>
                                                         <th nzWidth="10rem">Payout Date</th>
                                                         <th nzWidth="10rem">Transaction ID</th>
-                                                        <th nzWidth="10rem">RazorpayX ID</th>
                                                         <th nzWidth="10rem">Amount</th>
                                                         <th nzWidth="10rem">GST</th>
                                                         <th nzWidth="10rem">Total Amount</th>
+                                                        <th nzWidth="10rem">KVIX Amount</th>
+                                                        <th nzWidth="10rem">KVIX GST Amount</th>
+                                                        <th nzWidth="10rem">KVIX Total Amount</th>
                                                         <th nzWidth="10rem">Status</th>
                                                         <th nzWidth="10rem">Paid At</th>
                                                         <th nzWidth="10rem">Jeweller Invoice</th>
@@ -1032,11 +1034,19 @@
                                             <td nzWidth="10rem">{{data?.payout_date ? data?.payout_date : '-'}}</td>
                                             
                                             <td nzWidth="10rem">{{data?.txn_unique_id ? data?.txn_unique_id : '-'}}</td>
-                                            <td nzWidth="10rem">{{data?.razorpay_txn_id ? data?.razorpay_txn_id : '-'}} </td>
-            
-                                            <td nzWidth="10rem">₹{{data?.amount ? data?.amount : '0'}}</td>
-                                            <td nzWidth="10rem">₹{{data?.gst_amount ? data?.gst_amount : '0'}}</td>
-                                            <td nzWidth="10rem">₹{{data?.total_amount ? data?.total_amount : '0'}}</td>
+                                            <td nzWidth="10rem">₹{{data?.amount ? (data?.amount | number:'1.2-2') : '0'}}</td>
+
+
+                                            <td nzWidth="10rem">₹{{data?.gst_amount ? (data?.gst_amount | number:'1.2-2') : '0'}}
+                                            </td>
+                                            <td nzWidth="10rem">₹{{data?.total_amount ? (data?.total_amount | number:'1.2-2') :
+                                                '0'}}</td>
+                                            <td nzWidth="10rem">₹{{data?.kvix_amount ? (data?.kvix_amount | number:'1.2-2') : '-'}}
+                                            </td>
+                                            <td nzWidth="10rem">₹{{data?.kvix_gst_amount ? (data?.kvix_gst_amount | number:'1.2-2')
+                                                : '-'}} </td>
+                                            <td nzWidth="10rem">₹{{data?.kvix_total_amount ? (data?.kvix_total_amount |
+                                                number:'1.2-2') : '-'}} </td>
                                             <td nzWidth="10rem">{{data?.payout_statis ? data?.payout_statis : '-'}}</td>
                                             <td nzWidth="10rem">{{data?.paid_at ? (data?.paid_at | date:'medium') : '-'}}</td>
                                             <td nzWidth="10rem"><span nz-icon nzType="file-pdf" (click)="saveInvoice(data?.jeweller_to_meta_invoice)" class="text-danger" nzTheme="outline"></span></td>

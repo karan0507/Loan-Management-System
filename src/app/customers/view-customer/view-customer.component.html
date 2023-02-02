@@ -832,7 +832,7 @@
                         <div class="d-flex px-3">
                             <span class="mr-3 text-white align-self-center"  nz-icon nzType="file-done" nzTheme="outline"></span>
                             <h6 class="mb-0 align-self-center font-weight-semmibold text-white">
-                                AWS Rekognition
+                                Face Rekognition
                             </h6>
                         </div>
                     </ng-template>
@@ -974,7 +974,7 @@
                     
                     <!-- <pre [innerHTML]="kycdocumentsData.api_response | prettyjson"></pre> -->
                     <ngx-json-viewer *ngIf="kycdocumentsData?.document_master_name == 'Aadhar Card'"
-                        [json]="jsonData | json"></ngx-json-viewer>
+                        [json]="jsonData | json" [expanded]="true"></ngx-json-viewer>
                 </div>
             </section>
             <!-- <p>abcd ef gh i</p> -->
