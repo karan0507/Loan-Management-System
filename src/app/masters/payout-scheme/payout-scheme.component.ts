@@ -194,8 +194,6 @@ export class PayoutSchemeComponent implements OnInit {
   savePayoutData() {
     this.payoutBtnLoader = true
     let formData = new FormData();
-
-
     formData.append('distributor_firm', this.payoutForm.get('jweller_partner').value)
     formData.append('loan_scheme', this.payoutForm.get('loan_scheme').value == 1 ? '35' : '36')
     formData.append('payout_valuation_fees_rate', this.payoutForm.get('payout_valuation_fees_rate').value)
@@ -255,6 +253,8 @@ export class PayoutSchemeComponent implements OnInit {
 
   private addInterestTenorWise(data?): FormGroup {
     if (data) {
+      console.log(data);
+      
       if (this.isEdit) {
         return this.fb.group({
           day_wise_interest: [data?.day_wise_interest?.number_of_days ? data?.day_wise_interest?.number_of_days : '0'],
@@ -266,7 +266,7 @@ export class PayoutSchemeComponent implements OnInit {
 
       } else {
         return this.fb.group({
-          day_wise_interest: [data?.day_wise_interest?.number_of_days ? data?.day_wise_interest?.number_of_days : '0'],
+          day_wise_interest: [data?.number_of_days ? data?.number_of_days : '0'],
           payout_interest_rate: [data?.payout_interest_rate, [Validators.required]],
           kvix_interest_rate: [data.kvix_interest_rate, [Validators.required]],
           id: [data?.day_wise_interest?.id]
