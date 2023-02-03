@@ -153,9 +153,10 @@ export class PayoutSchemeComponent implements OnInit {
   }
 
   createForms(data?) {
+    // this.payoutForm.value.forEach(element => {
+    //   console.log(element);
+    // });
     if (this._currPayoutData?.scheme_type == 'Slab Interest' || this._currentSchemeId == 1) {
-      console.log(data,this.schemeList.filter(item => item?.scheme_type == 1)[0]?.scheme_type);
-      
       this.payoutForm = this.fb.group({
         jweller_partner: [data?.distributor_firm.pk ? data?.distributor_firm.pk : '', [Validators.required]],
         loan_scheme: [data?.scheme_type ? 1 : (this._currentSchemeId ? this._currentSchemeId : ''), [Validators.required]],
@@ -176,8 +177,8 @@ export class PayoutSchemeComponent implements OnInit {
         loan_scheme: [data?.scheme_type ? 2 : (this._currentSchemeId ? this._currentSchemeId : ''), [Validators.required]],
         payout_valuation_fees_rate: [data?.payout_valuation_fees_rate ? data?.payout_valuation_fees_rate : 0, [Validators.required, Validators.max(100), Validators.min(0)]],
         kvix_valuation_fees_rate: [data?.kvix_valuation_fees_rate ? data?.kvix_valuation_fees_rate : 0, [Validators.required, Validators.max(100), Validators.min(0)]],
-        payout_interest_rate: [data?.payout_interest_rate ? data?.payout_interest_rate : 0, [Validators.required, Validators.max(100), Validators.min(0)]],
-        kvix_interest_rate: [data?.kvix_interest_rate ? data?.kvix_interest_rate : 0, [Validators.required, Validators.max(100), Validators.min(0)]],
+        payout_interest_rate: [data?.interests[0]?.payout_interest_rate ? data?.interests[0]?.payout_interest_rate : 0, [Validators.required, Validators.max(100), Validators.min(0)]],
+        kvix_interest_rate: [data?.interests[0]?.kvix_interest_rate ? data?.interests[0]?.kvix_interest_rate : 0, [Validators.required, Validators.max(100), Validators.min(0)]],
       
       })
         
@@ -187,6 +188,8 @@ export class PayoutSchemeComponent implements OnInit {
   handleCancel() {
     this.payoutBtnLoader = false
     this.isModalOpen = false;
+    this._currPayoutData = null
+    this.payoutForm = this.fb.group({})
     this.isEdit = false;
   }
 
@@ -204,16 +207,14 @@ export class PayoutSchemeComponent implements OnInit {
       let flat_interest = [{ 'day_wise_interest': null, 'payout_interest_rate': this.payoutForm.get('payout_interest_rate').value, 'kvix_interest_rate': this.payoutForm.get('kvix_interest_rate').value, id:null }];
       formData.append('interest_dataset', JSON.stringify(flat_interest))
     }
-   formData.forEach(element => {
-    console.log(element);
-    
-   });
+   
     let temp = this.http.addDistributorPayoutData(formData)
     temp.subscribe((res: any) => {
       if (res.success) {
         this.message.success(res.message);
         this.payoutBtnLoader = false;
         this.handleCancel();
+        this.expandSet.clear()
         this.getSchemePayoutList()
       } else {
         this.message.error(res?.message);
@@ -253,8 +254,6 @@ export class PayoutSchemeComponent implements OnInit {
 
   private addInterestTenorWise(data?): FormGroup {
     if (data) {
-      console.log(data);
-      
       if (this.isEdit) {
         return this.fb.group({
           day_wise_interest: [data?.day_wise_interest?.number_of_days ? data?.day_wise_interest?.number_of_days : '0'],
@@ -291,6 +290,5 @@ export class PayoutSchemeComponent implements OnInit {
     // }else{
 
     // }
-    console.log(this._currentSchemeId, this.payoutForm.get('loan_scheme').value,this.schemeList.filter(item => item?.id == id)[0]);
   }
 }
