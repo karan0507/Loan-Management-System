@@ -828,6 +828,8 @@ export class ViewDistributorComponent implements OnInit {
         this.http.getDistributorPayoutList(data).subscribe((res: any) => {
             if (res?.success) {
                 this.payoutList = res?.data
+                console.log(this.payoutList);
+                
                 this.payout_total_count = res?.total_count
                 this.cardLoader['payouts'] = false
             } else {
@@ -928,6 +930,17 @@ export class ViewDistributorComponent implements OnInit {
             this.getTransactionDetails(item?.loan_disbursement?.loan_request_id, id)
         } else {
             this.expandSet.delete(id);
+        }
+    }
+
+
+
+    schemeExpandSet = new Set<number>();
+    onSchemePayoutExpandChange(id: number, checked: boolean, item): void {
+        if (checked) {
+            this.schemeExpandSet.add(id);
+        } else {
+            this.schemeExpandSet.delete(id);
         }
     }
 
