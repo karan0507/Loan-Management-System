@@ -139,6 +139,7 @@ export class HttpService {
     return this.http.get(this.url + 'distributor/get-distributor-firm-payout/', { params: data })
   }
   public addDistributorPayoutData(data?) {
+    console.log(data);
     return this.http.post(this.url + 'distributor/add-distributor-firm-payout/', data)
   }
 

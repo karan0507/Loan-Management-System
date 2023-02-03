@@ -152,7 +152,7 @@ export class GlobalServicesService {
                               data['keyword'] = search;
                         }
                         // data['status_id'] = 1
-                        this.http.getParentLendersList(data).subscribe((res: any) => {
+                        this.http.getChildLendersList(data).subscribe((res: any) => {
                               if (res?.success) {
                                     this.searchList = res?.data?.results;
                                     this.isLoading = false;
