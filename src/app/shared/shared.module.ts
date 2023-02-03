@@ -1,4 +1,4 @@
-import { PrettyJsonModule } from 'angular2-prettyjson';
+// import { PrettyJsonModule } from 'angular2-prettyjson';
 import { NgxJsonViewerModule } from 'ngx-json-viewer';
 import { NgModule } from '@angular/core';
 import { CommonModule } from "@angular/common";
@@ -55,7 +55,7 @@ import { CollatralsImagesInvoiceComponent } from './components/collatrals-images
         ReactiveFormsModule,
         NzBadgeModule,
         NgxJsonViewerModule,
-        PrettyJsonModule
+        // PrettyJsonModule
         // DemoNgZorroAntdModule
     ],
     declarations: [

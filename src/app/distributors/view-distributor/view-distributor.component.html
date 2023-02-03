@@ -92,9 +92,9 @@
                                     </h5>
                                     <div class="w-100" *ngIf="i == 5">
                                         <div class="d-block">
-                                            <nz-progress nzStrokeLinecap="square" [nzPercent]="subCardDatas[7].value">
+                                            <nz-progress nzStrokeLinecap="square" [nzPercent]="(subCardDatas[7].value | number:'1.2-2')">
                                             </nz-progress>
-                                            <label for="">Total Payout ₹ {{subCardDatas[7].value}} </label>
+                                            <label for="">Total Payout ₹ {{subCardDatas[6].value}} </label>
                                         </div>
                                     </div>
                                 </nz-card>

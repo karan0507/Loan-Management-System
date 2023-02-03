@@ -125,6 +125,7 @@ export class ViewDistributorComponent implements OnInit {
         { name: 'Total Users', value: 0 },
         { name: 'Total Payout', value: 0 },
         { name: 'Payout Percentage', value: 0 },
+        {name:''}
     ]
 
     //Documents Data:
@@ -456,7 +457,7 @@ export class ViewDistributorComponent implements OnInit {
                 this.dashboardCardData[2].value = res?.data?.loans_due_next_30_days ? res?.data?.loans_due_next_30_days : 0;
                 this.dashboardCardData[3].value = res?.data?.total_collateral_value_all_loan ? res?.data?.total_collateral_value_all_loan : 0;
                 this.dashboardCardData[4].value = res?.data?.total_outstanding_amount_overdue ? res?.data?.total_outstanding_amount_overdue : 0;
-                this.dashboardCardData[5].value = res?.data?.total_payout_due ? res?.data?.total_payout_due : 0;
+                this.dashboardCardData[5].value = res?.data?.total_payout_due_amount ? res?.data?.total_payout_due_amount : 0;
 
                 // Sub Card Data
                 this.subCardDatas[0].value = res?.data?.total_outstanding_amount_all_loan ? res?.data?.total_outstanding_amount_all_loan : 0
