@@ -826,9 +826,10 @@
             <section *ngIf="selectedIndex == 0 || selectedIndex == 8">
                 <nz-page-header class="w-100 header_bg_dark" [nzTitle]="payoutSchemeTitle">
                     <nz-page-header-extra>
-                        <div> <button nz-button nzSize="small" nzType="primary"
+                        <div> 
+                            <!-- <button nz-button nzSize="small" nzType="primary"
                                 class=" float-right mr-3 text-white card-bg-light border-0"
-                                (click)="openPayoutModal()">+ Add Payout</button>
+                                (click)="openPayoutModal()">+ Add Payout</button> -->
                         </div>
                     </nz-page-header-extra>
                     <ng-template #payoutSchemeTitle>
@@ -856,6 +857,7 @@
                             [nzLoading]="cardLoader['payouts']" [nzScroll]="{ x: '1500px', y: '50vh' }">
                             <thead>
                                 <tr>
+                                    <th nzWidth="3rem"></th>
                                     <th nzWidth="5rem">Sr no.</th>
                                     <th>Firm Name</th>
                                     <th>Scheme Name</th>
@@ -864,32 +866,64 @@
                                     <th>Interest Rate (%)</th>
                                     <th>Kvix Valuation Fees Rate (%)</th>
                                     <th>Kvix Interest Rate (%)</th>
-                                    <th>Action</th>
+                                    <!-- <th>Action</th> -->
                                     <!-- <th>Action</th> -->
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr *ngFor="let data of payoutList; index as i">
-                                    <td nzWidth="5rem" *ngIf="payoutPage === 1">{{i+1}}</td>
-                                    <td nzWidth="5rem" *ngIf="payoutPage > 1">{{((payoutPage-1)*payoutLimit)+(i+1)}}
-                                    </td>
-                                    <td>{{ data.distributor_firm ? data?.distributor_firm?.firm_name : '--' }}
-                                        {{data.distributor_firm?.firm_code ? ' ' + data.distributor_firm?.firm_code :
-                                        ''}}</td>
-                                    <td>{{data?.loan_scheme ? data?.loan_scheme?.scheme_name : '--'}} </td>
-                                    <td>{{data?.loan_scheme?.loan_scheme_code ? ' ' +
-                                        data?.loan_scheme?.loan_scheme_code : '--'}}</td>
-                                    <td>{{data?.payout_valuation_fees_rate ? data?.payout_valuation_fees_rate : '0'}}
-                                    </td>
-                                    <td>{{data?.payout_interest_rate ? (data?.payout_interest_rate) : '0'}}</td>
-                                    <td>{{data?.kvix_valuation_fees_rate ? (data?.kvix_valuation_fees_rate) : '0'}}</td>
-                                    <td>{{data?.kvix_interest_rate ? (data?.kvix_interest_rate) : '0'}}</td>
-                                    <td>
-                                        <button nz-button nzType="link" class="ml-3 border"
-                                            (click)="openPayoutModal(data)">Edit</button>
-                                    </td>
-                                </tr>
+                                <ng-container *ngFor="let data of payoutList; index as i">
+                                    <tr>
+                                        <td nzWidth="3rem" [nzExpand]="schemeExpandSet.has(i)"
+                                            (nzExpandChange)="onSchemePayoutExpandChange(i, $event,data)"></td>
+                                        <td nzWidth="5rem" *ngIf="payoutPage === 1">{{i+1}}</td>
+                                        <td nzWidth="5rem" *ngIf="payoutPage > 1">{{((payoutPage-1)*payoutLimit)+(i+1)}}
+                                        </td>
+                                        <td>{{ data.distributor_firm ? data?.distributor_firm?.firm_name : '--' }}
+                                            {{data.distributor_firm?.firm_code ? ' ' + data.distributor_firm?.firm_code
+                                            :
+                                            ''}}</td>
+                                        <td>{{data?.loan_scheme ? data?.loan_scheme?.scheme_name : '--'}} </td>
+                                        <td>{{data?.loan_scheme?.loan_scheme_code ? ' ' +
+                                            data?.loan_scheme?.loan_scheme_code : '--'}}</td>
+                                        <td>{{data?.payout_valuation_fees_rate ? data?.payout_valuation_fees_rate :
+                                            '0'}}
+                                        </td>
+                                        <td>{{data?.payout_interest_rate ? (data?.payout_interest_rate) : '0'}}</td>
+                                        <td>{{data?.kvix_valuation_fees_rate ? (data?.kvix_valuation_fees_rate) : '0'}}
+                                        </td>
+                                        <td>{{data?.kvix_interest_rate ? (data?.kvix_interest_rate) : '0'}}</td>
+                                        <!-- <td>
+                                            <button nz-button nzType="link" class="ml-3 border"
+                                                (click)="openPayoutModal(data)">Edit</button>
+                                        </td> -->
+                                    </tr>
+                                    <tr [nzExpand]="schemeExpandSet.has(i)">
+                                        <nz-table #basicTable [nzData]="data?.interests" nzFrontPagination="false">
+                                            <thead>
+                                                <tr>
+                                                    <th>Day Wise Interest</th>
+                                                    <th>Payout Interest Rate</th>
+                                                    <th>Kvix Interest Rate</th>
+                                                </tr>
+                                            </thead>
+                            <tbody>
+                                <ng-container *ngFor="let value of data?.interests; index as j">
+                                    <tr>
+                                        <td>{{value?.day_wise_interest?.number_of_days ?
+                                            value?.day_wise_interest?.number_of_days :
+                                            '0'}}</td>
+                                        <td>{{value?.payout_interest_rate ? value?.payout_interest_rate :
+                                            '0'}}%</td>
+                                        <td>{{value?.kvix_interest_rate ? value?.kvix_interest_rate :
+                                            '0'}}%</td>
+                                    </tr>
+                                </ng-container>
+
                             </tbody>
+                        </nz-table></tr>
+                        </ng-container>
+
+                        </tbody>
                         </nz-table>
                     </div>
                 </nz-card>
@@ -1004,7 +1038,8 @@
                                         <tr [nzExpand]="expandSet.has(i)">
                                             <nz-table #basicTable [nzData]="item?.transactionListDetails"
                                                 [nzFrontPagination]="false" [nzShowSizeChanger]="false"
-                                                [nzPageIndex]="page" [nzShowSizeChanger]="true"  [nzLoading]="_currArrayId == i ? api_call_loader['transactionList'] : false"
+                                                [nzPageIndex]="page" [nzShowSizeChanger]="true"
+                                                [nzLoading]="_currArrayId == i ? api_call_loader['transactionList'] : false"
                                                 [nzPageSize]="globalPageSize" [nzScroll]="{ x: '1500px', y: '50vh' }">
                                                 <thead>
                                                     <tr>
@@ -1032,32 +1067,42 @@
 
                                             <td nzWidth="10rem">{{data?.payout_name ? data?.payout_name : '-'}}</td>
                                             <td nzWidth="10rem">{{data?.payout_date ? data?.payout_date : '-'}}</td>
-                                            
+
                                             <td nzWidth="10rem">{{data?.txn_unique_id ? data?.txn_unique_id : '-'}}</td>
-                                            <td nzWidth="10rem">₹{{data?.amount ? (data?.amount | number:'1.2-2') : '0'}}</td>
-
-
-                                            <td nzWidth="10rem">₹{{data?.gst_amount ? (data?.gst_amount | number:'1.2-2') : '0'}}
-                                            </td>
-                                            <td nzWidth="10rem">₹{{data?.total_amount ? (data?.total_amount | number:'1.2-2') :
+                                            <td nzWidth="10rem">₹{{data?.amount ? (data?.amount | number:'1.2-2') :
                                                 '0'}}</td>
-                                            <td nzWidth="10rem">₹{{data?.kvix_amount ? (data?.kvix_amount | number:'1.2-2') : '-'}}
+
+
+                                            <td nzWidth="10rem">₹{{data?.gst_amount ? (data?.gst_amount |
+                                                number:'1.2-2') : '0'}}
                                             </td>
-                                            <td nzWidth="10rem">₹{{data?.kvix_gst_amount ? (data?.kvix_gst_amount | number:'1.2-2')
+                                            <td nzWidth="10rem">₹{{data?.total_amount ? (data?.total_amount |
+                                                number:'1.2-2') :
+                                                '0'}}</td>
+                                            <td nzWidth="10rem">₹{{data?.kvix_amount ? (data?.kvix_amount |
+                                                number:'1.2-2') : '-'}}
+                                            </td>
+                                            <td nzWidth="10rem">₹{{data?.kvix_gst_amount ? (data?.kvix_gst_amount |
+                                                number:'1.2-2')
                                                 : '-'}} </td>
                                             <td nzWidth="10rem">₹{{data?.kvix_total_amount ? (data?.kvix_total_amount |
                                                 number:'1.2-2') : '-'}} </td>
                                             <td nzWidth="10rem">{{data?.payout_statis ? data?.payout_statis : '-'}}</td>
-                                            <td nzWidth="10rem">{{data?.paid_at ? (data?.paid_at | date:'medium') : '-'}}</td>
-                                            <td nzWidth="10rem"><span nz-icon nzType="file-pdf" (click)="saveInvoice(data?.jeweller_to_meta_invoice)" class="text-danger" nzTheme="outline"></span></td>
-                                            <td nzWidth="10rem"><span nz-icon nzType="file-pdf" (click)="saveInvoice(data?.meta_to_vicky_invoice)"  class="text-danger" nzTheme="outline"></span></td>
-            
+                                            <td nzWidth="10rem">{{data?.paid_at ? (data?.paid_at | date:'medium') :
+                                                '-'}}</td>
+                                            <td nzWidth="10rem"><span nz-icon nzType="file-pdf"
+                                                    (click)="saveInvoice(data?.jeweller_to_meta_invoice)"
+                                                    class="text-danger" nzTheme="outline"></span></td>
+                                            <td nzWidth="10rem"><span nz-icon nzType="file-pdf"
+                                                    (click)="saveInvoice(data?.meta_to_vicky_invoice)"
+                                                    class="text-danger" nzTheme="outline"></span></td>
+
                                             <td nzWidth="5rem" nzRight>
                                                 <ng-template #alreadyPaid>
                                                     <span nz-icon nzType="check-circle" class="text-success"
                                                         nzTheme="twotone"></span>
                                                 </ng-template>
-            
+
                                                 <div *ngIf=" data?.payout_statis == 'Not Paid'; else alreadyPaid">
                                                     <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
                                                         [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
@@ -1432,9 +1477,7 @@
     <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent"
         [nzWidth]="isAgreementView ? 1000 : (isPayoutSectionOpen ? 800 :550)"
         [nzStyle]="isAgreementView ? { top: '20px'} : ''" [nzBodyStyle]="isAgreementView ? {height:'85vh'} : ''"
-        [nzTitle]="title"
-        [nzClosable]="true " (nzOnCancel)="handleCancel()"
-        [nzFooter]="footer">
+        [nzTitle]="title" [nzClosable]="true " (nzOnCancel)="handleCancel()" [nzFooter]="footer">
 
         <section *ngIf="isAgreementView">
 
@@ -1590,7 +1633,7 @@
                             <nz-form-label [nzSpan]="9" class=" text-left">Paid At:</nz-form-label>
                             <nz-form-control [nzSpan]="14" [nzErrorTip]="statusErrorTpl">
                                 <nz-date-picker nzShowTime nzFormat="yyyy-MM-dd HH:mm:ss"
-                                [nzDisabledDate]="disabledDate" formControlName="paid_at"></nz-date-picker>
+                                    [nzDisabledDate]="disabledDate" formControlName="paid_at"></nz-date-picker>
                                 <ng-template #statusErrorTpl let-control>
                                     <ng-container *ngIf="control.hasError('required')">Please Select Paid
                                         Date</ng-container>
@@ -1625,8 +1668,8 @@
 
         <button nz-button *ngIf="isPayoutSectionOpen" [disabled]="payoutForm.invalid" nzType="primary"
             class=" text-white border-0" [nzLoading]="payoutBtnLoader" (click)="savePayoutData()">Save</button>
-       
-            <button nz-button *ngIf="isStatusModal" [disabled]="statusChangeForm.invalid" nzType="primary"
+
+        <button nz-button *ngIf="isStatusModal" [disabled]="statusChangeForm.invalid" nzType="primary"
             class=" text-white border-0" [nzLoading]="api_call_loader['button']" (click)="handleSumbit()">Save</button>
 
     </ng-template>
