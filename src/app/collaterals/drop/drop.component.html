@@ -107,7 +107,10 @@
                             <td> {{data?.number_of_distributor ? data?.number_of_distributor : '-'}}</td>
                             <td>{{data?.number_of_loans ? data?.number_of_loans : '-'}}</td>
                             <td>{{ data?.branch_name?.branch_name ? data?.branch_name?.branch_name : '-'}}</td>
-                            <td>{{data?.start_time ? data?.start_time : '-'}}</td>
+                            <td> <div class="d-flex flex-column">
+                                <label>  {{data?.date ? data?.date : '-'}}</label>
+                                  <label>{{data?.start_time ? data?.start_time : '-'}}</label>
+                              </div></td>
                             <td>{{ data?.delivery_status ? data?.delivery_status?.name : '-' }}</td>
                             <td>{{ data?.delivery_agent ? data?.delivery_agent?.first_name + ' ' +
                                 data?.delivery_agent?.last_name : '-' }}</td>

@@ -11,8 +11,8 @@
                         ' + currDeliveryData?.delivery_agent?.last_name : '') : '-' }}</b> </label>
             </div>
             <div class="col-md-3">
-                <label class="font-size-14">Date & Starting Time - <b>{{currDeliveryData?.date ? currDeliveryData?.date
-                        + (currDeliveryData?.start_time ? currDeliveryData?.start_time : '') : ''}}</b> </label>
+                <label class="font-size-14">Date & Starting Time - <b>{{currDeliveryData?.date ? currDeliveryData?.date + ', '
+                        + (currDeliveryData?.start_time ? + ' ' + currDeliveryData?.start_time : '') : ''}}</b> </label>
             </div>
             <div class="col-md-3">
                 <label *ngxPermissionsOnly="'view_collateral_images'" class="font-size-14">Delivery Status -
