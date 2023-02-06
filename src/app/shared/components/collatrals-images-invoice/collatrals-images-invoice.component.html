@@ -7,7 +7,6 @@
                
                 <nz-carousel #carousel class="h-100"  (nzAfterChange)="carouselChange($event)">
                     <div nz-carousel-content *ngFor="let img of imageArray" style="height: 100%;">
-                      <!-- <div class="d-flex h-100 justify-content-between align-items-center"> -->
                       <div class="row h-90">
                         <div class="col-md-6 h-100 w-100">
                         <img [src]="img.collateral_images" alt="" class="mx-auto px-5 h-100">
@@ -16,9 +15,6 @@
                             <ngx-json-viewer class="mt-3" [json]="img.collateral_rekognition"></ngx-json-viewer>
                         </div>
                       </div>
-                        <!-- <pre [innerHTML]="img.collateral_rekognition | json"> </pre> -->
-                      
-                      <!-- </div> -->
                     </div>
                 </nz-carousel>
                 <span nz-icon class="left font-weight-bold font-size-24" nzType="left" nzTheme="outline" (click)="carousel.pre()"></span>
@@ -27,14 +23,6 @@
             </section>
 
         </div>
-        <!-- <div class="popup" [ngStyle]="{'display': status==true ? 'block' : 'none' }">
-        <span (click)="status=false">&times;</span>
-        <img [src]="expandedImage.length>0?expandedImage : blockImage" alt="" srcset="">
-    </div> -->
-
-
-        <!-- <section > -->
-        <!-- <div *ngIf="invoiceArray.length==0"><h2 class="text-center text-muted">No data found</h2></div> -->
         <div class="container overflow-scroll h-100" *ngIf="imageArray.length>0 && insideModal==false">
             <div class="row gx-5 h-100">
                 <div class="col-md-6 col-sm-6" *ngFor="let item of imageArray">
@@ -45,26 +33,7 @@
                 </div>
             </div>
         </div>
-
-        <!-- <div class="wrapper" *ngIf="invoiceArray.length>0 && insideModal==false">
-            <div class="img-area">
-                <div class="single-img" *ngFor="let item of invoiceArray"><img [src]="item"></div>
-            </div> -->
-        <!-- (click)="onChangeImage(item) -->
-        <!-- <div class="popup" [ngStyle]="{'display': status==true ? 'block' : 'none' }">
-                <span (click)="status=false">&times;</span>
-                <img [src]="expandedImage" alt="" srcset="">
-            </div> -->
-        <!-- </div> -->
-        <!-- </section> -->
-
     </ng-container>
-
-
-
-
-
-
 
     <ng-template #modalFooter>
         <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
