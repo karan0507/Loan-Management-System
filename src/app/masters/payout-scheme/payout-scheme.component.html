@@ -57,7 +57,7 @@
                             <thead>
                                 <tr>
                                     <th>Day Wise Interest</th>
-                                    <th>Payout Interest Rate</th>
+                                    <th>Jeweler Interest Rate</th>
                                     <th>Kvix Interest Rate</th>
                                 </tr>
                             </thead>
@@ -148,7 +148,7 @@
 
                 <div class="col-md-12 mb-2" *ngIf="_currPayoutData?.scheme_type !== 'Slab Interest' && _currentSchemeId !== 1">
                     <nz-form-item>
-                        <nz-form-label [nzSpan]="8" class="text-left">Payout Interest Rate</nz-form-label>
+                        <nz-form-label [nzSpan]="8" class="text-left">Jeweler Interest Rate</nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter valuation fees rate!">
 
                             <nz-input-group [nzAddOnAfter]="' %'">
@@ -196,7 +196,7 @@
                                 <thead>
                                     <tr>
                                         <th nzWidth="10rem">Tenure</th>
-                                        <th>Payout Interest Rate</th>
+                                        <th>Jeweler Interest Rate</th>
                                         <th>Kvix Interest Rate</th>
                                     </tr>
                                 </thead>
@@ -210,11 +210,11 @@
                                             </td>
                                             <td>
                                                 <nz-form-item class="px-3 mb-0">
-                                                    <nz-form-control nzErrorTip="Please check Payout Interest Rate">
+                                                    <nz-form-control nzErrorTip="Please check Jeweler Interest Rate">
                                                         <nz-input-group [nzAddOnAfter]="' %'" [nzSize]="small">
                                                             <input type="text" [nzSpan]="8" nz-input
                                                                 formControlName="payout_interest_rate"
-                                                                placeholder="Enter Payout Interest Rate" />
+                                                                placeholder="Enter Jeweler Interest Rate" />
                                                         </nz-input-group>
                                                     </nz-form-control>
                                                 </nz-form-item>
