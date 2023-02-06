@@ -86,11 +86,11 @@
                         <th rowspan="2">Compounded By</th>
                         <th rowspan="2" *ngIf="details?.scheme_type == 'Flat Interest'">Interest Rate</th>
                         <th [colspan]="schemeList?.length > 0 ? schemeList[0]?.fees?.length : 1">Fees Type</th>
-                        <th rowSpan="2" *ngIf="details?.scheme_type == 'Slab Interest'">Payout Valuation Fees Rate</th>
+                        <th rowSpan="2" *ngIf="details?.scheme_type == 'Slab Interest'">Jeweler Valuation Fees Rate</th>
                         <th rowSpan="2" *ngIf="details?.scheme_type == 'Slab Interest'">Kvix Valuation Fees Rate</th>
                         <ng-container *ngIf="details?.scheme_type == 'Flat Interest'">
-                            <th rowspan="2">Payout Interest Rate</th>
-                            <th rowspan="2">Payout Valuation Fees Rate</th>
+                            <th rowspan="2">Jeweler Interest Rate</th>
+                            <th rowspan="2">Jeweler Valuation Fees Rate</th>
                             <th rowspan="2">KVIX Interest Rate</th>
                             <th rowspan="2">KVIX Valuation Fees Rate</th>
                         </ng-container>
@@ -153,7 +153,7 @@
                         <tr>
                             <th>Number Of Days</th>
                             <th>Interest Rate</th>
-                            <th>Payout Interest Rate</th>
+                            <th>Jeweler Interest Rate</th>
                             <th>KVIX Interest Rate</th>
                             <th>Created At</th>
                             <th>Updated At</th>
