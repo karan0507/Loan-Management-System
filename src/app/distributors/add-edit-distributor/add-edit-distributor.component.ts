@@ -46,6 +46,9 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
   longitude: number = 74.0055781;
   zoom: number = 60;
   address: string;
+  invoiceListData:any = []
+  invoiceDetailsForm : FormGroup;
+  isInvoiceModal:boolean = false;
   private geoCoder;
 
   @ViewChild('search')
@@ -96,6 +99,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
       max_appr_limit: ['', [Validators.required, Validators.min(1)]],
       no_disbursement: ['', [Validators.required, Validators.min(0)]],
       overall_credit: ['', [Validators.required, Validators.min(1)]],
+     
       // distributorpercent:['']
       // switch: [false]
     })
@@ -446,5 +450,19 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
         this.bankacc_array.controls[i].get('primary_bank_account').setValue(false,{ emitEvent: false });
       }
     }
+  }
+
+
+  createInvoiceForm(){
+    this.invoiceDetailsForm = this.fb.group({
+      prefix_invoice:[],
+      suffix_invoice:[],
+      is_invoice_active:[]
+    })
+  }
+
+  handleCancel(){
+    this.isModalVisible = false
+    this.isInvoiceModal = false;
   }
 }
