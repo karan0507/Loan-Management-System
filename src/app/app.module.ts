@@ -51,7 +51,7 @@ registerLocaleData(en);
         Ng2SearchPipeModule,
         NgxPermissionsModule.forRoot(),
         AgmCoreModule.forRoot({
-            apiKey: 'AIzaSyCkSmCL95yJBEqg2xj5z4jJn8B8d1Wkm-M',
+            apiKey: 'AIzaSyADYO832v6noAFmedesypxNxzKgSwfJLNY',
             libraries: ['places']
         }),
         CalendarModule.forRoot({ provide: DateAdapter, useFactory: adapterFactory }),
