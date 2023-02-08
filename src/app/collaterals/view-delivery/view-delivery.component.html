@@ -33,7 +33,7 @@
         <div class="col-lg-6" style="height: 350px; margin: auto;">
 
 
-            <agm-map [latitude]="lat" class="h-100" [longitude]="lng" [fitBounds]="true" zoom="8">
+            <!-- <agm-map [latitude]="lat" class="h-100" [longitude]="lng" [fitBounds]="true" zoom="8">
                 <section *ngFor="let coordinate of trakingList[0]['coordinate_details']; let i = index">
                     <agm-marker  [latitude]="coordinate.latitude" [longitude]="coordinate.longitude"
                         [agmFitBounds]="true" [label]="{ color: (i == (trakingList[0]['coordinate_details'].length - 1))? '#ffff' : '#00FF00',background:'#267874', fontWeight: 'bold', text: (i + 1).toString() }">
@@ -53,7 +53,7 @@
                     </agm-polyline>
                 </section>
 
-            </agm-map>
+            </agm-map> -->
 
 
             <!-- <agm-map [latitude]="lat" [longitude]="lng" class="h-100">
