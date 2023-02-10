@@ -49,7 +49,7 @@
         <nz-table #rowSelectionTable [nzData]="customersDataset" [nzTotal]="total_count" [nzFrontPagination]="false"
             [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
             (nzCurrentPageDataChange)="onCurrentPageDataChange($event)"
-            (nzQueryParams)="customersDataset[0] ? getCustomersData($event) : null" [nzShowTotal]="botTotalCount"
+            (nzQueryParams)="customersDataset ? getCustomersData($event) : null" [nzShowTotal]="botTotalCount"
             [nzLoading]="api_call_loader['listLoader']" [nzScroll]="{ x: '1500px', y: '50vh' }">
             <thead>
                 <tr>
@@ -100,10 +100,10 @@
                             </div>
                         </td>
                         <td nzWidth="8rem">
-                            <div [ngClass]="data?.distributor?.length > 0 ? 'pointer' : ''"
-                                [style.pointer-events]="data?.distributor?.length > 0 ? 'auto' : 'none'"
-                                [routerLink]="['/distributors/view-distributor']" [queryParams]="{id:data?.distributor[0]?.distributor_firm_id, tabSection:3}">
-                                {{data?.distributor?.length > 0 ? (data?.distributor[0]?.distributor_firm_name) : '-' }}
+                            <div [ngClass]="data?.distributor_firm_name ? 'pointer' : ''"
+                                [style.pointer-events]="data?.distributor_firm_name ? 'auto' : 'none'"
+                                [routerLink]="['/distributors/view-distributor']" [queryParams]="{id:data?.distributor_firm_id, tabSection:3}">
+                                {{data?.distributor_firm_name?.length > 0 ? (data?.distributor_firm_name) : '-' }}
                             </div>
                         </td>
 
