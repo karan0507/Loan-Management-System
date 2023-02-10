@@ -4,7 +4,6 @@
 
         <div *ngIf="imageArray.length>0 && insideModal==true" class="h-100">
             <section class="d-flex justify-content-center carousel carouselActions" >
-               
                 <nz-carousel #carousel class="h-100"  (nzAfterChange)="carouselChange($event)">
                     <div nz-carousel-content *ngFor="let img of imageArray" style="height: 100%;">
                       <div class="row h-90">
