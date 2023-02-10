@@ -7,13 +7,13 @@
                 <nz-carousel #carousel class="h-100"  (nzAfterChange)="carouselChange($event)">
                     <div nz-carousel-content *ngFor="let img of imageArray" style="height: 100%;">
                       <div class="row h-90">
-                        <div class="col-md-6 h-100 w-100">
+                        <div class="h-100 w-100" [ngClass]="img.collateral_rekognition.length > 0  ? 'col-md-6' : 'col-md-12'">
                         <img [src]="img.collateral_images ? img?.collateral_images : (img?.collateral_photo_image ? img?.collateral_photo_image : '')" alt="" class="mx-auto px-5 h-100 mw-100">
                         </div>
-                        <div class="col-md-6"> 
+                        <div class="col-md-6" *ngIf="img.collateral_rekognition.length > 0"> 
                             <div class="row">
-                            <ng-container *ngFor="let item of img.collateral_rekognition">
-                                    <div class="col-md-6">
+                            <ng-container *ngFor="let item of img.collateral_rekognition; let i = index">
+                                    <div class="col-md-6" [ngClass]="i%2 == 0 ? 'mb-3' : ''">
                                         <ngx-json-viewer class="mt-3" [json]="item"></ngx-json-viewer>
                                     </div>  
                             </ng-container>
