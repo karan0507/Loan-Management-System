@@ -145,7 +145,7 @@ export class CollateralsTableComponent implements OnInit {
     }else{
       if(collateralImages?.length > 0){
         collateralImages.forEach(element => {
-          this.imageArray.push(element.collateral_photo_image)
+          this.imageArray.push(element)
         });
       }else{
         this.message.error('Collateral Image not found')
