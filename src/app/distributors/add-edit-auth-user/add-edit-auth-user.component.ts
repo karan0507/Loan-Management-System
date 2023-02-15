@@ -41,7 +41,7 @@ export class AddEditAuthUserComponent implements OnInit {
       addr_2: [null],
       city: [null],
       state: [null],
-      pincode: [null],
+      pincode: [null, [Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
       phone_no: [null, [Validators.pattern('^[6-9][0-9]{9}$')]],
       designation: [null],
       email: ['', [Validators.pattern("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-z]{2,4}$")]],
@@ -121,8 +121,15 @@ export class AddEditAuthUserComponent implements OnInit {
     }
     this.http.addEditAuthUserData(form).subscribe((res: any) => {
       if (res.success) {
-        this.message.success(res.message)
+        this.message.success(res.message);
         this.api_loader['button'] = false
+       if(!this.isEdit){
+        this.currAuthUserId = res.data.id
+        this.router.navigate([`/distributors/view-distributor/`+this.currDistributorFirmId+`/edit-auth-user`],{queryParams:{id:res.data.id}})
+        this.isEdit = true
+      }else{
+        
+       }
         this.getAuthorizedUserDetails()
       } else {
         this.message.error(res.message)
