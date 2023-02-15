@@ -123,14 +123,15 @@ export class AddEditAuthUserComponent implements OnInit {
       if (res.success) {
         this.message.success(res.message);
         this.api_loader['button'] = false
-       if(!this.isEdit){
-        this.currAuthUserId = res.data.id
-        this.router.navigate([`/distributors/view-distributor/`+this.currDistributorFirmId+`/edit-auth-user`],{queryParams:{id:res.data.id}})
-        this.isEdit = true
-      }else{
-        
-       }
-        this.getAuthorizedUserDetails()
+        if (!this.isEdit) {
+          this.currAuthUserId = res.data.id
+          this.router.navigate([`/distributors/view-distributor/` + this.currDistributorFirmId + `/edit-auth-user`], { queryParams: { id: res.data.id } })
+          this.getAuthorizedUserDetails()
+          this.isEdit = true
+        } else {
+          this.getAuthorizedUserDetails()
+        }
+
       } else {
         this.message.error(res.message)
         this.api_loader['button'] = false
