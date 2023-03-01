@@ -28,12 +28,15 @@ export class CollatralsImagesInvoiceComponent implements OnInit {
   index = 0;
   ngOnInit(): void {
     console.log(this.imageArray);
-    
     for (let index = 0; index < this.imageArray.length; index++) {
-      let data =  this.imageArray[index]['collateral_rekognition'].replace(/'/g, '"');
-      this.imageArray[index]['collateral_rekognition'] = JSON.parse(data)      
+    if(this.imageArray[index]['collateral_rekognition']){
+      if (this.imageArray[index]['collateral_rekognition'].length > 0) {
+        let data = this.imageArray[index]['collateral_rekognition'].replace(/'/g, '"');
+        this.imageArray[index]['collateral_rekognition'] = JSON.parse(data)
+      }
     }
-       
+    }
+
   }
 
 

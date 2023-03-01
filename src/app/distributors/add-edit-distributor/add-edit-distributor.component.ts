@@ -46,9 +46,9 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
   longitude: number = 74.0055781;
   zoom: number = 60;
   address: string;
-  invoiceListData:any = []
-  invoiceDetailsForm : FormGroup;
-  isInvoiceModal:boolean = false;
+  invoiceListData: any = []
+  invoiceDetailsForm: FormGroup;
+  isInvoiceModal: boolean = false;
   private geoCoder;
 
   @ViewChild('search')
@@ -99,7 +99,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
       max_appr_limit: ['', [Validators.required, Validators.min(1)]],
       no_disbursement: ['', [Validators.required, Validators.min(0)]],
       overall_credit: ['', [Validators.required, Validators.min(1)]],
-     
+
       // distributorpercent:['']
       // switch: [false]
     })
@@ -192,7 +192,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
           bank_document_status: [data?.bank_document_status],
           remarks: [data?.remarks],
           upload_cheque: [data?.upload_cheque],
-          primary_bank_account:[data?.primary_bank_account]
+          primary_bank_account: [data?.primary_bank_account]
         });
       } else {
         return this.fb.group({
@@ -205,7 +205,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
           bank_document_status: [data?.bank_document_status],
           remarks: [data?.remarks],
           upload_cheque: [data?.upload_cheque],
-          primary_bank_account:[data?.primary_bank_account]
+          primary_bank_account: [data?.primary_bank_account]
         });
       }
     } else {
@@ -215,7 +215,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
         account_number: [''],
         ifsc_code: [''],
         branch: [''],
-        primary_bank_account:[false]
+        primary_bank_account: [false]
 
       });
     }
@@ -315,6 +315,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
       if (res?.success) {
         this.distributorForm.markAllAsTouched()
         this.currentDistributorDetials = res?.data
+        this.invoiceListData = res.data.invoice_codes
         this.finalDocMaster = this.currentDistributorDetials?.documents
         this.distributorForm.get('firm_code').patchValue(this.currentDistributorDetials.firm_code ? this.currentDistributorDetials.firm_code : '')
         this.distributorForm.get('firm_name').patchValue(this.currentDistributorDetials.firm_name ? this.currentDistributorDetials.firm_name : '')
@@ -443,26 +444,61 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
   }
 
   checkRadio(id) {
-    
+
     for (let i = 0; i < this.bankacc_array.controls.length; i++) {
-    
+
       if (i !== id) {
-        this.bankacc_array.controls[i].get('primary_bank_account').setValue(false,{ emitEvent: false });
+        this.bankacc_array.controls[i].get('primary_bank_account').setValue(false, { emitEvent: false });
       }
     }
   }
 
-
-  createInvoiceForm(){
+  _currentInvoiceId: any
+  createInvoiceForm(data?) {
+    if (data?.id) {
+      this._currentInvoiceId = data.id
+    }
     this.invoiceDetailsForm = this.fb.group({
-      prefix_invoice:[],
-      suffix_invoice:[],
-      is_invoice_active:[]
+      prefix_invoice: [data?.invoice_pre_code ? data?.invoice_pre_code : '', [Validators.required]],
+      suffix_invoice: [data?.invoice_suf_code ? data?.invoice_suf_code : '', [Validators.required]],
+      is_invoice_active: [data?.is_active ? data?.is_active : '', [Validators.required]],
     })
+    console.log(this.invoiceDetailsForm.value);
+
   }
 
-  handleCancel(){
+  handleCancel() {
     this.isModalVisible = false
     this.isInvoiceModal = false;
+    this._currentInvoiceId = null
+    this.invoiceDetailsForm.reset();
+  }
+
+  btnLoader: boolean = false;
+  handleSubmit() {
+    var regex = this.invoiceDetailsForm.get('suffix_invoice').value.substr(this.invoiceDetailsForm.get('suffix_invoice').value.length - 1);
+    console.log(regex, typeof (regex), /^\d+$/.test(regex));
+    if (!(/^\d+$/.test(regex))) {
+      this.message.error('Your Suffix should end with a number')
+      return;
+    }
+    let form = new FormData();
+    form.append('distributor_firm', this.currentDistributorID)
+    form.append('invoice_pre_code', this.invoiceDetailsForm.get('prefix_invoice').value)
+    form.append('invoice_suf_code', this.invoiceDetailsForm.get('suffix_invoice').value)
+    form.append('is_active', this.invoiceDetailsForm.get('is_invoice_active').value ? 'True' : 'False')
+    this.btnLoader = true
+    let url = this._currentInvoiceId ? this.http.editDistributorInvoiceSerial(form, this._currentInvoiceId) : this.http.addDistributorInvoiceSerial(form)
+    url.subscribe((res: any) => {
+      if (res.success) {
+        this.message.success(res.message)
+        this.btnLoader = false
+        this.handleCancel()
+      } else {
+        this.message.error(res.message)
+        this.btnLoader = false
+        this.handleCancel()
+      }
+    })
   }
 }

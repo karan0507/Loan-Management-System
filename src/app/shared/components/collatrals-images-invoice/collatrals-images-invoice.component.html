@@ -1,39 +1,42 @@
-<nz-modal [(nzVisible)]="isVisibleImages" [nzTitle]="title" [nzStyle]="{ top: '20px'}"  nzWidth="600"
- [nzFooter]="insideModal ? null : modalFooter" (nzOnCancel)="handleCancel()">
+<nz-modal [(nzVisible)]="isVisibleImages" [nzTitle]="title" [nzStyle]="{ top: '20px'}" nzWidth="600"
+    [nzFooter]="insideModal ? null : modalFooter" (nzOnCancel)="handleCancel()">
     <ng-container *nzModalContent>
 
         <div *ngIf="imageArray.length>0 && insideModal==true" class="h-100">
-            <section class="d-flex justify-content-center carousel carouselActions" >
-                <nz-carousel #carousel class="h-100"  (nzAfterChange)="carouselChange($event)">
+            <section class="d-flex justify-content-center carousel carouselActions">
+                <nz-carousel #carousel class="h-100" (nzAfterChange)="carouselChange($event)">
                     <div nz-carousel-content *ngFor="let img of imageArray" style="height: 100%;">
-                      <div class="row h-90">
-                        <div class="h-100 w-100" [ngClass]="img.collateral_rekognition.length > 0  ? 'col-md-6' : 'col-md-12'">
-                        <img [src]="img.collateral_images ? img?.collateral_images : (img?.collateral_photo_image ? img?.collateral_photo_image : '')" alt="" class="mx-auto px-5 h-100 mw-100">
+                        <div class="row h-90">
+                            <div class="h-100 w-100"
+                                [ngClass]="img.collateral_rekognition.length > 0  ? 'col-md-6' : 'col-md-12'">
+                                <img [src]="img.collateral_images ? img?.collateral_images : (img?.collateral_photo_image ? img?.collateral_photo_image : '')"
+                                    alt="" class="mx-auto px-5 h-100 mw-100">
+                            </div>
+                            <div class="col-md-6" *ngIf="img.collateral_rekognition.length > 0">
+                                <div class="row">
+                                    <ng-container *ngFor="let item of img.collateral_rekognition; let i = index">
+                                        <div class="col-md-6" [ngClass]="i%2 == 0 ? 'mb-3' : ''">
+                                            <ngx-json-viewer class="mt-3" [json]="item"></ngx-json-viewer>
+                                        </div>
+                                    </ng-container>
+                                </div>
+                            </div>
                         </div>
-                        <div class="col-md-6" *ngIf="img.collateral_rekognition.length > 0"> 
-                            <div class="row">
-                            <ng-container *ngFor="let item of img.collateral_rekognition; let i = index">
-                                    <div class="col-md-6" [ngClass]="i%2 == 0 ? 'mb-3' : ''">
-                                        <ngx-json-viewer class="mt-3" [json]="item"></ngx-json-viewer>
-                                    </div>  
-                            </ng-container>
-                        </div>
-                        </div>
-                      </div>
                     </div>
                 </nz-carousel>
-                <span nz-icon class="left font-weight-bold font-size-24" nzType="left" nzTheme="outline" (click)="carousel.pre()"></span>
-                <span nz-icon nzType="right" class="right font-weight-bold font-size-24" nzTheme="outline" (click)="carousel.next()"></span>
+                <span nz-icon class="left font-weight-bold font-size-24" nzType="left" nzTheme="outline"
+                    (click)="carousel.pre()"></span>
+                <span nz-icon nzType="right" class="right font-weight-bold font-size-24" nzTheme="outline"
+                    (click)="carousel.next()"></span>
 
             </section>
 
         </div>
-        <div class="container overflow-scroll h-100" *ngIf="imageArray.length>0 && insideModal==false">
+        <div class="container h-100" *ngIf="imageArray.length>0 && insideModal==false">
             <div class="row gx-5 h-100">
                 <div class="col-md-6 col-sm-6" *ngFor="let item of imageArray">
-                    <div class="thumbnail img-responsive h-100" (click)="openFile(item)">
-                        <embed [src]="sanitize.bypassSecurityTrustResourceUrl(item)"  style=" border: 10px solid #fff;
-                    box-shadow: 0 5px 15px rgba(0,0,0,.1); margin-bottom: 5px;">
+                    <div class="h-100" (click)="openFile(item)">
+                        <embed [src]="sanitize.bypassSecurityTrustResourceUrl(item)">
                     </div>
                 </div>
             </div>

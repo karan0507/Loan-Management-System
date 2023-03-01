@@ -79,6 +79,11 @@
                 <h5 class="mr-2 mb-0">Purpose: </h5>
                 <label>{{loanDetails?.loan_purpose? loanDetails?.loan_purpose:'Not Found'}}</label>
             </div>
+            <div class="col-md-3 mb-2 d-flex flex-wrap align-items-center">
+                <h5 class="mr-2 mb-0">Loan Scheme: </h5>
+                <button nz-button nzType="link" [routerLink]="'/masters/scheme/view-scheme'" [queryParams]="{id: loanDetails?.loan_schem?.id}">{{loanDetails?.loan_schem? loanDetails?.loan_schem?.name :'Not Found'}}</button>
+            </div>
+
             <div class="col-md-12 mt-3 d-flex align-items-center">
                 <h5 class="mb-0 align-self-center">Reasons:</h5>
                 <ul class="mb-0"><li class="d-flex flex-wrap" *ngFor="let item of loanDetails?.unapproved_reason">

@@ -554,10 +554,6 @@ export class ViewCustomerComponent implements OnInit {
   title: any;
 
   showModalInvoice(id): void {
-    // this.isVisibleInvoice=true;
-    this.title = "Invoice";
-    this.insideModal = false;
-    this.isVisibleImages = true;
     this.fetchAdminCollateralInvoice(id);
   }
 
@@ -608,15 +604,13 @@ export class ViewCustomerComponent implements OnInit {
   fetchAdminCollateralInvoice(id) {
     this.http.viewCollateralInvoice(id).subscribe((res: any) => {
       if (res?.success) {
+        this.title = "Invoice";
+        this.insideModal = false;
+        this.isVisibleImages = true;
         if (res?.data) {
           this.imageArray = res?.data;
         }
       } else {
-        this.imageArray = [
-          '../../../assets/images/others/Rectangle 3501.png',
-          '../../../assets/images/others/Rectangle 3502.png',
-
-        ]
         this.message.error(res.message);
       }
     }

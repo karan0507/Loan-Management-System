@@ -55,11 +55,6 @@ export class DashboardComponent implements OnInit {
 
   lenderDateFilter: any
   lenderPartnerCardData: any = [
-    { name: 'Pincipal value Disbursed', value: '50000' },
-    { name: 'Total Income Paid', value: '50000' },
-    { name: 'Pincipal value Outstanding', value: '60000' },
-    { name: 'Total Income Payable', value: '5000' },
-    { name: 'Pincipal value + Interest payable', value: '50000' },
     { name: 'Gross Yield / Net Yield', value: '50000/50' }
   ]
 
@@ -108,8 +103,8 @@ export class DashboardComponent implements OnInit {
     { 'loan_disburded_amount': 0, 'loan_disburded_count': 0 },
     { 'loan_outstanding_amount': 0, 'loan_outstanding_count': 0 }]
   stackedAreaChartData: Array<any> = [
-    { data: [], label: 'Loan Disbursed' },
-    { data: [], label: 'Loan Outstanding' }
+    { data: [], label: 'Loan Disbursed', fill: "start" },
+    { data: [], label: 'Loan Outstanding', fill: "start" }
   ];
 
   currentstackedAreaChartLabelsIdx = 2;
@@ -132,10 +127,18 @@ export class DashboardComponent implements OnInit {
       y: {
         title: {
           display: true,
-          text: '₹'
+          text: '₹',
+          start: 0,
+          fill: "start",
+
         }
       }
-    }
+    },
+    yAxes: [{
+      ticks: {
+        reverse: false,
+      }
+    }]
     // hover: {
     //   mode: 'nearest',
     //   intersect: true
@@ -315,9 +318,7 @@ export class DashboardComponent implements OnInit {
   }
 
   getLoanBookData() {
-
     let data = {}
-
     if (this.loanBookDateFilter) {
       data['start_date'] = moment(this.loanBookDateFilter[0]).format("YYYY-MM-DD")
       data['end_date'] = moment(this.loanBookDateFilter[1]).format("YYYY-MM-DD")
@@ -329,11 +330,15 @@ export class DashboardComponent implements OnInit {
       data['distributor_firm'] = this.distributorFilter
     }
 
-    // this.http.getDashboardLoanBook(data).subscribe((res: any) => {
-    //   if (res.success) {
-
-    //   }
-    // })
+    this.http.getDashboardLoanBook(data).subscribe((res: any) => {
+      if (res.success) {
+this.loanBookCardData = [
+  { name: 'Loans Overdue', value: res.data.loan_over_due },
+  { name: 'Collateral Value of Overdue', value: res.data['collateral_value of_overdue'] },
+  { name: 'Collateral Cover', value: res.data.collateral_cover }
+]
+      }
+    })
   }
 
   getLoanAmountLineChartData() {
@@ -433,11 +438,11 @@ export class DashboardComponent implements OnInit {
     if (this.distributorFilter) {
       data['distributor_firm'] = this.distributorFilter
     }
-    // this.http.getDashboardLenderData(data).subscribe((res: any) => {
-    //   if (res.success) {
-
-    //   }
-    // })
+    this.http.getDashboardLenderData(data).subscribe((res: any) => {
+      if (res.success) {
+        this.lenderPartnerCardData[0].value = res.data.gross_yild_net_yild
+      }
+    })
   }
 
   getCustomerData() {
@@ -480,11 +485,20 @@ export class DashboardComponent implements OnInit {
     if (this.distributorFilter) {
       data['distributor_firm'] = this.distributorFilter
     }
-    // this.http.getDashboardIncomeData(data).subscribe((res: any) => {
-    //   if (res.success) {
-    this.api_call_loader['income'] = false
-    //   }
-    // })
+    this.http.getDashboardIncomeData(data).subscribe((res: any) => {
+      if (res.success) {
+        this.incomePartnerCardData = [
+          { name: 'Total Income Earned', value: res.data?.total_income_earned ? res?.data?.total_income_earned : 0 },
+          { name: 'Avg Gross Interest Yield', value: res?.data?.average_gross_yeild_intrest ? res.data.average_gross_yeild_intrest : 0 },
+          { name: 'Total Interest Income (Overdue)', value: res?.data?.total_intrest_income_earned ? res.data.total_intrest_income_earned : 0 },
+          { name: 'Avg Net Interest Yield', value: res?.data?.average_net_yeild_intrest ? res.data.average_net_yeild_intrest : 0 },
+          { name: 'Total Valuation Fees', value: res?.data?.total_valuation_fees ? res.data.total_valuation_fees : 0 },
+          { name: 'Total Processing Fees', value: res?.data?.total_processing_fees ? res.data.total_processing_fees : 0 }
+        ]
+      
+        this.api_call_loader['income'] = false
+      }
+    })
   }
 
 

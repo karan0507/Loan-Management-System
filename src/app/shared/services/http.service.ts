@@ -146,8 +146,14 @@ export class HttpService {
   public editDistributorPayoutData(id, data?) {
     return this.http.put(this.url + 'distributor/edit-distributor-firm-payout/' + id + '/', data)
   }
+ 
 
-
+  public editDistributorInvoiceSerial(data,id?) {
+    return this.http.post(this.url + 'distributor/distributor_firm-add_invoice_name/' + id, data)
+  }
+  public addDistributorInvoiceSerial(data,id?) {
+    return this.http.post(this.url + 'distributor/distributor_firm-add_invoice_name/' , data)
+  }
   public uploadDistributorAgreement(data?) {
     return this.http.post(this.url + 'internal-admin/upload-internal-admin-distributor-agreement/', data)
   }
@@ -705,7 +711,7 @@ export class HttpService {
   }
 
   public getDashboardLoanBook(data) {
-    return this.http.get(this.url + '', { params: data });
+    return this.http.get(this.url + 'loan/main_dashboard-loan_book/', { params: data });
   }
 
 
@@ -721,14 +727,14 @@ export class HttpService {
   }
 
   public getDashboardLenderData(data) {
-    return this.http.get(this.url + '', { params: data });
+    return this.http.get(this.url + 'loan/main_dashboard-lenders/', { params: data });
   }
   public getDashboardCustomerData(data) {
     return this.http.get(this.url + 'loan/main_dashboard-customers/', { params: data });
   }
 
   public getDashboardIncomeData(data) {
-    return this.http.get(this.url + '', { params: data });
+    return this.http.get(this.url + 'loan/main_dashboard-income/', { params: data });
   }
 
 
