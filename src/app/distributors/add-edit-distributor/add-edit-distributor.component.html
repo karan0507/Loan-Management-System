@@ -254,7 +254,7 @@
                         </agm-circle>
                     </agm-map> 
                 </div> -->
-                 <!-- <agm-map #gm [latitude]="lat" [longitude]="lng" class="h-100" [zoom]="14" [backgroundColor]="'transparent'">
+                <!-- <agm-map #gm [latitude]="lat" [longitude]="lng" class="h-100" [zoom]="14" [backgroundColor]="'transparent'">
                         <agm-marker [latitude]="lat" [longitude]="lng" [title]="'Agent'"> </agm-marker>
                     </agm-map> -->
 
@@ -471,7 +471,9 @@
             <h5 class="font-weight-bold">Invoice Details</h5>
             <div class="row">
                 <div class="d-flex justify-content-end">
-                    <button  nz-button nzType="primary" class="mb-2" nzSize="small" (click)="createInvoiceForm(); isInvoiceModal = true; isModalVisible = true;">+ Add Invoice Details</button>
+                    <button nz-button nzType="primary" class="mb-2" nzSize="small"
+                        (click)="createInvoiceForm(); isInvoiceModal = true; isModalVisible = true;">+ Add Invoice
+                        Details</button>
                 </div>
                 <div class="col-md-12">
 
@@ -480,29 +482,26 @@
                         <thead>
                             <tr>
                                 <th nzWidth="100px">Sr. no</th>
-                                <th>Jeweller</th>
-                                <th>Loan ID</th>
-                                <th>Loan Amount</th>
-                                <th>Invoice No.</th>
-                                <th>Bill Amount</th>
-                                <th>GST amount</th>
-                                <th>Biller</th>
-                                <th>Paid Status</th>
-                                <!-- <th>Collaterals</th> -->
+                                <th>Invoice Pre Code</th>
+                                <th>Invoice Suffix Code</th>
+                                <th>Status</th>
+                                <th>Action</th>
                             </tr>
                         </thead>
                         <tbody>
 
                             <tr *ngFor="let item of invoiceListData; index as i">
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
-                                <td></td>
+                                <td>{{i+1}}</td>
+                                <td>{{item?.invoice_pre_code}}</td>
+                                <td>{{item?.invoice_suf_code}}</td>
+                                <td>
+                                    <i *ngIf="item?.is_active else danger" nz-icon nzType="check-circle"
+                                        class="text-success" nzTheme="fill"></i>
+                                    <ng-template #danger><i nz-icon nzType="close-circle" class="text-danger"
+                                            nzTheme="fill"></i></ng-template>
+                                </td>
+                                <td><button nz-button nzType="link" (click)="createInvoiceForm(item); isInvoiceModal = true; isModalVisible = true">Edit</button></td>
+
                             </tr>
                     </nz-table>
                 </div>
@@ -565,53 +564,62 @@
         </div>
     </div>
 </main>
-<section *ngIf="isInvoiceModal"></section>
-<nz-modal [(nzVisible)]="isModalVisible" [nzTitle]="'Invoice Details'" (nzOnCancel)="handleCancel()" [nzFooter]="footerModal">
-    <section *ngIf="isInvoiceModal">
-        <form nz-form [formGroup]="invoiceDetailsForm">
-            <div class="row">
-                <div class="col-md-12">
-                    <nz-form-item>
-                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Invoice Prefix
-                        </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check credit limit">
-                            <nz-input-group>
-                                <input type="number" nz-input formControlName="prefix_invoice"
-                                    placeholder="Enter Invoice Prefix" (change)="isDirty = true" />
-                            </nz-input-group>
-                        </nz-form-control>
-                    </nz-form-item>
+<section *ngIf="isInvoiceModal">
+    <nz-modal [(nzVisible)]="isModalVisible" [nzTitle]="'Invoice Details'" (nzOnCancel)="handleCancel()"
+        [nzFooter]="footerModal">
+        <section *ngIf="isInvoiceModal">
+            <form nz-form [formGroup]="invoiceDetailsForm">
+                <div class="row">
+                    <div class="col-md-12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Invoice Prefix
+                            </nz-form-label>
+                            <nz-form-control [nzSpan]="14" nzErrorTip="Please check credit limit">
+                                <nz-input-group>
+                                    <input type="text" nz-input formControlName="prefix_invoice"
+                                        placeholder="Enter Invoice Prefix" (change)="isDirty = true" />
+                                </nz-input-group>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                    <div class="col-md-12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Invoice Suffix
+                            </nz-form-label>
+                            <nz-form-control [nzSpan]="14" nzErrorTip="Please check Invoice Suffix">
+                                <nz-input-group>
+                                    <input type="text" nz-input formControlName="suffix_invoice"
+                                        placeholder="Enter Invoice Suffix" />
+                                </nz-input-group>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                    <div class="col-md-12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="14" class=" text-left" nzRequired>Invoice Serial No. Active?
+                            </nz-form-label>
+                            <nz-form-control [nzSpan]="14" nzErrorTip="Please check overall credit limit">
+                                <nz-input-group>
+                                    <nz-switch formControlName="is_invoice_active"></nz-switch>
+                                </nz-input-group>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
                 </div>
-                <div class="col-md-12">
-                    <nz-form-item>
-                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Invoice Suffix
-                        </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check Invoice Suffix">
-                            <nz-input-group>
-                                <input type="number" nz-input formControlName="suffix_invoice"
-                                    placeholder="Enter Invoice Suffix" OnlyNumber noSpecialCharacter />
-                            </nz-input-group>
-                        </nz-form-control>
-                    </nz-form-item>
-                </div>
-                <div class="col-md-12">
-                    <nz-form-item>
-                        <nz-form-label [nzSpan]="8" class=" text-left" nzRequired>Invoice Serial No. Active?
-                        </nz-form-label>
-                        <nz-form-control [nzSpan]="14" nzErrorTip="Please check overall credit limit">
-                            <nz-input-group>
-                                <nz-switch formControlName="is_invoice_active"></nz-switch>
-                            </nz-input-group>
-                        </nz-form-control>
-                    </nz-form-item>
-                </div>
-            </div>
-        </form>
-       
-    </section>
-</nz-modal>
-<ng-template #footerModal>
+            </form>
 
+        </section>
+    </nz-modal>
+</section>
+
+<ng-template #footerModal>
+    <button class="mt-md-4" nz-button nzType="link" (click)="handleCancel()">Cancel</button>
+    <button *ngIf="(action == 'upload')" class="mt-md-4" nz-button
+        [disabled]="!(_currentFileName && _currentFileName?.status !== 'removed')" (click)="handleSubmit(action)"
+        [nzLoading]="btnLoader" nzType="primary">Save</button>
+    <button *ngIf="isInvoiceModal" class="mt-md-4" nz-button
+        [disabled]="invoiceDetailsForm.invalid" (click)="handleSubmit()"
+        [nzLoading]="btnLoader" nzType="primary">Save</button>
 </ng-template>
 
 <section *ngIf="isModalVisible && !isInvoiceModal">

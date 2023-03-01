@@ -159,12 +159,20 @@ export class CollateralsComponent implements OnInit {
   insideModal: any;
   title: any;
 
-  showModalInvoice(id): void {
+  showModalInvoice(id, isPackage?): void {
+    if (isPackage) {
+      if (id.length > 0) {
+        id.forEach(element => {
+          this.imageArray.push({ collateral_images: element,collateral_rekognition:[] })
+        });
+        this.title = "Package Images";
+        this.insideModal = true;
+        this.isVisibleImages = true;
+      }
+    } else {
+      this.fetchAdminCollateralInvoice(id);
+    }
     // this.isVisibleInvoice=true;
-    this.title = "Invoice";
-    this.insideModal = false;
-    this.isVisibleImages = true;
-    this.fetchAdminCollateralInvoice(id);
   }
 
   showModalPhoto(id): void {
@@ -175,7 +183,7 @@ export class CollateralsComponent implements OnInit {
 
 
   closeModalData(e) {
-    this.insideModal = null;
+    this.insideModal = false;
     this.isVisibleImages = false;
     this.imageArray = [];
     this.blockImage = "";
@@ -215,15 +223,13 @@ export class CollateralsComponent implements OnInit {
   fetchAdminCollateralInvoice(id) {
     this.http.viewCollateralInvoice(id).subscribe((res: any) => {
       if (res?.success) {
+        this.title = "Invoice";
+        this.insideModal = false;
+        this.isVisibleImages = true;
         if (res?.data) {
           this.imageArray = res?.data;
         }
       } else {
-        this.imageArray = [
-          '../../../assets/images/others/Rectangle 3501.png',
-          '../../../assets/images/others/Rectangle 3502.png',
-
-        ]
         this.message.error(res.message);
       }
     }
@@ -250,7 +256,7 @@ export class CollateralsComponent implements OnInit {
 
     this.http.exportCollateralList(params).subscribe((res: any) => {
       if (res) {
-       FileSaver.saveAs(res.data, 'Collateral.csv')
+        FileSaver.saveAs(res.data, 'Collateral.csv')
       }
     })
 

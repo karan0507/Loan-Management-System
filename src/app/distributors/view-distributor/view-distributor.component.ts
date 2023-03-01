@@ -751,10 +751,7 @@ export class ViewDistributorComponent implements OnInit {
     title1: any;
 
     showModalInvoice(invoices): void {
-        // this.isVisibleInvoice=true;
-        this.title1 = "Invoice";
-        this.insideModal = false;
-        this.isVisibleImages = true;
+       
         this.fetchAdminCollateralInvoice(invoices);
     }
 

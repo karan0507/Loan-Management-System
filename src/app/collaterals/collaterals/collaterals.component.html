@@ -98,6 +98,7 @@
                         <th nzWidth="10rem">Vault</th>
                         <th nzWidth="10rem">Images</th>
                         <th nzWidth="10rem" nzRight>Invoices</th>
+                        <th nzWidth="10rem" nzRight>Package Images</th>
                         <th nzWidth="10rem" nzRight>Action</th>
                     </tr>
                 </thead>
@@ -147,6 +148,9 @@
                         </td>
                         <td nzRight nzWidth="10rem" *ngxPermissionsOnly="'view_collaterals_invocies'">
                             <a (click)="showModalInvoice(item?.id)" class=" text-decoration-underline text-dark">View</a>
+                        </td>
+                        <td nzRight nzWidth="10rem" *ngxPermissionsOnly="'view_collaterals_invocies'">
+                            <a *ngIf="item?.collateral_package_images.length > 0; else noCheckOutAction" (click)="showModalInvoice(item?.collateral_package_images,true)" class=" text-decoration-underline text-dark">View</a>
                         </td>
                         <td nzRight nzWidth="10rem">
                             <button *ngIf="item?.is_drop_created && item?.vault; else noCheckOutAction" (click)="collateralCheckout(item?.collateral_placement_id)" nz-button nzType="link" class="ml-3 border">Checkout</button>

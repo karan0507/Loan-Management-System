@@ -72,7 +72,7 @@
                     <div style="margin-left:15px;">
                         <p class="mb-2">{{item?.name}}</p>
                         <label class="font-size-14" style="color: black;">₹{{item?.value ?
-                            item?.value : '0'}}</label>
+                            (item?.value | number :'1.2-2'): '0'}}</label>
                     </div>
                 </div>
             </div>

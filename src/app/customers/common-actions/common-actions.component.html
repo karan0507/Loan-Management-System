@@ -19,14 +19,14 @@
                 <!-- <h6> {{ _currDocumentData?.document_master_name }}</h6> -->
 
                 <div *ngIf="currentDocumentType == 1" class="text-center">
-                    <embed [src]="src1" style="width: auto">
+                    <embed [src]="src1" style="width: auto; max-width: -webkit-fill-available;">
                 </div>
                 <div *ngIf="currentDocumentType == 2" class="text-center">
-                    <embed [src]="src2" style="width: -webkit-fill-available; height: 100vh;">
+                    <embed [src]="src2" style="width: auto; max-width: -webkit-fill-available;">
                 </div>
             </div>
             <div class="my-3 text-center" *ngIf="!(_currDocumentData?.require_front_back)">
-                <embed [src]="src1" style="width: -webkit-fill-available;">
+                <embed [src]="src1" style="width: auto; max-width: -webkit-fill-available;">
             </div>
 
             <!-- <div class="my-3" *ngIf="_currDocumentData?.require_front_back">
@@ -40,16 +40,11 @@
             <div class="my-3" *ngIf="!(_currDocumentData?.require_front_back)">
                 <embed [src]="src1" class="w-100">
             </div> -->
-            <div class="d-flex">
-                <p>{{_currDocumentData?.remarks}}</p>
-            </div>
-            <div>
-                <div *ngIf="_currDocumentData?.document_master_name == 'Aadhar Card'">
-                    <!-- 23
-                    <pre [innerHTML]="_currDocumentData.api_response | prettyjson"></pre> -->
-                    <ngx-json-viewer *ngIf="_currDocumentData?.document_master_name == 'Aadhar Card'"
-                        [json]="_currDocumentData.api_response" [expanded]="true"></ngx-json-viewer>
-                </div>
+            <div *ngIf="_currDocumentData?.document_master_name == 'Aadhar Card'">
+                <!-- 23
+                <pre [innerHTML]="_currDocumentData.api_response | prettyjson"></pre> -->
+                <ngx-json-viewer *ngIf="_currDocumentData?.document_master_name == 'Aadhar Card'"
+                    [json]="_currDocumentData.api_response" [expanded]="true"></ngx-json-viewer>
             </div>
         </section>
         <!-- <section *ngIf="action == 'view'">

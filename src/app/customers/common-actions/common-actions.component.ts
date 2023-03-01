@@ -37,7 +37,9 @@ export class CommonActionsComponent implements OnInit {
       this.isDoubleSide = false;
     }
     
-    this._currDocumentData.api_response = JSON.parse(this._currDocumentData.api_response);
+    if(this._currDocumentData?.document_master_name == 'Aadhar Card'){
+      this._currDocumentData.api_response = JSON.parse(this._currDocumentData.api_response);
+    }
     console.log(this._currDocumentData);
     if(this.action == 'view'){
       if(this._currDocumentData?.require_front_back){

@@ -319,15 +319,13 @@ export class CheckinComponent implements OnInit {
   fetchAdminCollateralInvoice(id) {
     this.http.viewCollateralInvoice(id).subscribe((res: any) => {
       if (res?.success) {
+        this.title = "Invoice";
+        this.insideModal = false;
+        this.isVisibleImages = true;
         if (res?.data) {
           this.invoiceArray = res?.data;
         }
       } else {
-        this.invoiceArray = [
-          '../../../assets/images/others/Rectangle 3501.png',
-          '../../../assets/images/others/Rectangle 3502.png',
-
-        ]
         this.message.error(res.message);
       }
     }
@@ -337,9 +335,7 @@ export class CheckinComponent implements OnInit {
 
   showModalInvoice(id): void {
     // this.isVisibleInvoice=true;
-    this.title = "Invoice";
-    this.insideModal = false;
-    this.isVisibleImages = true;
+
     this.fetchAdminCollateralInvoice(id);
   }
   vaultValue: any;
@@ -356,7 +352,8 @@ export class CheckinComponent implements OnInit {
       this.http.addCollatralCheckIn(formData).subscribe((res: any) => {
         if (res?.success) {
           this.message.success(res?.message);
-          // this.getCollateralDetails(parentId);
+          this.expandSet.clear();
+          this.getCollateralDetails(parentId);
         } else {
           this.message.error(res?.message);
         }
@@ -365,6 +362,7 @@ export class CheckinComponent implements OnInit {
       this.http.editCollatralCheckIn(formData, id1).subscribe((res: any) => {
         if (res?.success) {
           this.message.success(res?.message);
+          this.expandSet.clear();
           this.getCollateralDetails(parentId);
         } else {
           this.message.error(res?.message);
