@@ -23,10 +23,11 @@ import { SharedModule } from '../shared/shared.module';
 import { TransactionTableComponent } from './loans/view-loan/transaction-table/transaction-table.component';
 import { CollateralsTableComponent } from './loans/view-loan/collaterals-table/collaterals-table.component';
 import { PackegeTableComponent } from './loans/view-loan/packege-table/packege-table.component';
+import { LoanActionsComponent } from './loans/add-loan/loan-actions/loan-actions.component';
 
 
 @NgModule({
-  declarations: [LoansComponent, RepaymentsComponent, AuthorizationPolicyComponent, DisbursementComponent, EscrowStatementComponent, AddLoanComponent, ViewLoanComponent, TransactionComponent, LmsCalculationComponent, CashRemittanceComponent, ViewCashRemittanceComponent, CommonViewComponent, TransactionTableComponent, CollateralsTableComponent, PackegeTableComponent],
+  declarations: [LoansComponent, RepaymentsComponent, AuthorizationPolicyComponent, DisbursementComponent, EscrowStatementComponent, AddLoanComponent, ViewLoanComponent, TransactionComponent, LmsCalculationComponent, CashRemittanceComponent, ViewCashRemittanceComponent, CommonViewComponent, TransactionTableComponent, CollateralsTableComponent, PackegeTableComponent, LoanActionsComponent],
   imports: [
     CommonModule, 
     LmsRoutingModule,

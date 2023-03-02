@@ -273,18 +273,15 @@
                     <nz-form-item>
                         <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>End Range
                         </nz-form-label>
-                        <nz-form-control [nzSm]="16" [nzXs]="24" [nzErrorTip]="endRange">
+                        <nz-form-control [nzSm]="16" [nzXs]="24"
+                            [nzErrorTip]="barcodeRegisForm.get('start_value').value > barcodeRegisForm.get('end_value').value ? '2389'  : ''">
                             <nz-input-group>
                                 <input type="text" nz-input formControlName="end_value" placeholder="Enter End Range"
                                     noSpecialCharacter OnlyNumber />
                             </nz-input-group>
                             <ng-container
-                                *ngIf="barcodeRegisForm.get('end_value').value > 0 && barcodeRegisForm.get('start_value').value > barcodeRegisForm.get('end_value').value">
-                                <label class="text-danger"> End Range Should be greater than Start
-                                    Range</label></ng-container>
-                            <ng-template #endRange let-control>
-                                <ng-container>End Range Should be greater than Start Range</ng-container>
-                            </ng-template>
+                                *ngIf="getRangeValidator()">
+                                <label class="text-danger"> End Range Should be greater than Start Range</label></ng-container>
 
                         </nz-form-control>
                     </nz-form-item>

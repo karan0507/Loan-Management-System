@@ -91,7 +91,7 @@
             <h5 class="my-3">Add Jeweler’s Payout</h5>
             <nz-form-item class="col-lg-6">
                 <nz-form-label [nzSpan]="9" nzRequired class="text-left">Valuation Fees (%)</nz-form-label>
-                <nz-form-control [nzSpan]="14"  [nzErrorTip]="JwellerValuationFeesErrorTpl">
+                <nz-form-control [nzSpan]="14"  [nzErrorTip]="JewellerValuationFeesErrorTpl">
                   <input nz-input formControlName="jewellerValuationFees" (change)="isDirty = true" allowDecimal/>
                   <ng-template #JwellerValuationFeesErrorTpl let-control>
                     <ng-container *ngIf="control.hasError('required')">Please input your Valuation Fees!</ng-container>

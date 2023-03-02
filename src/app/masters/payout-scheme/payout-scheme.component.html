@@ -116,10 +116,10 @@
                 <div class="col-md-12">
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" nzRequired class="text-left">Jeweller Partner</nz-form-label>
-                        <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please select jweller partner'">
+                        <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please select jeweller partner'">
                             <nz-select class="mr-2 mb-2" style="min-width: 20rem;" formControlName="jweller_partner"
                                 (nzFocus)="getJwellerPartnerList()" (nzOnSearch)="getJwellerPartnerList($event)"
-                                nzPlaceHolder="Select By Jweller Partner" nzShowSearch>
+                                nzPlaceHolder="Select By Jeweller Partner" nzShowSearch>
                                 <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
                                     <span nz-icon nzType="loading" class="loading-icon"></span>
                                     Loading Data...
