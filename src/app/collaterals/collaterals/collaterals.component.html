@@ -96,6 +96,7 @@
                         <th nzWidth="10rem">Created At</th>
                         <th nzWidth="10rem">Collateral Status</th>
                         <th nzWidth="10rem">Vault</th>
+                        <th nzWidth="10rem">Package ID</th>
                         <th nzWidth="10rem">Images</th>
                         <th nzWidth="10rem" nzRight>Invoices</th>
                         <th nzWidth="10rem" nzRight>Package Images</th>
@@ -141,6 +142,7 @@
                         <td nzWidth="10rem">{{item?.created_at ? (item?.created_at | date:'medium') : '-'}}</td>
                         <td nzWidth="10rem">{{item?.collateral_status ? item?.collateral_status : '-'}}</td>
                         <td nzWidth="10rem">{{item?.vault ? item?.vault : '-'}}</td>
+                        <td nzWidth="10rem">{{item?.package_id ? item?.package_id : '-'}}</td>
 
 
                         <td nzWidth="10rem" *ngxPermissionsOnly="'view_collateral_images'">

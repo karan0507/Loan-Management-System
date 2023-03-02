@@ -166,13 +166,13 @@
     </div>
 
 
-    <!-- Jweller Partners -->
+    <!-- Jeweller Partners -->
     <div class="col-md-6">
         <nz-card [nzLoading]="api_call_loader['jweller']" [nzTitle]="jwellerPartner">
             <ng-template #jwellerPartner>
                 <div class="d-flex justify-content-between align-items-center">
                     <div class="d-flex align-items-center">
-                        <span nz-icon nzType="file-text" nzTheme="outline" class="mr-2"></span>Jweller Partners
+                        <span nz-icon nzType="file-text" nzTheme="outline" class="mr-2"></span>Jeweller Partners
                     </div>
                     <nz-range-picker [(ngModel)]="jwellerDateFilter" [nzDisabledDate]="disabledDate"
                         class="mb-xl-0 mb-2 me-2" [nzRanges]="customRanges"
@@ -185,7 +185,7 @@
                     <div style="margin-left:15px;">
                         <p class="mb-2">{{item?.name}}</p>
                         <label class="font-size-14" style="color: black;">{{(i!== 0 ? '₹ ' : '') + item?.value ?
-                            item?.value : '0'}}</label>
+                            (item?.value | number:'1.2-2') : '0'}}</label>
                     </div>
                 </div>
             </div>
@@ -211,7 +211,7 @@
                     <div style="margin-left:15px;">
                         <p class="mb-2">{{item?.name}}</p>
                         <label class="font-size-14" style="color: black;">₹{{item?.value ?
-                            item?.value : '0'}}</label>
+                            (item?.value | number:'1.2-2') : '0'}}</label>
                     </div>
                 </div>
             </div>
@@ -238,7 +238,7 @@
                     <div style="margin-left:15px;">
                         <p class="mb-2">{{item?.name}}</p>
                         <label class="font-size-14" style="color: black;">{{item?.value ?
-                            item?.value : '0'}}</label>
+                            (item?.value | number:'1.2-2') : '0'}}</label>
                     </div>
                 </div>
             </div>
@@ -264,7 +264,7 @@
                     <div style="margin-left:15px;">
                         <p class="mb-2">{{item?.name}}</p>
                         <label class="font-size-14" style="color: black;">₹{{item?.value ?
-                            item?.value : '0'}}</label>
+                            (item?.value | number:'1.2-2') : '0'}}</label>
                     </div>
                 </div>
             </div>

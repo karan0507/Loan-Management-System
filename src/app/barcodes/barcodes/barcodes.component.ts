@@ -322,6 +322,13 @@ export class BarcodesComponent implements OnInit {
     // a.download = "Example.pdf";
     // a.click();
   }
+
+  isSuffixRange:boolean = false;
+  getRangeValidator(){
+    
+    return (Number(this.barcodeRegisForm.get('start_value').value)) >= (Number(this.barcodeRegisForm.get('end_value').value)) &&  (Number(this.barcodeRegisForm.get('end_value').value))> 0 ? true : false;
+  }
+
 }
 function LessThanEnd(arg0: number): import("@angular/forms").ValidatorFn | import("@angular/forms").ValidatorFn[] {
   throw new Error('Function not implemented.');

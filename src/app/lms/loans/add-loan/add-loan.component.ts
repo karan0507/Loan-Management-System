@@ -1,3 +1,4 @@
+import { GlobalServicesService } from './../../../shared/services/global-services.service';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
@@ -8,11 +9,11 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./add-loan.component.css']
 })
 export class AddLoanComponent implements OnInit {
-
+  distributorFilter : any
   addLoanForm: FormGroup;
   isDirty =false;
   currentLoanId:any
-  constructor(private fb: FormBuilder,private ac_route: ActivatedRoute) { 
+  constructor(private fb: FormBuilder,private ac_route: ActivatedRoute, public global:GlobalServicesService) { 
   }
   canDeactivate(): boolean{
     return !this.isDirty
@@ -24,6 +25,7 @@ export class AddLoanComponent implements OnInit {
       }
     })
     this.addLoanForm = this.fb.group({
+      customer_id:['',[Validators.required]],
       collateral: this.fb.group({
         grossWeight: ['', [Validators.required]],
         netWeight: ['', [Validators.required]],
