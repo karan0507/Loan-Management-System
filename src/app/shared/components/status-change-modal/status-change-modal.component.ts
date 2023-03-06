@@ -17,10 +17,11 @@ export class StatusChangeModalComponent implements OnInit {
   @Output() closeModal = new EventEmitter<boolean>();
   statusForm: FormGroup;
   ngOnInit(): void {
+
     this.statusForm = this.fb.group({
       status: ['', [Validators.required]],
       remark: ['', [Validators.required]],
-    })
+    });
   }
 
   onStatusChange() {

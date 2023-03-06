@@ -116,6 +116,8 @@ export class ViewLoanComponent implements OnInit {
         this.isModalOpen = false;
       } else {
         this.message.error(res?.message);
+        this.isModalOpen = false;
+        this.api_call_loader['button'] = false;
       }
     }, err => this.api_call_loader['button'] = false)
   }
