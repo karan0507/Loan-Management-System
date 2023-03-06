@@ -149,7 +149,7 @@ export class HttpService {
  
 
   public editDistributorInvoiceSerial(data,id?) {
-    return this.http.post(this.url + 'distributor/distributor_firm-add_invoice_name/' + id, data)
+    return this.http.put(this.url + 'distributor/distributor_firm-edit_invoice_name/' + id, data)
   }
   public addDistributorInvoiceSerial(data,id?) {
     return this.http.post(this.url + 'distributor/distributor_firm-add_invoice_name/' , data)
