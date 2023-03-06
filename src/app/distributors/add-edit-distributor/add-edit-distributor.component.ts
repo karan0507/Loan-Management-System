@@ -493,12 +493,16 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
       if (res.success) {
         this.message.success(res.message)
         this.btnLoader = false
+        this.getDistributorsDetaisl()
         this.handleCancel()
       } else {
         this.message.error(res.message)
         this.btnLoader = false
         this.handleCancel()
       }
+    },error=>{
+      this.btnLoader = false
+      this.handleCancel()
     })
   }
 }
