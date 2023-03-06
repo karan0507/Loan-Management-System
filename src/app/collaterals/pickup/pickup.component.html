@@ -103,7 +103,9 @@
                                     (nzCheckedChange)="onItemChecked(data.id, $event)"></td> -->
                             <td *ngIf="page == 1">{{i+1}}</td>
                             <td *ngIf="page > 1">{{( (page-1) * globalPageSize) + (i+1)}}</td>
-                            <td> {{data?.delivery_unique_id ? data?.delivery_unique_id : '-'}} </td>
+                            <td > <a [routerLink]="['view-pickup']" [queryParams]="{id:data.id}">
+                                {{data?.delivery_unique_id ? data?.delivery_unique_id : '-'}} 
+                            </a></td>
                             <td> {{data?.number_of_distributor ? data?.number_of_distributor : '-'}}</td>
                             <td>{{data?.number_of_loans ? data?.number_of_loans : '-'}}</td>
                             <td>{{ data?.branch_name?.branch_name ? data?.branch_name?.branch_name : '-'}}</td>

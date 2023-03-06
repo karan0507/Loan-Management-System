@@ -1,5 +1,6 @@
 <div class="d-flex justify-content-end mb-3">
-    <button  nz-button nzType="primary" (click)="getCheckingList(null,'exportCheckin')" [nzLoading]="isExportLoading">Export</button>
+    <button nz-button nzType="primary" (click)="getCheckingList(null,'exportCheckin')"
+        [nzLoading]="isExportLoading">Export</button>
 </div>
 <nz-card>
     <div class="row">
@@ -21,12 +22,11 @@
             <nz-range-picker class="mb-2 me-2 mr-md-2" style="min-width: 10rem" [(ngModel)]="date"
                 [nzDisabledDate]="disabledDate" (ngModelChange)="getCheckingList()" [nzRanges]="customRanges">
             </nz-range-picker>
-       
+
             <nz-select [(ngModel)]="_currPartner" nzAllowClear nzShowSearch style="min-width: 10rem" class="mb-2"
-                (nzFocus)="global.getDataForKeyEvent('delivery_partner',null,'PICKUP')" 
+                (nzFocus)="global.getDataForKeyEvent('delivery_partner',null,'PICKUP')"
                 (nzOnSearch)="global.getDataForKeyEvent('delivery_partner',$event,'PICKUP')"
-                (ngModelChange)="getCheckingList()"
-                nzPlaceHolder="Select Delivery Partner">
+                (ngModelChange)="getCheckingList()" nzPlaceHolder="Select Delivery Partner">
                 <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                     <span nz-icon nzType="loading" class="loading-icon"></span>
                     Loading Data...
@@ -41,8 +41,7 @@
         <!-- (nzCurrentPageDataChange)="onCurrentPageDataChange($event)" -->
         <nz-table #rowSelectionTable [nzData]="collateralCheckinList" [nzTotal]="total_count"
             [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
-             [nzShowTotal]="botTotalCount"
-            (nzQueryParams)="collateralCheckinList[0] ? getCheckingList($event) : null"
+            [nzShowTotal]="botTotalCount" (nzQueryParams)="collateralCheckinList[0] ? getCheckingList($event) : null"
             [nzLoading]="api_call_loader['listLoader']" [nzScroll]="{ x: '1500px', y: '60vh' }">
             <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
             <thead>
@@ -81,28 +80,27 @@
                         <div class="justify-content-center">
                             <nz-page-header class="site-page-header header_bg_dark" [nzTitle]="loanDetails">
                             </nz-page-header>
-                           
-                                <nz-table #rowSelectionTable [nzData]="checkinDataSet[data.id]" [nzFrontPagination]="false"
-                                [nzScroll]="{ x: '1500px', y: '60vh' }" 
-                                [nzLoading]="_currentId == data.id ? api_call_loader['listLoader1'] : null"
-                                >
-                                    <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
-                                    <thead>
-                                        <tr>
-                                            <th nzWidth="100px">Sr. no</th>
-                                            <th>Collateral ID</th>
-                                            <th>Jeweller Partner</th>
-                                            <th>No. Pieces</th>
-                                            <th>Gross Weight</th>
-                                            <th>Serial number</th>
-                                            <th>Loan ID</th>
-                                            <th>Images</th>
-                                            <th>Invoice</th>
-                                            <th nzWidth="20rem">Vault</th>
-                                            <th>Checked</th>
-                                            <th nzRight>Action</th>
-                                        </tr>
-                                    </thead>
+
+                            <nz-table #rowSelectionTable [nzData]="checkinDataSet[data.id]" [nzFrontPagination]="false"
+                                [nzScroll]="{ x: '1500px', y: '60vh' }"
+                                [nzLoading]="_currentId == data.id ? api_call_loader['listLoader1'] : null">
+                                <!-- [nzScroll]="{ x: '1500px', y: '60vh' }" -->
+                                <thead>
+                                    <tr>
+                                        <th nzWidth="100px">Sr. no</th>
+                                        <th>Collateral ID</th>
+                                        <th>Jeweller Partner</th>
+                                        <th>No. Pieces</th>
+                                        <th>Gross Weight</th>
+                                        <th>Serial number</th>
+                                        <th>Loan ID</th>
+                                        <th>Images</th>
+                                        <th>Invoice</th>
+                                        <th nzWidth="20rem">Vault</th>
+                                        <th>Checked</th>
+                                        <th nzRight>Action</th>
+                                    </tr>
+                                </thead>
             <tbody>
                 <ng-container *ngFor="let item of checkinDataSet[data.id]; index as j">
                     <tr>
@@ -113,65 +111,76 @@
                         <td>{{ item?.gold_weight_in_grams ? item?.gold_weight_in_grams : '-' }}</td>
                         <td>{{item?.serial_number ? item?.serial_number : '-'}}</td>
                         <td>{{ item?.loan_unique_id ? item?.loan_unique_id : '-' }}</td>
-                        <td *ngxPermissionsOnly="'collateralI_checkin_images'"><a class=" text-decoration-underline text-dark" (click)="openModal(item?.id)">view</a>
+                        <td *ngxPermissionsOnly="'collateralI_checkin_images'"><a
+                                class=" text-decoration-underline text-dark" (click)="openModal(item?.id)">view</a>
                         </td>
                         <td *ngxPermissionsOnly="'collateralI_checkin_invoice'">
                             <a class=" text-decoration-underline text-dark"
-                            (click)="showModalInvoice(item?.id)">view</a>
+                                (click)="showModalInvoice(item?.id)">view</a>
                         </td>
-                        <td nzWidth="20rem" *ngxPermissionsOnly="'collateralI_checkin_select_vault'" >
-                           <div class="d-flex flex-column">
-                            <h5 *ngIf="item.collateral_placement?.vault.id"> {{item.collateral_placement?.old_name }}</h5>
-                            <nz-select [(ngModel)]="item.collateral_placement.curr_vault"
-                            (nzFocus)="getVaultsList(item)"  nzPlaceHolder="Select Vault" nzAllowClear>
-                            <!-- <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                        <td nzWidth="20rem" *ngxPermissionsOnly="'collateralI_checkin_select_vault'">
+                            <div class="d-flex flex-column">
+                                <h5 *ngIf="item.collateral_placement?.vault.id"> {{item.collateral_placement?.old_name
+                                    }}</h5>
+                                <nz-select [(ngModel)]="item.collateral_placement.curr_vault"
+                                    (nzFocus)="getVaultsList(item)" nzPlaceHolder="Select Vault" nzAllowClear>
+                                    <!-- <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
                                 <span nz-icon nzType="loading" class="loading-icon"></span>
                                 Loading Data...
                             </nz-option> -->
-                                <nz-option *ngFor="let item of vaultsList" [nzValue]="item?.id"
-                                    [nzLabel]="item?.vault_name + ' ' + item?.vault_code">
-                                </nz-option>
-                            </nz-select>
-                           </div>
+                                    <nz-option *ngFor="let item of vaultsList" [nzValue]="item?.id"
+                                        [nzLabel]="item?.vault_name + ' ' + item?.vault_code">
+                                    </nz-option>
+                                </nz-select>
+                            </div>
                         </td>
                         <td *ngxPermissionsOnly="'collateralI_checkin_checkbox'">
                             <label nz-checkbox [(ngModel)]="item?.collateral_placement.is_active"></label>
                         </td>
-                        <td nzRight *ngIf="!item?.collateral_placement?.id"><button nz-button nzType="link" (click)="verifyLoanCollatralVault(item?.collateral_placement?.id,item.collateral_placement.curr_vault, item?.collateral_placement.is_active, 'add',item.id,data.id)">
-                            Add</button></td>
-                            <td nzRight *ngIf="item?.collateral_placement?.id" ><button *ngxPermissionsOnly="'collateralI_checkin_update'"  nz-button nzType="link" (click)="verifyLoanCollatralVault(item?.collateral_placement?.id, item.collateral_placement.curr_vault,item.collateral_placement.is_active,'edit',item.id,data.id)">
-                                Update</button></td>   
+                        <td nzRight *ngIf="!item?.collateral_placement?.id"><button nz-button
+                                [disabled]="!item.collateral_placement.curr_vault ? true : false" nzType="link"
+                                (click)="verifyLoanCollatralVault(item?.collateral_placement?.id,item.collateral_placement.curr_vault, item?.collateral_placement.is_active, 'add',item.id,data.id)">
+                                Add</button></td>
+                        <td nzRight *ngIf="item?.collateral_placement?.id"><button
+                                *ngxPermissionsOnly="'collateralI_checkin_update'"
+                                [disabled]="!item.collateral_placement.curr_vault ? true : false" nz-button
+                                nzType="link"
+                                (click)="verifyLoanCollatralVault(item?.collateral_placement?.id, item.collateral_placement.curr_vault,item.collateral_placement.is_active,'edit',item.id,data.id)">
+                                Update</button></td>
                     </tr>
                 </ng-container>
             </tbody>
         </nz-table>
-<!-- </nz-card> -->
-<ng-template #loanDetails>
-    <div class="ml-md-2">
-        <h6 class="mb-0 text-white">
-            <!-- <i nz-icon class="mr-2" nzType="user" nzTheme="outline"></i> -->
-            Loans
-        </h6>
+        <!-- </nz-card> -->
+        <ng-template #loanDetails>
+            <div class="ml-md-2">
+                <h6 class="mb-0 text-white">
+                    <!-- <i nz-icon class="mr-2" nzType="user" nzTheme="outline"></i> -->
+                    Loans
+                </h6>
+            </div>
+        </ng-template>
     </div>
-</ng-template>
-</div>
-</tr>
-</ng-container>
-</tbody>
-</nz-table>
-<ng-template #botTotalCount>
-    <div class="font-weight-semibold">
-        <b>{{total_count}} Results Found </b>
+    </tr>
+    </ng-container>
+    </tbody>
+    </nz-table>
+    <ng-template #botTotalCount>
+        <div class="font-weight-semibold">
+            <b>{{total_count}} Results Found </b>
+        </div>
+    </ng-template>
     </div>
-</ng-template>
-</div>
 </nz-card>
 <section *ngIf="isVisibleImages && insideModal">
-    <app-collatrals-images-invoice (closeModal)="closeModal()" [isVisibleImages]="isVisibleImages" [insideModal]="insideModal" [title]="title" [imageArray]="imageArray" [blockImage]="blockImage"></app-collatrals-images-invoice>
+    <app-collatrals-images-invoice (closeModal)="closeModal()" [isVisibleImages]="isVisibleImages"
+        [insideModal]="insideModal" [title]="title" [imageArray]="imageArray"
+        [blockImage]="blockImage"></app-collatrals-images-invoice>
 </section>
 
-<nz-modal [(nzVisible)]="isVisibleImages && !insideModal" [nzTitle]="title" [nzStyle]="{ top: '20px'}" [nzBodyStyle]="{height:'85vh'}"
-    [nzWidth]="insideModal ? 800 : 600" [nzFooter]="modalFooter" (nzOnCancel)="closeModal()">
+<nz-modal [(nzVisible)]="isVisibleImages && !insideModal" [nzTitle]="title" [nzStyle]="{ top: '20px'}"
+    [nzBodyStyle]="{height:'85vh'}" [nzWidth]="insideModal ? 800 : 600" [nzFooter]="modalFooter"
+    (nzOnCancel)="closeModal()">
     <ng-container *nzModalContent>
         <!-- <div *ngIf="imageArray.length>0 && insideModal==true" class="h-100">
             <img [src]="expandedImage.length>0 ? expandedImage : blockImage" class="w-100 h-75" alt="" srcset="">
