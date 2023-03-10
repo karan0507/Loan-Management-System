@@ -27,19 +27,19 @@ export class DashboardComponent implements OnInit {
   }
   loanDateFilter: any;
   loanCardData: any = [
-    { name: 'Total Loans Disbursed', value: '50000/50' },
-    { name: 'Total Collateral Value', value: '50000' },
-    { name: 'Total Loans Outstanding(Principal Value)', value: '60000' },
-    { name: 'Total Collateral Value Outstanding', value: '50' },
-    { name: 'Total Number of Loans closed', value: '50000/50' },
-    { name: 'Total Loans Overdue', value: '50' }
+    { name: 'Total Loans Disbursed', value: 0 },
+    { name: 'Total Collateral Value', value: 0 },
+    { name: 'Total Loans Outstanding(Principal Value)', value: '0' },
+    { name: 'Total Collateral Value Outstanding', value: '0' },
+    { name: 'Total Number of Loans closed', value: 0 },
+    { name: 'Total Loans Overdue', value: '0' }
   ]
 
   loanBookDateFilter: any;
   loanBookCardData: any = [
-    { name: 'Loans Overdue', value: '50000' },
-    { name: 'Collateral Value of Overdue', value: '50000' },
-    { name: 'Collateral Cover', value: '50000' }
+    { name: 'Loans Overdue', value: 0 },
+    { name: 'Collateral Value of Overdue', value: 0 },
+    { name: 'Collateral Cover', value: 0 }
   ]
 
   loanAmountFilter: any;
@@ -47,15 +47,15 @@ export class DashboardComponent implements OnInit {
 
   jwellerDateFilter: any
   jwellerPartnerCardData: any = [
-    { name: 'No. of Jeweller Partners', value: '100' },
-    // { name: 'No. of Distributors(O/S Transactions)', value: '50000' },
-    { name: 'No. of Jeweller Partners Added', value: '200' },
-    { name: 'No. of Active Jeweller Partners (O/S Loans)', value: '350' },
+    { name: 'No. of Jeweller Partners', value: '0' },
+    // { name: 'No. of Distributors(O/S Transactions)', value: 0 },
+    { name: 'No. of Jeweller Partners Added', value: '0' },
+    { name: 'No. of Active Jeweller Partners (O/S Loans)', value: '0' },
   ]
 
   lenderDateFilter: any
   lenderPartnerCardData: any = [
-    { name: 'Gross Yield / Net Yield', value: '50000/50' }
+    { name: 'Gross Yield / Net Yield', value: 0 }
   ]
 
   customerDateFilter: any
@@ -66,12 +66,12 @@ export class DashboardComponent implements OnInit {
   ]
   incomeDateFilter: any
   incomePartnerCardData: any = [
-    { name: 'Total Income Earned', value: '50000' },
-    { name: 'Avg Gross Interest Yield', value: '70000' },
-    { name: 'Total Interest Income (Overdue)', value: '60000' },
-    { name: 'Avg Net Interest Yield', value: '50900' },
-    { name: 'Total Valuation Fees', value: '40000' },
-    { name: 'Total Processing Fees', value: '50000/50' }
+    { name: 'Total Income Earned', value: 0 },
+    { name: 'Avg Gross Interest Yield', value: '0' },
+    { name: 'Total Interest Income (Overdue)', value: '0' },
+    { name: 'Avg Net Interest Yield', value: '0' },
+    { name: 'Total Valuation Fees', value: '0' },
+    { name: 'Total Processing Fees', value: 0 }
   ]
 
   themeColors = this.colorConfig.get().colors;
@@ -362,13 +362,11 @@ this.loanBookCardData = [
         this.lineChartDataVariables[0]['loan_disburded_count'] = res?.data?.loan_disburded_count
         this.lineChartDataVariables[1]['loan_outstanding_amount'] = res?.data?.loan_outstanding_amount
         this.lineChartDataVariables[1]['loan_outstanding_count'] = res?.data?.loan_outstanding_count
-        console.log(this.stackedAreaChartData);
         if (res?.data?.line_chart_data) {
           res?.data?.line_chart_data?.forEach(element => {
             this.stackedAreaChartData[0]['data'].push({ x: this.stackedAreaChartLabels[(new Date(element?.created_at).getMonth())], y: element.disbursement_amount })
             this.stackedAreaChartData[1]['data'].push({ x: this.stackedAreaChartLabels[(new Date(element?.created_at).getMonth())], y: element.outstanding_amount })
           });
-          console.log(this.stackedAreaChartData);
 
         }
         this.api_call_loader['loanGraph'] = false

@@ -102,12 +102,34 @@
                         </div>
                     </div>
                     <div class="col-md-4 mt-3">
+                        <!-- <div class="d-flex flex-column justify-content-center text-center mx-auto">
+                            <label class="font-size-14">{{subCardDatas[9].name }}
+                            </label>
+                            <h3>
+                                ₹{{subCardDatas[1].value ? (subCardDatas[1].value |
+                                    number:'1.1-2') : '0'}}
+                            </h3>
+                        </div> -->
                         <nz-card class="border h-100" [nzLoading]="cardLoader['dashboard']">
-                            <div class="d-flex flex-column justify-content-center text-center mx-auto">
+                           <div class="d-flex flex-column">
+                            <div class="d-flex justify-content-between">
                                 <label class="font-size-14">Total Amount Outstanding
                                 </label>
-                                <h3>₹ {{subCardDatas[0].value ? (subCardDatas[0].value | number:'1.1-2') : '0'}}</h3>
+                                <h6>₹ {{subCardDatas[0].value ? (subCardDatas[0].value | number:'1.1-2') : '0'}}</h6>
                             </div>
+                          
+                            <div class="d-flex justify-content-between">
+                                <label class="font-size-14">{{subCardDatas[8].name }}
+                                </label>
+                                <h6>₹ {{subCardDatas[8].value ? (subCardDatas[8].value | number:'1.1-2') : '0'}}</h6>
+                            </div>
+                          
+                            <div class="d-flex justify-content-between">
+                                <label class="font-size-14">{{subCardDatas[9].name }}
+                                </label>
+                                <h6>₹ {{subCardDatas[9].value ? (subCardDatas[9].value | number:'1.1-2') : '0'}}</h6>
+                            </div>
+                           </div>
                             <nz-divider></nz-divider>
                             <div class="d-flex flex-column justify-content-center mx-auto">
                                 <nz-progress nzStrokeLinecap="square"
@@ -120,12 +142,13 @@
                                 <label class="font-size-14 text-center">Total Principal Amount Paid</label>
                                 <h3 class="text-center">₹{{subCardDatas[1].value ? (subCardDatas[1].value |
                                     number:'1.1-2') : '0'}}</h3>
-                                <div class="d-flex"><label class="text-muted font-size-14">Total Amount Disbursed
-                                        <span class="text-dark font-size-16 font-weight-semibold">
-                                            ₹ {{subCardDatas[2].value ? (subCardDatas[2].value | number:'1.1-2') : 0}}
-                                        </span>
-                                    </label></div>
+                                
                             </div>
+                            <div class="d-flex justify-content-between">
+                                <label class="font-size-14">Total Amount Disbursed</label>
+                                    <h6 class="">
+                                        ₹ {{subCardDatas[2].value ? (subCardDatas[2].value | number:'1.1-2') : 0}}
+                                    </h6></div>
                         </nz-card>
                     </div>
                 </div>
@@ -397,7 +420,7 @@
                                     <td nzWidth="5rem" *ngIf="custPage === 1">{{i+1}}</td>
                                     <td nzWidth="5rem" *ngIf="custPage > 1">{{((custPage-1)*custLimit)+(i+1)}}</td>
                                     <td> <a routerLink="/customer/view-customer"
-                                            [queryParams]="{id:data?.customer_details?.id}">
+                                            [queryParams]="{id:data?.id}">
                                             {{ (data?.first_name ?
                                             data?.first_name : '') + ' ' + (data?.middle_name ? data?.middle_name : '' )
                                             + ' ' +
@@ -1473,7 +1496,7 @@
     </ng-template>
 </nz-card>
 
-<section>
+<section *ngIf="isModalOpen">
     <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent"
         [nzWidth]="isAgreementView ? 1000 : (isPayoutSectionOpen ? 800 :550)"
         [nzStyle]="isAgreementView ? { top: '20px'} : ''" [nzBodyStyle]="isAgreementView ? {height:'85vh'} : ''"

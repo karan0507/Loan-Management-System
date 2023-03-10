@@ -46,6 +46,9 @@ export class CheckinComponent implements OnInit {
   insideModal: any;
   _currentId: any
   isLoading: boolean = false;
+  isVaultHistoryModal : boolean = false;
+  vaultsTrailList : any = []
+  
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
     differenceInCalendarDays(current, new Date()) > 0;

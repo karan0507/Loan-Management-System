@@ -125,7 +125,8 @@ export class ViewDistributorComponent implements OnInit {
         { name: 'Total Users', value: 0 },
         { name: 'Total Payout', value: 0 },
         { name: 'Payout Percentage', value: 0 },
-        {name:''}
+        {name:'Total Principal Amount',value:0},
+        {name:'Total Interest Amount',value:0}
     ]
 
     //Documents Data:
@@ -468,6 +469,8 @@ export class ViewDistributorComponent implements OnInit {
                 this.subCardDatas[5].value = res?.data?.total_customers ? res?.data?.total_customers : 0;
                 this.subCardDatas[6].value = res?.data?.total_payout_amount ? res?.data?.total_payout_amount : 0
                 this.subCardDatas[7].value = res?.data?.total_payout_percentage ? res?.data?.total_payout_percentage : 0;
+                this.subCardDatas[8].value = res?.data?.total_principal_amount ? res?.data?.total_principal_amount : 0;
+                this.subCardDatas[9].value = res?.data?.total_intrest_amount ? res?.data?.total_intrest_amount : 0;
                 let array = [];
                 for (let [key, value] of Object.entries(res?.data?.application_status_steps)) {
                     let temp = key.replace(/_/g, " ")

@@ -205,7 +205,16 @@
                                 </nz-form-control>
                             </nz-form-item>
                         </div>
-
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" nzRequired>District
+                                </nz-form-label>
+                                <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your district!">
+                                    <input type="text" nz-input formControlName="district" placeholder="Enter District"
+                                        noSpecialCharacter avoidNumbers />
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
                         <div class="col-md-6">
                             <nz-form-item>
                                 <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>State
