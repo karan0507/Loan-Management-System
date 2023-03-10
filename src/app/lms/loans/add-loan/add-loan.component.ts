@@ -1,3 +1,4 @@
+import { HttpService } from 'src/app/shared/services/http.service';
 import { GlobalServicesService } from './../../../shared/services/global-services.service';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -13,7 +14,9 @@ export class AddLoanComponent implements OnInit {
   addLoanForm: FormGroup;
   isDirty =false;
   currentLoanId:any
-  constructor(private fb: FormBuilder,private ac_route: ActivatedRoute, public global:GlobalServicesService) { 
+  currLoandData : any;
+  api_loading = {card:false,button:false}
+  constructor(private fb: FormBuilder,private ac_route: ActivatedRoute, public global:GlobalServicesService, private http:HttpService) { 
   }
   canDeactivate(): boolean{
     return !this.isDirty
@@ -26,6 +29,7 @@ export class AddLoanComponent implements OnInit {
     })
     this.addLoanForm = this.fb.group({
       customer_id:['',[Validators.required]],
+      distributor_id:['',[Validators.required]],
       collateral: this.fb.group({
         grossWeight: ['', [Validators.required]],
         netWeight: ['', [Validators.required]],
@@ -75,6 +79,15 @@ export class AddLoanComponent implements OnInit {
         this.addLoanForm.controls[key].updateValueAndValidity();
       }
     }
+  }
+
+  getLoanDetails(){
+    let data = {loan_request_id : this.currentLoanId}
+    this.http.getLoanDetails(data).subscribe((res:any)=>{
+      if(res.success){
+        this.currLoandData = res.data
+      }
+    })
   }
 
 

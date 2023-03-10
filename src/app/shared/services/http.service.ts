@@ -421,12 +421,20 @@ export class HttpService {
   public getLMSLoansList(data) {
     return this.http.get(this.url + 'loan/loan-admin-get-list/', { params: data })
   }
+
+  public getLoanDetails(data) {
+    return this.http.get(this.url + 'loan/loan_admin-loan_bank_detail/',{params:data})
+  }
+
   public addLMSLona() {
     return this.http.get(this.url + '')
   }
   public editLMSLoan() {
     return this.http.get(this.url + '')
   }
+ 
+
+
   public getLMSLoanMetrics(id): Observable<any> {
     return this.http.get(this.url + 'loan/fetch-loan-dashboard-metrics/?loan_request_id=' + id)
   }

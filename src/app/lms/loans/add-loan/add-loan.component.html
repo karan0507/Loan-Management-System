@@ -1,5 +1,6 @@
-<nz-card>
-    <div class="d-flex">
+<nz-card [nzLoading]="api_loading['card']">
+    <!-- <div class="d-flex">
+        <label class="font-weight-semibold mr-3">Select Distributor</label>
         <nz-select class="mb-2 me-2" style="min-width: 10rem;" nzAllowClear nzShowSearch
             nzPlaceHolder="Filter By Jeweller Partner" [(ngModel)]="distributorFilter"
             (nzFocus)=" global.getDataForKeyEvent('distributor', null)" (ngModelChange)="addLoanForm.get('customer_id').patchValue(null)"
@@ -13,11 +14,33 @@
                 [nzLabel]="distributor?.firm_name"></nz-option>
         </nz-select>
 
-    </div>
+    </div> -->
     <form nz-form [formGroup]="addLoanForm" class="row">
 
         <nz-form-item class="col-lg-6">
-            <nz-form-label [nzSpan]="9" nzRequired class="text-left">customer Name</nz-form-label>
+            <nz-form-label [nzSpan]="9" nzRequired class="text-left">Select Distributor</nz-form-label>
+            <nz-form-control [nzSpan]="14">
+                <nz-select class="mb-2 me-2" formControlName="distributor_id"
+                    (nzFocus)="global.getDataForKeyEvent('customer', null)"
+                    (nzOnSearch)=" global.getDataForKeyEvent('customer',$event)" style="min-width: 10rem;" nzAllowClear
+                    nzShowSearch nzPlaceHolder="Filter By Customer">
+                    <nz-option *ngFor="let customer of global.searchList; index as i" [nzValue]="customer?.first_name"
+                        [nzLabel]="customer?.first_name"></nz-option>
+                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
+                        <span nz-icon nzType="loading" class="loading-icon"></span>
+                        Loading Data...
+                    </nz-option>
+                    <nz-option *ngFor="let customer of global.searchList; index as i" [nzValue]="customer?.first_name"
+                        [nzLabel]="customer?.first_name"></nz-option>
+
+                </nz-select>
+
+            </nz-form-control>
+        </nz-form-item>
+
+
+        <nz-form-item class="col-lg-6">
+            <nz-form-label [nzSpan]="9" nzRequired class="text-left">Select Customer</nz-form-label>
             <nz-form-control [nzSpan]="14">
                 <nz-select class="mb-2 me-2" formControlName="customer_id"
                     (nzFocus)="global.getDataForKeyEvent('customer', null)"
