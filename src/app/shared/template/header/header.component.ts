@@ -23,6 +23,7 @@ export class HeaderComponent {
     userDetails: any
     _apiCallLoader: boolean = false
     checkImage: boolean = false;
+    notificationCount:any;
     constructor(private themeService: ThemeConstantService, private globalFunction: GlobalServicesService, private http: HttpService, private message: NzMessageService,
         private router: Router, private modal: NzModalService) { }
 

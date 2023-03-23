@@ -26,16 +26,16 @@
         </ul>
 
         <ul class="nav-right" nz-menu>
-            <!-- <li>
-                <a class="align-items-center">
-                 <nz-badge [nzCount]="5">
+            <li>
+                <a class="align-items-center" routerLink="/notification">
+                 <nz-badge [nzCount]="userDetails?.notification_count ? userDetails?.notification_count : 0">
                      <i nz-icon nzType="bell" class="align-self-center" nzTheme="outline"></i>
                  </nz-badge>
                 </a>
-             </li> -->
+             </li>
             <div class="align-self-center d-none d-md-block mr-md-3 px-md-0">
 
-                <li nz-menu-item class="align-self-center">
+                <li class="align-self-center">
                     <div class="m-l-10 my-2 d-flex align-self-center">
                         <p class="m-b-0 text-dark font-weight-semibold text-capitalize">{{firstName['data']}} {{' '}}
                             {{lastName['data']}}</p>

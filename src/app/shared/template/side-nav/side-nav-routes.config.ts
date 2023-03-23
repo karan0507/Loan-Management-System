@@ -341,4 +341,13 @@ export const ROUTES: SideNavInterface[] = [
         icon: 'file-text',
         submenu: []
     },
+    {
+        path: 'notification',
+        permission: 'view_access_control',
+        title: 'Notifications',
+        iconType: 'nzIcon',
+        iconTheme: 'outline',
+        icon: 'notification',
+        submenu: []
+    },
 ]    

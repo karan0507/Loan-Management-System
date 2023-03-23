@@ -689,12 +689,18 @@
                             </h6>
                         </div>
                         <div class="col-md-3 d-flex flex-column">
+                            <label class="text-muted">District</label>
+                            <h6 *ngFor="let address of addressDetails">
+                                {{address?.district ? address?.district:'-'}}
+                            </h6>
+                        </div>
+                        <div class="col-md-2 d-flex flex-column">
                             <label class="text-muted">Pincode</label>
                             <h6 *ngFor="let address of addressDetails">
                                 {{address?.pincode ? address?.pincode:'-'}}
                             </h6>
                         </div>
-                        <div class="col-md-2 d-flex flex-column">
+                        <div class="col-md-3 d-flex flex-column">
                             <label class="text-muted">Address Type</label>
                             <h6 *ngFor="let address of addressDetails">
                                 {{address?.address_type == 'Manual' ? 'Communication Address' :'KYC Address'}}

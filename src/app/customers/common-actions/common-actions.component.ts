@@ -26,7 +26,6 @@ export class CommonActionsComponent implements OnInit {
   fileListSecond: any = []
   src1:any
   src2:any
-
   btnLoader: boolean = false;
   constructor(public http: HttpService, public message: NzMessageService, public sanitize: DomSanitizer) { }
 
@@ -40,7 +39,6 @@ export class CommonActionsComponent implements OnInit {
     if(this._currDocumentData?.document_master_name == 'Aadhar Card'){
       this._currDocumentData.api_response = JSON.parse(this._currDocumentData.api_response);
     }
-    console.log(this._currDocumentData);
     if(this.action == 'view'){
       if(this._currDocumentData?.require_front_back){
         this.src1 = this.sanatizeUrlToSafe(this._currDocumentData?.document_file_front)
@@ -130,4 +128,10 @@ export class CommonActionsComponent implements OnInit {
       })
     }
   }
+
+  index: any = 0
+  carouselChange(index: number) {
+      this.index = index;
+  }
+
 }

@@ -18,15 +18,34 @@
 
                 <div *ngIf="currentDocumentType == 1" class="text-center">
                     <embed [src]="src1" style="width: -webkit-fill-available;">
+
                 </div>
                 <div *ngIf="currentDocumentType == 2" class="text-center">
-                    <embed [src]="src2" style="width: -webkit-fill-available; height: 100vh;">
+                    <embed [src]="src2" style="width: -webkit-fill-available;">
                 </div>
             </div>
             <div class="my-3 text-center" *ngIf="!(_currDocumentData?.require_front_back)">
-                <embed [src]="src1" style="width: -webkit-fill-available;">
+                <section *ngIf="!isCarousel">
+                    <embed [src]="src1" style="width: -webkit-fill-available;">
+                </section>
+                <section *ngIf="isCarousel" class="d-flex justify-content-center carousel carouselActions">
+                    <nz-carousel #carousel class="h-100" (nzAfterChange)="carouselChange($event)"
+                        [nzEnableSwipe]="'true'">
+                        <div nz-carousel-content *ngFor="let img of imageArray">
+                            <!-- <div class="d-flex h-100 justify-content-between align-items-center"> -->
+
+                            <img [src]="img" alt="" class="mx-auto px-5" style="min-height: 50vh;">
+
+                            <!-- </div> -->
+                        </div>
+                    </nz-carousel>
+                    <span nz-icon class="left font-weight-bold font-size-24" nzType="left" nzTheme="outline"
+                        (click)="carousel.pre()"></span>
+                    <span nz-icon nzType="right" class="right font-weight-bold font-size-24" nzTheme="outline"
+                        (click)="carousel.next()"></span>
+                </section>
             </div>
-           
+
         </section>
         <section *ngIf="action == 'upload'">
             <div class="col-md-12 mb-3" *ngIf="_currDocumentData?.require_front_back; else uploadSingleFile">

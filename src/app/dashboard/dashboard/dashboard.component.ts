@@ -210,7 +210,7 @@ export class DashboardComponent implements OnInit {
 
 
   lineChartData: Array<any> = [
-    { data: [221, 487, 470, 557, 808, 589, 470, 557, 808, 589, 557, 808,], label: 'Loan Disbursed' }
+    { data: [0, 0, 0, 30, 2310, 0, 0, 0, 0, 0, 0, 0,], label: 'Loan Disbursed' }
   ];
 
   currentlineChartLabelsIdx = 2;
@@ -364,10 +364,10 @@ this.loanBookCardData = [
         this.lineChartDataVariables[1]['loan_outstanding_count'] = res?.data?.loan_outstanding_count
         if (res?.data?.line_chart_data) {
           res?.data?.line_chart_data?.forEach(element => {
-            this.stackedAreaChartData[0]['data'].push({ x: this.stackedAreaChartLabels[(new Date(element?.created_at).getMonth())], y: element.disbursement_amount })
-            this.stackedAreaChartData[1]['data'].push({ x: this.stackedAreaChartLabels[(new Date(element?.created_at).getMonth())], y: element.outstanding_amount })
+            this.stackedAreaChartData[0]['data'].push({ x: this.stackedAreaChartLabels[(new Date(element?.year_month).getMonth())], y: element.disbursement_amount })
+            this.stackedAreaChartData[1]['data'].push({ x: this.stackedAreaChartLabels[(new Date(element?.year_month).getMonth())], y: element.outstanding_amount })
           });
-
+          console.log('in it',this.stackedAreaChartData);
         }
         this.api_call_loader['loanGraph'] = false
       } else {
@@ -378,8 +378,9 @@ this.loanBookCardData = [
     })
   }
 
+  avgLoanBookData = {loan_avg:0,line_chart_data:[]}
   getAvgLoanBookBarChartData() {
-    this.api_call_loader[''] = true
+    this.api_call_loader['loanavg'] = true
     let data = {}
     if (this.avgLoanDateFilter) {
       data['start_date'] = moment(this.avgLoanDateFilter[0]).format("YYYY-MM-DD")
@@ -391,11 +392,25 @@ this.loanBookCardData = [
     if (this.distributorFilter) {
       data['distributor_firm'] = this.distributorFilter
     }
-    // this.http.getDashboardBarChartData(data).subscribe((res: any) => {
-    //   if (res.success) {
-
-    //   }
-    // })
+    this.lineChartData[0]['data'] = []
+    this.http.getDashboardAverageLoanBook(data).subscribe((res: any) => {
+      if (res.success) {
+        this.avgLoanBookData['loan_avg'] = res.data.loan_average_book
+        if (res?.data?.line_chart_data) {
+          res?.data?.line_chart_data?.forEach(element => {
+            this.lineChartData[0]['data'].push({ x: this.lineChartLabels[(new Date(element?.year_month).getMonth())], y: element.loan_amount })
+          });
+          
+        }
+        console.log('in it',this.lineChartData);
+          
+        this.api_call_loader['loanavg'] = false
+      }else{
+        this.api_call_loader['loanavg'] = false  
+      }
+    },error=>{
+      this.api_call_loader['loanavg'] = false  
+    })
   }
 
   getDashboardJwellerList() {

@@ -133,7 +133,7 @@
                                             [nzLabel]="item?.vault_name + ' ' + item?.vault_code">
                                         </nz-option>
                                     </nz-select>
-                                    <span nz-icon nzType="eye" nzTheme="outline" (click)="isVaultHistoryModal = true;"></span>
+                                    <span nz-icon nzType="eye" nzTheme="outline" (click)="vaultsTrailList = item.collateral_placement_log;isVaultHistoryModal = true;"></span>
                                 </div>
                             </div>
                         </td>
@@ -212,22 +212,20 @@
 
 
 <nz-modal [(nzVisible)]="isVaultHistoryModal" [nzTitle]="'Vault Trail'" [nzStyle]="{ top: '20px'}"
-    [nzBodyStyle]="{height:'85vh'}" [nzWidth]="insideModal ? 800 : 600" [nzFooter]="null"
-    (nzOnCancel)="isVaultHistoryModal = false;">
+    [nzBodyStyle]="{height:'85vh'}" [nzFooter]="null"
+    (nzOnCancel)="isVaultHistoryModal = false;vaultsTrailList = []">
     <ng-container *nzModalContent>
-        <nz-table #basicTable [nzData]="vaultsTrailList">
+        <nz-table #basicTable [nzData]="vaultsTrailList" nzFrontPagination="false">
             <thead>
                 <tr>
                     <th>Vault Name</th>
-                    <th>Vault Id</th>
-                    <th>Updated On</th>
+                    <th>Created At</th>
                 </tr>
             </thead>
             <tbody>
                 <tr *ngFor="let data of vaultsTrailList">
-                    <td>{{data.name}}</td>
-                    <td>{{data.age}}</td>
-                    <td>{{data.address}}</td>
+                    <td>{{data.vault_name}}</td>
+                    <td>{{data.created_at ? (data.created_at | date:'medium') : '-'}}</td>
                 </tr>
             </tbody>
         </nz-table>
