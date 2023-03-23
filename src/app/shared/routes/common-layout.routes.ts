@@ -57,4 +57,9 @@ export const CommonLayout_ROUTES: Routes = [
         path: 'access-control',
         loadChildren: () => import('../../access-control/access-control.module').then(m => m.AccessControlModule),
     },
+
+    {
+        path: 'notification',
+        loadChildren: () => import('../../notifications/notifications.module').then(m => m.NotificationsModule),
+    },
 ];

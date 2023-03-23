@@ -30,9 +30,9 @@
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your firm name!">
                             <!-- (nzFocus)="" (keyup)="" -->
-                            <nz-select class="w-100" (nzFocus)="getDistributotrsList()"
+                            <nz-select  class="w-100" (nzFocus)="getDistributotrsList()"
                                 (nzOnSearch)="getDistributotrsList($event)" nzPlaceHolder="Select firm name"
-                                (click)="isDirty= true" formControlName="firm_name" nzShowSearch nzAllowClear>
+                                (click)="isDirty= true" formControlName="firm_name" nzShowSearch nzAllowClear [nzDisabled]="isEdit ? true : false">
                                 <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                                     <span nz-icon nzType="loading" class="loading-icon"></span>
                                     Loading Data...
@@ -363,7 +363,19 @@
                             </nz-form-control>
                         </nz-form-item>
                     </div>
-
+                    <div class="col-md-6">
+                        <nz-form-item>
+                            <!-- [nzRequired]="(customerForm.get('isAadhar').value == true) ? null : true" -->
+                            <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left">PAN No </nz-form-label>
+                            <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your PAN no!">
+                                <nz-input-group>
+                                    <!-- [attr.disabled]="customerForm.get('isAadhar').value == 'false' ? true : false" -->
+                                    <input type="text" max="10" min="10" nz-input formControlName="pan_no"
+                                        placeholder="Enter PAN no"/>
+                                </nz-input-group>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
                 </div>
                 <nz-divider></nz-divider>
             </section>

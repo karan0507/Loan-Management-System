@@ -1,0 +1,268 @@
+<section>
+    <div class="d-flex justify-content-end mb-3">
+        <button nz-button nzType="link" (click)=" _currentFormModal = 'createNotification'; createNewForms();"
+            class="mr-3">
+            <span nz-icon nzType="schedule" nzTheme="outline" class="mr-2 border" nzSize="large"></span>
+            Schedule Notification</button>
+        <button nz-button nzType="primary" (click)=" _currentFormModal = 'createTemplate'; createNewForms(); ">+ Add
+            Template</button>
+    </div>
+
+    <nz-card>
+        <!-- *ngIf="selectedIndex == 1" -->
+        <div class="row mb-3">
+            <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
+                <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                    <input type="text" [(ngModel)]="searchValue" nz-input placeholder="Search by name"
+                        (keyup.enter)="getNotificationList()" />
+                </nz-input-group>
+                <ng-template #suffixIconButton>
+                    <button nz-button nzType="secondary" (click)="getNotificationList()" nzSearch><i nz-icon
+                            nzType="search"></i></button>
+                </ng-template>
+                <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                    class="ml-2" (click)="resetFilters()">
+                    <i nz-icon nzType="undo"></i>
+                </button>
+            </div>
+            <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
+
+            </div>
+        </div>
+
+        <div class="totalCount">
+            <ng-template #botTotalCount>
+                <div *ngIf="total_count" class="font-weight-semibold">
+                    <b>{{total_count ? total_count : 0}} Results Found </b>
+                </div>
+            </ng-template>
+            <section>
+                <nz-table #basicTable [nzData]="notificationList" [nzTotal]="total_count" [nzFrontPagination]="false"
+                    [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzShowSizeChanger]="true"
+                    [nzPageSize]="globalPageSize" [nzLoading]="api_call_loader['listLoader']"
+                    [nzShowTotal]="botTotalCount"
+                    (nzQueryParams)="notificationList[0] ? getNotificationList($event) : ''"
+                    [nzScroll]="{ x: '1500px', y: '50vh' }">
+                    <thead>
+                        <tr>
+                            <!-- <th nzWidth="3rem"></th> -->
+                            <th nzWidth="5rem">Sr no.</th>
+                            <th nzWidth="10rem">Subject</th>
+                            <th nzWidth="10rem">Message</th>
+                            <th nzWidth="10rem">Scheduled At</th>
+                            <th nzWidth="10rem">Is Seen</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container *ngFor="let item of notificationList; index as i">
+                            <tr>
+                                <!-- <td nzWidth="3rem" [nzExpand]="expandSet.has(i)"
+                                    (nzExpandChange)="onExpandChange(i, $event,item)"></td> -->
+                                <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                                <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                                <td>{{item?.subject ? item?.subject : '-' }}</td>
+                                <td><span nz-icon nzType="eye"
+                                        [ngClass]="item?.is_seen ? 'text-success' : 'text-danger'" class="pointer"
+                                        nzTheme="outline"
+                                        (click)="_currentTemplateData = item?.message; isViewTemplate = true"></span>
+                                </td>
+                                <td>{{item?.scheduled_time ? (item?.scheduled_time | date : 'medium') : '-'}}</td>
+                                <td>{{item?.is_seen}}</td>
+
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </nz-table>
+            </section>
+        </div>
+    </nz-card>
+
+</section>
+
+<!-- Create Notification or Templates -->
+<nz-modal [(nzVisible)]="isModalOpen"
+    [nzTitle]="(_currentFormModal == 'createTemplate') ? (isEdit.template == false ? 'Create Template' : 'Edit Template') : ((_currentFormModal == 'createNotification') ? (isEdit.scheduleNotification == false ? 'Schedule Notification' : 'Update Notification') : null) "
+    [nzContent]="modalContent" [nzFooter]="modalFooter" [nzClosable]="true" [nzWidth]="800"
+    (nzOnOk)="handleSubmit()" (nzOnCancel)=" isModalOpen = false">
+
+    <ng-template #modalContent>
+        <section *ngIf="_currentFormModal == 'createTemplate'">
+            <form nz-form [formGroup]="createTemplateForm">
+                <div class="row">
+                    <div class="col-md-12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="9" class=" text-left">Name</nz-form-label>
+                            <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please enter name for template'">
+                                <input type="text" nz-input formControlName="name"
+                                    placeholder="Enter Transaction No." />
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                    <div class="col-md-12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="9" class=" text-left">Template</nz-form-label>
+                            <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please enter content for template'">
+                                <nz-textarea-count [nzMaxCharacterCount]="100">
+                                    <textarea rows="4" formControlName="template" nz-input></textarea>
+                                </nz-textarea-count>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section *ngIf="_currentFormModal == 'createNotification'">
+            <form nz-form [formGroup]="scheduleNotificationForm">
+                <div class="row">
+                    <div class="col-md-12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="9" class=" text-left">Subject</nz-form-label>
+                            <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please enter subject'">
+                                <input type="text" nz-input formControlName="subject" placeholder="Enter Subject" />
+
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+
+                    <div class="col-md-12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="9" class=" text-left">Template</nz-form-label>
+                            <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please select template'">
+                                <div class="d-flex align-items-center">
+                                    <nz-select class="w-100 mr-2" nzPlaceHolder="Select Template"
+                                        formControlName="notification_type_id" nzShowSearch nzAllowClear
+                                        (nzFocus)="getMultipleListData('forTemplate')">
+                                        <nz-option *ngFor="let item of templateData" [nzValue]="item.id"
+                                            [nzLabel]="item?.name"></nz-option>
+                                    </nz-select>
+                                    <span *ngIf="scheduleNotificationForm.get('notification_type_id').value" nz-icon
+                                        nzType="eye" class="pointer" nzTheme="outline"
+                                        (click)="_currentTemplateData = scheduleNotificationForm.get('notification_type_id').value.template; isViewTemplate = true"></span>
+                                </div>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+
+
+                    <div class="col-md-4">
+                        <nz-form-item>
+                            <!-- <nz-form-label [nzSpan]="9" class=" text-left"></nz-form-label> -->
+                            <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please select User Type'">
+                                <label nz-checkbox formControlName="is_mail" class="align-items-center">
+                                    <span class="align-selft-center">Is Mail</span>
+                                </label>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                    <div class="col-md-8">
+                        <nz-form-item>
+                            <!-- <nz-form-label [nzSpan]="9" class=" text-left"></nz-form-label> -->
+                            <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please select User Type'">
+                                <label nz-checkbox formControlName="is_notification" class="align-items-center">
+                                    <span class="align-selft-center">Is Notification</span>
+                                </label>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                    <div class="col-md-12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="9" class=" text-left">User Type</nz-form-label>
+                            <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please select User Type'">
+
+                                <nz-radio-group formControlName="send_to_type" (ngModelChange)="scheduleNotificationForm.get('send_to_ids').value = []">
+                                    <label nz-radio [nzValue]="'internal_user'" class="mr-3">Internal User</label>
+                                    <label nz-radio [nzValue]="'distributor'" class="mr-3">Distributor</label>
+                                    <label nz-radio [nzValue]="'role'" class="mr-3">Role</label>
+                                </nz-radio-group>
+
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+
+                    <div class="col-md-12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="9" class=" text-left">Select
+                                {{scheduleNotificationForm.get('send_to_type').value == 'internal_user' ? 'Internal
+                                User': (scheduleNotificationForm.get('send_to_type').value == 'distributor' ?
+                                'Distributor': 'Role')}}</nz-form-label>
+                            <!-- For Internal User -->
+                            <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please select Users'">
+                                <nz-select *ngIf="scheduleNotificationForm.get('send_to_type').value == 'internal_user'"
+                                    nzMode="multiple" (nzFocus)="getMultipleListData('forInternalUser')"
+                                    [nzMaxTagCount]="1" nzPlaceHolder="Please select users" style="min-width: 10rem;"
+                                    formControlName="send_to_ids">
+                                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                                        <span nz-icon nzType="loading" class="loading-icon"></span>
+                                        Loading Data...
+                                    </nz-option>
+                                    <nz-option *ngFor="let item of internalUserList" [nzValue]="item?.id"
+                                        [nzLabel]="item?.employee_code + (item?.first_name ? ' ' + item?.first_name : '') + (item?.last_name ? ' ' + item?.last_name : '')"></nz-option>
+                                </nz-select>
+
+                                <nz-select *ngIf="scheduleNotificationForm.get('send_to_type').value == 'distributor'"
+                                    class="w-100" (nzFocus)="getDistributotrsList()" nzMode="multiple"
+                                    [nzMaxTagCount]="1" (nzOnSearch)="getDistributotrsList($event)"
+                                    nzPlaceHolder="Select firm name" style="min-width: 10rem;" (click)="isDirty= true"
+                                    formControlName="send_to_ids" nzShowSearch>
+                                    <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
+                                        <span nz-icon nzType="loading" class="loading-icon"></span>
+                                        Loading Data...
+                                    </nz-option>
+
+                                    <nz-option *ngFor="let item of distributorList" [nzValue]="item?.id"
+                                        [nzLabel]="item?.firm_name + (item?.firm_code ? ' ' + item?.firm_code : '')"></nz-option>
+                                </nz-select>
+
+                                <nz-select *ngIf="scheduleNotificationForm.get('send_to_type').value == 'role'"
+                                    nzMode="multiple" style="min-width: 10rem;" formControlName="send_to_ids"
+                                    [nzMaxTagCount]="1" (nzFocus)=" global.getDataForKeyEvent('role', null)"
+                                    nzAllowClear nzShowSearch nzPlaceHolder="Filter By Role">
+                                    <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
+                                        <span nz-icon nzType="loading" class="loading-icon"></span>
+                                        Loading Data...
+                                    </nz-option>
+                                    <nz-option *ngFor="let role of global.searchList" [nzValue]="role.id"
+                                        [nzLabel]="role.name"></nz-option>
+                                </nz-select>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+
+
+                    <div class="col-md-12">
+                        <nz-form-item>
+                            <nz-form-label [nzSpan]="9" class=" text-left">Schedule At</nz-form-label>
+                            <nz-form-control [nzSpan]="14" [nzErrorTip]="statusErrorTpl">
+                                <nz-date-picker nzShowTime nzFormat="yyyy-MM-dd HH:mm:ss"
+                                    [nzDisabledDate]="disabledDate" formControlName="schedule_date"></nz-date-picker>
+                                <ng-template #statusErrorTpl let-control>
+                                    <ng-container *ngIf="control.hasError('required')">Please select schedule
+                                        time</ng-container>
+                                </ng-template>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </ng-template>
+</nz-modal>
+
+<!-- View Template -->
+<nz-modal [(nzVisible)]="isViewTemplate" [nzTitle]="'View Template'" [nzContent]="templatemodalContent"
+    [nzFooter]="null" [nzClosable]="true" [nzWidth]="600" (nzOnCancel)=" isViewTemplate = false">
+
+    <ng-template #templatemodalContent>
+        <p class="font-size-14">
+            {{_currentTemplateData}}
+        </p>
+    </ng-template>
+</nz-modal>
+<ng-template #modalFooter>
+    <button nz-button nzType="default" (click)="isModalOpen = false; _currentFormModal = ''">Cancel</button>
+    <button nz-button *ngIf="_currentFormModal == 'createTemplate'" [disabled]="createTemplateForm.invalid"
+        nzType="primary" (click)="handleSubmit()" [nzLoading]="api_call_loader['button']">Save</button>
+    <button nz-button *ngIf="_currentFormModal == 'createNotification'" [disabled]="scheduleNotificationForm.invalid"
+        nzType="primary" (click)="handleSubmit()" [nzLoading]="api_call_loader['button']">Save</button>
+</ng-template>

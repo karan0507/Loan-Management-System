@@ -130,7 +130,8 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
       branch: ['', [Validators.required]],
       upi_id: [''],
       aadhar_no: ["", [Validators.minLength(12), Validators.maxLength(12)]],
-      // isAadhar: ["true", [Validators.required]],
+      pan_no: ["", [Validators.minLength(10), Validators.pattern("[A-Z]{5}[0-9]{4}[A-Z]{1}")]],
+      // isAadhar: ["true", [Validators.required]],[A-Z]{5}[0-9]{4}[A-Z]{1}
       // addr_proof: [''],
       // id_proof: [''],
 
@@ -267,6 +268,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
         this.customerForm.get('branch').patchValue(this._currCustomerData?.bank?.branch ? this._currCustomerData?.bank?.branch : '')
         this.customerForm.get('upi_id').patchValue(this._currCustomerData?.bank?.primary_upi ? this._currCustomerData?.bank?.primary_upi : '')
         this.customerForm.get('aadhar_no').patchValue(this._currCustomerData?.kycdetail?.aadhar_no ? this._currCustomerData?.kycdetail?.aadhar_no : '')
+        this.customerForm.get('pan_no').patchValue(this._currCustomerData?.kycdetail?.pan_no ? this._currCustomerData?.kycdetail?.pan_no : '')
         this.cardLoader = false
       } else {
         this.message.error(res?.message)
@@ -304,6 +306,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
       formData.append('branch', this.customerForm.get('branch').value)
       formData.append('primary_upi', this.customerForm.get('upi_id').value)
       formData.append('adhar_number', this.customerForm.get('aadhar_no').value ? this.customerForm.get('aadhar_no').value : '');
+      formData.append('pan_no', this.customerForm.get('pan_no').value ? this.customerForm.get('pan_no').value : '');
       this.saveBtnLoader = true
       this.http.addEditCustomerDetails(formData).subscribe((res: any) => {
         if (res?.success) {
@@ -337,6 +340,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
       formData.append('branch', this.customerForm.get('branch').value)
       formData.append('primary_upi', this.customerForm.get('upi_id').value);
       formData.append('adhar_number', this.customerForm.get('aadhar_no').value ? this.customerForm.get('aadhar_no').value : '');
+      formData.append('pan_no', this.customerForm.get('pan_no').value ? this.customerForm.get('pan_no').value : '');
       this.saveBtnLoader = true
       this.http.addEditCustomerDetails(formData).subscribe((res: any) => {
         if (res?.success) {

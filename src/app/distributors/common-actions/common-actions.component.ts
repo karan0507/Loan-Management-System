@@ -15,7 +15,8 @@ export class CommonActionsComponent implements OnInit {
   @Input() _currDocumentData: any;
   @Input() isAuthUser: boolean;
   @Output() close = new EventEmitter<any>();
-
+  isCarousel: boolean = false;
+  index: any = 0
   verifyStatus = 1
   remarks: any;
   // Document Type:
@@ -29,13 +30,25 @@ export class CommonActionsComponent implements OnInit {
   src2: any
   isBankDoc: boolean = false;
   btnLoader: boolean = false;
+  imageArray: any = []
   constructor(public http: HttpService, public message: NzMessageService, public sanitize: DomSanitizer) { }
 
   ngOnInit(): void {
     if (this.isAuthUser) {
-      console.log('Working', this._currDocumentData);
     } else {
-      console.log('Chill', this._currDocumentData);
+ 
+      if(this._currDocumentData.document_file){
+        if (this._currDocumentData.document_file?.length > 1) {
+          this._currDocumentData.document_file.forEach(element => {
+            this.imageArray.push(this.sanatizeUrlToSafe(element))
+          });
+          this.isCarousel = true
+        } else {
+          this.isCarousel = false
+        }
+      }else{
+        this.isCarousel = false
+      }
     }
     if (this._currDocumentData?.isBankDoc) {
       this.isBankDoc = true;
@@ -118,7 +131,7 @@ export class CommonActionsComponent implements OnInit {
           }
         })
       } else {
-        
+
         if (this._currDocumentData?.kyc_document_id) {
           formData.append('id', this._currDocumentData?.kyc_document_id)
         }
@@ -134,7 +147,7 @@ export class CommonActionsComponent implements OnInit {
         }
         if (this.isAuthUser) {
           formData.append('distributor_user', this._currDocumentData?.distributor_user)
-        }else{
+        } else {
           formData.append('distributor_firm', this._currDocumentData?.distributor_firm)
         }
         let url = this.isAuthUser ? this.http.uploadAuthUserKycDocs(formData) : this.http.uploadDistributorKycDocuments(formData)
@@ -191,4 +204,10 @@ export class CommonActionsComponent implements OnInit {
       }
     }
   }
+
+
+  carouselChange(index: number) {
+    this.index = index;
+  }
+
 }
