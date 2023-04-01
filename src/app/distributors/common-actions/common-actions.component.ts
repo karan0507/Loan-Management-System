@@ -38,7 +38,9 @@ export class CommonActionsComponent implements OnInit {
     } else {
  
       if(this._currDocumentData.document_file){
-        if (this._currDocumentData.document_file?.length > 1) {
+        if (Array.isArray(this._currDocumentData.document_file)) {
+          console.log(Array.isArray(this._currDocumentData.document_file));
+          
           this._currDocumentData.document_file.forEach(element => {
             this.imageArray.push(this.sanatizeUrlToSafe(element))
           });

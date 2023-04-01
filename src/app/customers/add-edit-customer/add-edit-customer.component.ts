@@ -98,14 +98,13 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
     'Last 3 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 3), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
     'Last 6 Months': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 6), new Date(new Date().getFullYear(), new Date().getMonth(), -1, 30, 31)],
     'This Year': [new Date(new Date().getFullYear(), 0, 1), new Date()],
-    // 'Last Year': [new Date(new Date().getFullYear(), new Date().getMonth(), 1).setMonth(new Date().getMonth() - 12), new Date(new Date().getFullYear(), new Date().getMonth(), 1)],
     'Last Year': [new Date(new Date().getFullYear() - 1, 0, 1), new Date(new Date().getFullYear() - 1, 11, 31)],
-    // d.setMonth(d.getMonth() - 3);
   };
 
   canDeactivate(): boolean {
     return !this.isDirty
   };
+
   ngOnInit(): void {
     this.customerForm = this.fb.group({
       full_name: ['', [Validators.required, Validators.pattern('^[a-zA-Z \-\']+')]],
@@ -145,7 +144,6 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
         this.getCustomerDetails()
       }
     })
-    // this.ngOnChanges()
   }
 
 
@@ -170,40 +168,55 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
     if (data) {
       if (this.isEdit) {
         return this.fb.group({
-          addr1: [data?.address_1, [Validators.required, Validators.min(1)]],
-          addr2: [data?.address_2, [Validators.min(1)]],
-          state: [data?.state?.id, [Validators.required, Validators.min(1)]],
-          city: [data?.city, [Validators.required, Validators.min(0)]],
-          district:[data?.district,[Validators.required]],
-          confirm_address: [data?.confirm_address, [Validators.required]],
+          house_number: [data?.house_number, [Validators.required, Validators.min(1)]],
+          locality: [data?.locality, [Validators.min(1)]],
+
+          landmark: [data?.landmark, [Validators.required]],
+          street: [data?.street, [Validators.required]],
+          sub_district: [data?.sub_district, [Validators.required]],
+          district: [data?.district, [Validators.required]],
           pincode: [data?.pincode, [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
+          state: [data?.state?.id, [Validators.required, Validators.min(1)]],
+          // city: [data?.city, [Validators.required, Validators.min(0)]],
+          confirm_address: [data?.confirm_address, [Validators.required]],
           id: [data.id],
-          address_type : [data?.address_type == 'Aadhar'? 'KYC' : data?.address_type,[Validators.required]]
+          address_type: [data?.address_type == 'Aadhar' ? 'KYC' : data?.address_type, [Validators.required]]
         });
       } else {
         return this.fb.group({
-          addr1: [data?.address_1, [Validators.required, Validators.min(1)]],
-          addr2: [data?.address_2, [Validators.min(1)]],
-          state: [data?.state?.id, [Validators.required, Validators.min(1)]],
-          city: [data?.city, [Validators.required, Validators.min(0)]],
-          district:[data?.district,[Validators.required]],
-          confirm_address: [data?.confirm_address, [Validators.required]],
+          house_number: [data?.house_number, [Validators.required, Validators.min(1)]],
+          locality: [data?.locality, [Validators.min(1)]],
+
+          landmark: [data?.landmark, [Validators.required]],
+          street: [data?.street, [Validators.required]],
+          sub_district: [data?.sub_district, [Validators.required]],
+          district: [data?.district, [Validators.required]],
           pincode: [data?.pincode, [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
+
+          state: [data?.state?.id, [Validators.required, Validators.min(1)]],
+          // city: [data?.city, [Validators.required, Validators.min(0)]],
+          confirm_address: [data?.confirm_address, [Validators.required]],
           id: [data.id],
-          address_type : [data?.address_type == 'Aadhar'? 'KYC' : data?.address_type,[Validators.required]]
+          address_type: [data?.address_type == 'Aadhar' ? 'KYC' : data?.address_type, [Validators.required]]
         });
       }
     } else {
       return this.fb.group({
-        addr1: ['', [Validators.required, Validators.min(1)]],
-        addr2: ['', [Validators.min(1)]],
-        state: ['', [Validators.required, Validators.min(1)]],
-        city: ['', [Validators.required, Validators.min(0)]],
-        district:['',[Validators.required]],
+        house_number: ['', [Validators.required, Validators.min(1)]],
+        locality: ['', [Validators.min(1)]],
+
+        landmark: ['', [Validators.required]],
+        street: ['', [Validators.required]],
+        sub_district: ['', [Validators.required]],
+        district: ['', [Validators.required]],
         pincode: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
+        state: ['', [Validators.required, Validators.min(1)]],
+
+        // city: ['', [Validators.required, Validators.min(0)]],
+
         id: [null],
         confirm_address: [false, [Validators.required]],
-        address_type : ['Manual',[Validators.required]]
+        address_type: ['Manual', [Validators.required]]
       });
     }
   }
@@ -213,16 +226,13 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
   }
 
   checkRadio(id) {
-    
     for (let i = 0; i < this.addrPrrof.controls.length; i++) {
-    
       if (i !== id) {
-        this.addrPrrof.controls[i].get('confirm_address').setValue(false,{ emitEvent: false });
+        this.addrPrrof.controls[i].get('confirm_address').setValue(false, { emitEvent: false });
       }
       // else{
       //   this.addrPrrof.controls[i].get('confirm_address').setValue(true);
       // }
-    
     }
   }
 
@@ -247,11 +257,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
             this.addNewAddress(element)
           });
         }
-        // this.customerForm.get('adddr_1').patchValue(this._currCustomerData?.address_mapping?.address_1)
-        // this.customerForm.get('addr_2').patchValue(this._currCustomerData?.address_mapping?.address_2)
-        // this.customerForm.get('city').patchValue(this._currCustomerData?.address_mapping?.city)
-        // this.customerForm.get('state').patchValue(this._currCustomerData?.address_mapping?.state?.id)
-        // this.customerForm.get('pincode').patchValue(this._currCustomerData?.address_mapping?.pincode)
+
         this.customerForm.get('email').patchValue(this._currCustomerData?.email ? this._currCustomerData?.email : '')
         this.customerForm.get('phone_no').patchValue(this._currCustomerData?.mobile_number ? this._currCustomerData?.mobile_number : '')
         this.customerForm.get('alt_phone_no').patchValue(this._currCustomerData?.alternate_mobile_number ? this._currCustomerData?.alternate_mobile_number : '')
@@ -394,18 +400,18 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
 
   }
 
-  downloadDocument(item, item2?){
-    if(item2){
-      let arr = [item,item2]
+  downloadDocument(item, item2?) {
+    if (item2) {
+      let arr = [item, item2]
       for (let i = 0; i < arr.length; i++) {
-        let link     = document.createElement('a');
-        link.href    = arr[i];
-        link.target  = '_blank';
+        let link = document.createElement('a');
+        link.href = arr[i];
+        link.target = '_blank';
         link.click();
         // window.open(arr[i])
       }
-    }else{
-    window.open(item)
+    } else {
+      window.open(item)
     }
     window.close()
   }

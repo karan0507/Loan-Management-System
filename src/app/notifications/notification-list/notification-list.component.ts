@@ -1,9 +1,11 @@
+import { ActivatedRoute, Router } from '@angular/router';
 import { GlobalServicesService } from './../../shared/services/global-services.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { Component, OnInit } from '@angular/core';
 import * as moment from 'moment';
+import * as saveAs from 'file-saver';
 
 @Component({
   selector: 'app-notification-list',
@@ -18,6 +20,7 @@ import * as moment from 'moment';
   ]
 })
 export class NotificationListComponent implements OnInit {
+  selectedIndex = 'incoming_notification_list'
   page = 1
   globalPageSize = 30
   searchValue: any;
@@ -41,30 +44,36 @@ export class NotificationListComponent implements OnInit {
   scheduleNotificationForm: FormGroup
 
 
-  constructor(private http: HttpService, private message: NzMessageService, private fb: FormBuilder, public global: GlobalServicesService,) { }
+  constructor(private http: HttpService, private message: NzMessageService, private fb: FormBuilder, public global: GlobalServicesService,
+    private router : Router, private acRoute:ActivatedRoute) { }
 
   ngOnInit(): void {
-    this.getNotificationList();
+    this.acRoute.queryParams.subscribe((res:any)=>{
+      if(res['tabSection']){
+        this.selectedIndex = res['tabSection'];
+        this.getIncomingNotificationList();
+      }else{
+        this.getIncomingNotificationList();
+      }
+    })
   }
 
-  getNotificationList(tableFilter?) {
-    this.api_call_loader['listLoader'] = true
+  getIncomingNotificationList(tableFilter?) {
+    this.api_call_loader['listLoader'] = true;
+    this.notificationList = []
     let data = {}
     if (this.searchValue) {
       data['keyword'] = this.searchValue
       this.page = 1
     }
-    if (tableFilter) {
-      this.page = tableFilter?.pageIndex;
-      this.globalPageSize = tableFilter?.pageSize;
+      console.log(this.selectedIndex)
+      this.page = tableFilter ? tableFilter?.pageIndex : this.page;
+      this.globalPageSize = tableFilter ? tableFilter?.pageSize : this.globalPageSize;
       data['page'] = this.page
-      data['limit'] = this.globalPageSize
-    } else {
-      data['page'] = this.page
-      data['limit'] = this.globalPageSize
-    }
-
-    this.http.getNotificationList(data).subscribe((res: any) => {
+      data['limit'] = this.globalPageSize;
+      let url;
+    this.selectedIndex == 'incoming_notification_list' ? url = this.http.getIncomingNotificationList(data) : url = this.http.getScheduledNotificationList(data)
+    url.subscribe((res: any) => {
       if (res.success) {
         this.notificationList = res.data
         this.total_count = res.total_count;
@@ -81,7 +90,7 @@ export class NotificationListComponent implements OnInit {
     this.searchValue = '';
     this.page = 1;
     this.globalPageSize = 30;
-    this.getNotificationList();
+    this.getIncomingNotificationList();
   }
 
   createNewForms(data?) {
@@ -192,6 +201,24 @@ export class NotificationListComponent implements OnInit {
         })
       }
     }
+  }
+
+  onExportNotifications() {
+    const generateloader = this.message.loading('Generating File..', { nzDuration: 0 }).messageId;
+    this.http.exportNotificationsData().subscribe(res => {
+      let date = moment(new Date()).format("YYYY-MM-DD HH:mm:ss")
+      saveAs(res.data, `Notification` + date +`.xlsx`)
+      this.message.remove(generateloader);
+
+    })
+  }
+
+  tabChange(event){
+    this.selectedIndex = event;
+    this.page = 1;
+    this.globalPageSize = 30;
+    this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.selectedIndex } });
+    this.getIncomingNotificationList();
   }
 
 }

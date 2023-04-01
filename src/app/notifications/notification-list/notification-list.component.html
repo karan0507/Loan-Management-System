@@ -1,23 +1,38 @@
 <section>
-    <div class="d-flex justify-content-end mb-3">
-        <button nz-button nzType="link" (click)=" _currentFormModal = 'createNotification'; createNewForms();"
-            class="mr-3">
-            <span nz-icon nzType="schedule" nzTheme="outline" class="mr-2 border" nzSize="large"></span>
-            Schedule Notification</button>
-        <button nz-button nzType="primary" (click)=" _currentFormModal = 'createTemplate'; createNewForms(); ">+ Add
-            Template</button>
-    </div>
+    <div class="d-flex justify-content-between mb-3">
 
+        <div class="d-flex">
+            <nz-radio-group class="mb-2" [(ngModel)]="selectedIndex" (ngModelChange)="tabChange($event)"
+                extra>
+                <!-- <label nz-radio-button [nzValue]="0"><span>All</span></label> -->
+                <label nz-radio-button [nzValue]="'incoming_notification_list'"><span>Incoming Notification
+                        List</span></label>
+                <label nz-radio-button [nzValue]="'get_schedular_list'"><span>Get Schedular List</span></label>
+            </nz-radio-group>
+        </div>
+
+        <div class="d-flex">
+            <button nz-button nzType="primary" (click)="onExportNotifications()">
+                <span nz-icon nzType="upload" nzTheme="outline" class="mr-2" nzSize="large"></span>
+                Export</button>
+            <button nz-button nzType="link" (click)=" _currentFormModal = 'createNotification'; createNewForms();"
+                class="mx-3">
+                <span nz-icon nzType="schedule" nzTheme="outline" class="mr-2 border" nzSize="large"></span>
+                Schedule Notification</button>
+            <button nz-button nzType="primary" (click)=" _currentFormModal = 'createTemplate'; createNewForms(); ">+ Add
+                Template</button>
+        </div>
+    </div>
     <nz-card>
         <!-- *ngIf="selectedIndex == 1" -->
         <div class="row mb-3">
             <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
                 <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
                     <input type="text" [(ngModel)]="searchValue" nz-input placeholder="Search by name"
-                        (keyup.enter)="getNotificationList()" />
+                        (keyup.enter)="getIncomingNotificationList()" />
                 </nz-input-group>
                 <ng-template #suffixIconButton>
-                    <button nz-button nzType="secondary" (click)="getNotificationList()" nzSearch><i nz-icon
+                    <button nz-button nzType="secondary" (click)="getIncomingNotificationList()" nzSearch><i nz-icon
                             nzType="search"></i></button>
                 </ng-template>
                 <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
@@ -36,12 +51,12 @@
                     <b>{{total_count ? total_count : 0}} Results Found </b>
                 </div>
             </ng-template>
-            <section>
+            <section *ngIf="selectedIndex == 'incoming_notification_list'">
                 <nz-table #basicTable [nzData]="notificationList" [nzTotal]="total_count" [nzFrontPagination]="false"
                     [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzShowSizeChanger]="true"
                     [nzPageSize]="globalPageSize" [nzLoading]="api_call_loader['listLoader']"
                     [nzShowTotal]="botTotalCount"
-                    (nzQueryParams)="notificationList[0] ? getNotificationList($event) : ''"
+                    (nzQueryParams)="notificationList[0] ? getIncomingNotificationList($event) : ''"
                     [nzScroll]="{ x: '1500px', y: '50vh' }">
                     <thead>
                         <tr>
@@ -74,6 +89,100 @@
                     </tbody>
                 </nz-table>
             </section>
+
+            <section *ngIf="selectedIndex == 'get_schedular_list'">
+                <nz-table #basicTable [nzData]="notificationList" [nzTotal]="total_count" [nzFrontPagination]="false"
+                    [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzShowSizeChanger]="true"
+                    [nzPageSize]="globalPageSize" [nzLoading]="api_call_loader['listLoader']"
+                    [nzShowTotal]="botTotalCount"
+                    (nzQueryParams)="notificationList[0] ? getIncomingNotificationList($event) : ''"
+                    [nzScroll]="{ x: '1500px', y: '50vh' }">
+                    <thead>
+                        <tr>
+                            <!-- <th nzWidth="3rem"></th> -->
+                            <th nzWidth="5rem">Sr no.</th>
+                            <th nzWidth="10rem">Subject</th>
+                            <!-- <th nzWidth="10rem">Mobile</th> -->
+                            <th nzWidth="10rem">Message</th>
+                            <!-- <th nzWidth="10rem">Response</th> -->
+                            <th nzWidth="10rem">Status</th>
+                            <th nzWidth="10rem">Scheduled At</th>
+                            <th nzWidth="10rem">
+                                <div class="d-flex flex-column">
+                                    <h6 class="text-black">Updated At</h6>
+                                    <h6 class="text-black">Updated By</h6>
+                                </div>
+                            </th>
+                            <th nzWidth="10rem">
+                                <div class="d-flex flex-column">
+                                    <h6 class="text-black">Created At</h6>
+                                    <h6 class="text-black">Created By</h6>
+                                </div>
+                            </th>
+
+                            <!-- <th nzWidth="5rem">Notification Type</th> -->
+                            <th nzWidth="10rem">Is Seen</th>
+                            <th nzWidth="10rem">Is App Notification</th>
+                            <th nzWidth="10rem">Is Emailer</th>
+                            <!-- <th nzWidth="10rem">Is Sms</th> -->
+                            <!-- <th nzWidth="10rem">Is Deleted</th> -->
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container *ngFor="let item of notificationList; index as i">
+                            <tr>
+                                <!-- <td nzWidth="3rem" [nzExpand]="expandSet.has(i)"
+                                    (nzExpandChange)="onExpandChange(i, $event,item)"></td> -->
+                                <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                                <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                                <td>{{item?.subject ? item?.subject : '-' }}</td>
+                                <!-- <td>{{item?.mobile ? item?.mobile : '-' }}</td> -->
+                                <td><span nz-icon nzType="eye"
+                                        [ngClass]="item?.is_seen ? 'text-success' : 'text-danger'" class="pointer"
+                                        nzTheme="outline"
+                                        (click)="_currentTemplateData = item?.message; isViewTemplate = true"></span>
+                                </td>
+                                <!-- <td>{{item?.response ? item?.response : '-' }}</td> -->
+                                <td>{{item?.status ? item?.status : '-' }}</td>
+                                <td>{{item?.scheduled_time ? (item?.scheduled_time | date : 'medium') : '-'}}</td>
+
+                                <td>
+                                    <div class="d-flex flex-column">
+                                        <label>{{item?.updated_at ? (item?.updated_at | date:'medium') : '-'}}</label>
+                                        <label>{{item?.updated_by ? item?.updated_by : '-'}}</label>
+                                    </div>
+                                </td>
+                                <td>
+                                <div class="d-flex flex-column">
+                                    <label>{{item?.created_at ? (item?.created_at | date:'medium') : '-'}}</label>
+                                    <label>{{item?.created_by ? item?.created_by : '-'}}</label>
+                                </div>
+                            </td>
+                            <!-- <td>{{item?.notification_type ? item?.notification_type : '-' }}</td> -->
+
+                                <td> <i *ngIf="item?.is_seen else danger" nz-icon nzType="check-circle"
+                                        class="text-success" nzTheme="fill"></i></td>
+
+                                <td> <i *ngIf="item?.is_app_notification else danger" nz-icon nzType="check-circle"
+                                        class="text-success" nzTheme="fill"></i></td>
+
+                                <td> <i *ngIf="item?.is_emailer else danger" nz-icon nzType="check-circle"
+                                        class="text-success" nzTheme="fill"></i></td>
+
+                                <!-- <td> <i *ngIf="item?.is_sms else danger" nz-icon nzType="check-circle"
+                                        class="text-success" nzTheme="fill"></i></td> -->
+
+                                <!-- <td> <i *ngIf="item?.is_deleted else danger" nz-icon nzType="check-circle"
+                                        class="text-success" nzTheme="fill"></i></td> -->
+
+                                <ng-template #danger><i nz-icon nzType="close-circle" class="text-danger"
+                                        nzTheme="fill"></i></ng-template>
+                            </tr>
+                        </ng-container>
+                    </tbody>
+                </nz-table>
+            </section>
         </div>
     </nz-card>
 
@@ -82,8 +191,8 @@
 <!-- Create Notification or Templates -->
 <nz-modal [(nzVisible)]="isModalOpen"
     [nzTitle]="(_currentFormModal == 'createTemplate') ? (isEdit.template == false ? 'Create Template' : 'Edit Template') : ((_currentFormModal == 'createNotification') ? (isEdit.scheduleNotification == false ? 'Schedule Notification' : 'Update Notification') : null) "
-    [nzContent]="modalContent" [nzFooter]="modalFooter" [nzClosable]="true" [nzWidth]="800"
-    (nzOnOk)="handleSubmit()" (nzOnCancel)=" isModalOpen = false">
+    [nzContent]="modalContent" [nzFooter]="modalFooter" [nzClosable]="true" [nzWidth]="800" (nzOnOk)="handleSubmit()"
+    (nzOnCancel)=" isModalOpen = false">
 
     <ng-template #modalContent>
         <section *ngIf="_currentFormModal == 'createTemplate'">
@@ -170,7 +279,8 @@
                             <nz-form-label [nzSpan]="9" class=" text-left">User Type</nz-form-label>
                             <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please select User Type'">
 
-                                <nz-radio-group formControlName="send_to_type" (ngModelChange)="scheduleNotificationForm.get('send_to_ids').value = []">
+                                <nz-radio-group formControlName="send_to_type"
+                                    (ngModelChange)="scheduleNotificationForm.get('send_to_ids').value = []">
                                     <label nz-radio [nzValue]="'internal_user'" class="mr-3">Internal User</label>
                                     <label nz-radio [nzValue]="'distributor'" class="mr-3">Distributor</label>
                                     <label nz-radio [nzValue]="'role'" class="mr-3">Role</label>
