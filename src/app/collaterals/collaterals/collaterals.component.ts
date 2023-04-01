@@ -17,7 +17,8 @@ import * as FileSaver from 'file-saver';
 export class CollateralsComponent implements OnInit {
 
   constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService, public sanitize: DomSanitizer) { }
-
+  isVaultHistoryModal : boolean = false;
+  vaultsTrailList : any = []
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
     differenceInCalendarDays(current, new Date()) > 0;
@@ -110,6 +111,16 @@ export class CollateralsComponent implements OnInit {
     this.http.getCollateralsList(data).subscribe((res: any) => {
       if (res?.success) {
         this.collatralsList = res?.data.results;
+        this.collatralsList.forEach(element => {
+          if (element.collateral_placement) {
+            element.collateral_placement['old_name'] = element.collateral_placement?.vault.vault_name + ' ' + element.collateral_placement?.vault.vault_code;
+            element.collateral_placement['curr_vault'] = null
+          } else {
+            element.collateral_placement = { id: null, is_active: false, vault: { id: null }, curr_vault: null, isLoading:false }
+          }
+        });
+        console.log(this.collatralsList);
+        
         this.total_count = res?.data.total_count;
         this.api_call_loader['listLoader'] = false
       } else {
@@ -260,6 +271,47 @@ export class CollateralsComponent implements OnInit {
       }
     })
 
+  }
+
+  vaultsList : any = []
+  getVaultsList(id?) {
+    let data = {}
+    if (id) {
+      data['branch'] = id?.branch_id
+    }
+    this.isLoading = true;
+    this.http.getVaultList(data).subscribe((res: any) => {
+      if (res?.success) {
+        this.isLoading = false;
+        this.vaultsList = res?.data?.results;
+      } else {
+        this.isLoading = false;
+        this.message.error(res?.message)
+      }
+    })
+  }
+
+
+  verifyLoanCollatralVault(collateralId, placement, check, loopId) {
+    this.collatralsList[loopId].collateral_placement.isLoading = true
+
+    let formData = new FormData();
+    formData.append("loan_collateral", collateralId);
+    formData.append("vault", placement);
+    formData.append("is_active", check);
+
+      this.http.editCollatralCheckIn(formData, collateralId).subscribe((res: any) => {
+        if (res?.success) {
+          this.collatralsList[loopId].collateral_placement.isLoading = false
+          this.message.success(res?.message);
+          this.getCollatralsList();
+        } else {
+          this.message.error(res?.message);
+          this.collatralsList[loopId].collateral_placement.isLoading = false
+        }
+      },error=>{
+        this.collatralsList[loopId].collateral_placement.isLoading = false
+      })
   }
 
 }

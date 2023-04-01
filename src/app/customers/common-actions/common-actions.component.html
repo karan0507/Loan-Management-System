@@ -40,12 +40,25 @@
             <div class="my-3" *ngIf="!(_currDocumentData?.require_front_back)">
                 <embed [src]="src1" class="w-100">
             </div> -->
-            <div *ngIf="_currDocumentData?.document_master_name == 'Aadhar Card'">
+            <div *ngIf="_currDocumentData?.document_master_name == 'Aadhar Card' && (_currDocumentData?.api_response !== null)">
                 <!-- 23
                 <pre [innerHTML]="_currDocumentData.api_response | prettyjson"></pre> -->
                 <ngx-json-viewer *ngIf="_currDocumentData?.document_master_name == 'Aadhar Card'"
                     [json]="_currDocumentData.api_response" [expanded]="true"></ngx-json-viewer>
             </div>
+
+            <div *ngIf="_currDocumentData?.document_verify_response.length > 0">
+                <h6>Document Verify Response</h6>
+                <ngx-json-viewer [json]="_currDocumentData.document_verify_response" [expanded]="true"></ngx-json-viewer>
+            </div>
+            <div *ngIf="_currDocumentData?.ocr_response.length > 0">
+                <h6>OCR Response</h6>
+                <ng-container *ngFor="let item of _currDocumentData.ocr_response">
+                    <ngx-json-viewer [json]="item" [expanded]="true"></ngx-json-viewer>
+                </ng-container>
+                
+            </div>
+
         </section>
         <!-- <section *ngIf="action == 'view'">
            <div class="container-fluid">

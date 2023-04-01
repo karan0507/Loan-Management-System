@@ -169,13 +169,13 @@
                     <div class="row">
                         <div class="col-md-6">
                             <nz-form-item>
-                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" nzRequired>Address Line 1
+                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" nzRequired>House No.
                                 </nz-form-label>
                                 <nz-form-control [nzSm]="16" [nzXs]="24"
-                                    nzErrorTip="Please check your  Address Line 1!">
+                                    nzErrorTip="Please check your  House No.!">
                                     <nz-input-group>
-                                        <input type="text" nz-input formControlName="addr1"
-                                            placeholder="Enter Address Line 1" (change)="isDirty= true" />
+                                        <input type="text" nz-input formControlName="house_number"
+                                            placeholder="Enter House No." (change)="isDirty= true" />
                                     </nz-input-group>
                                 </nz-form-control>
                             </nz-form-item>
@@ -183,13 +183,13 @@
 
                         <div class="col-md-6">
                             <nz-form-item>
-                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left">Address Line 2
+                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left">Locality
                                 </nz-form-label>
                                 <nz-form-control [nzSm]="16" [nzXs]="24"
-                                    nzErrorTip="Please check your  Address Line 2!">
+                                    nzErrorTip="Please check your  Locality!">
                                     <nz-input-group>
-                                        <input type="text" nz-input formControlName="addr2"
-                                            placeholder="Enter Address Line 2" (change)="isDirty= true" />
+                                        <input type="text" nz-input formControlName="locality"
+                                            placeholder="Enter Locality" (change)="isDirty= true" />
                                     </nz-input-group>
                                 </nz-form-control>
                             </nz-form-item>
@@ -197,14 +197,35 @@
 
                         <div class="col-md-6">
                             <nz-form-item>
-                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" nzRequired>City
+                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" nzRequired>Landmark
                                 </nz-form-label>
-                                <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your city!">
-                                    <input type="text" nz-input formControlName="city" placeholder="Enter City"
+                                <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your Landmark!">
+                                    <input type="text" nz-input formControlName="landmark" placeholder="Enter Landmark"/>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" nzRequired>Street
+                                </nz-form-label>
+                                <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your Street!">
+                                    <input type="text" nz-input formControlName="street" placeholder="Enter Street"/>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" nzRequired>Sub District
+                                </nz-form-label>
+                                <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your Sub District!">
+                                    <input type="text" nz-input formControlName="sub_district" placeholder="Enter Sub District"
                                         noSpecialCharacter avoidNumbers />
                                 </nz-form-control>
                             </nz-form-item>
                         </div>
+
                         <div class="col-md-6">
                             <nz-form-item>
                                 <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" nzRequired>District
@@ -212,20 +233,6 @@
                                 <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your district!">
                                     <input type="text" nz-input formControlName="district" placeholder="Enter District"
                                         noSpecialCharacter avoidNumbers />
-                                </nz-form-control>
-                            </nz-form-item>
-                        </div>
-                        <div class="col-md-6">
-                            <nz-form-item>
-                                <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>State
-                                </nz-form-label>
-                                <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please select your state!">
-                                    <nz-select nzPlaceHolder="Select State" formControlName="state" nzShowSearch
-                                        nzAllowClear (nzFocus)="getStates()" (click)="isDirty= true">
-                                        <nz-option *ngFor="let item of states" [nzValue]="item?.id"
-                                            [nzLabel]="item?.name">
-                                        </nz-option>
-                                    </nz-select>
                                 </nz-form-control>
                             </nz-form-item>
                         </div>
@@ -242,6 +249,22 @@
                                 </nz-form-control>
                             </nz-form-item>
                         </div>
+                        
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>State
+                                </nz-form-label>
+                                <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please select your state!">
+                                    <nz-select nzPlaceHolder="Select State" formControlName="state" nzShowSearch
+                                        nzAllowClear (nzFocus)="getStates()" (click)="isDirty= true">
+                                        <nz-option *ngFor="let item of states" [nzValue]="item?.id"
+                                            [nzLabel]="item?.name">
+                                        </nz-option>
+                                    </nz-select>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+
                         <div class="col-md-6">
                             <label nz-radio formControlName="confirm_address" (click)="checkRadio(i)">Is Primary</label>
                         </div>

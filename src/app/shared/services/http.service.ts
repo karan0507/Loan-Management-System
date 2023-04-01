@@ -749,9 +749,14 @@ export class HttpService {
     return this.http.get(this.url + 'loan/main_dashboard-average_loan_book/', { params: data });
   }
 
-  public getNotificationList(data) {
+  public getIncomingNotificationList(data) {
     return this.http.get(this.url + 'notification/fetch-notification-list/', { params: data });
   }
+
+  public getScheduledNotificationList(data) {
+    return this.http.get(this.url + 'internal-admin/get_notification_scheduler_data', { params: data });
+  }
+
 
   public addEditTemplates(formData): Observable<any> {
     return this.http.post(this.url + 'internal-admin/add_edit_notification_template/', formData)
@@ -765,6 +770,12 @@ export class HttpService {
   public getTemplateList(data) {
     return this.http.get(this.url + 'internal-admin/get_notification_type_template/', { params: data });
   }
+  
+
+  public exportNotificationsData(): Observable<any> {
+    return this.http.get(this.url + 'internal-admin/export_notification_scheduler')
+  }
+
   
 
 }
