@@ -768,9 +768,12 @@
                         <div class="col-md-4" *ngFor="let item of documentData">
                             <div class="d-block mb-5">
                                 <div class="d-flex align-items-center my-auto">
+                                   <div class="d-flex flex-column">
                                     <h6 class="mb-0">
                                         {{item?.document_master_name ? item?.document_master_name:'-'}}
+                                        <label class="font-size-12 text-muted text-black">({{item?.document_type ? item?.document_type : '-'}})</label>
                                     </h6>
+                                   </div>
                                     <span class="font-size-12 mx-3 text-muted">{{item?.document_status ?
                                         item?.document_status:'-'}}</span>
                                     <!-- *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file" -->
