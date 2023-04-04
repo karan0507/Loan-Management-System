@@ -179,10 +179,10 @@
 
                         <td nzRight nzWidth="10rem">
 
-                            <div class="d-fle flex-column" *ngIf="!item?.is_drop_created && item?.vault; else noCheckOutAction">
-                                <button nz-button nzType="link" (click)="collateralCheckout(item?.collateral_placement_id)" class="mb-3">Checkout</button>
+                            <div class="d-fle flex-column">
+                                <button nz-button nzType="link" *ngIf="item?.is_drop_created && item?.vault; else noCheckOutAction" (click)="collateralCheckout(item?.collateral_placement_id)" class="mb-3">Checkout</button>
 
-                                <button nzSize="small" [disabled]="!item.collateral_placement.curr_vault ? true : false"
+                                <button nzSize="small" *ngIf="!item?.is_drop_created && item?.vault; else noCheckOutAction" [disabled]="!item.collateral_placement.curr_vault ? true : false"
                                     nz-button nzType="primary" [nzLoading]="item.collateral_placement.isLoading"
                                     (click)="verifyLoanCollatralVault(item?.collateral_placement_id, item.collateral_placement.curr_vault,item.collateral_placement.is_active, i)">
                                     Update</button>
