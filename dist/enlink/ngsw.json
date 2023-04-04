@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1680509154282,
+  "timestamp": 1680595290698,
   "index": "/index.html",
   "assetGroups": [
     {
@@ -26,14 +26,14 @@
         "/6.c6f676e35b7d90fa823f.js",
         "/7.fbd4fd81e12f6f48c654.js",
         "/8.142d43bed6b305ee1589.js",
-        "/9.1a73310b6921389a161e.js",
+        "/9.3a90b5e035f604a8e1ec.js",
         "/common.121e3bdc633e2318149e.js",
         "/favicon.ico",
         "/index.html",
         "/main.b2ef338c0482cbb676f5.js",
         "/manifest.webmanifest",
         "/polyfills.c59f1c33ef14c5bdd8f5.js",
-        "/runtime.7133f65faac00a07eef1.js",
+        "/runtime.beb6e0376ca5f35d7be1.js",
         "/scripts.2790ce59f8d9a29836e5.js",
         "/styles.db0077444d7852559f43.css"
       ],
@@ -2452,7 +2452,7 @@
     "/6.c6f676e35b7d90fa823f.js": "ba9a162ef0f859a081a2393cb26fd42be252caf2",
     "/7.fbd4fd81e12f6f48c654.js": "cb45513900f13345391fa1d7528351719ea308f0",
     "/8.142d43bed6b305ee1589.js": "8daca99923ec3bf083edf39bfd248b1ca385e944",
-    "/9.1a73310b6921389a161e.js": "e183909aae3e8c6ee27c1262a7d6b53b7a1a4fea",
+    "/9.3a90b5e035f604a8e1ec.js": "7c639de2b99b528828bb2a2a8496f353b5892ceb",
     "/assets/Imports/Book.xlsx": "b9d2a1f8775ec3091003409ef48bdb3d7894a4bd",
     "/assets/Imports/assigned_pincodes_list.xlsx": "cf95707a5e17de3d65f85dee016664deb80e7607",
     "/assets/animal/panda.js": "fec2868bb3053dd2da45f96bbcb86d5116ed72b1",
@@ -4839,11 +4839,11 @@
     "/fontawesome-webfont.8b43027f47b20503057d.eot": "d980c2ce873dc43af460d4d572d441304499f400",
     "/fontawesome-webfont.c1e38fd9e0e74ba58f7a.svg": "98a8aa5cf7d62c2eff5f07ede8d844b874ef06ed",
     "/fontawesome-webfont.f691f37e57f04c152e23.woff": "28b782240b3e76db824e12c02754a9731a167527",
-    "/index.html": "a86e91103db0e261927ebe3448398a3b48176468",
+    "/index.html": "2dfed347b65a1aa38f008b6ea47952532cce7cc7",
     "/main.b2ef338c0482cbb676f5.js": "8186352c88089be4d1ce2a62fd9344dc93e7241f",
     "/manifest.webmanifest": "fb3adcf093a0cf6af6691052f73fe96767af3de8",
     "/polyfills.c59f1c33ef14c5bdd8f5.js": "5dfcca73443d3c27545b6058df380d56cf1765b0",
-    "/runtime.7133f65faac00a07eef1.js": "488f371f328683e43c43bca1b3b9188e1ea0e58b",
+    "/runtime.beb6e0376ca5f35d7be1.js": "b2b719f9c84425f29e009ed662368dc163b94ecd",
     "/scripts.2790ce59f8d9a29836e5.js": "a7237217c81e910f7ccd26b392e6c8b120d0b648",
     "/styles.db0077444d7852559f43.css": "1b35d3d9174a6b35291d87f95fd8be067bd59173"
   },
