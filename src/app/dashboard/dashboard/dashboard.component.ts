@@ -15,6 +15,7 @@ export class DashboardComponent implements OnInit {
   currentBranchFilter: any = 0;
   statusList: any = []
   renderChartJs : boolean = false;
+  renderChartJs2 : boolean = false;
   api_call_loader: any = {
     'loan': false,
     'loanBook': false,
@@ -409,21 +410,30 @@ this.api_call_loader['loanGraph'] = true
     if (this.distributorFilter) {
       data['distributor_firm'] = this.distributorFilter
     }
-    this.lineChartData[0]['data'] = []
+    this.lineChartData[0]['data'] = [];
+    this.lineChartLabels = []
     this.http.getDashboardAverageLoanBook(data).subscribe((res: any) => {
       if (res.success) {
         this.avgLoanBookData['loan_avg'] = res.data.loan_average_book
         if (res?.data?.line_chart_data) {
-          res?.data?.line_chart_data?.forEach(element => {
-            this.lineChartLabels.push(this.getMonthName((new Date(element?.year_month).getMonth())) + ' ' + (new Date(element?.year_month).getFullYear()))
-          })
-          res?.data?.line_chart_data?.forEach(element => {
-            this.lineChartData[0]['data'].push({ x: this.lineChartLabels[(new Date(element?.year_month).getMonth())], y: element.loan_amount })
-          });
+
+ 
+          for (let i = 0; i < res?.data?.line_chart_data.length; i++) {
+            this.lineChartLabels.push(this.getMonthName((new Date(res?.data?.line_chart_data[i]?.year_month).getMonth())) + ' ' + (new Date(res?.data?.line_chart_data[i]?.year_month).getFullYear()))
+            this.lineChartData[0]['data'].push({ x: this.getMonthName((new Date(res?.data?.line_chart_data[i]?.year_month).getMonth())) + ' ' + (new Date(res?.data?.line_chart_data[i]?.year_month).getFullYear()), y: res?.data?.line_chart_data[i].loan_amount })
+            // this.lineChartData[1]['data'].push({ x: this.getMonthName((new Date(res?.data?.line_chart_data[i]?.year_month).getMonth())) + ' ' + (new Date(res?.data?.line_chart_data[i]?.year_month).getFullYear()), y: res?.data?.line_chart_data[i].outstanding_amount })
+          }
+
+          // res?.data?.line_chart_data?.forEach(element => {
+          //   this.lineChartLabels.push(this.getMonthName((new Date(element?.year_month).getMonth())) + ' ' + (new Date(element?.year_month).getFullYear()))
+          // })
+          // res?.data?.line_chart_data?.forEach(element => {
+          //   this.lineChartData[0]['data'].push({ x: this.lineChartLabels[(new Date(element?.year_month).getMonth())], y: element.loan_amount })
+          // });
 
         }
         console.log('in it', this.lineChartData);
-
+        this.renderChartJs2 = true
         this.api_call_loader['loanavg'] = false
       } else {
         this.api_call_loader['loanavg'] = false
