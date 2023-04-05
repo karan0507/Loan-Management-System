@@ -169,6 +169,32 @@
                     <div class="row">
                         <div class="col-md-6">
                             <nz-form-item>
+                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" nzRequired>Address Line 1
+                                </nz-form-label>
+                                <nz-form-control [nzSm]="16" [nzXs]="24"
+                                    nzErrorTip="Please check your Address Line 1">
+                                    <nz-input-group>
+                                        <input type="text" nz-input formControlName="address_1"
+                                            placeholder="Enter Address Line 1" (change)="isDirty= true" />
+                                    </nz-input-group>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" nzRequired>Address Line 2
+                                </nz-form-label>
+                                <nz-form-control [nzSm]="16" [nzXs]="24"
+                                    nzErrorTip="Please check your  Address Line 2">
+                                    <nz-input-group>
+                                        <input type="text" nz-input formControlName="address_2"
+                                            placeholder="Enter Address Line 2" (change)="isDirty= true" />
+                                    </nz-input-group>
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+                        <div class="col-md-6">
+                            <nz-form-item>
                                 <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" nzRequired>House No.
                                 </nz-form-label>
                                 <nz-form-control [nzSm]="16" [nzXs]="24"
@@ -180,7 +206,6 @@
                                 </nz-form-control>
                             </nz-form-item>
                         </div>
-
                         <div class="col-md-6">
                             <nz-form-item>
                                 <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left">Locality
@@ -221,6 +246,18 @@
                                 </nz-form-label>
                                 <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your Sub District!">
                                     <input type="text" nz-input formControlName="sub_district" placeholder="Enter Sub District"
+                                        noSpecialCharacter avoidNumbers />
+                                </nz-form-control>
+                            </nz-form-item>
+                        </div>
+
+
+                        <div class="col-md-6">
+                            <nz-form-item>
+                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" nzRequired>City
+                                </nz-form-label>
+                                <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your City!">
+                                    <input type="text" nz-input formControlName="city" placeholder="Enter City"
                                         noSpecialCharacter avoidNumbers />
                                 </nz-form-control>
                             </nz-form-item>

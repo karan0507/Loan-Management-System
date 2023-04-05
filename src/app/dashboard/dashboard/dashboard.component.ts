@@ -108,7 +108,7 @@ export class DashboardComponent implements OnInit {
   ];
 
   currentstackedAreaChartLabelsIdx = 2;
-  stackedAreaChartLabels: Array<any> = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  stackedAreaChartLabels: any = [];
   stackedAreaChartOptions: any = {
     responsive: true,
     options: {
@@ -210,11 +210,11 @@ export class DashboardComponent implements OnInit {
 
 
   lineChartData: Array<any> = [
-    { data: [0, 0, 0, 30, 2310, 0, 0, 0, 0, 0, 0, 0,], label: 'Loan Disbursed' }
+    { data: [], label: 'Loan Disbursed' }
   ];
 
   currentlineChartLabelsIdx = 2;
-  lineChartLabels: Array<any> = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  lineChartLabels: Array<any> = [];
   lineChartOptions: any = {
     responsive: true,
     scales: {
@@ -332,20 +332,21 @@ export class DashboardComponent implements OnInit {
 
     this.http.getDashboardLoanBook(data).subscribe((res: any) => {
       if (res.success) {
-this.loanBookCardData = [
-  { name: 'Loans Overdue', value: res.data.loan_over_due },
-  { name: 'Collateral Value of Overdue', value: res.data['collateral_value of_overdue'] },
-  { name: 'Collateral Cover', value: res.data.collateral_cover }
-]
+        this.loanBookCardData = [
+          { name: 'Loans Overdue', value: res.data.loan_over_due },
+          { name: 'Collateral Value of Overdue', value: res.data['collateral_value of_overdue'] },
+          { name: 'Collateral Cover', value: res.data.collateral_cover }
+        ]
       }
     })
   }
 
   getLoanAmountLineChartData() {
-    this.api_call_loader['loanGraph'] = true
+this.api_call_loader['loanGraph'] = true
     let data = {}
     this.stackedAreaChartData[0]['data'] = []
     this.stackedAreaChartData[1]['data'] = []
+    this.stackedAreaChartLabels = []
     if (this.loanAmountFilter) {
       data['start_date'] = moment(this.loanAmountFilter[0]).format("YYYY-MM-DD")
       data['end_date'] = moment(this.loanAmountFilter[1]).format("YYYY-MM-DD")
@@ -356,6 +357,7 @@ this.loanBookCardData = [
     if (this.distributorFilter) {
       data['distributor_firm'] = this.distributorFilter
     }
+    
     this.http.getDashboardLineChartData(data).subscribe((res: any) => {
       if (res.success) {
         this.lineChartDataVariables[0]['loan_disburded_amount'] = res?.data?.loan_disburded_amount
@@ -363,22 +365,39 @@ this.loanBookCardData = [
         this.lineChartDataVariables[1]['loan_outstanding_amount'] = res?.data?.loan_outstanding_amount
         this.lineChartDataVariables[1]['loan_outstanding_count'] = res?.data?.loan_outstanding_count
         if (res?.data?.line_chart_data) {
-          res?.data?.line_chart_data?.forEach(element => {
-            this.stackedAreaChartData[0]['data'].push({ x: this.stackedAreaChartLabels[(new Date(element?.year_month).getMonth())], y: element.disbursement_amount })
-            this.stackedAreaChartData[1]['data'].push({ x: this.stackedAreaChartLabels[(new Date(element?.year_month).getMonth())], y: element.outstanding_amount })
-          });
-          console.log('in it',this.stackedAreaChartData);
+          console.log(this.stackedAreaChartData,this.stackedAreaChartLabels)
+          
+          for (let i = 0; i < res?.data?.line_chart_data.length; i++) {
+            this.stackedAreaChartLabels.push(this.getMonthName((new Date(res?.data?.line_chart_data[i]?.year_month).getMonth())) + ' ' + (new Date(res?.data?.line_chart_data[i]?.year_month).getFullYear()))
+            this.stackedAreaChartData[0]['data'].push({ x: this.getMonthName((new Date(res?.data?.line_chart_data[i]?.year_month).getMonth())) + ' ' + (new Date(res?.data?.line_chart_data[i]?.year_month).getFullYear()), y: res?.data?.line_chart_data[i].disbursement_amount })
+            this.stackedAreaChartData[1]['data'].push({ x: this.getMonthName((new Date(res?.data?.line_chart_data[i]?.year_month).getMonth())) + ' ' + (new Date(res?.data?.line_chart_data[i]?.year_month).getFullYear()), y: res?.data?.line_chart_data[i].outstanding_amount })
+          }
         }
+        console.log(this.stackedAreaChartData,this.stackedAreaChartLabels)
         this.api_call_loader['loanGraph'] = false
       } else {
         this.api_call_loader['loanGraph'] = false
       }
     }, error => {
       this.api_call_loader['loanGraph'] = false
+    }, () => {
+      this.api_call_loader['loanGraph'] = false
     })
+
   }
 
-  avgLoanBookData = {loan_avg:0,line_chart_data:[]}
+
+  getMonthName(monthNumber) {
+    const date = new Date();
+    date.setMonth(monthNumber);
+    let str = date.toLocaleString('en-US', {
+      month: 'long',
+    });
+    return str.substring(0, 3)
+  }
+
+
+  avgLoanBookData = { loan_avg: 0, line_chart_data: [] }
   getAvgLoanBookBarChartData() {
     this.api_call_loader['loanavg'] = true
     let data = {}
@@ -398,18 +417,21 @@ this.loanBookCardData = [
         this.avgLoanBookData['loan_avg'] = res.data.loan_average_book
         if (res?.data?.line_chart_data) {
           res?.data?.line_chart_data?.forEach(element => {
+            this.lineChartLabels.push(this.getMonthName((new Date(element?.year_month).getMonth())) + ' ' + (new Date(element?.year_month).getFullYear()))
+          })
+          res?.data?.line_chart_data?.forEach(element => {
             this.lineChartData[0]['data'].push({ x: this.lineChartLabels[(new Date(element?.year_month).getMonth())], y: element.loan_amount })
           });
-          
+
         }
-        console.log('in it',this.lineChartData);
-          
+        console.log('in it', this.lineChartData);
+
         this.api_call_loader['loanavg'] = false
-      }else{
-        this.api_call_loader['loanavg'] = false  
+      } else {
+        this.api_call_loader['loanavg'] = false
       }
-    },error=>{
-      this.api_call_loader['loanavg'] = false  
+    }, error => {
+      this.api_call_loader['loanavg'] = false
     })
   }
 
@@ -508,11 +530,10 @@ this.loanBookCardData = [
           { name: 'Total Valuation Fees', value: res?.data?.total_valuation_fees ? res.data.total_valuation_fees : 0 },
           { name: 'Total Processing Fees', value: res?.data?.total_processing_fees ? res.data.total_processing_fees : 0 }
         ]
-      
+
         this.api_call_loader['income'] = false
       }
     })
   }
-
 
 }
