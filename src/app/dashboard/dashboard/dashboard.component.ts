@@ -14,7 +14,7 @@ export class DashboardComponent implements OnInit {
   distributorFilter: any;
   currentBranchFilter: any = 0;
   statusList: any = []
-
+  renderChartJs : boolean = false;
   api_call_loader: any = {
     'loan': false,
     'loanBook': false,
@@ -102,9 +102,9 @@ export class DashboardComponent implements OnInit {
   lineChartDataVariables = [
     { 'loan_disburded_amount': 0, 'loan_disburded_count': 0 },
     { 'loan_outstanding_amount': 0, 'loan_outstanding_count': 0 }]
-  stackedAreaChartData: Array<any> = [
-    { data: [], label: 'Loan Disbursed', fill: "start" },
-    { data: [], label: 'Loan Outstanding', fill: "start" }
+  stackedAreaChartData: any= [
+    { data: [], label: 'Loan Disbursed'},
+    { data: [], label: 'Loan Outstanding'}
   ];
 
   currentstackedAreaChartLabelsIdx = 2;
@@ -128,8 +128,8 @@ export class DashboardComponent implements OnInit {
         title: {
           display: true,
           text: '₹',
-          start: 0,
-          fill: "start",
+          // start: 0,
+          // fill: "start",
 
         }
       }
@@ -365,7 +365,6 @@ this.api_call_loader['loanGraph'] = true
         this.lineChartDataVariables[1]['loan_outstanding_amount'] = res?.data?.loan_outstanding_amount
         this.lineChartDataVariables[1]['loan_outstanding_count'] = res?.data?.loan_outstanding_count
         if (res?.data?.line_chart_data) {
-          console.log(this.stackedAreaChartData,this.stackedAreaChartLabels)
           
           for (let i = 0; i < res?.data?.line_chart_data.length; i++) {
             this.stackedAreaChartLabels.push(this.getMonthName((new Date(res?.data?.line_chart_data[i]?.year_month).getMonth())) + ' ' + (new Date(res?.data?.line_chart_data[i]?.year_month).getFullYear()))
@@ -374,13 +373,12 @@ this.api_call_loader['loanGraph'] = true
           }
         }
         console.log(this.stackedAreaChartData,this.stackedAreaChartLabels)
+        this.renderChartJs = true
         this.api_call_loader['loanGraph'] = false
       } else {
         this.api_call_loader['loanGraph'] = false
       }
     }, error => {
-      this.api_call_loader['loanGraph'] = false
-    }, () => {
       this.api_call_loader['loanGraph'] = false
     })
 
