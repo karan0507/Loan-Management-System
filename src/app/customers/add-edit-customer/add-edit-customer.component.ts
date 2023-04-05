@@ -168,6 +168,8 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
     if (data) {
       if (this.isEdit) {
         return this.fb.group({
+          address_1:[''],
+          address_2:[''],
           house_number: [data?.house_number, [Validators.required, Validators.min(1)]],
           locality: [data?.locality, [Validators.min(1)]],
 
@@ -177,13 +179,15 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
           district: [data?.district, [Validators.required]],
           pincode: [data?.pincode, [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
           state: [data?.state?.id, [Validators.required, Validators.min(1)]],
-          // city: [data?.city, [Validators.required, Validators.min(0)]],
+          city: [data?.city, [Validators.required, Validators.min(0)]],
           confirm_address: [data?.confirm_address, [Validators.required]],
           id: [data.id],
           address_type: [data?.address_type == 'Aadhar' ? 'KYC' : data?.address_type, [Validators.required]]
         });
       } else {
         return this.fb.group({
+          address_1:[''],
+          address_2:[''],
           house_number: [data?.house_number, [Validators.required, Validators.min(1)]],
           locality: [data?.locality, [Validators.min(1)]],
 
@@ -194,7 +198,7 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
           pincode: [data?.pincode, [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
 
           state: [data?.state?.id, [Validators.required, Validators.min(1)]],
-          // city: [data?.city, [Validators.required, Validators.min(0)]],
+          city: [data?.city, [Validators.required, Validators.min(0)]],
           confirm_address: [data?.confirm_address, [Validators.required]],
           id: [data.id],
           address_type: [data?.address_type == 'Aadhar' ? 'KYC' : data?.address_type, [Validators.required]]
@@ -202,18 +206,17 @@ export class AddEditCustomerComponent implements OnInit, ComponentCanDeactivate 
       }
     } else {
       return this.fb.group({
+        address_1:[''],
+        address_2:[''],
         house_number: ['', [Validators.required, Validators.min(1)]],
         locality: ['', [Validators.min(1)]],
-
         landmark: ['', [Validators.required]],
         street: ['', [Validators.required]],
         sub_district: ['', [Validators.required]],
         district: ['', [Validators.required]],
         pincode: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(6), Validators.pattern('^[0-9][0-9]{5}$')]],
         state: ['', [Validators.required, Validators.min(1)]],
-
-        // city: ['', [Validators.required, Validators.min(0)]],
-
+        city: ['', [Validators.required, Validators.min(0)]],
         id: [null],
         confirm_address: [false, [Validators.required]],
         address_type: ['Manual', [Validators.required]]

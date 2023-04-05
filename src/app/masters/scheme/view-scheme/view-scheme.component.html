@@ -24,8 +24,8 @@
             </ul>
         </nz-dropdown-menu>
     </div>
-    <!-- <app-status-change-modal [isModalOpen]="isModalOpen" [stackHolder]="'for_scheme'" [isOkLoading]="isOkLoading"
-        (statusChange)="onStatusChange($event)" (closeModal)="isModalOpen= $event"></app-status-change-modal> -->
+    <app-status-change-modal [isModalOpen]="isModalOpen" [stackHolder]="'for_scheme'" [isOkLoading]="isOkLoading"
+        (statusChange)="onStatusChange($event)" (closeModal)="isModalOpen= $event"></app-status-change-modal>
 
     <section>
         <div class="row mb-3">
@@ -233,8 +233,8 @@
 
 
 
-<section>
-    <nz-modal [(nzVisible)]="isModalOpen" [nzTitle]="'Assign New Lenders'" [nzContent]="modalContent"
+<!-- <section *ngIf="isModalOpen">
+    <nz-modal [(nzVisible)]="!isModalOpen" [nzTitle]="'Assign New Lenders'" [nzContent]="modalContent"
         [nzFooter]="modalFooter" [nzClosable]="true" [nzWidth]="600" (nzOnCancel)=" handleCancel()">
         <ng-template #modalContent>
             <form [formGroup]="statusForm">
@@ -246,10 +246,7 @@
                                 (nzFocus)="global.getDataForKeyEvent('lender',null)"
                                 (nzOnSearch)="global.getDataForKeyEvent('lender',$event)" nzShowSearch nzAllowClear
                                 nzPlaceHolder="Select Lender">
-                                <!-- <nz-option *ngIf="global.searchList.length > 0 ? isLoading = false : isLoading = true" nzCustomContent>
-                      <span nz-icon nzType="loading" class="loading-icon"></span>
-                      Loading Data...
-                    </nz-option> -->
+                              
                                 <nz-option *ngFor="let lender of global.searchList"
                                     [nzLabel]="lender?.display_name"
                                     [nzValue]="lender?.id"></nz-option>
@@ -269,4 +266,4 @@
                 [nzLoading]="isOkLoading">Save</button>
         </ng-template>
     </nz-modal>
-</section>
+</section> -->
