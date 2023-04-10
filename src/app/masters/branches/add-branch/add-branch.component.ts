@@ -66,7 +66,7 @@ export class AddBranchComponent implements OnInit, ComponentCanDeactivate {
     // formData.append('is_active', this.addBranchForm.get('status').value == "Active" ? 'active' : 'inActive');
 
     // this.isEditMode ? formData.append('branch_id', this.editId) : '';
-    let url = this.isEditMode ? this.http.addNewBranch(formData,this.editId) : this.http.addNewBranch(formData)
+    let url = this.isEditMode ? this.http.editBranch(formData,this.editId) : this.http.addNewBranch(formData)
     url.subscribe(res => {
       if (res?.success) {
         this.isOkLoading = false;

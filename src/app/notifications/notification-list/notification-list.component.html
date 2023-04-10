@@ -2,8 +2,7 @@
     <div class="d-flex justify-content-between mb-3">
 
         <div class="d-flex">
-            <nz-radio-group class="mb-2" [(ngModel)]="selectedIndex" (ngModelChange)="tabChange($event)"
-                extra>
+            <nz-radio-group class="mb-2" [(ngModel)]="selectedIndex" (ngModelChange)="tabChange($event)" extra>
                 <!-- <label nz-radio-button [nzValue]="0"><span>All</span></label> -->
                 <label nz-radio-button [nzValue]="'incoming_notification_list'"><span>Incoming Notification
                         List</span></label>
@@ -104,7 +103,8 @@
                             <th nzWidth="10rem">Subject</th>
                             <!-- <th nzWidth="10rem">Mobile</th> -->
                             <th nzWidth="10rem">Message</th>
-                            <!-- <th nzWidth="10rem">Response</th> -->
+                            <th nzWidth="10rem">Users</th>
+                            <th nzWidth="10rem">User Type</th>
                             <th nzWidth="10rem">Status</th>
                             <th nzWidth="10rem">Scheduled At</th>
                             <th nzWidth="10rem">
@@ -124,6 +124,7 @@
                             <th nzWidth="10rem">Is Seen</th>
                             <th nzWidth="10rem">Is App Notification</th>
                             <th nzWidth="10rem">Is Emailer</th>
+                            <th>Action</th>
                             <!-- <th nzWidth="10rem">Is Sms</th> -->
                             <!-- <th nzWidth="10rem">Is Deleted</th> -->
 
@@ -141,9 +142,17 @@
                                 <td><span nz-icon nzType="eye"
                                         [ngClass]="item?.is_seen ? 'text-success' : 'text-danger'" class="pointer"
                                         nzTheme="outline"
-                                        (click)="_currentTemplateData = item?.message; isViewTemplate = true"></span>
+                                        (click)="_currentTemplateData = item?.message; isViewTemplate = true;is_sub_view = false"></span>
                                 </td>
-                                <!-- <td>{{item?.response ? item?.response : '-' }}</td> -->
+                                <td>
+                                    <button *ngIf="item?.user_list[0] else viewNoUser" nz-button nzType="link" class="pointer"
+                                    (click)="_currUsersList = item?.user_list; isViewTemplate = true; is_sub_view = true" >
+                                        View Users
+                                    </button>
+                                <ng-template #viewNoUser>-</ng-template>
+                                
+                                </td>
+                                <td> {{item?.user_list[0] ? item?.user_list[0].send_to : 'None'}}</td>
                                 <td>{{item?.status ? item?.status : '-' }}</td>
                                 <td>{{item?.scheduled_time ? (item?.scheduled_time | date : 'medium') : '-'}}</td>
 
@@ -154,12 +163,12 @@
                                     </div>
                                 </td>
                                 <td>
-                                <div class="d-flex flex-column">
-                                    <label>{{item?.created_at ? (item?.created_at | date:'medium') : '-'}}</label>
-                                    <label>{{item?.created_by ? item?.created_by : '-'}}</label>
-                                </div>
-                            </td>
-                            <!-- <td>{{item?.notification_type ? item?.notification_type : '-' }}</td> -->
+                                    <div class="d-flex flex-column">
+                                        <label>{{item?.created_at ? (item?.created_at | date:'medium') : '-'}}</label>
+                                        <label>{{item?.created_by ? item?.created_by : '-'}}</label>
+                                    </div>
+                                </td>
+                                <!-- <td>{{item?.notification_type ? item?.notification_type : '-' }}</td> -->
 
                                 <td> <i *ngIf="item?.is_seen else danger" nz-icon nzType="check-circle"
                                         class="text-success" nzTheme="fill"></i></td>
@@ -169,12 +178,9 @@
 
                                 <td> <i *ngIf="item?.is_emailer else danger" nz-icon nzType="check-circle"
                                         class="text-success" nzTheme="fill"></i></td>
-
-                                <!-- <td> <i *ngIf="item?.is_sms else danger" nz-icon nzType="check-circle"
-                                        class="text-success" nzTheme="fill"></i></td> -->
-
-                                <!-- <td> <i *ngIf="item?.is_deleted else danger" nz-icon nzType="check-circle"
-                                        class="text-success" nzTheme="fill"></i></td> -->
+                                <td>
+                                    <button nz-button nzType="primary" nzSize="small" (click)="_currentFormModal = 'createNotification'; getSchedularDetails(item?.id)">Edit</button>
+                                </td>
 
                                 <ng-template #danger><i nz-icon nzType="close-circle" class="text-danger"
                                         nzTheme="fill"></i></ng-template>
@@ -360,13 +366,21 @@
 </nz-modal>
 
 <!-- View Template -->
-<nz-modal [(nzVisible)]="isViewTemplate" [nzTitle]="'View Template'" [nzContent]="templatemodalContent"
-    [nzFooter]="null" [nzClosable]="true" [nzWidth]="600" (nzOnCancel)=" isViewTemplate = false">
+<nz-modal [(nzVisible)]="isViewTemplate" [nzTitle]=" is_sub_view ? 'Sent to ' + _currUsersList.length + ' Users' : 'View Template'" [nzContent]="templatemodalContent"
+    [nzFooter]="null" [nzClosable]="true" [nzWidth]="600" (nzOnCancel)=" isViewTemplate = false; is_sub_view = false;_currUsersList = []">
 
     <ng-template #templatemodalContent>
-        <p class="font-size-14">
-            {{_currentTemplateData}}
-        </p>
+        <section *ngIf="is_sub_view">
+            <nz-tag *ngFor="let item of _currUsersList" [nzColor]="'#66A5AE33'"
+                style="min-width: 7rem;" class="text-dark font-size-14 text-center">
+                {{item?.user_name}}</nz-tag>
+        </section>
+        <section *ngIf="!is_sub_view">
+            <p class="font-size-14">
+                {{_currentTemplateData}}
+            </p>
+        </section>
+
     </ng-template>
 </nz-modal>
 <ng-template #modalFooter>
