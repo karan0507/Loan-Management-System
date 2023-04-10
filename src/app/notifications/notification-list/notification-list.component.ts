@@ -33,6 +33,8 @@ export class NotificationListComponent implements OnInit {
 
   // View Template
   isViewTemplate: boolean = false;
+  is_sub_view: boolean = false;
+  _currUsersList: any;
   _currentTemplateData: any;
 
   isModalOpen: boolean = false;
@@ -220,5 +222,7 @@ export class NotificationListComponent implements OnInit {
     this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.selectedIndex } });
     this.getIncomingNotificationList();
   }
+
+  getSchedularDetails(id){}
 
 }

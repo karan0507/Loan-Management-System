@@ -335,9 +335,14 @@ export class HttpService {
   public addNewBranch(formData, id?): Observable<any> {
     return this.http.post(this.url + 'internal-admin/add_edit_admin_master_branch/' + id, formData)
   }
-  public editBranch(formData, id): Observable<any> {
-    return this.http.put(this.url + 'internal-admin/post-internal-admin-master-branch/' + id, formData)
+
+  public editBranch(formData, id?): Observable<any> {
+    return this.http.put(this.url + 'internal-admin/add_edit_admin_master_branch/' + id, formData)
   }
+
+  // public editBranch(formData, id): Observable<any> {
+  //   return this.http.put(this.url + 'internal-admin/post-internal-admin-master-branch/' + id, formData)
+  // }
   public deleteBranch(id) {
     return this.http.delete(this.url + 'internal-admin/del-internal-admin-master-branch/' + id)
   }
@@ -762,6 +767,9 @@ export class HttpService {
     return this.http.post(this.url + 'internal-admin/add_edit_notification_template/', formData)
   }
   
+  public getEditSchedularDe(formData): Observable<any> {
+    return this.http.post(this.url + 'internal-admin/add_edit_notification_template/', formData)
+  }
   public scheduleNotification(formData): Observable<any> {
     return this.http.post(this.url + 'internal-admin/admin_send_email_notification/', formData)
   }
