@@ -69,12 +69,13 @@ export class LoansComponent implements OnInit {
     let data = { status: 'for_lms' }
     this.http.getStatusForActions(data).subscribe((res: any) => {
       this.tabSets[0] = {id:0,name:'All'}
+      this.tabSets[1] = {id:0.1,name:'Active'}
       this.tabSets = res?.data.filter(item => item.name !== "Disbursed");
       console.log(res?.data, this.tabSets);
       // res.data.unshift("role");
       res?.data.forEach(element => {
         if(element.name == "Disbursed"){
-          this.tabSets.unshift({name:'All', id:0})
+          this.tabSets.unshift({name:'All', id:0},{name:'Active', id:0.1})
           this.tabSets.unshift(element)
           this.selectedIndex = element.id;
           this.getLoansList();
@@ -99,11 +100,18 @@ export class LoansComponent implements OnInit {
       data['start_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
       data['end_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")
     }
-    console.log(this.selectedIndex, 'Curr Ind');
     
     if (this.selectedIndex > 0) {
       this.page = 1
-      data['status_id'] = this.selectedIndex;
+      console.log([this.selectedIndex], 'Curr Ind');
+      if(this.selectedIndex == 25){
+        data['status_id'] = JSON.stringify([25,34,6])
+      }else if(this.selectedIndex == 0.1){
+        data['status_id'] = JSON.stringify([25,34])
+      }else{
+        data['status_id'] = JSON.stringify([this.selectedIndex])
+      }
+      
     }
     if (this.distributorFilter) {
       this.page = 1

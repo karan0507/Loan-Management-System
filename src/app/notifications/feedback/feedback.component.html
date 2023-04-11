@@ -1,0 +1,108 @@
+<nz-card>
+    <div class="row mb-3">
+        <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
+            <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                <input type="text" nz-input placeholder="Search by name, Lender ID" (change)="getFeedbackList()"
+                    [(ngModel)]="searchValue" />
+            </nz-input-group>
+            <ng-template #suffixIconButton>
+                <button nz-button nzType="secondary" nzSearch
+                    (click)="searchValue.trim()? this.getFeedbackList(): ''"><i nz-icon nzType="search"></i></button>
+            </ng-template>
+            <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                class="ml-2" (click)="resetFilters()">
+                <i nz-icon nzType="undo"></i>
+            </button>
+        </div>
+        <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
+          
+        </div>
+    </div>
+    <div class="totalCount">
+        <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
+    [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
+        <nz-table #columnTable [nzLoading]="api_call_loader['tableLoader']" [nzData]="feedBackList"
+            [nzTotal]="total_count" (nzQueryParams)="feedBackList[0] ? getFeedbackList($event) : null"
+            [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="page"
+            [nzShowTotal]="botTotalCount" [nzPageSize]="globalPageSize" [nzScroll]="{ x: '1500px', y: '50vh' }">
+            <!-- [nzScroll]="{ x: '1500px', y: '' }" -->
+            <thead>
+                <tr>
+                    <th nzWidth="5rem">Sr no.</th>
+                    <th nzWidth="10rem" class="text-left">Lender Name</th>
+                    <th>Lender ID</th>
+                    <th>Parent Lender</th>
+                    <th>Created On</th>
+                    <th>NBFC Line Given</th>
+                    <th>Amt. Received</th>
+                    <th>Amt. Disbursed as Loans</th>
+                    <th>Amt. Outstanding</th>
+                    <th>KYC Status</th>
+                    <th>System Status</th>
+                    <th nzWidth="5rem" nzRight>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let lender of feedBackList; index as i">
+                    <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
+                    <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
+                    <!-- <td *ngIf="page === 1">{{i+1}}</td>
+                <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
+                    <td nzWidth="10rem" class="text-left">
+                        <a routerLink="/lenders/child-lenders/view-lender"
+                            [queryParams]="{id: lender?.id}">{{lender.display_name}}</a>
+                    </td>
+                    <td>{{lender.lender_code}}</td>
+                    <td>{{lender.lender_parent}}</td>
+                    <td>{{lender.created_at | date: "medium"}} </td>
+                    <td>{{lender.nbfc_line_given}}</td>
+                    <td>₹ {{lender.amt_received ? lender.amt_received : '0'}}</td>
+                    <td>₹ {{lender.amt_disbursed_as_loan ? lender.amt_disbursed_as_loan : '0'}}</td>
+                    <td>₹ {{lender.amt_outstanding ? lender.amt_outstanding : '0'}}</td>
+                    <td>{{lender.verified_kyc ? lender?.verified_kyc : '-'}}</td>
+                    <td>{{lender.is_active}}</td>
+                    <td nzRight>
+                        <div>
+                            <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
+                                [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
+                                [nzDropdownMenu]="latestUploadDropDown"
+                                (click)="lender.status=='Active'? this.switchValue = true:this.switchValue = false;">
+                                <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
+                            </a>
+                            <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
+                                <ul nz-menu>
+                                    <li nz-menu-item routerLink="/lenders/child-lenders/view-lender"
+                                        [queryParams]="{id: lender?.id}" *ngxPermissionsOnly="'view_lender_dashboard'">
+                                        <span class="m-l-5">View</span>
+                                    </li>
+                                    <li nz-menu-item routerLink="/lenders/child-lenders/edit-lender"
+                                        [queryParams]="{id: lender?.id}" *ngxPermissionsOnly="'edit_lender'">
+                                        <span class="m-l-5">Edit</span>
+                                    </li>
+                                    <li nz-menu-item (click)="openAcDcModal(lender?.id)" *ngIf="false">
+                                        <span class="font-size-12 mr-2">Inactive</span>
+                                        <nz-switch [(ngModel)]="switchValue"></nz-switch>
+                                        <span class="font-size-12 ml-2">Active</span>
+                                    </li>
+                                    <li nz-menu-item (click)="openLineModel(lender?.id)"
+                                        *ngxPermissionsOnly="'update_lender_line'">
+                                        <span class="m-l-5">Update Line</span>
+                                    </li>
+                                    <li nz-menu-item (click)="openAmountModal(lender?.id)"
+                                        *ngxPermissionsOnly="'update_lender_amount_received'">
+                                        <span class="m-l-5">Update Amount Received</span>
+                                    </li>
+                                </ul>
+                            </nz-dropdown-menu>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+            <ng-template #botTotalCount>
+                <div class="font-weight-semibold">
+                    <b>{{total_count}} Results Found </b>
+                </div>
+            </ng-template>
+        </nz-table>
+    </div>
+</nz-card>
