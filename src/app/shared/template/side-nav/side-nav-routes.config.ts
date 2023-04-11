@@ -341,13 +341,22 @@ export const ROUTES: SideNavInterface[] = [
         icon: 'file-text',
         submenu: []
     },
-    {
-        path: 'notification',
-        permission: 'view_access_control',
-        title: 'Notifications',
-        iconType: 'nzIcon',
-        iconTheme: 'outline',
-        icon: 'notification',
-        submenu: []
-    },
+    // {
+    //     path: 'notification/list',
+    //     permission: 'view_access_control',
+    //     title: 'Notifications',
+    //     iconType: 'nzIcon',
+    //     iconTheme: 'outline',
+    //     icon: 'notification',
+    //     submenu: []
+    // },
+    // {
+    //     path: 'notification/feedback',
+    //     permission: 'view_access_control',
+    //     title: 'Feedback',
+    //     iconType: 'nzIcon',
+    //     iconTheme: 'outline',
+    //     icon: 'container',
+    //     submenu: []
+    // },
 ]    

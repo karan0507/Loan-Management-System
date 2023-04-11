@@ -784,7 +784,13 @@ export class HttpService {
     return this.http.get(this.url + 'internal-admin/export_notification_scheduler')
   }
 
-  
+  public getFeedbackList(data) {
+    return this.http.get(this.url + 'cms_content/get-feedback-list/', { params: data });
+  }
+
+  public getFeedbackDetail(id) {
+    return this.http.get(this.url + 'cms_content/get-feedback/' + id);
+  }
 
 }
 
