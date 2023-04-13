@@ -21,8 +21,8 @@
                             <nz-option *ngFor="let item of templateData" [nzValue]="item.id"
                                 [nzLabel]="item?.name"></nz-option>
                         </nz-select>
-                        <span *ngIf="scheduleNotificationForm.get('notification_type_id').value" nz-icon
-                            nzType="eye" class="pointer" nzTheme="outline"
+                        <span *ngIf="scheduleNotificationForm.get('notification_type_id').value" nz-icon nzType="eye"
+                            class="pointer" nzTheme="outline"
                             (click)="_currentTemplateData = scheduleNotificationForm.get('notification_type_id').value.template; isViewTemplate = true"></span>
                     </div>
                 </nz-form-control>
@@ -56,7 +56,7 @@
                 <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please select User Type'">
 
                     <nz-radio-group formControlName="send_to_type"
-                        (ngModelChange)="scheduleNotificationForm.get('send_to_ids').value = []">
+                        (ngModelChange)="scheduleNotificationForm.value.send_to_ids = []">
                         <label nz-radio [nzValue]="'internal_user'" class="mr-3">Internal User</label>
                         <label nz-radio [nzValue]="'distributor'" class="mr-3">Distributor</label>
                         <label nz-radio [nzValue]="'role'" class="mr-3">Role</label>
@@ -75,9 +75,8 @@
                 <!-- For Internal User -->
                 <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please select Users'">
                     <nz-select *ngIf="scheduleNotificationForm.get('send_to_type').value == 'internal_user'"
-                        nzMode="multiple" (nzFocus)="getMultipleListData('forInternalUser')"
-                        [nzMaxTagCount]="1" nzPlaceHolder="Please select users" style="min-width: 10rem;"
-                        formControlName="send_to_ids">
+                        nzMode="multiple" (nzFocus)="getMultipleListData('forInternalUser')" [nzMaxTagCount]="1"
+                        nzPlaceHolder="Please select users" style="min-width: 10rem;" formControlName="send_to_ids">
                         <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
                             <span nz-icon nzType="loading" class="loading-icon"></span>
                             Loading Data...
@@ -86,11 +85,10 @@
                             [nzLabel]="item?.employee_code + (item?.first_name ? ' ' + item?.first_name : '') + (item?.last_name ? ' ' + item?.last_name : '')"></nz-option>
                     </nz-select>
 
-                    <nz-select *ngIf="scheduleNotificationForm.get('send_to_type').value == 'distributor'"
-                        class="w-100" (nzFocus)="getDistributotrsList()" nzMode="multiple"
-                        [nzMaxTagCount]="1" (nzOnSearch)="getDistributotrsList($event)"
-                        nzPlaceHolder="Select firm name" style="min-width: 10rem;" (click)="isDirty= true"
-                        formControlName="send_to_ids" nzShowSearch>
+                    <nz-select *ngIf="scheduleNotificationForm.get('send_to_type').value == 'distributor'" class="w-100"
+                        (nzFocus)="getDistributotrsList()" nzMode="multiple" [nzMaxTagCount]="1"
+                        (nzOnSearch)="getDistributotrsList($event)" nzPlaceHolder="Select firm name"
+                        style="min-width: 10rem;" (click)="isDirty= true" formControlName="send_to_ids" nzShowSearch>
                         <nz-option *ngIf="isLoading" nzDisabled nzCustomContent>
                             <span nz-icon nzType="loading" class="loading-icon"></span>
                             Loading Data...
@@ -100,10 +98,10 @@
                             [nzLabel]="item?.firm_name + (item?.firm_code ? ' ' + item?.firm_code : '')"></nz-option>
                     </nz-select>
 
-                    <nz-select *ngIf="scheduleNotificationForm.get('send_to_type').value == 'role'"
-                        nzMode="multiple" style="min-width: 10rem;" formControlName="send_to_ids"
-                        [nzMaxTagCount]="1" (nzFocus)=" global.getDataForKeyEvent('role', null)"
-                        nzAllowClear nzShowSearch nzPlaceHolder="Filter By Role">
+                    <nz-select *ngIf="scheduleNotificationForm.get('send_to_type').value == 'role'" nzMode="multiple"
+                        style="min-width: 10rem;" formControlName="send_to_ids" [nzMaxTagCount]="1"
+                        (nzFocus)=" global.getDataForKeyEvent('role', null)" nzAllowClear nzShowSearch
+                        nzPlaceHolder="Filter By Role">
                         <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                             <span nz-icon nzType="loading" class="loading-icon"></span>
                             Loading Data...
@@ -120,8 +118,8 @@
             <nz-form-item>
                 <nz-form-label [nzSpan]="9" class=" text-left">Schedule At</nz-form-label>
                 <nz-form-control [nzSpan]="14" [nzErrorTip]="statusErrorTpl">
-                    <nz-date-picker nzShowTime nzFormat="yyyy-MM-dd HH:mm:ss"
-                        [nzDisabledDate]="disabledDate" formControlName="schedule_date"></nz-date-picker>
+                    <nz-date-picker nzShowTime nzFormat="yyyy-MM-dd HH:mm:ss" [nzDisabledDate]="disabledDate"
+                        formControlName="schedule_date"></nz-date-picker>
                     <ng-template #statusErrorTpl let-control>
                         <ng-container *ngIf="control.hasError('required')">Please select schedule
                             time</ng-container>
