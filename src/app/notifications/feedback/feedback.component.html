@@ -19,8 +19,6 @@
         </div>
     </div>
     <div class="totalCount">
-        <!-- [nzPageIndex]="page" [nzShowSizeChanger]="true" [nzTotal]="total_count" [nzPageSize]="globalPageSize"
-    [nzScroll]="{ x: '2200px', y: '45vh' }" [nzLoading]="api_calling_loader" (nzQueryParams)="tableData ? fetchProductList($event) : ''" -->
         <nz-table #columnTable [nzLoading]="api_call_loader['tableLoader']" [nzData]="feedBackList"
             [nzTotal]="total_count" (nzQueryParams)="feedBackList[0] ? getFeedbackList($event) : null"
             [nzShowSizeChanger]="true" [nzFrontPagination]="false" [nzPageIndex]="page"
@@ -29,73 +27,20 @@
             <thead>
                 <tr>
                     <th nzWidth="5rem">Sr no.</th>
-                    <th nzWidth="10rem" class="text-left">Lender Name</th>
-                    <th>Lender ID</th>
-                    <th>Parent Lender</th>
-                    <th>Created On</th>
-                    <th>NBFC Line Given</th>
-                    <th>Amt. Received</th>
-                    <th>Amt. Disbursed as Loans</th>
-                    <th>Amt. Outstanding</th>
-                    <th>KYC Status</th>
-                    <th>System Status</th>
-                    <th nzWidth="5rem" nzRight>Action</th>
+                    <th nzWidth="10rem" class="text-left">Distributor User</th>
+                    <th>Email</th>
+                    <th>Feedback</th>
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let lender of feedBackList; index as i">
+                <tr *ngFor="let data of feedBackList; index as i">
                     <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                     <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                    <!-- <td *ngIf="page === 1">{{i+1}}</td>
-                <td *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
                     <td nzWidth="10rem" class="text-left">
-                        <a routerLink="/lenders/child-lenders/view-lender"
-                            [queryParams]="{id: lender?.id}">{{lender.display_name}}</a>
+                       {{data?.distributor_user?.user_name ? data?.distributor_user?.user_name : '-'}}
                     </td>
-                    <td>{{lender.lender_code}}</td>
-                    <td>{{lender.lender_parent}}</td>
-                    <td>{{lender.created_at | date: "medium"}} </td>
-                    <td>{{lender.nbfc_line_given}}</td>
-                    <td>₹ {{lender.amt_received ? lender.amt_received : '0'}}</td>
-                    <td>₹ {{lender.amt_disbursed_as_loan ? lender.amt_disbursed_as_loan : '0'}}</td>
-                    <td>₹ {{lender.amt_outstanding ? lender.amt_outstanding : '0'}}</td>
-                    <td>{{lender.verified_kyc ? lender?.verified_kyc : '-'}}</td>
-                    <td>{{lender.is_active}}</td>
-                    <td nzRight>
-                        <div>
-                            <a class="text-dark font-size-20" nz-dropdown [nzClickHide]="false"
-                                [nzTrigger]="'click'" [nzPlacement]="'bottomRight'"
-                                [nzDropdownMenu]="latestUploadDropDown"
-                                (click)="lender.status=='Active'? this.switchValue = true:this.switchValue = false;">
-                                <i nz-icon nzType="ellipsis" nzTheme="outline"></i>
-                            </a>
-                            <nz-dropdown-menu #latestUploadDropDown="nzDropdownMenu">
-                                <ul nz-menu>
-                                    <li nz-menu-item routerLink="/lenders/child-lenders/view-lender"
-                                        [queryParams]="{id: lender?.id}" *ngxPermissionsOnly="'view_lender_dashboard'">
-                                        <span class="m-l-5">View</span>
-                                    </li>
-                                    <li nz-menu-item routerLink="/lenders/child-lenders/edit-lender"
-                                        [queryParams]="{id: lender?.id}" *ngxPermissionsOnly="'edit_lender'">
-                                        <span class="m-l-5">Edit</span>
-                                    </li>
-                                    <li nz-menu-item (click)="openAcDcModal(lender?.id)" *ngIf="false">
-                                        <span class="font-size-12 mr-2">Inactive</span>
-                                        <nz-switch [(ngModel)]="switchValue"></nz-switch>
-                                        <span class="font-size-12 ml-2">Active</span>
-                                    </li>
-                                    <li nz-menu-item (click)="openLineModel(lender?.id)"
-                                        *ngxPermissionsOnly="'update_lender_line'">
-                                        <span class="m-l-5">Update Line</span>
-                                    </li>
-                                    <li nz-menu-item (click)="openAmountModal(lender?.id)"
-                                        *ngxPermissionsOnly="'update_lender_amount_received'">
-                                        <span class="m-l-5">Update Amount Received</span>
-                                    </li>
-                                </ul>
-                            </nz-dropdown-menu>
-                        </div>
-                    </td>
+                    <td>{{data.email}}</td>
+                    <td>{{data.feedback}}</td>
                 </tr>
             </tbody>
             <ng-template #botTotalCount>

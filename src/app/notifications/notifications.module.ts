@@ -7,10 +7,11 @@ import { NotificationsRoutingModule } from './notifications-routing.module';
 import { NotificationListComponent } from './notification-list/notification-list.component';
 import { DemoNgZorroAntdModule } from '../ng-zorro-antd.module';
 import { FeedbackComponent } from './feedback/feedback.component';
+import { AddEditNotificationComponent } from './add-edit-notification/add-edit-notification.component';
 
 
 @NgModule({
-  declarations: [NotificationListComponent, FeedbackComponent],
+  declarations: [NotificationListComponent, FeedbackComponent, AddEditNotificationComponent],
   imports: [
     CommonModule,
     NotificationsRoutingModule,

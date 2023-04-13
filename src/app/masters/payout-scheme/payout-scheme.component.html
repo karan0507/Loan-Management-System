@@ -106,7 +106,7 @@
                                     <span nz-icon nzType="loading" class="loading-icon"></span>
                                     Loading Data...
                                 </nz-option>
-                                <nz-option *ngFor="let item of schemeList" [nzValue]="item?.scheme_type"
+                                <nz-option *ngFor="let item of schemeList" [nzValue]="item?.id"
                                     [nzLabel]="item?.scheme_name">
                                 </nz-option>
                             </nz-select>
@@ -146,7 +146,7 @@
                 </div>
                 <!-- If Flat Interest -->
 
-                <div class="col-md-12 mb-2" *ngIf="_currPayoutData?.scheme_type !== 'Slab Interest' && _currentSchemeId !== 1">
+                <div class="col-md-12 mb-2" *ngIf="_currentSchemeId == 2">
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class="text-left">Jeweler Interest Rate</nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter valuation fees rate!">
@@ -174,7 +174,7 @@
                     </nz-form-item>
                 </div>
                 <!-- If Flat Interest -->
-                <div class="col-md-12 mb-2" *ngIf="_currPayoutData?.scheme_type !== 'Slab Interest' && _currentSchemeId !== 1">
+                <div class="col-md-12 mb-2" *ngIf="_currentSchemeId == 2">
                     <nz-form-item>
                         <nz-form-label [nzSpan]="8" class="text-left">KVIX Payout Interes Rate</nz-form-label>
                         <nz-form-control [nzSpan]="14" nzErrorTip="Please enter valuation fees rate!">
@@ -188,7 +188,7 @@
                     </nz-form-item>
                 </div>
 
-                <div class="row" *ngIf="_currPayoutData?.scheme_type == 'Slab Interest' || _currentSchemeId == 1">
+                <div class="row" *ngIf=" _currentSchemeId == 1">
                     <div formArrayName="day_wise_interest">
                         <div class="row">
                             <nz-table #basicTable [nzData]="getInterestList(payoutForm)"

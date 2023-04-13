@@ -14,8 +14,9 @@
             <button nz-button nzType="primary" (click)="onExportNotifications()">
                 <span nz-icon nzType="upload" nzTheme="outline" class="mr-2" nzSize="large"></span>
                 Export</button>
-            <button nz-button nzType="link" (click)=" _currentFormModal = 'createNotification'; createNewForms();"
-                class="mx-3">
+                <!-- (click)=" _currentFormModal = 'createNotification'; createNewForms();" -->
+            <button nz-button nzType="link" 
+                class="mx-3" [routerLink]="['/notification/list/add-notification']">
                 <span nz-icon nzType="schedule" nzTheme="outline" class="mr-2 border" nzSize="large"></span>
                 Schedule Notification</button>
             <button nz-button nzType="primary" (click)=" _currentFormModal = 'createTemplate'; createNewForms(); ">+ Add
@@ -95,7 +96,7 @@
                     [nzPageSize]="globalPageSize" [nzLoading]="api_call_loader['listLoader']"
                     [nzShowTotal]="botTotalCount"
                     (nzQueryParams)="notificationList[0] ? getIncomingNotificationList($event) : ''"
-                    [nzScroll]="{ x: '1500px', y: '50vh' }">
+                    [nzScroll]="{ x: '1600px', y: '50vh' }">
                     <thead>
                         <tr>
                             <!-- <th nzWidth="3rem"></th> -->
@@ -124,7 +125,7 @@
                             <th nzWidth="10rem">Is Seen</th>
                             <th nzWidth="10rem">Is App Notification</th>
                             <th nzWidth="10rem">Is Emailer</th>
-                            <th>Action</th>
+                            <th nzRight nzWidth="10rem">Action</th>
                             <!-- <th nzWidth="10rem">Is Sms</th> -->
                             <!-- <th nzWidth="10rem">Is Deleted</th> -->
 
@@ -178,7 +179,7 @@
 
                                 <td> <i *ngIf="item?.is_emailer else danger" nz-icon nzType="check-circle"
                                         class="text-success" nzTheme="fill"></i></td>
-                                <td>
+                                <td nzRight>
                                     <button nz-button nzType="primary" nzSize="small" (click)="_currentFormModal = 'createNotification'; getSchedularDetails(item?.id)">Edit</button>
                                 </td>
 
