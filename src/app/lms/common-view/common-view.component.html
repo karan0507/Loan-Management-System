@@ -11,9 +11,9 @@
         </nz-page-header>
         <nz-card class="card-bg-light">
             <div class="row">
-                <div class="col-md-4" *ngFor="let item of transactionDetails">
-                   <div class="row my-3">
-                    <div class="col-md-6">
+                <div class="col-md-4" *ngFor="let item of transactionDetails; let i = index">
+                   <div class="row my-3" >
+                    <div class="col-md-6" >
                         <label class="text-muted">{{item?.title}}</label>
                        </div>
                        <div class="col-md-4">

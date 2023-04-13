@@ -714,8 +714,8 @@ export class HttpService {
     return this.http.post(this.url + 'payout/updated-payout-transaction-status/', formData)
   }
 
-  public getInterestRatesTenorWise() {
-    return this.http.get(this.url + 'loan_scheme/loan_admin-day_wise_interest_list/');
+  public getInterestRatesTenorWise(id) {
+    return this.http.get(this.url + 'loan_scheme/loan_admin-day_wise_interest_list/' + id);
   }
 
   // Dashboard API List

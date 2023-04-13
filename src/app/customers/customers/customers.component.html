@@ -90,7 +90,7 @@
                         </td>
                         <td nzWidth="8rem" class="text-left">{{data?.customer_code}}</td>
                         <td nzWidth="8rem">{{data?.mobile_number}} </td>
-                        <td nzWidth="8rem">{{data?.branch?.branch_name ? data?.branch?.branch_name : '--'}}</td>
+                        <td nzWidth="8rem">{{data?.branch_name ? data?.branch_name : '--'}}</td>
                         <td nzWidth="8rem">
                             <!-- isCountModal = true; _currCountData = data?.loans; title = 'Loans' -->
                             <div [ngClass]="data?.loans?.length > 0 ? 'pointer' : ''"

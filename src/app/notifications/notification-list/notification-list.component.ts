@@ -191,7 +191,7 @@ export class NotificationListComponent implements OnInit {
         formData.append('send_to_ids', JSON.stringify(Array.from(this.scheduleNotificationForm.get('send_to_ids').value)))
         formData.append('is_mail',this.scheduleNotificationForm.get('is_mail').value)
         formData.append('is_notification',this.scheduleNotificationForm.get('is_notification').value)
-        formData.append('schedule_date', moment(this.scheduleNotificationForm.get('schedule_date').value).format("YYYY-MM-DD HH:mm:ss"))
+        formData.append('schedule_date', moment(this.scheduleNotificationForm.get('schedule_date').value).format("YYYY-MM-DD HH:mm:ss"));
         this.http.scheduleNotification(formData).subscribe((res: any) => {
           if (res.success) {
             this.message.success(res.message);
