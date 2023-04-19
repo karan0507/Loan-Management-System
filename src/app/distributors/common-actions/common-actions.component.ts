@@ -77,9 +77,11 @@ export class CommonActionsComponent implements OnInit {
     }
   }
 
-  handleCancel() {
+  handleCancel(type?) {
     this.isModalOpen = false;
-    this.close.emit(false)
+    if(type !== 'noAction'){
+      this.close.emit(false)
+    }
   }
 
   sanatizeUrlToSafe(value) {

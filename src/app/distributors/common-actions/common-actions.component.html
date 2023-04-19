@@ -106,7 +106,7 @@
             }} </label>
     </ng-template>
     <ng-template #footerModal>
-        <button class="mt-md-4" nz-button nzType="link" (click)="handleCancel()">Cancel</button>
+        <button class="mt-md-4" nz-button nzType="link" (click)="handleCancel('noAction')">Cancel</button>
         <button *ngIf="(action == 'upload')" class="mt-md-4" nz-button
             [disabled]="!(_currentFileName && _currentFileName?.status !== 'removed')" (click)="handleSubmit(action)"
             [nzLoading]="btnLoader" nzType="primary">Save</button>
