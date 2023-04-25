@@ -60,14 +60,14 @@
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
-                        <th>Loan Id</th>
+                        <th class="text-left">Loan Id</th>
                         <th nzWidth="10rem" class="text-left">User Details</th>
                         <th nzWidth="10rem" class="text-left">Jeweller Partner</th>
                         <th>Transaction ID</th>
                         <th>Transaction Name</th>
                         <!-- <th>Transaction Status</th> -->
                         <th>Transaction type</th>
-                        <th>Manual Upload</th>
+                        <!-- <th>Manual Upload</th> -->
                         <!-- <th>Details</th> -->
                         <th>Transaction Date</th>
                         <th>Amount Paid</th>
@@ -83,7 +83,7 @@
                         <!-- <td  nzWidth="5rem" >1</td> -->
                         <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                        <td> <a [routerLink]="'view-transaction'" [queryParams]="{id:data.pk}">
+                        <td class="text-left"> <a [routerLink]="'view-transaction'" [queryParams]="{id:data.pk}">
                                 {{data?.loan_detail?.loan_request?.loan_unique_id ?
                                 data?.loan_detail?.loan_request?.loan_unique_id : '-'}}</a>
                         </td>
@@ -99,7 +99,7 @@
                         <td>{{data?.txn_name ? data?.txn_name : '-'}}</td>
                         <!-- <td>{{data.transaction_status}}</td> -->
                         <td>{{data?.txn_type ? data?.txn_type : '-'}}</td>
-                        <td><span nz-icon nzType="close-circle" nzTheme="outline"></span></td>
+                        <!-- <td><span nz-icon nzType="close-circle" nzTheme="outline"></span></td> -->
                         <!-- <td>-</td> -->
                         <td>{{data?.transaction_date ? (data?.transaction_date | date:'medium') : '-'}}</td>
                         <td>₹ {{data?.amount ? data?.amount : '-'}}</td>

@@ -92,12 +92,13 @@
                         <td nzWidth="8rem">{{data?.mobile_number}} </td>
                         <td nzWidth="8rem">{{data?.branch_name ? data?.branch_name : '--'}}</td>
                         <td nzWidth="8rem">
+                            {{data?.no_loans ? (data?.no_loans) : '-' }}
                             <!-- isCountModal = true; _currCountData = data?.loans; title = 'Loans' -->
-                            <div [ngClass]="data?.loans?.length > 0 ? 'pointer' : ''"
+                            <!-- <div [ngClass]="data?.loans?.length > 0 ? 'pointer' : ''"
                                 [style.pointer-events]="data?.loans?.length > 0 ? 'auto' : 'none'"
                                 [routerLink]="['view-customer']" [queryParams]="{id:data.id, tabSection:1}">
                                 {{data?.loans?.length > 0 ? (data?.loans?.length) : '-' }}
-                            </div>
+                            </div> -->
                         </td>
                         <td nzWidth="8rem">
                             <div [ngClass]="data?.distributor_firm_name ? 'pointer' : ''"

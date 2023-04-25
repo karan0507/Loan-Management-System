@@ -18,8 +18,9 @@
         </label>
 
 
-
-        <button class="text-muted" [nzTrigger]="'click'" [nzClickHide]="false" nz-button nz-dropdown
+        
+        <section *ngIf="remittanceData?.stakeholder_status?.name !== 'Approved' && remittanceData?.stakeholder_status?.name !== 'Rejected'">
+            <button class="text-muted" [nzTrigger]="'click'" [nzClickHide]="false" nz-button nz-dropdown
             [nzDropdownMenu]="editMenu">
             Select Actions
             <span nz-icon nzType="down"></span>
@@ -30,8 +31,7 @@
                 <li *ngxPermissionsOnly="'reject_cash_collection'" nz-menu-item (click)="openRejectModal()">Reject</li>
             </ul>
         </nz-dropdown-menu>
-
-
+        </section>
 
     </div>
 

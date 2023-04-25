@@ -75,9 +75,13 @@
         </div>
         <div class="col-md-12 mt-3 d-flex align-items-center">
             <h5 class="mb-0 align-self-center">Reasons:</h5>
-            <ul><li class="d-flex flex-wrap" *ngFor="let item of AdminDetails?.customer_details?.unapproved_reason">
-                <label class="ml-3 text-muted">{{item?.unapproved_reason ? item?.unapproved_reason :'-'}} <span class="ml-2 text-dark font-size-12">({{item?.created_at ? (item?.created_at | date:'medium') : '-'}})</span></label>
-            </li></ul>
+            <ul>
+                <li class="d-flex flex-wrap" *ngFor="let item of AdminDetails?.customer_details?.unapproved_reason">
+                    <label class="ml-3 text-muted">{{item?.unapproved_reason ? item?.unapproved_reason :'-'}} <span
+                            class="ml-2 text-dark font-size-12">({{item?.created_at ? (item?.created_at | date:'medium')
+                            : '-'}})</span></label>
+                </li>
+            </ul>
         </div>
     </div>
     <!-- <div class="row">
@@ -768,12 +772,13 @@
                         <div class="col-md-4" *ngFor="let item of documentData">
                             <div class="d-block mb-5">
                                 <div class="d-flex align-items-center my-auto">
-                                   <div class="d-flex flex-column">
-                                    <h6 class="mb-0">
-                                        {{item?.document_master_name ? item?.document_master_name:'-'}}
-                                        <label class="font-size-12 text-muted text-black">({{item?.document_type ? item?.document_type : '-'}})</label>
-                                    </h6>
-                                   </div>
+                                    <div class="d-flex flex-column">
+                                        <h6 class="mb-0">
+                                            {{item?.document_master_name ? item?.document_master_name:'-'}}
+                                            <label class="font-size-12 text-muted text-black">({{item?.document_type ?
+                                                item?.document_type : '-'}})</label>
+                                        </h6>
+                                    </div>
                                     <span class="font-size-12 mx-3 text-muted">{{item?.document_status ?
                                         item?.document_status:'-'}}</span>
                                     <!-- *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file" -->
@@ -835,11 +840,39 @@
                 </nz-card>
 
 
-                   <!-- AWS Rekognition -->
-                   <nz-page-header class="w-100 header_bg_dark" [nzTitle]="rekognition">
+                <!-- KYC Details -->
+                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="kycDEetails">
+                    <ng-template #kycDEetails>
+                        <div class="d-flex px-3">
+                            <!-- <span class="mr-3 text-white align-self-center"  nz-icon nzType="file-done" nzTheme="outline"></span> -->
+                            <h6 class="mb-0 align-self-center font-weight-semmibold text-white">
+                                KYC Details
+                            </h6>
+                        </div>
+                    </ng-template>
+                </nz-page-header>
+                <nz-card class="card-bg-light">
+
+                    <div class="row">
+                        <div class="col-md-6 d-flex flex-column">
+                            <label class="text-muted">Aadhar No</label>
+                            <h6>{{AdminDetails?.customer_details?.kycdetail?.aadhar_no ?
+                                AdminDetails?.customer_details?.kycdetail?.aadhar_no :'-' }}</h6>
+                        </div>
+                        <div class="col-md-6 d-flex flex-column">
+                            <label class="text-muted">Pan No</label>
+                            <h6>{{AdminDetails?.customer_details?.kycdetail?.pan_no ?
+                                AdminDetails?.customer_details?.kycdetail?.pan_no :'-' }}</h6>
+                        </div>
+                    </div>
+                </nz-card>
+
+                <!-- AWS Rekognition -->
+                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="rekognition">
                     <ng-template #rekognition>
                         <div class="d-flex px-3">
-                            <span class="mr-3 text-white align-self-center"  nz-icon nzType="file-done" nzTheme="outline"></span>
+                            <span class="mr-3 text-white align-self-center" nz-icon nzType="file-done"
+                                nzTheme="outline"></span>
                             <h6 class="mb-0 align-self-center font-weight-semmibold text-white">
                                 Face Rekognition
                             </h6>
@@ -851,10 +884,12 @@
                     <div class="row">
                         <div class="col-md-6 d-flex flex-column">
                             <label class="text-muted">Customer Profile</label>
-                            <h6>{{AdminDetails?.customer_details?.customer_profile_rekognition ? AdminDetails?.customer_details?.customer_profile_rekognition :'-' }}</h6>
+                            <h6>{{AdminDetails?.customer_details?.customer_profile_rekognition ?
+                                AdminDetails?.customer_details?.customer_profile_rekognition :'-' }}</h6>
                         </div>
                     </div>
                 </nz-card>
+
             </section>
 
         </nz-tab>
@@ -980,7 +1015,7 @@
                     <p>{{remarks}}</p>
                 </div>
                 <div *ngIf="kycdocumentsData?.document_master_name == 'Aadhar Card'">
-                    
+
                     <!-- <pre [innerHTML]="kycdocumentsData.api_response | prettyjson"></pre> -->
                     <ngx-json-viewer *ngIf="kycdocumentsData?.document_master_name == 'Aadhar Card'"
                         [json]="jsonData | json" [expanded]="true"></ngx-json-viewer>
