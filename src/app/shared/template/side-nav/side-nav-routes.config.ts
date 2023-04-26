@@ -341,6 +341,15 @@ export const ROUTES: SideNavInterface[] = [
         icon: 'file-text',
         submenu: []
     },
+    {
+        path: 'access-control/app-version',
+        permission: 'view_access_control',
+        title: 'App Version',
+        iconType: 'nzIcon',
+        iconTheme: 'outline',
+        icon: 'appstore',
+        submenu: []
+    },
     // {
     //     path: 'notification/list',
     //     permission: 'view_access_control',
