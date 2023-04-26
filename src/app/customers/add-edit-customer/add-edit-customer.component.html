@@ -30,9 +30,10 @@
                         </nz-form-label>
                         <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your firm name!">
                             <!-- (nzFocus)="" (keyup)="" -->
-                            <nz-select  class="w-100" (nzFocus)="getDistributotrsList()"
+                            <nz-select class="w-100" (nzFocus)="getDistributotrsList()"
                                 (nzOnSearch)="getDistributotrsList($event)" nzPlaceHolder="Select firm name"
-                                (click)="isDirty= true" formControlName="firm_name" nzShowSearch nzAllowClear [nzDisabled]="isEdit ? true : false">
+                                (click)="isDirty= true" formControlName="firm_name" nzShowSearch nzAllowClear
+                                [nzDisabled]="isEdit ? true : false">
                                 <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
                                     <span nz-icon nzType="loading" class="loading-icon"></span>
                                     Loading Data...
@@ -169,10 +170,9 @@
                     <div class="row">
                         <div class="col-md-6">
                             <nz-form-item>
-                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" >Address Line 1
+                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left">Address Line 1
                                 </nz-form-label>
-                                <nz-form-control [nzSm]="16" [nzXs]="24"
-                                    nzErrorTip="Please check your Address Line 1">
+                                <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your Address Line 1">
                                     <nz-input-group>
                                         <input type="text" nz-input formControlName="address_1"
                                             placeholder="Enter Address Line 1" (change)="isDirty= true" />
@@ -182,10 +182,9 @@
                         </div>
                         <div class="col-md-6">
                             <nz-form-item>
-                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" >Address Line 2
+                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left">Address Line 2
                                 </nz-form-label>
-                                <nz-form-control [nzSm]="16" [nzXs]="24"
-                                    nzErrorTip="Please check your  Address Line 2">
+                                <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your  Address Line 2">
                                     <nz-input-group>
                                         <input type="text" nz-input formControlName="address_2"
                                             placeholder="Enter Address Line 2" (change)="isDirty= true" />
@@ -195,10 +194,9 @@
                         </div>
                         <div class="col-md-6">
                             <nz-form-item>
-                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" >House No.
+                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left">House No.
                                 </nz-form-label>
-                                <nz-form-control [nzSm]="16" [nzXs]="24"
-                                    nzErrorTip="Please check your  House No.!">
+                                <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your  House No.!">
                                     <nz-input-group>
                                         <input type="text" nz-input formControlName="house_number"
                                             placeholder="Enter House No." (change)="isDirty= true" />
@@ -210,8 +208,7 @@
                             <nz-form-item>
                                 <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left">Locality
                                 </nz-form-label>
-                                <nz-form-control [nzSm]="16" [nzXs]="24"
-                                    nzErrorTip="Please check your  Locality!">
+                                <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your  Locality!">
                                     <nz-input-group>
                                         <input type="text" nz-input formControlName="locality"
                                             placeholder="Enter Locality" (change)="isDirty= true" />
@@ -222,31 +219,32 @@
 
                         <div class="col-md-6">
                             <nz-form-item>
-                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" >Landmark
+                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left">Landmark
                                 </nz-form-label>
                                 <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your Landmark!">
-                                    <input type="text" nz-input formControlName="landmark" placeholder="Enter Landmark"/>
+                                    <input type="text" nz-input formControlName="landmark"
+                                        placeholder="Enter Landmark" />
                                 </nz-form-control>
                             </nz-form-item>
                         </div>
 
                         <div class="col-md-6">
                             <nz-form-item>
-                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" >Street
+                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left">Street
                                 </nz-form-label>
                                 <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your Street!">
-                                    <input type="text" nz-input formControlName="street" placeholder="Enter Street"/>
+                                    <input type="text" nz-input formControlName="street" placeholder="Enter Street" />
                                 </nz-form-control>
                             </nz-form-item>
                         </div>
 
                         <div class="col-md-6">
                             <nz-form-item>
-                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left" >Sub District
+                                <nz-form-label [nzSm]="8" [nzXs]="24" class="text-left">Sub District
                                 </nz-form-label>
                                 <nz-form-control [nzSm]="16" [nzXs]="24" nzErrorTip="Please check your Sub District!">
-                                    <input type="text" nz-input formControlName="sub_district" placeholder="Enter Sub District"
-                                        noSpecialCharacter avoidNumbers />
+                                    <input type="text" nz-input formControlName="sub_district"
+                                        placeholder="Enter Sub District" noSpecialCharacter avoidNumbers />
                                 </nz-form-control>
                             </nz-form-item>
                         </div>
@@ -286,7 +284,7 @@
                                 </nz-form-control>
                             </nz-form-item>
                         </div>
-                        
+
                         <div class="col-md-6">
                             <nz-form-item>
                                 <nz-form-label [nzSm]="8" [nzXs]="24" class=" text-left" nzRequired>State
@@ -318,7 +316,7 @@
                                 </nz-form-control>
                             </nz-form-item>
                         </div>
-                       
+
                     </div>
                 </div>
             </div>
@@ -431,7 +429,7 @@
                                 <nz-input-group>
                                     <!-- [attr.disabled]="customerForm.get('isAadhar').value == 'false' ? true : false" -->
                                     <input type="text" max="10" min="10" nz-input formControlName="pan_no"
-                                        placeholder="Enter PAN no"/>
+                                        placeholder="Enter PAN no" />
                                 </nz-input-group>
                             </nz-form-control>
                         </nz-form-item>
@@ -445,14 +443,21 @@
                 <section *ngIf="finalDocMaster ; else noDocumentMasterAvailable">
                     <div class="row mb-3">
                         <div *ngFor="let item of finalDocMaster" class="col-md-4 mb-5">
-                            <div class="d-flex justify-space-around align-items-center">
-                                <label class="font-weight-semibold  mr-5">{{item?.document_master_name ?
-                                    item?.document_master_name + ' :' : 'Document Name' + ' :'}} <span
-                                        class="text-muted font-size-12 font-weight-normal">({{item?.document_status
-                                        ? item?.document_status :
-                                        'Status'}})</span></label>
+                            <div class="d-flex justify-space-around">
+                                <div class="d-flex flex-column mr-3">
+                                    <label class="font-weight-semibold  mr-2">{{item?.document_master_name ?
+                                        item?.document_master_name : 'Document Name'}}
+                                        <span class="text-muted font-size-12 font-weight-normal">({{item?.document_status
+                                            ? item?.document_status :
+                                            'Status'}})</span>
+                                      </label>
+                                      <label class="text-muted font-size-12 font-weight-normal mr-3">{{item?.document_type
+                                        ? item?.document_type :
+                                        'Status'}}</label>
+                                </div>
+                              
 
-                                <div class="d-flex align-items-center mr-3">
+                                <div class="d-flex mr-3">
                                     <a class="text-primary mr-3" nz-tooltip nzTooltipTitle="View Document"
                                         *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file"
                                         (click)="_currDocumentData = item; isModalVisible = true; modalAction = 'view';">

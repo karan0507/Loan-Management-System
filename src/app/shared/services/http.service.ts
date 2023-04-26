@@ -770,6 +770,7 @@ export class HttpService {
   public getEditSchedularDe(formData): Observable<any> {
     return this.http.post(this.url + 'internal-admin/add_edit_notification_template/', formData)
   }
+
   public scheduleNotification(formData): Observable<any> {
     return this.http.post(this.url + 'internal-admin/admin_send_email_notification/', formData)
   }
@@ -792,6 +793,15 @@ export class HttpService {
     return this.http.get(this.url + 'cms_content/get-feedback/' + id);
   }
 
+  public getAppVersionListl(data) {
+    return this.http.get(this.url + 'platform_central/get-app_version_list',{params : data});
+  }
+  
+  public addewAppVersion(formData): Observable<any> {
+    return this.http.post(this.url + 'platform_central/post-app_version_list', formData)
+  }
+
+  
 }
 
 

@@ -7,9 +7,10 @@ import { DemoNgZorroAntdModule } from '../ng-zorro-antd.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RoleManagementComponent } from './role-management/role-management.component';
 import { NgxPermissionsModule } from 'ngx-permissions';
+import { AppVersionComponent } from './app-version/app-version.component';
 
 @NgModule({
-  declarations: [PermissionComponent, RoleManagementComponent],
+  declarations: [PermissionComponent, RoleManagementComponent, AppVersionComponent],
   imports: [
     CommonModule,
     AccessControlRoutingModule,

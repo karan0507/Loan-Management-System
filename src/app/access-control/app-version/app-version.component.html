@@ -1,0 +1,56 @@
+<section>
+    <div class="d-flex justify-content-end mb-2">
+        <button nz-button nzType="primary" (click)="createNewVersion()">+ New Version</button>
+    </div>
+    <nz-card>
+        <div class="totalCount">
+            <nz-table #basicTable [nzData]="appVersionList" [nzFrontPagination]="false" [nzShowSizeChanger]="false"
+                [nzScroll]="{ x: '1500px', y: '50vh' }" [nzLoading]="isLoader['list']"
+                (nzQueryParams)="appVersionList[0] ? getAppVersionListl($event) : ''">
+                <thead>
+                    <tr>
+                        <th>Sr. No</th>
+                        <th>App Version</th>
+                        <th>Created At</th>
+                        <th>Latest Release</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of appVersionList; let i = index">
+                        <td>{{i+1}}</td>
+                        <td>{{item?.latest_app_version}}</td>
+                        <td>{{item?.created_at ? (item?.created_at | date:'medium') : '-'}}</td>
+                         <td>
+                            <span nz-icon *ngIf="item?.is_latest_app_version" nzType="check-circle"
+                            class="align-self-center text-success" nzTheme="outline"></span></td>
+                        
+                    </tr>
+                </tbody>
+            </nz-table>
+            
+        </div>
+    </nz-card>
+</section>
+
+<section *ngIf="isModalOpen">
+    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="'Add New Version'" 
+    [nzClosable]="true " (nzOnCancel)="handleCancel()"
+        [nzFooter]="footer">
+        <form nz-form [formGroup]="appForm" class="row">
+            <div class="col-md-12">
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="9" class=" text-left">Version Number</nz-form-label>
+                    <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please enter version number'">
+                        <input type="text" nz-input formControlName="version_number" placeholder="Enter version number" />
+                    </nz-form-control>
+                </nz-form-item>
+            </div>
+
+        </form>
+    </nz-modal>
+    <ng-template #footer>
+        <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
+        <button nz-button nzType="primary" class=" text-white border-0" [nzLoading]="isLoader['btn']"
+           [disabled]="appForm.invalid" (click)="addNewVersion()">Save</button>
+    </ng-template>
+</section>

@@ -71,7 +71,7 @@
                         <!-- | date: "mediumDate" -->
                         <td>{{ data?.loan_detail?.due_date ? (data?.loan_detail?.due_date | date:'medium') : '-' }}</td>
                         <td>₹ {{data.amount ? data.amount : '0'}}</td>
-                        <td>{{data?.branch_name ? data?.branch_name : 'Pune'}}</td>
+                        <td>{{data?.loan_detail?.loan_request?.distributor_firm?.branch?.branch_name ? data?.loan_detail?.loan_request?.distributor_firm?.branch?.branch_name : 'Pune'}}</td>
                         <td>{{data?.mode_of_payment ? data?.mode_of_payment : '-'}}</td>
                         <td>{{ data.txn_status ? data?.txn_status : '-'}}</td>
                         <td nzRight>

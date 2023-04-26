@@ -78,7 +78,7 @@ export class CommonViewComponent implements OnInit {
         this.transactionDetails[16].value = res?.data?.remarks? res?.data?.remarks : '-';
         this.transactionDetails[17].value = res?.data?.utr_number? res?.data?.utr_number : '-';
         this.transactionDetails[18].value = res?.data?.primary_upi? res?.data?.primary_upi : '-';
-        this.transactionDetails[19].value = res?.data?.status? res?.data?.status : '-';
+        // this.transactionDetails[19].value = res?.data?.status? res?.data?.status : '-';
         this.transactionDetails[20].value = res?.data?.approved_by_name? res?.data?.approved_by_name : '-';
         this.transactionDetails[20].value = res?.data?.created_at? moment(res?.data?.created_at).format("YYYY-MM-DD") : '-';
         // this.transactionDetails[13].value = (moment()res?.data?.created_at | date:'medium')
