@@ -59,6 +59,7 @@ export class AppVersionComponent implements OnInit {
     this.appForm = this.fb.group({
       version_number: ['', [Validators.required]]
     })
+    
     this.appForm.reset()
   }
 
