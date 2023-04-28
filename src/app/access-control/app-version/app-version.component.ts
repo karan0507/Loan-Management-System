@@ -44,6 +44,7 @@ export class AppVersionComponent implements OnInit {
         this.message.success(res.message)
         this.isModalOpen = false;
         this.isLoader['btn'] = false
+        this.getAppVersionListl()
       } else {
         this.message.error(res.message);
         this.isLoader['btn'] = false

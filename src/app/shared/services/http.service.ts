@@ -798,7 +798,7 @@ export class HttpService {
   }
   
   public addewAppVersion(formData): Observable<any> {
-    return this.http.post(this.url + 'platform_central/post-app_version_list', formData)
+    return this.http.post(this.url + 'platform_central/post-app_version/', formData)
   }
 
   
