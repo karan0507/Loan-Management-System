@@ -553,6 +553,7 @@ export class HttpService {
   public getCollateralCheckinList(id) {
     return this.http.get(this.url + `delivery/get-delivery-collateral-list/${id}/`)
   }
+  
   public addCollatralCheckIn(formData?) {
     return this.http.post(this.url + 'collateral/admin-add-collateral-check-in/', formData);
   }
