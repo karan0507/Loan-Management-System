@@ -39,7 +39,7 @@
             </nz-select>
         </div>
     </div>
-    
+
     <div class="totalCount">
         <nz-table #basicTable [nzData]="collatralsList" [nzTotal]="total_count" [nzFrontPagination]="false"
             [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzPageSize]="globalPageSize"
@@ -62,6 +62,7 @@
                     <th nzWidth="10rem">Vault</th>
                     <th nzWidth="10rem">Collaterals</th>
                     <th nzWidth="10rem" nzRight>Invoices</th>
+                    <th nzWidth="10rem" nzRight>Packages</th>
                 </tr>
             </thead>
             <tbody>
@@ -80,15 +81,24 @@
 
                     <td nzWidth="7rem">{{item?.gold_purity_percentage? item?.gold_purity_percentage : '-'}}</td>
 
-                    <td nzWidth="7rem">{{item?.estimated_fine_gold_in_grams? item?.estimated_fine_gold_in_grams : '-'}}</td>
+                    <td nzWidth="7rem">{{item?.estimated_fine_gold_in_grams? item?.estimated_fine_gold_in_grams : '-'}}
+                    </td>
                     <!-- <td nzWidth="7rem">₹{{item?.loan_gold_rate?item?.loan_gold_rate:'0'}}</td> -->
                     <td nzWidth="10rem">{{item?.serial_number ? item?.serial_number : '-'}}</td>
                     <td nzWidth="10rem">{{item?.loan_collateral_status ? item?.loan_collateral_status : '-'}}</td>
                     <td nzWidth="10rem">{{item?.vault ? item?.vault : '-'}}</td>
-                    <td nzWidth="10rem"><a (click)="openImageModal(false, item?.loan_collateral_photo)"
-                            class=" text-decoration-underline text-dark">View</a></td>
-                    <td nzRight nzWidth="10rem"><a (click)="openImageModal(true, item?.loan_collateral_invoice)"
-                            class=" text-decoration-underline text-dark">View</a></td>
+                    <td nzWidth="10rem">
+                        <a (click)="openImageModal(false, item?.loan_collateral_photo)"
+                            class=" text-decoration-underline text-dark">View</a>
+                    </td>
+                    <td nzRight nzWidth="10rem">
+                        <a (click)="openImageModal(true, item?.loan_collateral_invoice)"
+                            class=" text-decoration-underline text-dark">View</a>
+                    </td>
+                    <td nzRight nzWidth="10rem">
+                        <a (click)="openImageModal(true, item?.package_photo, 'package')"
+                            class=" text-decoration-underline text-dark">View</a>
+                    </td>
                 </tr>
             </tbody>
         </nz-table>
@@ -101,8 +111,9 @@
 </nz-card>
 
 
-<nz-modal [(nzVisible)]="!insideModal && isVisibleImages" [nzTitle]="isInvoiceModal? 'Invoice': 'Images'" [nzBodyStyle]="{height:'70vh', top: '10px'}"
-    [nzWidth]="insideModal ? 1200 : 600" [nzFooter]="modalFooter" (nzOnCancel)="closeModal()">
+<nz-modal [(nzVisible)]="!insideModal && isVisibleImages" [nzTitle]="isInvoiceModal? 'Invoice': 'Images'"
+    [nzBodyStyle]="{height:'70vh', top: '10px'}" [nzWidth]="insideModal ? 1200 : 600" [nzFooter]="modalFooter"
+    (nzOnCancel)="closeModal()">
     <ng-container *nzModalContent>
 
         <div *ngIf="!isInvoiceModal && insideModal==true" class="h-100">
@@ -115,10 +126,13 @@
             </div>
 
         </div>
-        <div *ngIf="imageArray.length==0"><h2 class="text-center text-muted">No data found</h2></div>
+        <div *ngIf="imageArray.length==0">
+            <h2 class="text-center text-muted">No data found</h2>
+        </div>
         <div class="wrapper" *ngIf="isInvoiceModal && insideModal==false">
             <div class="img-area">
-                <div class="single-img" *ngFor="let item of imageArray"><img (click)="openWindow(item)" [src]="item?.collateral_invoice_image"></div>
+                <div class="single-img" *ngFor="let item of imageArray"><img (click)="openWindow(item)"
+                        [src]="item?.collateral_invoice_image ? item?.collateral_invoice_image : item?.package_picture_image"></div>
             </div>
         </div>
 
@@ -131,5 +145,7 @@
 
 
 <section *ngIf="insideModal && isVisibleImages">
-    <app-collatrals-images-invoice (closeModal)="closeModal($event)" [isVisibleImages]="isVisibleImages" [insideModal]="insideModal" [title]="title" [imageArray]="imageArray" [blockImage]="blockImage"></app-collatrals-images-invoice>
+    <app-collatrals-images-invoice (closeModal)="closeModal($event)" [isVisibleImages]="isVisibleImages"
+        [insideModal]="insideModal" [title]="title" [imageArray]="imageArray"
+        [blockImage]="blockImage"></app-collatrals-images-invoice>
 </section>

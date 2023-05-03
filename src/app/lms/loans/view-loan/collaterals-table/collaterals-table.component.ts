@@ -135,7 +135,13 @@ export class CollateralsTableComponent implements OnInit {
   insideModal: boolean = false;
   isInvoiceModal:boolean;
   title : any;
-  openImageModal(isInvoice,collateralImages): void {
+  isPackageImages : boolean = false;
+  openImageModal(isInvoice,collateralImages, type?): void {
+    if(type){
+      this.isPackageImages = true
+    }else{
+      this.isPackageImages = false;
+    }
     this.imageArray = []
     if(isInvoice){
       if(collateralImages?.length > 0){this.imageArray= collateralImages;}else{
@@ -164,6 +170,11 @@ export class CollateralsTableComponent implements OnInit {
     this.expandedImage = null;
   }
   openWindow(item){
-    window.open(item?.collateral_invoice_image)
+    if(item?.collateral_invoice_image){
+      window.open(item?.collateral_invoice_image)
+    }else{
+      window.open(item?.package_picture_image)
+    }
+    
   }
 }
