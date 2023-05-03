@@ -31,6 +31,7 @@ export class SchemeListComponent implements OnInit {
   constructor(private http: HttpService, private message: NzMessageService, public global: GlobalServicesService,) { }
   //modal
   isModalOpen: boolean = false;
+  schemeLogs : any = []
   isCountModalOpen: boolean = false;
 
   // loader
@@ -47,6 +48,7 @@ export class SchemeListComponent implements OnInit {
   schemeList: any = [];
   globalBranchData: any;
   //search
+  searchText : any;
   ngOnInit(): void {
     this.page = 1;
     this.globalPageSize = '30';
@@ -143,6 +145,11 @@ export class SchemeListComponent implements OnInit {
     this.isCountModalOpen = true;
     this.countDataList = this.schemeList[index].lenders_assigned;
   }
-
-  searchText
+  
+  openRemarks(data){
+    if(data?.length > 0){
+      this.isModalOpen = true
+    }else{return}
+    this.schemeLogs = data
+  }
 }

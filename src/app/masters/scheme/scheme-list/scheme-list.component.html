@@ -1,6 +1,7 @@
 <section>
     <div class="d-flex justify-content-end mb-3">
-        <button  nz-button nzType="primary" (click)="getSchemeList(null,'exportScheme')" [nzLoading]="isExportLoading">Export</button>
+        <button nz-button nzType="primary" (click)="getSchemeList(null,'exportScheme')"
+            [nzLoading]="isExportLoading">Export</button>
     </div>
     <nz-card>
         <div class="row mb-3">
@@ -50,10 +51,10 @@
                         <th>#Lenders</th>
                         <th>Created On</th>
                         <th>Created By</th>
-                        <th >Status</th>
+                        <th>Status</th>
                         <th nzRight>Action</th>
                     </tr>
-                </thead> 
+                </thead>
                 <tbody>
                     <tr *ngFor="let data of schemeList; index as i">
                         <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
@@ -94,10 +95,10 @@
                                             [queryParams]="{id:data.id}" *ngxPermissionsOnly="'view_scheme_dashboard'">
                                             <span class="m-l-5">View</span>
                                         </li>
-                                        <!-- <li nz-menu-item [routerLink]="['/masters/scheme/add-scheme']"
-                                            [queryParams]="{id:data.id}" *ngxPermissionsOnly="'edit_scheme'">
-                                            <span class="m-l-5">Edit</span>
-                                        </li> -->
+                                        <li nz-menu-item *ngIf="data?.schem_log.length > 0"
+                                            (click)="openRemarks(data?.schem_log)">
+                                            <span class="m-l-5">View Remarks</span>
+                                        </li>
                                         <li nz-menu-item (click)="openAcDcModal(data.id)" *ngIf="false">
                                             <span class="font-size-12 mr-2">Inactive</span>
                                             <nz-switch [(ngModel)]="switchValue"></nz-switch>
@@ -144,5 +145,36 @@
             <button nz-button nzType="secondary" nzSearch><i nz-icon nzType="search"></i></button>
         </ng-template>
 
+    </nz-modal>
+</section>
+
+<section>
+    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="'Remarks'" [nzClosable]="true "
+        (nzOnCancel)="this.isModalOpen=false" [nzFooter]="null"  [nzWidth]="800">
+
+
+
+        <nz-table #basicTable [nzData]="schemeLogs" [nzFrontPagination]="false" [nzShowSizeChanger]="false">
+            <thead>
+                <tr>
+                    <th>Remark</th>
+                    <th>Created At</th>
+                    <th>Is Deleted</th>
+                    <th>Stakeholder Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let data of schemeLogs; index as i">
+                    <td>{{data?.remark ? data?.remark : '-'}}</td>
+                    <td>{{data?.created_at ? (data?.created_at | date:'medium') : '-'}}</td>
+                    <td>
+                        <i nz-icon *ngIf="data?.is_deleted" nzType="check-circle" class="text-success" nzTheme="fill"></i>
+                        <i nz-icon *ngIf="!data?.is_deleted" nzType="close-circle" class="text-danger" nzTheme="fill"></i>
+                    </td>
+                    <td>{{data?.stakeholder_status ? data?.stakeholder_status : '-'}}</td>
+
+                </tr>
+            </tbody>
+        </nz-table>
     </nz-modal>
 </section>

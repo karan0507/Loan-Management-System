@@ -187,13 +187,15 @@
 
                                 <td nzWidth="10rem">{{data?.payout_statis ? data?.payout_statis : '-'}}</td>
                                 <td nzWidth="10rem">{{data?.paid_at ? (data?.paid_at | date:'medium') : '-'}}</td>
-                                <td nzWidth="10rem"><span nz-icon nzType="file-pdf"
+                                <td nzWidth="10rem">
+                                    <span nz-icon nzType="file-pdf" *ngIf="data?.jeweller_to_meta_invoice; else noFile"
                                         (click)="saveInvoice(data?.jeweller_to_meta_invoice)" class="text-danger"
-                                        nzTheme="outline"></span></td>
-                                <td nzWidth="10rem"><span nz-icon nzType="file-pdf"
+                                        nzTheme="outline"></span>
+                                    </td>
+                                <td nzWidth="10rem"><span nz-icon nzType="file-pdf" *ngIf="data?.meta_to_vicky_invoice; else noFile"
                                         (click)="saveInvoice(data?.meta_to_vicky_invoice)" class="text-danger"
                                         nzTheme="outline"></span></td>
-
+                                    <ng-template #noFile>-</ng-template>
                                 <td nzWidth="5rem" nzRight>
                                     <ng-template #alreadyPaid>
                                         <span nz-icon nzType="check-circle" class="text-success"
