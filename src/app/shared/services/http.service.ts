@@ -574,6 +574,7 @@ export class HttpService {
     return this.http.get(this.url + `collateral/collateral_admin-list_export/`, { params: data })
   }
 
+  
   // public getRepaymentsList(data){
   //   return this.http.get(this.url+'repayments/list',data)
   // }
