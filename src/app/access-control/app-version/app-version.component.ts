@@ -38,6 +38,7 @@ export class AppVersionComponent implements OnInit {
     this.isLoader['btn'] = true
     let form = new FormData();
     form.append('version_number', this.appForm.get('version_number').value)
+    form.append('is_update_compulsory', this.appForm.get('is_update_compulsory').value)
     this.http.addewAppVersion(form).subscribe((res: any) => {
       if (res.success) {
 
@@ -58,7 +59,8 @@ export class AppVersionComponent implements OnInit {
   createNewVersion() {
     this.isModalOpen = true;
     this.appForm = this.fb.group({
-      version_number: ['', [Validators.required]]
+      version_number: ['', [Validators.required]],
+      is_update_compulsory : ['',[]]
     })
     
     this.appForm.reset()

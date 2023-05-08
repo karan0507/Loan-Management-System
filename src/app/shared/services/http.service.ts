@@ -796,7 +796,7 @@ export class HttpService {
   }
 
   public getAppVersionListl(data) {
-    return this.http.get(this.url + 'platform_central/get-app_version_list',{params : data});
+    return this.http.get(this.url + 'platform_central/get-app_version_list/',{params : data});
   }
   
   public addewAppVersion(formData): Observable<any> {
