@@ -9,10 +9,14 @@
                 (nzQueryParams)="appVersionList[0] ? getAppVersionListl($event) : ''">
                 <thead>
                     <tr>
-                        <th>Sr. No</th>
-                        <th>App Version</th>
-                        <th>Created At</th>
-                        <th>Latest Release</th>
+                        <th rowSpan="2">Sr. No</th>
+                        <th rowSpan="2">App Version</th>
+                        <th rowSpan="2">Created At</th>
+                        <th colspan="2">App Details</th>
+                    </tr>
+                    <tr>
+                        <th>Latest Version</th>
+                        <th>Is Compulsory</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -20,10 +24,18 @@
                         <td>{{i+1}}</td>
                         <td>{{item?.latest_app_version}}</td>
                         <td>{{item?.created_at ? (item?.created_at | date:'medium') : '-'}}</td>
-                         <td>
-                            <span nz-icon *ngIf="item?.is_latest_app_version" nzType="check-circle"
-                            class="align-self-center text-success" nzTheme="outline"></span></td>
-                        
+                        <td>
+                            <span nz-icon *ngIf="item?.is_latest_app_version; else noImp" nzType="check-circle"
+                            class="align-self-center text-success" nzTheme="outline"></span>
+                        </td>
+                        <td>
+                            <span nz-icon *ngIf="item?.is_update_compulsory; else noImp" nzType="check-circle"
+                            class="align-self-center text-success" nzTheme="outline"></span>
+                        </td>
+                        <ng-template #noImp>
+                            <span nz-icon nzType="close-circle" class="align-self-center text-danger" nzTheme="outline"></span>
+
+                        </ng-template>
                     </tr>
                 </tbody>
             </nz-table>
@@ -45,6 +57,15 @@
                     </nz-form-control>
                 </nz-form-item>
             </div>
+            <div class="col-md-12">
+                <nz-form-item>
+                    <nz-form-label [nzSpan]="9" class=" text-left">Is Compulsory</nz-form-label>
+                    <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please ch'">
+                        <label nz-checkbox class="px-3 text-capitalize" formControlName="is_update_compulsory"></label>
+                    </nz-form-control>
+                </nz-form-item>
+            </div>
+            
 
         </form>
     </nz-modal>
