@@ -70,8 +70,7 @@ export class LoansComponent implements OnInit {
     this.http.getStatusForActions(data).subscribe((res: any) => {
       this.tabSets[0] = {id:0,name:'All'}
       this.tabSets[1] = {id:0.1,name:'Active'}
-      this.tabSets = res?.data.filter(item => item.name !== "Disbursed");
-      console.log(res?.data, this.tabSets);
+      this.tabSets = res?.data.filter(item => item.name !== "Disbursed")
       // res.data.unshift("role");
       res?.data.forEach(element => {
         if(element.name == "Disbursed"){
@@ -102,8 +101,7 @@ export class LoansComponent implements OnInit {
     }
     
     if (this.selectedIndex > 0) {
-      this.page = 1
-      console.log([this.selectedIndex], 'Curr Ind');
+      this.page = 1;
       if(this.selectedIndex == 25){
         data['status_id'] = JSON.stringify([25,34,6])
       }else if(this.selectedIndex == 0.1){
@@ -179,6 +177,18 @@ export class LoansComponent implements OnInit {
     if (this.searchValue) {
       params['keyword'] = this.searchValue
     }
+
+    if (this.selectedIndex > 0) {
+      if(this.selectedIndex == 25){
+        params['status_id'] = JSON.stringify([25,34,6])
+      }else if(this.selectedIndex == 0.1){
+        params['status_id'] = JSON.stringify([25,34])
+      }else{
+        params['status_id'] = JSON.stringify([this.selectedIndex])
+      }
+    }
+      
+
     if (this.dateFilterValues?.length > 0) {
       params['start_date'] = moment(this.dateFilterValues[0]).format("YYYY-MM-DD")
       params['end_date'] = moment(this.dateFilterValues[1]).format("YYYY-MM-DD")

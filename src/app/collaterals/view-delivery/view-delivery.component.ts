@@ -25,7 +25,7 @@ export class ViewDeliveryComponent implements OnInit {
 
   ]
 
-  trakingList : any = [{trackingDetails:[], coordinate_details:[]}]
+  trakingList: any = [{ trackingDetails: [], coordinate_details: [] }]
   total_count: any = 1
   globalPageSize: any = '30'
   page: any = 1;
@@ -57,10 +57,10 @@ export class ViewDeliveryComponent implements OnInit {
 
   currDeliveryId: any;
   currDeliveryData: any;
-  statusList : any = [];
-  currStatus : any
-  constructor(private http: HttpService, private message: NzMessageService, private acroute: ActivatedRoute, public global:GlobalServicesService,
-    private mapsAPILoader: MapsAPILoader,private ngZone: NgZone) { }
+  statusList: any = [];
+  currStatus: any
+  constructor(private http: HttpService, private message: NzMessageService, private acroute: ActivatedRoute, public global: GlobalServicesService,
+    private mapsAPILoader: MapsAPILoader, private ngZone: NgZone) { }
 
   ngOnInit(): void {
     this.acroute.queryParams.subscribe((params: any) => {
@@ -95,9 +95,9 @@ export class ViewDeliveryComponent implements OnInit {
 
   }
 
-  getTrackingDetails(){
-    this.http.getDeliveryTrackingDetails(this.currDeliveryId).subscribe((res:any)=>{
-      if(res?.success){
+  getTrackingDetails() {
+    this.http.getDeliveryTrackingDetails(this.currDeliveryId).subscribe((res: any) => {
+      if (res?.success) {
         this.trakingList[0]['trackingDetails'] = res?.tracking_data
         this.trakingList[0]['coordinate_details'] = res?.coordenate_data
         console.log(this.trakingList);
@@ -106,7 +106,7 @@ export class ViewDeliveryComponent implements OnInit {
 
   }
 
- 
+
   private setCurrentLocation() {
     if ('geolocation' in navigator) {
       navigator.geolocation.getCurrentPosition((position) => {
@@ -178,24 +178,24 @@ export class ViewDeliveryComponent implements OnInit {
     this.indeterminate = listOfEnabledData.some(({ id }) => this.setOfCheckedId.has(id)) && !this.checked;
   }
 
-  getStatusList(){
+  getStatusList() {
     let data = { status: 'for_delivery' }
-    this.http.getStatusForActions(data).subscribe((res:any)=>{
+    this.http.getStatusForActions(data).subscribe((res: any) => {
       this.statusList = res?.data;
     })
   }
-  
-  updateStatusDelivery(){
-    if(!this.currStatus){
-      return 
+
+  updateStatusDelivery() {
+    if (!this.currStatus) {
+      return
     }
     let params = new FormData();
     params.append('stakeholder_status', this.currStatus)
-    this.http.updateDeliveryStatus( this.currDeliveryId,params).subscribe((res:any)=>{
-      if(res?.success){
+    this.http.updateDeliveryStatus(this.currDeliveryId, params).subscribe((res: any) => {
+      if (res?.success) {
         this.message.success(res?.message);
         this.getDeliveryDetails()
-      }else{
+      } else {
         this.message.error(res?.message)
       }
     })
@@ -219,22 +219,18 @@ export class ViewDeliveryComponent implements OnInit {
     });
   }
 
+  imageArray: any = [];
+  title: any
+  insideModal: any
+  isVisibleImages: any
+  showModalInvoice(data): void {
+    if (data?.length > 0) {
+      data.forEach(element => {
+        this.imageArray.push({ collateral_images: element, collateral_rekognition: [] })
+      });
+      this.title = "Package Images";
+      this.insideModal = true;
+      this.isVisibleImages = true;
+    }
+  }
 }
-
-
-
-
-
-
-
-
-
-// let temp = res?.data[i_mian]['dataset'][j_main]
-//                 temp['icon'] = {
-//                   url: '../../../assets/images/heatMap.svg',
-//                   scaledSize: {
-//                     width: res?.data[i_mian]['dataset'][j_main]?.our_performance,
-//                     height: res?.data[i_mian]['dataset'][j_main]?.our_performance
-//                   }
-//                 }
-//                 this.heatMapsDataSet[0].data.push(temp)
