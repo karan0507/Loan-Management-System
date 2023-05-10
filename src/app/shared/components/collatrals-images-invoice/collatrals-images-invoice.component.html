@@ -2,17 +2,17 @@
     [nzFooter]="insideModal ? null : modalFooter" (nzOnCancel)="handleCancel()">
     <ng-container *nzModalContent>
 
-        <div *ngIf="imageArray.length>0 && insideModal==true" class="h-100">
+        <div *ngIf="imageArray?.length> 0 && insideModal==true" class="h-100">
             <section class="d-flex justify-content-center carousel carouselActions">
                 <nz-carousel #carousel class="h-100" (nzAfterChange)="carouselChange($event)">
                     <div nz-carousel-content *ngFor="let img of imageArray" style="height: 100%;">
                         <div class="row h-90">
                             <div class="h-100 w-100"
-                                [ngClass]="img.collateral_rekognition.length > 0  ? 'col-md-6' : 'col-md-12'">
+                                [ngClass]="img.collateral_rekognition?.length > 0  ? 'col-md-6' : 'col-md-12'">
                                 <img [src]="img.collateral_images ? img?.collateral_images : (img?.collateral_photo_image ? img?.collateral_photo_image : '')"
                                     alt="" class="mx-auto px-5 h-100 mw-100">
                             </div>
-                            <div class="col-md-6" *ngIf="img.collateral_rekognition.length > 0">
+                            <div class="col-md-6" *ngIf="img.collateral_rekognition?.length > 0">
                                 <div class="row">
                                     <ng-container *ngFor="let item of img.collateral_rekognition; let i = index">
                                         <div class="col-md-6" [ngClass]="i%2 == 0 ? 'mb-3' : ''">
@@ -32,7 +32,7 @@
             </section>
 
         </div>
-        <div class="container h-100" *ngIf="imageArray.length>0 && insideModal==false">
+        <div class="container h-100" *ngIf="imageArray?.length>0 && insideModal==false">
             <div class="row gx-5 h-100">
                 <div class="col-md-6 col-sm-6" *ngFor="let item of imageArray">
                     <div class="h-100" (click)="openFile(item)">
