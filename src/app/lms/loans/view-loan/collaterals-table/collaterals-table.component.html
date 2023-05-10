@@ -126,7 +126,7 @@
             </div>
 
         </div>
-        <div *ngIf="imageArray.length==0">
+        <div *ngIf="imageArray?.length==0">
             <h2 class="text-center text-muted">No data found</h2>
         </div>
         <div class="wrapper" *ngIf="isInvoiceModal && insideModal==false">
