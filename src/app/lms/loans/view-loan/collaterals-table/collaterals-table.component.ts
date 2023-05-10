@@ -128,7 +128,7 @@ export class CollateralsTableComponent implements OnInit {
     })
   }
 
-  //modal
+  //modal for Images
   isVisibleImages = false;
   imageArray = [];
   expandedImage: string;
