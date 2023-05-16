@@ -11,6 +11,7 @@ import { th } from 'date-fns/locale';
 import * as moment from 'moment';
 import { differenceInCalendarDays } from 'date-fns';
 import * as FileSaver from 'file-saver';
+import { NzModalService } from 'ng-zorro-antd/modal';
 
 @Component({
     selector: 'app-view-distributor',
@@ -254,8 +255,8 @@ export class ViewDistributorComponent implements OnInit {
     };
 
     constructor(private colorConfig: ThemeConstantService, public http: HttpService, private ac_route: ActivatedRoute,
-        private sanitize: DomSanitizer, public global: GlobalServicesService, private router: Router, public message: NzMessageService,
-        private fb: FormBuilder) { }
+        private sanitize: DomSanitizer, public global: GlobalServicesService, private router: Router,
+        public message: NzMessageService, private fb: FormBuilder, private modal:NzModalService) { }
 
     ngOnInit(): void {
         this.ac_route.queryParams.subscribe((params: any) => {
@@ -1002,6 +1003,31 @@ export class ViewDistributorComponent implements OnInit {
             transaction_id: [null, [Validators.required]],
             paid_at: [null, [Validators.required]],
         })
+    }
+
+    isPennyHit: boolean = false;
+    hitPennyDrop(id){
+        this.isPennyHit = true
+        let data = {'penny_drop_for':'distributor', 'bank_detail_id':id}
+        this.http.hitPennyDropTesting(data).subscribe((res:any)=>{
+            if(res.success){
+                this.message.success(res.message);
+                this.getDistributorDashboardDetails();
+                this.isPennyHit = false;
+                }else{
+                    this.isPennyHit = false;
+                    this.showLogoutModalConfirm(res.message)
+            }
+        })
+    }
+
+    showLogoutModalConfirm(data): void {
+        this.modal.error({
+            nzTitle: 'Error',  /*+ this.party_name + '?'*/
+            nzContent: data,
+            nzFooter:null,
+            nzCentered : true
+        });
     }
 
 }

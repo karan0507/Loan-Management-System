@@ -350,22 +350,22 @@ export const ROUTES: SideNavInterface[] = [
         icon: 'appstore',
         submenu: []
     },
-    // {
-    //     path: 'notification/list',
-    //     permission: 'view_access_control',
-    //     title: 'Notifications',
-    //     iconType: 'nzIcon',
-    //     iconTheme: 'outline',
-    //     icon: 'notification',
-    //     submenu: []
-    // },
-    // {
-    //     path: 'notification/feedback',
-    //     permission: 'view_access_control',
-    //     title: 'Feedback',
-    //     iconType: 'nzIcon',
-    //     iconTheme: 'outline',
-    //     icon: 'container',
-    //     submenu: []
-    // },
+    {
+        path: 'notification/list',
+        permission: 'view_access_control',
+        title: 'Notifications',
+        iconType: 'nzIcon',
+        iconTheme: 'outline',
+        icon: 'notification',
+        submenu: []
+    },
+    {
+        path: 'notification/feedback',
+        permission: 'view_access_control',
+        title: 'Feedback',
+        iconType: 'nzIcon',
+        iconTheme: 'outline',
+        icon: 'container',
+        submenu: []
+    },
 ]    

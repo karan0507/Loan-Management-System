@@ -1406,6 +1406,9 @@
                                 <label class="text-muted">Branch Address</label>
                                 <h6>{{item?.branch_address ? item?.branch_address: '--' }}</h6>
                             </div>
+                            <div class="col-md-12 justify-content end text-right" *ngIf="item?.can_penny_drop_it" (click)="hitPennyDrop(item?.id)">
+                                <button nz-button type="link" nz-tooltip="Acc:{{item?.account_number}}" [nzLoading]="isPennyHit">Hit Penny Drop</button>
+                            </div>
                         </div>
                     </div>
                 </nz-card>

@@ -753,6 +753,9 @@
                             <h6>{{AdminDetails?.customer_details?.bank?.branch ?
                                 AdminDetails?.customer_details?.bank?.branch:'-'}}</h6>
                         </div>
+                        <div class="col-md-12 justify-content end text-right" *ngIf="AdminDetails?.customer_details?.bank?.can_penny_drop_it" (click)="hitPennyDrop(AdminDetails?.customer_details?.bank?.id)">
+                            <button nz-button type="link" nz-tooltip="Acc:{{AdminDetails?.customer_details?.bank?.account_number}}" [nzLoading]="isPennyHit">Hit Penny Drop</button>
+                        </div>
                     </div>
                 </nz-card>
 
@@ -1012,13 +1015,24 @@
                 </div>
                 <div class="d-flex">
                     <h5 class="mr-3">Remarks:</h5>
-                    <p>{{remarks}}</p>
+                    <p>{{remarks ? remarks : '-'}}</p>
                 </div>
                 <div *ngIf="kycdocumentsData?.document_master_name == 'Aadhar Card'">
 
                     <!-- <pre [innerHTML]="kycdocumentsData.api_response | prettyjson"></pre> -->
                     <ngx-json-viewer *ngIf="kycdocumentsData?.document_master_name == 'Aadhar Card'"
                         [json]="jsonData | json" [expanded]="true"></ngx-json-viewer>
+                </div>
+                <div *ngIf="kycdocumentsData?.document_master_name == 'Aadhar Card'">
+
+                    <!-- <pre [innerHTML]="kycdocumentsData.api_response | prettyjson"></pre> -->
+                    <div class="row"  *ngIf="kycdocumentsData?.ocr_response">
+                        <div class="col-md-12" *ngFor="let item of kycdocumentsData?.ocr_response">
+                            <ngx-json-viewer
+                            [json]="item | json" [expanded]="true"></ngx-json-viewer>
+                        </div>
+                    </div>
+                    
                 </div>
             </section>
             <!-- <p>abcd ef gh i</p> -->

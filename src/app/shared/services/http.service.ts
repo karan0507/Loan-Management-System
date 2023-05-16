@@ -803,6 +803,10 @@ export class HttpService {
     return this.http.post(this.url + 'platform_central/post-app_version/', formData)
   }
 
+  public hitPennyDropTesting(formData): Observable<any> {
+    return this.http.post(this.url + 'internal-admin/admin_penny_drop_testing/', formData)
+  }
+  
   
 }
 
