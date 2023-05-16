@@ -187,7 +187,7 @@
                         <td>{{item?.loan_detail?.due_date ? item?.loan_detail?.due_date : '-'}}</td>
                         <td>{{item?.loan_detail?.tenure ? item?.loan_detail?.tenure : '-'}}</td>
                         <td nzRight nzWidth="10rem" *ngxPermissionsOnly="'view_collaterals_invocies'">
-                            <a *ngIf="item?.loan_package_photo.length > 0; else noCheckOutAction"
+                            <a *ngIf="item?.loan_package_photo?.length > 0; else noCheckOutAction"
                                 (click)="showModalInvoice(item?.loan_package_photo)"
                                 class=" text-decoration-underline text-dark">View</a>
                         </td>
