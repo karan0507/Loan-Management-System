@@ -6,6 +6,7 @@ import { GlobalServicesService } from 'src/app/shared/services/global-services.s
 import { HttpService } from 'src/app/shared/services/http.service';
 import { ThemeConstantService } from 'src/app/shared/services/theme-constant.service';
 import { DomSanitizer } from '@angular/platform-browser';
+import { NzModalService } from 'ng-zorro-antd/modal';
 
 @Component({
   selector: 'app-view-customer',
@@ -53,7 +54,8 @@ export class ViewCustomerComponent implements OnInit {
 
 
   constructor(private router: Router, public colorConfig: ThemeConstantService, public global: GlobalServicesService,
-    public http: HttpService, private message: NzMessageService, private acroute: ActivatedRoute, public sanitize: DomSanitizer) {
+    public http: HttpService, private message: NzMessageService, private acroute: ActivatedRoute,
+     public sanitize: DomSanitizer, private modal:NzModalService) {
 
   }
   // Chart Data Sets For Dummy 
@@ -496,7 +498,8 @@ export class ViewCustomerComponent implements OnInit {
   backFile: any;
   kycTitle: any;
   currentDocumentType = 1;
-  jsonData:any
+  jsonData:any;
+  ocrResponse:any;
   kycStatus: boolean = false;
   remarks;
   openKycPhotos(item?) {
@@ -511,8 +514,8 @@ export class ViewCustomerComponent implements OnInit {
       if (item?.document_file_front && item?.document_file_back) {
         this.frontFile = this.sanitize.bypassSecurityTrustResourceUrl(item.document_file_front);
         this.backFile = this.sanitize.bypassSecurityTrustResourceUrl(item.document_file_back);
-        this.jsonData = JSON.parse(item?.api_response)
-        console.log(this.jsonData);
+        this.jsonData = JSON.parse(item?.api_response);
+        this.ocrResponse = JSON.parse(item?.ocr_response)
         
       }
       this.remarks = item.remarks;
@@ -617,5 +620,29 @@ export class ViewCustomerComponent implements OnInit {
     )
   }
 
+  isPennyHit: boolean = false;
+  hitPennyDrop(id){
+      this.isPennyHit = true
+      let data = {'penny_drop_for':'distributor', 'bank_detail_id':id}
+      this.http.hitPennyDropTesting(data).subscribe((res:any)=>{
+          if(res.success){
+              this.message.success(res.message);
+              this.getCustomerDetails();
+              this.isPennyHit = false;
+              }else{
+                  this.isPennyHit = false;
+                  this.showLogoutModalConfirm(res.message)
+          }
+      })
+  }
+
+  showLogoutModalConfirm(data): void {
+      this.modal.error({
+          nzTitle: 'Error',  /*+ this.party_name + '?'*/
+          nzContent: data,
+          nzFooter:null,
+          nzCentered : true
+      });
+  }
 
 }

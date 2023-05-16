@@ -13,6 +13,7 @@ export class AppVersionComponent implements OnInit {
   isModalOpen: boolean = false;
   isLoader = { 'list': false, 'btn': false }
   appForm: FormGroup;
+  _currAppVersion: any;
   constructor(private http: HttpService, private message: NzMessageService, private fb: FormBuilder) { }
 
   ngOnInit(): void {
@@ -25,6 +26,7 @@ export class AppVersionComponent implements OnInit {
     this.http.getAppVersionListl(data).subscribe((res: any) => {
       if (res.success) {
         this.appVersionList = res.data;
+        this._currAppVersion = res.latest_app_version;
         this.isLoader['list'] = false
       } else {
         this.isLoader['list'] = false
@@ -56,14 +58,13 @@ export class AppVersionComponent implements OnInit {
     })
   }
 
-  createNewVersion() {
+  createNewVersion() {console.log(this._currAppVersion);
+  
     this.isModalOpen = true;
     this.appForm = this.fb.group({
-      version_number: ['', [Validators.required]],
+      version_number: [this._currAppVersion, [Validators.required]],
       is_update_compulsory : ['',[]]
     })
-    
-    this.appForm.reset()
   }
 
   handleCancel() {
