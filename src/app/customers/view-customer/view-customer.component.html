@@ -858,12 +858,20 @@
 
                     <div class="row">
                         <div class="col-md-6 d-flex flex-column">
-                            <label class="text-muted">Aadhar No</label>
+                            <div class="d-flex">
+                                <label class="text-muted">Aadhar No</label>
+                                <i nz-icon nzType="eye" class="ml-3 text-primary align-self-center" nz-tooltip nzTooltipTitle="Aadhar API Response"
+                                nzTheme="outline" (click)="openAPiResponse(AdminDetails?.customer_details?.kycdetail?.aadhar_api_response, 'Aadhar')"></i>
+                            </div>
                             <h6>{{AdminDetails?.customer_details?.kycdetail?.aadhar_no ?
                                 AdminDetails?.customer_details?.kycdetail?.aadhar_no :'-' }}</h6>
                         </div>
                         <div class="col-md-6 d-flex flex-column">
+                           <div class="d-flex">
                             <label class="text-muted">Pan No</label>
+                            <i nz-icon nzType="eye"  class="ml-3 text-primary align-self-center"
+                            nzTheme="outline" nz-tooltip nzTooltipTitle="PAN API Response" (click)="openAPiResponse(AdminDetails?.customer_details?.kycdetail?.pan_api_response, 'PAN')"></i>
+                           </div>
                             <h6>{{AdminDetails?.customer_details?.kycdetail?.pan_no ?
                                 AdminDetails?.customer_details?.kycdetail?.pan_no :'-' }}</h6>
                         </div>
@@ -1045,6 +1053,20 @@
     </nz-modal>
 
 </section>
+
+<!-- API Respnose for Aadhar and PAN -->
+<section>
+    <nz-modal [(nzVisible)]="isKycResponseModal" [nzContent]="APImodalContent" [nzTitle]="jsonViewAPIResponse.type" (nzOnCancel)="isKycResponseModal = false;jsonViewAPIResponse = {type:'',data:''}"
+    [nzFooter]="null">
+    <ng-template #APImodalContent>
+        <ngx-json-viewer [json]="jsonViewAPIResponse.data | json" [expanded]="true"></ngx-json-viewer>
+    </ng-template>
+</nz-modal>
+
+   
+
+</section>
+
 <section *ngIf="isVisibleImages">
     <app-collatrals-images-invoice (closeModal)="closeModalData($event)" [isVisibleImages]="isVisibleImages"
         [insideModal]="insideModal" [title]="title" [imageArray]="imageArray" [blockImage]="blockImage">
