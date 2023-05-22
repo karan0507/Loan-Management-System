@@ -6,6 +6,7 @@ import { differenceInCalendarDays } from 'date-fns';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import * as moment from 'moment';
 import { ActivatedRoute, Router } from '@angular/router';
+import * as FileSaver from 'file-saver';
 
 
 
@@ -66,8 +67,9 @@ export class TransactionComponent implements OnInit {
     this.getTransactionList();
   }
 
-  getTransactionList(tableFilter?) {
-    this.api_loader['listLoader'] = true;
+  isZipBtnLoading : boolean =false
+  getTransactionList(tableFilter?, isExport?) {
+    
     var data = {}
     var form = new FormData();
     if (this.dateFilterValues?.length > 0) {
@@ -111,17 +113,31 @@ export class TransactionComponent implements OnInit {
       form.append('limit', this.globalPageSize)
     }
 
-
+    if(isExport){
+      this.isZipBtnLoading = true;
+      form.append('export_zip','True')
+    }else{
+      this.api_loader['listLoader'] = true;
+    }
+    
     this.http.getTransactionList(form).subscribe((res: any) => {
       if (res?.success) {
-        this.tableData = res?.data
+        if(isExport){
+          let date = moment(new Date()).format("YYYY-MM-DD")
+          FileSaver.saveAs(res.data, 'Transaction' + date + '.csv');
+          this.isZipBtnLoading = false;
+        }else{
+          this.tableData = res?.data
         this.total_count = res?.total_count;
         this.api_loader['listLoader'] = false;
+        }
       } else {
+        this.isZipBtnLoading = false;
         this.api_loader['listLoader'] = false;
       }
     }, (err) => {
       this.api_loader['listLoader'] = false;
+      this.isZipBtnLoading = false;
       return;
     })
   }

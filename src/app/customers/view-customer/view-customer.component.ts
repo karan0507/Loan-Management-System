@@ -514,7 +514,7 @@ export class ViewCustomerComponent implements OnInit {
       if (item?.document_file_front && item?.document_file_back) {
         this.frontFile = this.sanitize.bypassSecurityTrustResourceUrl(item.document_file_front);
         this.backFile = this.sanitize.bypassSecurityTrustResourceUrl(item.document_file_back);
-        this.jsonData = JSON.parse(item?.api_response);
+        // this.jsonData = JSON.parse(item?.api_response);
         this.ocrResponse = JSON.parse(item?.ocr_response)
         
       }
@@ -527,6 +527,19 @@ export class ViewCustomerComponent implements OnInit {
     console.log(this.jsonData, this.kycdocumentsData);
     
   }
+
+  isKycResponseModal: any;
+  jsonViewAPIResponse = {'type':'','data':null}
+  openAPiResponse(data,type){
+    if(!data){
+      this.message.warning('No API Response')
+      return
+    }
+    this.jsonViewAPIResponse['type'] = (type == 'PAN' ? 'PAN API Response' : 'Aadhar API Response')
+    this.jsonViewAPIResponse['data'] = data
+    this.isKycResponseModal= true
+  }
+
 
   debounce: any
   isLoading: boolean = false

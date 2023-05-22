@@ -71,8 +71,8 @@ export class PayoutListComponent implements OnInit {
   }
 
 
-  isExportLoading: boolean = false;
-  getPayoutList(tableFilter?, type?) {
+  isExportLoading = {'zip':false,'plain':false};
+  getPayoutList(tableFilter?, type?, expType?) {
     let data = {}
     if (this.searchValue) {
       this.page = 1;
@@ -101,8 +101,14 @@ export class PayoutListComponent implements OnInit {
       data['limit'] = this.globalPageSize
     }
     if (type == 'exportPayouts') {
-      this.isExportLoading = true
-      data['export_excel'] = 'True'
+      if(expType == 'zip'){
+        data['export_zip'] = 'True'
+         this.isExportLoading['zip'] = true
+      }else{
+        data['export_excel'] = 'True'
+         this.isExportLoading['plain'] = true
+      }
+     
     } else {
       this.api_call_loader['listLoader'] = true
     }
@@ -111,16 +117,20 @@ export class PayoutListComponent implements OnInit {
         if (type == 'exportPayouts') {
           FileSaver.saveAs(res.data, 'Payouts.csv');
           this.message.success('Payouts Data exported Successfully');
-          this.isExportLoading = false
+          this.isExportLoading['zip'] = false
+          this.isExportLoading['plain'] = false
         } else {
           this.total_count = res?.total_count;
           this.payoutList = res?.data;
-          this.api_call_loader['listLoader'] = false
+          this.api_call_loader['listLoader'] = false;
+          this.isExportLoading['zip'] = false
+          this.isExportLoading['plain'] = false
         }
       } else {
         this.message.error(res?.message)
         this.api_call_loader['listLoader'] = false
-        this.isExportLoading = false
+        this.isExportLoading['zip'] = false
+          this.isExportLoading['plain'] = false
       }
     })
   }
