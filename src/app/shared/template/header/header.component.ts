@@ -38,7 +38,7 @@ export class HeaderComponent {
                 this.userDetails = localstorageData;
                 this.firstName['data'] = localstorageData?.first_name;
                 this.lastName['data'] = localstorageData?.last_name;
-                this.profileImage.data = localstorageData?.profile_image;
+                this.profileImage.data = localstorageData?.profile_image ? localstorageData?.profile_image : '../assets/images/avatars/285655_user_icon.png';
                 if (this.profileImage?.data?.length == 0) {
                     this.checkImage = false;
                 }

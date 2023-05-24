@@ -756,6 +756,20 @@ export class HttpService {
     return this.http.get(this.url + 'loan/main_dashboard-average_loan_book/', { params: data });
   }
 
+// Dashboard Table APIs:
+public getDashboardLoanTable(data) {
+  return this.http.get(this.url + 'loan/main_dashboard-all_loan/', { params: data });
+}
+
+public getDashboardDistributorTable(data) {
+  return this.http.get(this.url + 'loan/main_dashboard-distributor_loan/', { params: data });
+}
+
+public getDashboarCutomerTable(data) {
+  return this.http.get(this.url + 'loan/main_dashboard-customer_loan/', { params: data });
+}
+
+
   public getIncomingNotificationList(data) {
     return this.http.get(this.url + 'notification/fetch-notification-list/', { params: data });
   }
