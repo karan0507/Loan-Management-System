@@ -1763,7 +1763,7 @@
                         <div class="thumbnail img-responsive h-100">
                             <embed (click)="openDocuments(item?.collateral_invoice_image)"
                                 [src]="sanitize.bypassSecurityTrustResourceUrl(item?.collateral_invoice_image)" style=" border: 10px solid #fff;
-                        box-shadow: 0 5px 15px rgba(0,0,0,.1); margin-bottom: 5px;">
+                        box-shadow: 0 5px 15px rgba(0,0,0,.1); margin-bottom: 5px; width: auto; max-width: -webkit-fill-available;">
                         </div>
                     </div>
                 </div>
