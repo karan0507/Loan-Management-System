@@ -61,8 +61,8 @@
                         </thead>
                         <tbody>
                             <ng-container>
-                                <tr *ngIf="loanTableList[0]?.close_loan == 'closed'">
-                                    <td class="font-weight-semibold">{{loanTableList[0]?.close_loan}}</td>
+                                <tr *ngIf="loanTableList[0]?.close == 'closed'">
+                                    <td class="font-weight-semibold">{{loanTableList[0]?.close}}</td>
                                     <td>{{loanTableList[0]?.loan_amount}} </td>
                                     <td>{{loanTableList[0]?.loan_count}}</td>
                                     <td>{{loanTableList[0]?.loan_repayments}}</td>
@@ -72,8 +72,8 @@
                                     <td>{{loanTableList[0]?.total_income_earned}} </td>
                                     <td>{{loanTableList[0]?.average_laon_bok}} </td>
                                 </tr>
-                                <tr *ngIf="loanTableList[1]?.activ_loan == 'Active'">
-                                    <td class="font-weight-semibold">{{loanTableList[1]?.activ_loan}}</td>
+                                <tr *ngIf="loanTableList[1]?.active == 'Active'">
+                                    <td class="font-weight-semibold">{{loanTableList[1]?.active}}</td>
                                     <td>{{loanTableList[1]?.loan_amount}} </td>
                                     <td>{{loanTableList[1]?.loan_count}}</td>
                                     <td>{{loanTableList[1]?.loan_repayments}}</td>
@@ -143,15 +143,15 @@
                 </ng-template>
                 <section>
                     <nz-table #basicTable [nzData]="distributorTableList" [nzTotal]="distributor_total_count" [nzFrontPagination]="false"
-                        [nzShowSizeChanger]="true" [nzPageIndex]="distributorPage" [nzShowSizeChanger]="true"
+                        [nzShowSizeChanger]="true" [nzPageIndex]="distributorPage"
                         [nzPageSize]="distributorPageSize" [nzLoading]="api_call_loader['jwellerTable']"
                         [nzShowTotal]="botTotalCountDistributor" (nzQueryParams)=" distributorTableList[0] ? getDistributorTable() : ''"
                         [nzScroll]="{ x: '1600px', y: '50vh' }">
                         <thead>
                             <tr>
                                 <!-- <th nzWidth="3rem"></th> -->
-                                <!-- <th nzWidth="5rem">Sr no.</th> -->
-                                <th></th>
+                                <th nzWidth="5rem">Sr no.</th>
+                                <th>Jeweller Name</th>
                                 <th>Loan Value</th>
                                 <th>Count</th>
                                 <th>Repayments</th>
@@ -166,8 +166,10 @@
                         </thead>
                         <tbody>
                             <ng-container *ngFor="let item of distributorTableList; index as i">
-                                <tr *ngIf="item?.close_loan == 'closed'">
-                                    <td class="font-weight-semibold">{{item?.close_loan}}</td>
+                                <tr>
+                                    <td nzWidth="4rem" *ngIf="distributorPage == 1">{{i+1}}</td>
+                                    <td nzWidth="4rem" *ngIf="distributorPage > 1">{{( (distributorPage-1) * distributorPageSize) + (i+1)}}</td>
+                                    <td>{{item?.customer_name ? item?.customer_name : '-'}} </td>
                                     <td>{{item?.loan_amount}} </td>
                                     <td>{{item?.loan_count}}</td>
                                     <td>{{item?.loan_repayments}}</td>
@@ -232,8 +234,8 @@
                         <thead>
                             <tr>
                                 <!-- <th nzWidth="3rem"></th> -->
-                                <!-- <th nzWidth="5rem">Sr no.</th> -->
-                                <th></th>
+                                <th nzWidth="5rem">Sr no.</th>
+                                <th>Customer Name</th>
                                 <th>Loan Value</th>
                                 <th>Count</th>
                                 <th>Repayments</th>
@@ -248,12 +250,12 @@
                         </thead>
                         <tbody>
                             <ng-container *ngFor="let item of customerTableList; index as i">
-                                <tr *ngIf="item?.close_loan == 'closed'">
+                                <tr>
                                     <!-- <td nzWidth="3rem" [nzExpand]="expandSet.has(i)"
-                                        (nzExpandChange)="onExpandChange(i, $event,item)"></td>
-                                    <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
-                                    <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td> -->
-                                    <td class="font-weight-semibold">{{item?.close_loan}}</td>
+                                        (nzExpandChange)="onExpandChange(i, $event,item)"></td> -->
+                                    <td nzWidth="5rem" *ngIf="customerPage === 1">{{i+1}}</td>
+                                    <td nzWidth="5rem" *ngIf="customerPage > 1">{{((customerPage-1)*customerPageSize)+(i+1)}}</td>
+                                    <td>{{item?.customer_name ? item?.customer_name : '-'}} </td>
                                     <td>{{item?.loan_amount}} </td>
                                     <td>{{item?.loan_count}}</td>
                                     <td>{{item?.loan_repayments}}</td>
