@@ -14,8 +14,8 @@ export class DashboardComponent implements OnInit {
   distributorFilter: any;
   currentBranchFilter: any = 0;
   statusList: any = []
-  renderChartJs : boolean = false;
-  renderChartJs2 : boolean = false;
+  renderChartJs: boolean = false;
+  renderChartJs2: boolean = false;
   api_call_loader: any = {
     'loan': false,
     'loanBook': false,
@@ -25,6 +25,9 @@ export class DashboardComponent implements OnInit {
     'jweller': false,
     'income': false,
     'customer': false,
+    'loanTable':false,
+    'jwellerTable':false,
+    'customerTable':false,
   }
   loanDateFilter: any;
   loanCardData: any = [
@@ -103,9 +106,9 @@ export class DashboardComponent implements OnInit {
   lineChartDataVariables = [
     { 'loan_disburded_amount': 0, 'loan_disburded_count': 0 },
     { 'loan_outstanding_amount': 0, 'loan_outstanding_count': 0 }]
-  stackedAreaChartData: any= [
-    { data: [], label: 'Loan Disbursed'},
-    { data: [], label: 'Loan Outstanding'}
+  stackedAreaChartData: any = [
+    { data: [], label: 'Loan Disbursed' },
+    { data: [], label: 'Loan Outstanding' }
   ];
 
   currentstackedAreaChartLabelsIdx = 2;
@@ -250,8 +253,9 @@ export class DashboardComponent implements OnInit {
   lineChartLegend = false;
   lineChartType = 'bar';
   constructor(public colorConfig: ThemeConstantService, private http: HttpService, private message: NzMessageService, public global: GlobalServicesService) { }
-
+  _currUserId: any;
   ngOnInit(): void {
+    // this._currUserId =  JSON.stringify(localStorage.getItem('kvix_user_data')).user_details
     this.onMultipleApiCall()
   }
 
@@ -284,6 +288,9 @@ export class DashboardComponent implements OnInit {
     this.getLenderPartnerData()
     this.getCustomerData()
     this.getIncomeData()
+    this.getLoanTable()
+    this.getCustomerTable()
+    this.getDistributorTable()
   }
 
   getLoanCardData() {
@@ -343,7 +350,7 @@ export class DashboardComponent implements OnInit {
   }
 
   getLoanAmountLineChartData() {
-this.api_call_loader['loanGraph'] = true
+    this.api_call_loader['loanGraph'] = true
     let data = {}
     this.stackedAreaChartData[0]['data'] = []
     this.stackedAreaChartData[1]['data'] = []
@@ -358,7 +365,7 @@ this.api_call_loader['loanGraph'] = true
     if (this.distributorFilter) {
       data['distributor_firm'] = this.distributorFilter
     }
-    
+
     this.http.getDashboardLineChartData(data).subscribe((res: any) => {
       if (res.success) {
         this.lineChartDataVariables[0]['loan_disburded_amount'] = res?.data?.loan_disburded_amount
@@ -366,14 +373,14 @@ this.api_call_loader['loanGraph'] = true
         this.lineChartDataVariables[1]['loan_outstanding_amount'] = res?.data?.loan_outstanding_amount
         this.lineChartDataVariables[1]['loan_outstanding_count'] = res?.data?.loan_outstanding_count
         if (res?.data?.line_chart_data) {
-          
+
           for (let i = 0; i < res?.data?.line_chart_data.length; i++) {
             this.stackedAreaChartLabels.push(this.getMonthName((new Date(res?.data?.line_chart_data[i]?.year_month).getMonth())) + ' ' + (new Date(res?.data?.line_chart_data[i]?.year_month).getFullYear()))
             this.stackedAreaChartData[0]['data'].push({ x: this.getMonthName((new Date(res?.data?.line_chart_data[i]?.year_month).getMonth())) + ' ' + (new Date(res?.data?.line_chart_data[i]?.year_month).getFullYear()), y: res?.data?.line_chart_data[i].disbursement_amount })
             this.stackedAreaChartData[1]['data'].push({ x: this.getMonthName((new Date(res?.data?.line_chart_data[i]?.year_month).getMonth())) + ' ' + (new Date(res?.data?.line_chart_data[i]?.year_month).getFullYear()), y: res?.data?.line_chart_data[i].outstanding_amount })
           }
         }
-        console.log(this.stackedAreaChartData,this.stackedAreaChartLabels)
+        console.log(this.stackedAreaChartData, this.stackedAreaChartLabels)
         this.renderChartJs = true
         this.api_call_loader['loanGraph'] = false
       } else {
@@ -417,7 +424,7 @@ this.api_call_loader['loanGraph'] = true
         this.avgLoanBookData['loan_avg'] = res.data.loan_average_book
         if (res?.data?.line_chart_data) {
 
- 
+
           for (let i = 0; i < res?.data?.line_chart_data.length; i++) {
             this.lineChartLabels.push(this.getMonthName((new Date(res?.data?.line_chart_data[i]?.year_month).getMonth())) + ' ' + (new Date(res?.data?.line_chart_data[i]?.year_month).getFullYear()))
             this.lineChartData[0]['data'].push({ x: this.getMonthName((new Date(res?.data?.line_chart_data[i]?.year_month).getMonth())) + ' ' + (new Date(res?.data?.line_chart_data[i]?.year_month).getFullYear()), y: res?.data?.line_chart_data[i].loan_amount })
@@ -540,6 +547,131 @@ this.api_call_loader['loanGraph'] = true
         ]
 
         this.api_call_loader['income'] = false
+      }
+    })
+  }
+
+  // List APIs  getLoanTable() getDistributorTable() getCustomerTable() 
+//   loanTable
+// jwellerTable
+// customerTable
+  loan_total_count: any;
+  loanPage: any;
+  loanPageSize: any;
+  loanDateTabeFilter : any
+  loanTableList: any = []
+  getLoanTable(tableFilter?) {
+    this.api_call_loader['loanTable'] = true
+    let data = {}
+ 
+    if (this.loanDateTabeFilter) {
+      data['start_date'] = moment(this.loanDateTabeFilter[0]).format("YYYY-MM-DD")
+      data['end_date'] = moment(this.loanDateTabeFilter[1]).format("YYYY-MM-DD")
+    }
+    if (this.currentBranchFilter) {
+      data['branch_id'] = this.currentBranchFilter
+    }
+    if (this.distributorFilter) {
+      data['distributor_firm'] = this.distributorFilter
+    }
+
+    this.http.getDashboardLoanTable(data).subscribe((res: any) => {
+      if (res.success) {
+        this.loanTableList = res.data
+        this.api_call_loader['loanTable'] = false
+      } else {
+        this.api_call_loader['loanTable'] = false
+      }
+    })
+  }
+
+  distributorTableList: any = [];
+  distributor_total_count: any;
+  distributorPage = 1
+  distributorPageSize = 30;
+  distributorDateTabeFilter : any
+  jewelerDate : any
+  jewelerSearchValue : any;
+  jewelerStatus:any;
+  getDistributorTable(tableFilter?) {
+    this.api_call_loader['loan'] = true
+    let data = {}
+
+    if (this.jewelerDate) {
+      data['start_date'] = moment(this.jewelerDate[0]).format("YYYY-MM-DD")
+      data['end_date'] = moment(this.jewelerDate[1]).format("YYYY-MM-DD")
+    }
+    if (this.currentBranchFilter) {
+      data['branch_id'] = this.currentBranchFilter
+    }
+    if (this.distributorFilter) {
+      data['distributor_firm'] = this.distributorFilter
+    }
+    if(this.jewelerStatus){
+      data['status'] = this.jewelerStatus
+    }
+
+    // if (tableFilter) {
+    //   this.distributorPage = tableFilter?.pageIndex;
+    //   this.distributorPageSize = tableFilter?.pageSize;
+    //   data['page'] = this.distributorPage
+    //   data['limit'] = this.distributorPageSize
+    // } else {
+    //   data['page'] = this.distributorPage
+    //   data['limit'] = this.distributorPageSize
+    // }
+
+    this.http.getDashboardDistributorTable(data).subscribe((res: any) => {
+      if (res.success) {
+        this.distributorTableList = res.data;
+        this.distributor_total_count = res.total_count;
+        this.api_call_loader['loan'] = false
+      } else {
+        this.api_call_loader['loan'] = false
+      }
+    })
+  }
+
+  customerTableList: any = []
+  customer_total_count: any;
+  customerPage = 1
+  customerPageSize = 30;
+  customerDateTabeFilter : any
+  customerDate : any
+  customerSearchValue : any;
+  customerStatus:any;
+  getCustomerTable(tableFilter?) {
+    this.api_call_loader['loan'] = true
+    let data = {}
+
+    if (this.customerDate) {
+      data['start_date'] = moment(this.customerDate[0]).format("YYYY-MM-DD")
+      data['end_date'] = moment(this.customerDate[1]).format("YYYY-MM-DD")
+    }
+    if (this.currentBranchFilter) {
+      data['branch_id'] = this.currentBranchFilter
+    }
+    if (this.distributorFilter) {
+      data['distributor_firm'] = this.distributorFilter
+    }
+
+     if (tableFilter) {
+      this.customerPage = tableFilter?.pageIndex;
+      this.customerPageSize = tableFilter?.pageSize;
+      data['page'] = this.customerPage
+      data['limit'] = this.customerPageSize
+    } else {
+      data['page'] = this.customerPage
+      data['limit'] = this.customerPageSize
+    }
+
+    this.http.getDashboarCutomerTable(data).subscribe((res: any) => {
+      if (res.success) {
+        this.customerTableList = res.data;
+        this.customer_total_count = res.total_count;
+        this.api_call_loader['loan'] = false
+      } else {
+        this.api_call_loader['loan'] = false
       }
     })
   }
