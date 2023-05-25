@@ -551,10 +551,7 @@ export class DashboardComponent implements OnInit {
     })
   }
 
-  // List APIs  getLoanTable() getDistributorTable() getCustomerTable() 
-//   loanTable
-// jwellerTable
-// customerTable
+  // List APIs 
   loan_total_count: any;
   loanPage: any;
   loanPageSize: any;
@@ -594,7 +591,7 @@ export class DashboardComponent implements OnInit {
   jewelerSearchValue : any;
   jewelerStatus:any;
   getDistributorTable(tableFilter?) {
-    this.api_call_loader['loan'] = true
+    this.api_call_loader['jwellerTable'] = true
     let data = {}
 
     if (this.jewelerDate) {
@@ -611,23 +608,23 @@ export class DashboardComponent implements OnInit {
       data['status'] = this.jewelerStatus
     }
 
-    // if (tableFilter) {
-    //   this.distributorPage = tableFilter?.pageIndex;
-    //   this.distributorPageSize = tableFilter?.pageSize;
-    //   data['page'] = this.distributorPage
-    //   data['limit'] = this.distributorPageSize
-    // } else {
-    //   data['page'] = this.distributorPage
-    //   data['limit'] = this.distributorPageSize
-    // }
+    if (tableFilter) {
+      this.distributorPage = tableFilter?.pageIndex;
+      this.distributorPageSize = tableFilter?.pageSize;
+      data['page'] = this.distributorPage
+      data['limit'] = this.distributorPageSize
+    } else {
+      data['page'] = this.distributorPage
+      data['limit'] = this.distributorPageSize
+    }
 
     this.http.getDashboardDistributorTable(data).subscribe((res: any) => {
       if (res.success) {
         this.distributorTableList = res.data;
         this.distributor_total_count = res.total_count;
-        this.api_call_loader['loan'] = false
+        this.api_call_loader['jwellerTable'] = false
       } else {
-        this.api_call_loader['loan'] = false
+        this.api_call_loader['jwellerTable'] = false
       }
     })
   }
@@ -641,7 +638,7 @@ export class DashboardComponent implements OnInit {
   customerSearchValue : any;
   customerStatus:any;
   getCustomerTable(tableFilter?) {
-    this.api_call_loader['loan'] = true
+    this.api_call_loader['customerTable'] = true
     let data = {}
 
     if (this.customerDate) {
@@ -668,10 +665,12 @@ export class DashboardComponent implements OnInit {
     this.http.getDashboarCutomerTable(data).subscribe((res: any) => {
       if (res.success) {
         this.customerTableList = res.data;
+        console.log(this.customerTableList);
+        
         this.customer_total_count = res.total_count;
-        this.api_call_loader['loan'] = false
+        this.api_call_loader['customerTable'] = false
       } else {
-        this.api_call_loader['loan'] = false
+        this.api_call_loader['customerTable'] = false
       }
     })
   }
