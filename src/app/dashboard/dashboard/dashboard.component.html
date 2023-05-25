@@ -166,7 +166,7 @@
                         </thead>
                         <tbody>
                             <ng-container *ngFor="let item of distributorTableList; index as i">
-                                <tr>
+                                <tr *ngIf="i !== distributorPageSize">
                                     <td nzWidth="4rem" *ngIf="distributorPage == 1">{{i+1}}</td>
                                     <td nzWidth="4rem" *ngIf="distributorPage > 1">{{( (distributorPage-1) * distributorPageSize) + (i+1)}}</td>
                                     <td>{{item?.customer_name ? item?.customer_name : '-'}} </td>
@@ -178,6 +178,18 @@
                                     <td>{{item?.fees_earned}} </td>
                                     <td>{{item?.total_income_earned}} </td>
                                     <td>{{item?.average_laon_bok}} </td>
+                                </tr>
+                                <tr *ngIf="i == distributorPageSize">
+                                    <td> </td>
+                                    <td> </td>
+                                    <td class="font-weight-semibold">{{item?.total_loan_amount}} </td>
+                                    <td class="font-weight-semibold">{{item?.total_loan_count}}</td>
+                                    <td class="font-weight-semibold">{{item?.total_loan_repayments}}</td>
+                                    <td class="font-weight-semibold">{{item?.total_outstanding_amount}} </td>
+                                    <td class="font-weight-semibold">{{item?.total_interest_earned}} </td>
+                                    <td class="font-weight-semibold">{{item?.total_fees_earned}} </td>
+                                    <td class="font-weight-semibold">{{item?.total_income_earned}} </td>
+                                    <td class="font-weight-semibold">{{item?.average_laon_bok}} </td>
                                 </tr>
                     </ng-container>
                     </tbody>
@@ -250,7 +262,7 @@
                         </thead>
                         <tbody>
                             <ng-container *ngFor="let item of customerTableList; index as i">
-                                <tr>
+                                <tr *ngIf="i != customerPageSize">
                                     <!-- <td nzWidth="3rem" [nzExpand]="expandSet.has(i)"
                                         (nzExpandChange)="onExpandChange(i, $event,item)"></td> -->
                                     <td nzWidth="5rem" *ngIf="customerPage === 1">{{i+1}}</td>
@@ -264,6 +276,18 @@
                                     <td>{{item?.fees_earned}} </td>
                                     <td>{{item?.total_income_earned}} </td>
                                     <td>{{item?.average_laon_bok}} </td>
+                                </tr>
+                                <tr *ngIf="i == customerPageSize">
+                                    <td> </td>
+                                    <td> </td>
+                                    <td class="font-weight-semibold">{{item?.total_loan_amount}} </td>
+                                    <td class="font-weight-semibold">{{item?.total_loan_count}}</td>
+                                    <td class="font-weight-semibold">{{item?.total_loan_repayments}}</td>
+                                    <td class="font-weight-semibold">{{item?.total_outstanding_amount}} </td>
+                                    <td class="font-weight-semibold">{{item?.total_interest_earned}} </td>
+                                    <td class="font-weight-semibold">{{item?.total_fees_earned}} </td>
+                                    <td class="font-weight-semibold">{{item?.total_income_earned}} </td>
+                                    <td class="font-weight-semibold">{{item?.average_laon_bok}} </td>
                                 </tr>
                     </ng-container>
                     </tbody>
