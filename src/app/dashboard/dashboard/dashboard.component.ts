@@ -608,6 +608,11 @@ export class DashboardComponent implements OnInit {
       data['status'] = this.jewelerStatus
     }
 
+    if(this.jewelerSearchValue){
+      this.distributorPage = 1
+      data['keyword'] = this.jewelerSearchValue;
+    }
+
     if (tableFilter) {
       this.distributorPage = tableFilter?.pageIndex;
       this.distributorPageSize = tableFilter?.pageSize;
@@ -650,6 +655,12 @@ export class DashboardComponent implements OnInit {
     }
     if (this.distributorFilter) {
       data['distributor_firm'] = this.distributorFilter
+    }
+    if(this.customerSearchValue){
+      data['keyword'] = this.customerSearchValue
+    }
+    if(this.customerStatus){
+      data['status'] = this.customerStatus 
     }
 
      if (tableFilter) {
