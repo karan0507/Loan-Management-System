@@ -1030,4 +1030,15 @@ export class ViewDistributorComponent implements OnInit {
         });
     }
 
+    isAPIResponseModal : boolean = false;
+    apiResponseData:any;
+    openAPIResponseModal(data){
+        if(!data){
+            this.message.error('No API Response Available')
+            return
+        }
+        this.apiResponseData = data
+        this.isAPIResponseModal  = true
+
+    }
 }
