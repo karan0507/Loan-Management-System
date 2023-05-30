@@ -1432,10 +1432,10 @@
                                     <h6 class="mb-0">
                                        GST Number:<span class="text-muted ml-3"> {{distributorFirmDetails?.gst_number}}</span>
                                     </h6>
-                                    <!-- <a class="text-primary mb-1 mr-3" nz-tooltip nzTooltipTitle="View Document"
-                                        *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file"
-                                        (click)="_currDocumentData = item; isModalVisible = true; modalAction = 'view';">
-                                        <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a> -->
+                                    <a class="text-primary mb-1 ml-3" nz-tooltip nzTooltipTitle="View GST API Response"
+                                    *ngIf="distributorFirmDetails?.distributor_firm_address_details?.firm_gst_number?.api_response"
+                                    (click)="openAPIResponseModal(distributorFirmDetails?.distributor_firm_address_details?.firm_gst_number?.api_response)">
+                                    <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a>
                                 </div>
                             </div>
                         </div>
@@ -1446,10 +1446,10 @@
                                     <h6 class="mb-0">
                                         PAN Number:<span class="text-muted ml-3"> {{distributorFirmDetails?.pan_number}}</span>
                                     </h6>
-                                    <!-- <a class="text-primary mb-1 mr-3" nz-tooltip nzTooltipTitle="View Document"
-                                        *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file"
-                                        (click)="_currDocumentData = item; isModalVisible = true; modalAction = 'view';">
-                                        <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a> -->
+                                    <a class="text-primary mb-1 ml-3" nz-tooltip nzTooltipTitle="View PAN API Response"
+                                        *ngIf="distributorFirmDetails?.distributor_firm_address_details?.firm_pan_number?.api_response"
+                                        (click)="openAPIResponseModal(distributorFirmDetails?.distributor_firm_address_details?.firm_pan_number?.api_response)">
+                                        <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a>
                                 </div>
                             </div>
                         </div>
@@ -1759,8 +1759,6 @@
     [_currDocumentData]="_currDocumentData"
     (close)="modalAction = null;_currDocumentData = null; isModalVisible = false;"></app-common-actions>
 
-
-
 <section>
     <nz-modal [(nzVisible)]="isVisibleImages" [nzTitle]="title1" [nzStyle]="{ top: '20px'}"
         [nzBodyStyle]="{height:'85vh'}" [nzWidth]="insideModal ? 1200 : 600"
@@ -1835,4 +1833,15 @@
         </ng-template>
     </nz-modal>
 
+</section>
+
+<section *ngIf="isAPIResponseModal">
+    <nz-modal [(nzVisible)]="isVisibleImages" [nzTitle]="'View API Response'" [nzStyle]="{ top: '20px'}"
+    [nzBodyStyle]="{height:'85vh'}" [nzWidth]="800"
+    [nzFooter]="null" (nzOnCancel)="isAPIResponseModal = false; apiResponseData = '';">
+    <ng-container *nzModalContent>
+        <ngx-json-viewer
+        [json]="apiResponseData | json" [expanded]="true"></ngx-json-viewer>
+    </ng-container></nz-modal>
+   
 </section>
