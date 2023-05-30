@@ -233,9 +233,9 @@
 
 
 
-<!-- <section *ngIf="isModalOpen">
-    <nz-modal [(nzVisible)]="!isModalOpen" [nzTitle]="'Assign New Lenders'" [nzContent]="modalContent"
-        [nzFooter]="modalFooter" [nzClosable]="true" [nzWidth]="600" (nzOnCancel)=" handleCancel()">
+ <section *ngIf="isModalLender">
+    <nz-modal [(nzVisible)]="isModalLender" [nzTitle]="'Assign New Lenders'" [nzContent]="modalContent"
+        [nzFooter]="modalFooter" [nzClosable]="true" [nzWidth]="600" (nzOnCancel)="isModalLender = false; statusForm.reset()">
         <ng-template #modalContent>
             <form [formGroup]="statusForm">
                 <div class="row">
@@ -261,9 +261,9 @@
         </ng-template>
 
         <ng-template #modalFooter>
-            <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
+            <button nz-button nzType="default" (click)="isModalLender = false; statusForm.reset()">Cancel</button>
             <button nz-button [disabled]="statusForm.invalid" nzType="primary" (click)="handleSubmit()"
                 [nzLoading]="isOkLoading">Save</button>
         </ng-template>
     </nz-modal>
-</section> -->
+</section> 

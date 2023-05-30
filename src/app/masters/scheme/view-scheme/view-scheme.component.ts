@@ -77,8 +77,9 @@ export class ViewSchemeComponent implements OnInit {
     }, err=>  this.isOkLoading=false)
   }
 
+  isModalLender : boolean = false
   openModal(){
-    this.isModalOpen = true;
+    this.isModalLender = true;
 
   }
 
@@ -93,7 +94,8 @@ export class ViewSchemeComponent implements OnInit {
     this.http.addEditLendersSchemeWise(this._currSchemeId,formData).subscribe((res:any)=>{
       if(res.success){
         this.message.success(res.message);
-        this.handleCancel();
+        this.isModalLender = false;
+        this.statusForm.reset()
         this.getSchemeDetails();
       }
     })
