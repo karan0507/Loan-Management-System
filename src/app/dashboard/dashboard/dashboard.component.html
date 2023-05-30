@@ -171,7 +171,7 @@
                                     <td nzWidth="4rem" *ngIf="distributorPage > 1">{{( (distributorPage-1) * distributorPageSize) + (i+1)}}</td>
                                     
                                     <td>
-                                        <a [routerLink]="['/distributors/view-distributor']" [queryParams]="{id:item.id,tabSection:0}"> {{item?.customer_name ? item?.customer_name : '-'}} </a>
+                                        <a [routerLink]="['/distributors/view-distributor']" [queryParams]="{id:item.firm_id,tabSection:0}"> {{item?.firm_name ? item?.firm_name : '-'}} </a>
                                         </td>
                                     <td>{{item?.loan_amount}} </td>
                                     <td>{{item?.loan_count}}</td>
@@ -271,7 +271,7 @@
                                     <td nzWidth="5rem" *ngIf="customerPage === 1">{{i+1}}</td>
                                     <td nzWidth="5rem" *ngIf="customerPage > 1">{{((customerPage-1)*customerPageSize)+(i+1)}}</td>
                                     <td>
-                                        <a [routerLink]="['/customer/view-customer']" [queryParams]="{id:item.id,tabSection:0}"> {{item?.customer_name ? item?.customer_name : '-'}} </a>
+                                        <a [routerLink]="['/customer/view-customer']" [queryParams]="{id:item.customerid,tabSection:0}"> {{item?.customer_name ? item?.customer_name : '-'}} </a>
                                         </td>
                                     <td>{{item?.loan_amount}} </td>
                                     <td>{{item?.loan_count}}</td>
