@@ -1413,6 +1413,52 @@
                     </div>
                 </nz-card>
 
+
+                <nz-page-header class="header_bg_dark" [nzTitle]="kycDetails">
+                    <ng-template #kycDetails>
+                        <div class="d-flex px-3">
+                            <i nz-icon nzType="file" class="mr-3 text-white align-self-center" nzTheme="outline"></i>
+                            <h6 class="mb-0 align-self-center text-white font-weight-semmibold">
+                                KYC Details
+                            </h6>
+                        </div>
+                    </ng-template>
+                </nz-page-header>
+                <nz-card class="card-bg-light">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="d-block mb-5">
+                                <div class="d-flex align-items-center">
+                                    <h6 class="mb-0">
+                                       GST Number:<span class="text-muted ml-3"> {{distributorFirmDetails?.gst_number}}</span>
+                                    </h6>
+                                    <!-- <a class="text-primary mb-1 mr-3" nz-tooltip nzTooltipTitle="View Document"
+                                        *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file"
+                                        (click)="_currDocumentData = item; isModalVisible = true; modalAction = 'view';">
+                                        <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a> -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="d-block mb-5">
+                                <div class="d-flex align-items-center">
+                                    <h6 class="mb-0">
+                                        PAN Number:<span class="text-muted ml-3"> {{distributorFirmDetails?.pan_number}}</span>
+                                    </h6>
+                                    <!-- <a class="text-primary mb-1 mr-3" nz-tooltip nzTooltipTitle="View Document"
+                                        *ngIf="item?.require_front_back ? (item?.document_file_front && item?.document_file_back) : item?.document_file"
+                                        (click)="_currDocumentData = item; isModalVisible = true; modalAction = 'view';">
+                                        <i nz-icon nzType="eye" class="text-primary" nzTheme="outline"></i></a> -->
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </nz-card>
+
+
+
                 <nz-page-header class="header_bg_dark" [nzTitle]="docDetails">
                     <ng-template #docDetails>
                         <div class="d-flex px-3">

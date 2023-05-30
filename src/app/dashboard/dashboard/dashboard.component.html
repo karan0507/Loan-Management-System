@@ -86,14 +86,14 @@
                                
                                     <tr>
                                     <td></td>
-                                    <td class="font-weight-semibold">{{loanTableList[2]?.total_loan_amount}} </td>
-                                    <td class="font-weight-semibold">{{loanTableList[2]?.total_loan_count}}</td>
-                                    <td class="font-weight-semibold">{{loanTableList[2]?.total_loan_repayments}}</td>
-                                    <td class="font-weight-semibold">{{loanTableList[2]?.total_outstanding_amount}} </td>
-                                    <td class="font-weight-semibold">{{loanTableList[2]?.total_interest_earned}} </td>
-                                    <td class="font-weight-semibold">{{loanTableList[2]?.total_fees_earned}} </td>
-                                    <td class="font-weight-semibold">{{loanTableList[2]?.total_income_earned}} </td>
-                                    <td class="font-weight-semibold">{{loanTableList[2]?.average_laon_bok}} </td>
+                                    <td class="font-weight-bold">{{loanTableList[2]?.total_loan_amount}} </td>
+                                    <td class="font-weight-bold">{{loanTableList[2]?.total_loan_count}}</td>
+                                    <td class="font-weight-bold">{{loanTableList[2]?.total_loan_repayments}}</td>
+                                    <td class="font-weight-bold">{{loanTableList[2]?.total_outstanding_amount}} </td>
+                                    <td class="font-weight-bold">{{loanTableList[2]?.total_interest_earned}} </td>
+                                    <td class="font-weight-bold">{{loanTableList[2]?.total_fees_earned}} </td>
+                                    <td class="font-weight-bold">{{loanTableList[2]?.total_income_earned}} </td>
+                                    <td class="font-weight-bold">{{loanTableList[2]?.average_laon_bok}} </td>
                                     </tr>
                             
                     </ng-container>
@@ -166,10 +166,13 @@
                         </thead>
                         <tbody>
                             <ng-container *ngFor="let item of distributorTableList; index as i">
-                                <tr *ngIf="i !== distributorPageSize">
+                                <tr *ngIf="i !== distributorTableList.length - 1">
                                     <td nzWidth="4rem" *ngIf="distributorPage == 1">{{i+1}}</td>
                                     <td nzWidth="4rem" *ngIf="distributorPage > 1">{{( (distributorPage-1) * distributorPageSize) + (i+1)}}</td>
-                                    <td>{{item?.customer_name ? item?.customer_name : '-'}} </td>
+                                    
+                                    <td>
+                                        <a [routerLink]="['/distributors/view-distributor']" [queryParams]="{id:item.id,tabSection:0}"> {{item?.customer_name ? item?.customer_name : '-'}} </a>
+                                        </td>
                                     <td>{{item?.loan_amount}} </td>
                                     <td>{{item?.loan_count}}</td>
                                     <td>{{item?.loan_repayments}}</td>
@@ -179,17 +182,17 @@
                                     <td>{{item?.total_income_earned}} </td>
                                     <td>{{item?.average_laon_bok}} </td>
                                 </tr>
-                                <tr *ngIf="i == distributorPageSize">
+                                <tr *ngIf="i == distributorTableList.length - 1">
                                     <td> </td>
                                     <td> </td>
-                                    <td class="font-weight-semibold">{{item?.total_loan_amount}} </td>
-                                    <td class="font-weight-semibold">{{item?.total_loan_count}}</td>
-                                    <td class="font-weight-semibold">{{item?.total_loan_repayments}}</td>
-                                    <td class="font-weight-semibold">{{item?.total_outstanding_amount}} </td>
-                                    <td class="font-weight-semibold">{{item?.total_interest_earned}} </td>
-                                    <td class="font-weight-semibold">{{item?.total_fees_earned}} </td>
-                                    <td class="font-weight-semibold">{{item?.total_income_earned}} </td>
-                                    <td class="font-weight-semibold">{{item?.average_laon_bok}} </td>
+                                    <td class="font-weight-bold">{{item?.total_loan_amount}} </td>
+                                    <td class="font-weight-bold">{{item?.total_loan_count}}</td>
+                                    <td class="font-weight-bold">{{item?.total_loan_repayments}}</td>
+                                    <td class="font-weight-bold">{{item?.total_outstanding_amount}} </td>
+                                    <td class="font-weight-bold">{{item?.total_interest_earned}} </td>
+                                    <td class="font-weight-bold">{{item?.total_fees_earned}} </td>
+                                    <td class="font-weight-bold">{{item?.total_income_earned}} </td>
+                                    <td class="font-weight-bold">{{item?.average_laon_bok}} </td>
                                 </tr>
                     </ng-container>
                     </tbody>
@@ -262,12 +265,14 @@
                         </thead>
                         <tbody>
                             <ng-container *ngFor="let item of customerTableList; index as i">
-                                <tr *ngIf="i != customerPageSize">
+                                <tr *ngIf="i != customerTableList.length - 1">
                                     <!-- <td nzWidth="3rem" [nzExpand]="expandSet.has(i)"
                                         (nzExpandChange)="onExpandChange(i, $event,item)"></td> -->
                                     <td nzWidth="5rem" *ngIf="customerPage === 1">{{i+1}}</td>
                                     <td nzWidth="5rem" *ngIf="customerPage > 1">{{((customerPage-1)*customerPageSize)+(i+1)}}</td>
-                                    <td>{{item?.customer_name ? item?.customer_name : '-'}} </td>
+                                    <td>
+                                        <a [routerLink]="['/customer/view-customer']" [queryParams]="{id:item.id,tabSection:0}"> {{item?.customer_name ? item?.customer_name : '-'}} </a>
+                                        </td>
                                     <td>{{item?.loan_amount}} </td>
                                     <td>{{item?.loan_count}}</td>
                                     <td>{{item?.loan_repayments}}</td>
@@ -277,17 +282,17 @@
                                     <td>{{item?.total_income_earned}} </td>
                                     <td>{{item?.average_laon_bok}} </td>
                                 </tr>
-                                <tr *ngIf="i == customerPageSize">
+                                <tr *ngIf="i == customerTableList.length - 1">
                                     <td> </td>
                                     <td> </td>
-                                    <td class="font-weight-semibold">{{item?.total_loan_amount}} </td>
-                                    <td class="font-weight-semibold">{{item?.total_loan_count}}</td>
-                                    <td class="font-weight-semibold">{{item?.total_loan_repayments}}</td>
-                                    <td class="font-weight-semibold">{{item?.total_outstanding_amount}} </td>
-                                    <td class="font-weight-semibold">{{item?.total_interest_earned}} </td>
-                                    <td class="font-weight-semibold">{{item?.total_fees_earned}} </td>
-                                    <td class="font-weight-semibold">{{item?.total_income_earned}} </td>
-                                    <td class="font-weight-semibold">{{item?.average_laon_bok}} </td>
+                                    <td class="font-weight-bold">{{item?.total_loan_amount}} </td>
+                                    <td class="font-weight-bold">{{item?.total_loan_count}}</td>
+                                    <td class="font-weight-bold">{{item?.total_loan_repayments}}</td>
+                                    <td class="font-weight-bold">{{item?.total_outstanding_amount}} </td>
+                                    <td class="font-weight-bold">{{item?.total_interest_earned}} </td>
+                                    <td class="font-weight-bold">{{item?.total_fees_earned}} </td>
+                                    <td class="font-weight-bold">{{item?.total_income_earned}} </td>
+                                    <td class="font-weight-bold">{{item?.average_laon_bok}} </td>
                                 </tr>
                     </ng-container>
                     </tbody>

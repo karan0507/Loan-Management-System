@@ -27,37 +27,12 @@
 
 <section>
     <div class="row mt-3 mb-5">
-        <div class="col-md-6">
+        <!-- <div class="col-md-6"> -->
             <!-- <input type="text" class="form-control" (keydown.enter)="$event.preventDefault()" placeholder="Search Nearest Location" autocorrect="off" autocapitalize="off" spellcheck="off" type="text" #search> -->
-        </div>
-        <div class="col-md-6"></div>
-        <div class="col-lg-6" style="height: 350px; margin: auto;">
+        <!-- </div> -->
+        <div class="col-md-6">
 
-
-            <!-- <agm-map [latitude]="lat" class="h-100" [longitude]="lng" [fitBounds]="true" zoom="8">
-                <section *ngFor="let coordinate of trakingList[0]['coordinate_details']; let i = index">
-                    <agm-marker  [latitude]="coordinate.latitude" [longitude]="coordinate.longitude"
-                        [agmFitBounds]="true" [label]="{ color: (i == (trakingList[0]['coordinate_details'].length - 1))? '#ffff' : '#00FF00',background:'#267874', fontWeight: 'bold', text: (i + 1).toString() }">
-                        <agm-info-window [disableAutoPan]="false" style="height: 20vh; max-height:unset ;">
-                            <ng-container class="p-3">
-                                <ul>
-                                    <li> <b>Name:</b> Rahul </li>
-                                </ul>
-                            </ng-container>
-                              </agm-info-window>
-                    </agm-marker>
-                    <agm-polyline [visible]="true" [strokeWeight]="3" [strokeColor]="'#000000'">
-                        <agm-polyline-point *ngFor="let coordinate of trakingList[0]['coordinate_details']; let i=index"
-                            [latitude]="coordinate.latitude" [longitude]="coordinate.longitude">
-
-                        </agm-polyline-point>
-                    </agm-polyline>
-                </section>
-
-            </agm-map> -->
-
-
-            <!-- <agm-map [latitude]="lat" [longitude]="lng" class="h-100">
+            <agm-map [latitude]="lat" [longitude]="lng" >
                 <agm-marker *ngFor="let data of trakingList" [latitude]="data?.latitude" [longitude]="data?.longitude"
                     [markerDraggable]="true"></agm-marker>
                 <agm-polyline [visible]="true" [strokeWeight]="3" [strokeColor]="'#07b57a'">
@@ -66,13 +41,14 @@
 
                     </agm-polyline-point>
                 </agm-polyline>
-            </agm-map> -->
+            </agm-map>
 
-            <!-- <agm-map #gm [latitude]="lat" [longitude]="lng" class="h-100" [zoom]="14" [backgroundColor]="'transparent'">
+            <agm-map #gm [latitude]="lat" [longitude]="lng" class="h-100" [zoom]="14" [backgroundColor]="'transparent'">
                 <agm-marker [latitude]="lat" [longitude]="lng" [title]="'Agent'"> </agm-marker>
-            </agm-map> -->
+            </agm-map>
         </div>
-        <div class="col-lg-6">
+       
+        <div class="col-md-6">
             <nz-card class="h-100">
                 <div class="d-flex justify-content-between align-items-center">
                     <h4 class="mb-5 font-weight-semibold">Delivery Tracking</h4>
