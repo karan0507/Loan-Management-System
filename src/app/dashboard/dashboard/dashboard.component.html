@@ -169,7 +169,6 @@
                                 <tr *ngIf="i !== distributorTableList.length - 1">
                                     <td nzWidth="4rem" *ngIf="distributorPage == 1">{{i+1}}</td>
                                     <td nzWidth="4rem" *ngIf="distributorPage > 1">{{( (distributorPage-1) * distributorPageSize) + (i+1)}}</td>
-                                    
                                     <td>
                                         <a [routerLink]="['/distributors/view-distributor']" [queryParams]="{id:item.firm_id,tabSection:0}"> {{item?.firm_name ? item?.firm_name : '-'}} </a>
                                         </td>
