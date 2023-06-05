@@ -115,7 +115,13 @@ export class PayoutListComponent implements OnInit {
     this.http.getPayoutList(data).subscribe((res: any) => {
       if (res?.success) {
         if (type == 'exportPayouts') {
-          FileSaver.saveAs(res.data, 'Payouts.csv');
+          if(expType == 'zip'){
+            FileSaver.saveAs(res.data[0], 'Payouts.csv');
+            FileSaver.saveAs(res.data[1], 'Payouts.csv');
+          }else{
+            FileSaver.saveAs(res.data, 'Payouts.csv');
+          }
+          
           this.message.success('Payouts Data exported Successfully');
           this.isExportLoading['zip'] = false
           this.isExportLoading['plain'] = false
