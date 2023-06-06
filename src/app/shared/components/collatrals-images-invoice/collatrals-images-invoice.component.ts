@@ -35,7 +35,7 @@ export class CollatralsImagesInvoiceComponent implements OnInit {
         this.imageArray[index]['collateral_rekognition'] = JSON.parse(data)
       }else{
         let data = '';
-        this.imageArray[index]['collateral_rekognition'] = JSON.parse(data)
+        // this.imageArray[index]['collateral_rekognition'] = JSON.parse(data)
       }
     }
     }

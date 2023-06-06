@@ -192,5 +192,5 @@
 
 <section *ngIf="isVisibleImages">
     <app-collatrals-images-invoice [isVisibleImages]="isVisibleImages" [insideModal]="insideModal" [title]="title"
-        [imageArray]="imageArray" [blockImage]="blockImage"></app-collatrals-images-invoice>
+        [imageArray]="imageArray" [blockImage]="blockImage" (closeModal)="insideModal = false;isVisibleImages = false"></app-collatrals-images-invoice>
 </section>

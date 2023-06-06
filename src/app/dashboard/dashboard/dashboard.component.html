@@ -6,7 +6,8 @@
     <nz-select class="mb-2 mr-2" style="min-width: 14rem;" nzAllowClear nzShowSearch
         nzPlaceHolder="Filter By Jeweller Partner" [(ngModel)]="distributorFilter"
         (nzFocus)=" global.getDataForKeyEvent('distributor', null)"
-        (nzOnSearch)=" global.getDataForKeyEvent('distributor',$event)" (ngModelChange)="onMultipleApiCall(); renderChartJs = false;renderChartJs2 = false">
+        (nzOnSearch)=" global.getDataForKeyEvent('distributor',$event)"
+        (ngModelChange)="onMultipleApiCall(); renderChartJs = false;renderChartJs2 = false">
 
         <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
             <span nz-icon nzType="loading" class="loading-icon"></span>
@@ -18,7 +19,8 @@
     </nz-select>
     <nz-select class="mb-2" style="min-width: 14rem;" nzShowSearch nzPlaceHolder="Filter By Jeweller Partner"
         [(ngModel)]="currentBranchFilter" (nzFocus)=" global.getDataForKeyEvent('branch', null)"
-        (nzOnSearch)=" global.getDataForKeyEvent('branch',$event)" (ngModelChange)="onMultipleApiCall(); renderChartJs = false;renderChartJs2 = false">
+        (nzOnSearch)=" global.getDataForKeyEvent('branch',$event)"
+        (ngModelChange)="onMultipleApiCall(); renderChartJs = false;renderChartJs2 = false">
         <!-- <nz-option *ngIf="global.isLoading" nzDisabled nzCustomContent>
             <span nz-icon nzType="loading" class="loading-icon"></span>
             Loading Data...
@@ -29,17 +31,18 @@
     </nz-select>
 </div>
 <nz-card [nzTitle]="'Overall Metrics'">
-<div class="row">
-    <div class="col-md-12">
-        <nz-range-picker [(ngModel)]="loanDateTabeFilter" (ngModelChange)="getLoanTable()" 
-        class="mb-2 mr-2" [nzRanges]="customRanges"></nz-range-picker>
-    </div>
-    <div class="col-md-12">
+    <div class="row">
+        <div class="col-md-12">
+            <nz-range-picker [(ngModel)]="loanDateTabeFilter" (ngModelChange)="getLoanTable()" class="mb-2 mr-2"
+                [nzRanges]="customRanges"></nz-range-picker>
+        </div>
+        <div class="col-md-12">
             <div class="totalCount">
                 <section>
-                    <nz-table #basicTable [nzData]="loanTableList" [nzTotal]="loan_total_count" [nzFrontPagination]="false"
-                        [nzShowSizeChanger]="false" [nzPageIndex]="loanPage" [nzShowSizeChanger]="true"
-                        [nzPageSize]="loanPageSize" [nzLoading]="api_call_loader['loanTable']"
+                    <nz-table #basicTable [nzData]="loanTableList" [nzTotal]="loan_total_count"
+                        [nzFrontPagination]="false" [nzShowSizeChanger]="false" [nzPageIndex]="loanPage"
+                        [nzShowSizeChanger]="true" [nzPageSize]="loanPageSize"
+                        [nzLoading]="api_call_loader['loanTable']"
                         (nzQueryParams)=" loanTableList[0] ? getLoanTable() : ''"
                         [nzScroll]="{ x: '1600px', y: '50vh' }">
                         <thead>
@@ -55,7 +58,7 @@
                                 <th>Fees Earned</th>
                                 <th>Total Income Earned</th>
                                 <th>Average Loan Book</th>
-                                
+
                                 <!-- <th nzWidth="5rem" nzRight>Action</th> -->
                             </tr>
                         </thead>
@@ -83,8 +86,8 @@
                                     <td>{{loanTableList[1]?.total_income_earned}} </td>
                                     <td>{{loanTableList[1]?.average_laon_bok}} </td>
                                 </tr>
-                               
-                                    <tr>
+
+                                <tr>
                                     <td></td>
                                     <td class="font-weight-bold">{{loanTableList[2]?.total_loan_amount}} </td>
                                     <td class="font-weight-bold">{{loanTableList[2]?.total_loan_count}}</td>
@@ -94,15 +97,15 @@
                                     <td class="font-weight-bold">{{loanTableList[2]?.total_fees_earned}} </td>
                                     <td class="font-weight-bold">{{loanTableList[2]?.total_income_earned}} </td>
                                     <td class="font-weight-bold">{{loanTableList[2]?.average_laon_bok}} </td>
-                                    </tr>
-                            
-                    </ng-container>
-                    </tbody>
+                                </tr>
+
+                            </ng-container>
+                        </tbody>
                     </nz-table>
                 </section>
             </div>
+        </div>
     </div>
-</div>
 </nz-card>
 
 <nz-card nzTitle="Jeweller Metrics">
@@ -118,18 +121,19 @@
                             nzType="search"></i></button>
                 </ng-template>
                 <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
-                    (click)="jewelerSearchValue = null; jewelerDate = null; jewelerStatus = null;getDistributorTable()" class="ml-2">
+                    (click)="jewelerSearchValue = null; jewelerDate = null; jewelerStatus = null;getDistributorTable()"
+                    class="ml-2">
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
             <div class="col-xl-8 mb-0 d-flex justify-content-xl-end flex-wrap">
-                <nz-range-picker [(ngModel)]="jewelerDate" (ngModelChange)="getDistributorTable()" 
-                class="mb-2 mr-2" [nzRanges]="customRanges"></nz-range-picker>
-                
-                <nz-select class="mb-2 mr-2" style="min-width: 10rem;" [(ngModel)]="jewelerStatus" nzShowSearch nzAllowClear
-                    (ngModelChange)="getDistributorTable()" nzPlaceHolder="Filter By Status">
-                    <nz-option [nzValue]="6" [nzLabel]="'Close'">   </nz-option>
-                    <nz-option [nzValue]="17" [nzLabel]="'Active'">   </nz-option>
+                <nz-range-picker [(ngModel)]="jewelerDate" (ngModelChange)="getDistributorTable()" class="mb-2 mr-2"
+                    [nzRanges]="customRanges"></nz-range-picker>
+
+                <nz-select class="mb-2 mr-2" style="min-width: 10rem;" [(ngModel)]="jewelerStatus" nzShowSearch
+                    nzAllowClear (ngModelChange)="getDistributorTable()" nzPlaceHolder="Filter By Status">
+                    <nz-option [nzValue]="6" [nzLabel]="'Close'"> </nz-option>
+                    <nz-option [nzValue]="17" [nzLabel]="'Active'"> </nz-option>
                 </nz-select>
             </div>
         </div>
@@ -142,10 +146,11 @@
                     </div>
                 </ng-template>
                 <section>
-                    <nz-table #basicTable [nzData]="distributorTableList" [nzTotal]="distributor_total_count" [nzFrontPagination]="false"
-                        [nzShowSizeChanger]="true" [nzPageIndex]="distributorPage"
+                    <nz-table #basicTable [nzData]="distributorTableList" [nzTotal]="distributor_total_count"
+                        [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="distributorPage"
                         [nzPageSize]="distributorPageSize" [nzLoading]="api_call_loader['jwellerTable']"
-                        [nzShowTotal]="botTotalCountDistributor" (nzQueryParams)=" distributorTableList[0] ? getDistributorTable() : ''"
+                        [nzShowTotal]="botTotalCountDistributor"
+                        (nzQueryParams)=" distributorTableList[0] ? getDistributorTable() : ''"
                         [nzScroll]="{ x: '1600px', y: '50vh' }">
                         <thead>
                             <tr>
@@ -160,7 +165,7 @@
                                 <th>Fees Earned</th>
                                 <th>Total Income Earned</th>
                                 <th>Average Loan Book</th>
-                                
+
                                 <!-- <th nzWidth="5rem" nzRight>Action</th> -->
                             </tr>
                         </thead>
@@ -168,10 +173,13 @@
                             <ng-container *ngFor="let item of distributorTableList; index as i">
                                 <tr *ngIf="i !== distributorTableList.length - 1">
                                     <td nzWidth="4rem" *ngIf="distributorPage == 1">{{i+1}}</td>
-                                    <td nzWidth="4rem" *ngIf="distributorPage > 1">{{( (distributorPage-1) * distributorPageSize) + (i+1)}}</td>
+                                    <td nzWidth="4rem" *ngIf="distributorPage > 1">{{( (distributorPage-1) *
+                                        distributorPageSize) + (i+1)}}</td>
                                     <td>
-                                        <a [routerLink]="['/distributors/view-distributor']" [queryParams]="{id:item.firm_id,tabSection:0}"> {{item?.firm_name ? item?.firm_name : '-'}} </a>
-                                        </td>
+                                        <a [routerLink]="['/distributors/view-distributor']"
+                                            [queryParams]="{id:item.firm_id,tabSection:0}"> {{item?.firm_name ?
+                                            item?.firm_name : '-'}} </a>
+                                    </td>
                                     <td>{{item?.loan_amount}} </td>
                                     <td>{{item?.loan_count}}</td>
                                     <td>{{item?.loan_repayments}}</td>
@@ -193,8 +201,8 @@
                                     <td class="font-weight-bold">{{item?.total_income_earned}} </td>
                                     <td class="font-weight-bold">{{item?.average_laon_bok}} </td>
                                 </tr>
-                    </ng-container>
-                    </tbody>
+                            </ng-container>
+                        </tbody>
                     </nz-table>
                 </section>
             </div>
@@ -216,18 +224,19 @@
                             nzType="search"></i></button>
                 </ng-template>
                 <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
-                    (click)="customerSearchValue = null; customerDate = null; customerStatus = null;getCustomerTable()" class="ml-2">
+                    (click)="customerSearchValue = null; customerDate = null; customerStatus = null;getCustomerTable()"
+                    class="ml-2">
                     <i nz-icon nzType="undo"></i>
                 </button>
             </div>
             <div class="col-xl-8 mb-0 d-flex justify-content-xl-end flex-wrap">
-                <nz-range-picker [(ngModel)]="customerDate" (ngModelChange)="getCustomerTable()" 
-                class="mb-2 mr-2" [nzRanges]="customRanges"></nz-range-picker>
-                
-                <nz-select class="mb-2 mr-2" style="min-width: 10rem;" [(ngModel)]="customerStatus" nzShowSearch nzAllowClear
-                    (ngModelChange)="getCustomerTable()" nzPlaceHolder="Filter By Status">
-                    <nz-option [nzValue]="6" [nzLabel]="'Close'">   </nz-option>
-                    <nz-option [nzValue]="17" [nzLabel]="'Active'">   </nz-option>
+                <nz-range-picker [(ngModel)]="customerDate" (ngModelChange)="getCustomerTable()" class="mb-2 mr-2"
+                    [nzRanges]="customRanges"></nz-range-picker>
+
+                <nz-select class="mb-2 mr-2" style="min-width: 10rem;" [(ngModel)]="customerStatus" nzShowSearch
+                    nzAllowClear (ngModelChange)="getCustomerTable()" nzPlaceHolder="Filter By Status">
+                    <nz-option [nzValue]="6" [nzLabel]="'Close'"> </nz-option>
+                    <nz-option [nzValue]="17" [nzLabel]="'Active'"> </nz-option>
                 </nz-select>
             </div>
         </div>
@@ -240,10 +249,11 @@
                     </div>
                 </ng-template>
                 <section>
-                    <nz-table #basicTable [nzData]="customerTableList" [nzTotal]="customer_total_count" [nzFrontPagination]="false"
-                        [nzShowSizeChanger]="true" [nzPageIndex]="customerPage" [nzShowSizeChanger]="true"
-                        [nzPageSize]="customerPageSize" [nzLoading]="api_call_loader['jwellerTable']"
-                        [nzShowTotal]="botTotalCountcustomer" (nzQueryParams)=" customerTableList[0] ? getCustomerTable($event) : ''"
+                    <nz-table #basicTable [nzData]="customerTableList" [nzTotal]="customer_total_count"
+                        [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="customerPage"
+                        [nzShowSizeChanger]="true" [nzPageSize]="customerPageSize"
+                        [nzLoading]="api_call_loader['jwellerTable']" [nzShowTotal]="botTotalCountcustomer"
+                        (nzQueryParams)=" customerTableList[0] ? getCustomerTable($event) : ''"
                         [nzScroll]="{ x: '1600px', y: '50vh' }">
                         <thead>
                             <tr>
@@ -258,7 +268,7 @@
                                 <th>Fees Earned</th>
                                 <th>Total Income Earned</th>
                                 <th>Average Loan Book</th>
-                                
+
                                 <!-- <th nzWidth="5rem" nzRight>Action</th> -->
                             </tr>
                         </thead>
@@ -268,12 +278,15 @@
                                     <!-- <td nzWidth="3rem" [nzExpand]="expandSet.has(i)"
                                         (nzExpandChange)="onExpandChange(i, $event,item)"></td> -->
                                     <td nzWidth="5rem" *ngIf="customerPage === 1">{{i+1}}</td>
-                                    <td nzWidth="5rem" *ngIf="customerPage > 1">{{((customerPage-1)*customerPageSize)+(i+1)}}</td>
+                                    <td nzWidth="5rem" *ngIf="customerPage > 1">
+                                        {{((customerPage-1)*customerPageSize)+(i+1)}}</td>
                                     <td>
-                                        <a [routerLink]="['/customer/view-customer']" [queryParams]="{id:item.customerid,tabSection:0}"> {{item?.customer_name ? item?.customer_name : '-'}} </a>
-                                        </td>
+                                        <a [routerLink]="['/customer/view-customer']"
+                                            [queryParams]="{id:item.customerid,tabSection:0}"> {{item?.customer_name ?
+                                            item?.customer_name : '-'}} </a>
+                                    </td>
                                     <td>{{item?.loan_amount}} </td>
-                                    <td>{{item?.loan_count}}</td>
+                                    <td><label class="pointer" (click)="loanCountList = item?.loan_unique_id; isLoanCount = true;">{{item?.loan_count}}</label></td>
                                     <td>{{item?.loan_repayments}}</td>
                                     <td>{{item?.outstanding_amount}} </td>
                                     <td>{{item?.interest_earned}} </td>
@@ -293,8 +306,8 @@
                                     <td class="font-weight-bold">{{item?.total_income_earned}} </td>
                                     <td class="font-weight-bold">{{item?.average_laon_bok}} </td>
                                 </tr>
-                    </ng-container>
-                    </tbody>
+                            </ng-container>
+                        </tbody>
                     </nz-table>
                 </section>
             </div>
@@ -437,11 +450,12 @@
             </div>
             <div>
                 <div class="row mt-3">
-                  <div *ngIf="renderChartJs2">
-                    <canvas ngChartjs [datasets]="lineChartData" [labels]="lineChartLabels" [options]="lineChartOptions"
-                    [colors]="lineChartColors" [legend]="lineChartLegend" [chartType]="lineChartType">
-                </canvas>
-                  </div>
+                    <div *ngIf="renderChartJs2">
+                        <canvas ngChartjs [datasets]="lineChartData" [labels]="lineChartLabels"
+                            [options]="lineChartOptions" [colors]="lineChartColors" [legend]="lineChartLegend"
+                            [chartType]="lineChartType">
+                        </canvas>
+                    </div>
                 </div>
             </div>
 
@@ -556,3 +570,12 @@
     </div>
 
 </div>
+
+<nz-modal [(nzVisible)]="isLoanCount" [nzTitle]="'Loans'" [nzClosable]="true "
+    (nzOnCancel)="this.isLoanCount=false" [nzFooter]="null" [nzWidth]="1000">
+    <div class="d-flex">
+        <nz-tag *ngFor="let data of loanCountList" [nzColor]="'#66A5AE33'"
+            style="min-width: 7rem;" class="text-dark font-size-14 text-center">
+            {{data}}</nz-tag>
+    </div>
+</nz-modal>
