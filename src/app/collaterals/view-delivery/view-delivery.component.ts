@@ -224,13 +224,11 @@ export class ViewDeliveryComponent implements OnInit {
   insideModal: any
   isVisibleImages: any
   showModalInvoice(data): void {
-    this.imageArray = []
-    console.log('Out');
+    this.imageArray = [];
     if (data?.length > 0) {
       data.forEach(element => {
         this.imageArray.push({ collateral_images: element, collateral_rekognition: [] })
       });
-      console.log('In');
       this.title = "Package Images";
       this.insideModal = true;
       this.isVisibleImages = true;
