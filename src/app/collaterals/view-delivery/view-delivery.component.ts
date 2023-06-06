@@ -224,6 +224,7 @@ export class ViewDeliveryComponent implements OnInit {
   insideModal: any
   isVisibleImages: any
   showModalInvoice(data): void {
+    this.imageArray = [];
     if (data?.length > 0) {
       data.forEach(element => {
         this.imageArray.push({ collateral_images: element, collateral_rekognition: [] })

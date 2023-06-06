@@ -11,6 +11,8 @@ import * as moment from 'moment';
   styleUrls: ['./dashboard.component.css']
 })
 export class DashboardComponent implements OnInit {
+  isLoanCount : boolean = false;
+  loanCountList : any= []
   distributorFilter: any;
   currentBranchFilter: any = 0;
   statusList: any = []
