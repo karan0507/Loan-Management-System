@@ -181,7 +181,7 @@
                                             item?.firm_name : '-'}} </a>
                                     </td>
                                     <td>{{item?.loan_amount}} </td>
-                                    <td>{{item?.loan_count}}</td>
+                                    <td><label class="pointer" (click)="loanCountList = item?.loan_unique_id; isLoanCount = true;">{{item?.loan_count}}</label></td>
                                     <td>{{item?.loan_repayments}}</td>
                                     <td>{{item?.outstanding_amount}} </td>
                                     <td>{{item?.interest_earned}} </td>
