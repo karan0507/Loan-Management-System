@@ -63,21 +63,22 @@
                 <thead>
                     <tr>
                         <th nzWidth="5rem">Sr no.</th>
-                        <th class="text-left">Loan Id</th>
+                        <th nzWidth="10rem" class="text-left">Loan Id</th>
                         <th nzWidth="10rem" class="text-left">User Details</th>
                         <th nzWidth="10rem" class="text-left">Jeweller Partner</th>
-                        <th>Transaction ID</th>
-                        <th>Transaction Name</th>
+                        <th nzWidth="10rem" class="text-left">Lender</th>
+                        <th nzWidth="10rem">Transaction ID</th>
+                        <th nzWidth="10rem">Transaction Name</th>
                         <!-- <th>Transaction Status</th> -->
-                        <th>Transaction type</th>
+                        <th nzWidth="10rem">Transaction type</th>
                         <!-- <th>Manual Upload</th> -->
                         <!-- <th>Details</th> -->
-                        <th>Transaction Date</th>
-                        <th>Amount Paid</th>
-                        <th>Reason</th>
-                        <th>Status</th>
-                        <th>GST Invoice</th>
-                        <th nzRight>Action</th>
+                        <th nzWidth="10rem">Transaction Date</th>
+                        <th nzWidth="10rem">Amount Paid</th>
+                        <th nzWidth="10rem">Reason</th>
+                        <th nzWidth="10rem">Status</th>
+                        <th nzWidth="10rem">GST Invoice</th>
+                        <th nzRight nzWidth="8rem">Action</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -98,6 +99,13 @@
                         <td nzWidth="10rem" class="text-left">
                             {{data?.loan_detail?.loan_request?.distributor_firm?.firm_name ?
                             data?.loan_detail?.loan_request?.distributor_firm?.firm_name : '-'}}</td>
+                        <td nzWidth="10rem" class="text-left">
+                            <section *ngIf="data?.lender">
+                                <nz-tag *ngFor="let tag of data?.lender; let i = index">
+                                    {{ tag }}
+                                </nz-tag>
+                            </section>
+                        </td>
                         <td>{{data?.txn_unique_id ? data?.txn_unique_id : '-'}}</td>
                         <td>{{data?.txn_name ? data?.txn_name : '-'}}</td>
                         <!-- <td>{{data.transaction_status}}</td> -->

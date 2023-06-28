@@ -130,6 +130,7 @@
                                 <th>Employee Code </th>
                                 <th>Mobile</th>
                                 <th>Email</th>
+                                <th>Designation</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -144,6 +145,8 @@
                                 <td>{{employee?.employee_code ? employee?.employee_code : '-'}} </td>
                                 <td>{{employee?.mobile ? employee?.mobile: '-'}}</td>
                                 <td>{{employee?.email ? employee?.email : '-'}}</td>
+                                <td>{{employee?.designation ? employee?.designation?.designation : '-'}}</td>
+
                             </tr>
                         </tbody>
                     </nz-table>
