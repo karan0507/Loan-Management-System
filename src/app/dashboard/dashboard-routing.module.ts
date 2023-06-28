@@ -14,7 +14,7 @@ const routes: Routes = [
             parent: 'Dashboard',
             permissions: {
                 only: 'view_dashboard',
-                redirectTo: 'authentication/error-1'
+                redirectTo: 'authentication/login'
             }
         }
     }

@@ -62,6 +62,7 @@
                             <th nzWidth="10rem">Loan ID</th>
                             <th nzWidth="10rem">Customer</th>
                             <th nzWidth="10rem">Scheme</th>
+                            <th nzWidth="10rem">Internal Company</th>
                             <th nzWidth="10rem">Loan Amount</th>
                             <th nzWidth="10rem">Total Outstanding</th>
                             <th nzWidth="10rem">Total Interest</th>
@@ -103,6 +104,7 @@
                                 </td>
 
                                 <td nzWidth="10rem">{{item?.scheme_name ? item?.scheme_name : '-'}}</td>
+                                <td nzWidth="10rem">{{item?.internal_company ? item?.internal_company : '-'}}</td>
                                 <td nzWidth="10rem">₹{{item?.loan_amount ? (item?.loan_amount | number:'1.2-2') : '0'}}
                                 </td>
                                 <td nzWidth="10rem">₹{{item?.calculated_details?.outstanding_amount ?
