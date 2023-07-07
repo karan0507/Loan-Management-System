@@ -5,6 +5,7 @@ import * as moment from 'moment';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { HttpService } from 'src/app/shared/services/http.service';
+import * as FileSaver from 'file-saver';
 
 @Component({
   selector: 'app-loans',
@@ -203,10 +204,14 @@ export class LoansComponent implements OnInit {
     if (this.status) {
       params['stakeholder_status'] = this.status
     }
+    params['export_excel'] = "True"
 
-    this.http.exportCommonLMSData(params).subscribe((res: any) => {
+    this.http.getLMSLoansList(params).subscribe((res: any) => {
       if (res) {
-        this.global.lmsGlobalExportLists('LoanList', res)
+        console.log("", res)
+        const generateloader = this.message.loading('Generating File..', { nzDuration: 0 }).messageId;
+        FileSaver.saveAs(res.data, "export_loan_list" + `.csv`)
+        this.message.remove(generateloader);
       }
     })
 
