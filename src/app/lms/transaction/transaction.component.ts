@@ -188,7 +188,9 @@ export class TransactionComponent implements OnInit {
     }
     this.http.exportCommonLMSData(params).subscribe((res: any) => {
       if (res) {
-        this.global.lmsGlobalExportLists('transaction', res)
+        // this.global.lmsGlobalExportLists('transaction', res.data)
+        console.log(res);
+        FileSaver.saveAs(res.data)
       }
     })
 

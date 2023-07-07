@@ -284,7 +284,7 @@ export class HttpService {
   }
 
   public exportCommonLMSData(data) {
-    return this.http.get(this.url + `internal-admin/admin-export-transaction/`, { params: data, responseType: 'blob' })
+    return this.http.get(this.url + `internal-admin/admin-export-transaction/`, { params: data})
   }
 
 
