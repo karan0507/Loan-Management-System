@@ -63,7 +63,7 @@ export class AppVersionComponent implements OnInit {
     this.isModalOpen = true;
     this.appForm = this.fb.group({
       version_number: [this._currAppVersion, [Validators.required]],
-      is_update_compulsory : ['',[]]
+      is_update_compulsory : [false,[]]
     })
   }
 
