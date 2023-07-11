@@ -310,7 +310,50 @@
                                     </td>
                                     <td>{{data?.distributor_user?.designation ? data?.distributor_user?.designation :
                                         '-'}}</td>
-                                    <td>{{ data?.app_version ? data?.app_version : '-'}}</td>
+                                    <td>{{ data?.app_version ? data?.app_version : '-'}}
+                                       
+                                        <span class="ml-3" nz-icon  nzType="info-circle" 
+                                        nz-popover nzPopoverTitle="Device Information" [nzPopoverContent]="popOverContent" 
+                                        nzTheme="outline"></span>
+                                       <ng-template #popOverContent>
+                                       <div class="row">
+                                        <div class="col-md-3">
+                                            <h6> Name:</h6>
+                                        </div>
+                                        <div class="col-md-8">
+                                           {{data?.device_info?.device ? data?.device_info?.device : '--'}}
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <h6>Manufacturer:</h6>
+                                        </div>
+                                        <div class="col-md-8">
+                                           {{data?.device_info?.device_manufacturer ? data?.device_info?.device_manufacturer : '--'}}
+                                        </div>
+
+                                        <div class="col-md-3">
+                                           <h6> Model:</h6>
+                                        </div>
+                                        <div class="col-md-8">
+                                           {{data?.device_info?.device_model ? data?.device_info?.device_model : '--'}}
+                                        </div>
+                                        <div class="col-md-3">
+                                            <h6>Serial Number:</h6>
+                                        </div>
+                                        <div class="col-md-8">
+                                           {{data?.device_info?.device_serial_number ? data?.device_info?.device_serial_number : '--'}}
+                                        </div>
+
+                                        <div class="col-md-3">
+                                           <h6> Type:</h6>
+                                        </div>
+                                        <div class="col-md-8">
+                                           {{data?.device_info?.device_type ? data?.device_info?.device_type : '--'}}
+                                        </div>
+                                       </div>
+                                       </ng-template>
+
+                                    </td>
                                     <td>{{ data?.stakeholder_status ? data?.stakeholder_status : '-'}}</td>
                                     <td>{{ data?.distributor_user?.remarks ? data?.distributor_user?.remarks : '-'}}
                                     </td>

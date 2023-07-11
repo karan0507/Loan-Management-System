@@ -65,6 +65,7 @@
                             <th nzWidth="10rem">Internal Company</th>
                             <th nzWidth="10rem">Loan Amount</th>
                             <th nzWidth="10rem">Total Outstanding</th>
+                            <th nzWidth="10rem">KVIX Interest</th>
                             <th nzWidth="10rem">Total Interest</th>
                             <th nzWidth="10rem">Total Repayment</th>
                             <th nzWidth="10rem">Disbursement Date</th>
@@ -109,16 +110,18 @@
                                 </td>
                                 <td nzWidth="10rem">₹{{item?.calculated_details?.outstanding_amount ?
                                     (item?.calculated_details?.outstanding_amount | number:'1.2-2') : '0'}}</td>
-                                <td nzWidth="10rem">₹{{item?.calculated_details?.interest_cumulative_amount ?
-                                    (item?.calculated_details?.interest_cumulative_amount | number:'1.2-2') : '0'}}</td>
+                                    <td nzWidth="10rem">₹{{item?.calculated_details?.overall_kvix_interest_amount ?
+                                        (item?.calculated_details?.overall_kvix_interest_amount | number:'1.2-2') : '0'}}</td>
+                                    <td nzWidth="10rem">₹{{item?.calculated_details?.overall_interest_amount ?
+                                    (item?.calculated_details?.overall_interest_amount | number:'1.2-2') : '0'}}</td>
                                 <td nzWidth="10rem">₹{{item?.total_repayment_amount ? (item?.total_repayment_amount |
                                     number:'1.2-2') :
                                     '0'}}</td>
                                 <td nzWidth="10rem">{{item?.loan_disbursement?.disbursed_at ?
                                     (item?.loan_disbursement?.disbursed_at | date:'medium') : '-'}}</td>
                                 <td nzWidth="10rem">{{item?.due_date ? (item?.due_date) : '-'}}</td>
-                                <td nzWidth="10rem">₹{{item?.calculated_details?.payout_cumulative_amount ?
-                                    (item?.calculated_details?.payout_cumulative_amount | number:'1.2-2') : '0'}}</td>
+                                <td nzWidth="10rem">₹{{item?.calculated_details?.overall_payout_interest_amount ?
+                                    (item?.calculated_details?.overall_payout_interest_amount | number:'1.2-2') : '0'}}</td>
                                 <td nzWidth="10rem">₹{{item?.paid_payout_amount ? (item?.paid_payout_amount |
                                     number:'1.2-2') : '0'}}</td>
 
