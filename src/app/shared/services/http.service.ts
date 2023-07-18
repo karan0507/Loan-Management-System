@@ -34,6 +34,10 @@ export class HttpService {
   public UserLogin(data): any {
     return this.http.post((this.url + `internal-admin/internal-login/`), data);
   }
+  
+  public getUserOTP(){
+    
+  }
 
   public setPermissionValue(data): any {
     this.globalUserPermissionsData.next(data);

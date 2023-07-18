@@ -41,44 +41,46 @@
   </li> -->
 <!-- </span></ng-template> -->
 <!-- <nz-calendar [nzDateFullCell]="eventsData"></nz-calendar> -->
-<nz-calendar>
-  <ul *nzDateCell="let date" class="events">
-    <ng-container *ngFor="let item of eventsData" [ngSwitch]="date.getDate()">
-      <ng-template #deliveryContent>
-        <div class="d-flex flex-column">
-          <label><span class="text-dark mr-2">Name:</span>{{ (item?.delivery_agent?.first_name ?
-            item?.delivery_agent?.first_name : '') + ' ' + (item?.delivery_agent?.last_name ?
-            item?.delivery_agent?.last_name : '')}} </label>
-          <label><span class="text-dark mr-2">Email:</span>{{ item?.delivery_agent?.email }} </label>
-          <label><span class="text-dark mr-2"># Loans:</span>{{ item?.number_of_loans }} </label>
-          <label><span class="text-dark mr-2">Start Time:</span>{{ item?.start_time }} </label>
-          <label><span class="text-dark mr-2">End Time:</span>{{ item?.end_time }} </label>
-          <label><span class="text-dark mr-2">Type:</span>{{ item?.delivery_type }} </label>
-        </div>
-      </ng-template>
-      <ng-container *ngSwitchCase="item?.scheduled">
-        <section *ngIf="date.getMonth() == item?.month">
-          <li class="bg-secondary mb-2" style="border-radius: 50px;" nz-popover [nzPopoverTitle]="popTitle"
-            [nzPopoverContent]="deliveryContent">
-            <ng-template #popTitle>
-              <label> {{item?.delivery_unique_id}} <span
-                  [ngClass]="item?.delivery_status?.name == 'Cancelled' ? 'text-danger' : (item?.delivery_status?.name == 'Checked In - At Vault' ||
-          item?.delivery_status?.name == 'Trip End' || item?.delivery_status?.name == 'Completed') ? 'text-success' : 'text-warning'"
-                  class="font-size-12 ml-3">({{item?.delivery_status?.name }})</span></label>
-            </ng-template>
-
-            <nz-badge [nzStatus]="item?.status" class="px-2" [nzText]="item.delivery_unique_id"></nz-badge>
-          </li>
-        </section>
-
+<section>
+  <nz-calendar>
+    <ul *nzDateCell="let date" class="events">
+      <ng-container *ngFor="let item of eventsData" [ngSwitch]="date.getDate()">
+        <ng-template #deliveryContent>
+          <div class="d-flex flex-column">
+            <label><span class="text-dark mr-2">Name:</span>{{ (item?.delivery_agent?.first_name ?
+              item?.delivery_agent?.first_name : '') + ' ' + (item?.delivery_agent?.last_name ?
+              item?.delivery_agent?.last_name : '')}} </label>
+            <label><span class="text-dark mr-2">Email:</span>{{ item?.delivery_agent?.email }} </label>
+            <label><span class="text-dark mr-2"># Loans:</span>{{ item?.number_of_loans }} </label>
+            <label><span class="text-dark mr-2">Start Time:</span>{{ item?.start_time }} </label>
+            <label><span class="text-dark mr-2">End Time:</span>{{ item?.end_time }} </label>
+            <label><span class="text-dark mr-2">Type:</span>{{ item?.delivery_type }} </label>
+          </div>
+        </ng-template>
+        <ng-container *ngSwitchCase="item?.scheduled">
+          <section *ngIf="date.getMonth() == item?.month">
+            <li class="bg-secondary mb-2" style="border-radius: 50px;" nz-popover [nzPopoverTitle]="popTitle"
+              [nzPopoverContent]="deliveryContent">
+              <ng-template #popTitle>
+                <label> {{item?.delivery_unique_id}} <span
+                    [ngClass]="item?.delivery_status?.name == 'Cancelled' ? 'text-danger' : (item?.delivery_status?.name == 'Checked In - At Vault' ||
+            item?.delivery_status?.name == 'Trip End' || item?.delivery_status?.name == 'Completed') ? 'text-success' : 'text-warning'"
+                    class="font-size-12 ml-3">({{item?.delivery_status?.name }})</span></label>
+              </ng-template>
+  
+              <nz-badge [nzStatus]="item?.status" class="px-2" [nzText]="item.delivery_unique_id"></nz-badge>
+            </li>
+          </section>
+  
+        </ng-container>
       </ng-container>
+  
+    </ul>
+    <ng-container *nzMonthCell="let month">
+      <div *ngIf="getMonthData(month) as monthData" class="notes-month">
+        <section>{{ monthData }}</section>
+        <span>Backlog number</span>
+      </div>
     </ng-container>
-
-  </ul>
-  <ng-container *nzMonthCell="let month">
-    <div *ngIf="getMonthData(month) as monthData" class="notes-month">
-      <section>{{ monthData }}</section>
-      <span>Backlog number</span>
-    </div>
-  </ng-container>
-</nz-calendar>
+  </nz-calendar>
+</section>
