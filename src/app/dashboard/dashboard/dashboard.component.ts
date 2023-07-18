@@ -145,53 +145,6 @@ export class DashboardComponent implements OnInit {
         reverse: false,
       }
     }]
-    // hover: {
-    //   mode: 'nearest',
-    //   intersect: true
-    // },
-    // elements: {
-    //   line: {
-    //     tension: 0.5
-    //   },
-    //   point: {
-    //     radius: 0
-    //   }
-    // },
-    // scales: {
-    //   xAxes: [{
-    //     gridLines: [{
-    //       display: false,
-    //     }],
-    //     ticks: {
-    //       fontColor: this.themeColors.grayLight,
-    //       display: true,
-    //       beginAtZero: true,
-    //       fontSize: 13,
-    //       padding: 10
-    //     }
-    //   }],
-    //   yAxes: [{
-    //     gridLines: {
-    //       drawBorder: false,
-    //       drawTicks: false,
-    //       borderDash: [3, 4],
-    //       zeroLineWidth: 1,
-    //       zeroLineBorderDash: [3, 4],
-    //       scaleLabel: {
-    //         display: false,
-    //         labelString: 'Value'
-    //       }
-    //     },
-    //     ticks: {
-    //       stepSize: 20,
-    //       display: true,
-    //       beginAtZero: true,
-    //       fontColor: this.themeColors.grayLight,
-    //       fontSize: 13,
-    //       padding: 10
-    //     }
-    //   }],
-    // }
   };
   stackedAreaChartColors: Array<any> = [
     {
@@ -688,4 +641,10 @@ export class DashboardComponent implements OnInit {
     })
   }
 
+  isExportLoading : boolean = false;
+  // exportDashboardData(){
+  //   this.http.exportDashboardData().subscribe((res:any)=>{
+  //     if(res.success){}
+  //   })
+  // }
 }

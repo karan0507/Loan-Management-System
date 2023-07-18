@@ -11,6 +11,7 @@ import { HttpService } from 'src/app/shared/services/http.service';
 })
 
 export class Login1Component {
+      _currentSection = 'non_otp';
       token: string | undefined;
       loginForm: FormGroup;
       forgetForm: FormGroup;
@@ -65,7 +66,7 @@ export class Login1Component {
             // });
             this.loginForm = this.fb.group({
                   email: [null, [Validators.required]],
-                  password: [null, [Validators.required]],
+                  // password: [null, [Validators.required]],
                   // recaptcha:[null,[Validators.required]]
             });
             this.forgetForm = this.fb.group({
@@ -105,7 +106,7 @@ export class Login1Component {
                   else {
                         let data = new FormData();
                         data.append('username', form.value.email)
-                        data.append('password', form.value.password)
+                        // data.append('password', form.value.password)
                         this.api_calling_loader = true
                         this.http.UserLogin(data).subscribe((res) => {
                               this.api_calling_loader = false
@@ -145,6 +146,8 @@ export class Login1Component {
                   }
             }
       }
+
+
       VerifyOtp() {
             if (this.otpBoxValue.length < 4) {
                   this.message.error('Please enter 4 digit OTP')
