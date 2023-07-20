@@ -143,7 +143,7 @@
                                 <td><span nz-icon nzType="eye"
                                         [ngClass]="item?.is_seen ? 'text-success' : 'text-danger'" class="pointer"
                                         nzTheme="outline"
-                                        (click)="_currentTemplateData = item?.message; isViewTemplate = true;is_sub_view = false"></span>
+                                        (click)="_currentTemplateData = item?.message; is_sub_view = false; isViewTemplate = true;is_sub_view = false"></span>
                                 </td>
                                 <td>
                                     <button *ngIf="item?.user_list[0] else viewNoUser" nz-button nzType="link"
