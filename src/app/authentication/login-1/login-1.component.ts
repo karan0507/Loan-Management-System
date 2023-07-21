@@ -193,7 +193,7 @@ export class Login1Component {
             this.http.verifyUserOtpPassword(data).subscribe((res: any) => {
                   this.api_calling['confirmOtp'] = false
                   if (res.success) {
-                        this.message.success(res.message);
+                        // this.message.success(res.message);
                         localStorage.setItem('kvix_user_data', JSON.stringify(res.data));
                                     if (localStorage.getItem('kvix_user_data')) {
                                           let check_token_exists = []
