@@ -35,8 +35,8 @@ export class HttpService {
     return this.http.post((this.url + `internal-admin/internal-login/`), data);
   }
   
-  public getUserOTP(){
-    
+  public getUserOTP(data){
+    return this.http.post((this.url + `internal-admin/internal-email-login/`), data);
   }
 
   public setPermissionValue(data): any {
@@ -60,7 +60,7 @@ export class HttpService {
   }
 
   public verifyUserOtpPassword(data) {
-    return this.http.post((this.url + `internal-admin/internal-forgot-password-verify-otp/`), data);
+    return this.http.post((this.url + `internal-admin/internal-email-otp_verify/`), data);
   }
 
 

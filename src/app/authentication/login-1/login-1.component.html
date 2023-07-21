@@ -70,7 +70,7 @@
                                             Password?</a>
                                     </div>
                                     <button nz-button class="w-100 mb-5 mt-3 border-0" [nzLoading]="api_calling_loader"
-                                        [nzType]="'primary'">Send OTP</button>
+                                        [nzType]="'primary'" [disabled]="loginForm.invalid">Send OTP</button>
                                     <div class="d-flex align-items-center justify-content-between">
                                         <a class="font-size-13 text-dark text-primary"
                                             (click)="openPrivacyPolicy()">Privacy policy</a>
@@ -79,23 +79,14 @@
                             </form>
 
                             <div *ngIf="_currentSection == 'view_otp' && !is_forget" class="d-flex flex-column align-items-center">
-                                <div class="d-flex align-items-center justify-content-center my-auto">
-                                  <img src="../../../assets/images/Ext_Images/image.png" alt="" height="200px"
-                                    class="h-auto py-3 mr-lg-3">
-                                </div>
-                                <h1 class="font-weight-bold mb-3">{{loginPageContext?.otp?.title}}</h1>
-                                <p *ngIf="isStockistCode">{{loginPageContext?.otp?.subtitle}}<br *ngIf="globalFunction.getDeviceType() == 'mobile' ? true : false">
-                                  {{formatedMobileString}} </p>
-                                <p *ngIf="!isStockistCode">{{loginPageContext?.otp?.subtitle}} <br
-                                    *ngIf="globalFunction.getDeviceType() == 'mobile' ? true : false"> {{formatedMobileString}} </p>
-                  
+                               <h6>Enter OTP</h6>
                                 <div class="otp_container my-3">
                                   <ng-otp-input (onInputChange)="onInputChange($event)"
-                                    [config]="{length : 6, btnClass : 'hide_otp_btn', allowNumbersOnly : true }"></ng-otp-input>
+                                    [config]="{length : 4, btnClass : 'hide_otp_btn', allowNumbersOnly : true }"></ng-otp-input>
                                 </div>
                                 <button nz-button class="login-form-button font-size-16 font-weight-semibold mt-3"
-                                  [nzLoading]="_apiCallLoader['verifyOTP']" (click)="verifyOTPFunction(loginForm)" [nzType]="'primary'"
-                                  nzBlock nzSize="large">{{loginPageContext?.otp?.btnOtp}}</button>
+                                  [nzLoading]="_apiCallLoader['confirmOtp']" (click)="VerifyOtp(loginForm)" [nzType]="'primary'"
+                                  nzBlock nzSize="large">Verify OTP</button>
                   
                                 <div class="mt-3">
                                   <span class="text-dark" *ngIf="realCountertimer === 0">{{loginPageContext?.otp?.btnSubText}}<a class="text-primary"
@@ -109,9 +100,9 @@
                                 (success)="handleSuccess($event)" [size]="size" [hl]="lang" [theme]="theme"
                                 [type]="type" formControlName="recaptcha">
                             </ngx-recaptcha2> -->
-                            <p *ngIf="is_forget">{{ is_link_send ? 'Please check your Inbox and click in the received
-                                link to reset your password.' : 'We will send you a One Time Password on this email
-                                address'}}</p>
+                            <p *ngIf="is_forget">
+                                {{ is_link_send ? 'Please check your Inbox and click in the received link to reset your password.' : 'We will send you a One Time Password on this email address'}}
+                            </p>
                             <form *ngIf="is_forget" nz-form [formGroup]="forgetForm" nzLayout="vertical"
                                 class="login-form">
                                 <nz-form-item *ngIf="!is_link_send">

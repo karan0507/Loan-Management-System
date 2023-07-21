@@ -27,7 +27,8 @@ const antdModule= [
     NzInputModule,
     NzButtonModule,
     NzCardModule,
-    NzCheckboxModule
+    NzCheckboxModule,
+    NgOtpInputModule
 ]
 
 @NgModule({

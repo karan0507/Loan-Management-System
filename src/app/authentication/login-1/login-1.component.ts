@@ -74,14 +74,34 @@ export class Login1Component {
             });
       }
 
+      isOTPActive : boolean = false;
+      getOTP(){
+            let data = new FormData();
+            data.append('email', this.loginForm.value.email);
+            this.api_calling_loader = true
+            this.http.getUserOTP(data).subscribe((res:any) => {
+                  if (res.success) {
+                        this.isOTPActive = true;
+                        this._currentSection = 'view_otp'
+                  }
+                  else {
+                        this.message.error(res.message);
+                  }
+                  this.api_calling_loader = false
+            }, (err) => {
+                  this.api_calling_loader = false
+            })
+      }
+      
 
+      _apiCallLoader = {'verifyOTP':false}
       submitForm(form): void {
             if (this.is_forget) {
                   if (this.forgetForm.invalid) {
                         return;
                   }
                   else {
-                        let data = { 'email': form.value.email }
+                        let data = { 'email': form.value.email };
                         this.api_calling['getOTP'] = true
                         this.http.forgotPasswordSendOTP(data).subscribe((res) => {
                               this.api_calling['getOTP'] = false
@@ -104,14 +124,77 @@ export class Login1Component {
                         return;
                   }
                   else {
-                        let data = new FormData();
-                        data.append('username', form.value.email)
+                        if(!this.isOTPActive){
+                              this.getOTP();
+                              return;
+                        }else{
+                              this.VerifyOtp();
+                              return;
+                        //       let data = new FormData();
+                        // data.append('username', form.value.email)
                         // data.append('password', form.value.password)
-                        this.api_calling_loader = true
-                        this.http.UserLogin(data).subscribe((res) => {
-                              this.api_calling_loader = false
-                              if (res.success) {
-                                    localStorage.setItem('kvix_user_data', JSON.stringify(res.data));
+                        // this.api_calling_loader = true
+                        // this.http.UserLogin(data).subscribe((res) => {
+                        //       this.api_calling_loader = false
+                        //       if (res.success) {
+                        //             localStorage.setItem('kvix_user_data', JSON.stringify(res.data));
+                        //             if (localStorage.getItem('kvix_user_data')) {
+                        //                   let check_token_exists = []
+                        //                   let temp = JSON.parse(localStorage.getItem('kvix_user_data')).role_permission?.role_controler_mapping;
+                        //                   for (let i = 0; i < temp.length; i++) {
+                        //                         for (let j = 0; j < temp[i]?.controller_function?.length; j++) {
+                        //                               check_token_exists.push(temp[i].controller_function[j])
+                        //                         }
+                        //                   }
+                        //                   for (let i = 0; i < check_token_exists.length; i++) {
+                        //                         if (check_token_exists[i]?.flag) { this.mappingData.push(check_token_exists[i]?.slug_name); }
+                        //                   }
+
+                        //                   // var check_token_exists = JSON.parse(localStorage.getItem('kvix_user_data')).permissions;
+                        //                   // check_token_exists.push('')
+                        //             }
+
+                        //             this.http.setPermissionValue(this.mappingData);
+                        //             // this.UserPermissionDataSubscription = this.http.globalUserPermissionsData.subscribe((value) => {
+                        //             //       value.push(this.mappingData)
+                        //             // });
+                        //             this.message.success('Welcome to KVIX');
+                        //             this.router.navigate(['/dashboard/home']);
+
+                        //       }
+                        //       else {
+                        //             this.message.error(res.message);
+                        //       }
+
+                        // }, (err) => {
+                        //       this.api_calling_loader = false
+                        // })
+                        }
+                  }
+            }
+      }
+
+
+      VerifyOtp() {
+            if (this.otpBoxValue.length < 4) {
+                  this.message.error('Please enter 4 digit OTP')
+                  return;
+            }
+            if (!this.otpBoxValue) {
+                  this.message.error('Please enter OTP')
+                  return false
+            }
+            
+            let data = {
+                  'email': this.loginForm.value.email,
+                  'otp': this.otpBoxValue,
+            }
+            this._apiCallLoader['confirmOtp'] = true
+            this.http.verifyUserOtpPassword(data).subscribe((res: any) => {
+                  this.api_calling['confirmOtp'] = false
+                  if (res.success) {
+                        this.message.success(res.message);
+                        localStorage.setItem('kvix_user_data', JSON.stringify(res.data));
                                     if (localStorage.getItem('kvix_user_data')) {
                                           let check_token_exists = []
                                           let temp = JSON.parse(localStorage.getItem('kvix_user_data')).role_permission?.role_controler_mapping;
@@ -135,56 +218,13 @@ export class Login1Component {
                                     this.message.success('Welcome to KVIX');
                                     this.router.navigate(['/dashboard/home']);
 
-                              }
-                              else {
-                                    this.message.error(res.message);
-                              }
-
-                        }, (err) => {
-                              this.api_calling_loader = false
-                        })
-                  }
-            }
-      }
-
-
-      VerifyOtp() {
-            if (this.otpBoxValue.length < 4) {
-                  this.message.error('Please enter 4 digit OTP')
-                  return;
-            }
-            if (!this.otpBoxValue) {
-                  this.message.error('Please enter OTP')
-                  return false
-            }
-            if (!this.new_password) {
-                  this.message.error('Pleasen enter new password')
-                  return false
-            }
-            if (!this.retype_password) {
-                  this.message.error('Please retype new password')
-                  return false
-            }
-            if (this.new_password !== this.retype_password) {
-                  this.message.error('new password and retype password should be match')
-                  return false
-            }
-            let data = {
-                  'email': this.forgetForm.value.email,
-                  'otp': this.otpBoxValue,
-                  'new_password': this.new_password,
-                  'confirm_password': this.retype_password
-            }
-            this.api_calling['confirmOtp'] = true
-            this.http.verifyUserOtpPassword(data).subscribe((res: any) => {
-                  this.api_calling['confirmOtp'] = false
-                  if (res.success) {
-                        this.message.success(res.message);
                         this.is_forget = false
                         this.is_link_send = false
+                        this._apiCallLoader['confirmOtp'] = false;
                   }
                   else {
                         this.message.error(res.message);
+                        this._apiCallLoader['confirmOtp'] = false;
                   }
             }, (err) => {
                   this.api_calling['confirmOtp'] = false
