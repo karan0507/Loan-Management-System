@@ -35,6 +35,7 @@ export class HeaderComponent {
                 this.checkImage = true;
                 let localstorageData = JSON.parse(res)?.user_details;
                 // this.profileDetails[0].data = localstorageData?.first_name;
+                console.log(localstorageData);
                 this.userDetails = localstorageData;
                 this.firstName['data'] = localstorageData?.first_name;
                 this.lastName['data'] = localstorageData?.last_name;
@@ -146,4 +147,18 @@ export class HeaderComponent {
         this.profileImage.data = eventData.value;
     }
 
+
+    isNotificationLoad : boolean = false;
+    getNotificationList(){
+        this.isNotificationLoad = true;
+        let data = {'page':1,'limit':'30'}
+        this.http.getIncomingNotificationList(data).subscribe((res:any)=>{
+            if(res.success){
+                this.isNotificationLoad = false;
+                this.notificationList= res.data
+            }else{
+                this.isNotificationLoad = false;
+            }
+        })
+    }
 }
