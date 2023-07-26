@@ -4,6 +4,11 @@
 @import './assets/scss/app.scss';
 @import "../node_modules/angular-calendar/css/angular-calendar.css";
 
+
+
+.cdk-overlay-connected-position-bounding-box{
+    overflow: scroll;
+}
 .ant-menu {
     position: relative;
 }
