@@ -1,6 +1,7 @@
 <section>
     <div class="d-flex justify-content-end mb-3">
-        <button  nz-button nzType="primary" (click)="lmsCalculationList(null,'exportCalculations')" [nzLoading]="isExportLoading">Export</button>
+        <button nz-button nzType="primary" (click)="lmsCalculationList(null,'exportCalculations')"
+            [nzLoading]="isExportLoading">Export</button>
     </div>
     <nz-card>
         <div class="row mb-3">
@@ -78,30 +79,24 @@
                         <th [rowSpan]="2">Loan ID</th>
                         <th [rowSpan]="2">Name</th>
                         <th [rowSpan]="2">Compounded By</th>
-                        <th [rowSpan]="2">Principal Amount</th>
-                        <th [rowSpan]="2">Interest(%)</th>
-                        <th [rowSpan]="2">Outstanding Amount</th>
-                        <!-- <th [rowSpan]="2" >Payout</th> -->
-                        <th [rowSpan]="2">Payout Amount</th>
-                        <th [rowSpan]="2">Rate(%)</th>
-                        <th [rowSpan]="2">Interest Amount</th>
-                        <th [rowSpan]="2">Cumulative Amount</th>
-                        <th [rowSpan]="2">Repayment Amount</th>
-                        <th [rowSpan]="2"># Days</th>
-                        <th [rowSpan]="2">Status</th>
                         <th [rowSpan]="2">Date</th>
-                        <th nzRight [colSpan]="3">Jeweller Payout</th>
+                        <th [rowSpan]="2">Principal Amount</th>
+                        <th [rowSpan]="2">Outstanding Amount</th>
+                        <th [rowSpan]="2">Interest(%)</th>
+                        <th [rowSpan]="2">Interest Amount</th>
+                        <th [rowSpan]="2">Repayment Amount</th>
 
-                        <!-- <th nzWidth="5rem" nzRight>Action</th> -->
-                    </tr>
-                    <tr>
+                        <!-- <th [rowSpan]="2" >Payout</th> -->
+                        <th [rowSpan]="2">Payout Valuation Fees Rate</th>
+                        <th [rowSpan]="2">Payout Valuation Fees Amount</th>
 
-                        <th nzRight>Processing Fees</th>
-                        <th nzRight>Bank Transfer Fee</th>
-                        <th nzRight>Processing Fee</th>
-                        <!-- <th>Collateral Handeling Charges</th>
-                    <th>Valuation Fee</th>
-                    <th>Late Fee</th> -->
+                        <th [rowSpan]="2">Payout Interest Rate   </th>
+
+                        <th [rowSpan]="2">Payout Interest Amount</th>
+
+                        <th nzRight [colSpan]="3">#Days</th>
+                        <th nzRight [colSpan]="3">LMS Enetry Type</th>
+
                     </tr>
                 </thead>
                 <tbody>
@@ -109,34 +104,29 @@
                         <!-- <td  nzWidth="5rem"  >1</td> -->
                         <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                         <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
-                        <td>{{data?.loan_detail?.loan_request?.loan_unique_id ?
-                            data?.loan_detail?.loan_request?.loan_unique_id : '-'}}</td>
-                        <td>{{data?.loan_detail?.loan_request?.customer?.first_name ?
-                            data?.loan_detail?.loan_request?.customer?.first_name : '-'}}</td>
-                        <td>{{(data?.compounded_by ? data?.compounded_by : '0')}}
+                        <td>{{data?.loan_detail?.loan_id ?
+                            data?.loan_detail?.loan_id : '-'}}</td>
+                        <td>{{data?.loan_detail?.customer_name ? data?.loan_detail?.customer_name : '--'}}</td>
+                        <td>{{(data?.loan_detail?.compounded_by ? data?.loan_detail?.compounded_by : '0')}}
                         </td>
+                        <td>{{data?.corresponding_date ? (data?.corresponding_date | date:'medium') : '-'}}</td>
                         <td>{{"₹" + (data?.principal_amount ? data?.principal_amount :
                             '0')}}</td>
-                        <td>{{(data?.interest_rate ? data?.interest_rate : '0') + "%"}}</td>
                         <td> {{"₹" + (data?.outstanding_amount > 0 ?
                             data?.outstanding_amount : '0')}}</td>
-                        <td> {{"₹" + (data?.payout_cumulative_amount ?
-                            data?.payout_cumulative_amount : '0')}}</td>
-                        <td>{{(data?.payout_interest_rate ? data?.payout_interest_rate : '0') + "%" }}</td>
-                        <td>{{"₹" + (data?.interest_amount ?
-                            data?.interest_amount : '0')}}</td>
-                        <td> {{"₹" + (data?.payout_cumulative_amount ? data?.payout_cumulative_amount : '0')}}</td>
-                        <td> {{"₹" + (data?.repayment_amount ? data?.repayment_amount : '0')}}</td>
+                        <td>{{(data?.interest_rate ? data?.interest_rate : '0') + "%"}}</td>
+                        <td>{{"₹" + (data?.overall_interest_amount ?
+                            data?.overall_interest_amount : '0')}}</td>
+                        <td> {{"₹" + (data?.overall_repayment_amount ? data?.overall_repayment_amount : '0')}}</td>
+                        <td>{{(data?.payout_valuation_fees_rate ? data?.payout_valuation_fees_rate : '0') + "%" }}</td>
+                        <td> {{"₹" + (data?.overall_payout_valuation_fees_amount ?
+                            data?.overall_payout_valuation_fees_amount : '0')}}</td>
+                            <td>{{(data?.payout_interest_rate ? data?.payout_interest_rate : '0') + "%" }}</td>
+                        <td> {{"₹" + (data?.overall_payout_interest_amount ? data?.overall_payout_interest_amount : '0')}}</td>
 
-                        <td>{{data?.number_of_days ? data?.number_of_days : '-'}}</td>
-                        <td>{{data?.remarks ? data?.remarks : '-'}}</td>
-                        <td>{{data?.corresponding_date ? (data?.corresponding_date | date:'medium') : '-'}}</td>
-                        <!-- <td>{{"₹" +data.convenience_fee}}</td>
-                     <td>{{"₹" +data.bank_transfer_fee}}</td>
-                     <td>{{"₹" +data.processing_fee}}</td> -->
-                        <td nzRight>{{data?.all_fees?.length > 0 ? ("₹" + data?.all_fees[0]?.fees_amount) : '0'}}</td>
-                        <td nzRight>{{data?.all_fees?.length > 0 ? ("₹" + data?.all_fees[1]?.fees_amount) : '0'}}</td>
-                        <td nzRight>{{data?.all_fees?.length > 0 ? ("₹" + data?.all_fees[2]?.fees_amount) : '0'}}</td>
+                        <td>{{data?.loan_days ? data?.loan_days : '-'}}</td>
+                        <td>{{data?.entery_type ? data?.entery_type : '-'}}</td>
+                       
                     </tr>
                 </tbody>
             </nz-table>
