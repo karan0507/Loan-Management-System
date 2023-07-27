@@ -82,7 +82,10 @@
                                         (click)="_currentTemplateData = item?.message; isViewTemplate = true"></span>
                                 </td>
                                 <td>{{item?.scheduled_time ? (item?.scheduled_time | date : 'medium') : '-'}}</td>
-                                <td>{{item?.is_seen}}</td>
+                                <td>
+                                    <span nz-icon [nzType]="item?.is_seen ? 'check-circle' : 'close-circle'" class="align-self-center"
+                                       [ngClass]="[item?.is_seen ? 'text-success' : 'text-danger']" nzTheme="outline"></span>
+                                </td>
 
                             </tr>
                         </ng-container>
@@ -256,7 +259,7 @@
                                     </nz-select>
                                     <span *ngIf="scheduleNotificationForm.get('notification_type_id').value" nz-icon
                                         nzType="eye" class="pointer" nzTheme="outline"
-                                        (click)="_currentTemplateData = scheduleNotificationForm.get('notification_type_id').value.template; isViewTemplate = true"></span>
+                                        (click)="test(); isViewTemplate = true"></span>
                                 </div>
                             </nz-form-control>
                         </nz-form-item>
@@ -350,7 +353,8 @@
                     <div class="col-md-12 text-center mb-5">
                         <div class="d-flex justify-content-center align-items-center">
 
-                            <button nz-button (click)="onDownloadSample()" class="mr-3" nzType="link">Download Sample</button>
+                            <button nz-button (click)="onDownloadSample()" class="mr-3" nzType="link">Download
+                                Sample</button>
                             <nz-upload [nzAccept]="'.xlsx'" [nzBeforeUpload]="beforeUploadName" [nzMultiple]="false"
                                 [(nzFileList)]="fileList">
                                 <h6 class="ant-upload-text font-size-14">
