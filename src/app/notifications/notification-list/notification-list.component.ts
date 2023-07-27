@@ -259,8 +259,9 @@ export class NotificationListComponent implements OnInit {
   }
 
 
-  test(){
+  viewTemplateMessage(){
     let temp = this.templateData.find(element => element.id == this.scheduleNotificationForm.get('notification_type_id').value)
     this._currentTemplateData = temp?.template;
   }
+
 }

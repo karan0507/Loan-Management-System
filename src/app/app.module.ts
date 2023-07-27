@@ -28,6 +28,8 @@ import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { ServiceWorkerModule } from '@angular/service-worker';
 import { environment } from '../environments/environment';
+import { NzEmptyModule } from 'ng-zorro-antd/empty';
+import { NzSpinModule } from 'ng-zorro-antd/spin';
 
 registerLocaleData(en);
 
@@ -49,6 +51,8 @@ registerLocaleData(en);
         NgChartjsModule,
         DemoNgZorroAntdModule,
         Ng2SearchPipeModule,
+        NzEmptyModule,
+        NzSpinModule,
         NgxPermissionsModule.forRoot(),
         AgmCoreModule.forRoot({
             apiKey: 'AIzaSyD2q1ahFWH8_RSpuvIbzkLhJBwte5CqhYQ',

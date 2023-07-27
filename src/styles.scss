@@ -7,8 +7,14 @@
 
 
 .cdk-overlay-connected-position-bounding-box{
+    height: auto;
     overflow: scroll;
+    scrollbar-color: transparent;
 }
+
+.cdk-overlay-connected-position-bounding-box::-webkit-scrollbar-track {
+    background: rgb(255, 255, 255);        /* color of the tracking area */
+  }
 .ant-menu {
     position: relative;
 }

@@ -27,32 +27,39 @@
 
         <ul class="nav-right" nz-menu>
             <li>
-                <a nz-dropdown  [nzOverlayStyle]="" (click)="getNotificationList()" class="align-items-center" nzTrigger="click" [nzDropdownMenu]="menu" [nzPlacement]="'bottomRight'">
+                <a nz-dropdown  [nzOverlayStyle]="" (click)="!isNotificationLoad ? getNotificationList() : ''" class="align-items-center" nzTrigger="click" 
+                [nzDropdownMenu]="is_notification ? menu : ''" [nzPlacement]="'bottomRight'">
                  <nz-badge [nzCount]="userDetails?.unseen_notification_count ? userDetails?.unseen_notification_count : 0">
                      <i nz-icon nzType="bell" class="align-self-center" nzTheme="outline"></i>
                  </nz-badge>
                 </a>
 
-                <nz-dropdown-menu #menu="nzDropdownMenu"  style="max-width: 30rem; overflow-y: scroll;">
-                    <ul nz-menu class="p-3"  >
-                      <li nz-menu-item *ngFor="let item of notificationList" [nzScroll]="{ x: '1600px', y: '50vh' }">
-                            <div class="d-flex flex-wrap flex-column" [nzLoading]="isNotificationLoad">
-                                <h6 class="mb-0 text-wrap"> 
-                                    <span>
-                                        <nz-badge nzSize="default" [nzStatus]="item?.is_seen ? 'success' : 'error'"></nz-badge>
-                                        <!-- <nz-badge nzStatus="error"></nz-badge> -->
-                                    </span>
-                                    <!-- <span class="notification_icon"></span> -->
-                                    {{item?.subject ? item?.subject : '-'}}</h6>
-                                <p class="text-wrap" style="max-width: 40rem;">
-                                    {{item?.message ? item?.message : '--'}}
-                                </p>
-                                <label class="text-muted font-size-12">{{item?.scheduled_time | date : 'medium'}}</label>
-                            </div>
-                            <nz-divider class="my-2"></nz-divider>
-                      </li>
-                    </ul>
-                  </nz-dropdown-menu>
+                <!-- <ng-container *ngIf="!isNotificationLoad"> -->
+                    <nz-dropdown-menu  #menu="nzDropdownMenu"  style="max-width: 30rem;"
+                    [ngClass]="[isNotificationLoad ? 'overflow-y:hidden' : 'overflow-y: scroll;']">
+                    <nz-spin nzSimple *ngIf="isNotificationLoad"></nz-spin>
+                        <ul nz-menu class="p-3" *ngIf="!isNotificationLoad">
+                          <li nz-menu-item *ngFor="let item of notificationList" [nzScroll]="{ x: '1600px', y: '50vh' }">
+                                <div class="d-flex flex-wrap flex-column" [nzLoading]="isNotificationLoad">
+                                    <h6 class="mb-0 text-wrap"> 
+                                        <span>
+                                            <nz-badge nzSize="default" [nzStatus]="item?.is_seen ? 'success' : 'error'"></nz-badge>
+                                            <!-- <nz-badge nzStatus="error"></nz-badge> -->
+                                        </span>
+                                        <!-- <span class="notification_icon"></span> -->
+                                        {{item?.subject ? item?.subject : '-'}}</h6>
+                                    <p class="text-wrap" style="max-width: 40rem;">
+                                        {{item?.message ? item?.message : '--'}}
+                                    </p>
+                                    <label class="text-muted font-size-12">{{item?.scheduled_time | date : 'medium'}}</label>
+                                </div>
+                                <nz-divider class="my-2"></nz-divider>
+                          </li>
+                        </ul>
+                      </nz-dropdown-menu>
+                <!-- </ng-container> -->
+                <!-- <nz-empty *ngIf="isNotificationLoad"></nz-empty> -->
+                
              </li>
             <div class="align-self-center d-none d-md-block mr-md-3 px-md-0">
 
