@@ -794,13 +794,7 @@ public getDashboarCutomerTable(data) {
   public scheduleNotification(formData): Observable<any> {
     return this.http.post(this.url + 'internal-admin/admin_send_email_notification/', formData)
   }
-
-
-  public getTemplateList(data) {
-    return this.http.get(this.url + 'internal-admin/get_notification_type_template/', { params: data });
-  }
   
-
   public exportNotificationsData(): Observable<any> {
     return this.http.get(this.url + 'internal-admin/export_notification_scheduler')
   }
@@ -825,7 +819,22 @@ public getDashboarCutomerTable(data) {
     return this.http.post(this.url + 'internal-admin/admin_penny_drop_testing/', formData)
   }
   
+  public getTemplateList(data){
+    return this.http.get(this.url + `internal-admin/get_notification_type_template/`, {params:data})
+  }
   
+  public getTemplateDetail(data,id){
+    return this.http.get(this.url + `internal-admin/get_notification_type_template/` + id, {params:data})
+  }
+
+  public editTemplateData(id, data) {
+    return this.http.put(this.url + `internal-admin/add_edit_notification_template/` + id, data)
+  }
+
+  public addTemplate(data) {
+    return this.http.post(this.url + `internal-admin/add_edit_notification_template/`, data)
+  }
+
 }
 
 

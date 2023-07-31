@@ -27,21 +27,21 @@
 
         <ul class="nav-right" nz-menu>
             <li>
-                <a nz-dropdown  [nzOverlayStyle]="" (click)="!isNotificationLoad ? getNotificationList() : ''" class="align-items-center" nzTrigger="click" 
+                <a nz-dropdown  [nzOverlayStyle]="" (click)="!isNotificationLoad ? getNotificationList() : ''" class="align-items-center notification" nzTrigger="click" 
                 [nzDropdownMenu]="is_notification ? menu : ''" [nzPlacement]="'bottomRight'">
-                 <nz-badge [nzCount]="userDetails?.unseen_notification_count ? userDetails?.unseen_notification_count : 0">
+                 <nz-badge [nzCount]="unseen_notification_count ? unseen_notification_count : 0">
                      <i nz-icon nzType="bell" class="align-self-center" nzTheme="outline"></i>
                  </nz-badge>
                 </a>
 
                 <!-- <ng-container *ngIf="!isNotificationLoad"> -->
                     <nz-dropdown-menu  #menu="nzDropdownMenu"  style="max-width: 30rem;"
-                    [ngClass]="[isNotificationLoad ? 'overflow-y:hidden' : 'overflow-y: scroll;']">
+                    [ngClass]="[isNotificationLoad ? 'overflow-y:hidden' : 'overflow-y: scroll;']" class="notification">
                     <nz-spin nzSimple *ngIf="isNotificationLoad"></nz-spin>
                         <ul nz-menu class="p-3" *ngIf="!isNotificationLoad">
                           <li nz-menu-item *ngFor="let item of notificationList" [nzScroll]="{ x: '1600px', y: '50vh' }">
                                 <div class="d-flex flex-wrap flex-column" [nzLoading]="isNotificationLoad">
-                                    <h6 class="mb-0 text-wrap"> 
+                                    <h6 class="mb-0 text-wrap" [ngClass]="[item?.is_seen ? 'font-weight-semibold' : 'font-weight-normal']">
                                         <span>
                                             <nz-badge nzSize="default" [nzStatus]="item?.is_seen ? 'success' : 'error'"></nz-badge>
                                             <!-- <nz-badge nzStatus="error"></nz-badge> -->

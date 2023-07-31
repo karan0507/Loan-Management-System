@@ -28,7 +28,7 @@ export class NotificationListComponent implements OnInit {
   searchValue: any;
   total_count: any;
   notificationList: any = [];
-  api_call_loader = { listLoader: false, button: false }
+  api_call_loader = { listLoader: false, button: false, templateLoader: false }
 
   isEdit = { 'template': false, 'scheduleNotification': false };
 
@@ -38,7 +38,7 @@ export class NotificationListComponent implements OnInit {
   is_sub_view: boolean = false;
   _currUsersList: any;
   _currentTemplateData: any;
-
+  usersList : any = []
   isModalOpen: boolean = false;
   _currentFormModal: any;
   // Creating Template
@@ -52,12 +52,21 @@ export class NotificationListComponent implements OnInit {
     private router: Router, private acRoute: ActivatedRoute) { }
 
   ngOnInit(): void {
+
     this.acRoute.queryParams.subscribe((res: any) => {
       if (res['tabSection']) {
         this.selectedIndex = res['tabSection'];
-        this.getIncomingNotificationList();
+        if (this.selectedIndex == 'get_template_list') {
+          this.getTemplateList();
+        } else {
+          this.getIncomingNotificationList();
+        }
       } else {
-        this.getIncomingNotificationList();
+        if (this.selectedIndex == 'get_template_list') {
+          this.getTemplateList();
+        } else {
+          this.getIncomingNotificationList();
+        }
       }
     })
   }
@@ -97,9 +106,13 @@ export class NotificationListComponent implements OnInit {
     this.getIncomingNotificationList();
   }
 
+  isTemplateEdit: boolean = false;
+  curr_template_data: any;
   createNewForms(data?) {
     this.isModalOpen = true;
     if (this._currentFormModal == 'createTemplate') {
+      this.curr_template_data = data;
+      data ? this.isTemplateEdit = true : this.isTemplateEdit = false;
       this.createTemplateForm = this.fb.group({
         name: [(data?.name ? data?.name : ''), [Validators.required]],
         template: [(data?.template ? data?.template : ''), [Validators.required]],
@@ -167,20 +180,30 @@ export class NotificationListComponent implements OnInit {
     if (this._currentFormModal == 'createTemplate') {
       if (this.isEdit.template) { } else {
         console.log(this.createTemplateForm.value);
-        this.api_call_loader['button'] = true
-        this.http.addEditTemplates(this.createTemplateForm.value).subscribe((res: any) => {
+        this.api_call_loader['button'] = true;
+        let formData= new FormData();
+        if(this.isTemplateEdit){
+          formData.append('name',this.createTemplateForm.get('name').value)
+          formData.append('template',this.createTemplateForm.get('template').value)
+        }
+        let url = this.isTemplateEdit ? this.http.editTemplateData(this.curr_template_data.id, formData) : this.http.addTemplate(this.createTemplateForm.value);
+        url.subscribe((res: any) => {
           if (res.success) {
             this.message.success(res.message);
             this.api_call_loader['button'] = false
             this.isModalOpen = false;
+            this.isTemplateModal = false;
             this.createTemplateForm.reset();
             this._currentFormModal = null;
+            this.getTemplateList();
           } else {
             this.api_call_loader['button'] = false
             this.isModalOpen = false;
             this.createTemplateForm.reset();
             this._currentFormModal = null;
           }
+        }, err => {
+          this.api_call_loader['button'] = false;
         })
       }
     } else if (this._currentFormModal == 'createNotification') {
@@ -193,10 +216,10 @@ export class NotificationListComponent implements OnInit {
         formData.append('send_to_type', this.scheduleNotificationForm.get('send_to_type').value)
         formData.append('send_to_ids', JSON.stringify(Array.from(this.scheduleNotificationForm.get('send_to_ids').value)))
         formData.append('is_mail', this.scheduleNotificationForm.get('is_mail').value ? 'True' : 'False')
-        formData.append('is_notification', this.scheduleNotificationForm.get('is_notification').value  ? 'True' : 'False')
+        formData.append('is_notification', this.scheduleNotificationForm.get('is_notification').value ? 'True' : 'False')
         formData.append('schedule_date', moment(this.scheduleNotificationForm.get('schedule_date').value).format("YYYY-MM-DD HH:mm:ss"));
         formData.append('file', this._currFile)
-        
+
         this.http.scheduleNotification(formData).subscribe((res: any) => {
           if (res.success) {
             this.message.success(res.message);
@@ -204,7 +227,7 @@ export class NotificationListComponent implements OnInit {
             this.isModalOpen = false;
             this._currentFormModal = null;
             this.scheduleNotificationForm.reset()
-          }else{
+          } else {
             this.message.error(res.message);
             this.api_call_loader['button'] = false;
             this.isModalOpen = false;
@@ -231,7 +254,12 @@ export class NotificationListComponent implements OnInit {
     this.page = 1;
     this.globalPageSize = 30;
     this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.selectedIndex } });
-    this.getIncomingNotificationList();
+    if (this.selectedIndex == 'get_template_list') {
+      this.getTemplateList();
+    } else {
+      this.getIncomingNotificationList();
+    }
+
   }
   _currFile: any;
   beforeUploadName = (file: NzUploadFile): boolean => {
@@ -259,9 +287,35 @@ export class NotificationListComponent implements OnInit {
   }
 
 
-  viewTemplateMessage(){
+  viewTemplateMessage() {
     let temp = this.templateData.find(element => element.id == this.scheduleNotificationForm.get('notification_type_id').value)
     this._currentTemplateData = temp?.template;
+  }
+
+
+  templateForm: FormGroup;
+  // Template Data vars
+  isTemplateModal: boolean = false;
+  templatePage = 1;
+  templateSize = 30;
+  templateDataSet: any = [];
+  getTemplateList(tableFilter?) {
+    let data = {}
+    this.api_call_loader['templateLoader'] = true;
+    this.templatePage = tableFilter ? tableFilter?.pageIndex : this.templatePage;
+    this.templateSize = tableFilter ? tableFilter?.pageSize : this.templateSize;
+    data['page'] = this.templatePage
+    data['limit'] = this.templateSize;
+    this.http.getTemplateList(data).subscribe((res: any) => {
+      if (res.success) {
+        this.templateData = res.data;
+        this.api_call_loader['templateLoader'] = false;
+
+      } else {
+        this.api_call_loader['templateLoader'] = false;
+      }
+    })
+
   }
 
 }

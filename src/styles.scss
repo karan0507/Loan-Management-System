@@ -5,10 +5,13 @@
 @import "../node_modules/angular-calendar/css/angular-calendar.css";
 
 
-
-.cdk-overlay-pane {
-    height: auto;
+.cdk-overlay-container{
     overflow: scroll;
+}
+
+.cdk-overlay-pane .notification{
+    height: auto;
+    
     scrollbar-color: transparent;
 }
 
