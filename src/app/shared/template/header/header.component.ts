@@ -26,13 +26,14 @@ export class HeaderComponent {
     notificationCount:any;
     constructor(private themeService: ThemeConstantService, private globalFunction: GlobalServicesService, private http: HttpService, private message: NzMessageService,
         private router: Router, private modal: NzModalService) { }
-
+        unseen_notification_count  = 0
     ngOnInit(): void {
         this.globalFunction.globalUserData.subscribe(res => {
             // this.userDetails = res?.user_details;
             // this.profileImage.data = res?.user_details?.profile_image;
             if (res) {
                 this.checkImage = true;
+                this.unseen_notification_count = JSON.parse(res)?.unseen_notification_count;
                 let localstorageData = JSON.parse(res)?.user_details;
                 // this.profileDetails[0].data = localstorageData?.first_name;
                 console.log(localstorageData);
