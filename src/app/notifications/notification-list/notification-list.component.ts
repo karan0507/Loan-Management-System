@@ -181,7 +181,7 @@ export class NotificationListComponent implements OnInit {
       if (this.isEdit.template) { } else {
         console.log(this.createTemplateForm.value);
         this.api_call_loader['button'] = true;
-        let formData= new FormData();
+        let formData = new FormData();
         if(this.isTemplateEdit){
           formData.append('name',this.createTemplateForm.get('name').value)
           formData.append('template',this.createTemplateForm.get('template').value)
@@ -201,6 +201,7 @@ export class NotificationListComponent implements OnInit {
             this.isModalOpen = false;
             this.createTemplateForm.reset();
             this._currentFormModal = null;
+            this.getIncomingNotificationList();
           }
         }, err => {
           this.api_call_loader['button'] = false;
@@ -234,6 +235,9 @@ export class NotificationListComponent implements OnInit {
             this._currentFormModal = null;
             this.scheduleNotificationForm.reset()
           }
+        }, error=>{
+          this.api_call_loader['button'] = false;
+          this.message.warning(error);
         })
       }
     }
@@ -317,5 +321,17 @@ export class NotificationListComponent implements OnInit {
     })
 
   }
+
+  is_seen_status : boolean = false;
+  currUserIsSeenToggle : any= [];
+  updateIsSeenStatus_Inc_Notification(){
+    let data = {}
+    data['user_notification_list'] = JSON.stringify(Array.from(this.scheduleNotificationForm.get('send_to_ids').value));
+    data['is_seen_status'] = this.is_seen_status;
+    this.http.updateIsSeen_Status_Inc(data).subscribe((res:any)=>{
+      
+    })
+  }
+
 
 }
