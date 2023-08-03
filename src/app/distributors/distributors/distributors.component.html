@@ -104,9 +104,9 @@
                                 {{data?.lenders_assigned > 0 ? data?. lenders_assigned : '-' }}
                             </div>
                         </td>
-                        <td nzWidth="10rem">₹{{data?.loan_details_data?.total_oustanding_amount ? data?.loan_details_data?.total_oustanding_amount : '0'}}</td>
-                        <td nzWidth="10rem">₹{{data?.loan_details_data?.total_principal_outstanding_amount ? data?.loan_details_data?.total_principal_outstanding_amount : '0'}}</td>
-                        <td nzWidth="10rem">₹{{data?.loan_details_data?.total_interest_outstanding_amount ? data?.loan_details_data?.total_interest_outstanding_amount : '0'}}</td>
+                        <td nzWidth="10rem">₹{{data?.loan_details_data?.total_oustanding_amount ? (data?.loan_details_data?.total_oustanding_amount | number:'1.2-2') : '0'}}</td>
+                        <td nzWidth="10rem">₹{{data?.loan_details_data?.total_principal_outstanding_amount ? (data?.loan_details_data?.total_principal_outstanding_amount | number:'1.2-2') : '0'}}</td>
+                        <td nzWidth="10rem">₹{{data?.loan_details_data?.total_interest_outstanding_amount ? (data?.loan_details_data?.total_interest_outstanding_amount | number:'1.2-2') : '0'}}</td>
                         <td nzWidth="10rem">
                             {{data?.created_at ? (data?.created_at | date: 'medium') : ''}}
                         </td>

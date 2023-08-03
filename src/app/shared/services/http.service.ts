@@ -775,7 +775,8 @@ public getDashboarCutomerTable(data) {
 
 
   public getIncomingNotificationList(data) {
-    return this.http.get(this.url + 'notification/fetch-notification-list/', { params: data });
+    // ::Before "notification/fetch-notification-list/" API to get Incoming notifications
+    return this.http.get(this.url + 'notification/fetch-notification-list_admin/', { params: data });
   }
 
   public getScheduledNotificationList(data) {
@@ -835,6 +836,10 @@ public getDashboarCutomerTable(data) {
     return this.http.post(this.url + `internal-admin/add_edit_notification_template/`, data)
   }
 
+  updateIsSeen_Status_Inc(data){
+    return this.http.put(this.url + `notification/notificaion_is_seen_toggle/`, data)
+    
+  }
 }
 
 
