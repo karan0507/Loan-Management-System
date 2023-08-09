@@ -41,7 +41,7 @@
                         <ul nz-menu class="p-3" *ngIf="!isNotificationLoad">
                           <li nz-menu-item *ngFor="let item of notificationList" [nzScroll]="{ x: '1600px', y: '50vh' }">
                                 <div class="d-flex flex-wrap flex-column" [nzLoading]="isNotificationLoad">
-                                    <h6 class="mb-0 text-wrap" [ngClass]="[item?.is_seen ? 'font-weight-semibold' : 'font-weight-normal']">
+                                    <h6 class="mb-0 text-wrap" [ngClass]="item?.is_seen ? 'font-weight-normal' : 'font-weight-bold bg-secondary'">
                                         <span>
                                             <nz-badge nzSize="default" [nzStatus]="item?.is_seen ? 'success' : 'error'"></nz-badge>
                                             <!-- <nz-badge nzStatus="error"></nz-badge> -->
