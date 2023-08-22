@@ -22,16 +22,16 @@
                 Schedule Notification</button>
             <!-- <button nz-button nzType="primary" (click)=" _currentFormModal = 'createTemplate'; createNewForms(); ">+ Add
                 Template</button> -->
-                
+
         </div>
         <button nz-button nzType="primary" *ngIf="selectedIndex == 'get_template_list'"
-                (click)="isTemplateModal = true;isModalOpen = true; _currentFormModal = 'createTemplate';createNewForms()">
-                + Add Template
-            </button>
+            (click)="isTemplateModal = true;isModalOpen = true; _currentFormModal = 'createTemplate';createNewForms()">
+            + Add Template
+        </button>
     </div>
 
     <!-- <div class="d-flex justify-content-end" *ngIf="selectedIndex == 'get_template_list'"> -->
-       
+
     <!-- </div> -->
     <nz-card>
         <!-- *ngIf="selectedIndex == 1" -->
@@ -51,7 +51,11 @@
                 </button>
             </div>
             <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
-
+                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="_currFilter"
+                    (ngModelChange)="getIncomingNotificationList()" nzAllowClear nzPlaceHolder="Filter By ">
+                    <nz-option [nzValue]="'Seen'" nzLabel="Seen"></nz-option>
+                    <nz-option [nzValue]="'Unseen'" nzLabel="Unseen"></nz-option>
+                </nz-select>
             </div>
         </div>
 
@@ -196,7 +200,8 @@
                                 <td> <i *ngIf="item?.is_emailer else danger" nz-icon nzType="check-circle"
                                         class="text-success" nzTheme="fill"></i></td>
                                 <td nzRight>
-                                    <button nz-button nzType="primary" nzSize="small" [disabled]="item?.status == 'SUCCESS' ?  true : false"
+                                    <button nz-button nzType="primary" nzSize="small"
+                                        [disabled]="item?.status == 'SUCCESS' ?  true : false"
                                         (click)="_currentFormModal = 'createNotification'; getSchedularDetails(item?.id)">Edit</button>
                                 </td>
 
@@ -252,7 +257,9 @@
                                             nzTheme="outline"></span>
                                     </td> -->
                                     <td>
-                                        <button [disabled]="item?.is_used ? true : false" nz-button nzSize="small" nzType="link" class="border"  (click)="isTemplateModal = true;isModalOpen = true; _currentFormModal = 'createTemplate';createNewForms(item)">Edit</button>
+                                        <button [disabled]="item?.is_used ? true : false" nz-button nzSize="small"
+                                            nzType="link" class="border"
+                                            (click)="isTemplateModal = true;isModalOpen = true; _currentFormModal = 'createTemplate';createNewForms(item)">Edit</button>
                                     </td>
                                 </tr>
                             </ng-container>
@@ -279,8 +286,7 @@
                         <nz-form-item>
                             <nz-form-label [nzSpan]="9" class=" text-left">Name</nz-form-label>
                             <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please enter name for template'">
-                                <input type="text" nz-input formControlName="name"
-                                    placeholder="Enter template name." />
+                                <input type="text" nz-input formControlName="name" placeholder="Enter template name." />
                             </nz-form-control>
                         </nz-form-item>
                     </div>
@@ -455,43 +461,51 @@
 <!-- View Template -->
 <nz-modal [(nzVisible)]="isViewTemplate"
     [nzTitle]=" is_sub_view ? 'Sent to ' + _currUsersList.length + ' Users' : 'View Template'"
-    [nzContent]="templatemodalContent" [nzFooter]="null" [nzClosable]="true" [nzWidth]="600"
+    [nzContent]="templatemodalContent" [nzFooter]="null" [nzClosable]="true" [nzWidth]="800"
     (nzOnCancel)=" isViewTemplate = false; is_sub_view = false;_currUsersList = []">
 
     <ng-template #templatemodalContent>
         <section *ngIf="is_sub_view">
 
             <nz-table #basicTable [nzData]="usersList" [nzFrontPagination]="false" [nzShowSizeChanger]="false">
-            <thead>
-                <tr>
-                    <th nzWidth="5rem">Sr no.</th>
-                    <th nzWidth="10rem">  {{usersList ? usersList[0]?.send_to == 'Distributor User' ? 'Jeweller Name' : 'User Name' : '--' }} </th>
-                    <th nzWidth="6rem">  {{usersList[0]?.send_to == 'Distributor User' ? 'Firm Branch' : 'Branch' }} </th>
-                    <th nzWidth="6rem" *ngIf="usersList[0]?.send_to == 'Distributor User'">  User Count </th>
-                    <th nzWidth="6rem">  Status </th>
-                </tr>
-            </thead>
-            <tbody>
-                <ng-container *ngFor="let item of usersList; index as i">
+                <thead>
                     <tr>
-                        <!-- <td nzWidth="5rem" *ngIf="templatePage === 1">{{i+1}}</td>
+                        <th [nzWidth]="'3rem'">Sr no.</th>
+                        <th nzWidth="10rem"> {{usersList ? usersList[0]?.send_to == 'Distributor User' ? 'Jeweller Name'
+                            : 'User Name' : '--' }} </th>
+                        <th nzWidth="6rem"> {{usersList[0]?.send_to == 'Distributor User' ? 'Firm Branch' : 'Branch' }}
+                        </th>
+                        <th nzWidth="6rem"> Send To </th>
+                        <th nzWidth="6rem"> Email Status </th>
+                        <th nzWidth="6rem"> Notification Status </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <ng-container *ngFor="let item of usersList; index as i">
+                        <tr>
+                            <!-- <td nzWidth="5rem" *ngIf="templatePage === 1">{{i+1}}</td>
                         <td nzWidth="5rem" *ngIf="templatePage > 1">
                             {{((templatePage-1)*templateSize)+(i+1)}}</td> -->
-                        <td>{{i+1}}</td>
-                        <td>
-                            <button nz-button nzType="link" [routerLink]="item?.send_to == 'Distributor User' ?  '/distributors/view-distributor' : '/masters/employee/view-employee'" [queryParams]="item?.send_to == 'Distributor User' ? {id:item.distributor_firm_id,tabSection:0} : {id:item.internal_user_id,tabSection:0}">
-                                {{ item?.send_to == 'Distributor User' ? (item?.distributor_firm_name ? item?.distributor_firm_name : '--') : item?.name }}
-                            </button>
-                        </td>
-                        <td>{{item?.send_to == 'Distributor User' ? (item?.distributor_firm_branch ? item?.distributor_firm_branch : '--') : item?.internal_user_branch_name }}</td>
-                        <td *ngIf="usersList[0]?.send_to == 'Distributor User'">
-                            {{item?.distributor_user_count ? (item?.distributor_user_count ) : '--' }}</td>
-                        <td>{{item?.user_status ? item?.status?.user_status : '--' }}</td>
+                            <td [nzWidth]="'3rem'">{{i+1}}</td>
+                            <td>
+                                <button nz-button nzType="link"
+                                    [routerLink]="item?.send_to == 'Distributor User' ?  '/distributors/view-distributor' : '/masters/employee/view-employee'"
+                                    [queryParams]="item?.send_to == 'Distributor User' ? {id:item.distributor_firm_id, tabSection:0} : {id:item.internal_user_id,tabSection:0}">
+                                    {{ item?.send_to == 'Distributor User' ? (item?.distributor_firm_name ?
+                                    item?.distributor_firm_name : '--') : item?.name }}
+                                </button>
+                            </td>
+                            <td>{{item?.send_to == 'Distributor User' ? (item?.distributor_firm_branch ?
+                                item?.distributor_firm_branch : '--') : item?.internal_user_branch_name }}</td>
+                            <td>
+                                {{item?.send_to ? (item?.send_to ) : '--' }}</td>
+                            <td>{{item?.email_status ? item?.email_status : '--' }}</td>
+                            <td>{{item?.Notification_status ? item?.Notification_status : '--' }}</td>
 
-                    </tr>
-                </ng-container>
-            </tbody>
-        </nz-table>
+                        </tr>
+                    </ng-container>
+                </tbody>
+            </nz-table>
 
             <!-- <nz-tag *ngFor="let item of _currUsersList" [nzColor]="'#66A5AE33'" style="min-width: 7rem;"
                 class="text-dark font-size-14 text-center">

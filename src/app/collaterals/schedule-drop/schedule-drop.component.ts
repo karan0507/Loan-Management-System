@@ -36,7 +36,8 @@ export class ScheduleDropComponent implements OnInit, ComponentCanDeactivate {
 
   currBranchCode: any;
   api_call_loader = {
-    'listLoader': false
+    'listLoader': false,
+    'btnLoader':false
   }
 
   //drop data
