@@ -221,6 +221,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     }
   }
 
+  
   downloadDocument(item, item2?) {
     if (item2) {
 
@@ -238,6 +239,7 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
     window.close()
   }
 
+  _currAddData:any;
   submitDistributorDetails(value) {
     this.loadBtn = true;
     this.isDirty = false;
@@ -273,9 +275,11 @@ export class AddEditDistributorComponent implements OnInit, ComponentCanDeactiva
 
     this.http.addEditDistributor(data).subscribe((res: any) => {
       if (res?.success) {
-        this.message.success(res?.message)
+        this.message.success(res?.message);
         this.loadBtn = false;
+        this.currentDistributorID = res.data.distributor_firm_id;
         this.getDistributorsDetaisl();
+        
         // this.router.navigateByUrl('/distributors')
       } else {
         this.message.error(res?.message)

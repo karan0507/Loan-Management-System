@@ -31,7 +31,7 @@ export class NotificationListComponent implements OnInit {
   api_call_loader = { listLoader: false, button: false, templateLoader: false }
 
   isEdit = { 'template': false, 'scheduleNotification': false };
-
+  _currFilter :any;
 
   // View Template
   isViewTemplate: boolean = false;
@@ -84,6 +84,9 @@ export class NotificationListComponent implements OnInit {
     this.globalPageSize = tableFilter ? tableFilter?.pageSize : this.globalPageSize;
     data['page'] = this.page
     data['limit'] = this.globalPageSize;
+    if (this._currFilter) {
+      // data[''] = this._currFilter;
+    }
     let url;
     this.selectedIndex == 'incoming_notification_list' ? url = this.http.getIncomingNotificationList(data) : url = this.http.getScheduledNotificationList(data)
     url.subscribe((res: any) => {
@@ -254,6 +257,7 @@ export class NotificationListComponent implements OnInit {
   }
 
   tabChange(event) {
+    this.searchValue = '';
     this.selectedIndex = event;
     this.page = 1;
     this.globalPageSize = 30;
