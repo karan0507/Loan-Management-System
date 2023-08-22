@@ -225,8 +225,8 @@
                             <tr>
                                 <!-- <th nzWidth="3rem"></th> -->
                                 <th nzWidth="5rem">Sr no.</th>
-                                <th nzWidth="10rem">Template</th>
                                 <th nzWidth="10rem">Name</th>
+                                <th nzWidth="10rem">Template</th>
                                 <th nzWidth="10rem">Created At</th>
                                 <th nzWidth="10rem">Updated At</th>
                                 <!-- <th nzWidth="10rem">Is Approved</th>
@@ -240,8 +240,9 @@
                                     <td nzWidth="5rem" *ngIf="templatePage === 1">{{i+1}}</td>
                                     <td nzWidth="5rem" *ngIf="templatePage > 1">
                                         {{((templatePage-1)*templateSize)+(i+1)}}</td>
-                                    <td>{{item?.template ? item?.template : '-' }}</td>
+                                    
                                     <td>{{item?.name ? item?.name : '-' }}</td>
+                                    <td>{{item?.template ? item?.template : '-' }}</td>
                                     <td>{{item?.created_at ? (item?.created_at | date:'medium') : '-' }}</td>
                                     <td>{{item?.updated_at ? (item?.updated_at | date:'medium') : '-' }}</td>
                                     <!-- <td>
