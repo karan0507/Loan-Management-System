@@ -215,14 +215,14 @@ export class NotificationListComponent implements OnInit {
         console.log(this.scheduleNotificationForm.value);
         this.api_call_loader['button'] = true
         let formData = new FormData();
-        formData.append('subject', this.scheduleNotificationForm.get('subject').value)
-        formData.append('notification_type_id', this.scheduleNotificationForm.get('notification_type_id').value)
-        formData.append('send_to_type', this.scheduleNotificationForm.get('send_to_type').value)
-        formData.append('send_to_ids', JSON.stringify(Array.from(this.scheduleNotificationForm.get('send_to_ids').value)))
-        formData.append('is_mail', this.scheduleNotificationForm.get('is_mail').value ? 'True' : 'False')
+        formData.append('subject', this.scheduleNotificationForm.get('subject').value);
+        formData.append('notification_type_id', this.scheduleNotificationForm.get('notification_type_id').value);
+        formData.append('send_to_type', this.scheduleNotificationForm.get('send_to_type').value);
+        formData.append('send_to_ids', JSON.stringify(Array.from(this.scheduleNotificationForm.get('send_to_ids').value)));
+        formData.append('is_mail', this.scheduleNotificationForm.get('is_mail').value ? 'True' : 'False');
         formData.append('is_notification', this.scheduleNotificationForm.get('is_notification').value ? 'True' : 'False')
         formData.append('schedule_date', moment(this.scheduleNotificationForm.get('schedule_date').value).format("YYYY-MM-DD HH:mm:ss"));
-        formData.append('file', this._currFile)
+        formData.append('file', this._currFile);
 
         this.http.scheduleNotification(formData).subscribe((res: any) => {
           if (res.success) {
@@ -230,7 +230,8 @@ export class NotificationListComponent implements OnInit {
             this.api_call_loader['button'] = false;
             this.isModalOpen = false;
             this._currentFormModal = null;
-            this.scheduleNotificationForm.reset()
+            this.scheduleNotificationForm.reset();
+            this.getIncomingNotificationList();
           } else {
             this.message.error(res.message);
             this.api_call_loader['button'] = false;
