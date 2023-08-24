@@ -231,6 +231,7 @@ export class NotificationListComponent implements OnInit {
             this.isModalOpen = false;
             this._currentFormModal = null;
             this.scheduleNotificationForm.reset();
+            // console.log('');
             this.getIncomingNotificationList();
           } else {
             this.message.error(res.message);
