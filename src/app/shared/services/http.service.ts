@@ -287,6 +287,10 @@ export class HttpService {
     return this.http.get(this.url + `loan/fetch-loan-dashboard-transactions-list/`, { params: data })
   }
 
+  public getCreditLimitCustomer(data) {
+    return this.http.get(this.url + `customer/customer_admin-customer_credit_offers_list/`, { params: data })
+  }
+
   public exportCommonLMSData(data) {
     return this.http.get(this.url + `internal-admin/admin-export-transaction/`, { params: data})
   }

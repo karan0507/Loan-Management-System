@@ -1,4 +1,4 @@
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Data, Router } from '@angular/router';
 import { GlobalServicesService } from './../../shared/services/global-services.service';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { NzMessageService } from 'ng-zorro-antd/message';
@@ -31,14 +31,14 @@ export class NotificationListComponent implements OnInit {
   api_call_loader = { listLoader: false, button: false, templateLoader: false }
 
   isEdit = { 'template': false, 'scheduleNotification': false };
-  _currFilter :any;
+  _currFilter: any;
 
   // View Template
   isViewTemplate: boolean = false;
   is_sub_view: boolean = false;
   _currUsersList: any;
   _currentTemplateData: any;
-  usersList : any = []
+  usersList: any = []
   isModalOpen: boolean = false;
   _currentFormModal: any;
   // Creating Template
@@ -85,7 +85,7 @@ export class NotificationListComponent implements OnInit {
     data['page'] = this.page
     data['limit'] = this.globalPageSize;
     if (this._currFilter) {
-      // data[''] = this._currFilter;
+      data['is_seen'] = this._currFilter;
     }
     let url;
     this.selectedIndex == 'incoming_notification_list' ? url = this.http.getIncomingNotificationList(data) : url = this.http.getScheduledNotificationList(data)
@@ -185,9 +185,9 @@ export class NotificationListComponent implements OnInit {
         console.log(this.createTemplateForm.value);
         this.api_call_loader['button'] = true;
         let formData = new FormData();
-        if(this.isTemplateEdit){
-          formData.append('name',this.createTemplateForm.get('name').value)
-          formData.append('template',this.createTemplateForm.get('template').value)
+        if (this.isTemplateEdit) {
+          formData.append('name', this.createTemplateForm.get('name').value)
+          formData.append('template', this.createTemplateForm.get('template').value)
         }
         let url = this.isTemplateEdit ? this.http.editTemplateData(this.curr_template_data.id, formData) : this.http.addTemplate(this.createTemplateForm.value);
         url.subscribe((res: any) => {
@@ -240,7 +240,7 @@ export class NotificationListComponent implements OnInit {
             this._currentFormModal = null;
             this.scheduleNotificationForm.reset()
           }
-        }, error=>{
+        }, error => {
           this.api_call_loader['button'] = false;
           this.message.warning(error);
         })
@@ -328,15 +328,65 @@ export class NotificationListComponent implements OnInit {
 
   }
 
-  is_seen_status : boolean = false;
-  currUserIsSeenToggle : any= [];
-  updateIsSeenStatus_Inc_Notification(){
+  is_seen_status: boolean = false;
+  currUserIsSeenToggle: any = [];
+  updateIsSeenStatus_Inc_Notification() {
     let data = {}
     data['user_notification_list'] = JSON.stringify(Array.from(this.scheduleNotificationForm.get('send_to_ids').value));
     data['is_seen_status'] = this.is_seen_status;
-    this.http.updateIsSeen_Status_Inc(data).subscribe((res:any)=>{
-      
+    this.http.updateIsSeen_Status_Inc(data).subscribe((res: any) => {
+
     })
+  }
+
+
+  indeterminate: boolean = false;
+  listOfCurrentPageData: readonly Data[] = [];
+  setOfCheckedId = new Set<number>();
+  expandSet = new Set<number>();
+  updateCheckedSet(id: number, checked: boolean): void {
+    if (checked) {
+      this.setOfCheckedId.add(id);
+    } else {
+      this.setOfCheckedId.delete(id);
+    }
+  }
+
+  onCurrentPageDataChange(listOfCurrentPageData: Data[]): void {
+    this.listOfCurrentPageData = listOfCurrentPageData;
+    this.refreshCheckedStatus();
+  }
+
+  onItemChecked(id: number, checked: boolean): void {
+    console.log(id);
+
+    this.updateCheckedSet(id, checked);
+    this.refreshCheckedStatus();
+  }
+
+  onAllChecked(checked: boolean): void {
+    this.listOfCurrentPageData
+      .filter(({ disabled }) => !disabled)
+      .forEach(({ pk }) => this.updateCheckedSet(pk, checked));
+    this.refreshCheckedStatus();
+  }
+
+  refreshCheckedStatus(): void {
+    console.log(this.listOfCurrentPageData);
+    const listOfEnabledData = this.listOfCurrentPageData.filter(({ disabled }) => !disabled);
+    this.checked = listOfEnabledData.every(({ pk }) => this.setOfCheckedId.has(pk));
+    this.indeterminate = listOfEnabledData.some(({ pk }) => this.setOfCheckedId.has(pk)) && !this.checked;
+  }
+
+  checked: boolean = false;
+  _isUpdateStatus: false;
+  updateStatus() {
+    // this._isUpdateStatus = true;
+    // this.http.updateMultipleStages(1).subscribe(res => {
+    //       if (res?.success) {
+    //             this.stageMasterList = res?.data
+    //       }
+    // })
   }
 
 

@@ -53,8 +53,8 @@
             <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
                 <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="_currFilter"
                     (ngModelChange)="getIncomingNotificationList()" nzAllowClear nzPlaceHolder="Filter By ">
-                    <nz-option [nzValue]="'Seen'" nzLabel="Seen"></nz-option>
-                    <nz-option [nzValue]="'Unseen'" nzLabel="Unseen"></nz-option>
+                    <nz-option [nzValue]="'true'" nzLabel="Seen"></nz-option>
+                    <nz-option [nzValue]="'false'" nzLabel="Unseen"></nz-option>
                 </nz-select>
             </div>
         </div>
@@ -69,12 +69,15 @@
                 <nz-table #basicTable [nzData]="notificationList" [nzTotal]="total_count" [nzFrontPagination]="false"
                     [nzShowSizeChanger]="true" [nzPageIndex]="page" [nzShowSizeChanger]="true"
                     [nzPageSize]="globalPageSize" [nzLoading]="api_call_loader['listLoader']"
-                    [nzShowTotal]="botTotalCount"
+                    [nzShowTotal]="botTotalCount" (nzCurrentPageDataChange)="onCurrentPageDataChange($event)"
                     (nzQueryParams)="notificationList[0] ? getIncomingNotificationList($event) : ''"
                     [nzScroll]="{ x: '1500px', y: '50vh' }">
                     <thead>
                         <tr>
-                            <!-- <th nzWidth="3rem"></th> -->
+                            <th nzWidth="3rem" [nzChecked]="notificationList[0] ? checked : false"
+                                [nzIndeterminate]="notificationList[0] ? indeterminate : false" 
+                                (nzCheckedChange)="notificationList[0] ? onAllChecked($event) : false ">
+                            </th>
                             <th nzWidth="5rem">Sr no.</th>
                             <th nzWidth="10rem">Subject</th>
                             <th nzWidth="10rem">Message</th>
@@ -85,8 +88,8 @@
                     <tbody>
                         <ng-container *ngFor="let item of notificationList; index as i">
                             <tr>
-                                <!-- <td nzWidth="3rem" [nzExpand]="expandSet.has(i)"
-                                    (nzExpandChange)="onExpandChange(i, $event,item)"></td> -->
+                                <td nzWidth="1rem" [nzChecked]="setOfCheckedId.has(item.pk)" [nzDisabled]="item.disabled"
+                                (nzCheckedChange)="onItemChecked(item.pk, $event)"></td>
                                 <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                                 <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                                 <td>{{item?.subject ? item?.subject : '-' }}</td>
@@ -240,7 +243,7 @@
                                     <td nzWidth="5rem" *ngIf="templatePage === 1">{{i+1}}</td>
                                     <td nzWidth="5rem" *ngIf="templatePage > 1">
                                         {{((templatePage-1)*templateSize)+(i+1)}}</td>
-                                    
+
                                     <td>{{item?.name ? item?.name : '-' }}</td>
                                     <td>{{item?.template ? item?.template : '-' }}</td>
                                     <td>{{item?.created_at ? (item?.created_at | date:'medium') : '-' }}</td>

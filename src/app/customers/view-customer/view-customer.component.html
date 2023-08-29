@@ -664,6 +664,100 @@
                 </nz-card>
             </section>
 
+            <!-- Credit Limit Section -->
+            <section *ngIf="tab?.name == 'Credit Limit' || tab?.name == 'Dashboard'">
+                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="custCredit">
+                    <ng-template #custCredit>
+                        <div class="d-flex justify-content-between px-3">
+                            <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
+                            <h6 class="mb-0 align-self-center font-weight-semmibold text-white">
+                                Credit Limit
+                            </h6>
+                        </div>
+                    </ng-template>
+                </nz-page-header>
+                <nz-card class="card-bg-light">
+                    <div class="row">
+                        <div class="col-md-4 mb-3 d-flex">
+                            <nz-input-group nzSearch [nzAddOnAfter]="cred_search">
+                                <input type="text" nz-input [(ngModel)]="creditSearchValue"
+                                    placeholder="Search text" (keyup.enter)="getCreditLimit()" />
+                            </nz-input-group>
+                            <ng-template #cred_search>
+                                <button nz-button nzType="secondary" (click)="getCreditLimit()" nzSearch><i
+                                        nz-icon nzType="search"></i></button>
+                            </ng-template>
+                            <button nz-button nzType="primary" (click)="creditResetFilters()" nzShape="circle"
+                                nz-tooltip nzTooltipTitle="Reset Filter" class="ml-2">
+                                <i nz-icon nzType="undo"></i>
+                            </button>
+                        </div>
+                        <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
+                            <!-- <nz-range-picker style="min-width: 10rem;" (ngModelChange)="getCreditLimit()"
+                                class="mx-3" [(ngModel)]="transactionDateValue">
+                            </nz-range-picker>
+                            <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzAllowClear
+                                [(ngModel)]="currPayStatus" (ngModelChange)="getCreditLimit()"
+                                nzPlaceHolder="Filter By Payment Status">
+                                <nz-option [nzValue]="'SUCCESS'" nzLabel="SUCCESS"></nz-option>
+                                <nz-option [nzValue]="'FAILED'" nzLabel="FAILED"></nz-option>
+                                <nz-option [nzValue]="'IN PROGRESS'" nzLabel="IN PROGRESS"></nz-option>
+                            </nz-select> -->
+                        </div>
+                    </div>
+                    <div class="totalCount">
+                        <nz-table #basicTable [nzFrontPagination]="false" [nzData]="customercreditList"
+                            [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="creditPage"
+                            [nzPageSize]="creditPageLimit" [nzShowTotal]="botTotalCount"
+                            [nzTotal]="credit_count "
+                            (nzQueryParams)="customercreditList?.length > 0 ? getCreditLimit($event) : null"
+                            [nzLoading]="api_call_loader['creditlistLoader']"
+                            [nzScroll]="{ x: '1500px', y: '50vh' }">
+                            <thead>
+                                <tr>
+                                    <th nzWidth="5rem">Sr no.</th>
+                                    <th>User Details</th>
+                                    <th>Transaction Type</th>
+                                    <th>Details </th>
+                                    <th>Payment Method</th>
+                                    <th>Date & Time</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <!-- <th>Action</th> -->
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let data of customercreditList; index as i">
+                                    <td *ngIf="creditPage == 1">{{i+1}}</td>
+                                    <td *ngIf="creditPage > 1">{{( (creditPage-1) * creditPageLimit) +
+                                        (i+1)}}</td>
+                                    <td nzWidth="7rem">
+                                        <!-- <a routerLink="/lms/credit/view-credit" [queryParams]="{id:data.id}"> -->
+                                            {{ data?.custName ? data?.custName : '-' }} <br>
+                                            Mob.no:{{data.customer_details.customer_mobile ?
+                                            data.customer_details.customer_mobile:'-'}}
+                                        <!-- </a> -->
+                                    </td>
+                                    <td>{{ data?.txn_type ? data?.txn_type : '-' }}</td>
+                                    <td>{{ data?.txn_name ? data?.txn_name : '-' }}</td>
+                                    <td>{{ data?.mode_of_payment ? data?.mode_of_payment:'-'}}</td>
+                                    <td>{{ data.created_at | date:'medium' }}</td>
+                                    <td><span [ngClass]="data?.txn_type == 'Repayment' ? 'text-success' : ''">
+                                            {{data?.txn_type == 'Repayment' ? '+ ' : '' }}₹ {{data?.amount ?
+                                            data?.amount : '-'}}</span> </td>
+                                    <td>{{ data.txn_status ? data.txn_status:'-' }}</td>
+
+                                </tr>
+                            </tbody>
+                        </nz-table>
+                        <ng-template #botTotalCount>
+                            <div class="font-weight-semibold">
+                                <b>{{transaction_count ? transaction_count : '0'}} Results Found </b>
+                            </div>
+                        </ng-template>
+                    </div>
+                </nz-card>
+            </section>
             <!-- Secondary  details -->
             <section *ngIf="selectedIndex == 0">
                 <nz-page-header class="header_bg_dark" [nzTitle]="firmDetails">

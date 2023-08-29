@@ -12,9 +12,12 @@
                         <th rowSpan="2">Sr. No</th>
                         <th rowSpan="2">App Version</th>
                         <th rowSpan="2">Created At</th>
-                        <th colspan="2">App Details</th>
+                        <th colspan="2">Android App Details</th>
+                        <th colspan="2">IOS App Details</th>
                     </tr>
                     <tr>
+                        <th>Latest Version</th>
+                        <th>Is Compulsory</th>
                         <th>Latest Version</th>
                         <th>Is Compulsory</th>
                     </tr>
@@ -32,6 +35,16 @@
                             <span nz-icon *ngIf="item?.is_update_compulsory; else noImp" nzType="check-circle"
                             class="align-self-center text-success" nzTheme="outline"></span>
                         </td>
+<!-- New Cols -->
+                        <td>
+                            <span nz-icon *ngIf="item?.is_latest_ios_app_version; else noImp" nzType="check-circle"
+                            class="align-self-center text-success" nzTheme="outline"></span>
+                        </td>
+                        <td>
+                            <span nz-icon *ngIf="item?.is_ios_update_compulsory; else noImp" nzType="check-circle"
+                            class="align-self-center text-success" nzTheme="outline"></span>
+                        </td>
+
                         <ng-template #noImp>
                             <span nz-icon nzType="close-circle" class="align-self-center text-danger" nzTheme="outline"></span>
 
@@ -51,20 +64,40 @@
         <form nz-form [formGroup]="appForm" class="row">
             <div class="col-md-12">
                 <nz-form-item>
-                    <nz-form-label [nzSpan]="9" class=" text-left">Version Number</nz-form-label>
-                    <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please enter version number'">
-                        <input type="text" nz-input formControlName="version_number" placeholder="Enter version number" />
+                    <nz-form-label [nzSpan]="9" class=" text-left">Android Version</nz-form-label>
+                    <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please enter Android version'">
+                        <input type="text" nz-input formControlName="version_number" placeholder="Enter Android Version"/>
+                    </nz-form-control>
+                </nz-form-item>
+            </div>
+            
+            <div class="col-md-12">
+                <nz-form-item>
+                    <!-- <nz-form-label [nzSpan]="9" class=" text-left"></nz-form-label> -->
+                    <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please check compulsory'">
+                        <label nz-checkbox class="px-3 text-capitalize" formControlName="is_update_compulsory">
+                            <span><b>Is Compulsory</b></span>
+                        </label>
                     </nz-form-control>
                 </nz-form-item>
             </div>
             <div class="col-md-12">
                 <nz-form-item>
-                    <nz-form-label [nzSpan]="9" class=" text-left">Is Compulsory</nz-form-label>
-                    <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please check compulsory'">
-                        <label nz-checkbox class="px-3 text-capitalize" formControlName="is_update_compulsory"></label>
+                    <nz-form-label [nzSpan]="9" class=" text-left">IOS Version</nz-form-label>
+                    <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please enter IOS Version'">
+                        <input type="text" nz-input formControlName="ios_version_number" placeholder="Enter IOS version" />
                     </nz-form-control>
                 </nz-form-item>
             </div>
+            <div class="col-md-12">
+                <nz-form-item>
+                    <!-- <nz-form-label [nzSpan]="19" class=" text-left">Is Compulsory</nz-form-label> -->
+                    <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please check compulsory'">
+                        <label nz-checkbox class="px-3 text-capitalize" formControlName="is_ios_update_compulsory"><span><b>Is Compulsory</b></span></label>
+                    </nz-form-control>
+                </nz-form-item>
+            </div>
+            
             
 
         </form>

@@ -41,6 +41,10 @@ export class AppVersionComponent implements OnInit {
     let form = new FormData();
     form.append('version_number', this.appForm.get('version_number').value)
     form.append('is_update_compulsory', this.appForm.get('is_update_compulsory').value)
+    form.append('ios_version_number', this.appForm.get('ios_version_number').value)
+    form.append('is_ios_update_compulsory', this.appForm.get('is_ios_update_compulsory').value)
+    
+
     this.http.addewAppVersion(form).subscribe((res: any) => {
       if (res.success) {
 
@@ -63,7 +67,9 @@ export class AppVersionComponent implements OnInit {
     this.isModalOpen = true;
     this.appForm = this.fb.group({
       version_number: [this._currAppVersion, [Validators.required]],
-      is_update_compulsory : [false,[]]
+      is_update_compulsory : [false,[]],
+      ios_version_number : [this._currAppVersion, [Validators.required]],
+      is_ios_update_compulsory : [false,[]],
     })
   }
 

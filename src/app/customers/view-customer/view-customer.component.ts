@@ -15,6 +15,8 @@ import { NzModalService } from 'ng-zorro-antd/modal';
 })
 export class ViewCustomerComponent implements OnInit {
   api_call_loader = {
+    'creditlistLoader': false,
+    'transactionlistLoader': false,
     'collateraltlistLoader': false,
     'loan_list': false,
     'dist_list': false,
@@ -148,6 +150,19 @@ export class ViewCustomerComponent implements OnInit {
   transaction_count: any;
 
 
+
+  //Transaction Data Vars
+  creditSearchValue: any
+  creditDateValue: any
+  creditFilterValue: any
+  creditDataList: any = []
+  creditPage: any = 1;
+  creditPageLimit: any = '30';
+  credit_count: any;
+
+
+
+
   // Collateral Data Vars
   collateralSearchValue: any
   collateralDateValue: any
@@ -167,7 +182,10 @@ export class ViewCustomerComponent implements OnInit {
     { id: 2, name: 'Loans' },
     { id: 3, name: 'Collaterals' },
     { id: 4, name: 'Transaction' },
+    { id: 5, name: 'Credit Limit' },
+    
   ]
+
 
 
   paymentOpt: any = 'today'
@@ -256,6 +274,7 @@ export class ViewCustomerComponent implements OnInit {
       this.getCollateralsList();
       this.getLoanByCustomer();
       this.getTransactionByCustomer();
+      this.getCreditLimit();
 
     } else if (this.selectedIndex == 1) {
       this.getLoanByCustomer();
@@ -263,6 +282,9 @@ export class ViewCustomerComponent implements OnInit {
       this.getCollateralsList();
     } else if (this.selectedIndex == 3) {
       this.getTransactionByCustomer()
+    }
+    else if (this.selectedIndex == 4) {
+      this.getCreditLimit()
     }
   }
 
@@ -472,10 +494,58 @@ export class ViewCustomerComponent implements OnInit {
   }
 
 
+
+  getCreditLimit(tableFilter?) {
+    this.api_call_loader['creditlistLoader'] = true
+    let data = {};
+    data['customer_id'] = this._currCustomerId;
+    if (this.currDistributor) {
+      this.creditPage = 1;
+      data['distributor_id'] = this.currDistributor
+    }
+    if (this.creditSearchValue) {
+      this.creditPage = 1;
+      data['page'] = this.creditPage
+      data['keyword'] = this.creditSearchValue
+    }
+
+    if (tableFilter) {
+      this.creditPage = tableFilter?.pageIndex;
+      this.creditPageLimit = tableFilter?.pageSize;
+      data['page'] = this.creditPage
+      data['limit'] = this.creditPageLimit
+    } else {
+      data['page'] = this.creditPage
+      data['limit'] = this.creditPageLimit
+    }
+    this.http.getCreditLimitCustomer(data).subscribe((res: any) => {
+      this.customerTransactionList = []
+      if (res?.success) {
+        this.customerTransactionList = res?.data?.results;
+        this.customerTransactionList = this.customerTransactionList.map(item => {
+          return { ...item, custName: `${item.customer_details.customer_first_name} ${item.customer_details.customer_last_name}` }
+        })
+
+        this.transaction_count = res?.data?.total_count
+        this.api_call_loader['creditlistLoader'] = false
+      } else {
+        this.message.error(res?.message)
+        this.api_call_loader['creditlistLoader'] = false
+      }
+    })
+  }
+
+
   transactionResetFilters() {
     this.transactionSearchValue = null;
     this.transactionDateValue = null;
     this.getTransactionByCustomer();
+  }
+
+  creditResetFilters() {
+    this.creditSearchValue = null;
+    this.creditDateValue = null;
+    this.getCreditLimit();
   }
 
   loanDataReset() {
