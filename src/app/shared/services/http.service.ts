@@ -291,6 +291,15 @@ export class HttpService {
     return this.http.get(this.url + `customer/customer_admin-customer_credit_offers_list/`, { params: data })
   }
 
+  public addCustomerCreditLimit(data) {
+    return this.http.post(this.url + 'customer/customer_admin-customer_credit_offers_add/', data)
+  }
+
+  public editCustomerCreditLimit(id, data) {
+    return this.http.put(this.url + 'customer/customer_admin-customer_credit_offers_edit/' + id, data)
+  }
+  
+
   public exportCommonLMSData(data) {
     return this.http.get(this.url + `internal-admin/admin-export-transaction/`, { params: data})
   }

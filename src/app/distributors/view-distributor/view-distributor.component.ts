@@ -1033,7 +1033,7 @@ export class ViewDistributorComponent implements OnInit {
     isAPIResponseModal : boolean = false;
     apiResponseData:any;
     openAPIResponseModal(data){
-        console.log(data);
+        console.log(JSON.stringify(data));
         if(!data){
             this.message.error('No API Response Available')
             return

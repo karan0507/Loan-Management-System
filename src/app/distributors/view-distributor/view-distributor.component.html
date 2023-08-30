@@ -1879,7 +1879,7 @@
 </section>
 
 <section *ngIf="isAPIResponseModal">
-    <nz-modal [(nzVisible)]="isVisibleImages" [nzTitle]="'View API Response'" [nzStyle]="{ top: '20px'}"
+    <nz-modal [(nzVisible)]="isAPIResponseModal" [nzTitle]="'View API Response'" [nzStyle]="{ top: '20px'}"
     [nzBodyStyle]="{height:'85vh'}" [nzWidth]="800"
     [nzFooter]="null" (nzOnCancel)="isAPIResponseModal = false; apiResponseData = '';">
     <ng-container *nzModalContent>

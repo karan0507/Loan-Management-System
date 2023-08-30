@@ -14,6 +14,7 @@ import { ViewDistributorComponent } from './view-distributor/view-distributor.co
 import { NgChartjsModule } from 'ng-chartjs';
 import { CommonActionsComponent } from './common-actions/common-actions.component';
 import { SharedModule } from '../shared/shared.module';
+import { NgxJsonViewerModule } from 'ngx-json-viewer';
 
 
 @NgModule({
@@ -27,7 +28,8 @@ import { SharedModule } from '../shared/shared.module';
     NgChartjsModule,
     SharedModule,
     AgmCoreModule,
-    NgxPermissionsModule
+    NgxPermissionsModule,
+    NgxJsonViewerModule
     // googlemapmo
   ]
 })

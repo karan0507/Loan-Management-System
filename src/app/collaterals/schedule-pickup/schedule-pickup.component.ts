@@ -323,7 +323,7 @@ export class SchedulePickupComponent implements OnInit, ComponentCanDeactivate {
     let arr = [];
      if (moment(this.scheduclePickUpForm.get('date').value).format("YYYY-MM-DD") == moment(new Date).format("YYYY-MM-DD")) {
       let hours = parseInt(moment(new Date()).format("H"));
-      for (let i = 0; i <= hours; i++) {
+      for (let i = 0; i < hours; i++) {
         arr.push(i);
       }
     }

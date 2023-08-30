@@ -7,6 +7,8 @@ import { HttpService } from 'src/app/shared/services/http.service';
 import { ThemeConstantService } from 'src/app/shared/services/theme-constant.service';
 import { DomSanitizer } from '@angular/platform-browser';
 import { NzModalService } from 'ng-zorro-antd/modal';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { differenceInCalendarDays, endOfMonth } from 'date-fns';
 
 @Component({
   selector: 'app-view-customer',
@@ -57,7 +59,8 @@ export class ViewCustomerComponent implements OnInit {
 
   constructor(private router: Router, public colorConfig: ThemeConstantService, public global: GlobalServicesService,
     public http: HttpService, private message: NzMessageService, private acroute: ActivatedRoute,
-     public sanitize: DomSanitizer, private modal:NzModalService) {
+     public sanitize: DomSanitizer, private modal:NzModalService,
+     private fb:FormBuilder) {
 
   }
   // Chart Data Sets For Dummy 
@@ -148,7 +151,6 @@ export class ViewCustomerComponent implements OnInit {
   transactionPage: any = 1;
   transactionPageLimit: any = '30';
   transaction_count: any;
-
 
 
   //Transaction Data Vars
@@ -726,6 +728,98 @@ export class ViewCustomerComponent implements OnInit {
           nzFooter:null,
           nzCentered : true
       });
+  }
+
+  creditLimitForm : FormGroup;
+  isCreditModal : boolean = false;
+  isCreditAdd: boolean = false;
+  onSubmitCredit(){
+  let formData = new FormData();
+  formData.append('Loan_Value_Discount','');  
+  formData.append('Valuation_Discount','');  
+  formData.append('Loan_Value_start_date','');  
+  formData.append('Loan_Value_end_date','');  
+  formData.append('Valuation_start_date','');  
+  formData.append('Valuation_end_date','');  
+  }
+
+  createCreditLimitForm(data?){
+    if(data){
+      this.isCreditAdd = false
+    }else{
+      this.isCreditAdd = true;
+    }
+
+    this.creditLimitForm = this.fb.group({
+      Loan_Value_Discount:[data?.Loan_Value_Discount ? data?.Loan_Value_Discount : '',[Validators.required, Validators.pattern("^[0-9]*$")]],
+      Valuation_Discount:[data?.Valuation_Discount ? data?.Valuation_Discount : '',[Validators.required, Validators.pattern("^[0-9]*$")]],
+      Loan_Value_start_date: [data?.Loan_Value_start_date ? data?.Loan_Value_start_date : '',[Validators.required]],
+      Loan_Value_end_date: [data?.Loan_Value_end_date ? data?.Loan_Value_end_date : '',[Validators.required]],
+      Valuation_start_date: [data?.Valuation_start_date ? data?.Valuation_start_date : '',[Validators.required]],
+      Valuation_end_date: [data?.Valuation_end_date ? data?.Valuation_end_date : '',[Validators.required]],
+    })
+
+    this.isCreditModal = true;
+    this.creditLimitForm.addControl
+  }
+
+
+  addCustomerCreditLimit(){}
+  editCustomerCreditLimit(){}
+
+  ranges = { Today: [new Date(), new Date()], 'This Month': [new Date(), endOfMonth(new Date())] };
+
+  disabledDate = (current: Date): boolean =>
+  // Can not select days before today and today
+  differenceInCalendarDays(current, new Date()) < 0 || differenceInCalendarDays(current, this.creditLimitForm.get('Loan_Value_start_date').value) < 0 ;
+  
+  disabledStartTime = () => {
+    let arr = [];
+     if (moment(this.creditLimitForm.get('date').value).format("YYYY-MM-DD") == moment(new Date).format("YYYY-MM-DD")) {
+      let hours = parseInt(moment(new Date()).format("H"));
+      for (let i = 0; i <= hours; i++) {
+        arr.push(i);
+      }
+    }
+    return arr;
+  }
+
+  disabledTime = () => {
+    let hours = parseInt(moment(this.creditLimitForm.get('starttime').value).format("H"));
+    let arr = [];
+    for (let i = 0; i < hours; i++) {
+      arr.push(i);
+    }
+    return arr;
+
+  }
+  disabledMinutes = (hour: number) => {
+    let hours = parseInt(moment(this.creditLimitForm.get('starttime').value).format("H"));
+    let minutes = parseInt(moment(this.creditLimitForm.get('starttime').value).format("mm"));
+    let arr = [];
+    if (hour === hours) {
+      for (let i = 0; i < minutes; i++) {
+        arr.push(i);
+      }
+      return arr;
+    } else {
+      return [];
+    }
+
+  }
+  disabledSeconds = (hour: number, minute: number) => {
+    let hours = parseInt(moment(this.creditLimitForm.get('starttime').value).format("H"));
+    let minutes = parseInt(moment(this.creditLimitForm.get('starttime').value).format("mm"));
+    let seconds = parseInt(moment(this.creditLimitForm.get('starttime').value).format("ss"));
+    let arr = []
+    if (hour === hours && minute === minutes) {
+      for (let i = 0; i < seconds; i++) {
+        arr.push(i);
+      }
+      return arr;
+    } else {
+      return [];
+    }
   }
 
 }

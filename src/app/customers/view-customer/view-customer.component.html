@@ -693,6 +693,9 @@
                             </button>
                         </div>
                         <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
+                        <button nz-button nzType="link" class="px-3 border-dark bg-white" (click)="createCreditLimitForm()">
+                           + Add Credit Limit
+                        </button>
                             <!-- <nz-range-picker style="min-width: 10rem;" (ngModelChange)="getCreditLimit()"
                                 class="mx-3" [(ngModel)]="transactionDateValue">
                             </nz-range-picker>
@@ -1165,4 +1168,60 @@
     <app-collatrals-images-invoice (closeModal)="closeModalData($event)" [isVisibleImages]="isVisibleImages"
         [insideModal]="insideModal" [title]="title" [imageArray]="imageArray" [blockImage]="blockImage">
     </app-collatrals-images-invoice>
+</section>
+
+
+<!-- Credit Limit Modal -->
+<section *ngIf="isCreditModal">
+    <nz-modal [(nzVisible)]="isCreditModal" [nzContent]="creditModal" [nzTitle]="isCreditAdd ? 'Add Credit Limit' : 'Edit Credit Limit'" (nzOnCancel)="handleCancel()"
+    [nzFooter]="creditFooter">
+    <ng-template #creditModal>
+       
+        <form nz-form [formGroup]="creditLimitForm">
+            <div class="row">
+                <h6>Loan Discount</h6>
+                <nz-form-item class="col-lg-4">
+                    <nz-form-label class="col-md-12" nzRequired>Loan Value Discount</nz-form-label>
+                    <nz-form-control class="col-md-8" nzErrorTip="Please enter valid value discount">
+                        <input type="text" nz-input formControlName="Loan_Value_Discount" placeholder="Enter Full Name"
+                                avoidNumbers noSpecialCharacter />
+                    </nz-form-control>
+                </nz-form-item>
+    
+                <nz-form-item class="d-flex justify-content-start text-left flex-wrap col-md-12">
+                    <nz-form-label class="col-md-5 text-left" nzRequired>End Time (Approx)</nz-form-label>
+                    <nz-form-control class="col-md-7" nzErrorTip="Please select end time">
+                        <nz-range-picker [nzRanges]="ranges"
+                        nzInputReadOnly="true" formControlName="date"
+                        nzAllowClear class="w-100" (click)="isDirty = true"></nz-range-picker>  </nz-form-control>
+                </nz-form-item>
+
+                <nz-divider class="my-2">   </nz-divider>
+
+                <h6>Valuation Discount</h6>
+                <nz-form-item class="col-lg-4">
+                    <nz-form-label class="col-md-12" nzRequired>Loan Value Discount</nz-form-label>
+                    <nz-form-control class="col-md-8" nzErrorTip="Please enter valid value discount">
+                        <input type="text" nz-input formControlName="Loan_Value_Discount" placeholder="Enter Full Name"
+                                avoidNumbers noSpecialCharacter />
+                    </nz-form-control>
+                </nz-form-item>
+    
+                <nz-form-item class="d-flex justify-content-start text-left flex-wrap col-md-12">
+                    <nz-form-label class="col-md-5 text-left" nzRequired>End Time (Approx)</nz-form-label>
+                    <nz-form-control class="col-md-7" nzErrorTip="Please select end time">
+                        <nz-range-picker [nzRanges]="ranges"
+                        nzInputReadOnly="true" formControlName="date"
+                        nzAllowClear class="w-100" (click)="isDirty = true"></nz-range-picker>  </nz-form-control>
+                </nz-form-item>
+            </div>
+        </form>
+       <!-- <******************************!--Credit Limit End  -->
+    </ng-template>
+
+    <ng-template #modalFooterApprove>
+        <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
+    </ng-template>
+
+</nz-modal>
 </section>
