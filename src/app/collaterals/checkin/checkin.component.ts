@@ -142,7 +142,7 @@ export class CheckinComponent implements OnInit {
       this.api_call_loader['listLoader'] = true
     }
     data['delivery_type'] = "PICKUP"
-    data['stakeholder_status'] = 15
+  data['stakeholder_status'] = [15,31];
     this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
       if (res?.success) {
         if (type == 'exportCheckin') {
