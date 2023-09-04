@@ -128,7 +128,7 @@ export class NotificationListComponent implements OnInit {
         send_to_type: [data?.send_to_type ? data?.send_to_type : 'internal_user'],
         is_select_all: [data?.is_select_all ? data?.is_select_all : false],
         
-        send_to_ids: [[], [Validators.required]],
+        send_to_ids: [[]],
         is_mail: [(data?.type ? data?.type : false), [Validators.required]],
         is_notification: [(data?.type ? data?.type : false), [Validators.required]],
         schedule_date: [data?.schedule_date ? data?.schedule_date : '', [Validators.required]],
@@ -219,7 +219,8 @@ export class NotificationListComponent implements OnInit {
         let formData = new FormData();
         formData.append('subject', this.scheduleNotificationForm.get('subject').value);
         formData.append('notification_type_id', this.scheduleNotificationForm.get('notification_type_id').value);
-        formData.append('send_to_type', this.scheduleNotificationForm.get('send_to_type').value);
+
+        this.scheduleNotificationForm.get('send_to_type').value ? formData.append('send_to_type', this.scheduleNotificationForm.get('send_to_type').value) : '';
         formData.append('is_select_all', this.scheduleNotificationForm.get('is_select_all').value);
         formData.append('send_to_ids', JSON.stringify(Array.from(this.scheduleNotificationForm.get('send_to_ids').value)));
         formData.append('is_mail', this.scheduleNotificationForm.get('is_mail').value ? 'True' : 'False');

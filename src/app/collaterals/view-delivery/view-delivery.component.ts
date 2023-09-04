@@ -179,6 +179,7 @@ export class ViewDeliveryComponent implements OnInit {
   }
 
   getStatusList() {
+    // for_pickup
     let data = { status: 'for_delivery' }
     this.http.getStatusForActions(data).subscribe((res: any) => {
       this.statusList = res?.data;

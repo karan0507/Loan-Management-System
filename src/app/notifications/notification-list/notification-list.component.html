@@ -428,10 +428,10 @@
 
                     <div class="col-md-12">
                         <nz-form-item>
-                            <!-- <nz-form-label [nzSpan]="9" class=" text-left"></nz-form-label> -->
+                            <nz-form-label [nzSpan]="9" class=" text-left"></nz-form-label>
                             <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please check compulsory'">
-                                <label nz-checkbox class="px-3 text-capitalize" formControlName="is_select_all">
-                                    <span><b>Select All</b></span>
+                                <label nz-checkbox class="pr-3 text-capitalize" formControlName="is_select_all">
+                                    <span><b>Select All {{scheduleNotificationForm.get('send_to_type').value == 'distributor' || scheduleNotificationForm.get('send_to_type').value == 'internal_user' ? 'Users' : 'Role'}}</b></span>
                                 </label>
                             </nz-form-control>
                         </nz-form-item>
@@ -539,7 +539,7 @@
     <button nz-button nzType="default" (click)="isModalOpen = false; _currentFormModal = ''">Cancel</button>
     <button nz-button *ngIf="_currentFormModal == 'createTemplate'" [disabled]="createTemplateForm.invalid"
         nzType="primary" (click)="handleSubmit()" [nzLoading]="api_call_loader['button']">Save</button>
-    <button nz-button *ngIf="_currentFormModal == 'createNotification'" [disabled]="scheduleNotificationForm.invalid"
+    <button nz-button *ngIf="_currentFormModal == 'createNotification'" [disabled]="scheduleNotificationForm.get('is_select_all').value == false && scheduleNotificationForm.invalid"
         nzType="primary" (click)="handleSubmit()" [nzLoading]="api_call_loader['button']">Save</button>
 </ng-template>
 
