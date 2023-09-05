@@ -2,7 +2,8 @@ import { GlobalServicesService } from './../../shared/services/global-services.s
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { HttpService } from 'src/app/shared/services/http.service';
 import { Component, ElementRef, NgZone, OnInit, ViewChild } from '@angular/core';
-import { Data, ActivatedRoute } from '@angular/router';
+import { Data } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { MapsAPILoader } from '@agm/core';
 
 @Component({
@@ -16,7 +17,8 @@ export class ViewDeliveryComponent implements OnInit {
   ]
   api_call_loader = {
     'listLoader': false,
-    'cardLoader': false
+    'cardLoader': false,
+    'trackLoader': false
   }
   deliveryDataList: any[] = [
     { id: 1, first_name: 'Tanishq', address: 'Shop No.3/3A, 36, Turner Rd, Bandra West, Mumbai, Maharashtra 400050', collaterals: '3', loanId: 'L - 0001', sr_no: '4234234', pickupTime: '10:00 - 11:00 AM', status: 'Delivered' },
@@ -60,9 +62,10 @@ export class ViewDeliveryComponent implements OnInit {
   statusList: any = [];
   currStatus: any
   constructor(private http: HttpService, private message: NzMessageService, private acroute: ActivatedRoute, public global: GlobalServicesService,
-    private mapsAPILoader: MapsAPILoader, private ngZone: NgZone) { }
+    private mapsAPILoader: MapsAPILoader, private ngZone: NgZone,) { }
 
   ngOnInit(): void {
+
     this.acroute.queryParams.subscribe((params: any) => {
       if (params['id']) {
         this.currDeliveryId = params['id'];
@@ -96,11 +99,15 @@ export class ViewDeliveryComponent implements OnInit {
   }
 
   getTrackingDetails() {
+    this.api_call_loader['trackLoader'] = true;
     this.http.getDeliveryTrackingDetails(this.currDeliveryId).subscribe((res: any) => {
       if (res?.success) {
         this.trakingList[0]['trackingDetails'] = res?.tracking_data
-        this.trakingList[0]['coordinate_details'] = res?.coordenate_data
+        this.trakingList[0]['coordinate_details'] = res?.coordenate_data ? res?.coordenate_data : ['']
         console.log(this.trakingList);
+        this.api_call_loader['trackLoader'] = false;
+      } else {
+        this.api_call_loader['trackLoader'] = false;
       }
     })
 
@@ -179,11 +186,34 @@ export class ViewDeliveryComponent implements OnInit {
   }
 
   getStatusList() {
-    // for_pickup
-    let data = { status: 'for_delivery' }
-    this.http.getStatusForActions(data).subscribe((res: any) => {
-      this.statusList = res?.data;
-    })
+    let temp = window.location.pathname.split("/").pop()
+    let data;
+    console.log(temp);
+
+    if (temp == 'view-pickup') {
+      data = { status: 'for_pickup' }
+      this.http.getStatusForActions(data).subscribe((res: any) => {
+        if (this.currDeliveryData?.delivery_status?.name == 'Trip End') {
+          this.statusList = [{ id: 35, name: 'Collateral Received' }]
+        } else {
+          let temp = res.data.filter((num) => num.id !== 35);
+          this.statusList = temp;
+        }
+
+      })
+    } else {
+      data = { status: 'for_delivery' }
+      this.http.getStatusForActions(data).subscribe((res: any) => {
+        if (this.currDeliveryData?.delivery_status?.name == 'Trip End') {
+          this.statusList = [{ id: 36, name: 'Collateral Issued' }]
+        } else {
+          let temp = res.data.filter((num) => num.id !== 36);
+          this.statusList = temp;
+        }
+
+      })
+    }
+
   }
 
   updateStatusDelivery() {

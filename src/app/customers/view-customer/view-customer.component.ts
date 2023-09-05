@@ -184,7 +184,7 @@ export class ViewCustomerComponent implements OnInit {
     { id: 2, name: 'Loans' },
     { id: 3, name: 'Collaterals' },
     { id: 4, name: 'Transaction' },
-    { id: 5, name: 'Credit Limit' },
+    { id: 5, name: 'Loan Value' },
     
   ]
 
