@@ -664,14 +664,14 @@
                 </nz-card>
             </section>
 
-            <!-- Credit Limit Section -->
-            <section *ngIf="tab?.name == 'Credit Limit' || tab?.name == 'Dashboard'">
+            <!-- Loan Value Section -->
+            <section *ngIf="tab?.name == 'Loan Value' || tab?.name == 'Dashboard'">
                 <nz-page-header class="w-100 header_bg_dark" [nzTitle]="custCredit">
                     <ng-template #custCredit>
                         <div class="d-flex justify-content-between px-3">
                             <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
                             <h6 class="mb-0 align-self-center font-weight-semmibold text-white">
-                                Credit Limit
+                                Loan Value
                             </h6>
                         </div>
                     </ng-template>
@@ -694,7 +694,7 @@
                         </div>
                         <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
                         <button nz-button nzType="link" class="px-3 border-dark bg-white" (click)="createCreditLimitForm()">
-                           + Add Credit Limit
+                           + Add Loan Value
                         </button>
                             <!-- <nz-range-picker style="min-width: 10rem;" (ngModelChange)="getCreditLimit()"
                                 class="mx-3" [(ngModel)]="transactionDateValue">
@@ -1171,9 +1171,9 @@
 </section>
 
 
-<!-- Credit Limit Modal -->
+<!-- Loan Value Modal -->
 <section *ngIf="isCreditModal">
-    <nz-modal [(nzVisible)]="isCreditModal" [nzContent]="creditModal" [nzTitle]="isCreditAdd ? 'Add Credit Limit' : 'Edit Credit Limit'" (nzOnCancel)="handleCancel()"
+    <nz-modal [(nzVisible)]="isCreditModal" [nzContent]="creditModal" [nzTitle]="isCreditAdd ? 'Add Loan Value' : 'Edit Loan Value'" (nzOnCancel)="handleCancel()"
     [nzFooter]="creditFooter">
     <ng-template #creditModal>
        
@@ -1216,7 +1216,7 @@
                 </nz-form-item>
             </div>
         </form>
-       <!-- <******************************!--Credit Limit End  -->
+       <!-- <******************************!--Loan Value End  -->
     </ng-template>
 
     <ng-template #modalFooterApprove>

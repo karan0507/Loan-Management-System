@@ -30,8 +30,7 @@
         <!-- <div class="col-md-6"> -->
             <!-- <input type="text" class="form-control" (keydown.enter)="$event.preventDefault()" placeholder="Search Nearest Location" autocorrect="off" autocapitalize="off" spellcheck="off" type="text" #search> -->
         <!-- </div> -->
-        <div class="col-md-6">
-
+        <div class="col-md-6" *ngIf="trakingList?.coordinate_details">
             <agm-map [latitude]="lat" [longitude]="lng" >
                 <agm-marker *ngFor="let data of trakingList" [latitude]="data?.latitude" [longitude]="data?.longitude"
                     [markerDraggable]="true"></agm-marker>
@@ -47,9 +46,14 @@
                 <agm-marker [latitude]="lat" [longitude]="lng" [title]="'Agent'"> </agm-marker>
             </agm-map>
         </div>
+        <div class="col-md-6" *ngIf="!trakingList?.coordinate_details">
+            <nz-card [nzLoading]="api_call_loader['trackLoader']">
+                <nz-empty [nzNotFoundContent]="'No Coordinates Mapped'"></nz-empty>
+            </nz-card>
+        </div>
        
         <div class="col-md-6">
-            <nz-card class="h-100">
+            <nz-card [nzLoading]="api_call_loader['trackLoader']" class="h-100" >
                 <div class="d-flex justify-content-between align-items-center">
                     <h4 class="mb-5 font-weight-semibold">Delivery Tracking</h4>
                     <nz-select [(ngModel)]="currStatus" *ngxPermissionsOnly="'drop_update_status'" nzAllowClear
