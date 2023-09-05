@@ -54,9 +54,17 @@
        
         <div class="col-md-6">
             <nz-card [nzLoading]="api_call_loader['trackLoader']" class="h-100" >
-                <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex justify-content-between align-items-center" >
                     <h4 class="mb-5 font-weight-semibold">Delivery Tracking</h4>
-                    <nz-select [(ngModel)]="currStatus" *ngxPermissionsOnly="'drop_update_status'" nzAllowClear
+                    <!-- *ngxPermissionsOnly="'drop_update_status'" --> 
+                    <!-- Cannot add 2 controls -->
+                    <nz-select [(ngModel)]="currStatus" *ngIf="isPickUp && currDeliveryData?.delivery_status?.name == 'Completed'"  nzAllowClear
+                        nzShowSearch style="min-width: 20rem;" class="mb-5" (nzFocus)="getStatusList()"
+                        (ngModelChange)="updateStatusDelivery()" nzPlaceHolder="Update status">
+                        <nz-option *ngFor="let item of statusList" [nzValue]="item?.id" [nzLabel]="item?.name">
+                        </nz-option>
+                    </nz-select>
+                    <nz-select [(ngModel)]="currStatus" *ngIf="!isPickUp && currDeliveryData?.delivery_status?.name == 'Scheduled'"  nzAllowClear
                         nzShowSearch style="min-width: 20rem;" class="mb-5" (nzFocus)="getStatusList()"
                         (ngModelChange)="updateStatusDelivery()" nzPlaceHolder="Update status">
                         <nz-option *ngFor="let item of statusList" [nzValue]="item?.id" [nzLabel]="item?.name">

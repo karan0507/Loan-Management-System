@@ -222,11 +222,14 @@ export class NotificationListComponent implements OnInit {
 
         this.scheduleNotificationForm.get('send_to_type').value ? formData.append('send_to_type', this.scheduleNotificationForm.get('send_to_type').value) : '';
         formData.append('is_select_all', this.scheduleNotificationForm.get('is_select_all').value);
+        console.log(this.scheduleNotificationForm.get('send_to_ids').value?.length > 0)
+        if(this.scheduleNotificationForm.get('send_to_ids').value?.length > 0){
         formData.append('send_to_ids', JSON.stringify(Array.from(this.scheduleNotificationForm.get('send_to_ids').value)));
+        }
         formData.append('is_mail', this.scheduleNotificationForm.get('is_mail').value ? 'True' : 'False');
         formData.append('is_notification', this.scheduleNotificationForm.get('is_notification').value ? 'True' : 'False')
         formData.append('schedule_date', moment(this.scheduleNotificationForm.get('schedule_date').value).format("YYYY-MM-DD HH:mm:ss"));
-        formData.append('file', this._currFile);
+        this._currFile ? formData.append('file', this._currFile) : '';
 
         this.http.scheduleNotification(formData).subscribe((res: any) => {
           if (res.success) {
