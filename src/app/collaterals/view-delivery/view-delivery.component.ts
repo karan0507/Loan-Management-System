@@ -5,6 +5,7 @@ import { Component, ElementRef, NgZone, OnInit, ViewChild } from '@angular/core'
 import { Data } from '@angular/router';
 import { ActivatedRoute } from '@angular/router';
 import { MapsAPILoader } from '@agm/core';
+import { NzModalModule, NzModalService } from 'ng-zorro-antd/modal';
 
 @Component({
   selector: 'app-view-delivery',
@@ -62,10 +63,13 @@ export class ViewDeliveryComponent implements OnInit {
   statusList: any = [];
   currStatus: any
   constructor(private http: HttpService, private message: NzMessageService, private acroute: ActivatedRoute, public global: GlobalServicesService,
-    private mapsAPILoader: MapsAPILoader, private ngZone: NgZone,) { }
+    private mapsAPILoader: MapsAPILoader, private ngZone: NgZone, private modal: NzModalService) { }
 
   ngOnInit(): void {
 
+
+    let temp = window.location.pathname.split("/").pop()
+    temp == 'view-pickup' ? this.isPickUp = true : this.isPickUp = false;
     this.acroute.queryParams.subscribe((params: any) => {
       if (params['id']) {
         this.currDeliveryId = params['id'];
@@ -185,15 +189,17 @@ export class ViewDeliveryComponent implements OnInit {
     this.indeterminate = listOfEnabledData.some(({ id }) => this.setOfCheckedId.has(id)) && !this.checked;
   }
 
+  send_to_ids
+  isPickUp : boolean;
   getStatusList() {
+  
     let temp = window.location.pathname.split("/").pop()
     let data;
-    console.log(temp);
-
     if (temp == 'view-pickup') {
+      this.isPickUp = true;
       data = { status: 'for_pickup' }
       this.http.getStatusForActions(data).subscribe((res: any) => {
-        if (this.currDeliveryData?.delivery_status?.name == 'Trip End') {
+        if (this.currDeliveryData?.delivery_status?.name == 'Completed') {
           this.statusList = [{ id: 35, name: 'Collateral Received' }]
         } else {
           let temp = res.data.filter((num) => num.id !== 35);
@@ -202,9 +208,10 @@ export class ViewDeliveryComponent implements OnInit {
 
       })
     } else {
+      this.isPickUp = false;
       data = { status: 'for_delivery' }
       this.http.getStatusForActions(data).subscribe((res: any) => {
-        if (this.currDeliveryData?.delivery_status?.name == 'Trip End') {
+        if (this.currDeliveryData?.delivery_status?.name == 'Completed') {
           this.statusList = [{ id: 36, name: 'Collateral Issued' }]
         } else {
           let temp = res.data.filter((num) => num.id !== 36);
@@ -215,6 +222,22 @@ export class ViewDeliveryComponent implements OnInit {
     }
 
   }
+
+
+  showLogoutModalConfirm(): void {
+    this.modal.confirm({
+        nzTitle: 'Update Delivery Status',  /*+ this.party_name + '?'*/
+        nzContent: 'Confirm to proceed',
+        nzOkText: 'Confirm',
+        nzOkType: 'primary',
+        nzOkDanger: true,
+        nzOnOk: () => this.updateStatusDelivery(),
+        nzCancelText: 'Cancel',
+        nzOnCancel: () => console.log('Cancel')
+    });
+}
+
+
 
   updateStatusDelivery() {
     if (!this.currStatus) {
