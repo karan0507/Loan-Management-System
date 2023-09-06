@@ -8,6 +8,7 @@ import { NotificationListComponent } from './notification-list/notification-list
 import { DemoNgZorroAntdModule } from '../ng-zorro-antd.module';
 import { FeedbackComponent } from './feedback/feedback.component';
 import { AddEditNotificationComponent } from './add-edit-notification/add-edit-notification.component';
+import { NzSwitchModule } from 'ng-zorro-antd/switch';
 
 
 @NgModule({
@@ -18,7 +19,8 @@ import { AddEditNotificationComponent } from './add-edit-notification/add-edit-n
     SharedModule,
     DemoNgZorroAntdModule,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    NzSwitchModule
   ]
 })
 export class NotificationsModule { }

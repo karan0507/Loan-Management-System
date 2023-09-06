@@ -8,6 +8,7 @@ import * as moment from 'moment';
 import * as saveAs from 'file-saver';
 import { NzUploadFile } from 'ng-zorro-antd/upload';
 import * as FileSaver from 'file-saver';
+import { NzModalService } from 'ng-zorro-antd/modal';
 
 @Component({
   selector: 'app-notification-list',
@@ -49,7 +50,7 @@ export class NotificationListComponent implements OnInit {
 
   fileList: NzUploadFile[] = [];
   constructor(private http: HttpService, private message: NzMessageService, private fb: FormBuilder, public global: GlobalServicesService,
-    private router: Router, private acRoute: ActivatedRoute) { }
+    private router: Router, private acRoute: ActivatedRoute, private modal: NzModalService) { }
 
   ngOnInit(): void {
 
@@ -127,7 +128,7 @@ export class NotificationListComponent implements OnInit {
         notification_type_id: [(data?.notification_type_id ? data?.notification_type_id : ''), [Validators.required]],
         send_to_type: [data?.send_to_type ? data?.send_to_type : 'internal_user'],
         is_select_all: [data?.is_select_all ? data?.is_select_all : false],
-        
+
         send_to_ids: [[]],
         is_mail: [(data?.type ? data?.type : false), [Validators.required]],
         is_notification: [(data?.type ? data?.type : false), [Validators.required]],
@@ -223,8 +224,8 @@ export class NotificationListComponent implements OnInit {
         this.scheduleNotificationForm.get('send_to_type').value ? formData.append('send_to_type', this.scheduleNotificationForm.get('send_to_type').value) : '';
         formData.append('is_select_all', this.scheduleNotificationForm.get('is_select_all').value);
         console.log(this.scheduleNotificationForm.get('send_to_ids').value?.length > 0)
-        if(this.scheduleNotificationForm.get('send_to_ids').value?.length > 0){
-        formData.append('send_to_ids', JSON.stringify(Array.from(this.scheduleNotificationForm.get('send_to_ids').value)));
+        if (this.scheduleNotificationForm.get('send_to_ids').value?.length > 0) {
+          formData.append('send_to_ids', JSON.stringify(Array.from(this.scheduleNotificationForm.get('send_to_ids').value)));
         }
         formData.append('is_mail', this.scheduleNotificationForm.get('is_mail').value ? 'True' : 'False');
         formData.append('is_notification', this.scheduleNotificationForm.get('is_notification').value ? 'True' : 'False')
@@ -313,6 +314,7 @@ export class NotificationListComponent implements OnInit {
   templateForm: FormGroup;
   // Template Data vars
   isTemplateModal: boolean = false;
+  _currTemplateFilter: boolean = false;
   templatePage = 1;
   templateSize = 30;
   templateDataSet: any = [];
@@ -321,14 +323,21 @@ export class NotificationListComponent implements OnInit {
     this.api_call_loader['templateLoader'] = true;
     this.templatePage = tableFilter ? tableFilter?.pageIndex : this.templatePage;
     this.templateSize = tableFilter ? tableFilter?.pageSize : this.templateSize;
-    data['page'] = this.templatePage
+    data['page'] = this.templatePage;
     data['limit'] = this.templateSize;
+
+    if (this._currTemplateFilter) {
+      data['is_active'] = this._currTemplateFilter;
+    }
+
     this.http.getTemplateList(data).subscribe((res: any) => {
       if (res.success) {
+        let emp = res.data.map(item => item);
+        console.log(emp);
         this.templateData = res.data;
         this.api_call_loader['templateLoader'] = false;
-
       } else {
+        this.templateData = []
         this.api_call_loader['templateLoader'] = false;
       }
     })
@@ -336,16 +345,69 @@ export class NotificationListComponent implements OnInit {
   }
 
   is_seen_status: boolean = false;
+  toggleLoader: boolean = false;
+  toggleLoader2: boolean = false;
   currUserIsSeenToggle: any = [];
-  updateIsSeenStatus_Inc_Notification() {
+  updateIsSeenStatus_Inc_Notification(statType?) {
     let data = {}
-    data['user_notification_list'] = JSON.stringify(Array.from(this.scheduleNotificationForm.get('send_to_ids').value));
-    data['is_seen_status'] = this.is_seen_status;
+    statType == 'True' ? this.toggleLoader = true : this.toggleLoader2 = true;
+    console.log(JSON.stringify(Array.from((this.setOfCheckedId))));
+    // return
+    data['user_notification_list'] = Array.from(this.setOfCheckedId);
+    data['is_seen_status'] = statType;
     this.http.updateIsSeen_Status_Inc(data).subscribe((res: any) => {
-
+      if (res.success) {
+        this.message.success(res.message);
+        this.setOfCheckedId.clear();
+        this.getIncomingNotificationList();
+        statType == 'True' ? this.toggleLoader = false : this.toggleLoader2 = false;
+      } else {
+        statType == 'True' ? this.toggleLoader = false : this.toggleLoader2 = false;
+      }
     })
   }
 
+
+  showConfirmModal(statType?): void {
+    this.modal.confirm({
+      nzTitle: 'Are you sure ',  /*+ this.party_name + '?'*/
+      nzContent: 'Mark the notifications as read' + statType == 'True' ? 'Read' : 'Unread',
+      nzOkText: 'Yes, Proceed',
+      nzOkType: 'primary',
+      nzOkDanger: true,
+      nzOnOk: () => this.updateIsSeenStatus_Inc_Notification(statType),
+      nzCancelText: 'No',
+      nzOnCancel: () => console.log('Cancel')
+    });
+  }
+
+  switchLoader: boolean = false;
+  toggleStatus(id, value): void {
+    this.switchLoader = true;
+    console.log(id, value)
+    this.modal.confirm({
+      nzTitle: 'Are you sure ',  /*+ this.party_name + '?'*/
+      nzContent: 'You want update the status',
+      nzOkText: 'Yes, Proceed',
+      nzOkType: 'primary',
+      nzOkDanger: true,
+      nzOnOk: () => this.templateToggle(id,value),
+      nzCancelText: 'No',
+      nzOnCancel: () => console.log('Cancel')
+    });
+  }
+
+  templateToggle(id,value){
+    let data = {'is_active':value};
+    this.http.templateToggle(id,data).subscribe((res:any)=>{
+      if(res.success){
+        this.message.success(res.message);
+        this.switchLoader = false;
+        this.getTemplateList();
+      }
+    })
+
+  }
 
   indeterminate: boolean = false;
   listOfCurrentPageData: readonly Data[] = [];

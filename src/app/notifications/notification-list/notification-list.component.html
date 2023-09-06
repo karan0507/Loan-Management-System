@@ -51,6 +51,12 @@
                 </button>
             </div>
             <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
+                <button [nzLoading]="toggleLoader" [disabled]="setOfCheckedId.size == 0" nz-button nzType="primary" class="mr-2" (click)="showConfirmModal('True')">
+                   Mark Read
+                </button>
+                <button [nzLoading]="toggleLoader2" [disabled]="setOfCheckedId.size == 0" nz-button nzType="link" class="mr-2" (click)="showConfirmModal('False')">
+                    Mark Unread
+                 </button>
                 <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="_currFilter"
                     (ngModelChange)="getIncomingNotificationList()" nzAllowClear nzPlaceHolder="Filter By ">
                     <nz-option [nzValue]="'True'" nzLabel="Seen"></nz-option>
@@ -58,6 +64,33 @@
                 </nz-select>
             </div>
         </div>
+
+
+        <div class="row mb-2" *ngIf="(selectedIndex == 'get_template_list')">
+            <div class="col-xl-4 mb-xl-0 mb-2 d-flex">
+                <!-- <nz-input-group nzSearch [nzAddOnAfter]="suffixIconButton">
+                    <input type="text" [(ngModel)]="searchValue" nz-input placeholder="Search by name"
+                        (keyup.enter)="getIncomingNotificationList()" />
+                </nz-input-group>
+                <ng-template #suffixIconButton>
+                    <button nz-button nzType="secondary" (click)="getIncomingNotificationList()" nzSearch><i nz-icon
+                            nzType="search"></i></button>
+                </ng-template>
+                <button nz-button nzType="primary" nzShape="circle" nz-tooltip nzTooltipTitle="Reset Filter"
+                    class="ml-2" (click)="resetFilters()">
+                    <i nz-icon nzType="undo"></i>
+                </button> -->
+            </div>
+            <div class="col-xl-8 mb-2 d-flex justify-content-xl-end flex-wrap">
+               
+                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="_currTemplateFilter"
+                    (ngModelChange)="getTemplateList()" nzAllowClear nzPlaceHolder="Filter By ">
+                    <nz-option [nzValue]="'True'" nzLabel="Active"></nz-option>
+                    <nz-option [nzValue]="'False'" nzLabel="Inactive"></nz-option>
+                </nz-select>
+            </div>
+        </div>
+        
 
         <div class="totalCount">
             <ng-template #botTotalCount>
@@ -235,6 +268,7 @@
                                 <!-- <th nzWidth="10rem">Is Approved</th>
                                 <th nzWidth="10rem">Is Deleted</th> -->
                                 <th nzWidth="10rem">Action</th>
+                                <th nzWidth="10rem">Status</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -264,6 +298,12 @@
                                         <button [disabled]="item?.is_used ? true : false" nz-button nzSize="small"
                                             nzType="link" class="border"
                                             (click)="isTemplateModal = true;isModalOpen = true; _currentFormModal = 'createTemplate';createNewForms(item)">Edit</button>
+                                    </td>
+                                    <td>
+                                       <div class="d-flex">
+                                        <!-- [nzLoading]="switchLoader" -->
+                                        <nz-switch nzSize="small" [ngModel]="item?.is_active" (ngModelChange)="toggleStatus(item?.id, $event)"></nz-switch>
+                                       </div>
                                     </td>
                                 </tr>
                             </ng-container>

@@ -853,6 +853,13 @@ public getDashboarCutomerTable(data) {
     return this.http.put(this.url + `notification/notificaion_is_seen_toggle/`, data)
     
   }
+
+  templateToggle(id,data){
+    return this.http.put(this.url + `internal-admin/toggle_notification_template_status/` + id, data)
+    
+  }
+
+  
 }
 
 
