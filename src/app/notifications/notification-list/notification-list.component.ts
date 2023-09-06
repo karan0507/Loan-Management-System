@@ -387,7 +387,7 @@ export class NotificationListComponent implements OnInit {
     console.log(id, value)
     this.modal.confirm({
       nzTitle: 'Are you sure ',  /*+ this.party_name + '?'*/
-      nzContent: 'You want update the status',
+      nzContent: 'You want update the status'  + value == 'True' ? 'Active' : 'Inactive',
       nzOkText: 'Yes, Proceed',
       nzOkType: 'primary',
       nzOkDanger: true,
