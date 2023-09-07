@@ -1,6 +1,6 @@
 {
   "configVersion": 1,
-  "timestamp": 1694081298037,
+  "timestamp": 1694087235337,
   "index": "/index.html",
   "assetGroups": [
     {
@@ -11,7 +11,7 @@
         "ignoreVary": true
       },
       "urls": [
-        "/10.f8e74b94dba251773f31.js",
+        "/10.a33d71645c43f4d7142b.js",
         "/11.efe72f946ababe148700.js",
         "/12.57071999708f5b55f1c1.js",
         "/13.7d475d70a7b5ee6c65a1.js",
@@ -26,14 +26,14 @@
         "/6.c6f676e35b7d90fa823f.js",
         "/7.ded7157e4777e466829e.js",
         "/8.7556a2f8316823ba147e.js",
-        "/9.60801232ee56a467aa8c.js",
+        "/9.5052b907771d1e323351.js",
         "/common.e231f7f41a21a1953096.js",
         "/favicon.ico",
         "/index.html",
         "/main.9e5a092ad3c6a4840a79.js",
         "/manifest.webmanifest",
         "/polyfills.c59f1c33ef14c5bdd8f5.js",
-        "/runtime.1f753ff56095195ed428.js",
+        "/runtime.125eac06d04c49c52621.js",
         "/scripts.5f0ed25c9b6a876df9a0.js",
         "/styles.93c365bec5f97cc8cccc.css"
       ],
@@ -2440,7 +2440,7 @@
   ],
   "dataGroups": [],
   "hashTable": {
-    "/10.f8e74b94dba251773f31.js": "a2f8a3ecd1ede9966cdebc5a5610ff2600e089ae",
+    "/10.a33d71645c43f4d7142b.js": "7498e9c016cba9aacfdc4ee8c926ae28ab5f16cc",
     "/11.efe72f946ababe148700.js": "1ab1bf3902e5a38f8617d26968b8104b23d2ed16",
     "/12.57071999708f5b55f1c1.js": "8708d1bdbb8602628981ce2502d003245acde248",
     "/13.7d475d70a7b5ee6c65a1.js": "5ccece925d335aafa41445d5cf58b02a0edd667f",
@@ -2455,7 +2455,7 @@
     "/6.c6f676e35b7d90fa823f.js": "ba9a162ef0f859a081a2393cb26fd42be252caf2",
     "/7.ded7157e4777e466829e.js": "5f43f9121efa8c994a4420064a58108a839a9328",
     "/8.7556a2f8316823ba147e.js": "8daca99923ec3bf083edf39bfd248b1ca385e944",
-    "/9.60801232ee56a467aa8c.js": "36b88067a4cac6829d11df8677a123424cced415",
+    "/9.5052b907771d1e323351.js": "91c3e91ecb73096001511fe77f99a970b00ae2e8",
     "/assets/Imports/Book.xlsx": "b9d2a1f8775ec3091003409ef48bdb3d7894a4bd",
     "/assets/Imports/assigned_pincodes_list.xlsx": "cf95707a5e17de3d65f85dee016664deb80e7607",
     "/assets/Imports/distributor_user.xlsx": "7f9c814804e45b7e6be95642db31e45d2226b865",
@@ -4845,11 +4845,11 @@
     "/fontawesome-webfont.8b43027f47b20503057d.eot": "d980c2ce873dc43af460d4d572d441304499f400",
     "/fontawesome-webfont.c1e38fd9e0e74ba58f7a.svg": "98a8aa5cf7d62c2eff5f07ede8d844b874ef06ed",
     "/fontawesome-webfont.f691f37e57f04c152e23.woff": "28b782240b3e76db824e12c02754a9731a167527",
-    "/index.html": "cae3cae6a36b37d34fd5e3f20562f4ba5c67838d",
+    "/index.html": "6a99d2c0664dda6125fce328b51cf82095b227d5",
     "/main.9e5a092ad3c6a4840a79.js": "fa5ae78777c68f75b8351a0ef4c703fc3bb91f64",
     "/manifest.webmanifest": "fb3adcf093a0cf6af6691052f73fe96767af3de8",
     "/polyfills.c59f1c33ef14c5bdd8f5.js": "5dfcca73443d3c27545b6058df380d56cf1765b0",
-    "/runtime.1f753ff56095195ed428.js": "5953620caa387d0232370aada3c86b6487b0f838",
+    "/runtime.125eac06d04c49c52621.js": "baa549d427a13f9f54dcc41d3b1aa241bb4d2dde",
     "/scripts.5f0ed25c9b6a876df9a0.js": "0bcff07b3d2333b185573e085bc8c4179fd41fa0",
     "/styles.93c365bec5f97cc8cccc.css": "795953636e0538c88c2401d6766b7365b9416e02"
   },
