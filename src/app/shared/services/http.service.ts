@@ -34,8 +34,8 @@ export class HttpService {
   public UserLogin(data): any {
     return this.http.post((this.url + `internal-admin/internal-login/`), data);
   }
-  
-  public getUserOTP(data){
+
+  public getUserOTP(data) {
     return this.http.post((this.url + `internal-admin/internal-email-login/`), data);
   }
 
@@ -150,13 +150,13 @@ export class HttpService {
   public editDistributorPayoutData(id, data?) {
     return this.http.put(this.url + 'distributor/edit-distributor-firm-payout/' + id + '/', data)
   }
- 
 
-  public editDistributorInvoiceSerial(data,id?) {
+
+  public editDistributorInvoiceSerial(data, id?) {
     return this.http.put(this.url + 'distributor/distributor_firm-edit_invoice_name/' + id, data)
   }
-  public addDistributorInvoiceSerial(data,id?) {
-    return this.http.post(this.url + 'distributor/distributor_firm-add_invoice_name/' , data)
+  public addDistributorInvoiceSerial(data, id?) {
+    return this.http.post(this.url + 'distributor/distributor_firm-add_invoice_name/', data)
   }
   public uploadDistributorAgreement(data?) {
     return this.http.post(this.url + 'internal-admin/upload-internal-admin-distributor-agreement/', data)
@@ -287,21 +287,8 @@ export class HttpService {
     return this.http.get(this.url + `loan/fetch-loan-dashboard-transactions-list/`, { params: data })
   }
 
-  public getCreditLimitCustomer(data) {
-    return this.http.get(this.url + `customer/customer_admin-customer_credit_offers_list/`, { params: data })
-  }
-
-  public addCustomerCreditLimit(data) {
-    return this.http.post(this.url + 'customer/customer_admin-customer_credit_offers_add/', data)
-  }
-
-  public editCustomerCreditLimit(id, data) {
-    return this.http.put(this.url + 'customer/customer_admin-customer_credit_offers_edit/' + id, data)
-  }
-  
-
   public exportCommonLMSData(data) {
-    return this.http.get(this.url + `internal-admin/admin-export-transaction/`, { params: data})
+    return this.http.get(this.url + `internal-admin/admin-export-transaction/`, { params: data })
   }
 
 
@@ -435,7 +422,7 @@ export class HttpService {
     return this.http.put(this.url + `loan_scheme/loan_admin-scheme_status_toggle/${id}?status_id=${statusId}`, {})
   }
 
-  public addEditLendersSchemeWise(id,data): Observable<any> {
+  public addEditLendersSchemeWise(id, data): Observable<any> {
     return this.http.put(this.url + `loan_scheme/loan_admin-scheme_edit/${id}`, data)
   }
 
@@ -445,7 +432,7 @@ export class HttpService {
   }
 
   public getLoanDetails(data) {
-    return this.http.get(this.url + 'loan/loan_admin-loan_bank_detail/',{params:data})
+    return this.http.get(this.url + 'loan/loan_admin-loan_bank_detail/', { params: data })
   }
 
   public addLMSLona() {
@@ -454,7 +441,7 @@ export class HttpService {
   public editLMSLoan() {
     return this.http.get(this.url + '')
   }
- 
+
 
 
   public getLMSLoanMetrics(id): Observable<any> {
@@ -570,7 +557,7 @@ export class HttpService {
   public getCollateralCheckinList(id) {
     return this.http.get(this.url + `delivery/get-delivery-collateral-list/${id}/`)
   }
-  
+
   public addCollatralCheckIn(formData?) {
     return this.http.post(this.url + 'collateral/admin-add-collateral-check-in/', formData);
   }
@@ -591,7 +578,7 @@ export class HttpService {
     return this.http.get(this.url + `collateral/collateral_admin-list_export/`, { params: data })
   }
 
-  
+
   // public getRepaymentsList(data){
   //   return this.http.get(this.url+'repayments/list',data)
   // }
@@ -773,18 +760,18 @@ export class HttpService {
     return this.http.get(this.url + 'loan/main_dashboard-average_loan_book/', { params: data });
   }
 
-// Dashboard Table APIs:
-public getDashboardLoanTable(data) {
-  return this.http.get(this.url + 'loan/main_dashboard-all_loan/', { params: data });
-}
+  // Dashboard Table APIs:
+  public getDashboardLoanTable(data) {
+    return this.http.get(this.url + 'loan/main_dashboard-all_loan/', { params: data });
+  }
 
-public getDashboardDistributorTable(data) {
-  return this.http.get(this.url + 'loan/main_dashboard-distributor_loan/', { params: data });
-}
+  public getDashboardDistributorTable(data) {
+    return this.http.get(this.url + 'loan/main_dashboard-distributor_loan/', { params: data });
+  }
 
-public getDashboarCutomerTable(data) {
-  return this.http.get(this.url + 'loan/main_dashboard-customer_loan/', { params: data });
-}
+  public getDashboarCutomerTable(data) {
+    return this.http.get(this.url + 'loan/main_dashboard-customer_loan/', { params: data });
+  }
 
 
   public getIncomingNotificationList(data) {
@@ -800,7 +787,7 @@ public getDashboarCutomerTable(data) {
   public addEditTemplates(formData): Observable<any> {
     return this.http.post(this.url + 'internal-admin/add_edit_notification_template/', formData)
   }
-  
+
   public getEditSchedularDe(formData): Observable<any> {
     return this.http.post(this.url + 'internal-admin/add_edit_notification_template/', formData)
   }
@@ -808,7 +795,7 @@ public getDashboarCutomerTable(data) {
   public scheduleNotification(formData): Observable<any> {
     return this.http.post(this.url + 'internal-admin/admin_send_email_notification/', formData)
   }
-  
+
   public exportNotificationsData(): Observable<any> {
     return this.http.get(this.url + 'internal-admin/export_notification_scheduler')
   }
@@ -822,9 +809,9 @@ public getDashboarCutomerTable(data) {
   }
 
   public getAppVersionListl(data) {
-    return this.http.get(this.url + 'platform_central/get-app_version_list/',{params : data});
+    return this.http.get(this.url + 'platform_central/get-app_version_list/', { params: data });
   }
-  
+
   public addewAppVersion(formData): Observable<any> {
     return this.http.post(this.url + 'platform_central/post-app_version/', formData)
   }
@@ -832,13 +819,13 @@ public getDashboarCutomerTable(data) {
   public hitPennyDropTesting(formData): Observable<any> {
     return this.http.post(this.url + 'internal-admin/admin_penny_drop_testing/', formData)
   }
-  
-  public getTemplateList(data){
-    return this.http.get(this.url + `internal-admin/get_notification_type_template/`, {params:data})
+
+  public getTemplateList(data) {
+    return this.http.get(this.url + `internal-admin/get_notification_type_template/`, { params: data })
   }
-  
-  public getTemplateDetail(data,id){
-    return this.http.get(this.url + `internal-admin/get_notification_type_template/` + id, {params:data})
+
+  public getTemplateDetail(data, id) {
+    return this.http.get(this.url + `internal-admin/get_notification_type_template/` + id, { params: data })
   }
 
   public editTemplateData(id, data) {
@@ -849,17 +836,56 @@ public getDashboarCutomerTable(data) {
     return this.http.post(this.url + `internal-admin/add_edit_notification_template/`, data)
   }
 
-  updateIsSeen_Status_Inc(data){
+  updateIsSeen_Status_Inc(data) {
     return this.http.put(this.url + `notification/notificaion_is_seen_toggle/`, data)
-    
+
   }
 
-  templateToggle(id,data){
+  templateToggle(id, data) {
     return this.http.put(this.url + `internal-admin/toggle_notification_template_status/` + id, data)
-    
+
   }
 
+
+  // Page and Limit
+  getCustomerLoanOffers(data) {
+    return this.http.get(this.url + 'customer/customer_admin-customer_Loan_offers_list/', { params: data });
+  }
+
+  getLoanOfferDetails(id) {
+    return this.http.get(this.url + 'customer/customer_admin-customer_Loan_offers_detail/' + id);
+  }
   
+// FormData Req: customer, Loan_Value_Discount, Loan_Value_start_date, Loan_Value_end_date
+  public addLoanOffer(data) {
+    return this.http.post(this.url + 'customer/customer_admin-customer_Loan_offers_add/', data)
+  }
+
+
+  public editLoanOffer(id, data) {
+    return this.http.put(this.url + 'customer/customer_admin-customer_Loan_offers_edit/' + id, data)
+  }
+
+  getCustomerValuationOffers(data) {
+    return this.http.get(this.url + 'customer/customer_admin-customer_Valuation_offers_list/', { params: data });
+  }
+
+  getValuationOfferDetails(id) {
+    return this.http.get(this.url + 'customer/customer_admin-customer_Valuation_offers_detail/' + id);
+  }
+  
+  // customer_id, Valuation_Discount, Valuation_start_date, Valuation_end_date
+  public addValuationOffer(data) {
+    return this.http.post(this.url + 'customer/customer_admin-customer_Valuation_offers_add/', data)
+  }
+
+  // customer, Valuation_Discount, Valuation_start_date, Valuation_end_date
+  public editValuationOffer(id, data) {
+    return this.http.put(this.url + 'customer/customer_admin-customer_Valuation_offers_edit/' + id, data)
+  }
+
+
+
 }
 
 
