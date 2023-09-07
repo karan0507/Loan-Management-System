@@ -18,6 +18,7 @@ import { differenceInCalendarDays, endOfMonth } from 'date-fns';
 export class ViewCustomerComponent implements OnInit {
   api_call_loader = {
     'creditlistLoader': false,
+    'valuationlistLoader': false,
     'transactionlistLoader': false,
     'collateraltlistLoader': false,
     'loan_list': false,
@@ -59,8 +60,8 @@ export class ViewCustomerComponent implements OnInit {
 
   constructor(private router: Router, public colorConfig: ThemeConstantService, public global: GlobalServicesService,
     public http: HttpService, private message: NzMessageService, private acroute: ActivatedRoute,
-     public sanitize: DomSanitizer, private modal:NzModalService,
-     private fb:FormBuilder) {
+    public sanitize: DomSanitizer, private modal: NzModalService,
+    private fb: FormBuilder) {
 
   }
   // Chart Data Sets For Dummy 
@@ -153,18 +154,6 @@ export class ViewCustomerComponent implements OnInit {
   transaction_count: any;
 
 
-  //Transaction Data Vars
-  creditSearchValue: any
-  creditDateValue: any
-  creditFilterValue: any
-  creditDataList: any = []
-  creditPage: any = 1;
-  creditPageLimit: any = '30';
-  credit_count: any;
-
-
-
-
   // Collateral Data Vars
   collateralSearchValue: any
   collateralDateValue: any
@@ -179,15 +168,16 @@ export class ViewCustomerComponent implements OnInit {
     { name: 'Total Collaterals Pieces', value: 2, src: '../../../assets/images/icons/Group 147194.svg' },
     { name: 'Total Jeweller Partner', value: 2, src: '../../../assets/images/icons/Group 147218.svg' },
   ]
+
   viewDistTabs = [
     { id: 1, name: 'Dashboard' },
     { id: 2, name: 'Loans' },
     { id: 3, name: 'Collaterals' },
     { id: 4, name: 'Transaction' },
-    { id: 5, name: 'Loan Value' },
-    
-  ]
+    { id: 5, name: 'Loan Offers' },
+    { id: 6, name: 'Valuation Offers' },
 
+  ]
 
 
   paymentOpt: any = 'today'
@@ -276,7 +266,8 @@ export class ViewCustomerComponent implements OnInit {
       this.getCollateralsList();
       this.getLoanByCustomer();
       this.getTransactionByCustomer();
-      this.getCreditLimit();
+      this.getCustomerLoanOffers();
+      this.getCustomerValuationOffers();
 
     } else if (this.selectedIndex == 1) {
       this.getLoanByCustomer();
@@ -286,7 +277,9 @@ export class ViewCustomerComponent implements OnInit {
       this.getTransactionByCustomer()
     }
     else if (this.selectedIndex == 4) {
-      this.getCreditLimit()
+      this.getCustomerLoanOffers()
+    } else if (this.selectedIndex == 5) {
+      this.getCustomerValuationOffers();
     }
   }
 
@@ -402,7 +395,6 @@ export class ViewCustomerComponent implements OnInit {
   }
 
 
-
   getLoanByCustomer(tableFilter?) {
 
     this.api_call_loader['loanlistLoader'] = true
@@ -495,59 +487,10 @@ export class ViewCustomerComponent implements OnInit {
     })
   }
 
-
-
-  getCreditLimit(tableFilter?) {
-    this.api_call_loader['creditlistLoader'] = true
-    let data = {};
-    data['customer_id'] = this._currCustomerId;
-    if (this.currDistributor) {
-      this.creditPage = 1;
-      data['distributor_id'] = this.currDistributor
-    }
-    if (this.creditSearchValue) {
-      this.creditPage = 1;
-      data['page'] = this.creditPage
-      data['keyword'] = this.creditSearchValue
-    }
-
-    if (tableFilter) {
-      this.creditPage = tableFilter?.pageIndex;
-      this.creditPageLimit = tableFilter?.pageSize;
-      data['page'] = this.creditPage
-      data['limit'] = this.creditPageLimit
-    } else {
-      data['page'] = this.creditPage
-      data['limit'] = this.creditPageLimit
-    }
-    this.http.getCreditLimitCustomer(data).subscribe((res: any) => {
-      this.customerTransactionList = []
-      if (res?.success) {
-        this.customerTransactionList = res?.data?.results;
-        this.customerTransactionList = this.customerTransactionList.map(item => {
-          return { ...item, custName: `${item.customer_details.customer_first_name} ${item.customer_details.customer_last_name}` }
-        })
-
-        this.transaction_count = res?.data?.total_count
-        this.api_call_loader['creditlistLoader'] = false
-      } else {
-        this.message.error(res?.message)
-        this.api_call_loader['creditlistLoader'] = false
-      }
-    })
-  }
-
-
   transactionResetFilters() {
     this.transactionSearchValue = null;
     this.transactionDateValue = null;
     this.getTransactionByCustomer();
-  }
-
-  creditResetFilters() {
-    this.creditSearchValue = null;
-    this.creditDateValue = null;
-    this.getCreditLimit();
   }
 
   loanDataReset() {
@@ -570,8 +513,8 @@ export class ViewCustomerComponent implements OnInit {
   backFile: any;
   kycTitle: any;
   currentDocumentType = 1;
-  jsonData:any;
-  ocrResponse:any;
+  jsonData: any;
+  ocrResponse: any;
   kycStatus: boolean = false;
   remarks;
   openKycPhotos(item?) {
@@ -588,7 +531,7 @@ export class ViewCustomerComponent implements OnInit {
         this.backFile = this.sanitize.bypassSecurityTrustResourceUrl(item.document_file_back);
         // this.jsonData = JSON.parse(item?.api_response);
         this.ocrResponse = JSON.parse(item?.ocr_response)
-        
+
       }
       this.remarks = item.remarks;
 
@@ -597,19 +540,19 @@ export class ViewCustomerComponent implements OnInit {
       this.isVisible = true;
     }
     console.log(this.jsonData, this.kycdocumentsData);
-    
+
   }
 
   isKycResponseModal: any;
-  jsonViewAPIResponse = {'type':'','data':null}
-  openAPiResponse(data,type){
-    if(!data){
+  jsonViewAPIResponse = { 'type': '', 'data': null }
+  openAPiResponse(data, type) {
+    if (!data) {
       this.message.warning('No API Response')
       return
     }
     this.jsonViewAPIResponse['type'] = (type == 'PAN' ? 'PAN API Response' : 'Aadhar API Response')
     this.jsonViewAPIResponse['data'] = data
-    this.isKycResponseModal= true
+    this.isKycResponseModal = true
   }
 
 
@@ -706,76 +649,260 @@ export class ViewCustomerComponent implements OnInit {
   }
 
   isPennyHit: boolean = false;
-  hitPennyDrop(id){
-      this.isPennyHit = true
-      let data = {'penny_drop_for':'distributor', 'bank_detail_id':id}
-      this.http.hitPennyDropTesting(data).subscribe((res:any)=>{
-          if(res.success){
-              this.message.success(res.message);
-              this.getCustomerDetails();
-              this.isPennyHit = false;
-              }else{
-                  this.isPennyHit = false;
-                  this.showLogoutModalConfirm(res.message)
-          }
-      })
+  hitPennyDrop(id) {
+    this.isPennyHit = true
+    let data = { 'penny_drop_for': 'distributor', 'bank_detail_id': id }
+    this.http.hitPennyDropTesting(data).subscribe((res: any) => {
+      if (res.success) {
+        this.message.success(res.message);
+        this.getCustomerDetails();
+        this.isPennyHit = false;
+      } else {
+        this.isPennyHit = false;
+        this.showLogoutModalConfirm(res.message)
+      }
+    })
   }
 
   showLogoutModalConfirm(data): void {
-      this.modal.error({
-          nzTitle: 'Error',  /*+ this.party_name + '?'*/
-          nzContent: data,
-          nzFooter:null,
-          nzCentered : true
-      });
+    this.modal.error({
+      nzTitle: 'Error',  /*+ this.party_name + '?'*/
+      nzContent: data,
+      nzFooter: null,
+      nzCentered: true
+    });
   }
 
-  creditLimitForm : FormGroup;
-  isCreditModal : boolean = false;
+
+  // /****************Loan and Valuation********* */
+  creditSearchValue: any
+  creditDateValue: any
+  creditFilterValue: any
+  creditDataList: any = []
+  offerPage: any = 1;
+  offerPageLimit: any = '30';
+  credit_count: any;
+
+  creditLimitForm: FormGroup;
+  isCreditModal: boolean = false;
   isCreditAdd: boolean = false;
-  onSubmitCredit(){
-  let formData = new FormData();
-  formData.append('Loan_Value_Discount','');  
-  formData.append('Valuation_Discount','');  
-  formData.append('Loan_Value_start_date','');  
-  formData.append('Loan_Value_end_date','');  
-  formData.append('Valuation_start_date','');  
-  formData.append('Valuation_end_date','');  
+  loanOfferSearch: any;
+  getCustomerLoanOffers(tableFilter?) {
+    this.api_call_loader['creditlistLoader'] = true
+    let data = {};
+    // data['customer_id'] = this._currCustomerId;
+    // if (this.currDistributor) {
+    //   this.offerPage = 1;
+    //   data['distributor_id'] = this.currDistributor
+    // }
+    // if (this.loanOfferSearch) {
+    //   this.offerPage = 1;
+    //   data['page'] = this.offerPage
+    //   data['keyword'] = this.loanOfferSearch
+    // }
+
+    if (tableFilter) {
+      this.offerPage = tableFilter?.pageIndex;
+      this.offerPageLimit = tableFilter?.pageSize;
+      data['page'] = this.offerPage
+      data['limit'] = this.offerPageLimit
+    } else {
+      data['page'] = this.offerPage
+      data['limit'] = this.offerPageLimit
+    }
+    this.http.getCustomerLoanOffers(data).subscribe((res: any) => {
+      this.creditDataList = []
+      if (res?.success) {
+        this.creditDataList = res?.data?.results;
+        this.creditDataList = this.creditDataList.map(item => {
+          // return { ...item, custName: `${item.customer_details?.customer_first_name} ${item.customer_details?.customer_last_name}` }
+          return { ...item, loader: false }
+        })
+        console.log(this.creditDataList);
+
+        this.credit_count = res?.data?.total_count
+        this.api_call_loader['creditlistLoader'] = false
+      } else {
+        this.message.error(res?.message)
+        this.api_call_loader['creditlistLoader'] = false
+      }
+    })
   }
 
-  createCreditLimitForm(data?){
-    if(data){
-      this.isCreditAdd = false
-    }else{
+
+  valuationSearchValue: any
+  valuationDateValue: any
+  valuationFilterValue: any
+  valuationDataList: any = []
+  valuationPage: any = 1;
+  valuationPageLimit: any = '30';
+  valuation_count: any;
+
+  getCustomerValuationOffers(tableFilter?) {
+    this.api_call_loader['valuationlistLoader'] = true
+    let data = {};
+    // data['customer_id'] = this._currCustomerId;
+    // if (this.currDistributor) {
+    //   this.offerPage = 1;
+    //   data['distributor_id'] = this.currDistributor
+    // }
+    // if (this.loanOfferSearch) {
+    //   this.offerPage = 1;
+    //   data['page'] = this.offerPage
+    //   data['keyword'] = this.loanOfferSearch
+    // }
+
+    if (tableFilter) {
+      this.valuationPage = tableFilter?.pageIndex;
+      this.valuationPageLimit = tableFilter?.pageSize;
+      data['page'] = this.valuationPage
+      data['limit'] = this.valuationPageLimit
+    } else {
+      data['page'] = this.valuationPage
+      data['limit'] = this.valuationPageLimit
+    }
+    this.http.getCustomerValuationOffers(data).subscribe((res: any) => {
+      this.valuationDataList = []
+      if (res?.success) {
+        this.valuationDataList = res?.data?.results;
+        this.valuationDataList = this.valuationDataList.map(item => {
+          return { ...item, custName: `${item.customer_details.customer_first_name} ${item.customer_details.customer_last_name}` }
+        })
+
+        this.valuation_count = res?.data?.total_count
+        this.api_call_loader['valuationlistLoader'] = false
+      } else {
+        this.message.error(res?.message)
+        this.api_call_loader['valuationlistLoader'] = false
+      }
+    })
+  }
+
+  creditResetFilters() {
+    this.creditSearchValue = null;
+    this.creditDateValue = null;
+    this.getCustomerLoanOffers();
+  }
+
+
+  _currCreditType: any;
+  _currCreditId: any;
+  createCreditLimitForm(type, data?) {
+
+    this._currCreditType = type;
+    if (data) {
+      this.isCreditAdd = false;
+      this._currCreditId = data.id;
+    } else {
       this.isCreditAdd = true;
     }
-
-    this.creditLimitForm = this.fb.group({
-      Loan_Value_Discount:[data?.Loan_Value_Discount ? data?.Loan_Value_Discount : '',[Validators.required, Validators.pattern("^[0-9]*$")]],
-      Valuation_Discount:[data?.Valuation_Discount ? data?.Valuation_Discount : '',[Validators.required, Validators.pattern("^[0-9]*$")]],
-      Loan_Value_start_date: [data?.Loan_Value_start_date ? data?.Loan_Value_start_date : '',[Validators.required]],
-      Loan_Value_end_date: [data?.Loan_Value_end_date ? data?.Loan_Value_end_date : '',[Validators.required]],
-      Valuation_start_date: [data?.Valuation_start_date ? data?.Valuation_start_date : '',[Validators.required]],
-      Valuation_end_date: [data?.Valuation_end_date ? data?.Valuation_end_date : '',[Validators.required]],
-    })
-
+    if (type == 'loan') {
+      this.creditLimitForm = this.fb.group({
+        Loan_Value_Discount: [data?.Loan_Value_Discount ? data?.Loan_Value_Discount : '', [
+          Validators.required,
+          Validators.maxLength(32),
+          Validators.min(0),
+          Validators.max(90),
+          Validators.pattern(/\-?\d*\.?\d{1,2}/)]],
+        // date: [data ? data?.Loan_Value_start_date + data?.Loan_Value_end_date : '', [Validators.required]],
+        Loan_Value_start_date: [data?.Loan_Value_start_date ? data?.Loan_Value_start_date : '', [Validators.required]],
+        Loan_Value_end_date: [data?.Loan_Value_end_date ? data?.Loan_Value_end_date : '', [Validators.required]],
+      })
+    }
+    else {
+      this.creditLimitForm = this.fb.group({
+        Valuation_Discount: [data?.Valuation_Discount ? data?.Valuation_Discount : '', [
+          Validators.required,
+          Validators.maxLength(32),
+          Validators.min(0),
+          Validators.max(90),
+          Validators.pattern(/\-?\d*\.?\d{1,2}/)]],
+        // date: [data ? data?.Valuation_start_date + data?.Valuation_end_date : '', [Validators.required]],
+        Valuation_start_date: [data?.Valuation_start_date ? data?.Valuation_start_date : '', [Validators.required]],
+        Valuation_end_date: [data?.Valuation_end_date ? data?.Valuation_end_date : '', [Validators.required]],
+      })
+    }
+    console.log(this.creditLimitForm.value)
     this.isCreditModal = true;
-    this.creditLimitForm.addControl
   }
 
 
-  addCustomerCreditLimit(){}
-  editCustomerCreditLimit(){}
+  creditLoader: boolean = false;
+  onSubmitCredit() {
+    this.creditLoader = true;
+    let formData = new FormData();
+    formData.append('customer', this._currCustomerId);
+    if (this._currCreditType == 'loan') {
+      formData.append('Loan_Value_Discount', this.creditLimitForm.get('Loan_Value_Discount').value);
+      formData.append('Loan_Value_start_date', moment(this.creditLimitForm.get('Loan_Value_start_date').value).format("YYYY-MM-DD"));
+      formData.append('Loan_Value_end_date', moment(this.creditLimitForm.get('Loan_Value_end_date').value).format("YYYY-MM-DD"))
+    } else {
+      formData.append('Valuation_Discount', this.creditLimitForm.get('Valuation_Discount').value);
+      formData.append('Valuation_start_date', moment(this.creditLimitForm.get('Valuation_start_date').value).format("YYYY-MM-DD"));
+      formData.append('Valuation_end_date', moment(this.creditLimitForm.get('Valuation_end_date').value).format("YYYY-MM-DD"));
+    }
+
+    // Regex for only number
+
+    if (this._currCreditType == 'loan') {
+      if (this.isCreditAdd) {
+        this.http.addLoanOffer(formData).subscribe((res: any) => {
+          if (res.success) {
+            this.message.success(res.message);
+          }
+        })
+      } else {
+        this.http.editLoanOffer(this._currCreditId, formData).subscribe((res: any) => {
+          if (res.success) {
+            this.message.success(res.message);
+          }
+        })
+      }
+    } else {
+      if (this.isCreditAdd) {
+        this.http.addValuationOffer(formData).subscribe((res: any) => {
+          if (res.success) {
+            this.message.success(res.message);
+          }
+        })
+      } else {
+        this.http.editValuationOffer(this._currCreditId, formData).subscribe((res: any) => {
+          if (res.success) {
+            this.message.success(res.message);
+          }
+        })
+      }
+    }
+    this.creditLoader = false;
+    this.isCreditAdd = false;
+    this.isCreditModal = false;
+    this.creditLimitForm.reset();
+    this.multipleAPICall();
+  }
+
+  handleCreditCancel() {
+    this.isCreditModal = false;
+    this.creditLimitForm.reset();
+    this.valuationSearchValue = null;
+    this.creditSearchValue = null;
+    this.offerPage = 1;
+    this.valuationPage = 1;
+    this.valuationPageLimit = 30;
+    this.offerPageLimit = 30;
+  }
+
+  addCustomerCreditLimit() { }
+  editCustomerCreditLimit() { }
 
   ranges = { Today: [new Date(), new Date()], 'This Month': [new Date(), endOfMonth(new Date())] };
 
   disabledDate = (current: Date): boolean =>
-  // Can not select days before today and today
-  differenceInCalendarDays(current, new Date()) < 0 || differenceInCalendarDays(current, this.creditLimitForm.get('Loan_Value_start_date').value) < 0 ;
-  
+    // Can not select days before today and today
+    differenceInCalendarDays(current, new Date()) < 0 || differenceInCalendarDays(current, (this.creditLimitForm.get('Loan_Value_start_date').value ? this.creditLimitForm.get('Loan_Value_start_date').value : '0')) < 0;
+
   disabledStartTime = () => {
     let arr = [];
-     if (moment(this.creditLimitForm.get('date').value).format("YYYY-MM-DD") == moment(new Date).format("YYYY-MM-DD")) {
+    if (moment(this.creditLimitForm.get('date').value).format("YYYY-MM-DD") == moment(new Date).format("YYYY-MM-DD")) {
       let hours = parseInt(moment(new Date()).format("H"));
       for (let i = 0; i <= hours; i++) {
         arr.push(i);

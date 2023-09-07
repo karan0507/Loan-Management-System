@@ -665,13 +665,13 @@
             </section>
 
             <!-- Loan Value Section -->
-            <section *ngIf="tab?.name == 'Loan Value' || tab?.name == 'Dashboard'">
-                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="custCredit">
-                    <ng-template #custCredit>
+            <section *ngIf="tab?.name == 'Loan Offers' || tab?.name == 'Dashboard'">
+                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="loanOffer">
+                    <ng-template #loanOffer>
                         <div class="d-flex justify-content-between px-3">
                             <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
                             <h6 class="mb-0 align-self-center font-weight-semmibold text-white">
-                                Loan Value
+                                Loan Offer
                             </h6>
                         </div>
                     </ng-template>
@@ -679,23 +679,24 @@
                 <nz-card class="card-bg-light">
                     <div class="row">
                         <div class="col-md-4 mb-3 d-flex">
-                            <nz-input-group nzSearch [nzAddOnAfter]="cred_search">
-                                <input type="text" nz-input [(ngModel)]="creditSearchValue"
-                                    placeholder="Search text" (keyup.enter)="getCreditLimit()" />
+                            <!-- <nz-input-group nzSearch [nzAddOnAfter]="loanOfferSearch">
+                                <input type="text" nz-input [(ngModel)]="creditSearchValue" placeholder="Search text"
+                                    (keyup.enter)="getCustomerLoanOffers()" />
                             </nz-input-group>
-                            <ng-template #cred_search>
-                                <button nz-button nzType="secondary" (click)="getCreditLimit()" nzSearch><i
+                            <ng-template #loanOfferSearch>
+                                <button nz-button nzType="secondary" (click)="getCustomerLoanOffers()" nzSearch><i
                                         nz-icon nzType="search"></i></button>
                             </ng-template>
-                            <button nz-button nzType="primary" (click)="creditResetFilters()" nzShape="circle"
-                                nz-tooltip nzTooltipTitle="Reset Filter" class="ml-2">
+                            <button nz-button nzType="primary" (click)="loanOfferReset()" nzShape="circle" nz-tooltip
+                                nzTooltipTitle="Reset Filter" class="ml-2">
                                 <i nz-icon nzType="undo"></i>
-                            </button>
+                            </button> -->
                         </div>
                         <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
-                        <button nz-button nzType="link" class="px-3 border-dark bg-white" (click)="createCreditLimitForm()">
-                           + Add Loan Value
-                        </button>
+                            <button nz-button nzType="link" class="px-3 border-dark bg-white"
+                                (click)="createCreditLimitForm('loan')">
+                                + Add Loan Offer
+                            </button>
                             <!-- <nz-range-picker style="min-width: 10rem;" (ngModelChange)="getCreditLimit()"
                                 class="mx-3" [(ngModel)]="transactionDateValue">
                             </nz-range-picker>
@@ -709,58 +710,146 @@
                         </div>
                     </div>
                     <div class="totalCount">
-                        <nz-table #basicTable [nzFrontPagination]="false" [nzData]="customercreditList"
-                            [nzFrontPagination]="false" [nzShowSizeChanger]="true" [nzPageIndex]="creditPage"
-                            [nzPageSize]="creditPageLimit" [nzShowTotal]="botTotalCount"
-                            [nzTotal]="credit_count "
-                            (nzQueryParams)="customercreditList?.length > 0 ? getCreditLimit($event) : null"
-                            [nzLoading]="api_call_loader['creditlistLoader']"
-                            [nzScroll]="{ x: '1500px', y: '50vh' }">
+                        <nz-table #basicTable [nzFrontPagination]="false" [nzData]="creditDataList"
+                            [nzFrontPagination]="false" [nzShowSizeChanger]="false" [nzPageIndex]="offerPage"
+                            [nzPageSize]="offerPageLimit" [nzShowTotal]="loanTotal" [nzTotal]="credit_count "
+                            (nzQueryParams)="creditDataList?.length > 0 ? getCustomerLoanOffers($event) : null"
+                            [nzLoading]="api_call_loader['creditlistLoader']" [nzScroll]="{ x: '1500px', y: '50vh' }">
                             <thead>
                                 <tr>
                                     <th nzWidth="5rem">Sr no.</th>
-                                    <th>User Details</th>
-                                    <th>Transaction Type</th>
-                                    <th>Details </th>
-                                    <th>Payment Method</th>
-                                    <th>Date & Time</th>
-                                    <th>Amount</th>
-                                    <th>Status</th>
-                                    <!-- <th>Action</th> -->
+                                    <th>Loan Discount</th>
+                                    <th>Loan Start Date</th>
+                                    <th>Loan End Date </th>
+                                    <th>Status </th>
+                                    <th>Action</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr *ngFor="let data of customercreditList; index as i">
-                                    <td *ngIf="creditPage == 1">{{i+1}}</td>
-                                    <td *ngIf="creditPage > 1">{{( (creditPage-1) * creditPageLimit) +
+                                <tr *ngFor="let data of creditDataList; index as i">
+                                    <td *ngIf="offerPage == 1">{{i+1}}</td>
+                                    <td *ngIf="offerPage > 1">{{( (offerPage-1) * offerPageLimit) +
                                         (i+1)}}</td>
-                                    <td nzWidth="7rem">
-                                        <!-- <a routerLink="/lms/credit/view-credit" [queryParams]="{id:data.id}"> -->
-                                            {{ data?.custName ? data?.custName : '-' }} <br>
-                                            Mob.no:{{data.customer_details.customer_mobile ?
-                                            data.customer_details.customer_mobile:'-'}}
-                                        <!-- </a> -->
+                                    <td>{{ data?.Loan_Value_Discount ? data?.Loan_Value_Discount : '-' }}</td>
+                                    <td>{{ data?.Loan_Value_start_date }}</td>
+                                    <td>{{ data?.Loan_Value_end_date }}</td>
+                                    <td>
+                                        <span *ngIf="data?.Loan_Value_is_active" nz-icon class="text-success"
+                                            nzType="check-circle" nzTheme="outline"></span>
+                                        <span *ngIf="!data?.Loan_Value_is_active" nz-icon class="text-danger"
+                                            nzType="close-circle" nzTheme="outline"></span>
                                     </td>
-                                    <td>{{ data?.txn_type ? data?.txn_type : '-' }}</td>
-                                    <td>{{ data?.txn_name ? data?.txn_name : '-' }}</td>
-                                    <td>{{ data?.mode_of_payment ? data?.mode_of_payment:'-'}}</td>
-                                    <td>{{ data.created_at | date:'medium' }}</td>
-                                    <td><span [ngClass]="data?.txn_type == 'Repayment' ? 'text-success' : ''">
-                                            {{data?.txn_type == 'Repayment' ? '+ ' : '' }}₹ {{data?.amount ?
-                                            data?.amount : '-'}}</span> </td>
-                                    <td>{{ data.txn_status ? data.txn_status:'-' }}</td>
+                                    <td>
+                                        <button nz-button nzType="primary" nzSize="small"
+                                            (click)="createCreditLimitForm('loan',data)"> Edit </button>
+                                    </td>
 
                                 </tr>
                             </tbody>
                         </nz-table>
-                        <ng-template #botTotalCount>
+                        <ng-template #loanTotal>
                             <div class="font-weight-semibold">
-                                <b>{{transaction_count ? transaction_count : '0'}} Results Found </b>
+                                <b>{{credit_count ? credit_count : '0'}} Results Found </b>
                             </div>
                         </ng-template>
                     </div>
                 </nz-card>
             </section>
+
+            <!-- Value Section -->
+            <section *ngIf="tab?.name == 'Valuation Offers' || tab?.name == 'Dashboard'">
+                <nz-page-header class="w-100 header_bg_dark" [nzTitle]="valOffer">
+                    <ng-template #valOffer>
+                        <div class="d-flex justify-content-between px-3">
+                            <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
+                            <h6 class="mb-0 align-self-center font-weight-semmibold text-white">
+                                Valuation Offer
+                            </h6>
+                        </div>
+                    </ng-template>
+                </nz-page-header>
+                <nz-card class="card-bg-light">
+                    <div class="row">
+                        <div class="col-md-4 mb-3 d-flex">
+                            <!-- <nz-input-group nzSearch [nzAddOnAfter]="valSearch">
+                                <input type="text" nz-input [(ngModel)]="valuationSearchValue" placeholder="Search text"
+                                    (keyup.enter)="getCustomerValuationOffers()" />
+                            </nz-input-group>
+                            <ng-template #valSearch>
+                                <button nz-button nzType="secondary" (click)="getCustomerValuationOffers()" nzSearch><i
+                                        nz-icon nzType="search"></i></button>
+                            </ng-template>
+                            <button nz-button nzType="primary" (click)="loanOfferReset()" nzShape="circle" nz-tooltip
+                                nzTooltipTitle="Reset Filter" class="ml-2">
+                                <i nz-icon nzType="undo"></i>
+                            </button> -->
+                        </div>
+                        <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
+                            <button nz-button nzType="link" class="px-3 border-dark bg-white"
+                                (click)="createCreditLimitForm('valuation')">
+                                + Add Valuation Offer
+                            </button>
+                            <!-- <nz-range-picker style="min-width: 10rem;" (ngModelChange)="getCreditLimit()"
+                                class="mx-3" [(ngModel)]="transactionDateValue">
+                            </nz-range-picker>
+                            <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" nzAllowClear
+                                [(ngModel)]="currPayStatus" (ngModelChange)="getCreditLimit()"
+                                nzPlaceHolder="Filter By Payment Status">
+                                <nz-option [nzValue]="'SUCCESS'" nzLabel="SUCCESS"></nz-option>
+                                <nz-option [nzValue]="'FAILED'" nzLabel="FAILED"></nz-option>
+                                <nz-option [nzValue]="'IN PROGRESS'" nzLabel="IN PROGRESS"></nz-option>
+                            </nz-select> -->
+                        </div>
+                    </div>
+                    <div class="totalCount">
+                        <nz-table #basicTable [nzFrontPagination]="false" [nzData]="valuationDataList"
+                            [nzFrontPagination]="false" [nzShowSizeChanger]="false" [nzPageIndex]="valuationPage"
+                            [nzPageSize]="valuationPageLimit" [nzShowTotal]="valTotal" [nzTotal]="credit_count "
+                            (nzQueryParams)="valuationDataList?.length > 0 ? getCustomerValuationOffers($event) : null"
+                            [nzLoading]="api_call_loader['valuationlistLoader']"
+                            [nzScroll]="{ x: '1500px', y: '50vh' }">
+                            <thead>
+                                <tr>
+                                    <th nzWidth="5rem">Sr no.</th>
+                                    <th>Valuation Discount</th>
+                                    <th>Valuation Start Date</th>
+                                    <th>Valuation End Date </th>
+                                    <th>Status </th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let data of valuationDataList; index as i">
+                                    <td *ngIf="valuationPage == 1">{{i+1}}</td>
+                                    <td *ngIf="valuationPage > 1">{{( (valuationPage-1) * valuationPageLimit) +
+                                        (i+1)}}</td>
+                                    <td>{{ data?.Loan_Value_Discount ? data?.Loan_Value_Discount : '-' }}</td>
+                                    <td>{{ data?.Loan_Value_start_date }}</td>
+                                    <td>{{ data?.Loan_Value_end_date }}</td>
+                                    <td>
+                                        <span *ngIf="data?.Loan_Value_is_active" nz-icon class="text-success"
+                                            nzType="check-circle" nzTheme="outline"></span>
+                                        <span *ngIf="!data?.Loan_Value_is_active" nz-icon class="text-danger"
+                                            nzType="close-circle" nzTheme="outline"></span>
+                                    </td>
+                                    <td>
+                                        <button nz-button nzType="primary" nzSize="small"
+                                            (click)="createCreditLimitForm('valuation',data)"> Edit </button>
+                                    </td>
+
+                                </tr>
+                            </tbody>
+                        </nz-table>
+                        <ng-template #valTotal>
+                            <div class="font-weight-semibold">
+                                <b>{{valuation_count ? valuation_count : '0'}} Results Found </b>
+                            </div>
+                        </ng-template>
+                    </div>
+                </nz-card>
+            </section>
+
+
             <!-- Secondary  details -->
             <section *ngIf="selectedIndex == 0">
                 <nz-page-header class="header_bg_dark" [nzTitle]="firmDetails">
@@ -850,8 +939,12 @@
                             <h6>{{AdminDetails?.customer_details?.bank?.branch ?
                                 AdminDetails?.customer_details?.bank?.branch:'-'}}</h6>
                         </div>
-                        <div class="col-md-12 justify-content end text-right" *ngIf="AdminDetails?.customer_details?.bank?.can_penny_drop_it" (click)="hitPennyDrop(AdminDetails?.customer_details?.bank?.id)">
-                            <button nz-button type="link" nz-tooltip="Acc:{{AdminDetails?.customer_details?.bank?.account_number}}" [nzLoading]="isPennyHit">Hit Penny Drop</button>
+                        <div class="col-md-12 justify-content end text-right"
+                            *ngIf="AdminDetails?.customer_details?.bank?.can_penny_drop_it"
+                            (click)="hitPennyDrop(AdminDetails?.customer_details?.bank?.id)">
+                            <button nz-button type="link"
+                                nz-tooltip="Acc:{{AdminDetails?.customer_details?.bank?.account_number}}"
+                                [nzLoading]="isPennyHit">Hit Penny Drop</button>
                         </div>
                     </div>
                 </nz-card>
@@ -957,18 +1050,20 @@
                         <div class="col-md-6 d-flex flex-column">
                             <div class="d-flex">
                                 <label class="text-muted">Aadhar No</label>
-                                <i nz-icon nzType="eye" class="ml-3 text-primary align-self-center" nz-tooltip nzTooltipTitle="Aadhar API Response"
-                                nzTheme="outline" (click)="openAPiResponse(AdminDetails?.customer_details?.kycdetail?.aadhar_api_response, 'Aadhar')"></i>
+                                <i nz-icon nzType="eye" class="ml-3 text-primary align-self-center" nz-tooltip
+                                    nzTooltipTitle="Aadhar API Response" nzTheme="outline"
+                                    (click)="openAPiResponse(AdminDetails?.customer_details?.kycdetail?.aadhar_api_response, 'Aadhar')"></i>
                             </div>
                             <h6>{{AdminDetails?.customer_details?.kycdetail?.aadhar_no ?
                                 AdminDetails?.customer_details?.kycdetail?.aadhar_no :'-' }}</h6>
                         </div>
                         <div class="col-md-6 d-flex flex-column">
-                           <div class="d-flex">
-                            <label class="text-muted">Pan No</label>
-                            <i nz-icon nzType="eye"  class="ml-3 text-primary align-self-center"
-                            nzTheme="outline" nz-tooltip nzTooltipTitle="PAN API Response" (click)="openAPiResponse(AdminDetails?.customer_details?.kycdetail?.pan_api_response, 'PAN')"></i>
-                           </div>
+                            <div class="d-flex">
+                                <label class="text-muted">Pan No</label>
+                                <i nz-icon nzType="eye" class="ml-3 text-primary align-self-center" nzTheme="outline"
+                                    nz-tooltip nzTooltipTitle="PAN API Response"
+                                    (click)="openAPiResponse(AdminDetails?.customer_details?.kycdetail?.pan_api_response, 'PAN')"></i>
+                            </div>
                             <h6>{{AdminDetails?.customer_details?.kycdetail?.pan_no ?
                                 AdminDetails?.customer_details?.kycdetail?.pan_no :'-' }}</h6>
                         </div>
@@ -1131,13 +1226,12 @@
                 <div *ngIf="kycdocumentsData?.document_master_name == 'Aadhar Card'">
 
                     <!-- <pre [innerHTML]="kycdocumentsData.api_response | prettyjson"></pre> -->
-                    <div class="row"  *ngIf="kycdocumentsData?.ocr_response">
+                    <div class="row" *ngIf="kycdocumentsData?.ocr_response">
                         <div class="col-md-12" *ngFor="let item of kycdocumentsData?.ocr_response">
-                            <ngx-json-viewer
-                            [json]="item | json" [expanded]="true"></ngx-json-viewer>
+                            <ngx-json-viewer [json]="item | json" [expanded]="true"></ngx-json-viewer>
                         </div>
                     </div>
-                    
+
                 </div>
             </section>
             <!-- <p>abcd ef gh i</p> -->
@@ -1153,14 +1247,14 @@
 
 <!-- API Respnose for Aadhar and PAN -->
 <section>
-    <nz-modal [(nzVisible)]="isKycResponseModal" [nzContent]="APImodalContent" [nzTitle]="jsonViewAPIResponse.type" (nzOnCancel)="isKycResponseModal = false;jsonViewAPIResponse = {type:'',data:''}"
-    [nzFooter]="null">
-    <ng-template #APImodalContent>
-        <ngx-json-viewer [json]="jsonViewAPIResponse.data | json" [expanded]="true"></ngx-json-viewer>
-    </ng-template>
-</nz-modal>
+    <nz-modal [(nzVisible)]="isKycResponseModal" [nzContent]="APImodalContent" [nzTitle]="jsonViewAPIResponse.type"
+        (nzOnCancel)="isKycResponseModal = false;jsonViewAPIResponse = {type:'',data:''}" [nzFooter]="null">
+        <ng-template #APImodalContent>
+            <ngx-json-viewer [json]="jsonViewAPIResponse.data | json" [expanded]="true"></ngx-json-viewer>
+        </ng-template>
+    </nz-modal>
 
-   
+
 
 </section>
 
@@ -1172,56 +1266,107 @@
 
 
 <!-- Loan Value Modal -->
+<ng-template #creditFooter>
+    <div class="d-flex justify-content-end">
+        <button nz-button class="mr-2" (click)="onSubmitCredit()" nzType="link">Cancel</button>
+        <button nz-button class="mr-2" [disabled]="creditLimitForm.invalid" (click)="onSubmitCredit()"
+            [nzLoading]="creditLoader" nzType="primary">Save</button>
+    </div>
+</ng-template>
 <section *ngIf="isCreditModal">
-    <nz-modal [(nzVisible)]="isCreditModal" [nzContent]="creditModal" [nzTitle]="isCreditAdd ? 'Add Loan Value' : 'Edit Loan Value'" (nzOnCancel)="handleCancel()"
-    [nzFooter]="creditFooter">
-    <ng-template #creditModal>
-       
-        <form nz-form [formGroup]="creditLimitForm">
-            <div class="row">
-                <h6>Loan Discount</h6>
-                <nz-form-item class="col-lg-4">
-                    <nz-form-label class="col-md-12" nzRequired>Loan Value Discount</nz-form-label>
-                    <nz-form-control class="col-md-8" nzErrorTip="Please enter valid value discount">
-                        <input type="text" nz-input formControlName="Loan_Value_Discount" placeholder="Enter Full Name"
-                                avoidNumbers noSpecialCharacter />
-                    </nz-form-control>
-                </nz-form-item>
-    
-                <nz-form-item class="d-flex justify-content-start text-left flex-wrap col-md-12">
-                    <nz-form-label class="col-md-5 text-left" nzRequired>End Time (Approx)</nz-form-label>
-                    <nz-form-control class="col-md-7" nzErrorTip="Please select end time">
-                        <nz-range-picker [nzRanges]="ranges"
-                        nzInputReadOnly="true" formControlName="date"
-                        nzAllowClear class="w-100" (click)="isDirty = true"></nz-range-picker>  </nz-form-control>
-                </nz-form-item>
+    <nz-modal [(nzVisible)]="isCreditModal" [nzContent]="creditModal"
+        [nzTitle]="_currCreditType == 'loan' ? (isCreditAdd ? 'Add Loan Offer on actual Collateral Value' : 'Edit Loan Offer') : (isCreditAdd ? 'Add Valuation Offer' : 'Edit Valuation Offer')"
+        (nzOnCancel)="handleCreditCancel()" [nzFooter]="creditFooter">
+        <ng-template #creditModal>
 
-                <nz-divider class="my-2">   </nz-divider>
+            <section *ngIf="_currCreditType == 'loan'">
+                <form nz-form [formGroup]="creditLimitForm">
+                    <div class="row">
+                        <nz-form-item class="d-flex justify-content-start text-left flex-wrap col-md-12">
+                            <nz-form-label class="col-md-5 text-left" nzRequired>Offer Discount</nz-form-label>
+                            <nz-form-control class="col-md-8" nzErrorTip="Please enter valid value discount">
+                                <nz-input-group [nzSuffix]="discSuffix">
+                                    <input type="text" nz-input formControlName="Loan_Value_Discount"
+                                        placeholder="Enter loan offer discount" noSpecialCharacter />
+                                </nz-input-group>
+                                <ng-template #discSuffix>%</ng-template>
 
-                <h6>Valuation Discount</h6>
-                <nz-form-item class="col-lg-4">
-                    <nz-form-label class="col-md-12" nzRequired>Loan Value Discount</nz-form-label>
-                    <nz-form-control class="col-md-8" nzErrorTip="Please enter valid value discount">
-                        <input type="text" nz-input formControlName="Loan_Value_Discount" placeholder="Enter Full Name"
-                                avoidNumbers noSpecialCharacter />
-                    </nz-form-control>
-                </nz-form-item>
-    
-                <nz-form-item class="d-flex justify-content-start text-left flex-wrap col-md-12">
-                    <nz-form-label class="col-md-5 text-left" nzRequired>End Time (Approx)</nz-form-label>
-                    <nz-form-control class="col-md-7" nzErrorTip="Please select end time">
-                        <nz-range-picker [nzRanges]="ranges"
-                        nzInputReadOnly="true" formControlName="date"
-                        nzAllowClear class="w-100" (click)="isDirty = true"></nz-range-picker>  </nz-form-control>
-                </nz-form-item>
-            </div>
-        </form>
-       <!-- <******************************!--Loan Value End  -->
-    </ng-template>
+                            </nz-form-control>
+                        </nz-form-item>
 
-    <ng-template #modalFooterApprove>
-        <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
-    </ng-template>
+                        <nz-form-item class="d-flex justify-content-start text-left flex-wrap col-md-12">
+                            <nz-form-label class="col-md-5 text-left" nzRequired>Start Date</nz-form-label>
+                            <nz-form-control class="col-md-7" nzErrorTip="Please select start date">
+                                <nz-date-picker [nzDisabledHours]="disabledStartTime" nzInputReadOnly="true"
+                                    formControlName="Loan_Value_start_date" nzAllowClear class="w-100"
+                                    (click)="isDirty = true"></nz-date-picker>
+                            </nz-form-control>
+                        </nz-form-item>
 
-</nz-modal>
+                        <nz-form-item class="d-flex justify-content-start text-left flex-wrap col-md-12">
+                            <nz-form-label class="col-md-5 text-left" nzRequired>End Date</nz-form-label>
+                            <nz-form-control class="col-md-7" nzErrorTip="Please select end time">
+                                <nz-date-picker nzInputReadOnly="true" formControlName="Loan_Value_end_date"
+                                    [nzDisabledDate]="disabledDate" nzAllowClear class="w-100">
+                                </nz-date-picker>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                </form>
+            </section>
+
+
+            <section *ngIf="_currCreditType == 'valuation'">
+                <form nz-form [formGroup]="creditLimitForm">
+                    <div class="row">
+                        <nz-form-item class="d-flex justify-content-start text-left flex-wrap col-md-12">
+                            <nz-form-label class="col-md-5 text-left" nzRequired>Offer
+                                Discount</nz-form-label>
+                            <nz-form-control class="col-md-8" nzErrorTip="Please enter valid value discount">
+                                <nz-input-group [nzSuffix]="discSuffix">
+                                    <input type="text" nz-input formControlName="Valuation_Discount"
+                                        placeholder="Enter loan offer discount" noSpecialCharacter />
+                                </nz-input-group>
+                                <ng-template #discSuffix>%</ng-template>
+
+                            </nz-form-control>
+                        </nz-form-item>
+
+                        <!-- <nz-form-item class="d-flex justify-content-start text-left flex-wrap col-md-12">
+                            <nz-form-label class="col-md-5 text-left" nzRequired>Date Range</nz-form-label>
+                            <nz-form-control class="col-md-7" nzErrorTip="Please select end time">
+                               <nz-range-picker nzInputReadOnly="true" formControlName="date" nzAllowClear
+                                    class="w-100" (click)="isDirty = true"></nz-range-picker>
+                            </nz-form-control>
+                        </nz-form-item> -->
+
+
+                        <nz-form-item class="d-flex justify-content-start text-left flex-wrap col-md-12">
+                            <nz-form-label class="col-md-5 text-left" nzRequired> Start Date</nz-form-label>
+                            <nz-form-control class="col-md-7" nzErrorTip="Please select start date">
+                                <nz-date-picker [nzDisabledHours]="disabledStartTime" nzInputReadOnly="true"
+                                    formControlName="Valuation_start_date" nzAllowClear class="w-100"
+                                    (click)="isDirty = true"></nz-date-picker>
+                            </nz-form-control>
+                        </nz-form-item>
+
+                        <nz-form-item class="d-flex justify-content-start text-left flex-wrap col-md-12">
+                            <nz-form-label class="col-md-5 text-left" nzRequired>End Date</nz-form-label>
+                            <nz-form-control class="col-md-7" nzErrorTip="Please select end time">
+                                <nz-date-picker nzInputReadOnly="true" formControlName="Valuation_end_date"
+                                    [nzDisabledDate]="disabledDate" nzAllowClear class="w-100">
+                                </nz-date-picker>
+                            </nz-form-control>
+                        </nz-form-item>
+                    </div>
+                </form>
+            </section>
+            <!-- <******************************!--Loan Value End  -->
+        </ng-template>
+
+        <ng-template #modalFooterApprove>
+            <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
+        </ng-template>
+
+    </nz-modal>
 </section>
