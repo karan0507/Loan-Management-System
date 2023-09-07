@@ -475,7 +475,7 @@ export class ViewCustomerComponent implements OnInit {
       if (res?.success) {
         this.customerTransactionList = res?.data?.results;
         this.customerTransactionList = this.customerTransactionList.map(item => {
-          return { ...item, custName: `${item.customer_details.customer_first_name} ${item.customer_details.customer_last_name}` }
+          return { ...item, custName: `${item?.customer_details?.customer_first_name} ${item?.customer_details?.customer_last_name}` }
         })
 
         this.transaction_count = res?.data?.total_count
@@ -765,9 +765,9 @@ export class ViewCustomerComponent implements OnInit {
       this.valuationDataList = []
       if (res?.success) {
         this.valuationDataList = res?.data?.results;
-        this.valuationDataList = this.valuationDataList.map(item => {
-          return { ...item, custName: `${item.customer_details.customer_first_name} ${item.customer_details.customer_last_name}` }
-        })
+        // this.valuationDataList = this.valuationDataList.map(item => {
+        //   return { ...item, custName: `${item.customer_details.customer_first_name} ${item.customer_details.customer_last_name}` }
+        // })
 
         this.valuation_count = res?.data?.total_count
         this.api_call_loader['valuationlistLoader'] = false
@@ -849,12 +849,22 @@ export class ViewCustomerComponent implements OnInit {
         this.http.addLoanOffer(formData).subscribe((res: any) => {
           if (res.success) {
             this.message.success(res.message);
+            this.creditLoader = false;
+            this.isCreditAdd = false;
+            this.isCreditModal = false;
+            this.creditLimitForm.reset();
+            this.multipleAPICall();
           }
         })
       } else {
         this.http.editLoanOffer(this._currCreditId, formData).subscribe((res: any) => {
           if (res.success) {
             this.message.success(res.message);
+            this.creditLoader = false;
+            this.isCreditAdd = false;
+            this.isCreditModal = false;
+            this.creditLimitForm.reset();
+            this.multipleAPICall();
           }
         })
       }
@@ -863,21 +873,27 @@ export class ViewCustomerComponent implements OnInit {
         this.http.addValuationOffer(formData).subscribe((res: any) => {
           if (res.success) {
             this.message.success(res.message);
+            this.creditLoader = false;
+            this.isCreditAdd = false;
+            this.isCreditModal = false;
+            this.creditLimitForm.reset();
+            this.multipleAPICall();
           }
         })
       } else {
         this.http.editValuationOffer(this._currCreditId, formData).subscribe((res: any) => {
           if (res.success) {
             this.message.success(res.message);
+            this.creditLoader = false;
+            this.isCreditAdd = false;
+            this.isCreditModal = false;
+            this.creditLimitForm.reset();
+            this.multipleAPICall();
           }
         })
       }
     }
-    this.creditLoader = false;
-    this.isCreditAdd = false;
-    this.isCreditModal = false;
-    this.creditLimitForm.reset();
-    this.multipleAPICall();
+
   }
 
   handleCreditCancel() {
@@ -898,7 +914,7 @@ export class ViewCustomerComponent implements OnInit {
 
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
-    differenceInCalendarDays(current, new Date()) < 0 || differenceInCalendarDays(current, (this.creditLimitForm.get('Loan_Value_start_date').value ? this.creditLimitForm.get('Loan_Value_start_date').value : '0')) < 0;
+    differenceInCalendarDays(current, new Date()) < 0 || differenceInCalendarDays(current, (this._currCreditType == 'loan' ? this.creditLimitForm.get('Loan_Value_end_date').value : this.creditLimitForm.get('Valuation_end_date').value)) < 0;
 
   disabledStartTime = () => {
     let arr = [];
