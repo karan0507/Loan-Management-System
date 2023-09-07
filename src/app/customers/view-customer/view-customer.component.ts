@@ -898,7 +898,7 @@ export class ViewCustomerComponent implements OnInit {
 
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
-    differenceInCalendarDays(current, new Date()) < 0 || differenceInCalendarDays(current, (this.creditLimitForm.get('Loan_Value_start_date').value ? this.creditLimitForm.get('Loan_Value_start_date').value : '0')) < 0;
+    differenceInCalendarDays(current, new Date()) < 0 || differenceInCalendarDays(current, (this._currCreditType == 'loan' ? this.creditLimitForm.get('Loan_Value_end_date').value : this.creditLimitForm.get('Valuation_end_date').value)) < 0;
 
   disabledStartTime = () => {
     let arr = [];
