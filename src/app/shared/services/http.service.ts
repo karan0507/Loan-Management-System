@@ -855,8 +855,8 @@ export class HttpService {
   getLoanOfferDetails(id) {
     return this.http.get(this.url + 'customer/customer_admin-customer_Loan_offers_detail/' + id);
   }
-  
-// FormData Req: customer, Loan_Value_Discount, Loan_Value_start_date, Loan_Value_end_date
+
+  // FormData Req: customer, Loan_Value_Discount, Loan_Value_start_date, Loan_Value_end_date
   public addLoanOffer(data) {
     return this.http.post(this.url + 'customer/customer_admin-customer_Loan_offers_add/', data)
   }
@@ -873,7 +873,7 @@ export class HttpService {
   getValuationOfferDetails(id) {
     return this.http.get(this.url + 'customer/customer_admin-customer_Valuation_offers_detail/' + id);
   }
-  
+
   // customer_id, Valuation_Discount, Valuation_start_date, Valuation_end_date
   public addValuationOffer(data) {
     return this.http.post(this.url + 'customer/customer_admin-customer_Valuation_offers_add/', data)
@@ -884,6 +884,23 @@ export class HttpService {
     return this.http.put(this.url + 'customer/customer_admin-customer_Valuation_offers_edit/' + id, data)
   }
 
+  getAndroidVersionList(id) {
+    return this.http.get(this.url + ' platform_central/get-app_version_list' + id);
+  }
+
+  getIOSVersionList(id) {
+    return this.http.get(this.url + 'platform_central/get-ios_app_version_list' + id);
+  }
+
+  // version_number, is_update_compulsory
+  public addAndoidVersion(data) {
+    return this.http.post(this.url + 'platform_central/post-app_version/', data)
+  }
+
+  // ios_version_number, is_ios_update_compulsory
+  public addIOSVersion(data) {
+    return this.http.post(this.url + 'platform_central/post-ios_app_version/', data)
+  }
 
 
 }

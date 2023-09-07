@@ -51,12 +51,14 @@
                 </button>
             </div>
             <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
-                <button [nzLoading]="toggleLoader" [disabled]="setOfCheckedId.size == 0" nz-button nzType="primary" class="mr-2" (click)="showConfirmModal('True')">
-                   Mark Read
+                <button [nzLoading]="toggleLoader" [disabled]="setOfCheckedId.size == 0" nz-button nzType="primary"
+                    class="mr-2" (click)="showConfirmModal('True')">
+                    Mark Read
                 </button>
-                <button [nzLoading]="toggleLoader2" [disabled]="setOfCheckedId.size == 0" nz-button nzType="link" class="mr-2" (click)="showConfirmModal('False')">
+                <button [nzLoading]="toggleLoader2" [disabled]="setOfCheckedId.size == 0" nz-button nzType="link"
+                    class="mr-2" (click)="showConfirmModal('False')">
                     Mark Unread
-                 </button>
+                </button>
                 <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="_currFilter"
                     (ngModelChange)="getIncomingNotificationList()" nzAllowClear nzPlaceHolder="Filter By ">
                     <nz-option [nzValue]="'True'" nzLabel="Seen"></nz-option>
@@ -82,7 +84,7 @@
                 </button> -->
             </div>
             <div class="col-xl-8 mb-2 d-flex justify-content-xl-end flex-wrap">
-               
+
                 <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="_currTemplateFilter"
                     (ngModelChange)="getTemplateList()" nzAllowClear nzPlaceHolder="Filter By ">
                     <nz-option [nzValue]="'True'" nzLabel="Active"></nz-option>
@@ -90,7 +92,7 @@
                 </nz-select>
             </div>
         </div>
-        
+
 
         <div class="totalCount">
             <ng-template #botTotalCount>
@@ -108,7 +110,7 @@
                     <thead>
                         <tr>
                             <th nzWidth="3rem" [nzChecked]="notificationList[0] ? checked : false"
-                                [nzIndeterminate]="notificationList[0] ? indeterminate : false" 
+                                [nzIndeterminate]="notificationList[0] ? indeterminate : false"
                                 (nzCheckedChange)="notificationList[0] ? onAllChecked($event) : false ">
                             </th>
                             <th nzWidth="5rem">Sr no.</th>
@@ -121,8 +123,9 @@
                     <tbody>
                         <ng-container *ngFor="let item of notificationList; index as i">
                             <tr>
-                                <td nzWidth="1rem" [nzChecked]="setOfCheckedId.has(item.pk)" [nzDisabled]="item.disabled"
-                                (nzCheckedChange)="onItemChecked(item.pk, $event)"></td>
+                                <td nzWidth="1rem" [nzChecked]="setOfCheckedId.has(item.pk)"
+                                    [nzDisabled]="item.disabled" (nzCheckedChange)="onItemChecked(item.pk, $event)">
+                                </td>
                                 <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                                 <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>
                                 <td>{{item?.subject ? item?.subject : '-' }}</td>
@@ -300,10 +303,12 @@
                                             (click)="isTemplateModal = true;isModalOpen = true; _currentFormModal = 'createTemplate';createNewForms(item)">Edit</button>
                                     </td>
                                     <td>
-                                       <div class="d-flex">
-                                        <!-- [nzLoading]="switchLoader" -->
-                                        <nz-switch nzSize="small" [ngModel]="item?.is_active" (ngModelChange)="toggleStatus(item?.id, $event)"></nz-switch>
-                                       </div>
+                                        <div class="d-flex">
+                                            <!-- [nzLoading]="switchLoader" -->
+                                            <nz-switch nzSize="small" [nzLoading]="item?.loader"
+                                                [ngModel]="item?.is_active"
+                                                (ngModelChange)="toggleStatus(item?.id, $event)"></nz-switch>
+                                        </div>
                                     </td>
                                 </tr>
                             </ng-container>
@@ -471,7 +476,9 @@
                             <nz-form-label [nzSpan]="9" class=" text-left"></nz-form-label>
                             <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please check compulsory'">
                                 <label nz-checkbox class="pr-3 text-capitalize" formControlName="is_select_all">
-                                    <span><b>Select All {{scheduleNotificationForm.get('send_to_type').value == 'distributor' || scheduleNotificationForm.get('send_to_type').value == 'internal_user' ? 'Users' : 'Role'}}</b></span>
+                                    <span><b>Select All {{scheduleNotificationForm.get('send_to_type').value ==
+                                            'distributor' || scheduleNotificationForm.get('send_to_type').value ==
+                                            'internal_user' ? 'Users' : 'Role'}}</b></span>
                                 </label>
                             </nz-form-control>
                         </nz-form-item>
@@ -523,12 +530,19 @@
     <ng-template #templatemodalContent>
         <section *ngIf="is_sub_view">
 
-            <nz-table #basicTable [nzData]="usersList" [nzFrontPagination]="false" [nzShowSizeChanger]="false">
+            <nz-table #basicTable [nzData]="usersList" [nzFrontPagination]="false" [nzShowSizeChanger]="false"
+                [nzScroll]="{ x: '1500px', y: '50vh' }">
                 <thead>
                     <tr>
                         <th [nzWidth]="'3rem'">Sr no.</th>
+                        <th nzWidth="10rem" *ngIf="usersList[0]?.send_to == 'Distributor User'"> {{usersList ?
+                            (usersList[0]?.send_to == 'Distributor User' ? 'Distributor Firm'
+                            : '') : '--' }}
+                        </th>
+
                         <th nzWidth="10rem"> {{usersList ? usersList[0]?.send_to == 'Distributor User' ? 'Jeweller Name'
                             : 'User Name' : '--' }} </th>
+
                         <th nzWidth="6rem"> {{usersList[0]?.send_to == 'Distributor User' ? 'Firm Branch' : 'Branch' }}
                         </th>
                         <th nzWidth="6rem"> Send To </th>
@@ -543,6 +557,9 @@
                         <td nzWidth="5rem" *ngIf="templatePage > 1">
                             {{((templatePage-1)*templateSize)+(i+1)}}</td> -->
                             <td [nzWidth]="'3rem'">{{i+1}}</td>
+                            <td *ngIf="usersList[0]?.send_to == 'Distributor User'">
+                                {{item?.distributor_user_name ? item?.distributor_user_name : '--'}}
+                            </td>
                             <td>
                                 <button nz-button nzType="link"
                                     [routerLink]="item?.send_to == 'Distributor User' ?  '/distributors/view-distributor' : '/masters/employee/view-employee'"
@@ -579,7 +596,8 @@
     <button nz-button nzType="default" (click)="isModalOpen = false; _currentFormModal = ''">Cancel</button>
     <button nz-button *ngIf="_currentFormModal == 'createTemplate'" [disabled]="createTemplateForm.invalid"
         nzType="primary" (click)="handleSubmit()" [nzLoading]="api_call_loader['button']">Save</button>
-    <button nz-button *ngIf="_currentFormModal == 'createNotification'" [disabled]="scheduleNotificationForm.get('is_select_all').value == false && scheduleNotificationForm.invalid"
+    <button nz-button *ngIf="_currentFormModal == 'createNotification'"
+        [disabled]="scheduleNotificationForm.get('is_select_all').value == false && scheduleNotificationForm.invalid"
         nzType="primary" (click)="handleSubmit()" [nzLoading]="api_call_loader['button']">Save</button>
 </ng-template>
 

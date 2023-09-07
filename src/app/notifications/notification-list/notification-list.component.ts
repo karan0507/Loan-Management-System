@@ -92,7 +92,7 @@ export class NotificationListComponent implements OnInit {
     this.selectedIndex == 'incoming_notification_list' ? url = this.http.getIncomingNotificationList(data) : url = this.http.getScheduledNotificationList(data)
     url.subscribe((res: any) => {
       if (res.success) {
-        this.notificationList = res.data
+        this.notificationList = res.data;
         this.total_count = res.total_count;
         this.api_call_loader['listLoader'] = false
       } else {
@@ -152,6 +152,10 @@ export class NotificationListComponent implements OnInit {
       this.http.getTemplateList(data).subscribe((res: any) => {
         if (res.success) {
           this.templateData = res.data;
+          this.templateData = this.templateData.map(item => {
+            return { ...item, loader: false }
+          })
+
           this.isLoading = false;
 
         }
@@ -335,6 +339,7 @@ export class NotificationListComponent implements OnInit {
         let emp = res.data.map(item => item);
         console.log(emp);
         this.templateData = res.data;
+
         this.api_call_loader['templateLoader'] = false;
       } else {
         this.templateData = []
@@ -382,28 +387,30 @@ export class NotificationListComponent implements OnInit {
   }
 
   switchLoader: boolean = false;
-  toggleStatus(id, value): void {
-    this.switchLoader = true;
+  toggleStatus(id, value) {
+    this.templateData[id] ? this.templateData[id].loader = true : false;
     console.log(id, value)
     this.modal.confirm({
       nzTitle: 'Are you sure ',  /*+ this.party_name + '?'*/
-      nzContent: 'You want update the status'  + value == 'True' ? 'Active' : 'Inactive',
+      nzContent: 'You want update the status' + (value == 'True' ? 'Active' : 'Inactive'),
       nzOkText: 'Yes, Proceed',
       nzOkType: 'primary',
       nzOkDanger: true,
-      nzOnOk: () => this.templateToggle(id,value),
+      nzOnOk: () => this.templateToggle(id, value),
       nzCancelText: 'No',
       nzOnCancel: () => console.log('Cancel')
     });
   }
 
-  templateToggle(id,value){
-    let data = {'is_active':value};
-    this.http.templateToggle(id,data).subscribe((res:any)=>{
-      if(res.success){
+  templateToggle(id, value) {
+    let data = { 'is_active': value };
+    this.http.templateToggle(id, data).subscribe((res: any) => {
+      if (res.success) {
         this.message.success(res.message);
-        this.switchLoader = false;
+        this.templateData[id] ? this.templateData[id].loader = false : '';
         this.getTemplateList();
+      } else {
+        this.templateData[id] ? this.templateData[id].loader = false : false;
       }
     })
 

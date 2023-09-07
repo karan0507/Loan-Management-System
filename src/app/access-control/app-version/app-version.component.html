@@ -1,3 +1,16 @@
+<!-- <nz-tabset [nzTabPosition]="'top'" [(nzSelectedIndex)]="selectedIndex" (nzSelectChange)="onTabChange($event)"
+    [nzTabBarExtraContent]="extraTemplate">
+    <ng-template #extraTemplate>
+        <div class="d-flex justify-content-between">
+            <button *ngxPermissionsOnly="'edit_customer'" nz-button nzType="link" class="ml-3 border"
+                [routerLink]="['/customer/edit-customer']" [queryParams]="{id:_currCustomerId}">Add New Version</button>
+        </div>
+    </ng-template>
+
+    <nz-tab class="text-gray" *ngFor="let tab of viewDistTabs" [nzTitle]="tab?.name" [nzForceRender]="'true'">
+    </nz-tab>
+</nz-tabset> -->
+
 <section>
     <div class="d-flex justify-content-end mb-2">
         <button nz-button nzType="primary" (click)="createNewVersion()">+ New Version</button>
@@ -29,48 +42,49 @@
                         <td>{{item?.created_at ? (item?.created_at | date:'medium') : '-'}}</td>
                         <td>
                             <span nz-icon *ngIf="item?.is_latest_app_version; else noImp" nzType="check-circle"
-                            class="align-self-center text-success" nzTheme="outline"></span>
+                                class="align-self-center text-success" nzTheme="outline"></span>
                         </td>
                         <td>
                             <span nz-icon *ngIf="item?.is_update_compulsory; else noImp" nzType="check-circle"
-                            class="align-self-center text-success" nzTheme="outline"></span>
+                                class="align-self-center text-success" nzTheme="outline"></span>
                         </td>
-<!-- New Cols -->
+                        <!-- New Cols -->
                         <td>
                             <span nz-icon *ngIf="item?.is_latest_ios_app_version; else noImp" nzType="check-circle"
-                            class="align-self-center text-success" nzTheme="outline"></span>
+                                class="align-self-center text-success" nzTheme="outline"></span>
                         </td>
                         <td>
                             <span nz-icon *ngIf="item?.is_ios_update_compulsory; else noImp" nzType="check-circle"
-                            class="align-self-center text-success" nzTheme="outline"></span>
+                                class="align-self-center text-success" nzTheme="outline"></span>
                         </td>
 
                         <ng-template #noImp>
-                            <span nz-icon nzType="close-circle" class="align-self-center text-danger" nzTheme="outline"></span>
+                            <span nz-icon nzType="close-circle" class="align-self-center text-danger"
+                                nzTheme="outline"></span>
 
                         </ng-template>
                     </tr>
                 </tbody>
             </nz-table>
-            
+
         </div>
     </nz-card>
 </section>
 
 <section *ngIf="isModalOpen">
-    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="'Add New Version'" 
-    [nzClosable]="true " (nzOnCancel)="handleCancel()"
-        [nzFooter]="footer">
+    <nz-modal [(nzVisible)]="isModalOpen" nzClassName="titleContent" [nzTitle]="'Add New Version'" [nzClosable]="true "
+        (nzOnCancel)="handleCancel()" [nzFooter]="footer">
         <form nz-form [formGroup]="appForm" class="row">
             <div class="col-md-12">
                 <nz-form-item>
                     <nz-form-label [nzSpan]="9" class=" text-left">Android Version</nz-form-label>
                     <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please enter Android version'">
-                        <input type="text" nz-input formControlName="version_number" placeholder="Enter Android Version"/>
+                        <input type="text" nz-input formControlName="version_number"
+                            placeholder="Enter Android Version" />
                     </nz-form-control>
                 </nz-form-item>
             </div>
-            
+
             <div class="col-md-12">
                 <nz-form-item>
                     <!-- <nz-form-label [nzSpan]="9" class=" text-left"></nz-form-label> -->
@@ -85,7 +99,8 @@
                 <nz-form-item>
                     <nz-form-label [nzSpan]="9" class=" text-left">IOS Version</nz-form-label>
                     <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please enter IOS Version'">
-                        <input type="text" nz-input formControlName="ios_version_number" placeholder="Enter IOS version" />
+                        <input type="text" nz-input formControlName="ios_version_number"
+                            placeholder="Enter IOS version" />
                     </nz-form-control>
                 </nz-form-item>
             </div>
@@ -93,18 +108,19 @@
                 <nz-form-item>
                     <!-- <nz-form-label [nzSpan]="19" class=" text-left">Is Compulsory</nz-form-label> -->
                     <nz-form-control [nzSpan]="14" [nzErrorTip]="'Please check compulsory'">
-                        <label nz-checkbox class="px-3 text-capitalize" formControlName="is_ios_update_compulsory"><span><b>Is Compulsory</b></span></label>
+                        <label nz-checkbox class="px-3 text-capitalize"
+                            formControlName="is_ios_update_compulsory"><span><b>Is Compulsory</b></span></label>
                     </nz-form-control>
                 </nz-form-item>
             </div>
-            
-            
+
+
 
         </form>
     </nz-modal>
     <ng-template #footer>
         <button nz-button nzType="default" (click)="handleCancel()">Cancel</button>
         <button nz-button nzType="primary" class=" text-white border-0" [nzLoading]="isLoader['btn']"
-           [disabled]="appForm.invalid" (click)="addNewVersion()">Save</button>
+            [disabled]="appForm.invalid" (click)="addNewVersion()">Save</button>
     </ng-template>
 </section>
