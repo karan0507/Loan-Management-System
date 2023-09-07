@@ -46,9 +46,9 @@ export class CheckinComponent implements OnInit {
   insideModal: any;
   _currentId: any
   isLoading: boolean = false;
-  isVaultHistoryModal : boolean = false;
-  vaultsTrailList : any = []
-  
+  isVaultHistoryModal: boolean = false;
+  vaultsTrailList: any = []
+
   disabledDate = (current: Date): boolean =>
     // Can not select days before today and today
     differenceInCalendarDays(current, new Date()) > 0;
@@ -142,7 +142,7 @@ export class CheckinComponent implements OnInit {
       this.api_call_loader['listLoader'] = true
     }
     data['delivery_type'] = "PICKUP"
-  data['stakeholder_status'] = [15,31];
+    data['stakeholder_status'] = JSON.stringify(Array.from([31, 35]));
     this.http.getDeliveryListPickDrop(data).subscribe((res: any) => {
       if (res?.success) {
         if (type == 'exportCheckin') {
