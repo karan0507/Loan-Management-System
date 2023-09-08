@@ -796,6 +796,7 @@ export class ViewCustomerComponent implements OnInit {
     } else {
       this.isCreditAdd = true;
     }
+
     if (type == 'loan') {
       this.creditLimitForm = this.fb.group({
         Loan_Value_Discount: [data?.Loan_Value_Discount ? data?.Loan_Value_Discount : '', [
