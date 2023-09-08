@@ -884,12 +884,12 @@ export class HttpService {
     return this.http.put(this.url + 'customer/customer_admin-customer_Valuation_offers_edit/' + id, data)
   }
 
-  getAndroidVersionList(id) {
-    return this.http.get(this.url + ' platform_central/get-app_version_list' + id);
+  getAndroidVersionList() {
+    return this.http.get(this.url + 'platform_central/get-app_version_list');
   }
 
-  getIOSVersionList(id) {
-    return this.http.get(this.url + 'platform_central/get-ios_app_version_list' + id);
+  getIOSVersionList() {
+    return this.http.get(this.url + 'platform_central/get-ios_app_version_list');
   }
 
   // version_number, is_update_compulsory
