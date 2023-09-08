@@ -116,7 +116,7 @@ export class PickupComponent implements OnInit {
       data['filter_by_branch'] = this.globalBranchData
     }
     if (this.selectedIndex) {
-      data['stakeholder_status'] = this.selectedIndex
+      data['stakeholder_status'] = JSON.stringify(Array.from([this.selectedIndex]));
     }
     if (this.searchValue) {
       this.page = 1;
