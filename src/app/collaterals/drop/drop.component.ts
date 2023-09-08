@@ -142,7 +142,7 @@ export class DropComponent implements OnInit {
     }
     if (this.selectedIndex) {
       this.page = 1;
-      data['stakeholder_status'] = this.selectedIndex
+      data['stakeholder_status'] = JSON.stringify(Array.from([this.selectedIndex]));
     }
     if (tableFilter) {
       this.page = tableFilter?.pageIndex;

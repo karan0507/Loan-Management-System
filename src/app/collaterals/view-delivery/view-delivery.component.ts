@@ -190,9 +190,9 @@ export class ViewDeliveryComponent implements OnInit {
   }
 
   send_to_ids
-  isPickUp : boolean;
+  isPickUp: boolean;
   getStatusList() {
-  
+
     let temp = window.location.pathname.split("/").pop()
     let data;
     if (temp == 'view-pickup') {
@@ -211,7 +211,7 @@ export class ViewDeliveryComponent implements OnInit {
       this.isPickUp = false;
       data = { status: 'for_delivery' }
       this.http.getStatusForActions(data).subscribe((res: any) => {
-        if (this.currDeliveryData?.delivery_status?.name == 'Completed') {
+        if (this.currDeliveryData?.delivery_status?.name == 'Scheduled') {
           this.statusList = [{ id: 36, name: 'Collateral Issued' }]
         } else {
           let temp = res.data.filter((num) => num.id !== 36);
@@ -226,16 +226,16 @@ export class ViewDeliveryComponent implements OnInit {
 
   showLogoutModalConfirm(): void {
     this.modal.confirm({
-        nzTitle: 'Update Delivery Status',  /*+ this.party_name + '?'*/
-        nzContent: 'Confirm to proceed',
-        nzOkText: 'Confirm',
-        nzOkType: 'primary',
-        nzOkDanger: true,
-        nzOnOk: () => this.updateStatusDelivery(),
-        nzCancelText: 'Cancel',
-        nzOnCancel: () => console.log('Cancel')
+      nzTitle: 'Update Delivery Status',  /*+ this.party_name + '?'*/
+      nzContent: 'Confirm to proceed',
+      nzOkText: 'Confirm',
+      nzOkType: 'primary',
+      nzOkDanger: true,
+      nzOnOk: () => this.updateStatusDelivery(),
+      nzCancelText: 'Cancel',
+      nzOnCancel: () => console.log('Cancel')
     });
-}
+  }
 
 
 

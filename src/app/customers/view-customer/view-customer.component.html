@@ -721,6 +721,7 @@
                                     <th>Loan Discount</th>
                                     <th>Loan Start Date</th>
                                     <th>Loan End Date </th>
+                                    <th>Create At</th>
                                     <th>Status </th>
                                     <th>Action</th>
                                 </tr>
@@ -733,6 +734,9 @@
                                     <td>{{ data?.Loan_Value_Discount ? data?.Loan_Value_Discount : '-' }}</td>
                                     <td>{{ data?.Loan_Value_start_date }}</td>
                                     <td>{{ data?.Loan_Value_end_date }}</td>
+
+                                    <td>{{ data?.created_at | date:'medium' }}</td>
+
                                     <td>
                                         <span *ngIf="data?.Loan_Value_is_active" nz-icon class="text-success"
                                             nzType="check-circle" nzTheme="outline"></span>
@@ -771,18 +775,6 @@
                 <nz-card class="card-bg-light">
                     <div class="row">
                         <div class="col-md-4 mb-3 d-flex">
-                            <!-- <nz-input-group nzSearch [nzAddOnAfter]="valSearch">
-                                <input type="text" nz-input [(ngModel)]="valuationSearchValue" placeholder="Search text"
-                                    (keyup.enter)="getCustomerValuationOffers()" />
-                            </nz-input-group>
-                            <ng-template #valSearch>
-                                <button nz-button nzType="secondary" (click)="getCustomerValuationOffers()" nzSearch><i
-                                        nz-icon nzType="search"></i></button>
-                            </ng-template>
-                            <button nz-button nzType="primary" (click)="loanOfferReset()" nzShape="circle" nz-tooltip
-                                nzTooltipTitle="Reset Filter" class="ml-2">
-                                <i nz-icon nzType="undo"></i>
-                            </button> -->
                         </div>
                         <div class="col-md-8 mb-3  d-flex justify-content-md-end flex-wrap">
                             <button nz-button nzType="link" class="px-3 border-dark bg-white"
@@ -814,6 +806,7 @@
                                     <th>Valuation Discount</th>
                                     <th>Valuation Start Date</th>
                                     <th>Valuation End Date </th>
+                                    <th>Created At </th>
                                     <th>Status </th>
                                     <th>Action</th>
                                 </tr>
@@ -826,6 +819,7 @@
                                     <td>{{ data?.Valuation_Discount ? data?.Valuation_Discount : '-' }}</td>
                                     <td>{{ data?.Valuation_start_date }}</td>
                                     <td>{{ data?.Valuation_end_date }}</td>
+                                    <td>{{ data?.created_at | date:'medium' }}</td>
                                     <td>
                                         <span *ngIf="data?.Valuation_is_active" nz-icon class="text-success"
                                             nzType="check-circle" nzTheme="outline"></span>
