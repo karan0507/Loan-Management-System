@@ -149,7 +149,7 @@ export class NotificationListComponent implements OnInit {
     data['limit'] = 30;
     if (type == 'forTemplate') {
       this.isLoading = true;
-      data['is_active'] = 'True'
+      data['is_active'] = 'True';
       this.http.getTemplateList(data).subscribe((res: any) => {
         if (res.success) {
           this.templateData = res.data;
@@ -377,7 +377,7 @@ export class NotificationListComponent implements OnInit {
   showConfirmModal(statType?): void {
     this.modal.confirm({
       nzTitle: 'Are you sure ',  /*+ this.party_name + '?'*/
-      nzContent: statType == 'True' ? 'Mark the notifications as read ' : 'Mark the notifications as read Unread ',
+      nzContent: statType == 'True' ? 'Mark the notifications as read ' : 'Mark the notifications as Unread ',
       nzOkText: 'Yes, Proceed',
       nzOkType: 'primary',
       nzOkDanger: true,
