@@ -288,18 +288,7 @@
                                     <td>{{item?.template ? item?.template : '-' }}</td>
                                     <td>{{item?.created_at ? (item?.created_at | date:'medium') : '-' }}</td>
                                     <td>{{item?.updated_at ? (item?.updated_at | date:'medium') : '-' }}</td>
-                                    <!-- <td>
-                                        <span nz-icon [nzType]="item?.is_approved ? 'check-circle' : 'close-circle'"
-                                            class="align-self-center"
-                                            [ngClass]="[item?.is_approved ? 'text-success' : 'text-danger']"
-                                            nzTheme="outline"></span>
-                                    </td>
-                                    <td>
-                                        <span nz-icon [nzType]="item?.is_deleted ? 'check-circle' : 'close-circle'"
-                                            class="align-self-center"
-                                            [ngClass]="[item?.is_deleted ? 'text-success' : 'text-danger']"
-                                            nzTheme="outline"></span>
-                                    </td> -->
+
                                     <td>
                                         <button [disabled]="item?.is_used ? true : false" nz-button nzSize="small"
                                             nzType="link" class="border"

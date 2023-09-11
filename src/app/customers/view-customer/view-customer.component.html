@@ -671,7 +671,7 @@
                         <div class="d-flex justify-content-between px-3">
                             <!-- <i nz-icon nzType="user" class="mr-3 align-self-center" nzTheme="outline"></i> -->
                             <h6 class="mb-0 align-self-center font-weight-semmibold text-white">
-                                Loan Offer
+                                LTV
                             </h6>
                         </div>
                     </ng-template>
@@ -731,7 +731,7 @@
                                     <td *ngIf="offerPage == 1">{{i+1}}</td>
                                     <td *ngIf="offerPage > 1">{{( (offerPage-1) * offerPageLimit) +
                                         (i+1)}}</td>
-                                    <td>{{ data?.Loan_Value_Discount ? data?.Loan_Value_Discount : '-' }}</td>
+                                    <td>{{ data?.Loan_Value_Discount ? data?.Loan_Value_Discount + ' %' : '-' }}</td>
                                     <td>{{ data?.Loan_Value_start_date }}</td>
                                     <td>{{ data?.Loan_Value_end_date }}</td>
 
@@ -816,7 +816,7 @@
                                     <td *ngIf="valuationPage == 1">{{i+1}}</td>
                                     <td *ngIf="valuationPage > 1">{{( (valuationPage-1) * valuationPageLimit) +
                                         (i+1)}}</td>
-                                    <td>{{ data?.Valuation_Discount ? data?.Valuation_Discount : '-' }}</td>
+                                    <td>{{ data?.Valuation_Discount ? data?.Valuation_Discount + ' %' : '-' }}</td>
                                     <td>{{ data?.Valuation_start_date }}</td>
                                     <td>{{ data?.Valuation_end_date }}</td>
                                     <td>{{ data?.created_at | date:'medium' }}</td>
