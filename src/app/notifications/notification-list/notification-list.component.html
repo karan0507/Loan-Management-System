@@ -296,7 +296,6 @@
                                     </td>
                                     <td>
                                         <div class="d-flex">
-                                            <!-- [nzLoading]="switchLoader" -->
                                             <nz-switch nzSize="small" [nzLoading]="item?.loader"
                                                 [ngModel]="item?.is_active"
                                                 (ngModelChange)="toggleStatus(item?.id, $event)"></nz-switch>
