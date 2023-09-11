@@ -23,10 +23,10 @@ export class HeaderComponent {
     userDetails: any
     _apiCallLoader: boolean = false
     checkImage: boolean = false;
-    notificationCount:any;
+    notificationCount: any;
     constructor(private themeService: ThemeConstantService, private globalFunction: GlobalServicesService, private http: HttpService, private message: NzMessageService,
         private router: Router, private modal: NzModalService) { }
-        unseen_notification_count  = 0
+    unseen_notification_count = 0
     ngOnInit(): void {
         this.globalFunction.globalUserData.subscribe(res => {
             // this.userDetails = res?.user_details;
@@ -123,21 +123,67 @@ export class HeaderComponent {
         this.profileImage.data = eventData.value;
     }
 
-    is_notification = () =>{
+    is_notification = () => {
         this.isNotificationLoad
     }
 
-    isNotificationLoad : boolean = false;
-    getNotificationList(){
+    isNotificationLoad: boolean = false;
+    getNotificationList() {
         this.isNotificationLoad = true;
-        let data = {'page':1,'limit':'30'}
-        this.http.getIncomingNotificationList(data).subscribe((res:any)=>{
-            if(res.success){
+        let data = { 'page': 1, 'limit': '30' }
+        this.http.getIncomingNotificationList(data).subscribe((res: any) => {
+            if (res.success) {
                 this.isNotificationLoad = false;
-                this.notificationList= res.data
-            }else{
+                this.notificationList = res.data
+            } else {
                 this.isNotificationLoad = false;
             }
         })
+    }
+
+
+
+    allChecked = false;
+    indeterminate = true;
+    checkOptionsOne = [
+        { label: 'Apple', value: 'Apple', checked: true },
+        { label: 'Pear', value: 'Pear', checked: false },
+        { label: 'Orange', value: 'Orange', checked: false }
+    ];
+
+    updateAllChecked(): void {
+
+        this.indeterminate = false;
+        if (this.allChecked) {
+            this.checkOptionsOne = this.checkOptionsOne.map(item => ({
+                ...item,
+                checked: true
+            }));
+
+            this.notificationList.forEach(element => {
+                element.is_seen = true;
+            });
+        } else {
+            this.checkOptionsOne = this.checkOptionsOne.map(item => ({
+                ...item,
+                checked: false
+            }));
+
+            this.notificationList.forEach(element => {
+                element.is_seen = false;
+            });
+        }
+    }
+
+    updateSingleChecked(): void {
+        if (this.checkOptionsOne.every(item => !item.checked)) {
+            this.allChecked = false;
+            this.indeterminate = false;
+        } else if (this.checkOptionsOne.every(item => item.checked)) {
+            this.allChecked = true;
+            this.indeterminate = false;
+        } else {
+            this.indeterminate = true;
+        }
     }
 }

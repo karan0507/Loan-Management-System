@@ -690,7 +690,7 @@ export class ViewCustomerComponent implements OnInit {
   getCustomerLoanOffers(tableFilter?) {
     this.api_call_loader['creditlistLoader'] = true
     let data = {};
-    // data['customer_id'] = this._currCustomerId;
+    data['customer_id'] = this._currCustomerId;
     // if (this.currDistributor) {
     //   this.offerPage = 1;
     //   data['distributor_id'] = this.currDistributor
@@ -741,7 +741,7 @@ export class ViewCustomerComponent implements OnInit {
   getCustomerValuationOffers(tableFilter?) {
     this.api_call_loader['valuationlistLoader'] = true
     let data = {};
-    // data['customer_id'] = this._currCustomerId;
+    data['customer_id'] = this._currCustomerId;
     // if (this.currDistributor) {
     //   this.offerPage = 1;
     //   data['distributor_id'] = this.currDistributor
@@ -895,6 +895,12 @@ export class ViewCustomerComponent implements OnInit {
       }
     }
 
+  }
+
+  onCancel() {
+    this.creditLoader = false;
+    this.creditLimitForm.reset();
+    this.isCreditModal = false;
   }
 
   handleCreditCancel() {

@@ -377,7 +377,7 @@ export class NotificationListComponent implements OnInit {
   showConfirmModal(statType?): void {
     this.modal.confirm({
       nzTitle: 'Are you sure ',  /*+ this.party_name + '?'*/
-      nzContent: statType == 'True' ? 'Mark the notifications as read' + 'Read' : 'Mark the notifications as read Unread',
+      nzContent: statType == 'True' ? 'Mark the notifications as read ' : 'Mark the notifications as read Unread ',
       nzOkText: 'Yes, Proceed',
       nzOkType: 'primary',
       nzOkDanger: true,
@@ -393,7 +393,7 @@ export class NotificationListComponent implements OnInit {
     console.log(id, value)
     this.modal.confirm({
       nzTitle: 'Are you sure ',  /*+ this.party_name + '?'*/
-      nzContent: 'You want update the status' + (value == 'True' ? 'Active' : 'Inactive'),
+      nzContent: 'You want to update the status ' + (value == 'True' ? 'Active' : 'Inactive'),
       nzOkText: 'Yes, Proceed',
       nzOkType: 'primary',
       nzOkDanger: true,
@@ -444,15 +444,15 @@ export class NotificationListComponent implements OnInit {
   onAllChecked(checked: boolean): void {
     this.listOfCurrentPageData
       .filter(({ disabled }) => !disabled)
-      .forEach(({ pk }) => this.updateCheckedSet(pk, checked));
+      .forEach(({ user_notification_id }) => this.updateCheckedSet(user_notification_id, checked));
     this.refreshCheckedStatus();
   }
 
   refreshCheckedStatus(): void {
     console.log(this.listOfCurrentPageData);
     const listOfEnabledData = this.listOfCurrentPageData.filter(({ disabled }) => !disabled);
-    this.checked = listOfEnabledData.every(({ pk }) => this.setOfCheckedId.has(pk));
-    this.indeterminate = listOfEnabledData.some(({ pk }) => this.setOfCheckedId.has(pk)) && !this.checked;
+    this.checked = listOfEnabledData.every(({ user_notification_id }) => this.setOfCheckedId.has(user_notification_id));
+    this.indeterminate = listOfEnabledData.some(({ user_notification_id }) => this.setOfCheckedId.has(user_notification_id)) && !this.checked;
   }
 
   checked: boolean = false;

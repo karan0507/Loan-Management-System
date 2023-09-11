@@ -27,40 +27,63 @@
 
         <ul class="nav-right" nz-menu>
             <li>
-                <a nz-dropdown  [nzOverlayStyle]="" (click)="!isNotificationLoad ? getNotificationList() : ''" class="align-items-center notification" nzTrigger="click" 
-                [nzDropdownMenu]="is_notification ? menu : ''" [nzPlacement]="'bottomRight'">
-                 <nz-badge [nzCount]="unseen_notification_count ? unseen_notification_count : 0">
-                     <i nz-icon nzType="bell" class="align-self-center" nzTheme="outline"></i>
-                 </nz-badge>
+                <a nz-dropdown [nzOverlayStyle]="" (click)="!isNotificationLoad ? getNotificationList() : ''"
+                    class="align-items-center notification" nzTrigger="click"
+                    [nzDropdownMenu]="is_notification ? menu : ''" [nzPlacement]="'bottomRight'">
+                    <nz-badge [nzCount]="unseen_notification_count ? unseen_notification_count : 0">
+                        <i nz-icon nzType="bell" class="align-self-center" nzTheme="outline"></i>
+                    </nz-badge>
                 </a>
 
                 <!-- <ng-container *ngIf="!isNotificationLoad"> -->
-                    <nz-dropdown-menu  #menu="nzDropdownMenu"  style="max-width: 30rem;"
+                <nz-dropdown-menu #menu="nzDropdownMenu" style="max-width: 30rem;"
                     [ngClass]="[isNotificationLoad ? 'overflow-y:hidden' : 'overflow-y: scroll;']" class="notification">
                     <nz-spin nzSimple *ngIf="isNotificationLoad"></nz-spin>
-                        <ul nz-menu class="p-3" *ngIf="!isNotificationLoad">
-                          <li nz-menu-item *ngFor="let item of notificationList" [nzScroll]="{ x: '1600px', y: '50vh' }">
-                                <div class="d-flex flex-wrap flex-column" [nzLoading]="isNotificationLoad">
-                                    <h6 class="mb-0 text-wrap" [ngClass]="item?.is_seen ? 'font-weight-normal' : 'font-weight-bold bg-secondary'">
+                    <div class="d-flex justify-content-start">
+
+                        <h5 class="px-5">
+                            <span> <label nz-checkbox [(ngModel)]="allChecked" (ngModelChange)="updateAllChecked()"
+                                    [nzIndeterminate]="indeterminate">
+
+                                </label></span>
+                            Select All
+                        </h5>
+                    </div>
+                    <ul nz-menu class="p-3d-flex align-items-center" *ngIf="!isNotificationLoad">
+
+                        <li nz-menu-item *ngFor="let item of notificationList" [nzScroll]="{ x: '1600px', y: '50vh' }">
+                            <div class="d-flex flex-wrap flex-column" [nzLoading]="isNotificationLoad">
+                                <!-- <nz-checkbox-group [(ngModel)]="notificationList"
+                                    (ngModelChange)="updateSingleChecked()"></nz-checkbox-group> -->
+                                <div class="d-flex justify-content-start align-items-cetner">
+                                    <label nz-checkbox [(ngModel)]="item.is_seen"
+                                        (ngModelChange)="updateSingleChecked()"></label>
+                                    <h6 class="mb-0 p-2 text-wrap"
+                                        [ngClass]="item?.is_seen ? 'font-weight-normal' : 'font-weight-bold bg-secondary'">
+
                                         <span>
-                                            <nz-badge nzSize="default" [nzStatus]="item?.is_seen ? 'success' : 'error'"></nz-badge>
+                                            <nz-badge nzSize="default"
+                                                [nzStatus]="item?.is_seen ? 'success' : 'error'"></nz-badge>
                                             <!-- <nz-badge nzStatus="error"></nz-badge> -->
                                         </span>
                                         <!-- <span class="notification_icon"></span> -->
-                                        {{item?.subject ? item?.subject : '-'}}</h6>
-                                    <p class="text-wrap" style="max-width: 40rem;">
-                                        {{item?.message ? item?.message : '--'}}
-                                    </p>
-                                    <label class="text-muted font-size-12">{{item?.scheduled_time | date : 'medium'}}</label>
+                                        {{item?.subject ? item?.subject : '-'}}
+                                    </h6>
                                 </div>
-                                <nz-divider class="my-2"></nz-divider>
-                          </li>
-                        </ul>
-                      </nz-dropdown-menu>
+                                <p class="text-wrap" style="max-width: 40rem;">
+                                    {{item?.message ? item?.message : '--'}}
+                                </p>
+                                <label class="text-muted font-size-12">{{item?.scheduled_time | date :
+                                    'medium'}}</label>
+                            </div>
+                            <nz-divider class="my-2"></nz-divider>
+                        </li>
+                    </ul>
+                </nz-dropdown-menu>
                 <!-- </ng-container> -->
                 <!-- <nz-empty *ngIf="isNotificationLoad"></nz-empty> -->
-                
-             </li>
+
+            </li>
             <div class="align-self-center d-none d-md-block mr-md-3 px-md-0">
 
                 <li class="align-self-center">

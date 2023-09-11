@@ -52,11 +52,13 @@
             </div>
             <div class="col-xl-8 mb-3 d-flex justify-content-xl-end flex-wrap">
                 <button [nzLoading]="toggleLoader" [disabled]="setOfCheckedId.size == 0" nz-button nzType="primary"
-                    class="mr-2" (click)="showConfirmModal('True')">
+                    class="mr-2" (click)="showConfirmModal('True')"
+                    *ngIf="selectedIndex == 'incoming_notification_list'">
                     Mark Read
                 </button>
                 <button [nzLoading]="toggleLoader2" [disabled]="setOfCheckedId.size == 0" nz-button nzType="link"
-                    class="mr-2" (click)="showConfirmModal('False')">
+                    class="mr-2" (click)="showConfirmModal('False')"
+                    *ngIf="selectedIndex == 'incoming_notification_list'">
                     Mark Unread
                 </button>
                 <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="_currFilter"
@@ -123,8 +125,9 @@
                     <tbody>
                         <ng-container *ngFor="let item of notificationList; index as i">
                             <tr>
-                                <td nzWidth="1rem" [nzChecked]="setOfCheckedId.has(item.pk)"
-                                    [nzDisabled]="item.disabled" (nzCheckedChange)="onItemChecked(item.pk, $event)">
+                                <td nzWidth="1rem" [nzChecked]="setOfCheckedId.has(item.user_notification_id)"
+                                    [nzDisabled]="item.disabled"
+                                    (nzCheckedChange)="onItemChecked(item.user_notification_id, $event)">
                                 </td>
                                 <td nzWidth="5rem" *ngIf="page === 1">{{i+1}}</td>
                                 <td nzWidth="5rem" *ngIf="page > 1">{{((page-1)*globalPageSize)+(i+1)}}</td>

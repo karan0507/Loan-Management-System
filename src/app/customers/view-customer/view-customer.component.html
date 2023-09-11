@@ -723,7 +723,7 @@
                                     <th>Loan End Date </th>
                                     <th>Create At</th>
                                     <th>Status </th>
-                                    <th>Action</th>
+                                    <!-- <th>Action</th> -->
                                 </tr>
                             </thead>
                             <tbody>
@@ -743,10 +743,10 @@
                                         <span *ngIf="!data?.Loan_Value_is_active" nz-icon class="text-danger"
                                             nzType="close-circle" nzTheme="outline"></span>
                                     </td>
-                                    <td>
+                                    <!-- <td>
                                         <button nz-button nzType="primary" nzSize="small"
                                             (click)="createCreditLimitForm('loan',data)"> Edit </button>
-                                    </td>
+                                    </td> -->
 
                                 </tr>
                             </tbody>
@@ -808,7 +808,7 @@
                                     <th>Valuation End Date </th>
                                     <th>Created At </th>
                                     <th>Status </th>
-                                    <th>Action</th>
+                                    <!-- <th>Action</th> -->
                                 </tr>
                             </thead>
                             <tbody>
@@ -826,10 +826,10 @@
                                         <span *ngIf="!data?.Valuation_is_active" nz-icon class="text-danger"
                                             nzType="close-circle" nzTheme="outline"></span>
                                     </td>
-                                    <td>
+                                    <!-- <td>
                                         <button nz-button nzType="primary" nzSize="small"
                                             (click)="createCreditLimitForm('valuation',data)"> Edit </button>
-                                    </td>
+                                    </td> -->
 
                                 </tr>
                             </tbody>
@@ -1262,7 +1262,7 @@
 <!-- Loan Value Modal -->
 <ng-template #creditFooter>
     <div class="d-flex justify-content-end">
-        <button nz-button class="mr-2" (click)="onSubmitCredit()" nzType="link">Cancel</button>
+        <button nz-button class="mr-2" (click)="onCancel()" nzType="link">Cancel</button>
         <button nz-button class="mr-2" [disabled]="creditLimitForm.invalid" (click)="onSubmitCredit()"
             [nzLoading]="creditLoader" nzType="primary">Save</button>
     </div>
