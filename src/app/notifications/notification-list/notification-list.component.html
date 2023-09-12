@@ -61,7 +61,8 @@
                     *ngIf="selectedIndex == 'incoming_notification_list'">
                     Mark Unread
                 </button>
-                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;" [(ngModel)]="_currFilter"
+                <nz-select class="mb-xl-0 mb-2" style="min-width: 10rem;"
+                    *ngIf="selectedIndex == 'incoming_notification_list'" [(ngModel)]="_currFilter"
                     (ngModelChange)="getIncomingNotificationList()" nzAllowClear nzPlaceHolder="Filter By ">
                     <nz-option [nzValue]="'True'" nzLabel="Seen"></nz-option>
                     <nz-option [nzValue]="'False'" nzLabel="Unseen"></nz-option>
@@ -288,7 +289,6 @@
                                     <td>{{item?.template ? item?.template : '-' }}</td>
                                     <td>{{item?.created_at ? (item?.created_at | date:'medium') : '-' }}</td>
                                     <td>{{item?.updated_at ? (item?.updated_at | date:'medium') : '-' }}</td>
-
                                     <td>
                                         <button [disabled]="item?.is_used ? true : false" nz-button nzSize="small"
                                             nzType="link" class="border"
@@ -309,7 +309,6 @@
             </section>
         </div>
     </nz-card>
-
 </section>
 
 <!-- Create Notification or Templates -->
