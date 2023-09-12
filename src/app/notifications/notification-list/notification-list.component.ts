@@ -401,6 +401,7 @@ export class NotificationListComponent implements OnInit {
       nzCancelText: 'No',
       nzOnCancel: () => console.log('Cancel')
     });
+
   }
 
   templateToggle(id, value) {
