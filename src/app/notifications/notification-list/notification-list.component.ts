@@ -393,7 +393,7 @@ export class NotificationListComponent implements OnInit {
     console.log(id, value)
     this.modal.confirm({
       nzTitle: 'Are you sure ',  /*+ this.party_name + '?'*/
-      nzContent: 'You want to update the status ' + (value == 'True' ? 'Active' : 'Inactive'),
+      nzContent: 'You want to update the status to ' + (value == true ? 'Active' : 'Inactive'),
       nzOkText: 'Yes, Proceed',
       nzOkType: 'primary',
       nzOkDanger: true,
@@ -404,7 +404,7 @@ export class NotificationListComponent implements OnInit {
   }
 
   templateToggle(id, value) {
-    let data = { 'is_active': value };
+    let data = { 'is_active': value == true ? 'True' : 'False' };
     this.http.templateToggle(id, data).subscribe((res: any) => {
       if (res.success) {
         this.message.success(res.message);
