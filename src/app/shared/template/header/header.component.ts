@@ -1,6 +1,6 @@
 
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { Data, Router } from '@angular/router';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { NzModalService } from 'ng-zorro-antd/modal';
 import { GlobalServicesService } from '../../services/global-services.service';
@@ -134,6 +134,7 @@ export class HeaderComponent {
         this.http.getIncomingNotificationList(data).subscribe((res: any) => {
             if (res.success) {
                 this.isNotificationLoad = false;
+                let temp = res.data.map(item => { return { ...item, is_read: false } })
                 this.notificationList = res.data
             } else {
                 this.isNotificationLoad = false;
@@ -142,8 +143,14 @@ export class HeaderComponent {
     }
 
 
+    onItemChecked(id: number, checked: boolean): void {
+        console.log(id);
 
-    allChecked = false;
+        this.updateCheckedSet(id, checked);
+        this.refreshCheckedStatus();
+    }
+
+    allChecked: boolean;
     indeterminate = true;
     checkOptionsOne = [
         { label: 'Apple', value: 'Apple', checked: true },
@@ -161,7 +168,7 @@ export class HeaderComponent {
             }));
 
             this.notificationList.forEach(element => {
-                element.is_seen = true;
+                element.is_read = true;
             });
         } else {
             this.checkOptionsOne = this.checkOptionsOne.map(item => ({
@@ -170,7 +177,7 @@ export class HeaderComponent {
             }));
 
             this.notificationList.forEach(element => {
-                element.is_seen = false;
+                element.is_read = false;
             });
         }
     }
@@ -185,5 +192,67 @@ export class HeaderComponent {
         } else {
             this.indeterminate = true;
         }
+    }
+
+    listOfCurrentPageData: readonly Data[] = [];
+    onCurrentPageDataChange(listOfCurrentPageData: Data[]): void {
+        this.listOfCurrentPageData = listOfCurrentPageData;
+        this.refreshCheckedStatus();
+    }
+
+    checked: boolean = false;
+    setOfCheckedId = new Set<number>();
+    expandSet = new Set<number>();
+    updateCheckedSet(id: number, checked: boolean): void {
+        if (checked) {
+            this.setOfCheckedId.add(id);
+        } else {
+            this.setOfCheckedId.delete(id);
+        }
+    }
+
+    refreshCheckedStatus(): void {
+        console.log(this.listOfCurrentPageData);
+        const listOfEnabledData = this.listOfCurrentPageData.filter(({ disabled }) => !disabled);
+        // this.checked = listOfEnabledData.every(({ user_notification_id }) => this.setOfCheckedId.has(user_notification_id));
+        // this.indeterminate = listOfEnabledData.some(({ user_notification_id }) => this.setOfCheckedId.has(user_notification_id)) && !this.checked;
+    }
+
+
+    updateIsSeenStatus_Inc_Notification(statType?) {
+        let data = {}
+        statType == 'True' ? this.toggleLoader = true : this.toggleLoader2 = true;
+        console.log(JSON.stringify(Array.from((this.setOfCheckedId))));
+        // return
+        data['user_notification_list'] = Array.from(this.setOfCheckedId);
+        data['is_seen_status'] = statType;
+        this.http.updateIsSeen_Status_Inc(data).subscribe((res: any) => {
+            if (res.success) {
+                this.message.success(res.message);
+                this.setOfCheckedId.clear();
+                this.getNotificationList();
+                statType == 'True' ? this.toggleLoader = false : this.toggleLoader2 = false;
+            } else {
+                statType == 'True' ? this.toggleLoader = false : this.toggleLoader2 = false;
+            }
+        })
+    }
+
+    is_seen_status: boolean = false;
+    toggleLoader: boolean = false;
+    toggleLoader2: boolean = false;
+
+
+    showConfirmModal(statType?): void {
+        this.modal.confirm({
+            nzTitle: 'Are you sure ',  /*+ this.party_name + '?'*/
+            nzContent: statType == 'True' ? 'Mark the notifications as read ' : 'Mark the notifications as Unread ',
+            nzOkText: 'Yes, Proceed',
+            nzOkType: 'primary',
+            nzOkDanger: true,
+            nzOnOk: () => this.updateIsSeenStatus_Inc_Notification(statType),
+            nzCancelText: 'No',
+            nzOnCancel: () => console.log('Cancel')
+        });
     }
 }

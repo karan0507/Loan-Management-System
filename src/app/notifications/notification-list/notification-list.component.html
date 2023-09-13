@@ -297,8 +297,8 @@
                                     <td>
                                         <div class="d-flex">
                                             <nz-switch nzSize="small" [nzLoading]="item?.loader"
-                                                [ngModel]="item?.is_active"
-                                                (ngModelChange)="toggleStatus(item?.id, $event)"></nz-switch>
+                                                [(ngModel)]="item.is_active"
+                                                (ngModelChange)="toggleStatus(i, $event)"></nz-switch>
                                         </div>
                                     </td>
                                 </tr>

@@ -851,22 +851,29 @@ export class ViewCustomerComponent implements OnInit {
           if (res.success) {
             this.message.success(res.message);
             this.creditLoader = false;
-            this.isCreditAdd = false;
             this.isCreditModal = false;
             this.creditLimitForm.reset();
             this.multipleAPICall();
+          } else {
+            this.message.error(res.message);
+            this.creditLoader = false;
           }
+        }, error => {
+          this.creditLoader = false;
         })
       } else {
         this.http.editLoanOffer(this._currCreditId, formData).subscribe((res: any) => {
           if (res.success) {
             this.message.success(res.message);
             this.creditLoader = false;
-            this.isCreditAdd = false;
             this.isCreditModal = false;
             this.creditLimitForm.reset();
             this.multipleAPICall();
+          } else {
+            this.message.error(res.message);
+            this.creditLoader = false;
           }
+
         })
       }
     } else {
@@ -875,10 +882,11 @@ export class ViewCustomerComponent implements OnInit {
           if (res.success) {
             this.message.success(res.message);
             this.creditLoader = false;
-            this.isCreditAdd = false;
             this.isCreditModal = false;
             this.creditLimitForm.reset();
             this.multipleAPICall();
+          } else {
+            this.message.error(res.message);
           }
         })
       } else {
@@ -886,9 +894,12 @@ export class ViewCustomerComponent implements OnInit {
           if (res.success) {
             this.message.success(res.message);
             this.creditLoader = false;
-            this.isCreditAdd = false;
             this.isCreditModal = false;
             this.creditLimitForm.reset();
+            this.multipleAPICall();
+          } else {
+            this.message.error(res.message);
+            this.creditLoader = false;
             this.multipleAPICall();
           }
         })

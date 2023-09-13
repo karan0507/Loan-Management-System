@@ -337,10 +337,10 @@ export class NotificationListComponent implements OnInit {
 
     this.http.getTemplateList(data).subscribe((res: any) => {
       if (res.success) {
-        let emp = res.data.map(item => item);
-        console.log(emp);
-        this.templateData = res.data;
+        let emp = res.data.map(item => { return { ...item, loader: false } });
 
+        this.templateData = emp;
+        console.log(this.templateData, "<==");
         this.api_call_loader['templateLoader'] = false;
       } else {
         this.templateData = []
@@ -389,8 +389,9 @@ export class NotificationListComponent implements OnInit {
 
   switchLoader: boolean = false;
   toggleStatus(id, value) {
-    this.templateData[id] ? this.templateData[id].loader = true : false;
-    console.log(id, value)
+    console.log(id, value, "==>", this.templateData[id])
+    this.templateData[id] ? this.templateData[id].loader = true : this.templateData[id].loader = false;
+
     this.modal.confirm({
       nzTitle: 'Are you sure ',  /*+ this.party_name + '?'*/
       nzContent: 'You want to update the status to ' + (value == true ? 'Active' : 'Inactive'),
@@ -399,9 +400,14 @@ export class NotificationListComponent implements OnInit {
       nzOkDanger: true,
       nzOnOk: () => this.templateToggle(id, value),
       nzCancelText: 'No',
-      nzOnCancel: () => console.log('Cancel')
+      nzOnCancel: () => this.handleToggleModalCancel(id, value),
     });
 
+  }
+
+  handleToggleModalCancel(id, value) {
+    this.templateData[id].loader = false;
+    this.templateData[id].is_active = !value;
   }
 
   templateToggle(id, value) {
@@ -413,6 +419,7 @@ export class NotificationListComponent implements OnInit {
         this.getTemplateList();
       } else {
         this.templateData[id] ? this.templateData[id].loader = false : false;
+        this.templateData[id] ? this.templateData[id].is_active = false : false;
       }
     })
 

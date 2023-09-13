@@ -39,15 +39,26 @@
                 <nz-dropdown-menu #menu="nzDropdownMenu" style="max-width: 30rem;"
                     [ngClass]="[isNotificationLoad ? 'overflow-y:hidden' : 'overflow-y: scroll;']" class="notification">
                     <nz-spin nzSimple *ngIf="isNotificationLoad"></nz-spin>
-                    <div class="d-flex justify-content-start">
+                    <div class="d-flex bg-secondary justify-content-between align-items-center">
 
-                        <h5 class="p-3">
-                            <span> <label nz-checkbox [(ngModel)]="allChecked" (ngModelChange)="updateAllChecked()"
-                                    [nzIndeterminate]="indeterminate">
+                        <h5 class="p-3  d-flex justify-content-start mb-0">
+                            <span> <label nz-checkbox class="border" [(ngModel)]="allChecked"
+                                    (nzCurrentPageDataChange)="onCurrentPageDataChange($event)"
+                                    (ngModelChange)="updateAllChecked()" [nzIndeterminate]="indeterminate">
 
                                 </label></span>
                             Select All
                         </h5>
+                        <div class="d-flex mx-2">
+                            <button nz-button nzType="default" nzSize="small" nz-tooltip="Mark Unread" class="mr-2"
+                                nzShape="circle" (click)="showConfirmModal('False')"><span nz-icon
+                                    nzType="eye-invisible"></span></button>
+
+                            <button nz-button nzType="default" (click)="showConfirmModal('True')" nz-tooltip="Mark Read"
+                                nzSize="small" nzShape="circle"><span nz-icon nzType="eye"></span></button>
+
+                        </div>
+
                     </div>
                     <ul nz-menu class="p-3d-flex align-items-center" *ngIf="!isNotificationLoad">
 
@@ -56,8 +67,9 @@
                                 <!-- <nz-checkbox-group [(ngModel)]="notificationList"
                                     (ngModelChange)="updateSingleChecked()"></nz-checkbox-group> -->
                                 <div class="d-flex justify-content-start align-items-cetner">
-                                    <label nz-checkbox [(ngModel)]="item.is_seen"
-                                        (ngModelChange)="updateSingleChecked()"></label>
+                                    <label nz-checkbox [nzChecked]="setOfCheckedId.has(item.user_notification_id)"
+                                        (nzCheckedChange)="onItemChecked(item.user_notification_id, $event)"
+                                        [(ngModel)]="item.is_read" (ngModelChange)="updateSingleChecked()"></label>
                                     <h6 class="mb-0 p-2 text-wrap"
                                         [ngClass]="item?.is_seen ? 'font-weight-normal' : 'font-weight-bold bg-secondary'">
 
