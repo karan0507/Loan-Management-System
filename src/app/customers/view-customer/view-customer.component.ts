@@ -887,6 +887,7 @@ export class ViewCustomerComponent implements OnInit {
             this.multipleAPICall();
           } else {
             this.message.error(res.message);
+            this.creditLoader = false;
           }
         })
       } else {

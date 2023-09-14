@@ -388,9 +388,8 @@ export class NotificationListComponent implements OnInit {
   }
 
   switchLoader: boolean = false;
-  toggleStatus(id, value) {
-    console.log(id, value, "==>", this.templateData[id])
-    this.templateData[id] ? this.templateData[id].loader = true : this.templateData[id].loader = false;
+  toggleStatus(iterator, value, id) {
+    this.templateData[iterator] ? this.templateData[iterator].loader = true : this.templateData[iterator].loader = false;
 
     this.modal.confirm({
       nzTitle: 'Are you sure ',  /*+ this.party_name + '?'*/
@@ -398,28 +397,28 @@ export class NotificationListComponent implements OnInit {
       nzOkText: 'Yes, Proceed',
       nzOkType: 'primary',
       nzOkDanger: true,
-      nzOnOk: () => this.templateToggle(id, value),
+      nzOnOk: () => this.templateToggle(iterator, value, id),
       nzCancelText: 'No',
-      nzOnCancel: () => this.handleToggleModalCancel(id, value),
+      nzOnCancel: () => this.handleToggleModalCancel(iterator, value, id),
     });
 
   }
 
-  handleToggleModalCancel(id, value) {
-    this.templateData[id].loader = false;
-    this.templateData[id].is_active = !value;
+  handleToggleModalCancel(iterator, value, id) {
+    this.templateData[iterator].loader = false;
+    this.templateData[iterator].is_active = !value;
   }
 
-  templateToggle(id, value) {
+  templateToggle(iterator, value, id) {
     let data = { 'is_active': value == true ? 'True' : 'False' };
     this.http.templateToggle(id, data).subscribe((res: any) => {
       if (res.success) {
         this.message.success(res.message);
-        this.templateData[id] ? this.templateData[id].loader = false : '';
+        this.templateData[iterator] ? this.templateData[iterator].loader = false : '';
         this.getTemplateList();
       } else {
-        this.templateData[id] ? this.templateData[id].loader = false : false;
-        this.templateData[id] ? this.templateData[id].is_active = false : false;
+        this.templateData[iterator] ? this.templateData[iterator].loader = false : false;
+        this.templateData[iterator] ? this.templateData[iterator].is_active = false : false;
       }
     })
 
