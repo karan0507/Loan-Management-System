@@ -118,7 +118,7 @@ export class DisbursementComponent implements OnInit {
     }
     if (type == 'exportDisbursement') {
       this.isExportLoading = true
-      data['export_excel'] = 'True'
+      data.append('export_excel', "True");
     } else {
       this.api_loader['listLoader'] = true;
     }
@@ -222,5 +222,9 @@ export class DisbursementComponent implements OnInit {
     this.status = tabNo;
     this.router.navigate([this.router.url.split('?')[0]], { queryParams: { tabSection: this.status } });
     this.getDisbursment();
+  }
+
+  ngOnDestroy() {
+
   }
 }

@@ -19,7 +19,7 @@ export class AppVersionComponent implements OnInit {
   selectedIndex: any;
   viewTabsSet: any = [
     { id: 1, name: 'Android' },
-    { id: 2, name: 'IOS' },
+    { id: 2, name: 'iOS' },
   ]
   constructor(private http: HttpService, private message: NzMessageService, private fb: FormBuilder, private router: Router,
     private acRuote: ActivatedRoute) { }

@@ -31,10 +31,11 @@
                             <h1 *ngIf="!is_forget" class="font-weight-semibold my-3">Login</h1>
                             <div class="my-md-5" *ngIf="is_forget"></div>
                             <h2>
-                                {{is_forget ? ( is_link_send ? 'OTP has been sent on your email id.' : 'Forgot Password?') : '' }} </h2>
+                                {{is_forget ? ( is_link_send ? 'OTP has been sent on your email id.' : 'Forgot
+                                Password?') : '' }} </h2>
                             <!-- <p class="m-b-30">Enter your credential to get access</p> -->
-                            <form *ngIf="!is_forget && _currentSection == 'non_otp'" nz-form [formGroup]="loginForm" nzLayout="vertical"
-                                class="login-form" (ngSubmit)="submitForm(loginForm)">
+                            <form *ngIf="!is_forget && _currentSection == 'non_otp'" nz-form [formGroup]="loginForm"
+                                nzLayout="vertical" class="login-form" (ngSubmit)="submitForm(loginForm)">
                                 <nz-form-item>
                                     <nz-form-label nzRequired nzFor="email">Enter Username</nz-form-label>
                                     <nz-form-control nzErrorTip="Please input your registered email/phone number!">
@@ -44,7 +45,7 @@
                                         </nz-input-group>
                                     </nz-form-control>
                                 </nz-form-item>
-                                <!-- <nz-form-item>
+                                <nz-form-item>
                                     <nz-form-label nzRequired nzFor="password">Password</nz-form-label>
                                     <nz-form-control nzErrorTip="Please input your Password!">
                                         <nz-input-group [nzAddOnAfter]="viewPassword">
@@ -58,7 +59,7 @@
                                                 nzTheme="outline" class="pointer"></i>
                                         </ng-template>
                                     </nz-form-control>
-                                </nz-form-item> -->
+                                </nz-form-item>
                                 <div>
                                     <div class="font-size-13 p-t-10 text-primary text-right w-100">
                                         <!-- <ngx-recaptcha2 #captchaElem siteKey="6LeFR6cUAAAAAGviLYm9xPsWGyVaTLjBCDFma9Yp"
@@ -78,30 +79,35 @@
                                 </div>
                             </form>
 
-                            <div *ngIf="_currentSection == 'view_otp' && !is_forget" class="d-flex flex-column align-items-center">
-                               <h6>Enter OTP</h6>
+                            <div *ngIf="_currentSection == 'view_otp' && !is_forget"
+                                class="d-flex flex-column align-items-center">
+                                <h6>Enter OTP</h6>
                                 <div class="otp_container my-3">
-                                  <ng-otp-input (onInputChange)="onInputChange($event)"
-                                    [config]="{length : 4, btnClass : 'hide_otp_btn', allowNumbersOnly : true }"></ng-otp-input>
+                                    <ng-otp-input (onInputChange)="onInputChange($event)"
+                                        [config]="{length : 4, btnClass : 'hide_otp_btn', allowNumbersOnly : true }"></ng-otp-input>
                                 </div>
                                 <button nz-button class="login-form-button font-size-16 font-weight-semibold mt-3"
-                                  [nzLoading]="_apiCallLoader['confirmOtp']" (click)="VerifyOtp(loginForm)" [nzType]="'primary'"
-                                  nzBlock nzSize="large">Verify OTP</button>
-                  
+                                    [nzLoading]="_apiCallLoader['confirmOtp']" (click)="VerifyOtp(loginForm)"
+                                    [nzType]="'primary'" nzBlock nzSize="large">Verify OTP</button>
+
                                 <div class="mt-3">
-                                  <span class="text-dark" *ngIf="realCountertimer === 0">{{loginPageContext?.otp?.btnSubText}}<a class="text-primary"
-                                      (click)="sendOTPAPIFunction(loginForm)"> {{loginPageContext?.otp?.resendOtp}}</a></span>
-                                  <span class="text-dark" *ngIf="realCountertimer !== 0">Can try Resend in<a class="text-dark">
-                                      {{realCountertimer}}sec</a></span>
+                                    <span class="text-dark"
+                                        *ngIf="realCountertimer === 0">{{loginPageContext?.otp?.btnSubText}}<a
+                                            class="text-primary" (click)="sendOTPAPIFunction(loginForm)">
+                                            {{loginPageContext?.otp?.resendOtp}}</a></span>
+                                    <span class="text-dark" *ngIf="realCountertimer !== 0">Can try Resend in<a
+                                            class="text-dark">
+                                            {{realCountertimer}}sec</a></span>
                                 </div>
-                              </div>
+                            </div>
 
                             <!-- <ngx-recaptcha2 #captchaElem siteKey="6LeFR6cUAAAAAGviLYm9xPsWGyVaTLjBCDFma9Yp"
                                 (success)="handleSuccess($event)" [size]="size" [hl]="lang" [theme]="theme"
                                 [type]="type" formControlName="recaptcha">
                             </ngx-recaptcha2> -->
                             <p *ngIf="is_forget">
-                                {{ is_link_send ? 'Please check your Inbox and click in the received link to reset your password.' : 'We will send you a One Time Password on this email address'}}
+                                {{ is_link_send ? 'Please check your Inbox and click in the received link to reset your
+                                password.' : 'We will send you a One Time Password on this email address'}}
                             </p>
                             <form *ngIf="is_forget" nz-form [formGroup]="forgetForm" nzLayout="vertical"
                                 class="login-form">

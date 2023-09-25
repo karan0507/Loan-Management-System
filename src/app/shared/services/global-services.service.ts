@@ -56,7 +56,12 @@ export class GlobalServicesService {
 
       lmsGlobalExportLists(fileName, data) {
             const generateloader = this.message.loading('Generating File..', { nzDuration: 0 }).messageId;
-            FileSaver.saveAs(data, fileName + `.csv`)
+            FileSaver.saveAs(data, (fileName + `.csv`))
+            this.message.remove(generateloader);
+      }
+
+      closeLoader() {
+            const generateloader = this.message.loading('Generating File..', { nzDuration: 0 }).messageId;
             this.message.remove(generateloader);
       }
 

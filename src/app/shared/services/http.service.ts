@@ -18,12 +18,13 @@ export class HttpService {
     // devapikvix.dixitsir.com
     // https://api.kvix.in  prod
     // https://devapi.kvix.in/  dummy
-    if (location.origin == 'https://admin.kvix.in') {
-      dynamic_url = 'https://api.kvix.in/'
+
+    if (location.origin == 'http://admin.kvix.in') {
+      dynamic_url = 'http://api.kvix.in/'
     } else if (location.origin == '') {
-      dynamic_url = 'https://devapi.kvix.in/'
+      dynamic_url = 'http://devapi.kvix.in/'
     } else {
-      dynamic_url = 'https://devapi.kvix.in/'
+      dynamic_url = 'http://devapi.kvix.in/'
     }
 
     return dynamic_url
@@ -121,6 +122,10 @@ export class HttpService {
 
   public getDistributorsList(data?) {
     return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-list/', { params: data })
+  }
+
+  public getExportDistributorList(data?) {
+    return this.http.get(this.url + 'internal-admin/get-internal-admin-distributor-list/', { params: data, responseType: 'blob' });
   }
 
   public getDistributorsDetails(id) {

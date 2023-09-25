@@ -4,6 +4,7 @@ import { HttpService } from 'src/app/shared/services/http.service';
 import * as moment from 'moment';
 import { GlobalServicesService } from 'src/app/shared/services/global-services.service';
 import { differenceInCalendarDays } from 'date-fns/esm';
+import * as FileSaver from 'file-saver';
 
 @Component({
   selector: 'app-distributors',
@@ -120,10 +121,27 @@ export class DistributorsComponent implements OnInit {
     } else {
       this.api_call_loader['listLoader'] = true
     }
-    this.http.getDistributorsList(data).subscribe((res: any) => {
+
+    let url;
+    if (type == 'exportJeweler') {
+      url = this.http.getExportDistributorList(data)
+    } else {
+      url = this.http.getDistributorsList(data)
+    }
+
+    url.subscribe((res: any) => {
       if (res?.success) {
         if (type == 'exportJeweler') {
-          this.global.lmsGlobalExportLists('Jeweler', res.data)
+          // FileSaver.saveAs(res.data, 'Jweller.csv')
+          this.global.exportMasterSectionModuleImg(res.data, 'Jeweler', 'Jeweler');
+          const data: Blob = new Blob([res.data], {
+            type: "text/csv;charset=utf-8"
+          });
+          // you may improve this code to customize the name 
+          // of the export based on date or some other factors
+          FileSaver.saveAs(data, "products.csv");
+
+
           this.message.success('Jeweler Data exported Successfully');
 
         } else {
